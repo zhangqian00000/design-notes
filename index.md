@@ -26,6 +26,12 @@
 
 <div class="chapters"><a href="/design-notes/projects/oncall/"><span>01</span>Paperless-ngx 与 OnCall<b>↗</b></a><a href="/design-notes/projects/interview/"><span>02</span>InterviewAgent 智能面试<b>↗</b></a><a href="/design-notes/projects/mewcode/"><span>03</span>Mewcode 编程助手<b>↗</b></a><a href="/design-notes/projects/devsupport/"><span>04</span>DevSupport AI 智能客服<b>↗</b></a></div>
 
+
+
+## 面经八股
+
+[进入面经八股 →](/design-notes/interview/)　先答再看，按题复习后端基础和项目追问。
+
 ---
 
 本节页面：
@@ -33,3 +39,4 @@
 - [DDIA · 数据系统原理](/design-notes/ddia/)
 - [ByteByteGo · 架构案例](/design-notes/cases/)
 - [项目设计与复盘](/design-notes/projects/)
+- [面经八股](/design-notes/interview/)

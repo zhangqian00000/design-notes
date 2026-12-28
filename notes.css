@@ -29,3 +29,12 @@ body{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
 @media(max-width:680px){.td-home .td-shell-article{padding-top:0}.td-content .cover p{max-width:205px}}
 .td-navbar .nav-link i.fa-link, .nav-link[data-td-navbar-route] .fa-link{display:none}
 .td-shell-chrome img[src="/icons/logo.svg"]{content:url('stack.svg')}
+.td-content details.recall{border:1px solid #81968e55;border-radius:9px;padding:0;margin:12px 0;background:transparent;overflow:hidden}
+.td-content details.recall>summary{cursor:pointer;padding:16px 18px;line-height:1.6;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+.td-content details.recall>summary::-webkit-details-marker{display:none}
+.td-content details.recall>summary::before{display:none}
+.td-content details.recall>summary::after{content:"＋";position:static;transform:none;mask:none;background:none;color:#398d82;font:22px/1 sans-serif;width:auto;height:auto}
+.td-content details.recall[open]>summary::after{content:"−"}
+.td-content details.recall>summary:hover,.td-content details.recall[open]>summary{background:#40988710}
+.td-content details.recall>div{padding:15px 18px;border-top:1px solid #81968e44}
+.td-content details.recall>div>:last-child{margin-bottom:0}
