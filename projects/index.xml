@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>项目设计与复盘 on 设计笔记</title>
+    <link>https://zhangqian00000.github.io/design-notes/projects/</link>
+    <description>Recent content in 项目设计与复盘 on 设计笔记</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    
+    
+    
+      
+    
+    
+      <atom:link href="https://zhangqian00000.github.io/design-notes/projects/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+        <title>DevSupport AI 智能客服</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/devsupport/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/devsupport/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Python、FastAPI、LangGraph。用户给出精确错误码时，先查版本对应的结构化记录。自然语言描述或多个含义冲突时，再走混合检索。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Mewcode 编程助手</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/mewcode/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/mewcode/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Python、ReAct、MCP。每轮都加入上百份完整工具描述会占用上下文。可以先展示精简索引，只在确认所需工具后加载详细参数。&lt;/p&gt;&#xA;&lt;h2 id=&#34;把工具选择和执行分开&#34;&gt;把工具选择和执行分开&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; A[编程任务] --&amp;gt; B[工具索引]&#xA; B --&amp;gt; C[加载候选描述]&#xA; C --&amp;gt; D[校验调用参数]&#xA; D --&amp;gt; E[执行并记录结果]&#xA; E --&amp;gt; F[更新任务摘要]&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;精简描述至少保留名称、能力和限制。候选遗漏时允许扩大检索范围，记录额外轮次。工具返回的大段日志单独保存，摘要保留定位线索和关键错误。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>InterviewAgent 智能面试</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/interview/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/interview/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Go、Eino、Milvus、Redis、MySQL。简历解析和岗位分析可以并行，匹配依赖两者的结果。让每个阶段输出结构化数据，才能单独复查题目难度为什么发生变化。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Paperless-ngx 与 OnCall</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/oncall/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/oncall/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;方案设计&lt;/strong&gt; · Paperless-ngx 已提供文档管理、OCR、权限和检索接口。这里讨论的新增部分是告警分析、按权限获取证据、生成建议与人工确认后的复盘写回。&lt;/p&gt;&#xA;&lt;h2 id=&#34;按职责划分服务&#34;&gt;按职责划分服务&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart TD&#xA; A[告警或咨询] --&amp;gt; B[FastAPI 值班入口]&#xA; B --&amp;gt; C[LangGraph 排查流程]&#xA; C --&amp;gt; D[Paperless REST API]&#xA; C --&amp;gt; E[MCP 只读工具]&#xA; D --&amp;gt; F[附出处的诊断草稿]&#xA; E --&amp;gt; F&#xA; F --&amp;gt; G{人工确认}&#xA; G --&amp;gt;|通过| H[归档复盘]&#xA; G --&amp;gt;|缺少证据| C&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Django 和 DRF 继续维护文档权限。FastAPI 接收请求并流式返回排查进度。用当前用户授权读取文档，向量召回后重新检查访问范围，再交给模型。若不能独立部署，也可先在 Django 中实现同样的业务边界。&lt;/p&gt;</description>
+      </item>
+    
+  </channel>
+</rss>

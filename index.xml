@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>阅读地图 on 设计笔记</title>
+    <link>https://zhangqian00000.github.io/design-notes/</link>
+    <description>Recent content in 阅读地图 on 设计笔记</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    
+    
+    
+      
+    
+    
+      <atom:link href="https://zhangqian00000.github.io/design-notes/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+        <title>流处理与事件时间</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/streams/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/streams/</guid>
+        <description>&lt;p&gt;一条点击发生在 10:01:58，网络中断后于 10:03:04 抵达。按处理时间统计会记在 10:03，按事件时间则记在 10:01。两种口径回答不同的问题。&lt;/p&gt;&#xA;&lt;h2 id=&#34;时间窗口与水位线&#34;&gt;时间窗口与水位线&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;使用左闭右开的分钟窗口时，10:02:00 属于下一分钟。水位线表示处理系统对事件时间进度的估计。它帮助判断何时可以输出窗口结果，并不能保证更早的事件永远不会再来。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>广告点击事件聚合</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/clicks/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/clicks/</guid>
+        <description>&lt;p&gt;需求是按广告、分钟和地区统计有效点击。先定义业务事件 ID。网络重试必须复用原 ID，不能简单地把同一用户短时间内的所有点击都合并。&lt;/p&gt;&#xA;&lt;h2 id=&#34;从点击到报表&#34;&gt;从点击到报表&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; A[采集] --&amp;gt; B[持久队列]&#xA; B --&amp;gt; C[事件去重]&#xA; C --&amp;gt; D[窗口聚合]&#xA; D --&amp;gt; E[(分钟报表)]&#xA; B --&amp;gt; F[原始事件归档]&#xA; F --&amp;gt; G[离线核对]&#xA; G --&amp;gt; E&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;按事件 ID 去重后，再按广告和分钟重新分组。热点广告额外拆桶，以免挤满单个分区。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>信息流与推拉模式</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/feed/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/feed/</guid>
+        <description>&lt;p&gt;普通用户有 300 位粉丝，写扩散可以把读取变得简单。若发布者有一千万粉丝，每次发帖就可能产生千万次写入，队列延迟会影响其他用户。&lt;/p&gt;&#xA;&lt;h2 id=&#34;混合生成时间线&#34;&gt;混合生成时间线&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;普通账号发布时只向活跃粉丝投递帖子 ID。高粉账号保留自己的发件箱，读取时拉取并合并。排序可以先用时间和帖子 ID 构成稳定的游标。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>事务与幂等</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/transactions/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/transactions/</guid>
+        <description>&lt;p&gt;服务已成功写入工单，但响应在网络中丢失。用户再次提交时，服务端无法从请求内容本身判断这是重试还是第二张内容相同的工单。&lt;/p&gt;&#xA;&lt;h2 id=&#34;给业务动作一个身份&#34;&gt;给业务动作一个身份&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;客户端在首次提交时生成 request_id，重试复用它。数据库添加联合唯一约束，防止两个并发请求同时通过“先查再写”的检查。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>即时通信系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/chat/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/chat/</guid>
+        <description>&lt;p&gt;客户端发出消息后需要知道三件不同的事。服务器已保存、对方设备已收到、对方已经阅读。三个确认状态要分别建模。&lt;/p&gt;&#xA;&lt;h2 id=&#34;发送与去重&#34;&gt;发送与去重&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;客户端生成 client_msg_id。写入服务根据发送者和该 ID 去重，在会话内分配递增序号。完成持久化后返回服务端消息编号。推送失败不应让已保存的消息丢失。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>分区与热点</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/partition/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/partition/</guid>
+        <description>&lt;p&gt;假设按广告编号分区，某条广告拿到了全部点击的 60%。其余广告均匀分配也无济于事，这条广告的写入仍集中在一台节点。&lt;/p&gt;&#xA;&lt;h2 id=&#34;选分区键时看访问方式&#34;&gt;选分区键时看访问方式&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;范围分区便于按时间段读取，但不断追加的时间戳可能把新写入推向最后一个分区。哈希分区将不同键打散，同一热键仍在同一个位置。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>DevSupport AI 智能客服</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/devsupport/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/devsupport/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Python、FastAPI、LangGraph。用户给出精确错误码时，先查版本对应的结构化记录。自然语言描述或多个含义冲突时，再走混合检索。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>网盘与大文件上传</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/drive/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/drive/</guid>
+        <description>&lt;p&gt;客户端先申请上传会话，按固定大小分块。服务端记录每个块的编号、长度和校验值。恢复时查询已完成清单，客户端只补缺失块。&lt;/p&gt;&#xA;&lt;h2 id=&#34;分开管理元数据与内容&#34;&gt;分开管理元数据与内容&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; C[客户端] --&amp;gt;|创建会话| A[文件服务]&#xA; A --&amp;gt; M[(元数据)]&#xA; C --&amp;gt;|上传分块| S[(对象存储)]&#xA; A --&amp;gt;|确认合并| S&#xA; A --&amp;gt; Q[索引任务]&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;1 GiB 文件每块 8 MiB，需要 128 块。每一块的网络重试按上传 ID 和块号识别，合并前校验完整清单及归属。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>复制与读写一致性</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/replication/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/replication/</guid>
+        <description>&lt;p&gt;主库确认提交之后，读副本可能还没有回放这一条日志。此时从副本读取的结果落后于用户刚完成的操作。这叫复制延迟。&lt;/p&gt;&#xA;&lt;h2 id=&#34;先区分两种延迟&#34;&gt;先区分两种延迟&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; A[上传文档] --&amp;gt; B[(主库)]&#xA; B --&amp;gt;|复制日志| C[(只读副本)]&#xA; B --&amp;gt;|异步任务| D[解析与索引]&#xA; D --&amp;gt; E[全文检索]&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;副本落后影响详情页，索引落后影响搜索结果。即便把详情查询全部切回主库，也不会加快 OCR。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Mewcode 编程助手</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/mewcode/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/mewcode/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Python、ReAct、MCP。每轮都加入上百份完整工具描述会占用上下文。可以先展示精简索引，只在确认所需工具后加载详细参数。&lt;/p&gt;&#xA;&lt;h2 id=&#34;把工具选择和执行分开&#34;&gt;把工具选择和执行分开&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; A[编程任务] --&amp;gt; B[工具索引]&#xA; B --&amp;gt; C[加载候选描述]&#xA; C --&amp;gt; D[校验调用参数]&#xA; D --&amp;gt; E[执行并记录结果]&#xA; E --&amp;gt; F[更新任务摘要]&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;精简描述至少保留名称、能力和限制。候选遗漏时允许扩大检索范围，记录额外轮次。工具返回的大段日志单独保存，摘要保留定位线索和关键错误。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>限流器</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/limiter/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/limiter/</guid>
+        <description>&lt;p&gt;一分钟允许 60 次调用和每秒严格一次的体验完全不同。用户可能连续追问几次，又有几十秒不操作，设计前先确认可接受的突发量。&lt;/p&gt;&#xA;&lt;h2 id=&#34;令牌桶怎么计算&#34;&gt;令牌桶怎么计算&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;设容量为 10，每秒补充 1 枚。空闲一分钟后也只能攒 10 枚。连续 12 次请求会有 10 次通过，余下两次需要等待。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>索引与存储引擎</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/storage/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/storage/</guid>
+        <description>&lt;p&gt;文档平台里最常见的请求是“我的最新 20 篇文档”。数据库若只能逐行筛选，再按时间排序，文档越多，读到第一页的代价也可能越大。&lt;/p&gt;&#xA;&lt;h2 id=&#34;先写查询再决定索引&#34;&gt;先写查询，再决定索引&#xA;&lt;/h2&gt;&#xA;&lt;div class=&#34;td-code td-code--untitled&#34; id=&#34;td-code-f80f2340-fence-0&#34; data-td-code data-td-code-auto-id&#xA;     data-td-language=&#34;sql&#34; data-td-line-count=&#34;8&#34;&gt;&#xA;  &lt;div class=&#34;td-code__viewport&#34; id=&#34;td-code-f80f2340-fence-0-viewport&#34; data-td-code-viewport&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sql&#34; data-lang=&#34;sql&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;SELECT&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;id&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;title&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;created_at&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;FROM&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;documents&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;WHERE&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;owner_id&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;42&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;ORDER&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;BY&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;created_at&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;DESC&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;id&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;DESC&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;LIMIT&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;20&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;CREATE&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;INDEX&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;docs_by_owner_time&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;ON&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;documents&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;owner_id&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;created_at&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;DESC&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;n&#34;&gt;id&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;k&#34;&gt;DESC&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;这是示意表。索引先按用户聚集记录，再按时间与编号排序。编号解决时间相同导致翻页顺序不稳定的问题。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>InterviewAgent 智能面试</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/interview/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/interview/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Go、Eino、Milvus、Redis、MySQL。简历解析和岗位分析可以并行，匹配依赖两者的结果。让每个阶段输出结构化数据，才能单独复查题目难度为什么发生变化。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>可靠性与尾延迟</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/reliability/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/reliability/</guid>
+        <description>&lt;p&gt;一个客服接口的 100 次请求里，94 次耗时 100 ms，6 次耗时 5 s。平均耗时只有 394 ms，但按最近秩算法排序后，第 95 个请求已经落在 5 s 那一组。少数慢请求足以影响体验。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>短链接系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/short-url/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/short-url/</guid>
+        <description>&lt;p&gt;先约定两个动作。创建接口返回短码，访问短码时返回重定向。假设每天新建 100 万条，读写比为 100∶1，平均每秒约 12 次写入、1157 次读取。峰值还要根据实际流量单独估算。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Paperless-ngx 与 OnCall</title>
+        <link>https://zhangqian00000.github.io/design-notes/projects/oncall/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/projects/oncall/</guid>
+        <description>&lt;p&gt;&lt;strong&gt;方案设计&lt;/strong&gt; · Paperless-ngx 已提供文档管理、OCR、权限和检索接口。这里讨论的新增部分是告警分析、按权限获取证据、生成建议与人工确认后的复盘写回。&lt;/p&gt;&#xA;&lt;h2 id=&#34;按职责划分服务&#34;&gt;按职责划分服务&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart TD&#xA; A[告警或咨询] --&amp;gt; B[FastAPI 值班入口]&#xA; B --&amp;gt; C[LangGraph 排查流程]&#xA; C --&amp;gt; D[Paperless REST API]&#xA; C --&amp;gt; E[MCP 只读工具]&#xA; D --&amp;gt; F[附出处的诊断草稿]&#xA; E --&amp;gt; F&#xA; F --&amp;gt; G{人工确认}&#xA; G --&amp;gt;|通过| H[归档复盘]&#xA; G --&amp;gt;|缺少证据| C&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Django 和 DRF 继续维护文档权限。FastAPI 接收请求并流式返回排查进度。用当前用户授权读取文档，向量召回后重新检查访问范围，再交给模型。若不能独立部署，也可先在 Django 中实现同样的业务边界。&lt;/p&gt;</description>
+      </item>
+    
+  </channel>
+</rss>

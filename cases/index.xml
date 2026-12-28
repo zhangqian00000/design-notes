@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ByteByteGo · 架构案例 on 设计笔记</title>
+    <link>https://zhangqian00000.github.io/design-notes/cases/</link>
+    <description>Recent content in ByteByteGo · 架构案例 on 设计笔记</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    
+    
+    
+      
+    
+    
+      <atom:link href="https://zhangqian00000.github.io/design-notes/cases/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+        <title>广告点击事件聚合</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/clicks/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/clicks/</guid>
+        <description>&lt;p&gt;需求是按广告、分钟和地区统计有效点击。先定义业务事件 ID。网络重试必须复用原 ID，不能简单地把同一用户短时间内的所有点击都合并。&lt;/p&gt;&#xA;&lt;h2 id=&#34;从点击到报表&#34;&gt;从点击到报表&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; A[采集] --&amp;gt; B[持久队列]&#xA; B --&amp;gt; C[事件去重]&#xA; C --&amp;gt; D[窗口聚合]&#xA; D --&amp;gt; E[(分钟报表)]&#xA; B --&amp;gt; F[原始事件归档]&#xA; F --&amp;gt; G[离线核对]&#xA; G --&amp;gt; E&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;按事件 ID 去重后，再按广告和分钟重新分组。热点广告额外拆桶，以免挤满单个分区。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>信息流与推拉模式</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/feed/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/feed/</guid>
+        <description>&lt;p&gt;普通用户有 300 位粉丝，写扩散可以把读取变得简单。若发布者有一千万粉丝，每次发帖就可能产生千万次写入，队列延迟会影响其他用户。&lt;/p&gt;&#xA;&lt;h2 id=&#34;混合生成时间线&#34;&gt;混合生成时间线&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;普通账号发布时只向活跃粉丝投递帖子 ID。高粉账号保留自己的发件箱，读取时拉取并合并。排序可以先用时间和帖子 ID 构成稳定的游标。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>即时通信系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/chat/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/chat/</guid>
+        <description>&lt;p&gt;客户端发出消息后需要知道三件不同的事。服务器已保存、对方设备已收到、对方已经阅读。三个确认状态要分别建模。&lt;/p&gt;&#xA;&lt;h2 id=&#34;发送与去重&#34;&gt;发送与去重&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;客户端生成 client_msg_id。写入服务根据发送者和该 ID 去重，在会话内分配递增序号。完成持久化后返回服务端消息编号。推送失败不应让已保存的消息丢失。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>网盘与大文件上传</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/drive/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/drive/</guid>
+        <description>&lt;p&gt;客户端先申请上传会话，按固定大小分块。服务端记录每个块的编号、长度和校验值。恢复时查询已完成清单，客户端只补缺失块。&lt;/p&gt;&#xA;&lt;h2 id=&#34;分开管理元数据与内容&#34;&gt;分开管理元数据与内容&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; C[客户端] --&amp;gt;|创建会话| A[文件服务]&#xA; A --&amp;gt; M[(元数据)]&#xA; C --&amp;gt;|上传分块| S[(对象存储)]&#xA; A --&amp;gt;|确认合并| S&#xA; A --&amp;gt; Q[索引任务]&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;1 GiB 文件每块 8 MiB，需要 128 块。每一块的网络重试按上传 ID 和块号识别，合并前校验完整清单及归属。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>限流器</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/limiter/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/limiter/</guid>
+        <description>&lt;p&gt;一分钟允许 60 次调用和每秒严格一次的体验完全不同。用户可能连续追问几次，又有几十秒不操作，设计前先确认可接受的突发量。&lt;/p&gt;&#xA;&lt;h2 id=&#34;令牌桶怎么计算&#34;&gt;令牌桶怎么计算&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;设容量为 10，每秒补充 1 枚。空闲一分钟后也只能攒 10 枚。连续 12 次请求会有 10 次通过，余下两次需要等待。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>短链接系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/short-url/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/short-url/</guid>
+        <description>&lt;p&gt;先约定两个动作。创建接口返回短码，访问短码时返回重定向。假设每天新建 100 万条，读写比为 100∶1，平均每秒约 12 次写入、1157 次读取。峰值还要根据实际流量单独估算。&lt;/p&gt;</description>
+      </item>
+    
+  </channel>
+</rss>
