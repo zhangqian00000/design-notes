@@ -3,7 +3,7 @@
 > 刚保存的资料一度显示正确，刷新后为什么又变成旧版本？
 ---
 
-[阅读第 6 章全文 ↗](https://ddia.vonng.com/ch6/)　[原文 Markdown](https://ddia.vonng.com/ch6/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)　[项目练习](#practice)
+[中文原文](https://ddia.vonng.com/ch6/) [章节主旨](#main-idea) [易混点](#mixups) [项目练习](#practice)
 {.ddia-links}
 
 <details class="recall">

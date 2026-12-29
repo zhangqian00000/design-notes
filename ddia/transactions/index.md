@@ -3,7 +3,7 @@
 > 两名医生都确认还有同事值班，为什么最后一个人也没留下？
 ---
 
-[阅读第 8 章全文 ↗](https://ddia.vonng.com/ch8/)　[原文 Markdown](https://ddia.vonng.com/ch8/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)　[项目练习](#practice)
+[中文原文](https://ddia.vonng.com/ch8/) [章节主旨](#main-idea) [易混点](#mixups) [项目练习](#practice)
 {.ddia-links}
 
 <details class="recall">

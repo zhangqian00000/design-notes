@@ -3,7 +3,7 @@
 > 数据库收到一次写入，磁盘上会发生几次写入？
 ---
 
-[阅读第 4 章全文 ↗](https://ddia.vonng.com/ch4/)　[原文 Markdown](https://ddia.vonng.com/ch4/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)　[项目练习](#practice)
+[中文原文](https://ddia.vonng.com/ch4/) [章节主旨](#main-idea) [易混点](#mixups) [项目练习](#practice)
 {.ddia-links}
 
 <details class="recall">

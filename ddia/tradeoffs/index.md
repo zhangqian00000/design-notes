@@ -1,9 +1,9 @@
 # 第 1 章 · 数据系统架构中的权衡
 
-> 超市收银时要快速更新几条记录，分析师却想统计各店整月的收入。两类查询该不该共用一个数据库？
+> 超市收银要快速更新记录，月报要汇总各店收入。两类查询该不该共用一个数据库？
 ---
 
-[阅读第 1 章全文 ↗](https://ddia.vonng.com/ch1/)　[原文 Markdown](https://ddia.vonng.com/ch1/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch1/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">

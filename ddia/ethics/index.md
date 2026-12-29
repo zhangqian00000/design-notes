@@ -3,7 +3,7 @@
 > 推荐系统决定了用户能看见什么，还能用点击率来证明它猜得准吗？
 ---
 
-[阅读第 14 章全文 ↗](https://ddia.vonng.com/ch14/)　[原文 Markdown](https://ddia.vonng.com/ch14/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch14/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">

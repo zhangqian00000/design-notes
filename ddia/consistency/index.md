@@ -3,7 +3,7 @@
 > 两个用户同时抢同一个名字，给请求发两个不同的编号够吗？
 ---
 
-[阅读第 10 章全文 ↗](https://ddia.vonng.com/ch10/)　[原文 Markdown](https://ddia.vonng.com/ch10/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch10/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">

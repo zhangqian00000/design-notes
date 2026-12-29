@@ -3,7 +3,7 @@
 > 新版本多写了一个字段，为什么旧服务只改了姓名，却把新字段弄丢了？
 ---
 
-[阅读第 5 章全文 ↗](https://ddia.vonng.com/ch5/)　[原文 Markdown](https://ddia.vonng.com/ch5/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch5/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">

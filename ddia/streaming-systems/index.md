@@ -3,7 +3,7 @@
 > 数据库只扣款一次，用户点了重试，为什么仍可能发生两次转账？
 ---
 
-[阅读第 13 章全文 ↗](https://ddia.vonng.com/ch13/)　[原文 Markdown](https://ddia.vonng.com/ch13/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch13/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">

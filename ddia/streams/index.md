@@ -3,7 +3,7 @@
 > 两次点击只隔一秒，却相差几分钟才到服务器，怎样把它们算进同一个窗口？
 ---
 
-[阅读第 12 章全文 ↗](https://ddia.vonng.com/ch12/)　[原文 Markdown](https://ddia.vonng.com/ch12/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)　[项目练习](#practice)
+[中文原文](https://ddia.vonng.com/ch12/) [章节主旨](#main-idea) [易混点](#mixups) [项目练习](#practice)
 {.ddia-links}
 
 <details class="recall">

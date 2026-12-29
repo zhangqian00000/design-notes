@@ -3,7 +3,7 @@
 > 一夜之间统计几十亿行日志，怎样让失败的任务只重跑必要的部分？
 ---
 
-[阅读第 11 章全文 ↗](https://ddia.vonng.com/ch11/)　[原文 Markdown](https://ddia.vonng.com/ch11/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch11/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">

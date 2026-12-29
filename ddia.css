@@ -5,7 +5,6 @@
 [data-bs-theme="dark"] .td-content { --reading-accent:#79d0bc }
 .td-content p.ddia-links {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.15rem;margin:1.1rem 0 1.5rem;font-size:.93rem;line-height:1.65}
 .td-content .ddia-links a,.td-content .ddia-figlinks a,.td-content .ddia-question a {white-space:nowrap;color:var(--reading-accent);text-decoration:none}
-.td-content .ddia-links:not(.ddia-tools) a:first-child {font-weight:650;padding:.35em .78em;border-radius:.4rem;background:color-mix(in srgb,var(--reading-accent) 9%,transparent)}
 .td-content .ddia-question {font-size:.94rem;margin:.25rem 0 .8rem;color:var(--bs-secondary-color)}
 .td-content .ddia-question a {font-size:.87rem}
 .td-content ul.ddia-catalog {list-style:none;margin:.5rem 0 2.2rem;padding:0}
@@ -28,10 +27,10 @@
  .td-content .ddia-catalog li>a:last-child{font-size:.82rem}
  .td-content .ddia-tools a{padding-block:.15rem}
 }
-.td-content .ddia-links, .td-content .ddia-figlinks{font-size:0}
+.td-content .ddia-figlinks{font-size:0}
 .td-content .ddia-figlinks a{font-size:.94rem}
 .td-content .ddia-figlinks{row-gap:.4rem}
-.td-content p.ddia-links{font-size:0;gap:.38rem 1.25rem}
+.td-content p.ddia-links.ddia-tools{font-size:0;gap:.38rem 1.25rem}
 .td-content p.ddia-links a{font-size:.94rem}
 .td-content .recall:has(a[href*="ddia.vonng.com/ch"])>div>p:not(.ddia-figlinks):not(:has(strong)) {display:flex;flex-wrap:wrap;gap:.42rem .98rem;font-size:0;margin:0 0 1rem}
 .td-content .recall:has(a[href*="ddia.vonng.com/ch"])>div>p:not(.ddia-figlinks):not(:has(strong)) a{font-size:.92rem;line-height:1.65;font-weight:450}
@@ -44,4 +43,28 @@
  .td-content p.ddia-tools{justify-content:space-between;column-gap:.55rem}
  .td-content .recall:has(a[href*="ddia.vonng.com/ch"])>div>p:not(.ddia-figlinks):not(:has(strong)) {display:grid;justify-content:stretch;gap:.3rem}
  .td-content .recall:has(a[href*="ddia.vonng.com/ch"])>div>p:not(.ddia-figlinks):not(:has(strong)) a{padding-block:.21rem}
+}
+
+.td-content p.ddia-links:not(.ddia-tools) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: clamp(.9rem, 3vw, 1.65rem);
+  row-gap: .35rem;
+  margin: 1rem 0 1.3rem;
+  line-height: 1.6;
+}
+.td-content p.ddia-links:not(.ddia-tools) a {
+  padding: .28rem 0;
+  font-weight: 600;
+  font-size: clamp(.86rem, 3.65vw, 1rem);
+  color: var(--reading-accent);
+}
+.td-content #practice {scroll-margin-top: 4.5rem}
+/* Long chapter jumps should land immediately, including from old bookmarks. */
+html:has(.td-content .ddia-links) { scroll-behavior: auto }
+@media(max-width:640px){
+  .td-page .td-content .td-page-heading h1 {
+    font-size: clamp(1.14rem, 5.65vw, 1.88rem);
+  }
 }

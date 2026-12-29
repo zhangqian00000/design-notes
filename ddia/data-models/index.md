@@ -3,7 +3,7 @@
 > 一份简历很好读，为什么改个学校名称却要更新几万份简历？
 ---
 
-[阅读第 3 章全文 ↗](https://ddia.vonng.com/ch3/)　[原文 Markdown](https://ddia.vonng.com/ch3/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch3/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">

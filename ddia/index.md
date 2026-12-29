@@ -45,7 +45,7 @@
 
 ## 延伸阅读
 
-[专题练习 · 可靠性与尾延迟](/design-notes/ddia/reliability/)　[后记](https://ddia.vonng.com/colophon/)　[翻译贡献者](https://ddia.vonng.com/contrib/)
+[后记](https://ddia.vonng.com/colophon/)　[翻译贡献者](https://ddia.vonng.com/contrib/)
 
 《设计数据密集型应用》第二版由 Martin Kleppmann 和 Chris Riccomini 合著，冯若航（Vonng）与中文翻译贡献者翻译。本站整理个人读书笔记和项目练习，原文链接指向 [DDIA 中文站](https://ddia.vonng.com/)。
 
@@ -53,7 +53,7 @@
 
 本节页面：
 
-- [第 1 章 · 数据系统架构中的权衡](/design-notes/ddia/tradeoffs/): 超市收银时要快速更新几条记录，分析师却想统计各店整月的收入。两类查询该不该共用一个数据库？
+- [第 1 章 · 数据系统架构中的权衡](/design-notes/ddia/tradeoffs/): 超市收银要快速更新记录，月报要汇总各店收入。两类查询该不该共用一个数据库？
 - [第 2 章 · 定义非功能性需求](/design-notes/ddia/requirements/): 首页一打开就有内容，刚发的帖子却迟迟看不到。这个系统到底快不快？
 - [第 3 章 · 数据模型与查询语言](/design-notes/ddia/data-models/): 一份简历很好读，为什么改个学校名称却要更新几万份简历？
 - [第 4 章 · 存储与检索](/design-notes/ddia/storage/): 数据库收到一次写入，磁盘上会发生几次写入？

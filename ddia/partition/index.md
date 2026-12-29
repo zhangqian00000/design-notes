@@ -3,7 +3,7 @@
 > 给集群加了一倍机器，为什么最热门的广告仍然打满一台机器？
 ---
 
-[阅读第 7 章全文 ↗](https://ddia.vonng.com/ch7/)　[原文 Markdown](https://ddia.vonng.com/ch7/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)　[项目练习](#practice)
+[中文原文](https://ddia.vonng.com/ch7/) [章节主旨](#main-idea) [易混点](#mixups) [项目练习](#practice)
 {.ddia-links}
 
 <details class="recall">

@@ -30,4 +30,4 @@ flowchart LR
 
 ---
 
-**关联阅读**　[延迟指标口径](/design-notes/ddia/reliability/)
+**关联阅读**　[延迟指标口径](/design-notes/ddia/requirements/#practice)

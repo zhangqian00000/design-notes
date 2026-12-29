@@ -3,7 +3,7 @@
 > 一台机器半分钟没回消息，能据此认定它已经宕机吗？
 ---
 
-[阅读第 9 章全文 ↗](https://ddia.vonng.com/ch9/)　[原文 Markdown](https://ddia.vonng.com/ch9/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+[中文原文](https://ddia.vonng.com/ch9/) [章节主旨](#main-idea) [易混点](#mixups)
 {.ddia-links}
 
 <details class="recall">
