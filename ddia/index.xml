@@ -69,6 +69,15 @@
         <description>&lt;p&gt;一个客服接口的 100 次请求里，94 次耗时 100 ms，6 次耗时 5 s。平均耗时只有 394 ms，但按最近秩算法排序后，第 95 个请求已经落在 5 s 那一组。少数慢请求足以影响体验。&lt;/p&gt;</description>
       </item>
     <item>
+        <title>第 2 章 · 定义非功能性需求</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/requirements/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/requirements/</guid>
+        <description>&lt;p&gt;&lt;a href=&#34;https://ddia.vonng.com/ch2/&#34;&gt;中文原文&lt;/a&gt;　·　&lt;a href=&#34;https://ddia.vonng.com/ch2/index.md&#34;&gt;对照 Markdown&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/requirements/#main-idea&#34;&gt;章节主旨&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/requirements/#mixups&#34;&gt;易混点&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;阅读说明&lt;/strong&gt;　依据 DDIA 第二版第 2 章。L1 从原文 Markdown 的标题算起，空行计入，屏幕自动折行不计。文中数据保留案例假设和研究条件，图 2-1 至 2-6 依照正文与图注解释。核心、支撑、背景表示复习优先级，额外常识标为【补充】。&lt;/p&gt;</description>
+      </item>
+    <item>
         <title>第 1 章 · 数据系统架构中的权衡</title>
         <link>https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/</link>
         

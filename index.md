@@ -8,7 +8,7 @@
 从一次查询出发，理解数据如何写入、复制和分区，以及故障时如何恢复。
 
 
-<div class="chapters"><a href="/design-notes/ddia/tradeoffs/"><span>01</span>第 1 章 · 数据系统架构中的权衡<b>↗</b></a><a href="/design-notes/ddia/reliability/"><span>02</span>可靠性与尾延迟<b>↗</b></a><a href="/design-notes/ddia/storage/"><span>03</span>索引与存储引擎<b>↗</b></a><a href="/design-notes/ddia/replication/"><span>04</span>复制与读写一致性<b>↗</b></a><a href="/design-notes/ddia/partition/"><span>05</span>分区与热点<b>↗</b></a><a href="/design-notes/ddia/transactions/"><span>06</span>事务与幂等<b>↗</b></a><a href="/design-notes/ddia/streams/"><span>07</span>流处理与事件时间<b>↗</b></a></div>
+<div class="chapters"><a href="/design-notes/ddia/tradeoffs/"><span>01</span>第 1 章 · 数据系统架构中的权衡<b>↗</b></a><a href="/design-notes/ddia/requirements/"><span>02</span>第 2 章 · 定义非功能性需求<b>↗</b></a><a href="/design-notes/ddia/reliability/"><span>03</span>可靠性与尾延迟<b>↗</b></a><a href="/design-notes/ddia/storage/"><span>04</span>索引与存储引擎<b>↗</b></a><a href="/design-notes/ddia/replication/"><span>05</span>复制与读写一致性<b>↗</b></a><a href="/design-notes/ddia/partition/"><span>06</span>分区与热点<b>↗</b></a><a href="/design-notes/ddia/transactions/"><span>07</span>事务与幂等<b>↗</b></a><a href="/design-notes/ddia/streams/"><span>08</span>流处理与事件时间<b>↗</b></a></div>
 
 
 ## ByteByteGo · 架构案例
