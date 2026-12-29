@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1832" height="2156" viewBox="0 0 916 1078" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="916" height="1078" fill="white"/>
+<g transform="translate(395 98) scale(1)" opacity="1">
+<rect x="-198" y="-75" width="396" height="150" rx="19" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="-168" y="-53" transform="rotate(0 -168 -53)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">User</text>
+<g transform="translate(-86 -7) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="-86" y="39" transform="rotate(0 -86 39)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Web browser</text>
+<rect x="67" y="-39" width="38" height="62" rx="6" fill="#ffffff" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M80 -33H92M81 16H91" stroke="#183449" stroke-width="2.4" fill="none"/>
+<rect x="71" y="-26" width="30" height="36" rx="2" fill="#eaf3fd" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M77 -15H95 M77 -8H89" stroke="#306294" stroke-width="2.5" fill="none"/>
+<text x="86" y="39" transform="rotate(0 86 39)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Mobile app</text>
+</g>
+<g transform="translate(81 98) scale(1)" opacity="1">
+<ellipse cx="0" cy="0" rx="42" ry="42" fill="#f5f9fc" stroke="#306294" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="21" ry="42" fill="none" stroke="#306294" stroke-width="2.5"/>
+<path d="M-34 -24Q0 -14 34 -24 M-34 24Q0 14 34 24" stroke="#306294" stroke-width="2" fill="none"/>
+<rect x="-39" y="-14" width="78" height="28" rx="0" fill="#f5f9fc" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="0" transform="rotate(0 0 0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">DNS</text>
+</g>
+<g transform="translate(751 98) scale(1)" opacity="1">
+<path d="M-37 24C-67 24 -67 -16 -40 -16C-35 -44 -6 -46 7 -30C28 -48 54 -26 47 -7C69 -4 64 24 41 24Z" stroke="#2188a7" stroke-width="2.4" fill="#d8f4fc"/>
+<path d="M4 -28L-13 0H0L-6 18L17 -10H4L12 -28Z" stroke="#167595" stroke-width="1.4" fill="#167595"/>
+<text x="0" y="47" transform="rotate(0 0 47)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">CDN</text>
+</g>
+<polyline points="197,98 126,98" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="593,98 689,98" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="309,173 379,256" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="481,173 411,256" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="257" y="213" transform="rotate(0 257 213)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">www.mysite.com</text>
+<text x="533" y="213" transform="rotate(0 533 213)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">api.mysite.com</text>
+<g transform="translate(395 288) scale(1)" opacity="1">
+<rect x="-34" y="-30" width="68" height="60" rx="12" fill="#306294" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M0 -14V0M-19 15V-2H19V15 M-26 8L-19 15L-12 8 M12 8L19 15L26 8 M0 -2V17 M-6 10L0 17L6 10" stroke="#ffffff" stroke-width="2.8" fill="none"/>
+<ellipse cx="0" cy="-16" rx="4" ry="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<text x="49" y="0" transform="rotate(0 49 0)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600">Load balancer</text>
+</g>
+<polyline points="395,319 395,384" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="25" y="386" width="740" height="485" rx="30" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="8 7"/>
+<text x="76" y="425" transform="rotate(0 76 425)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">DC1</text>
+<g transform="translate(222 492) scale(1)" opacity="1">
+<rect x="-86" y="-80" width="172" height="160" rx="16" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(-21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(-43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(0 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="0" y="54" transform="rotate(0 0 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Web servers</text>
+</g>
+<polyline points="308,490 464,490" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<g transform="translate(578 490) scale(1)" opacity="1">
+<path d="M-111 -33H93L112 0 93 33H-111Z" stroke="#306294" stroke-width="3" fill="#eaf3fd"/>
+<rect x="-102" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M-101 -16L-76 4L-51 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+<rect x="-35" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M-34 -16L-9 4L16 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+<rect x="32" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M33 -16L58 4L83 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+</g>
+<text x="578" y="548" transform="rotate(0 578 548)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Message Queue</text>
+<polyline points="578,566 578,661" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<g transform="translate(591 743) scale(1)" opacity="1">
+<rect x="-86" y="-80" width="172" height="160" rx="16" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(-21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(-43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(0 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="0" y="54" transform="rotate(0 0 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Workers</text>
+</g>
+<rect x="44" y="664" width="284" height="164" rx="15" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<g transform="translate(94 722) scale(1.1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Shard 1</text>
+</g>
+<g transform="translate(185 722) scale(1.1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Shard 2</text>
+</g>
+<g transform="translate(276 722) scale(1.1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Shard 3</text>
+</g>
+<ellipse cx="125" cy="802" rx="12" ry="12" fill="#306294" stroke="#306294" stroke-width="1"/>
+<text x="125" y="802" transform="rotate(0 125 802)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">1</text>
+<text x="201" y="802" transform="rotate(0 201 802)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">Databases</text>
+<rect x="336" y="664" width="152" height="164" rx="15" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<g transform="translate(390 710) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<g transform="translate(412 733) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<g transform="translate(434 756) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<text x="412" y="804" transform="rotate(0 412 804)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">Caches</text>
+<polyline points="222,573 168,661" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="222,573 412,661" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<polyline points="222,573 811,672" stroke="#7954a0" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a2)"/>
+<g transform="translate(851 678) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">{ }</text>
+</g>
+<ellipse cx="814" cy="753" rx="12" ry="12" fill="#306294" stroke="#306294" stroke-width="1"/>
+<text x="814" y="753" transform="rotate(0 814 753)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">2</text>
+<text x="866" y="753" transform="rotate(0 866 753)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">NoSQL</text>
+<polyline points="395,927 395,872" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="221" y="928" width="348" height="104" rx="15" fill="#f7f4fc" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="238" y="941" width="150" height="36" rx="6" fill="#ffffff" stroke="#baaacc" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="313" y="959" transform="rotate(0 313 959)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">Logging</text>
+<rect x="402" y="941" width="150" height="36" rx="6" fill="#ffffff" stroke="#baaacc" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="477" y="959" transform="rotate(0 477 959)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">Metrics</text>
+<rect x="238" y="984" width="150" height="36" rx="6" fill="#ffffff" stroke="#baaacc" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="313" y="1002" transform="rotate(0 313 1002)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">Monitoring</text>
+<rect x="402" y="984" width="150" height="36" rx="6" fill="#ffffff" stroke="#baaacc" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="477" y="1002" transform="rotate(0 477 1002)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">Automation</text>
+<text x="395" y="1055" transform="rotate(0 395 1055)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Tools</text>
+</svg>

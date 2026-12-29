@@ -31,4 +31,4 @@ flowchart TD
 
 ---
 
-**关联阅读**　[多轮对话与重连](/design-notes/cases/chat/)
+**关联阅读**　[会话状态与 Web 层扩展](/design-notes/cases/ch1/#stateless-web-tier)

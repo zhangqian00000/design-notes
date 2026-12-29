@@ -13,10 +13,11 @@
 
 ## ByteByteGo · 架构案例
 
-从需求估算到故障处理，逐个拆解系统设计面试中的常见场景。
 
 
-<div class="chapters"><a href="/design-notes/cases/short-url/"><span>01</span>短链接系统<b>↗</b></a><a href="/design-notes/cases/limiter/"><span>02</span>限流器<b>↗</b></a><a href="/design-notes/cases/drive/"><span>03</span>网盘与大文件上传<b>↗</b></a><a href="/design-notes/cases/chat/"><span>04</span>即时通信系统<b>↗</b></a><a href="/design-notes/cases/feed/"><span>05</span>信息流与推拉模式<b>↗</b></a><a href="/design-notes/cases/clicks/"><span>06</span>广告点击事件聚合<b>↗</b></a></div>
+
+
+<div class="chapters"><a href="/design-notes/cases/ch1/">第 1 章 · 从零扩展到数百万用户<b>↗</b></a></div>
 
 
 ## 项目设计与复盘

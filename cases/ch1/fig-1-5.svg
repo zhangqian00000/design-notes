@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1410" viewBox="0 0 840 705" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="840" height="705" fill="white"/>
+<g transform="translate(375 104) scale(1)" opacity="1">
+<rect x="-86" y="-80" width="172" height="160" rx="16" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(-21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(-43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(0 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="0" y="54" transform="rotate(0 0 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Web servers</text>
+</g>
+<polyline points="342,185 342,245 102,245 102,408" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="102" y="321" transform="rotate(0 102 321)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">writes</text>
+<g transform="translate(102 455) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="102" y="518" transform="rotate(0 102 518)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Master DB</text>
+<polyline points="277,455 140,455" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="407,185 407,226 797,226" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" />
+<g transform="translate(538 306) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="538" y="369" transform="rotate(0 538 369)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Slave DB1</text>
+<polyline points="277,455 277,306 500,306" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="388" y="287" transform="rotate(0 388 287)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">DB replication</text>
+<polyline points="620,226 620,306 576,306" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="620" y="268" transform="rotate(0 620 268)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">reads</text>
+<g transform="translate(538 455) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="538" y="518" transform="rotate(0 538 518)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Slave DB2</text>
+<polyline points="277,455 277,455 500,455" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="388" y="436" transform="rotate(0 388 436)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">DB replication</text>
+<polyline points="708,226 708,455 576,455" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="708" y="417" transform="rotate(0 708 417)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">reads</text>
+<g transform="translate(538 604) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="538" y="667" transform="rotate(0 538 667)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Slave DB3</text>
+<polyline points="277,455 277,604 500,604" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="388" y="585" transform="rotate(0 388 585)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">DB replication</text>
+<polyline points="796,226 796,604 576,604" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="796" y="566" transform="rotate(0 796 566)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">reads</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1884" height="404" viewBox="0 0 942 202" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="942" height="202" fill="white"/>
+<rect x="22" y="51" width="188" height="94" rx="13" fill="#306294" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="116" y="98" transform="rotate(0 116 98)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Producer</text>
+<rect x="732" y="51" width="188" height="94" rx="13" fill="#306294" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="826" y="98" transform="rotate(0 826 98)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Consumer</text>
+<g transform="translate(457 97) scale(1)" opacity="1">
+<path d="M-111 -33H93L112 0 93 33H-111Z" stroke="#306294" stroke-width="3" fill="#eaf3fd"/>
+<rect x="-102" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M-101 -16L-76 4L-51 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+<rect x="-35" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M-34 -16L-9 4L16 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+<rect x="32" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M33 -16L58 4L83 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+</g>
+<text x="457" y="163" transform="rotate(0 457 163)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">Message Queue</text>
+<polyline points="210,98 344,98" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="277" y="75" transform="rotate(0 277 75)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">publish</text>
+<polyline points="566,79 730,79" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="650" y="57" transform="rotate(0 650 57)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">consume</text>
+<polyline points="730,115 566,115" stroke="#306294" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a0)"/>
+<text x="650" y="138" transform="rotate(0 650 138)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">subscribe</text>
+</svg>

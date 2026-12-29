@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="1636" viewBox="0 0 798 818" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="798" height="818" fill="white"/>
+<g transform="translate(207 76) scale(1)" opacity="1">
+<path d="M-152 0V270C-152 343 152 343 152 270V0Z" stroke="#306294" stroke-width="2.4" fill="#f5f9fc"/>
+<ellipse cx="0" cy="0" rx="152" ry="55" fill="#eaf3fd" stroke="#306294" stroke-width="2.4"/>
+<text x="0" y="0" transform="rotate(0 0 0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Shard 0</text>
+<rect x="-109" y="70" width="218" height="219" rx="6" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="-109" y="70" width="218" height="40" rx="6" fill="#e4f5ef" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="90" transform="rotate(0 0 90)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Users</text>
+<path d="M-109 147H109 M0 110V289" stroke="#8caabd" stroke-width="1.5" fill="none"/>
+<text x="-54" y="129" transform="rotate(0 -54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">user_id</text>
+<text x="54" y="129" transform="rotate(0 54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+<text x="-54" y="164" transform="rotate(0 -54 164)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">0</text>
+<text x="-54" y="190" transform="rotate(0 -54 190)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">4</text>
+<text x="-54" y="216" transform="rotate(0 -54 216)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">8</text>
+<text x="-54" y="242" transform="rotate(0 -54 242)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">12</text>
+<text x="-54" y="268" transform="rotate(0 -54 268)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+</g>
+<g transform="translate(591 76) scale(1)" opacity="1">
+<path d="M-152 0V270C-152 343 152 343 152 270V0Z" stroke="#306294" stroke-width="2.4" fill="#f5f9fc"/>
+<ellipse cx="0" cy="0" rx="152" ry="55" fill="#eaf3fd" stroke="#306294" stroke-width="2.4"/>
+<text x="0" y="0" transform="rotate(0 0 0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Shard 1</text>
+<rect x="-109" y="70" width="218" height="219" rx="6" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="-109" y="70" width="218" height="40" rx="6" fill="#e4f5ef" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="90" transform="rotate(0 0 90)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Users</text>
+<path d="M-109 147H109 M0 110V289" stroke="#8caabd" stroke-width="1.5" fill="none"/>
+<text x="-54" y="129" transform="rotate(0 -54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">user_id</text>
+<text x="54" y="129" transform="rotate(0 54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+<text x="-54" y="164" transform="rotate(0 -54 164)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">1</text>
+<text x="-54" y="190" transform="rotate(0 -54 190)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">5</text>
+<text x="-54" y="216" transform="rotate(0 -54 216)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">9</text>
+<text x="-54" y="242" transform="rotate(0 -54 242)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">13</text>
+<text x="-54" y="268" transform="rotate(0 -54 268)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+</g>
+<g transform="translate(207 475) scale(1)" opacity="1">
+<path d="M-152 0V270C-152 343 152 343 152 270V0Z" stroke="#306294" stroke-width="2.4" fill="#f5f9fc"/>
+<ellipse cx="0" cy="0" rx="152" ry="55" fill="#eaf3fd" stroke="#306294" stroke-width="2.4"/>
+<text x="0" y="0" transform="rotate(0 0 0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Shard 2</text>
+<rect x="-109" y="70" width="218" height="219" rx="6" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="-109" y="70" width="218" height="40" rx="6" fill="#e4f5ef" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="90" transform="rotate(0 0 90)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Users</text>
+<path d="M-109 147H109 M0 110V289" stroke="#8caabd" stroke-width="1.5" fill="none"/>
+<text x="-54" y="129" transform="rotate(0 -54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">user_id</text>
+<text x="54" y="129" transform="rotate(0 54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+<text x="-54" y="164" transform="rotate(0 -54 164)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">2</text>
+<text x="-54" y="190" transform="rotate(0 -54 190)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">6</text>
+<text x="-54" y="216" transform="rotate(0 -54 216)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">10</text>
+<text x="-54" y="242" transform="rotate(0 -54 242)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">14</text>
+<text x="-54" y="268" transform="rotate(0 -54 268)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+</g>
+<g transform="translate(591 475) scale(1)" opacity="1">
+<path d="M-152 0V270C-152 343 152 343 152 270V0Z" stroke="#306294" stroke-width="2.4" fill="#f5f9fc"/>
+<ellipse cx="0" cy="0" rx="152" ry="55" fill="#eaf3fd" stroke="#306294" stroke-width="2.4"/>
+<text x="0" y="0" transform="rotate(0 0 0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Shard 3</text>
+<rect x="-109" y="70" width="218" height="219" rx="6" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="-109" y="70" width="218" height="40" rx="6" fill="#e4f5ef" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="90" transform="rotate(0 0 90)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Users</text>
+<path d="M-109 147H109 M0 110V289" stroke="#8caabd" stroke-width="1.5" fill="none"/>
+<text x="-54" y="129" transform="rotate(0 -54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">user_id</text>
+<text x="54" y="129" transform="rotate(0 54 129)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+<text x="-54" y="164" transform="rotate(0 -54 164)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">3</text>
+<text x="-54" y="190" transform="rotate(0 -54 190)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">7</text>
+<text x="-54" y="216" transform="rotate(0 -54 216)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">11</text>
+<text x="-54" y="242" transform="rotate(0 -54 242)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">15</text>
+<text x="-54" y="268" transform="rotate(0 -54 268)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">...</text>
+</g>
+</svg>

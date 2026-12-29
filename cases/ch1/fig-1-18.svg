@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1870" height="520" viewBox="0 0 935 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="935" height="260" fill="white"/>
+<g transform="translate(132 105) scale(1)" opacity="1">
+<rect x="-86" y="-80" width="172" height="160" rx="16" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(-21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(-43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(0 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="0" y="54" transform="rotate(0 0 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Producer</text>
+</g>
+<g transform="translate(797 105) scale(1)" opacity="1">
+<rect x="-86" y="-80" width="172" height="160" rx="16" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(-21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(-43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(0 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="0" y="54" transform="rotate(0 0 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Consumer</text>
+</g>
+<text x="132" y="222" transform="rotate(0 132 222)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Web servers</text>
+<text x="797" y="222" transform="rotate(0 797 222)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Photo processing workers</text>
+<polyline points="219,106 348,106" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="282" y="83" transform="rotate(0 282 83)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">publish</text>
+<polyline points="576,106 710,106" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="645" y="83" transform="rotate(0 645 83)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">consume</text>
+<g transform="translate(462 106) scale(1)" opacity="1">
+<path d="M-111 -33H93L112 0 93 33H-111Z" stroke="#306294" stroke-width="3" fill="#eaf3fd"/>
+<rect x="-102" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M-101 -16L-76 4L-51 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+<rect x="-35" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M-34 -16L-9 4L16 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+<rect x="32" y="-18" width="52" height="36" rx="4" fill="#ffffff" stroke="#306294" stroke-width="2.8" stroke-dasharray="none"/>
+<path d="M33 -16L58 4L83 -16" stroke="#306294" stroke-width="2.8" fill="none"/>
+</g>
+<text x="462" y="171" transform="rotate(0 462 171)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">queue for photo processing</text>
+</svg>

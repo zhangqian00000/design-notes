@@ -36,4 +36,4 @@ flowchart TD
 
 ---
 
-**关联阅读**　[模型调用限流](/design-notes/cases/limiter/)
+**关联阅读**　[缓存策略与淘汰机制](/design-notes/cases/ch1/#cache-considerations)

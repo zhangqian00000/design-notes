@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="870" viewBox="0 0 710 435" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="710" height="435" fill="white"/>
+<g transform="translate(98 53) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="98" y="99" transform="rotate(0 98 99)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User A</text>
+<polyline points="142,53 523,174" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<g transform="translate(98 196) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="98" y="242" transform="rotate(0 98 242)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User B</text>
+<polyline points="142,196 523,196" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<g transform="translate(98 339) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="98" y="385" transform="rotate(0 98 385)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User C</text>
+<polyline points="142,339 523,218" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="562" y="65" transform="rotate(0 562 65)" fill="#a24634" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Single Point of</text>
+<text x="562" y="92" transform="rotate(0 562 92)" fill="#a24634" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Failure</text>
+<g transform="translate(562 196) scale(1.38)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="562" y="274.96" transform="rotate(0 562 274.96)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500">Single Server</text>
+</svg>

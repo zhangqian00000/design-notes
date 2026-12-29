@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1812" viewBox="0 0 960 906" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="960" height="906" fill="white"/>
+<g transform="translate(412 98) scale(1)" opacity="1">
+<rect x="-198" y="-75" width="396" height="150" rx="19" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="-168" y="-53" transform="rotate(0 -168 -53)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">User</text>
+<g transform="translate(-86 -7) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="-86" y="39" transform="rotate(0 -86 39)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Web browser</text>
+<rect x="67" y="-39" width="38" height="62" rx="6" fill="#ffffff" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M80 -33H92M81 16H91" stroke="#183449" stroke-width="2.4" fill="none"/>
+<rect x="71" y="-26" width="30" height="36" rx="2" fill="#eaf3fd" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M77 -15H95 M77 -8H89" stroke="#306294" stroke-width="2.5" fill="none"/>
+<text x="86" y="39" transform="rotate(0 86 39)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Mobile app</text>
+</g>
+<g transform="translate(81 98) scale(1)" opacity="1">
+<ellipse cx="0" cy="0" rx="42" ry="42" fill="#f5f9fc" stroke="#306294" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="21" ry="42" fill="none" stroke="#306294" stroke-width="2.5"/>
+<path d="M-34 -24Q0 -14 34 -24 M-34 24Q0 14 34 24" stroke="#306294" stroke-width="2" fill="none"/>
+<rect x="-39" y="-14" width="78" height="28" rx="0" fill="#f5f9fc" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="0" transform="rotate(0 0 0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">DNS</text>
+</g>
+<g transform="translate(751 98) scale(1)" opacity="1">
+<path d="M-37 24C-67 24 -67 -16 -40 -16C-35 -44 -6 -46 7 -30C28 -48 54 -26 47 -7C69 -4 64 24 41 24Z" stroke="#2188a7" stroke-width="2.4" fill="#d8f4fc"/>
+<path d="M4 -28L-13 0H0L-6 18L17 -10H4L12 -28Z" stroke="#167595" stroke-width="1.4" fill="#167595"/>
+<text x="0" y="47" transform="rotate(0 0 47)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">CDN</text>
+</g>
+<polyline points="214,98 126,98" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="610,98 689,98" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="326,173 396,256" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="498,173 428,256" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="274" y="213" transform="rotate(0 274 213)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">www.mysite.com</text>
+<text x="550" y="213" transform="rotate(0 550 213)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">api.mysite.com</text>
+<g transform="translate(412 288) scale(1)" opacity="1">
+<rect x="-34" y="-30" width="68" height="60" rx="12" fill="#306294" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M0 -14V0M-19 15V-2H19V15 M-26 8L-19 15L-12 8 M12 8L19 15L26 8 M0 -2V17 M-6 10L0 17L6 10" stroke="#ffffff" stroke-width="2.8" fill="none"/>
+<ellipse cx="0" cy="-16" rx="4" ry="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<text x="49" y="0" transform="rotate(0 49 0)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600">Load balancer</text>
+</g>
+<polyline points="412,318 212,421" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="293" y="353" transform="rotate(-27 293 353)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">100% traffic</text>
+<rect x="30" y="423" width="364" height="458" rx="25" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(212 423) scale(1)" opacity="1">
+<text x="-125" y="40" transform="rotate(0 -125 40)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">DC1</text>
+<text x="-125" y="66" transform="rotate(0 -125 66)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">US-East</text>
+<g transform="translate(17 111) scale(1)" opacity="1">
+<rect x="-86" y="-80" width="172" height="160" rx="16" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(-21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(-43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(0 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="0" y="54" transform="rotate(0 0 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Web servers</text>
+</g>
+<polyline points="17,192 -86,265" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="17,192 86,265" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<rect x="-162" y="267" width="152" height="164" rx="15" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<g transform="translate(-110 320) scale(0.7)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+</g>
+<g transform="translate(-86 334) scale(0.7)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+</g>
+<g transform="translate(-62 348) scale(0.7)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+</g>
+<text x="-86" y="407" transform="rotate(0 -86 407)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">Databases</text>
+<rect x="10" y="267" width="152" height="164" rx="15" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<g transform="translate(64 313) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<g transform="translate(86 336) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<g transform="translate(108 359) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<text x="86" y="407" transform="rotate(0 86 407)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">Caches</text>
+</g>
+<polyline points="412,318 612,421" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="520" cy="374" rx="18" ry="18" fill="#c93e52" stroke="#ffffff" stroke-width="2"/>
+<path d="M513 367L527 381M513 381L527 367" stroke="#ffffff" stroke-width="3" fill="none"/>
+<rect x="430" y="423" width="364" height="458" rx="25" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(612 423) scale(1)" opacity="0.31">
+<text x="-125" y="40" transform="rotate(0 -125 40)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">DC2</text>
+<text x="-125" y="66" transform="rotate(0 -125 66)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">US-West</text>
+<g transform="translate(17 111) scale(1)" opacity="1">
+<rect x="-86" y="-80" width="172" height="160" rx="16" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 6"/>
+<g transform="translate(-21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(21 -35) scale(0.7)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(-43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(0 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(43 -5) scale(0.76)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="0" y="54" transform="rotate(0 0 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">Web servers</text>
+</g>
+<polyline points="17,192 -86,265" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="17,192 86,265" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<rect x="-162" y="267" width="152" height="164" rx="15" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<g transform="translate(-110 320) scale(0.7)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+</g>
+<g transform="translate(-86 334) scale(0.7)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+</g>
+<g transform="translate(-62 348) scale(0.7)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+</g>
+<text x="-86" y="407" transform="rotate(0 -86 407)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">Databases</text>
+<rect x="10" y="267" width="152" height="164" rx="15" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<g transform="translate(64 313) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<g transform="translate(86 336) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<g transform="translate(108 359) scale(0.69)" opacity="1">
+<rect x="-39" y="-36" width="78" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="0" y="-18" transform="rotate(0 0 -18)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CACHE</text>
+</g>
+<text x="86" y="407" transform="rotate(0 86 407)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">Caches</text>
+</g>
+<polyline points="229,615 853,701" stroke="#7954a0" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a2)"/>
+<polyline points="629,615 853,729" stroke="#7954a0" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a2)"/>
+<g transform="translate(893 725) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">{ }</text>
+</g>
+<text x="893" y="788" transform="rotate(0 893 788)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">NoSQL</text>
+</svg>

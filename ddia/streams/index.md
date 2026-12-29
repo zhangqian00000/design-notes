@@ -21,4 +21,4 @@
 
 ---
 
-**关联阅读**　[广告统计的窗口设计](/design-notes/cases/clicks/)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)
+**关联阅读**　[消息队列与异步处理](/design-notes/cases/ch1/#message-queue)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)

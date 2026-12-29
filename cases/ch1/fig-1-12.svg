@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1064" viewBox="0 0 930 532" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="930" height="532" fill="white"/>
+<g transform="translate(160 55) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="160" y="101" transform="rotate(0 160 101)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User A</text>
+<polyline points="160,125 160,248" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="180" y="186" transform="rotate(90 180 186)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">http request</text>
+<rect x="21" y="250" width="278" height="257" rx="18" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="160" y="280" transform="rotate(0 160 280)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Server 1</text>
+<path d="M21 308h278" stroke="#8caabd" stroke-width="1.5" fill="none"/>
+<g transform="translate(160 365) scale(0.93)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<ellipse cx="49" cy="435" rx="3" ry="3" fill="#137763" stroke="#137763" stroke-width="1"/>
+<text x="62" y="435" transform="rotate(0 62 435)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Session data for User A</text>
+<ellipse cx="49" cy="471" rx="3" ry="3" fill="#137763" stroke="#137763" stroke-width="1"/>
+<text x="62" y="471" transform="rotate(0 62 471)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Profile image for User A</text>
+<g transform="translate(465 55) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="465" y="101" transform="rotate(0 465 101)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User B</text>
+<polyline points="465,125 465,248" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="485" y="186" transform="rotate(90 485 186)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">http request</text>
+<rect x="326" y="250" width="278" height="257" rx="18" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="465" y="280" transform="rotate(0 465 280)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Server 2</text>
+<path d="M326 308h278" stroke="#8caabd" stroke-width="1.5" fill="none"/>
+<g transform="translate(465 365) scale(0.93)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<ellipse cx="354" cy="435" rx="3" ry="3" fill="#137763" stroke="#137763" stroke-width="1"/>
+<text x="367" y="435" transform="rotate(0 367 435)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Session data for User B</text>
+<ellipse cx="354" cy="471" rx="3" ry="3" fill="#137763" stroke="#137763" stroke-width="1"/>
+<text x="367" y="471" transform="rotate(0 367 471)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Profile image for User B</text>
+<g transform="translate(770 55) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="770" y="101" transform="rotate(0 770 101)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User C</text>
+<polyline points="770,125 770,248" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="790" y="186" transform="rotate(90 790 186)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">http request</text>
+<rect x="631" y="250" width="278" height="257" rx="18" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="770" y="280" transform="rotate(0 770 280)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Server 3</text>
+<path d="M631 308h278" stroke="#8caabd" stroke-width="1.5" fill="none"/>
+<g transform="translate(770 365) scale(0.93)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<ellipse cx="659" cy="435" rx="3" ry="3" fill="#137763" stroke="#137763" stroke-width="1"/>
+<text x="672" y="435" transform="rotate(0 672 435)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Session data for User C</text>
+<ellipse cx="659" cy="471" rx="3" ry="3" fill="#137763" stroke="#137763" stroke-width="1"/>
+<text x="672" y="471" transform="rotate(0 672 471)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Profile image for User C</text>
+</svg>

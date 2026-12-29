@@ -26,4 +26,4 @@ ON tickets (user_id, request_id);
 
 ---
 
-**关联阅读**　[广告点击去重](/design-notes/cases/clicks/)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)
+**关联阅读**　[消息队列中的生产者与消费者](/design-notes/cases/ch1/#message-queue)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="720" viewBox="0 0 798 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="798" height="360" fill="white"/>
+<rect x="28" y="29" width="164" height="72" rx="12" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="110" y="65" transform="rotate(0 110 65)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600">Client</text>
+<rect x="28" y="144" width="164" height="72" rx="12" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="110" y="180" transform="rotate(0 110 180)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600">Client</text>
+<rect x="604" y="144" width="164" height="72" rx="12" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="686" y="180" transform="rotate(0 686 180)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600">Origin</text>
+<polyline points="192,65 251,65 251,180" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" />
+<polyline points="192,180 603,180" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="457" y="180" transform="rotate(0 457 180)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">120ms</text>
+<polyline points="310,180 310,285 420,285" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="310" y="231" transform="rotate(0 310 231)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">30ms</text>
+<g transform="translate(482 285) scale(1)" opacity="1">
+<path d="M-37 24C-67 24 -67 -16 -40 -16C-35 -44 -6 -46 7 -30C28 -48 54 -26 47 -7C69 -4 64 24 41 24Z" stroke="#2188a7" stroke-width="2.4" fill="#d8f4fc"/>
+<path d="M4 -28L-13 0H0L-6 18L17 -10H4L12 -28Z" stroke="#167595" stroke-width="1.4" fill="#167595"/>
+<text x="0" y="47" transform="rotate(0 0 47)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">CDN</text>
+</g>
+</svg>

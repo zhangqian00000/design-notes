@@ -29,4 +29,4 @@ flowchart LR
 
 ---
 
-**关联阅读**　[网盘上传与状态机](/design-notes/cases/drive/)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)
+**关联阅读**　[主从复制与故障切换](/design-notes/cases/ch1/#replication)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)

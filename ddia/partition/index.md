@@ -26,4 +26,4 @@ key    = (ad_id, minute, bucket)
 
 ---
 
-**关联阅读**　[广告点击聚合](/design-notes/cases/clicks/)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)
+**关联阅读**　[分片键与热点键](/design-notes/cases/ch1/#sharding)　·　[DDIA 中文版阅读入口](https://ddia.vonng.com/part-i/)

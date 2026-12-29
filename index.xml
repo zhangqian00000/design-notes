@@ -24,24 +24,6 @@
         <description>&lt;p&gt;一条点击发生在 10:01:58，网络中断后于 10:03:04 抵达。按处理时间统计会记在 10:03，按事件时间则记在 10:01。两种口径回答不同的问题。&lt;/p&gt;&#xA;&lt;h2 id=&#34;时间窗口与水位线&#34;&gt;时间窗口与水位线&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;使用左闭右开的分钟窗口时，10:02:00 属于下一分钟。水位线表示处理系统对事件时间进度的估计。它帮助判断何时可以输出窗口结果，并不能保证更早的事件永远不会再来。&lt;/p&gt;</description>
       </item>
     <item>
-        <title>广告点击事件聚合</title>
-        <link>https://zhangqian00000.github.io/design-notes/cases/clicks/</link>
-        
-        
-        
-        <guid>https://zhangqian00000.github.io/design-notes/cases/clicks/</guid>
-        <description>&lt;p&gt;需求是按广告、分钟和地区统计有效点击。先定义业务事件 ID。网络重试必须复用原 ID，不能简单地把同一用户短时间内的所有点击都合并。&lt;/p&gt;&#xA;&lt;h2 id=&#34;从点击到报表&#34;&gt;从点击到报表&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; A[采集] --&amp;gt; B[持久队列]&#xA; B --&amp;gt; C[事件去重]&#xA; C --&amp;gt; D[窗口聚合]&#xA; D --&amp;gt; E[(分钟报表)]&#xA; B --&amp;gt; F[原始事件归档]&#xA; F --&amp;gt; G[离线核对]&#xA; G --&amp;gt; E&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;按事件 ID 去重后，再按广告和分钟重新分组。热点广告额外拆桶，以免挤满单个分区。&lt;/p&gt;</description>
-      </item>
-    <item>
-        <title>信息流与推拉模式</title>
-        <link>https://zhangqian00000.github.io/design-notes/cases/feed/</link>
-        
-        
-        
-        <guid>https://zhangqian00000.github.io/design-notes/cases/feed/</guid>
-        <description>&lt;p&gt;普通用户有 300 位粉丝，写扩散可以把读取变得简单。若发布者有一千万粉丝，每次发帖就可能产生千万次写入，队列延迟会影响其他用户。&lt;/p&gt;&#xA;&lt;h2 id=&#34;混合生成时间线&#34;&gt;混合生成时间线&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;普通账号发布时只向活跃粉丝投递帖子 ID。高粉账号保留自己的发件箱，读取时拉取并合并。排序可以先用时间和帖子 ID 构成稳定的游标。&lt;/p&gt;</description>
-      </item>
-    <item>
         <title>事务与幂等</title>
         <link>https://zhangqian00000.github.io/design-notes/ddia/transactions/</link>
         
@@ -49,15 +31,6 @@
         
         <guid>https://zhangqian00000.github.io/design-notes/ddia/transactions/</guid>
         <description>&lt;p&gt;服务已成功写入工单，但响应在网络中丢失。用户再次提交时，服务端无法从请求内容本身判断这是重试还是第二张内容相同的工单。&lt;/p&gt;&#xA;&lt;h2 id=&#34;给业务动作一个身份&#34;&gt;给业务动作一个身份&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;客户端在首次提交时生成 request_id，重试复用它。数据库添加联合唯一约束，防止两个并发请求同时通过“先查再写”的检查。&lt;/p&gt;</description>
-      </item>
-    <item>
-        <title>即时通信系统</title>
-        <link>https://zhangqian00000.github.io/design-notes/cases/chat/</link>
-        
-        
-        
-        <guid>https://zhangqian00000.github.io/design-notes/cases/chat/</guid>
-        <description>&lt;p&gt;客户端发出消息后需要知道三件不同的事。服务器已保存、对方设备已收到、对方已经阅读。三个确认状态要分别建模。&lt;/p&gt;&#xA;&lt;h2 id=&#34;发送与去重&#34;&gt;发送与去重&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;客户端生成 client_msg_id。写入服务根据发送者和该 ID 去重，在会话内分配递增序号。完成持久化后返回服务端消息编号。推送失败不应让已保存的消息丢失。&lt;/p&gt;</description>
       </item>
     <item>
         <title>分区与热点</title>
@@ -78,15 +51,6 @@
         <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Python、FastAPI、LangGraph。用户给出精确错误码时，先查版本对应的结构化记录。自然语言描述或多个含义冲突时，再走混合检索。&lt;/p&gt;</description>
       </item>
     <item>
-        <title>网盘与大文件上传</title>
-        <link>https://zhangqian00000.github.io/design-notes/cases/drive/</link>
-        
-        
-        
-        <guid>https://zhangqian00000.github.io/design-notes/cases/drive/</guid>
-        <description>&lt;p&gt;客户端先申请上传会话，按固定大小分块。服务端记录每个块的编号、长度和校验值。恢复时查询已完成清单，客户端只补缺失块。&lt;/p&gt;&#xA;&lt;h2 id=&#34;分开管理元数据与内容&#34;&gt;分开管理元数据与内容&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; C[客户端] --&amp;gt;|创建会话| A[文件服务]&#xA; A --&amp;gt; M[(元数据)]&#xA; C --&amp;gt;|上传分块| S[(对象存储)]&#xA; A --&amp;gt;|确认合并| S&#xA; A --&amp;gt; Q[索引任务]&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;1 GiB 文件每块 8 MiB，需要 128 块。每一块的网络重试按上传 ID 和块号识别，合并前校验完整清单及归属。&lt;/p&gt;</description>
-      </item>
-    <item>
         <title>复制与读写一致性</title>
         <link>https://zhangqian00000.github.io/design-notes/ddia/replication/</link>
         
@@ -103,15 +67,6 @@
         
         <guid>https://zhangqian00000.github.io/design-notes/projects/mewcode/</guid>
         <description>&lt;p&gt;&lt;strong&gt;设计复盘&lt;/strong&gt; · Python、ReAct、MCP。每轮都加入上百份完整工具描述会占用上下文。可以先展示精简索引，只在确认所需工具后加载详细参数。&lt;/p&gt;&#xA;&lt;h2 id=&#34;把工具选择和执行分开&#34;&gt;把工具选择和执行分开&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart LR&#xA; A[编程任务] --&amp;gt; B[工具索引]&#xA; B --&amp;gt; C[加载候选描述]&#xA; C --&amp;gt; D[校验调用参数]&#xA; D --&amp;gt; E[执行并记录结果]&#xA; E --&amp;gt; F[更新任务摘要]&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;精简描述至少保留名称、能力和限制。候选遗漏时允许扩大检索范围，记录额外轮次。工具返回的大段日志单独保存，摘要保留定位线索和关键错误。&lt;/p&gt;</description>
-      </item>
-    <item>
-        <title>限流器</title>
-        <link>https://zhangqian00000.github.io/design-notes/cases/limiter/</link>
-        
-        
-        
-        <guid>https://zhangqian00000.github.io/design-notes/cases/limiter/</guid>
-        <description>&lt;p&gt;一分钟允许 60 次调用和每秒严格一次的体验完全不同。用户可能连续追问几次，又有几十秒不操作，设计前先确认可接受的突发量。&lt;/p&gt;&#xA;&lt;h2 id=&#34;令牌桶怎么计算&#34;&gt;令牌桶怎么计算&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;设容量为 10，每秒补充 1 枚。空闲一分钟后也只能攒 10 枚。连续 12 次请求会有 10 次通过，余下两次需要等待。&lt;/p&gt;</description>
       </item>
     <item>
         <title>索引与存储引擎</title>
@@ -141,15 +96,6 @@
         <description>&lt;p&gt;一个客服接口的 100 次请求里，94 次耗时 100 ms，6 次耗时 5 s。平均耗时只有 394 ms，但按最近秩算法排序后，第 95 个请求已经落在 5 s 那一组。少数慢请求足以影响体验。&lt;/p&gt;</description>
       </item>
     <item>
-        <title>短链接系统</title>
-        <link>https://zhangqian00000.github.io/design-notes/cases/short-url/</link>
-        
-        
-        
-        <guid>https://zhangqian00000.github.io/design-notes/cases/short-url/</guid>
-        <description>&lt;p&gt;先约定两个动作。创建接口返回短码，访问短码时返回重定向。假设每天新建 100 万条，读写比为 100∶1，平均每秒约 12 次写入、1157 次读取。峰值还要根据实际流量单独估算。&lt;/p&gt;</description>
-      </item>
-    <item>
         <title>Paperless-ngx 与 OnCall</title>
         <link>https://zhangqian00000.github.io/design-notes/projects/oncall/</link>
         
@@ -175,6 +121,15 @@
         
         <guid>https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/</guid>
         <description>&lt;p&gt;&lt;a href=&#34;https://ddia.vonng.com/ch1/&#34;&gt;DDIA 第二版 · 第 1 章中文原文&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/#main-idea&#34;&gt;跳到章节主旨&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/#mixups&#34;&gt;直接看易混点&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;阅读说明&lt;/strong&gt;　下文按整理时的中文 Markdown 底稿定位，在线版可按同名小节查找。L1 是章标题，空行也计数，屏幕自动折行不计。每条后面的「核心、支撑、背景」是复习优先级。两幅原图按正文与图注归纳；【补充】只解释原文未展开的入门词。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 1 章 · 从零扩展到数百万用户</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch1/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch1/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users&#34;&gt;ByteByteGo · Scale From Zero To Millions Of Users&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;设计一个能服务数百万用户的系统并不容易。一路上，你得不断打磨设计，反复改进。本章先搭建一个只服务一位用户的系统，再一步步把它扩展到能服务数百万用户。读完这一章，你将掌握几种实用的技巧，帮助你应对系统设计面试题。&lt;/p&gt;</description>
       </item>
     
   </channel>

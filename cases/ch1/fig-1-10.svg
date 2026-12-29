@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="760" viewBox="0 0 1020 380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="1020" height="380" fill="white"/>
+<g transform="translate(75 62) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="75" y="108" transform="rotate(0 75 108)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User A</text>
+<g transform="translate(75 276) scale(1)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<text x="75" y="322" transform="rotate(0 75 322)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">User B</text>
+<g transform="translate(461 173) scale(1)" opacity="1">
+<path d="M-37 24C-67 24 -67 -16 -40 -16C-35 -44 -6 -46 7 -30C28 -48 54 -26 47 -7C69 -4 64 24 41 24Z" stroke="#2188a7" stroke-width="2.4" fill="#d8f4fc"/>
+<path d="M4 -28L-13 0H0L-6 18L17 -10H4L12 -28Z" stroke="#167595" stroke-width="1.4" fill="#167595"/>
+<text x="0" y="47" transform="rotate(0 0 47)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">CDN</text>
+</g>
+<g transform="translate(953 173) scale(1.12)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="953" y="241.04000000000002" transform="rotate(0 953 241.04000000000002)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500">Server</text>
+<polyline points="118,48 415,143" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="400,175 118,86" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="118,271 407,194" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="431,227 118,313" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="266" y="76" transform="rotate(17.7 266 76)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">1. get image.png</text>
+<text x="251" y="146" transform="rotate(17.5 251 146)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">4. return image.png</text>
+<text x="247" y="216" transform="rotate(-15 247 216)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">5. get image.png</text>
+<text x="271" y="292" transform="rotate(-15.3 271 292)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">6. return image.png</text>
+<polyline points="521,150 920,150" stroke="#306294" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a0)"/>
+<polyline points="920,199 523,199" stroke="#306294" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a0)"/>
+<text x="718" y="122" transform="rotate(0 718 122)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">2. if not in CDN, get image.png from server</text>
+<text x="718" y="226" transform="rotate(0 718 226)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">3. store image.png in CDN</text>
+</svg>
