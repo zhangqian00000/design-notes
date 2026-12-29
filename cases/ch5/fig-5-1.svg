@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="700" viewBox="0 0 798 350" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#ba4934" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a4" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#8caabd" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="798" height="350" fill="white"/>
+<title>服务器索引和物理服务器的映射</title>
+<text x="400" y="33" transform="rotate(0 400 33)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700">serverIndex = hash % 4</text>
+<text x="74" y="92" transform="rotate(0 74 92)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">索引</text>
+<text x="74" y="164" transform="rotate(0 74 164)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">服务器</text>
+<text x="74" y="239" transform="rotate(0 74 239)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">键</text>
+<text x="215" y="92" transform="rotate(0 215 92)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">0</text>
+<rect x="151" y="130" width="128" height="66" rx="12" fill="#ffffff" stroke="#7954a0" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="215" y="163" transform="rotate(0 215 163)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">server 0</text>
+<text x="215" y="240" transform="rotate(0 215 240)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key1</text>
+<text x="215" y="285" transform="rotate(0 215 285)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key3</text>
+<text x="371" y="92" transform="rotate(0 371 92)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">1</text>
+<rect x="307" y="130" width="128" height="66" rx="12" fill="#ffffff" stroke="#19638f" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="371" y="163" transform="rotate(0 371 163)" fill="#19638f" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">server 1</text>
+<text x="371" y="240" transform="rotate(0 371 240)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key0</text>
+<text x="371" y="285" transform="rotate(0 371 285)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key4</text>
+<text x="527" y="92" transform="rotate(0 527 92)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">2</text>
+<rect x="463" y="130" width="128" height="66" rx="12" fill="#ffffff" stroke="#9f437b" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="527" y="163" transform="rotate(0 527 163)" fill="#9f437b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">server 2</text>
+<text x="527" y="240" transform="rotate(0 527 240)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key2</text>
+<text x="527" y="285" transform="rotate(0 527 285)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key6</text>
+<text x="683" y="92" transform="rotate(0 683 92)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">3</text>
+<rect x="619" y="130" width="128" height="66" rx="12" fill="#ffffff" stroke="#97601b" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="683" y="163" transform="rotate(0 683 163)" fill="#97601b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">server 3</text>
+<text x="683" y="240" transform="rotate(0 683 240)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key5</text>
+<text x="683" y="285" transform="rotate(0 683 285)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="500">key7</text>
+</svg>

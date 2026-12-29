@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="612" viewBox="0 0 830 306" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="830" height="306" fill="white"/>
+<title>漏桶用有限队列控制请求的流出速率</title>
+<rect x="24" y="60" width="88" height="102" rx="9" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="4 4"/>
+<rect x="36" y="74" width="27" height="17" rx="3" fill="#306294" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="73" y="74" width="27" height="17" rx="3" fill="#306294" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="36" y="102" width="27" height="17" rx="3" fill="#306294" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="73" y="102" width="27" height="17" rx="3" fill="#306294" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="36" y="130" width="27" height="17" rx="3" fill="#306294" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="68" y="189" transform="rotate(0 68 189)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">请求</text>
+<polyline points="115,111 166,111" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<path d="M169 111l95 -62l95 62l-95 62Z" stroke="#306294" stroke-width="2" fill="#eaf3fd"/>
+<text x="264" y="111" transform="rotate(0 264 111)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">队列满了吗？</text>
+<polyline points="362,111 421,111" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="391" y="87" transform="rotate(0 391 87)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">否</text>
+<rect x="426" y="81" width="25" height="60" rx="1" fill="#ffffff" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="451" y="81" width="25" height="60" rx="1" fill="#ffffff" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="476" y="81" width="25" height="60" rx="1" fill="#ffffff" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="501" y="81" width="25" height="60" rx="1" fill="#9ac2ed" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="526" y="81" width="25" height="60" rx="1" fill="#9ac2ed" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="551" y="81" width="25" height="60" rx="1" fill="#9ac2ed" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="501" y="166" transform="rotate(0 501 166)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">先进先出队列</text>
+<polyline points="582,111 706,111" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="644" y="56" transform="rotate(0 644 56)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">按固定速率处理</text>
+<rect x="715" y="74" width="88" height="74" rx="9" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="4 4"/>
+<rect x="727" y="88" width="27" height="17" rx="3" fill="#137763" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="764" y="88" width="27" height="17" rx="3" fill="#137763" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="727" y="116" width="27" height="17" rx="3" fill="#137763" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="759" y="178" transform="rotate(0 759 178)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">放行</text>
+<polyline points="264,176 264,208" stroke="#bd4835" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a3)"/>
+<text x="237" y="193" transform="rotate(0 237 193)" fill="#bd4835" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">是</text>
+<text x="264" y="226" transform="rotate(0 264 226)" fill="#bd4835" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">丢弃请求</text>
+<rect x="220" y="248" width="88" height="46" rx="9" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="4 4"/>
+<rect x="232" y="262" width="27" height="17" rx="3" fill="#bd4835" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="269" y="262" width="27" height="17" rx="3" fill="#bd4835" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+</svg>

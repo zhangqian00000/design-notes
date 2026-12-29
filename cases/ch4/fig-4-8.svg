@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1544" height="812" viewBox="0 0 772 406" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="772" height="406" fill="white"/>
+<title>五个固定窗口每秒各有三个名额</title>
+<polyline points="82,340 82,24" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="82,340 739,340" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="47" y="183" transform="rotate(-90 47 183)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">请求数</text>
+<text x="703" y="374" transform="rotate(0 703 374)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">时间</text>
+<text x="65" y="305" transform="rotate(0 65 305)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">1</text>
+<text x="65" y="263" transform="rotate(0 65 263)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">2</text>
+<text x="65" y="221" transform="rotate(0 65 221)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">3</text>
+<text x="65" y="179" transform="rotate(0 65 179)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">4</text>
+<text x="65" y="137" transform="rotate(0 65 137)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">5</text>
+<text x="65" y="95" transform="rotate(0 65 95)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">6</text>
+<rect x="117.0" y="290.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="117.0" y="248.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="117.0" y="206.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="145" y="367" transform="rotate(0 145 367)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">1:00:00</text>
+<rect x="233.0" y="290.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="233.0" y="248.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="233.0" y="206.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="233.0" y="164.5" width="56" height="29" rx="4" fill="#fff0e9" stroke="#bd4835" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M256 174l10 10M266 174l-10 10" stroke="#bd4835" stroke-width="2" fill="none"/>
+<rect x="233.0" y="122.5" width="56" height="29" rx="4" fill="#fff0e9" stroke="#bd4835" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M256 132l10 10M266 132l-10 10" stroke="#bd4835" stroke-width="2" fill="none"/>
+<rect x="233.0" y="80.5" width="56" height="29" rx="4" fill="#fff0e9" stroke="#bd4835" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M256 90l10 10M266 90l-10 10" stroke="#bd4835" stroke-width="2" fill="none"/>
+<text x="261" y="367" transform="rotate(0 261 367)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">1:00:01</text>
+<rect x="349.0" y="290.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="349.0" y="248.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="349.0" y="206.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="349.0" y="164.5" width="56" height="29" rx="4" fill="#fff0e9" stroke="#bd4835" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M372 174l10 10M382 174l-10 10" stroke="#bd4835" stroke-width="2" fill="none"/>
+<text x="377" y="367" transform="rotate(0 377 367)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">1:00:02</text>
+<rect x="465.0" y="290.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="465.0" y="248.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="493" y="367" transform="rotate(0 493 367)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">1:00:03</text>
+<rect x="581.0" y="290.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="581.0" y="248.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="581.0" y="206.5" width="56" height="29" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="581.0" y="164.5" width="56" height="29" rx="4" fill="#fff0e9" stroke="#bd4835" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M604 174l10 10M614 174l-10 10" stroke="#bd4835" stroke-width="2" fill="none"/>
+<rect x="581.0" y="122.5" width="56" height="29" rx="4" fill="#fff0e9" stroke="#bd4835" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M604 132l10 10M614 132l-10 10" stroke="#bd4835" stroke-width="2" fill="none"/>
+<text x="609" y="367" transform="rotate(0 609 367)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">1:00:04</text>
+<polyline points="84,200 692,200" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="462.0" y="27.0" width="44" height="24" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="522" y="39" transform="rotate(0 522 39)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">放行</text>
+<rect x="462.0" y="68.0" width="44" height="24" rx="4" fill="#fff0e9" stroke="#bd4835" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M479 75l10 10M489 75l-10 10" stroke="#bd4835" stroke-width="2" fill="none"/>
+<text x="522" y="80" transform="rotate(0 522 80)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">被限流</text>
+</svg>

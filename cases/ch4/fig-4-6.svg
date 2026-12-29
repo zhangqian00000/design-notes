@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1004" viewBox="0 0 820 502" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="820" height="502" fill="white"/>
+<title>四个时刻的令牌余额</title>
+<rect x="16" y="13" width="383" height="230" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="43" cy="39" rx="12" ry="12" fill="#306294" stroke="#306294" stroke-width="1"/>
+<text x="43" y="39" transform="rotate(0 43 39)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700">1</text>
+<text x="206" y="42" transform="rotate(0 206 42)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">1:00:00</text>
+<rect x="169" y="63" width="74" height="108" rx="12" fill="#ffffff" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="206" cy="157" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="206" cy="154" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M201 154h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="206" cy="133" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="206" cy="130" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M201 130h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="206" cy="109" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="206" cy="106" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M201 106h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="206" cy="85" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="206" cy="82" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M201 82h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<polyline points="60,117.0 164,117.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="248,117.0 353,117.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="206" y="194" transform="rotate(0 206 194)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">放行 1 次请求</text>
+<text x="206" y="222" transform="rotate(0 206 222)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">消耗 1 个，剩余 3 个</text>
+<rect x="421" y="13" width="383" height="230" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="448" cy="39" rx="12" ry="12" fill="#306294" stroke="#306294" stroke-width="1"/>
+<text x="448" y="39" transform="rotate(0 448 39)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700">2</text>
+<text x="611" y="42" transform="rotate(0 611 42)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">1:00:05</text>
+<rect x="574" y="63" width="74" height="108" rx="12" fill="#ffffff" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="611" cy="157" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="611" cy="154" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M606 154h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="611" cy="133" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="611" cy="130" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M606 130h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="611" cy="109" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="611" cy="106" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M606 106h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<polyline points="465,87.0 569,87.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="653,87.0 758,87.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<polyline points="465,117.0 569,117.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="653,117.0 758,117.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<polyline points="465,147.0 569,147.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="653,147.0 758,147.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="611" y="194" transform="rotate(0 611 194)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">放行 3 次请求</text>
+<text x="611" y="222" transform="rotate(0 611 222)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">消耗 3 个，剩余 0 个</text>
+<rect x="16" y="257" width="383" height="230" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="43" cy="283" rx="12" ry="12" fill="#306294" stroke="#306294" stroke-width="1"/>
+<text x="43" y="283" transform="rotate(0 43 283)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700">3</text>
+<text x="206" y="286" transform="rotate(0 206 286)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">1:00:20</text>
+<rect x="169" y="307" width="74" height="108" rx="12" fill="#ffffff" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="60,361.0 164,361.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="281" y="361.0" transform="rotate(0 281 361.0)" fill="#bd4835" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="35" font-weight="700">×</text>
+<text x="206" y="361" transform="rotate(0 206 361)" fill="#bd4835" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="500">0</text>
+<text x="206" y="438" transform="rotate(0 206 438)" fill="#bd4835" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">拒绝 1 次请求</text>
+<text x="206" y="466" transform="rotate(0 206 466)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">桶已空，没有可用令牌</text>
+<rect x="421" y="257" width="383" height="230" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="448" cy="283" rx="12" ry="12" fill="#306294" stroke="#306294" stroke-width="1"/>
+<text x="448" y="283" transform="rotate(0 448 283)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700">4</text>
+<text x="611" y="286" transform="rotate(0 611 286)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">1:01:00</text>
+<rect x="574" y="307" width="74" height="108" rx="12" fill="#ffffff" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="611" cy="401" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="611" cy="398" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M606 398h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="611" cy="377" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="611" cy="374" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M606 374h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="611" cy="353" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="611" cy="350" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M606 350h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="611" cy="329" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="611" cy="326" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M606 326h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<text x="611" y="438" transform="rotate(0 611 438)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">到达补充时间</text>
+<text x="611" y="466" transform="rotate(0 611 466)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">补充 4 个，桶已满</text>
+</svg>

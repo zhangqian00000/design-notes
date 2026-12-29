@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="752" viewBox="0 0 650 376" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="650" height="376" fill="white"/>
+<title>令牌桶的补充与溢出</title>
+<g transform="translate(231 265) scale(1)" opacity="1">
+<path d="M-80 -60L-62 62Q0 90 62 62L80 -60" stroke="#137763" stroke-width="4" fill="#e4f5ef"/>
+<ellipse cx="0" cy="-60" rx="80" ry="16" fill="#ffffff" stroke="#137763" stroke-width="4"/>
+<path d="M12 -19Q118 55 76 -16" stroke="#137763" stroke-width="3" fill="none"/>
+<ellipse cx="12" cy="-19" rx="4" ry="4" fill="#137763" stroke="#137763" stroke-width="2"/>
+<ellipse cx="-13" cy="50" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="-13" cy="47" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M-18 47h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="-13" cy="23" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="-13" cy="20" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M-18 20h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="-13" cy="-4" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="-13" cy="-7" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M-18 -7h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="-13" cy="-31" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="-13" cy="-34" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M-18 -34h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+</g>
+<ellipse cx="218" cy="36" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="218" cy="33" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M213 33h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<ellipse cx="218" cy="72" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="218" cy="69" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M213 69h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+<polyline points="218,98 218,176" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="255" y="47" transform="rotate(0 255 47)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="600">每秒补充 2 个令牌</text>
+<text x="99" y="263" transform="rotate(0 99 263)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">容量 4</text>
+<polyline points="319,206 513,206 513,274" stroke="#bd4835" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a3)"/>
+<text x="421" y="183" transform="rotate(0 421 183)" fill="#bd4835" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="500">满桶后溢出</text>
+<ellipse cx="513" cy="301" rx="17" ry="11" fill="#ffd77d" stroke="#ac6718" stroke-width="2"/>
+<ellipse cx="513" cy="298" rx="17" ry="10" fill="#ffe9a8" stroke="#ac6718" stroke-width="1.6"/>
+<path d="M508 298h10" stroke="#ac6718" stroke-width="2" fill="none"/>
+</svg>

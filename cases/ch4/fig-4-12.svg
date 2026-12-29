@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1670" height="694" viewBox="0 0 835 347" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="835" height="347" fill="white"/>
+<title>限流中间件通过 Redis 读写计数器</title>
+<rect x="26" y="37" width="176" height="116" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<g transform="translate(85 84) scale(0.85)" opacity="1">
+<rect x="-32" y="-23" width="64" height="43" rx="4" fill="#eaf3fd" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-39 22H39L33 27H-33Z" stroke="#183449" stroke-width="2" fill="#183449"/>
+<path d="M-9 23H9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M-20 -9L-11 -9 M-20 -1L9 -1 M-20 7L2 7" stroke="#306294" stroke-width="2.6" fill="none"/>
+</g>
+<rect x="134" y="56" width="32" height="55" rx="6" fill="#ffffff" stroke="#183449" stroke-width="2.4" stroke-dasharray="none"/>
+<path d="M144 62h12 M145 105h10" stroke="#183449" stroke-width="2" fill="none"/>
+<text x="114" y="131" transform="rotate(0 114 131)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端</text>
+<path d="M318 95l27 -50h132l27 50l-27 50h-132Z" stroke="#306294" stroke-width="2" fill="#eaf3fd"/>
+<text x="411" y="82" transform="rotate(0 411 82)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="700">限流</text>
+<text x="411" y="110" transform="rotate(0 411 110)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">中间件</text>
+<rect x="635" y="32" width="170" height="126" rx="13" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="6 5"/>
+<g transform="translate(699 65) scale(0.54)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(741 65) scale(0.54)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(682 85) scale(0.6)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(720 85) scale(0.6)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(758 85) scale(0.6)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="720" y="134" transform="rotate(0 720 134)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">API 服务器</text>
+<polyline points="206,95 315,95" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="507,95 632,95" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<path d="M718 247l48 16v9l-48 16l-48 -16v-9Z" stroke="#ffffff" stroke-width="2" fill="#bd4835"/>
+<path d="M671 264l47 16l47 -16" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<path d="M718 229l48 16v9l-48 16l-48 -16v-9Z" stroke="#ffffff" stroke-width="2" fill="#bd4835"/>
+<path d="M671 246l47 16l47 -16" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<path d="M718 211l48 16v9l-48 16l-48 -16v-9Z" stroke="#ffffff" stroke-width="2" fill="#bd4835"/>
+<path d="M671 228l47 16l47 -16" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="718" y="306" transform="rotate(0 718 306)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">Redis</text>
+<polyline points="493,124 662,233" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="525" y="217" transform="rotate(0 525 217)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">读写计数器</text>
+</svg>

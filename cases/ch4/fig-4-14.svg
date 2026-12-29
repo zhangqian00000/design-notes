@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1556" height="828" viewBox="0 0 778 414" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="778" height="414" fill="white"/>
+<title>两次读取同一个旧值会漏记一次请求</title>
+<text x="389" y="30" transform="rotate(0 389 30)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700">计数器初值为 3</text>
+<text x="194" y="73" transform="rotate(0 194 73)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">请求 1</text>
+<polyline points="194,140 194,217" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="65.5" y="89.0" width="257" height="48" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="194" y="113" transform="rotate(0 194 113)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="650">read_counter  →  3</text>
+<rect x="36.5" y="221.0" width="315" height="48" rx="10" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="194" y="245" transform="rotate(0 194 245)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="650">check_and_increment  →  4</text>
+<text x="581" y="73" transform="rotate(0 581 73)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">请求 2</text>
+<polyline points="581,206 581,283" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="452.5" y="155.0" width="257" height="48" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="581" y="179" transform="rotate(0 581 179)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="650">read_counter  →  3</text>
+<rect x="423.5" y="287.0" width="315" height="48" rx="10" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="581" y="311" transform="rotate(0 581 311)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="650">check_and_increment  →  4</text>
+<polyline points="35,81 35,348" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="none" />
+<text x="17" y="207" transform="rotate(-90 17 207)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">时间</text>
+<text x="389" y="380" transform="rotate(0 389 380)" fill="#bd4835" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">两次都写入 4，正确结果应为 5</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1116" viewBox="0 0 830 558" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#ba4934" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a4" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#8caabd" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="830" height="558" fill="white"/>
+<title>两台物理服务器各有三个虚拟节点</title>
+<ellipse cx="300" cy="279" rx="191" ry="191" fill="#ffffff" stroke="#8da7b7" stroke-width="4"/>
+<path d="M185.05 126.46 A191 191 0 0 1 414.95 126.46" stroke="#19638f" stroke-width="6"/>
+<path d="M140.41 107.86 A234 234 0 0 1 459.59 107.86" stroke="#19638f" stroke-width="2"/>
+<text x="300.0" y="45.0" transform="rotate(0 300.0 45.0)" fill="#19638f" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">s1</text>
+<ellipse cx="435.06" cy="143.94" rx="26" ry="26" fill="#19638f" stroke="#ffffff" stroke-width="2.2"/>
+<text x="435.06" y="143.94" transform="rotate(0 435.06 143.94)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650">s1_0</text>
+<path d="M452.54 164.05 A191 191 0 0 1 477.09 207.45" stroke="#7954a0" stroke-width="6"/>
+<path d="M471.14 119.41 A234 234 0 0 1 524.94 214.5" stroke="#7954a0" stroke-width="2"/>
+<text x="503.66" y="163.77" transform="rotate(0 503.66 163.77)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">s0</text>
+<ellipse cx="485.33" cy="232.79" rx="26" ry="26" fill="#7954a0" stroke="#ffffff" stroke-width="2.2"/>
+<text x="485.33" y="232.79" transform="rotate(0 485.33 232.79)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650">s0_0</text>
+<path d="M489.95 259.04 A191 191 0 0 1 452.54 393.95" stroke="#19638f" stroke-width="6"/>
+<path d="M528.89 230.35 A234 234 0 0 1 471.14 438.59" stroke="#19638f" stroke-width="2"/>
+<text x="525.49" y="341.53" transform="rotate(0 525.49 341.53)" fill="#19638f" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">s1</text>
+<ellipse cx="435.06" cy="414.06" rx="26" ry="26" fill="#19638f" stroke="#ffffff" stroke-width="2.2"/>
+<text x="435.06" y="414.06" transform="rotate(0 435.06 414.06)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650">s1_1</text>
+<path d="M414.95 431.54 A191 191 0 0 1 365.33 458.48" stroke="#7954a0" stroke-width="6"/>
+<path d="M459.59 450.14 A234 234 0 0 1 356.61 506.05" stroke="#7954a0" stroke-width="2"/>
+<text x="411.66" y="484.64" transform="rotate(0 411.66 484.64)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">s0</text>
+<ellipse cx="339.71" cy="465.83" rx="26" ry="26" fill="#7954a0" stroke="#ffffff" stroke-width="2.2"/>
+<text x="339.71" y="465.83" transform="rotate(0 339.71 465.83)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650">s0_1</text>
+<path d="M313.32 469.53 A191 191 0 0 1 185.05 431.54" stroke="#19638f" stroke-width="6"/>
+<path d="M340.63 509.45 A234 234 0 0 1 140.41 450.14" stroke="#19638f" stroke-width="2"/>
+<text x="233.54" y="503.36" transform="rotate(0 233.54 503.36)" fill="#19638f" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">s1</text>
+<ellipse cx="164.94" cy="414.06" rx="26" ry="26" fill="#19638f" stroke="#ffffff" stroke-width="2.2"/>
+<text x="164.94" y="414.06" transform="rotate(0 164.94 414.06)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650">s1_2</text>
+<path d="M147.46 393.95 A191 191 0 0 1 147.46 164.05" stroke="#7954a0" stroke-width="6"/>
+<path d="M128.86 438.59 A234 234 0 0 1 128.86 119.41" stroke="#7954a0" stroke-width="2"/>
+<text x="66.0" y="279.0" transform="rotate(0 66.0 279.0)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">s0</text>
+<ellipse cx="164.94" cy="143.94" rx="26" ry="26" fill="#7954a0" stroke="#ffffff" stroke-width="2.2"/>
+<text x="164.94" y="143.94" transform="rotate(0 164.94 143.94)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="650">s0_2</text>
+<text x="582" y="84" transform="rotate(0 582 84)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="700">虚拟节点</text>
+<path d="M582 116h206" stroke="#8caabd" stroke-width="1.3" fill="none"/>
+<text x="582" y="157" transform="rotate(0 582 157)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">每台服务器占 3 个点</text>
+<text x="582" y="209" transform="rotate(0 582 209)" fill="#7954a0" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">s0  ·  服务器 0</text>
+<text x="582" y="261" transform="rotate(0 582 261)" fill="#19638f" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">s1  ·  服务器 1</text>
+<text x="582" y="313" transform="rotate(0 582 313)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">顺时针找到下一个点</text>
+<text x="582" y="365" transform="rotate(0 582 365)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">它负责这段弧</text>
+</svg>

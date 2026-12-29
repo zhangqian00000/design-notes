@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="736" viewBox="0 0 830 368" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="830" height="368" fill="white"/>
+<title>跨整分钟的一分钟内有十次请求通过</title>
+<rect x="222" y="69" width="384" height="215" rx="8" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="7 5"/>
+<polyline points="225,45 603,45" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="414" y="45" transform="rotate(0 414 45)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">60 秒内放行 10 次</text>
+<polyline points="26,265 807,265" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="242.0" y="227.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="242.0" y="183.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="242.0" y="139.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="333.0" y="227.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="333.0" y="183.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="437.0" y="227.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="532.0" y="227.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="532.0" y="183.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="532.0" y="139.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="532.0" y="95.0" width="54" height="30" rx="4" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M30 253v24" stroke="#183449" stroke-width="2" fill="none"/>
+<text x="60" y="307" transform="rotate(0 60 307)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2:00:00</text>
+<path d="M222 253v24" stroke="#183449" stroke-width="2" fill="none"/>
+<text x="222" y="336" transform="rotate(0 222 336)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2:00:30</text>
+<path d="M414 253v24" stroke="#183449" stroke-width="2" fill="none"/>
+<text x="414" y="307" transform="rotate(0 414 307)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2:01:00</text>
+<path d="M606 253v24" stroke="#183449" stroke-width="2" fill="none"/>
+<text x="606" y="336" transform="rotate(0 606 336)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2:01:30</text>
+<path d="M798 253v24" stroke="#183449" stroke-width="2" fill="none"/>
+<text x="769" y="307" transform="rotate(0 769 307)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2:02:00</text>
+<polyline points="414,71 414,261" stroke="#183449" stroke-width="1.6" stroke-dasharray="none" />
+</svg>

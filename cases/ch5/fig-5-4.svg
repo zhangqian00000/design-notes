@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1224" height="1060" viewBox="0 0 612 530" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#ba4934" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a4" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#8caabd" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="612" height="530" fill="white"/>
+<title>将首尾相邻的两个端点接成环</title>
+<ellipse cx="306" cy="294" rx="204" ry="204" fill="#ffffff" stroke="#306294" stroke-width="4"/>
+<path d="M306 68v45" stroke="#183449" stroke-width="3" fill="none"/>
+<text x="234" y="30" transform="rotate(0 234 30)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="600">xₙ</text>
+<polyline points="234,48 296,80" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="378" y="30" transform="rotate(0 378 30)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="600">x₀</text>
+<polyline points="378,48 316,80" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+</svg>

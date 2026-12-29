@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="884" viewBox="0 0 716 442" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="716" height="442" fill="white"/>
+<title>流量就近送到边缘服务器</title>
+<rect x="10" y="10" width="696" height="422" rx="16" fill="#f1f8fd" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M43 40L93 44 108 31 182 32 156 62 155 116 125 141 88 148 47 163 22 150 38 114Z" stroke="#aacbdf" stroke-width="1" fill="#b3d2e6"/>
+<path d="M224 28L305 28 331 65 321 88 376 119 365 149 337 158 352 176 305 198 266 195 221 199 167 224 192 179 226 179 194 155 173 158 202 128 194 95 226 78 236 60Z" stroke="#aacbdf" stroke-width="1" fill="#b3d2e6"/>
+<path d="M257 243L292 253 327 238 321 218 373 204 391 183 400 160 439 157 470 119 478 83 531 64 564 73 589 35 634 32 675 59 691 44 693 416 293 416 298 369 257 341 203 308 176 305 161 279 209 266 248 275Z" stroke="#aacbdf" stroke-width="1" fill="#b3d2e6"/>
+<ellipse cx="128" cy="82" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="263" cy="84" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="309" cy="166" rx="11" ry="11" fill="#137763" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="471" cy="130" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="465" cy="185" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="533" cy="169" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="595" cy="221" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="407" cy="265" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="598" cy="330" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="675" cy="301" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="610" cy="394" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="608" cy="66" rx="11" ry="11" fill="#7954a0" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="235" cy="192" rx="8" ry="8" fill="#183449" stroke="#ffffff" stroke-width="3"/>
+<polyline points="246,188 294,171" stroke="#137763" stroke-width="3" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="209" y="235" transform="rotate(0 209 235)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="650" stroke="white" stroke-width="7" paint-order="stroke">用户</text>
+<text x="347" y="137" transform="rotate(0 347 137)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="650" stroke="white" stroke-width="7" paint-order="stroke">最近的边缘节点</text>
+<rect x="27" y="362" width="202" height="50" rx="8" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="52" cy="387" rx="9" ry="9" fill="#7954a0" stroke="none" stroke-width="2"/>
+<text x="136" y="387" transform="rotate(0 136 387)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">边缘服务器</text>
+</svg>

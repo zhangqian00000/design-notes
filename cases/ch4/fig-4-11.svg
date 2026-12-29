@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="884" viewBox="0 0 800 442" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="800" height="442" fill="white"/>
+<title>滚动一分钟与前后两个固定窗口的重叠比例</title>
+<rect x="186" y="79" width="310" height="264" rx="0" fill="#e4f5ef" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="341" y="46" transform="rotate(0 341 46)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">滚动的 1 分钟</text>
+<text x="642" y="36" transform="rotate(0 642 36)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">图中限额 5 次 / 分钟</text>
+<polyline points="496,49 496,78" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="513" y="65" transform="rotate(0 513 65)" fill="#137763" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">当前时刻</text>
+<polyline points="188,112 401,112" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)" marker-start="url(#a1)"/>
+<text x="294.5" y="112" transform="rotate(0 294.5 112)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">70%</text>
+<polyline points="405,112 494,112" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)" marker-start="url(#a1)"/>
+<text x="449.5" y="112" transform="rotate(0 449.5 112)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">30%</text>
+<rect x="93" y="148" width="310" height="195" rx="0" fill="none" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="248" y="369" transform="rotate(0 248 369)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">上一分钟</text>
+<rect x="403" y="148" width="310" height="195" rx="0" fill="none" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="558" y="369" transform="rotate(0 558 369)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">当前分钟</text>
+<rect x="200" y="293" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="266" y="293" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="266" y="248" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="331" y="293" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="331" y="248" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="426" y="293" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="426" y="248" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="426" y="203" width="46" height="31" rx="4" fill="#86b3e4" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="496,85 496,340" stroke="#137763" stroke-width="1.5" stroke-dasharray="7 6" />
+<polyline points="65,395 65,45" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="65,395 752,395" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="32" y="222" transform="rotate(-90 32 222)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">请求数</text>
+<text x="707" y="416" transform="rotate(0 707 416)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">时间</text>
+</svg>

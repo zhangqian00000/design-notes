@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1116" viewBox="0 0 830 558" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#ba4934" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a4" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#8caabd" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="830" height="558" fill="white"/>
+<title>哈希环上的服务器、键和分区</title>
+<ellipse cx="300" cy="279" rx="191" ry="191" fill="#ffffff" stroke="#8da7b7" stroke-width="4"/>
+<path d="M511.13 347.6 A222 222 0 0 1 143.02 435.98" stroke="#137763" stroke-width="3.8" marker-end="url(#a1)"/>
+<text x="582" y="84" transform="rotate(0 582 84)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="700">移除服务器 s1</text>
+<path d="M582 116h206" stroke="#8caabd" stroke-width="1.3" fill="none"/>
+<text x="582" y="157" transform="rotate(0 582 157)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">原来 k1 归 s1</text>
+<text x="582" y="209" transform="rotate(0 582 209)" fill="#137763" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">现在 k1 归 s2</text>
+<text x="582" y="261" transform="rotate(0 582 261)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">k0、k2、k3 不变</text>
+<ellipse cx="435.06" cy="143.94" rx="20" ry="20" fill="#7954a0" stroke="#ffffff" stroke-width="2.2"/>
+<text x="435.06" y="143.94" transform="rotate(0 435.06 143.94)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="650">s0</text>
+<ellipse cx="435.06" cy="414.06" rx="20" ry="20" fill="#f5f9fc" stroke="#8caabd" stroke-width="2"/>
+<path d="M421.06 428.06l28 -28" stroke="#ba4934" stroke-width="2.8" fill="none"/>
+<text x="402.53" y="381.53" transform="rotate(0 402.53 381.53)" fill="#ba4934" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600">s1 下线</text>
+<ellipse cx="164.94" cy="414.06" rx="20" ry="20" fill="#9f437b" stroke="#ffffff" stroke-width="2.2"/>
+<text x="164.94" y="414.06" transform="rotate(0 164.94 414.06)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="650">s2</text>
+<ellipse cx="164.94" cy="143.94" rx="20" ry="20" fill="#97601b" stroke="#ffffff" stroke-width="2.2"/>
+<text x="164.94" y="143.94" transform="rotate(0 164.94 143.94)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="650">s3</text>
+<ellipse cx="270.12" cy="90.35" rx="18" ry="18" fill="#ffffff" stroke="#183449" stroke-width="2.4"/>
+<text x="270.12" y="90.35" transform="rotate(0 270.12 90.35)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="700">k0</text>
+<ellipse cx="481.65" cy="338.02" rx="18" ry="18" fill="#ffffff" stroke="#183449" stroke-width="2.4"/>
+<text x="481.65" y="338.02" transform="rotate(0 481.65 338.02)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="700">k1</text>
+<ellipse cx="257.03" cy="465.1" rx="18" ry="18" fill="#ffffff" stroke="#183449" stroke-width="2.4"/>
+<text x="257.03" y="465.1" transform="rotate(0 257.03 465.1)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="700">k2</text>
+<ellipse cx="111.35" cy="308.88" rx="18" ry="18" fill="#ffffff" stroke="#183449" stroke-width="2.4"/>
+<text x="111.35" y="308.88" transform="rotate(0 111.35 308.88)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="700">k3</text>
+</svg>

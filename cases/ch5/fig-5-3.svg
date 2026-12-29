@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="402" viewBox="0 0 768 201" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#ba4934" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a4" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#8caabd" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="768" height="201" fill="white"/>
+<title>从最小到最大的哈希值</title>
+<rect x="32" y="98" width="22" height="44" rx="1" fill="#e4f5ef" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="54" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="76" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="98" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="120" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="142" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="164" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="186" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="208" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="230" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="252" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="274" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="296" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="318" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="340" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="362" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="384" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="406" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="428" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="450" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="472" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="494" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="516" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="538" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="560" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="582" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="604" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="626" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="648" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="670" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="692" y="98" width="22" height="44" rx="1" fill="#f5f9fc" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="714" y="98" width="22" height="44" rx="1" fill="#e4f5ef" stroke="#306294" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="43" y="34" transform="rotate(0 43 34)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="700">x₀</text>
+<polyline points="43,56 43,93" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="725" y="34" transform="rotate(0 725 34)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="700">xₙ</text>
+<polyline points="725,56 725,93" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="43" y="168" transform="rotate(0 43 168)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0</text>
+<text x="676" y="168" transform="rotate(0 676 168)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2¹⁶⁰ − 1</text>
+</svg>

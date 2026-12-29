@@ -15,6 +15,24 @@
       <atom:link href="https://zhangqian00000.github.io/design-notes/cases/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
+        <title>第 5 章 · 设计一致性哈希</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch5/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch5/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-consistent-hashing&#34;&gt;ByteByteGo · Design Consistent Hashing&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch5/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch5/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch5/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch5/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch5/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch5/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p id=&#34;purpose&#34;&gt;要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。&lt;strong&gt;一致性哈希（consistent hashing）&lt;/strong&gt; 是一种常用的办法。我们先仔细看看它要解决什么问题。&lt;/p&gt;&#xA;&lt;h2 id=&#34;rehashing&#34;&gt;重新哈希的问题&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;假设你有 &lt;code&gt;N&lt;/code&gt; 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 4 章 · 设计限流器</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch4/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch4/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter&#34;&gt;ByteByteGo · Design A Rate Limiter&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch4/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch4/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch4/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch4/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch4/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch4/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p id=&#34;purpose&#34;&gt;在网络系统里，&lt;strong&gt;限流器（rate limiter）&lt;/strong&gt; 控制客户端或服务发出流量的速率。具体到 HTTP，限流器规定客户端在一段时间内可以发出多少次请求。一旦 API 请求数超过设定的阈值，限流器就会拦下所有超额调用。来看几个例子。&lt;/p&gt;</description>
+      </item>
+    <item>
         <title>第 3 章 · 系统设计面试框架</title>
         <link>https://zhangqian00000.github.io/design-notes/cases/ch3/</link>
         

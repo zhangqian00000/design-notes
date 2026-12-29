@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1486" height="648" viewBox="0 0 743 324" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a3" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#bd4835" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="743" height="324" fill="white"/>
+<title>两个限流器共享 Redis 中的记录</title>
+<rect x="28.0" y="45.0" width="162" height="72" rx="10" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109" y="81" transform="rotate(0 109 81)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="650">客户端 1</text>
+<rect x="291.5" y="45.0" width="163" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="373" y="81" transform="rotate(0 373 81)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="650">限流器 1</text>
+<polyline points="193,81 288,81" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="457,81 604,146" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="28.0" y="199.0" width="162" height="72" rx="10" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109" y="235" transform="rotate(0 109 235)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="650">客户端 2</text>
+<rect x="291.5" y="199.0" width="163" height="72" rx="10" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="373" y="235" transform="rotate(0 373 235)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="650">限流器 2</text>
+<polyline points="193,235 288,235" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="457,235 604,172" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<path d="M667 159l48 16v9l-48 16l-48 -16v-9Z" stroke="#ffffff" stroke-width="2" fill="#bd4835"/>
+<path d="M620 176l47 16l47 -16" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<path d="M667 141l48 16v9l-48 16l-48 -16v-9Z" stroke="#ffffff" stroke-width="2" fill="#bd4835"/>
+<path d="M620 158l47 16l47 -16" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<path d="M667 123l48 16v9l-48 16l-48 -16v-9Z" stroke="#ffffff" stroke-width="2" fill="#bd4835"/>
+<path d="M620 140l47 16l47 -16" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+<text x="667" y="218" transform="rotate(0 667 218)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">Redis</text>
+</svg>
