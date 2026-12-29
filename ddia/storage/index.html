@@ -52,26 +52,26 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/ddia/storage/index.md">
 
-<link rel="prev" href="/design-notes/ddia/reliability/">
-<link rel="next" href="/design-notes/ddia/replication/"><meta name="robots" content="index, follow">
+<link rel="prev" href="/design-notes/ddia/data-models/">
+<link rel="next" href="/design-notes/ddia/encoding/"><meta name="robots" content="index, follow">
 
 
-<title>索引与存储引擎 | 设计笔记</title>
-<meta name="description" content="写一条文档记录，为什么还要更新好几棵树？">
+<title>第 4 章 · 存储与检索 | 设计笔记</title>
+<meta name="description" content="数据库收到一次写入，磁盘上会发生几次写入？">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/ddia/storage/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/ddia/storage/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/ddia/storage/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="索引与存储引擎">
-	<meta property="og:description" content="写一条文档记录，为什么还要更新好几棵树？">
+	<meta property="og:title" content="第 4 章 · 存储与检索">
+	<meta property="og:description" content="数据库收到一次写入，磁盘上会发生几次写入？">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ddia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"写一条文档记录，为什么还要更新好几棵树？","headline":"索引与存储引擎","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/storage/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/storage/","name":"索引与存储引擎","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"数据库收到一次写入，磁盘上会发生几次写入？","headline":"第 4 章 · 存储与检索","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/storage/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/storage/","name":"第 4 章 · 存储与检索","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="索引与存储引擎">
-	<meta name="twitter:description" content="写一条文档记录，为什么还要更新好几棵树？">
+	<meta name="twitter:title" content="第 4 章 · 存储与检索">
+	<meta name="twitter:description" content="数据库收到一次写入，磁盘上会发生几次写入？">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -107,6 +107,11 @@
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+<link rel="stylesheet" href="/design-notes/ddia.css">
 
 
   </head>
@@ -282,51 +287,99 @@
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notesddiareliability-li">
+      id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/reliability/" title="可靠性与尾延迟"
+      <a href="/design-notes/ddia/data-models/" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
-        id="m-design-notesddiareliability"><span>可靠性与尾延迟</span></a>
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/ddia/storage/" aria-current="page" title="索引与存储引擎"
+      <a href="/design-notes/ddia/storage/" aria-current="page" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link active"
-        id="m-design-notesddiastorage"><span>索引与存储引擎</span></a>
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/" title="复制与读写一致性"
+      <a href="/design-notes/ddia/replication/" title="第 6 章 · 复制"
         class="td-shell-tree__link"
-        id="m-design-notesddiareplication"><span>复制与读写一致性</span></a>
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/" title="分区与热点"
+      <a href="/design-notes/ddia/partition/" title="第 7 章 · 分片"
         class="td-shell-tree__link"
-        id="m-design-notesddiapartition"><span>分区与热点</span></a>
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/" title="事务与幂等"
+      <a href="/design-notes/ddia/transactions/" title="第 8 章 · 事务"
         class="td-shell-tree__link"
-        id="m-design-notesddiatransactions"><span>事务与幂等</span></a>
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/" title="流处理与事件时间"
+      <a href="/design-notes/ddia/streams/" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
-        id="m-design-notesddiastreams"><span>流处理与事件时间</span></a>
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
     </div>
   </li></ul>
@@ -455,7 +508,7 @@
       <li class="breadcrumb-item">
         <a href="/design-notes/ddia/">DDIA · 数据系统原理</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        索引与存储引擎</li>
+        第 4 章 · 存储与检索</li>
   </ol>
 </nav>
 
@@ -489,16 +542,110 @@
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1>索引与存储引擎</h1>
+  <h1>第 4 章 · 存储与检索</h1>
 </div>
 
-	<div class="lead">写一条文档记录，为什么还要更新好几棵树？</div>
+	<div class="lead">数据库收到一次写入，磁盘上会发生几次写入？</div>
 	<header class="td-article-meta">
 		
 </header>
-	<p>文档平台里最常见的请求是“我的最新 20 篇文档”。数据库若只能逐行筛选，再按时间排序，文档越多，读到第一页的代价也可能越大。</p>
-<h2 id="先写查询再决定索引">先写查询，再决定索引<a class="td-heading-self-link" href="#%e5%85%88%e5%86%99%e6%9f%a5%e8%af%a2%e5%86%8d%e5%86%b3%e5%ae%9a%e7%b4%a2%e5%bc%95" aria-label="链接到此标题"></a>
+	<p class="ddia-links"><a href="https://ddia.vonng.com/ch4/">阅读第 4 章全文 ↗</a>　<a href="https://ddia.vonng.com/ch4/index.md">原文 Markdown</a>　<a href="/design-notes/ddia/storage/#main-idea">章节主旨</a>　<a href="/design-notes/ddia/storage/#mixups">易混点</a>　<a href="/design-notes/ddia/storage/#practice">项目练习</a></p>
+<details class="recall">
+  <summary>原文目录 · 30 个小节</summary>
+  <div><p><strong><a href="https://ddia.vonng.com/ch4/#sec_storage_oltp">OLTP 系统的存储与索引</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch4/#sec_storage_log_structured">日志结构存储</a>　·　<a href="https://ddia.vonng.com/ch4/#the-sstable-file-format">SSTable 文件格式</a>　·　<a href="https://ddia.vonng.com/ch4/#constructing-and-merging-sstables">构建和合并 SSTable</a>　·　<a href="https://ddia.vonng.com/ch4/#bloom-filters">布隆过滤器</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_lsm_compaction">压实策略</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_b_trees">B 树</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_btree_wal">使 B 树可靠</a>　·　<a href="https://ddia.vonng.com/ch4/#b-tree-variants">B 树变体</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_btree_lsm_comparison">比较 B 树与 LSM 树</a>　·　<a href="https://ddia.vonng.com/ch4/#read-performance">读取性能</a>　·　<a href="https://ddia.vonng.com/ch4/#sidebar_sequential">顺序与随机写入</a>　·　<a href="https://ddia.vonng.com/ch4/#write-amplification">写放大</a>　·　<a href="https://ddia.vonng.com/ch4/#disk-space-usage">磁盘空间使用</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_index_multicolumn">多列索引与二级索引</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_index_heap">在索引中存储值</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_inmemory">全内存存储</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch4/#sec_storage_analytics">分析型数据存储</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch4/#sec_cloud_data_warehouses">云数据仓库</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_column">列式存储</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_column_compression">列压缩</a>　·　<a href="https://ddia.vonng.com/ch4/#sort-order-in-column-storage">列存储中的排序顺序</a>　·　<a href="https://ddia.vonng.com/ch4/#writing-to-column-oriented-storage">写入列式存储</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_vectorized">查询执行：编译与向量化</a>　·　<a href="https://ddia.vonng.com/ch4/#sec_storage_materialized_views">物化视图与多维数据集</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch4/#sec_storage_multidimensional">多维索引与全文索引</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch4/#sec_storage_full_text">全文检索</a>　·　<a href="https://ddia.vonng.com/ch4/#id92">向量嵌入</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch4/#summary">总结</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch4/#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a></p>
+</div>
+</details>
+
+<details class="recall">
+  <summary>图表与示例 · 12 项</summary>
+  <div><p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch4/#fig_storage_csv_hash_index">图 4-1</a>　<a href="https://ddia.vonng.com/ch4/#fig_storage_sstable_index">图 4-2</a>　<a href="https://ddia.vonng.com/ch4/#fig_storage_sstable_merging">图 4-3</a>　<a href="https://ddia.vonng.com/ch4/#fig_storage_bloom">图 4-4</a>　<a href="https://ddia.vonng.com/ch4/#fig_storage_b_tree">图 4-5</a>　<a href="https://ddia.vonng.com/ch4/#fig_storage_b_tree_split">图 4-6</a>　<a href="https://ddia.vonng.com/ch4/#fig_column_store">图 4-7</a>　<a href="https://ddia.vonng.com/ch4/#fig_bitmap_index">图 4-8</a>　<a href="https://ddia.vonng.com/ch4/#fig_bitmap_and">图 4-9</a>　<a href="https://ddia.vonng.com/ch4/#fig_data_cube">图 4-10</a>　<a href="https://ddia.vonng.com/ch4/#fig_vector_hnsw">图 4-11</a></p>
+<p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch4/#fig_storage_analytics_query">示例 4-1</a></p>
+</div>
+</details>
+
+<h2 id="review">一、术语速查<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
 </h2>
+<details class="recall">
+  <summary>展开 7 个术语</summary>
+  <div><ul>
+<li><strong>SSTable</strong>　按键有序、写完后不原地修改的文件。</li>
+<li><strong>Memtable</strong>　先在内存里接住新写入的有序结构。</li>
+<li><strong>压实</strong>　把几份有序文件合并，清理不再需要的旧版本。</li>
+<li><strong>布隆过滤器</strong>　能排除肯定不存在的键，判断可能存在时还要继续查。</li>
+<li><strong>WAL</strong>　更新数据页之前先记录重做信息，崩溃后用于恢复。</li>
+<li><strong>写放大</strong>　底层实际写入量与应用逻辑写入量的比值。</li>
+<li><strong>倒排索引</strong>　按词项列出包含它的文档，方便反向查找。</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>读写请求看似简单，存储引擎却要在查找、更新和回收空间之间分配工作。B 树把定位工作组织在页里，LSM 树把许多小写入集中起来再合并。分析查询更看重一次扫描到底读了多少无关数据。</p>
+<h2 id="study-points">三、按原文顺序梳理的 15 个知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="键值怎样落盘">键值怎样落盘<a class="td-heading-self-link" href="#%e9%94%ae%e5%80%bc%e6%80%8e%e6%a0%b7%e8%90%bd%e7%9b%98" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch4/#sec_storage_oltp">回看原文 · OLTP 系统的存储与索引</a></p>
+<ol>
+<li><em>核心</em> <strong>索引成本</strong>　维护一条额外查找路径会增加写入和占用空间的成本。</li>
+<li><em>支撑</em> <strong>追加日志</strong>　把新值写到文件尾很直接，查询时却得知道哪个位置保存最新版本。</li>
+<li><em>支撑</em> <strong>稀疏索引</strong>　文件有序后，索引只需记住部分边界，就能定位待查的数据块。</li>
+<li><em>支撑</em> <strong>LSM 读路径</strong>　先查内存，再按新旧顺序检查可能包含该键的文件，遇到有效删除标记也要停止。</li>
+<li><em>核心</em> <strong>压实跟不上</strong>　积压的文件会拖累读取，并让旧数据占用更多空间。</li>
+</ol>
+<h3 id="用页维护顺序">用页维护顺序<a class="td-heading-self-link" href="#%e7%94%a8%e9%a1%b5%e7%bb%b4%e6%8a%a4%e9%a1%ba%e5%ba%8f" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch4/#sec_storage_b_trees">回看原文 · B 树</a></p>
+<ol start="6">
+<li><em>核心</em> <strong>页分裂</strong>　目标页装不下新记录时，拆分页面并更新父节点中的导航信息。</li>
+<li><em>支撑</em> <strong>崩溃恢复</strong>　一次分裂可能改好几页，必须能从只写了一部分的状态恢复。</li>
+<li><em>支撑</em> <strong>索引覆盖</strong>　把查询需要的值直接放进索引可以减少回表，代价是索引变大。</li>
+<li><em>支撑</em> <strong>多列索引</strong>　按组合键排序时，前导列的取值会决定后续列能否形成紧凑的可扫描区间。</li>
+</ol>
+<h3 id="减少分析查询读取的数据量">减少分析查询读取的数据量<a class="td-heading-self-link" href="#%e5%87%8f%e5%b0%91%e5%88%86%e6%9e%90%e6%9f%a5%e8%af%a2%e8%af%bb%e5%8f%96%e7%9a%84%e6%95%b0%e6%8d%ae%e9%87%8f" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch4/#sec_storage_analytics">回看原文 · 分析型数据存储</a></p>
+<ol start="10">
+<li><em>核心</em> <strong>列式存储</strong>　报表只读少量列时，可跳过其余列的大部分字节。</li>
+<li><em>支撑</em> <strong>排序与压缩</strong>　把相同值排在一起，可以用连续段的值和长度代替反复存储。</li>
+<li><em>支撑</em> <strong>向量化执行</strong>　成批处理同一列的数据，让处理器减少逐行解释的开销。</li>
+<li><em>支撑</em> <strong>物化视图</strong>　事先算好部分聚合，读得更快，基础数据变化时需要维护结果。</li>
+</ol>
+<h3 id="检索方式决定索引结构">检索方式决定索引结构<a class="td-heading-self-link" href="#%e6%a3%80%e7%b4%a2%e6%96%b9%e5%bc%8f%e5%86%b3%e5%ae%9a%e7%b4%a2%e5%bc%95%e7%bb%93%e6%9e%84" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch4/#sec_storage_multidimensional">回看原文 · 多维索引与全文索引</a></p>
+<ol start="14">
+<li><em>核心</em> <strong>空间查询</strong>　二维矩形范围很难直接映射成单一连续键区间，可用多维索引组织位置。</li>
+<li><em>支撑</em> <strong>文本与向量</strong>　词项检索找包含哪些词的文档，向量检索按表示之间的距离寻找相近对象。</li>
+</ol>
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<ul>
+<li>压实赶不上写入 <code>--因果--&gt;</code> 待读取的文件增多</li>
+<li>查询只涉及少量列 <code>--因果--&gt;</code> 列式布局有机会减少读取量</li>
+<li>B 树在页内维护次序 <code>--对比--&gt;</code> LSM 树在合并时整理有序文件</li>
+</ul>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>布隆过滤器说存在就能返回结果吗？</strong>　它只能排除一部分文件，仍需查实际记录。</p>
+<p><strong>B 树和 LSM 树谁一定更快？</strong>　取决于读写比例、数据规模、缓存命中和后台合并的压力。</p>
+<p><strong>主键索引能替代全文检索吗？</strong>　知道文档编号和只知道文中几个词，是两种查找条件。</p>
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p>先画出读写路径，再比较索引省下的读取和增加的维护。</p>
+<h2 id="practice">【补充】项目练习 · 索引与存储引擎<a class="td-heading-self-link" href="#practice" aria-label="链接到此标题"></a>
+</h2>
+<p>文档平台里最常见的请求是“我的最新 20 篇文档”。数据库若只能逐行筛选，再按时间排序，文档越多，读到第一页的代价也可能越大。</p>
+<h3 id="先写查询再决定索引">先写查询，再决定索引<a class="td-heading-self-link" href="#%e5%85%88%e5%86%99%e6%9f%a5%e8%af%a2%e5%86%8d%e5%86%b3%e5%ae%9a%e7%b4%a2%e5%bc%95" aria-label="链接到此标题"></a>
+</h3>
 <div class="td-code td-code--untitled" id="td-code-f80f2340-fence-0" data-td-code data-td-code-auto-id
      data-td-language="sql" data-td-line-count="8"><div class="td-code__utilities td-code__utilities--compact">
   <button class="td-code__copy" type="button" hidden data-td-code-copy
@@ -521,12 +668,12 @@
   <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
 </div>
 <p>这是示意表。索引先按用户聚集记录，再按时间与编号排序。编号解决时间相同导致翻页顺序不稳定的问题。</p>
-<h2 id="b-树与-lsm-树">B+ 树与 LSM 树<a class="td-heading-self-link" href="#b-%e6%a0%91%e4%b8%8e-lsm-%e6%a0%91" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="b-树与-lsm-树">B+ 树与 LSM 树<a class="td-heading-self-link" href="#b-%e6%a0%91%e4%b8%8e-lsm-%e6%a0%91" aria-label="链接到此标题"></a>
+</h3>
 <p>B+ 树的有序叶节点适合范围查询。LSM 树先积累内存写入，再生成有序文件，后台合并文件。后者把部分写入成本推迟了，查询却可能要检查多个文件。</p>
 <p>额外索引会占用存储，写入时也要维护。应在测试库对比查询计划、读取页数与写入吞吐。</p>
-<h2 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
+</h3>
 <p>若第一页已有索引却仍然很慢，先查一次页面触发了多少条 SQL，再考虑是否需要缓存。</p>
 <hr>
 <p><strong>关联阅读</strong>　<a href="/design-notes/projects/oncall/">Paperless 文档检索</a>　·　<a href="https://ddia.vonng.com/part-i/">DDIA 中文版阅读入口</a></p>
@@ -537,13 +684,13 @@
   
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
-  <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/reliability/"
-    aria-label="上一页 - 可靠性与尾延迟" title="可靠性与尾延迟" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">可靠性与尾延迟</span>
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/data-models/"
+    aria-label="上一页 - 第 3 章 · 数据模型与查询语言" title="第 3 章 · 数据模型与查询语言" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 3 章 · 数据模型与查询语言</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/design-notes/ddia/replication/"
-    aria-label="下一页 - 复制与读写一致性" title="复制与读写一致性" data-td-pager-next>
-    <span class="td-pager__title" dir="auto">复制与读写一致性</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/ddia/encoding/"
+    aria-label="下一页 - 第 5 章 · 编码与演化" title="第 5 章 · 编码与演化" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 5 章 · 编码与演化</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -577,9 +724,26 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#先写查询再决定索引">先写查询，再决定索引</a></li>
-    <li><a href="#b-树与-lsm-树">B+ 树与 LSM 树</a></li>
-    <li><a href="#再想一步">再想一步</a></li>
+    <li><a href="#review">一、术语速查</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的 15 个知识点</a>
+      <ul>
+        <li><a href="#键值怎样落盘">键值怎样落盘</a></li>
+        <li><a href="#用页维护顺序">用页维护顺序</a></li>
+        <li><a href="#减少分析查询读取的数据量">减少分析查询读取的数据量</a></li>
+        <li><a href="#检索方式决定索引结构">检索方式决定索引结构</a></li>
+      </ul>
+    </li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+    <li><a href="#practice">【补充】项目练习 · 索引与存储引擎</a>
+      <ul>
+        <li><a href="#先写查询再决定索引">先写查询，再决定索引</a></li>
+        <li><a href="#b-树与-lsm-树">B+ 树与 LSM 树</a></li>
+        <li><a href="#再想一步">再想一步</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   </div>
@@ -796,7 +960,7 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5bb233a724e3eeb770feb5d934f02ed8.json"
+     data-td-index-src="/design-notes/offline-search-index.zh.129f684750ce63628cbe710e7a439498.json"
      data-td-max-results="12"
      data-td-t-empty="未找到结果"
      data-td-t-loading="正在加载搜索索引…"

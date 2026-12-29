@@ -3,7 +3,31 @@
 > 超市收银时要快速更新几条记录，分析师却想统计各店整月的收入。两类查询该不该共用一个数据库？
 ---
 
-[DDIA 第二版 · 第 1 章中文原文](https://ddia.vonng.com/ch1/)　·　[跳到章节主旨](#main-idea)　·　[直接看易混点](#mixups)
+[阅读第 1 章全文 ↗](https://ddia.vonng.com/ch1/)　[原文 Markdown](https://ddia.vonng.com/ch1/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)
+{.ddia-links}
+
+<details class="recall">
+  <summary>原文目录 · 19 个小节</summary>
+  <div><p><strong><a href="https://ddia.vonng.com/ch1/#sec_introduction_analytics">分析型与事务型系统</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch1/#sec_introduction_oltp">事务处理与分析的特征</a>　·　<a href="https://ddia.vonng.com/ch1/#sec_introduction_dwh">数据仓库</a>　·　<a href="https://ddia.vonng.com/ch1/#from-data-warehouse-to-data-lake">从数据仓库到数据湖</a>　·　<a href="https://ddia.vonng.com/ch1/#beyond-the-data-lake">超越数据湖</a>　·　<a href="https://ddia.vonng.com/ch1/#sec_introduction_derived">记录系统与衍生数据</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch1/#sec_introduction_cloud">云服务与自托管</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch1/#sec_introduction_cloud_tradeoffs">云服务的利弊</a>　·　<a href="https://ddia.vonng.com/ch1/#sec_introduction_cloud_native">云原生系统架构</a>　·　<a href="https://ddia.vonng.com/ch1/#layering-of-cloud-services">云服务的分层</a>　·　<a href="https://ddia.vonng.com/ch1/#sec_introduction_storage_compute">存储与计算的分离</a>　·　<a href="https://ddia.vonng.com/ch1/#sec_introduction_operations">云时代的运维</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch1/#sec_introduction_distributed">分布式与单节点系统</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch1/#sec_introduction_dist_sys_problems">分布式系统的问题</a>　·　<a href="https://ddia.vonng.com/ch1/#sec_introduction_microservices">微服务与无服务器</a>　·　<a href="https://ddia.vonng.com/ch1/#id17">云计算与超级计算</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch1/#sec_introduction_compliance">数据系统、法律与社会</a></strong></p>
+<p><strong><a href="https://ddia.vonng.com/ch1/#summary">总结</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch1/#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a></p>
+</div>
+</details>
+
+
+<details class="recall">
+  <summary>图表与示例 · 4 项</summary>
+  <div><p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch1/#fig_dwh_etl">图 1-1</a>　<a href="https://ddia.vonng.com/ch1/#fig_cloud_spectrum">图 1-2</a></p>
+<p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch1/#tab_oltp_vs_olap">表 1-1</a>　<a href="https://ddia.vonng.com/ch1/#tab_cloud_native_dbs">表 1-2</a></p>
+</div>
+</details>
+
 
 **阅读说明**　两幅原图按正文与图注归纳。「核心、支撑、背景」表示复习优先级，原文未展开的常识标为【补充】。
 

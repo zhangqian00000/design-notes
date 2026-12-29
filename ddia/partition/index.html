@@ -56,22 +56,22 @@
 <link rel="next" href="/design-notes/ddia/transactions/"><meta name="robots" content="index, follow">
 
 
-<title>分区与热点 | 设计笔记</title>
-<meta name="description" content="机器翻倍，为什么最忙的节点还是忙？">
+<title>第 7 章 · 分片 | 设计笔记</title>
+<meta name="description" content="给集群加了一倍机器，为什么最热门的广告仍然打满一台机器？">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/ddia/partition/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/ddia/partition/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/ddia/partition/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="分区与热点">
-	<meta property="og:description" content="机器翻倍，为什么最忙的节点还是忙？">
+	<meta property="og:title" content="第 7 章 · 分片">
+	<meta property="og:description" content="给集群加了一倍机器，为什么最热门的广告仍然打满一台机器？">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ddia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"机器翻倍，为什么最忙的节点还是忙？","headline":"分区与热点","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/partition/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/partition/","name":"分区与热点","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"给集群加了一倍机器，为什么最热门的广告仍然打满一台机器？","headline":"第 7 章 · 分片","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/partition/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/partition/","name":"第 7 章 · 分片","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="分区与热点">
-	<meta name="twitter:description" content="机器翻倍，为什么最忙的节点还是忙？">
+	<meta name="twitter:title" content="第 7 章 · 分片">
+	<meta name="twitter:description" content="给集群加了一倍机器，为什么最热门的广告仍然打满一台机器？">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -107,6 +107,11 @@
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+<link rel="stylesheet" href="/design-notes/ddia.css">
 
 
   </head>
@@ -282,51 +287,99 @@
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notesddiareliability-li">
+      id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/reliability/" title="可靠性与尾延迟"
+      <a href="/design-notes/ddia/data-models/" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
-        id="m-design-notesddiareliability"><span>可靠性与尾延迟</span></a>
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/" title="索引与存储引擎"
+      <a href="/design-notes/ddia/storage/" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
-        id="m-design-notesddiastorage"><span>索引与存储引擎</span></a>
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/" title="复制与读写一致性"
+      <a href="/design-notes/ddia/replication/" title="第 6 章 · 复制"
         class="td-shell-tree__link"
-        id="m-design-notesddiareplication"><span>复制与读写一致性</span></a>
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/ddia/partition/" aria-current="page" title="分区与热点"
+      <a href="/design-notes/ddia/partition/" aria-current="page" title="第 7 章 · 分片"
         class="td-shell-tree__link active"
-        id="m-design-notesddiapartition"><span>分区与热点</span></a>
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/" title="事务与幂等"
+      <a href="/design-notes/ddia/transactions/" title="第 8 章 · 事务"
         class="td-shell-tree__link"
-        id="m-design-notesddiatransactions"><span>事务与幂等</span></a>
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/" title="流处理与事件时间"
+      <a href="/design-notes/ddia/streams/" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
-        id="m-design-notesddiastreams"><span>流处理与事件时间</span></a>
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
     </div>
   </li></ul>
@@ -455,7 +508,7 @@
       <li class="breadcrumb-item">
         <a href="/design-notes/ddia/">DDIA · 数据系统原理</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        分区与热点</li>
+        第 7 章 · 分片</li>
   </ol>
 </nav>
 
@@ -489,19 +542,114 @@
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1>分区与热点</h1>
+  <h1>第 7 章 · 分片</h1>
 </div>
 
-	<div class="lead">机器翻倍，为什么最忙的节点还是忙？</div>
+	<div class="lead">给集群加了一倍机器，为什么最热门的广告仍然打满一台机器？</div>
 	<header class="td-article-meta">
 		
 </header>
-	<p>假设按广告编号分区，某条广告拿到了全部点击的 60%。其余广告均匀分配也无济于事，这条广告的写入仍集中在一台节点。</p>
-<h2 id="选分区键时看访问方式">选分区键时看访问方式<a class="td-heading-self-link" href="#%e9%80%89%e5%88%86%e5%8c%ba%e9%94%ae%e6%97%b6%e7%9c%8b%e8%ae%bf%e9%97%ae%e6%96%b9%e5%bc%8f" aria-label="链接到此标题"></a>
+	<p class="ddia-links"><a href="https://ddia.vonng.com/ch7/">阅读第 7 章全文 ↗</a>　<a href="https://ddia.vonng.com/ch7/index.md">原文 Markdown</a>　<a href="/design-notes/ddia/partition/#main-idea">章节主旨</a>　<a href="/design-notes/ddia/partition/#mixups">易混点</a>　<a href="/design-notes/ddia/partition/#practice">项目练习</a></p>
+<details class="recall">
+  <summary>原文目录 · 18 个小节</summary>
+  <div><p><strong><a href="https://ddia.vonng.com/ch7/#sec_sharding_reasons">分片的利与弊</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch7/#sec_sharding_multitenancy">面向多租户的分片</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch7/#sec_sharding_key_value">键值数据的分片</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch7/#sec_sharding_key_range">按键的范围分片</a>　·　<a href="https://ddia.vonng.com/ch7/#rebalancing-key-range-sharded-data">再平衡键范围分片数据</a>　·　<a href="https://ddia.vonng.com/ch7/#sec_sharding_hash">按键的哈希分片</a>　·　<a href="https://ddia.vonng.com/ch7/#hash-modulo-number-of-nodes">哈希取模节点数</a>　·　<a href="https://ddia.vonng.com/ch7/#fixed-number-of-shards">固定数量的分片</a>　·　<a href="https://ddia.vonng.com/ch7/#sharding-by-hash-range">按哈希范围分片</a>　·　<a href="https://ddia.vonng.com/ch7/#sec_sharding_consistent_hashing">一致性哈希</a>　·　<a href="https://ddia.vonng.com/ch7/#sec_sharding_skew">倾斜的工作负载与缓解热点</a>　·　<a href="https://ddia.vonng.com/ch7/#sec_sharding_operations">运维：自动/手动再平衡</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch7/#sec_sharding_routing">请求路由</a></strong></p>
+<p><strong><a href="https://ddia.vonng.com/ch7/#sec_sharding_secondary_indexes">分片与二级索引</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch7/#id166">本地二级索引</a>　·　<a href="https://ddia.vonng.com/ch7/#id167">全局二级索引</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch7/#summary">总结</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch7/#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a></p>
+</div>
+</details>
+
+<details class="recall">
+  <summary>图表与示例 · 10 项</summary>
+  <div><p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch7/#fig_sharding_replicas">图 7-1</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_encyclopedia">图 7-2</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_hash_mod_n">图 7-3</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_rebalance_fixed">图 7-4</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_hash_range">图 7-5</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_cassandra">图 7-6</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_routing">图 7-7</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_zookeeper">图 7-8</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_local_secondary">图 7-9</a>　<a href="https://ddia.vonng.com/ch7/#fig_sharding_global_secondary">图 7-10</a></p>
+</div>
+</details>
+
+<h2 id="review">一、术语速查<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
 </h2>
+<details class="recall">
+  <summary>展开 7 个术语</summary>
+  <div><ul>
+<li><strong>分片</strong>　把一个数据集拆成几个部分，分别由不同节点负责。</li>
+<li><strong>多租户</strong>　多个客户共用同一套系统，数据和负载需要相互隔离。</li>
+<li><strong>范围分片</strong>　让相邻的键落在相邻的逻辑范围，便于按区间查找。</li>
+<li><strong>哈希分片</strong>　先把键映射为哈希值，再按映射结果选分片。</li>
+<li><strong>热点</strong>　少数键或分片承担了远高于其他位置的访问量。</li>
+<li><strong>再平衡</strong>　在节点间重新分配数据和负载。</li>
+<li><strong>二级索引</strong>　除了主键以外，按其他属性查找记录的路径。</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>分片把不同数据分给不同节点，性能取决于请求是不是也跟着分散。某个键占据大部分流量时，均匀分配键的数量帮助有限。选分片键时，还得算上查询、迁移和维护二级索引的成本。</p>
+<h2 id="study-points">三、按原文顺序梳理的 16 个知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="什么时候值得拆分">什么时候值得拆分<a class="td-heading-self-link" href="#%e4%bb%80%e4%b9%88%e6%97%b6%e5%80%99%e5%80%bc%e5%be%97%e6%8b%86%e5%88%86" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch7/#sec_sharding_reasons">回看原文 · 分片的利与弊</a></p>
+<ol>
+<li><em>核心</em> <strong>容量与吞吐</strong>　单机存不下全部数据或单机负载过重时，拆分有机会解除限制。</li>
+<li><em>支撑</em> <strong>额外代价</strong>　跨片连接、事务、查询和运维都需要处理多个参与者。</li>
+<li><em>背景</em> <strong>租户边界</strong>　把同一租户的数据放在一起能减少跨片操作，大客户仍可能单独撑满一片。</li>
+</ol>
+<h3 id="从访问模式选择键">从访问模式选择键<a class="td-heading-self-link" href="#%e4%bb%8e%e8%ae%bf%e9%97%ae%e6%a8%a1%e5%bc%8f%e9%80%89%e6%8b%a9%e9%94%ae" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch7/#sec_sharding_key_value">回看原文 · 键值数据的分片</a></p>
+<ol start="4">
+<li><em>核心</em> <strong>连续键</strong>　范围扫描有利于时间段查询，按递增时间写入却可能集中在最后一个分片。</li>
+<li><em>支撑</em> <strong>分裂与合并</strong>　按范围管理分片时，可以拆开过大的范围，合并太小的范围。</li>
+<li><em>支撑</em> <strong>哈希的代价</strong>　不同键更容易分散，原来的相邻键也可能离得很远。</li>
+<li><em>支撑</em> <strong>直接取模</strong>　把节点数直接作为模数，节点数一变就会重新映射大量键。</li>
+<li><em>支撑</em> <strong>逻辑分片</strong>　让逻辑分片数多于机器数，可以只把一部分分片搬到新增机器。</li>
+<li><em>支撑</em> <strong>一致性哈希</strong>　按环上位置分配范围，节点变化时只迁移受影响的区间。</li>
+<li><em>核心</em> <strong>单个热键</strong>　哈希无法把同一个键自动拆开，必要时将一次聚合拆成多个局部结果。</li>
+<li><em>支撑</em> <strong>迁移压力</strong>　复制数据会消耗网络和磁盘，自动再平衡需要防止故障期间继续放大负载。</li>
+</ol>
+<h3 id="请求如何到达正确节点">请求如何到达正确节点<a class="td-heading-self-link" href="#%e8%af%b7%e6%b1%82%e5%a6%82%e4%bd%95%e5%88%b0%e8%be%be%e6%ad%a3%e7%a1%ae%e8%8a%82%e7%82%b9" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch7/#sec_sharding_routing">回看原文 · 请求路由</a></p>
+<ol start="12">
+<li><em>核心</em> <strong>路由位置</strong>　客户端、路由层或任意接入节点都可以负责找到目标分片。</li>
+<li><em>支撑</em> <strong>映射变化</strong>　迁移后要更新路由信息，旧映射可能需要转发或重试。</li>
+</ol>
+<h3 id="索引跟数据还是跟属性">索引跟数据还是跟属性<a class="td-heading-self-link" href="#%e7%b4%a2%e5%bc%95%e8%b7%9f%e6%95%b0%e6%8d%ae%e8%bf%98%e6%98%af%e8%b7%9f%e5%b1%9e%e6%80%a7" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch7/#sec_sharding_secondary_indexes">回看原文 · 分片与二级索引</a></p>
+<ol start="14">
+<li><em>核心</em> <strong>本地索引</strong>　写入可以在一片完成，按非分片键查询可能要广播并汇总。</li>
+<li><em>支撑</em> <strong>全局索引</strong>　按索引键路由可以缩小查询范围，写入时则可能跨片更新。</li>
+<li><em>支撑</em> <strong>更新时机</strong>　若异步维护全局索引，刚提交的记录可能还查不到。</li>
+</ol>
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<ul>
+<li>相邻键保留顺序 <code>--因果--&gt;</code> 区间查询可以少访问几个分片</li>
+<li>单个键承担大部分写入 <code>--因果--&gt;</code> 只增加节点难以缓解热点</li>
+<li>按分片维护本地索引 <code>--对比--&gt;</code> 按属性组织全局索引</li>
+</ul>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>分片和复制能同时用吗？</strong>　可以，先决定数据属于哪一片，再为这一片维护多个副本。</p>
+<p><strong>数据量均匀就够了吗？</strong>　还需看请求频率、记录大小和单次计算开销。</p>
+<p><strong>全局索引会让所有操作更快吗？</strong>　按属性查询通常更集中，但更新索引可能增加跨片工作。</p>
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p>让请求随数据一起分散，并算清跨片查询与迁移成本。</p>
+<h2 id="practice">【补充】项目练习 · 分区与热点<a class="td-heading-self-link" href="#practice" aria-label="链接到此标题"></a>
+</h2>
+<p>假设按广告编号分区，某条广告拿到了全部点击的 60%。其余广告均匀分配也无济于事，这条广告的写入仍集中在一台节点。</p>
+<h3 id="选分区键时看访问方式">选分区键时看访问方式<a class="td-heading-self-link" href="#%e9%80%89%e5%88%86%e5%8c%ba%e9%94%ae%e6%97%b6%e7%9c%8b%e8%ae%bf%e9%97%ae%e6%96%b9%e5%bc%8f" aria-label="链接到此标题"></a>
+</h3>
 <p>范围分区便于按时间段读取，但不断追加的时间戳可能把新写入推向最后一个分区。哈希分区将不同键打散，同一热键仍在同一个位置。</p>
-<h2 id="把热点拆为多个局部计数">把热点拆为多个局部计数<a class="td-heading-self-link" href="#%e6%8a%8a%e7%83%ad%e7%82%b9%e6%8b%86%e4%b8%ba%e5%a4%9a%e4%b8%aa%e5%b1%80%e9%83%a8%e8%ae%a1%e6%95%b0" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="把热点拆为多个局部计数">把热点拆为多个局部计数<a class="td-heading-self-link" href="#%e6%8a%8a%e7%83%ad%e7%82%b9%e6%8b%86%e4%b8%ba%e5%a4%9a%e4%b8%aa%e5%b1%80%e9%83%a8%e8%ae%a1%e6%95%b0" aria-label="链接到此标题"></a>
+</h3>
 <div class="td-code td-code--untitled" id="td-code-9d20f4ad-fence-0" data-td-code data-td-code-auto-id
      data-td-language="text" data-td-line-count="2"><div class="td-code__utilities td-code__utilities--compact">
   <button class="td-code__copy" type="button" hidden data-td-code-copy
@@ -519,8 +667,8 @@
 </div>
 <p>先写 16 个桶，再合并得到分钟总数。重试时必须让同一事件进入同一桶，并且有单独的去重机制。分桶本身不能防重复。</p>
 <p>当热点很少出现时，可以只给热点键扩桶，减少普通查询的合并成本。</p>
-<h2 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
+</h3>
 <p>用一份均匀流量和一份单广告占六成的流量分别压测，对比最忙分区的队列长度和 P99。</p>
 <hr>
 <p><strong>关联阅读</strong>　<a href="/design-notes/cases/ch1/#sharding">分片键与热点键</a>　·　<a href="https://ddia.vonng.com/part-i/">DDIA 中文版阅读入口</a></p>
@@ -532,12 +680,12 @@
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
   <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/replication/"
-    aria-label="上一页 - 复制与读写一致性" title="复制与读写一致性" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">复制与读写一致性</span>
+    aria-label="上一页 - 第 6 章 · 复制" title="第 6 章 · 复制" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 6 章 · 复制</span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/ddia/transactions/"
-    aria-label="下一页 - 事务与幂等" title="事务与幂等" data-td-pager-next>
-    <span class="td-pager__title" dir="auto">事务与幂等</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - 第 8 章 · 事务" title="第 8 章 · 事务" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 8 章 · 事务</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -571,9 +719,26 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#选分区键时看访问方式">选分区键时看访问方式</a></li>
-    <li><a href="#把热点拆为多个局部计数">把热点拆为多个局部计数</a></li>
-    <li><a href="#再想一步">再想一步</a></li>
+    <li><a href="#review">一、术语速查</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的 16 个知识点</a>
+      <ul>
+        <li><a href="#什么时候值得拆分">什么时候值得拆分</a></li>
+        <li><a href="#从访问模式选择键">从访问模式选择键</a></li>
+        <li><a href="#请求如何到达正确节点">请求如何到达正确节点</a></li>
+        <li><a href="#索引跟数据还是跟属性">索引跟数据还是跟属性</a></li>
+      </ul>
+    </li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+    <li><a href="#practice">【补充】项目练习 · 分区与热点</a>
+      <ul>
+        <li><a href="#选分区键时看访问方式">选分区键时看访问方式</a></li>
+        <li><a href="#把热点拆为多个局部计数">把热点拆为多个局部计数</a></li>
+        <li><a href="#再想一步">再想一步</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   </div>
@@ -790,7 +955,7 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5bb233a724e3eeb770feb5d934f02ed8.json"
+     data-td-index-src="/design-notes/offline-search-index.zh.129f684750ce63628cbe710e7a439498.json"
      data-td-max-results="12"
      data-td-t-empty="未找到结果"
      data-td-t-loading="正在加载搜索索引…"

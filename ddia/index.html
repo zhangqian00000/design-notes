@@ -58,23 +58,20 @@
 
 
 <title>DDIA · 数据系统原理 | 设计笔记</title>
-<meta name="description" content="围绕《设计数据密集型应用》整理的主题笔记。用一条查询、一次故障或一个小实验，解释系统做出取舍的原因。
-DDIA 中文版阅读入口">
+<meta name="description" content="《设计数据密集型应用》第二版全书导读与中文原文索引">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/ddia/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/ddia/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/ddia/">
 	<meta property="og:site_name" content="设计笔记">
 	<meta property="og:title" content="DDIA · 数据系统原理">
-	<meta property="og:description" content="围绕《设计数据密集型应用》整理的主题笔记。用一条查询、一次故障或一个小实验，解释系统做出取舍的原因。
-DDIA 中文版阅读入口">
+	<meta property="og:description" content="《设计数据密集型应用》第二版全书导读与中文原文索引">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","description":"围绕《设计数据密集型应用》整理的主题笔记。用一条查询、一次故障或一个小实验，解释系统做出取舍的原因。\nDDIA 中文版阅读入口","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"name":"DDIA · 数据系统原理","url":"https://zhangqian00000.github.io/design-notes/ddia/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","description":"《设计数据密集型应用》第二版全书导读与中文原文索引","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"name":"DDIA · 数据系统原理","url":"https://zhangqian00000.github.io/design-notes/ddia/"}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="DDIA · 数据系统原理">
-	<meta name="twitter:description" content="围绕《设计数据密集型应用》整理的主题笔记。用一条查询、一次故障或一个小实验，解释系统做出取舍的原因。
-DDIA 中文版阅读入口">
+	<meta name="twitter:description" content="《设计数据密集型应用》第二版全书导读与中文原文索引">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -110,6 +107,9 @@ DDIA 中文版阅读入口">
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
+
+
+<link rel="stylesheet" href="/design-notes/ddia.css">
 
 
   </head>
@@ -213,7 +213,7 @@ DDIA 中文版阅读入口">
 </header>
 
     <div class="container-fluid td-outer">
-      <div class="td-main td-shell-layout td-shell-layout--w-wide td-shell-layout--no-toc"
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
            style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
         <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
   <div class="td-shell-sidebar__panel">
@@ -285,51 +285,99 @@ DDIA 中文版阅读入口">
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notesddiareliability-li">
+      id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/reliability/" title="可靠性与尾延迟"
+      <a href="/design-notes/ddia/data-models/" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
-        id="m-design-notesddiareliability"><span>可靠性与尾延迟</span></a>
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/" title="索引与存储引擎"
+      <a href="/design-notes/ddia/storage/" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
-        id="m-design-notesddiastorage"><span>索引与存储引擎</span></a>
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/" title="复制与读写一致性"
+      <a href="/design-notes/ddia/replication/" title="第 6 章 · 复制"
         class="td-shell-tree__link"
-        id="m-design-notesddiareplication"><span>复制与读写一致性</span></a>
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/" title="分区与热点"
+      <a href="/design-notes/ddia/partition/" title="第 7 章 · 分片"
         class="td-shell-tree__link"
-        id="m-design-notesddiapartition"><span>分区与热点</span></a>
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/" title="事务与幂等"
+      <a href="/design-notes/ddia/transactions/" title="第 8 章 · 事务"
         class="td-shell-tree__link"
-        id="m-design-notesddiatransactions"><span>事务与幂等</span></a>
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/" title="流处理与事件时间"
+      <a href="/design-notes/ddia/streams/" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
-        id="m-design-notesddiastreams"><span>流处理与事件时间</span></a>
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
     </div>
   </li></ul>
@@ -487,66 +535,48 @@ DDIA 中文版阅读入口">
   <h1>DDIA · 数据系统原理</h1>
 </div>
 
-  
+  <div class="lead">《设计数据密集型应用》第二版全书导读与中文原文索引</div>
 	<header class="td-article-meta">
 		
 </header>
-	<p>围绕《设计数据密集型应用》整理的主题笔记。用一条查询、一次故障或一个小实验，解释系统做出取舍的原因。</p>
-<p><a href="https://ddia.vonng.com/part-i/">DDIA 中文版阅读入口</a></p>
+	<p>点章名看笔记，点「原文」读中文译文。每章开头可按小节或图表编号跳转。</p>
+<p class="ddia-links ddia-tools"><a href="https://ddia.vonng.com/preface/">序言</a>　<a href="https://ddia.vonng.com/toc/">完整目录</a>　<a href="https://ddia.vonng.com/glossary/">术语表</a>　<a href="https://ddia.vonng.com/indexes/">全书索引</a></p>
+<h2 id="第一部分数据系统基础">第一部分　数据系统基础<a class="td-heading-self-link" href="#%e7%ac%ac%e4%b8%80%e9%83%a8%e5%88%86%e6%95%b0%e6%8d%ae%e7%b3%bb%e7%bb%9f%e5%9f%ba%e7%a1%80" aria-label="链接到此标题"></a>
+</h2>
+<p class="ddia-question">一次读写，怎样从应用里的对象变成磁盘上的字节？　<a href="https://ddia.vonng.com/part-i/">分部导言 ↗</a></p>
+<ul class="ddia-catalog">
+<li><em>01</em> <a href="/design-notes/ddia/tradeoffs/">数据系统架构中的权衡</a> <a href="https://ddia.vonng.com/ch1/" title="第 1 章中文原文">原文 ↗</a></li>
+<li><em>02</em> <a href="/design-notes/ddia/requirements/">定义非功能性需求</a> <a href="https://ddia.vonng.com/ch2/" title="第 2 章中文原文">原文 ↗</a></li>
+<li><em>03</em> <a href="/design-notes/ddia/data-models/">数据模型与查询语言</a> <a href="https://ddia.vonng.com/ch3/" title="第 3 章中文原文">原文 ↗</a></li>
+<li><em>04</em> <a href="/design-notes/ddia/storage/">存储与检索</a> <a href="https://ddia.vonng.com/ch4/" title="第 4 章中文原文">原文 ↗</a></li>
+<li><em>05</em> <a href="/design-notes/ddia/encoding/">编码与演化</a> <a href="https://ddia.vonng.com/ch5/" title="第 5 章中文原文">原文 ↗</a></li>
+</ul>
+<h2 id="第二部分分布式数据">第二部分　分布式数据<a class="td-heading-self-link" href="#%e7%ac%ac%e4%ba%8c%e9%83%a8%e5%88%86%e5%88%86%e5%b8%83%e5%bc%8f%e6%95%b0%e6%8d%ae" aria-label="链接到此标题"></a>
+</h2>
+<p class="ddia-question">数据分散到多台机器之后，哪些承诺还能兑现？　<a href="https://ddia.vonng.com/part-ii/">分部导言 ↗</a></p>
+<ul class="ddia-catalog">
+<li><em>06</em> <a href="/design-notes/ddia/replication/">复制</a> <a href="https://ddia.vonng.com/ch6/" title="第 6 章中文原文">原文 ↗</a></li>
+<li><em>07</em> <a href="/design-notes/ddia/partition/">分片</a> <a href="https://ddia.vonng.com/ch7/" title="第 7 章中文原文">原文 ↗</a></li>
+<li><em>08</em> <a href="/design-notes/ddia/transactions/">事务</a> <a href="https://ddia.vonng.com/ch8/" title="第 8 章中文原文">原文 ↗</a></li>
+<li><em>09</em> <a href="/design-notes/ddia/distributed-systems/">分布式系统的麻烦</a> <a href="https://ddia.vonng.com/ch9/" title="第 9 章中文原文">原文 ↗</a></li>
+<li><em>10</em> <a href="/design-notes/ddia/consistency/">一致性与共识</a> <a href="https://ddia.vonng.com/ch10/" title="第 10 章中文原文">原文 ↗</a></li>
+</ul>
+<h2 id="第三部分衍生数据">第三部分　衍生数据<a class="td-heading-self-link" href="#%e7%ac%ac%e4%b8%89%e9%83%a8%e5%88%86%e8%a1%8d%e7%94%9f%e6%95%b0%e6%8d%ae" aria-label="链接到此标题"></a>
+</h2>
+<p class="ddia-question">从一条记录到一项决定，怎样验证结果并承担责任？　<a href="https://ddia.vonng.com/part-iii/">分部导言 ↗</a></p>
+<ul class="ddia-catalog">
+<li><em>11</em> <a href="/design-notes/ddia/batch/">批处理</a> <a href="https://ddia.vonng.com/ch11/" title="第 11 章中文原文">原文 ↗</a></li>
+<li><em>12</em> <a href="/design-notes/ddia/streams/">流处理</a> <a href="https://ddia.vonng.com/ch12/" title="第 12 章中文原文">原文 ↗</a></li>
+<li><em>13</em> <a href="/design-notes/ddia/streaming-systems/">流式系统的哲学</a> <a href="https://ddia.vonng.com/ch13/" title="第 13 章中文原文">原文 ↗</a></li>
+<li><em>14</em> <a href="/design-notes/ddia/ethics/">做正确的事情</a> <a href="https://ddia.vonng.com/ch14/" title="第 14 章中文原文">原文 ↗</a></li>
+</ul>
+<h2 id="延伸阅读">延伸阅读<a class="td-heading-self-link" href="#%e5%bb%b6%e4%bc%b8%e9%98%85%e8%af%bb" aria-label="链接到此标题"></a>
+</h2>
+<p><a href="/design-notes/ddia/reliability/">专题练习 · 可靠性与尾延迟</a>　<a href="https://ddia.vonng.com/colophon/">后记</a>　<a href="https://ddia.vonng.com/contrib/">翻译贡献者</a></p>
+<p>《设计数据密集型应用》第二版由 Martin Kleppmann 和 Chris Riccomini 合著，冯若航（Vonng）与中文翻译贡献者翻译。本站整理个人读书笔记和项目练习，原文链接指向 <a href="https://ddia.vonng.com/">DDIA 中文站</a>。</p>
 
 	
-    <div class="td-section-index td-section-index--list">
-    
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/tradeoffs/">第 1 章 · 数据系统架构中的权衡</a>
-                </h2>
-                <p>超市收银时要快速更新几条记录，分析师却想统计各店整月的收入。两类查询该不该共用一个数据库？</p>
-            </div>
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/requirements/">第 2 章 · 定义非功能性需求</a>
-                </h2>
-                <p>首页一打开就有内容，刚发的帖子却迟迟看不到。这个系统到底快不快？</p>
-            </div>
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/reliability/">可靠性与尾延迟</a>
-                </h2>
-                <p>为什么平均响应很快，用户仍然频繁遇到卡顿？</p>
-            </div>
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/storage/">索引与存储引擎</a>
-                </h2>
-                <p>写一条文档记录，为什么还要更新好几棵树？</p>
-            </div>
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/replication/">复制与读写一致性</a>
-                </h2>
-                <p>刚上传的手册，在搜索页为什么找不到？</p>
-            </div>
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/partition/">分区与热点</a>
-                </h2>
-                <p>机器翻倍，为什么最忙的节点还是忙？</p>
-            </div>
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/transactions/">事务与幂等</a>
-                </h2>
-                <p>客户端超时重试，如何保证只生成一张工单？</p>
-            </div>
-        <div class="td-section-index__entry">
-                <h2 class="h5">
-                    <a href="/design-notes/ddia/streams/">流处理与事件时间</a>
-                </h2>
-                <p>迟到两分钟的点击，该记在哪一分钟？</p>
-            </div>
-        </div>
-<div class="td-page-end">
+    <div class="td-page-end">
   
   
   
@@ -567,7 +597,50 @@ DDIA 中文版阅读入口">
 
           </article>
         </main>
-        
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#第一部分数据系统基础">第一部分　数据系统基础</a></li>
+    <li><a href="#第二部分分布式数据">第二部分　分布式数据</a></li>
+    <li><a href="#第三部分衍生数据">第三部分　衍生数据</a></li>
+    <li><a href="#延伸阅读">延伸阅读</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
       </div>
       <footer class="td-shell-footline d-print-none" data-td-shell-footer>
   <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
@@ -767,7 +840,7 @@ DDIA 中文版阅读入口">
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5bb233a724e3eeb770feb5d934f02ed8.json"
+     data-td-index-src="/design-notes/offline-search-index.zh.129f684750ce63628cbe710e7a439498.json"
      data-td-max-results="12"
      data-td-t-empty="未找到结果"
      data-td-t-loading="正在加载搜索索引…"

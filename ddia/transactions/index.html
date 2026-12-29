@@ -53,25 +53,25 @@
 <link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/ddia/transactions/index.md">
 
 <link rel="prev" href="/design-notes/ddia/partition/">
-<link rel="next" href="/design-notes/ddia/streams/"><meta name="robots" content="index, follow">
+<link rel="next" href="/design-notes/ddia/distributed-systems/"><meta name="robots" content="index, follow">
 
 
-<title>事务与幂等 | 设计笔记</title>
-<meta name="description" content="客户端超时重试，如何保证只生成一张工单？">
+<title>第 8 章 · 事务 | 设计笔记</title>
+<meta name="description" content="两名医生都确认还有同事值班，为什么最后一个人也没留下？">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/ddia/transactions/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/ddia/transactions/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/ddia/transactions/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="事务与幂等">
-	<meta property="og:description" content="客户端超时重试，如何保证只生成一张工单？">
+	<meta property="og:title" content="第 8 章 · 事务">
+	<meta property="og:description" content="两名医生都确认还有同事值班，为什么最后一个人也没留下？">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ddia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"客户端超时重试，如何保证只生成一张工单？","headline":"事务与幂等","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/transactions/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/transactions/","name":"事务与幂等","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"两名医生都确认还有同事值班，为什么最后一个人也没留下？","headline":"第 8 章 · 事务","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/transactions/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/transactions/","name":"第 8 章 · 事务","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="事务与幂等">
-	<meta name="twitter:description" content="客户端超时重试，如何保证只生成一张工单？">
+	<meta name="twitter:title" content="第 8 章 · 事务">
+	<meta name="twitter:description" content="两名医生都确认还有同事值班，为什么最后一个人也没留下？">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -107,6 +107,11 @@
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+<link rel="stylesheet" href="/design-notes/ddia.css">
 
 
   </head>
@@ -282,51 +287,99 @@
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notesddiareliability-li">
+      id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/reliability/" title="可靠性与尾延迟"
+      <a href="/design-notes/ddia/data-models/" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
-        id="m-design-notesddiareliability"><span>可靠性与尾延迟</span></a>
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/" title="索引与存储引擎"
+      <a href="/design-notes/ddia/storage/" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
-        id="m-design-notesddiastorage"><span>索引与存储引擎</span></a>
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/" title="复制与读写一致性"
+      <a href="/design-notes/ddia/replication/" title="第 6 章 · 复制"
         class="td-shell-tree__link"
-        id="m-design-notesddiareplication"><span>复制与读写一致性</span></a>
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/" title="分区与热点"
+      <a href="/design-notes/ddia/partition/" title="第 7 章 · 分片"
         class="td-shell-tree__link"
-        id="m-design-notesddiapartition"><span>分区与热点</span></a>
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/ddia/transactions/" aria-current="page" title="事务与幂等"
+      <a href="/design-notes/ddia/transactions/" aria-current="page" title="第 8 章 · 事务"
         class="td-shell-tree__link active"
-        id="m-design-notesddiatransactions"><span>事务与幂等</span></a>
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/" title="流处理与事件时间"
+      <a href="/design-notes/ddia/streams/" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
-        id="m-design-notesddiastreams"><span>流处理与事件时间</span></a>
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
     </div>
   </li></ul>
@@ -455,7 +508,7 @@
       <li class="breadcrumb-item">
         <a href="/design-notes/ddia/">DDIA · 数据系统原理</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        事务与幂等</li>
+        第 8 章 · 事务</li>
   </ol>
 </nav>
 
@@ -489,16 +542,118 @@
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1>事务与幂等</h1>
+  <h1>第 8 章 · 事务</h1>
 </div>
 
-	<div class="lead">客户端超时重试，如何保证只生成一张工单？</div>
+	<div class="lead">两名医生都确认还有同事值班，为什么最后一个人也没留下？</div>
 	<header class="td-article-meta">
 		
 </header>
-	<p>服务已成功写入工单，但响应在网络中丢失。用户再次提交时，服务端无法从请求内容本身判断这是重试还是第二张内容相同的工单。</p>
-<h2 id="给业务动作一个身份">给业务动作一个身份<a class="td-heading-self-link" href="#%e7%bb%99%e4%b8%9a%e5%8a%a1%e5%8a%a8%e4%bd%9c%e4%b8%80%e4%b8%aa%e8%ba%ab%e4%bb%bd" aria-label="链接到此标题"></a>
+	<p class="ddia-links"><a href="https://ddia.vonng.com/ch8/">阅读第 8 章全文 ↗</a>　<a href="https://ddia.vonng.com/ch8/index.md">原文 Markdown</a>　<a href="/design-notes/ddia/transactions/#main-idea">章节主旨</a>　<a href="/design-notes/ddia/transactions/#mixups">易混点</a>　<a href="/design-notes/ddia/transactions/#practice">项目练习</a></p>
+<details class="recall">
+  <summary>原文目录 · 63 个小节</summary>
+  <div><p><strong><a href="https://ddia.vonng.com/ch8/#sec_transactions_overview">事务到底是什么？</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch8/#sec_transactions_acid">ACID 的含义</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_acid_atomicity">原子性</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_acid_consistency">一致性</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_acid_isolation">隔离性</a>　·　<a href="https://ddia.vonng.com/ch8/#durability">持久性</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_multi_object">单对象与多对象操作</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_single_object">单对象写入</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_need">多对象事务的需求</a>　·　<a href="https://ddia.vonng.com/ch8/#handling-errors-and-aborts">处理错误和中止</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch8/#sec_transactions_isolation_levels">弱隔离级别</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch8/#sec_transactions_read_committed">读已提交</a>　·　<a href="https://ddia.vonng.com/ch8/#no-dirty-reads">没有脏读</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_dirty_write">没有脏写</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_read_committed_impl">实现读已提交</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_snapshot_isolation">快照隔离与可重复读</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_snapshot_impl">多版本并发控制（MVCC）</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_mvcc_visibility">观察一致快照的可见性规则</a>　·　<a href="https://ddia.vonng.com/ch8/#indexes-and-snapshot-isolation">索引与快照隔离</a>　·　<a href="https://ddia.vonng.com/ch8/#snapshot-isolation-repeatable-read-and-naming-confusion">快照隔离、可重复读和命名混淆</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_lost_update">防止丢失更新</a>　·　<a href="https://ddia.vonng.com/ch8/#atomic-write-operations">原子写操作</a>　·　<a href="https://ddia.vonng.com/ch8/#explicit-locking">显式锁定</a>　·　<a href="https://ddia.vonng.com/ch8/#automatically-detecting-lost-updates">自动检测丢失更新</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_compare_and_set">条件写入（比较并设置）</a>　·　<a href="https://ddia.vonng.com/ch8/#conflict-resolution-and-replication">冲突解决与复制</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_write_skew">写偏差与幻读</a>　·　<a href="https://ddia.vonng.com/ch8/#characterizing-write-skew">写偏差的特征</a>　·　<a href="https://ddia.vonng.com/ch8/#more-examples-of-write-skew">写偏差的更多例子</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_phantom">导致写偏差的幻读</a>　·　<a href="https://ddia.vonng.com/ch8/#materializing-conflicts">物化冲突</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch8/#sec_transactions_serializability">可串行化</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch8/#sec_transactions_serial">实际串行执行</a>　·　<a href="https://ddia.vonng.com/ch8/#encapsulating-transactions-in-stored-procedures">将事务封装在存储过程中</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_stored_proc_tradeoffs">存储过程的利弊</a>　·　<a href="https://ddia.vonng.com/ch8/#sharding">分片</a>　·　<a href="https://ddia.vonng.com/ch8/#summary-of-serial-execution">串行执行总结</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_2pl">两阶段锁定（2PL）</a>　·　<a href="https://ddia.vonng.com/ch8/#implementation-of-two-phase-locking">两阶段锁定的实现</a>　·　<a href="https://ddia.vonng.com/ch8/#performance-of-two-phase-locking">两阶段锁定的性能</a>　·　<a href="https://ddia.vonng.com/ch8/#predicate-locks">谓词锁</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_2pl_range">索引范围锁</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_ssi">可串行化快照隔离（SSI）</a>　·　<a href="https://ddia.vonng.com/ch8/#pessimistic-versus-optimistic-concurrency-control">悲观并发控制与乐观并发控制</a>　·　<a href="https://ddia.vonng.com/ch8/#decisions-based-on-an-outdated-premise">基于过时前提的决策</a>　·　<a href="https://ddia.vonng.com/ch8/#detecting-stale-mvcc-reads">检测陈旧的 MVCC 读取</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_detecting_writes_affect_reads">检测影响先前读取的写入</a>　·　<a href="https://ddia.vonng.com/ch8/#performance-of-serializable-snapshot-isolation">可串行化快照隔离的性能</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch8/#sec_transactions_distributed">分布式事务</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch8/#sec_transactions_2pc">两阶段提交（2PC）</a>　·　<a href="https://ddia.vonng.com/ch8/#a-system-of-promises">系统承诺</a>　·　<a href="https://ddia.vonng.com/ch8/#coordinator-failure">协调者失效</a>　·　<a href="https://ddia.vonng.com/ch8/#three-phase-commit">三阶段提交</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_xa">跨不同系统的分布式事务</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_exactly_once">恰好一次消息处理</a>　·　<a href="https://ddia.vonng.com/ch8/#xa-transactions">XA 事务</a>　·　<a href="https://ddia.vonng.com/ch8/#holding-locks-while-in-doubt">存疑时持有锁</a>　·　<a href="https://ddia.vonng.com/ch8/#recovering-from-coordinator-failure">从协调者失效中恢复</a>　·　<a href="https://ddia.vonng.com/ch8/#problems-with-xa-transactions">XA 事务的问题</a>　·　<a href="https://ddia.vonng.com/ch8/#sec_transactions_internal">数据库内部的分布式事务</a>　·　<a href="https://ddia.vonng.com/ch8/#exactly-once-message-processing-revisited">再谈恰好一次消息处理</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch8/#summary">总结</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch8/#references">参考文献</a></p>
+</div>
+</details>
+
+<details class="recall">
+  <summary>图表与示例 · 17 项</summary>
+  <div><p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch8/#fig_transactions_increment">图 8-1</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_read_uncommitted">图 8-2</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_atomicity">图 8-3</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_read_committed">图 8-4</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_dirty_writes">图 8-5</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_item_many_preceders">图 8-6</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_mvcc">图 8-7</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_write_skew">图 8-8</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_stored_proc">图 8-9</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_detect_mvcc">图 8-10</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_detect_index_range">图 8-11</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_non_atomic">图 8-12</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_two_phase_commit">图 8-13</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_2pc_crash">图 8-14</a></p>
+<p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch8/#ch_transactions_isolation_levels">表 8-1</a></p>
+<p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch8/#fig_transactions_select_for_update">示例 8-1</a>　<a href="https://ddia.vonng.com/ch8/#fig_transactions_meeting_rooms">示例 8-2</a></p>
+</div>
+</details>
+
+<h2 id="review">一、术语速查<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
 </h2>
+<details class="recall">
+  <summary>展开 7 个术语</summary>
+  <div><ul>
+<li><strong>原子性</strong>　一组修改整体提交或整体撤销。</li>
+<li><strong>一致性</strong>　事务前后，应用要求的数据约束仍然成立。</li>
+<li><strong>隔离性</strong>　并发事务能在多大程度上观察和影响彼此。</li>
+<li><strong>持久性</strong>　在声明的故障范围内，系统能保住已经确认的提交。</li>
+<li><strong>快照</strong>　按确定的可见性规则读取同一个逻辑时点的数据。</li>
+<li><strong>写偏差</strong>　事务依据重叠的读取结果修改不同对象，合起来破坏约束。</li>
+<li><strong>可串行化</strong>　并发执行的效果与某种逐个执行的顺序一致。</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>事务要保护一组修改，也要保护做决定时依赖的前提。两位医生都看见两人值班，各自只修改自己的记录，结果却破坏了至少一人值班的规则。判断隔离级别够不够，先写出业务必须始终满足的条件。</p>
+<h2 id="study-points">三、按原文顺序梳理的 20 个知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="事务提供哪些保证">事务提供哪些保证<a class="td-heading-self-link" href="#%e4%ba%8b%e5%8a%a1%e6%8f%90%e4%be%9b%e5%93%aa%e4%ba%9b%e4%bf%9d%e8%af%81" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch8/#sec_transactions_overview">回看原文 · 事务到底是什么？</a></p>
+<ol>
+<li><em>核心</em> <strong>中止的价值</strong>　某一步失败后，数据库撤销之前的修改，应用才有机会从明确状态重试。</li>
+<li><em>支撑</em> <strong>单行原子操作</strong>　一条记录不会只写了一半，仍不能据此断定多行约束受到保护。</li>
+<li><em>支撑</em> <strong>业务约束</strong>　数据库能执行声明出来的约束，其余规则仍需要应用正确表达。</li>
+<li><em>支撑</em> <strong>错误分类</strong>　临时冲突可以重试，输入本身无效时重复提交也无法修正。</li>
+</ol>
+<h3 id="弱隔离下的异常">弱隔离下的异常<a class="td-heading-self-link" href="#%e5%bc%b1%e9%9a%94%e7%a6%bb%e4%b8%8b%e7%9a%84%e5%bc%82%e5%b8%b8" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch8/#sec_transactions_isolation_levels">回看原文 · 弱隔离级别</a></p>
+<ol start="5">
+<li><em>核心</em> <strong>读已提交</strong>　阻止读取其他事务未提交的值，连续两次查询仍可能看到不同快照。</li>
+<li><em>支撑</em> <strong>脏写</strong>　覆盖另一事务尚未提交的写入，会让回滚时的恢复顺序难以确定。</li>
+<li><em>支撑</em> <strong>多版本并发控制</strong>　保留多个版本并按快照筛选，让长查询读旧版本时写入仍可进行。</li>
+<li><em>核心</em> <strong>读偏差</strong>　转账中分别读到一边的旧余额和另一边的新余额，合计就可能出错。</li>
+<li><em>核心</em> <strong>丢失更新</strong>　两个客户端都用旧值计算新值，后写入的结果可能覆盖先前修改。</li>
+<li><em>核心</em> <strong>条件写入</strong>　先验证版本仍等于读取时的值，再决定是否接受修改。</li>
+<li><em>支撑</em> <strong>幻读</strong>　另一笔事务改变了符合筛选条件的记录集合，先前的判断可能失效。</li>
+<li><em>背景</em> <strong>物化冲突</strong>　将跨记录条件落实到双方都要争用的同一行，可以让冲突可见。</li>
+</ol>
+<h3 id="可串行化的三条路径">可串行化的三条路径<a class="td-heading-self-link" href="#%e5%8f%af%e4%b8%b2%e8%a1%8c%e5%8c%96%e7%9a%84%e4%b8%89%e6%9d%a1%e8%b7%af%e5%be%84" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch8/#sec_transactions_serializability">回看原文 · 可串行化</a></p>
+<ol start="13">
+<li><em>核心</em> <strong>实际串行执行</strong>　短事务按顺序执行，省去协调并发的开销，长事务会拖住后面所有工作。</li>
+<li><em>支撑</em> <strong>两阶段锁</strong>　读写之间发生冲突时需要等待，循环等待会形成死锁。</li>
+<li><em>支撑</em> <strong>谓词与范围</strong>　没有查到记录也可能需要保护查询范围，防止并发插入改变判断。</li>
+<li><em>支撑</em> <strong>可串行化快照隔离</strong>　允许先并发运行，跟踪危险的读写依赖，必要时中止并重试。</li>
+</ol>
+<h3 id="多个参与者怎样共同提交">多个参与者怎样共同提交<a class="td-heading-self-link" href="#%e5%a4%9a%e4%b8%aa%e5%8f%82%e4%b8%8e%e8%80%85%e6%80%8e%e6%a0%b7%e5%85%b1%e5%90%8c%e6%8f%90%e4%ba%a4" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch8/#sec_transactions_distributed">回看原文 · 分布式事务</a></p>
+<ol start="17">
+<li><em>核心</em> <strong>准备阶段</strong>　参与者投赞成票前必须保证即使重启也能兑现承诺。</li>
+<li><em>支撑</em> <strong>决定阶段</strong>　协调者在获得必要的同意后持久记录决定，再通知所有参与者。</li>
+<li><em>支撑</em> <strong>不确定窗口</strong>　已经准备好的参与者若收不到决定，可能长时间保留锁和资源。</li>
+<li><em>支撑</em> <strong>跨系统边界</strong>　只有纳入同一协议的参与者才受共同提交保证，外部动作要另行处理。</li>
+</ol>
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<ul>
+<li>各自读取同一个旧快照并修改不同行 <code>--因果--&gt;</code> 写偏差可能绕过单行写冲突检查</li>
+<li>参与者承诺提交后失去协调者的消息 <code>--因果--&gt;</code> 可能阻塞等待最终决定</li>
+<li>两阶段锁控制并发 <code>--对比--&gt;</code> 两阶段提交协调共同决定</li>
+</ul>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>两阶段锁和两阶段提交有什么关系？</strong>　前者控制并发访问，后者让多个参与者统一提交或撤销。</p>
+<p><strong>有快照为什么还会出错？</strong>　快照保证看到一组相互一致的旧值，未必阻止基于旧值作出的并发决策。</p>
+<p><strong>事务失败都能安全重试吗？</strong>　要区分已确定中止和提交结果未知，还要检查外部动作是否已经生效。</p>
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p>先写出必须守住的业务条件，再选择能挡住相应异常的隔离机制。</p>
+<h2 id="practice">【补充】项目练习 · 事务与幂等<a class="td-heading-self-link" href="#practice" aria-label="链接到此标题"></a>
+</h2>
+<p>服务已成功写入工单，但响应在网络中丢失。用户再次提交时，服务端无法从请求内容本身判断这是重试还是第二张内容相同的工单。</p>
+<h3 id="给业务动作一个身份">给业务动作一个身份<a class="td-heading-self-link" href="#%e7%bb%99%e4%b8%9a%e5%8a%a1%e5%8a%a8%e4%bd%9c%e4%b8%80%e4%b8%aa%e8%ba%ab%e4%bb%bd" aria-label="链接到此标题"></a>
+</h3>
 <p>客户端在首次提交时生成 request_id，重试复用它。数据库添加联合唯一约束，防止两个并发请求同时通过“先查再写”的检查。</p>
 <div class="td-code td-code--untitled" id="td-code-abf23f03-fence-0" data-td-code data-td-code-auto-id
      data-td-language="sql" data-td-line-count="2"><div class="td-code__utilities td-code__utilities--compact">
@@ -516,11 +671,11 @@
   <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
 </div>
 <p>两个字段设为非空。保存请求内容摘要，遇到同一 ID 携带不同参数时明确拒绝。</p>
-<h2 id="数据库外的动作怎么办">数据库外的动作怎么办<a class="td-heading-self-link" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e5%a4%96%e7%9a%84%e5%8a%a8%e4%bd%9c%e6%80%8e%e4%b9%88%e5%8a%9e" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="数据库外的动作怎么办">数据库外的动作怎么办<a class="td-heading-self-link" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e5%a4%96%e7%9a%84%e5%8a%a8%e4%bd%9c%e6%80%8e%e4%b9%88%e5%8a%9e" aria-label="链接到此标题"></a>
+</h3>
 <p>创建工单和写入待通知事件可以在同一事务提交。独立任务轮询事件表并发送通知，这就是 Outbox。发送成功后若进程来不及标记，事件可能再次送达，消费者仍需按事件 ID 去重。</p>
-<h2 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
+</h3>
 <p>依次测试正常提交、并发双击、提交成功但响应丢失、通知发送后进程退出。核对业务记录和通知副作用。</p>
 <hr>
 <p><strong>关联阅读</strong>　<a href="/design-notes/cases/ch1/#message-queue">消息队列中的生产者与消费者</a>　·　<a href="https://ddia.vonng.com/part-i/">DDIA 中文版阅读入口</a></p>
@@ -532,12 +687,12 @@
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
   <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/partition/"
-    aria-label="上一页 - 分区与热点" title="分区与热点" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">分区与热点</span>
+    aria-label="上一页 - 第 7 章 · 分片" title="第 7 章 · 分片" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 7 章 · 分片</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/design-notes/ddia/streams/"
-    aria-label="下一页 - 流处理与事件时间" title="流处理与事件时间" data-td-pager-next>
-    <span class="td-pager__title" dir="auto">流处理与事件时间</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/ddia/distributed-systems/"
+    aria-label="下一页 - 第 9 章 · 分布式系统的麻烦" title="第 9 章 · 分布式系统的麻烦" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 9 章 · 分布式系统的麻烦</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -571,9 +726,26 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#给业务动作一个身份">给业务动作一个身份</a></li>
-    <li><a href="#数据库外的动作怎么办">数据库外的动作怎么办</a></li>
-    <li><a href="#再想一步">再想一步</a></li>
+    <li><a href="#review">一、术语速查</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的 20 个知识点</a>
+      <ul>
+        <li><a href="#事务提供哪些保证">事务提供哪些保证</a></li>
+        <li><a href="#弱隔离下的异常">弱隔离下的异常</a></li>
+        <li><a href="#可串行化的三条路径">可串行化的三条路径</a></li>
+        <li><a href="#多个参与者怎样共同提交">多个参与者怎样共同提交</a></li>
+      </ul>
+    </li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+    <li><a href="#practice">【补充】项目练习 · 事务与幂等</a>
+      <ul>
+        <li><a href="#给业务动作一个身份">给业务动作一个身份</a></li>
+        <li><a href="#数据库外的动作怎么办">数据库外的动作怎么办</a></li>
+        <li><a href="#再想一步">再想一步</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   </div>
@@ -790,7 +962,7 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5bb233a724e3eeb770feb5d934f02ed8.json"
+     data-td-index-src="/design-notes/offline-search-index.zh.129f684750ce63628cbe710e7a439498.json"
      data-td-max-results="12"
      data-td-t-empty="未找到结果"
      data-td-t-loading="正在加载搜索索引…"

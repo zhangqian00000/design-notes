@@ -13,7 +13,28 @@
       <loc>https://zhangqian00000.github.io/design-notes/ddia/requirements/</loc>
     </url>
     <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/data-models/</loc>
+    </url>
+    <url>
       <loc>https://zhangqian00000.github.io/design-notes/cases/ch3/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/storage/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/encoding/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/replication/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/partition/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/transactions/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/distributed-systems/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/</loc>
@@ -22,7 +43,19 @@
       <loc>https://zhangqian00000.github.io/design-notes/projects/oncall/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/ddia/reliability/</loc>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/consistency/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/batch/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/streams/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/streaming-systems/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/ddia/ethics/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/cases/</loc>
@@ -31,13 +64,7 @@
       <loc>https://zhangqian00000.github.io/design-notes/projects/interview/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/ddia/storage/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/projects/mewcode/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/ddia/replication/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/projects/</loc>
@@ -46,16 +73,7 @@
       <loc>https://zhangqian00000.github.io/design-notes/projects/devsupport/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/ddia/partition/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/interview/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/ddia/transactions/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/ddia/streams/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/</loc>

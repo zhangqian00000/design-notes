@@ -52,26 +52,26 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/ddia/streams/index.md">
 
-<link rel="prev" href="/design-notes/ddia/transactions/">
-<link rel="next" href="/design-notes/cases/"><meta name="robots" content="index, follow">
+<link rel="prev" href="/design-notes/ddia/batch/">
+<link rel="next" href="/design-notes/ddia/streaming-systems/"><meta name="robots" content="index, follow">
 
 
-<title>流处理与事件时间 | 设计笔记</title>
-<meta name="description" content="迟到两分钟的点击，该记在哪一分钟？">
+<title>第 12 章 · 流处理 | 设计笔记</title>
+<meta name="description" content="两次点击只隔一秒，却相差几分钟才到服务器，怎样把它们算进同一个窗口？">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/ddia/streams/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/ddia/streams/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/ddia/streams/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="流处理与事件时间">
-	<meta property="og:description" content="迟到两分钟的点击，该记在哪一分钟？">
+	<meta property="og:title" content="第 12 章 · 流处理">
+	<meta property="og:description" content="两次点击只隔一秒，却相差几分钟才到服务器，怎样把它们算进同一个窗口？">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ddia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"迟到两分钟的点击，该记在哪一分钟？","headline":"流处理与事件时间","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/streams/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/streams/","name":"流处理与事件时间","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"两次点击只隔一秒，却相差几分钟才到服务器，怎样把它们算进同一个窗口？","headline":"第 12 章 · 流处理","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/streams/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/streams/","name":"第 12 章 · 流处理","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="流处理与事件时间">
-	<meta name="twitter:description" content="迟到两分钟的点击，该记在哪一分钟？">
+	<meta name="twitter:title" content="第 12 章 · 流处理">
+	<meta name="twitter:description" content="两次点击只隔一秒，却相差几分钟才到服务器，怎样把它们算进同一个窗口？">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -107,6 +107,11 @@
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+<link rel="stylesheet" href="/design-notes/ddia.css">
 
 
   </head>
@@ -282,51 +287,99 @@
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notesddiareliability-li">
+      id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/reliability/" title="可靠性与尾延迟"
+      <a href="/design-notes/ddia/data-models/" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
-        id="m-design-notesddiareliability"><span>可靠性与尾延迟</span></a>
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/" title="索引与存储引擎"
+      <a href="/design-notes/ddia/storage/" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
-        id="m-design-notesddiastorage"><span>索引与存储引擎</span></a>
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/" title="复制与读写一致性"
+      <a href="/design-notes/ddia/replication/" title="第 6 章 · 复制"
         class="td-shell-tree__link"
-        id="m-design-notesddiareplication"><span>复制与读写一致性</span></a>
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/" title="分区与热点"
+      <a href="/design-notes/ddia/partition/" title="第 7 章 · 分片"
         class="td-shell-tree__link"
-        id="m-design-notesddiapartition"><span>分区与热点</span></a>
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/" title="事务与幂等"
+      <a href="/design-notes/ddia/transactions/" title="第 8 章 · 事务"
         class="td-shell-tree__link"
-        id="m-design-notesddiatransactions"><span>事务与幂等</span></a>
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/ddia/streams/" aria-current="page" title="流处理与事件时间"
+      <a href="/design-notes/ddia/streams/" aria-current="page" title="第 12 章 · 流处理"
         class="td-shell-tree__link active"
-        id="m-design-notesddiastreams"><span>流处理与事件时间</span></a>
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
     </div>
   </li></ul>
@@ -455,7 +508,7 @@
       <li class="breadcrumb-item">
         <a href="/design-notes/ddia/">DDIA · 数据系统原理</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        流处理与事件时间</li>
+        第 12 章 · 流处理</li>
   </ol>
 </nav>
 
@@ -489,23 +542,130 @@
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1>流处理与事件时间</h1>
+  <h1>第 12 章 · 流处理</h1>
 </div>
 
-	<div class="lead">迟到两分钟的点击，该记在哪一分钟？</div>
+	<div class="lead">两次点击只隔一秒，却相差几分钟才到服务器，怎样把它们算进同一个窗口？</div>
 	<header class="td-article-meta">
 		
 </header>
-	<p>一条点击发生在 10:01:58，网络中断后于 10:03:04 抵达。按处理时间统计会记在 10:03，按事件时间则记在 10:01。两种口径回答不同的问题。</p>
-<h2 id="时间窗口与水位线">时间窗口与水位线<a class="td-heading-self-link" href="#%e6%97%b6%e9%97%b4%e7%aa%97%e5%8f%a3%e4%b8%8e%e6%b0%b4%e4%bd%8d%e7%ba%bf" aria-label="链接到此标题"></a>
+	<p class="ddia-links"><a href="https://ddia.vonng.com/ch12/">阅读第 12 章全文 ↗</a>　<a href="https://ddia.vonng.com/ch12/index.md">原文 Markdown</a>　<a href="/design-notes/ddia/streams/#main-idea">章节主旨</a>　<a href="/design-notes/ddia/streams/#mixups">易混点</a>　<a href="/design-notes/ddia/streams/#practice">项目练习</a></p>
+<details class="recall">
+  <summary>原文目录 · 52 个小节</summary>
+  <div><p><strong><a href="https://ddia.vonng.com/ch12/#sec_stream_transmit">传递事件流</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch12/#sec_stream_messaging">消息传递系统</a>　·　<a href="https://ddia.vonng.com/ch12/#id296">直接从生产者传递给消费者</a>　·　<a href="https://ddia.vonng.com/ch12/#id433">消息代理</a>　·　<a href="https://ddia.vonng.com/ch12/#id297">消息代理与数据库的对比</a>　·　<a href="https://ddia.vonng.com/ch12/#id298">多个消费者</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_reordering">确认应答与重新传递</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_log">基于日志的消息代理</a>　·　<a href="https://ddia.vonng.com/ch12/#id300">使用日志进行消息存储</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_logs_vs_messaging">日志与传统消息传递的比较</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_log_offsets">消费者偏移量</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_disk_usage">磁盘空间使用</a>　·　<a href="https://ddia.vonng.com/ch12/#id459">当消费者跟不上生产者时</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_replay">重播旧消息</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch12/#sec_stream_databases">数据库与流</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch12/#sec_stream_sync">保持系统同步</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_cdc">变更数据捕获</a>　·　<a href="https://ddia.vonng.com/ch12/#id307">变更数据捕获的实现</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_cdc_snapshot">初始快照</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_log_compaction">日志压实</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_change_api">变更流的 API 支持</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_event_sourcing">变更数据捕获与事件溯源</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_immutability">状态、流和不变性</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_immutability_pros">不可变事件的优点</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_deriving_views">从同一事件日志中派生多个视图</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_concurrency">并发控制</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_immutability_limitations">不变性的局限</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch12/#sec_stream_processing">流处理</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch12/#sec_stream_uses">流处理的应用</a>　·　<a href="https://ddia.vonng.com/ch12/#id317">复合事件处理</a>　·　<a href="https://ddia.vonng.com/ch12/#id318">流分析</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_mat_view">维护物化视图</a>　·　<a href="https://ddia.vonng.com/ch12/#id320">在流上搜索</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_actors_drpc">事件驱动架构与 RPC</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_time">时间推理</a>　·　<a href="https://ddia.vonng.com/ch12/#id322">事件时间与处理时间</a>　·　<a href="https://ddia.vonng.com/ch12/#id323">处理滞留事件</a>　·　<a href="https://ddia.vonng.com/ch12/#id438">你用的是谁的时钟？</a>　·　<a href="https://ddia.vonng.com/ch12/#id324">窗口的类型</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_joins">流连接</a>　·　<a href="https://ddia.vonng.com/ch12/#id440">流流连接（窗口连接）</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_table_joins">流表连接（流扩充）</a>　·　<a href="https://ddia.vonng.com/ch12/#id326">表表连接（维护物化视图）</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_join_time">连接的时间依赖性</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_fault_tolerance">容错</a>　·　<a href="https://ddia.vonng.com/ch12/#id329">微批处理与检查点</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_atomic_commit">再谈原子提交</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_idempotence">幂等性</a>　·　<a href="https://ddia.vonng.com/ch12/#sec_stream_state_fault_tolerance">失败后重建状态</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch12/#id332">本章小结</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch12/#%E8%84%9A%E6%B3%A8">脚注</a>　·　<a href="https://ddia.vonng.com/ch12/#references">参考文献</a></p>
+</div>
+</details>
+
+<details class="recall">
+  <summary>图表与示例 · 8 项</summary>
+  <div><p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch12/#fig_stream_multi_consumer">图 12-1</a>　<a href="https://ddia.vonng.com/ch12/#fig_stream_redelivery">图 12-2</a>　<a href="https://ddia.vonng.com/ch12/#fig_stream_kafka_partitions">图 12-3</a>　<a href="https://ddia.vonng.com/ch12/#fig_stream_write_order">图 12-4</a>　<a href="https://ddia.vonng.com/ch12/#fig_stream_change_capture">图 12-5</a>　<a href="https://ddia.vonng.com/ch12/#fig_stream_compaction">图 12-6</a>　<a href="https://ddia.vonng.com/ch12/#fig_stream_integral">图 12-7</a>　<a href="https://ddia.vonng.com/ch12/#fig_stream_processing_time">图 12-8</a></p>
+</div>
+</details>
+
+<h2 id="review">一、术语速查<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
 </h2>
+<details class="recall">
+  <summary>展开 7 个术语</summary>
+  <div><ul>
+<li><strong>事件</strong>　对一次已发生的事情的记录，例如一次点击。</li>
+<li><strong>消息代理</strong>　接收生产者的消息，再将它们交给消费者的中间服务。</li>
+<li><strong>偏移量</strong>　一条记录在某个日志分片中的位置标记。</li>
+<li><strong>变更数据捕获（CDC）</strong>　把数据库中已提交的变化提取出来，传给其他系统。</li>
+<li><strong>事件时间</strong>　事件实际发生的时刻，通常由事件来源写入。</li>
+<li><strong>水位线</strong>　处理器对事件时间已经推进到哪里的估计，用来决定何时输出阶段结果。</li>
+<li><strong>幂等</strong>　相同操作执行多次，对相关状态的最终影响与执行一次相同。</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>事件到达的次序可能不同于事情发生的次序。要回答某一分钟发生了多少次点击，先决定看哪一只钟，再决定等迟到的记录多久。发生故障后，系统还得知道已经算到了哪一条，哪些结果已经交给下游。</p>
+<h2 id="study-points">三、按原文顺序梳理的 19 个知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="消息读完后还能再读吗">消息读完后还能再读吗<a class="td-heading-self-link" href="#%e6%b6%88%e6%81%af%e8%af%bb%e5%ae%8c%e5%90%8e%e8%bf%98%e8%83%bd%e5%86%8d%e8%af%bb%e5%90%97" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch12/#sec_stream_transmit">回看原文 · 传递事件流</a></p>
+<ol>
+<li><em>核心</em> <strong>确认与重投</strong>　消费者做完工作却来不及确认，代理可能把消息再交付一次。</li>
+<li><em>支撑</em> <strong>分工与广播</strong>　一组消费者可以分摊任务，不同消费组也可以各自处理同一份输入。</li>
+<li><em>支撑</em> <strong>有序范围</strong>　基于日志的代理通常保证单个分片内的顺序，跨分片没有天然的统一顺序。</li>
+<li><em>支撑</em> <strong>记录进度</strong>　保存每个分片的消费位置，可以在恢复时从对应位置继续。</li>
+<li><em>支撑</em> <strong>保留期限</strong>　消费者落后太久，没读到的旧记录可能已被清理。</li>
+</ol>
+<h3 id="数据库怎样带动搜索索引">数据库怎样带动搜索索引<a class="td-heading-self-link" href="#%e6%95%b0%e6%8d%ae%e5%ba%93%e6%80%8e%e6%a0%b7%e5%b8%a6%e5%8a%a8%e6%90%9c%e7%b4%a2%e7%b4%a2%e5%bc%95" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch12/#sec_stream_databases">回看原文 · 数据库与流</a></p>
+<ol start="6">
+<li><em>核心</em> <strong>双写风险</strong>　两次写入中途失败或在两处以不同顺序生效，都会造成结果分歧。</li>
+<li><em>支撑</em> <strong>初始同步</strong>　先取得一致快照，再接上对应位置之后的变更，才能覆盖复制期间发生的更新。</li>
+<li><em>核心</em> <strong>日志压实</strong>　保留每个键较新的状态可以帮助重建当前视图，也会丢掉部分历史变化。</li>
+<li><em>支撑</em> <strong>记录的粒度</strong>　CDC 常呈现行的变化，事件溯源更关心促成变化的业务动作。</li>
+</ol>
+<h3 id="持续维护查询结果">持续维护查询结果<a class="td-heading-self-link" href="#%e6%8c%81%e7%bb%ad%e7%bb%b4%e6%8a%a4%e6%9f%a5%e8%af%a2%e7%bb%93%e6%9e%9c" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch12/#sec_stream_processing">回看原文 · 流处理</a></p>
+<ol start="10">
+<li><em>核心</em> <strong>流分析</strong>　数据不断到来时，处理器持续更新计数或其他汇总状态。</li>
+<li><em>支撑</em> <strong>物化视图</strong>　把每次变更带来的差异应用到已有结果，避免查询时重算全部历史。</li>
+</ol>
+<h3 id="给迟到的事件安排位置">给迟到的事件安排位置<a class="td-heading-self-link" href="#%e7%bb%99%e8%bf%9f%e5%88%b0%e7%9a%84%e4%ba%8b%e4%bb%b6%e5%ae%89%e6%8e%92%e4%bd%8d%e7%bd%ae" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch12/#sec_stream_time">回看原文 · 时间推理</a></p>
+<ol start="12">
+<li><em>核心</em> <strong>时间口径</strong>　按处理时间分组，同一份输入重播时可能得出不同的窗口结果。</li>
+<li><em>支撑</em> <strong>截止与修正</strong>　等得久可以收齐更多迟到记录，先发布结果就要决定如何处理后来的修正。</li>
+<li><em>支撑</em> <strong>窗口类型</strong>　滚动窗口互不重叠，滑动或跳跃窗口可以重叠，会话窗口按活动间隔划分。</li>
+</ol>
+<h3 id="两条输入怎样配对">两条输入怎样配对<a class="td-heading-self-link" href="#%e4%b8%a4%e6%9d%a1%e8%be%93%e5%85%a5%e6%80%8e%e6%a0%b7%e9%85%8d%e5%af%b9" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch12/#sec_stream_joins">回看原文 · 流连接</a></p>
+<ol start="15">
+<li><em>核心</em> <strong>流与流</strong>　要把展示和点击关联起来，通常需要保留一段时间内能配对的事件。</li>
+<li><em>支撑</em> <strong>流与表</strong>　给事件补充用户信息时，采用事件发生时的资料或当前资料可能得到不同结果。</li>
+<li><em>支撑</em> <strong>表与表</strong>　任一张表发生变化，都可能要求更新已保存的连接结果。</li>
+</ol>
+<h3 id="从故障中恢复">从故障中恢复<a class="td-heading-self-link" href="#%e4%bb%8e%e6%95%85%e9%9a%9c%e4%b8%ad%e6%81%a2%e5%a4%8d" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch12/#sec_stream_fault_tolerance">回看原文 · 容错</a></p>
+<ol start="18">
+<li><em>核心</em> <strong>检查点</strong>　把计算状态和输入进度一起保存，故障后从一致的位置恢复。</li>
+<li><em>核心</em> <strong>写入下游</strong>　重放可能重复产生输出，需要把结果同进度一起提交，或让下游能识别重复。</li>
+</ol>
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<ul>
+<li>消费者完成操作后未能确认 <code>--因果--&gt;</code> 同一条消息可能再次送达</li>
+<li>迟到事件改变已发布的统计 <code>--因果--&gt;</code> 下游需要识别并应用修正</li>
+<li>按发生时刻统计 <code>--对比--&gt;</code> 按处理时刻统计</li>
+</ul>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>消费过的消息会立即消失吗？</strong>　要看代理的保留策略，日志类代理允许在记录仍然存在时回退重读。</p>
+<p><strong>水位线过去就不会再来旧数据吗？</strong>　它给出进度判断，系统仍需为特别晚到的事件设定规则。</p>
+<p><strong>恢复消费位置就能恢复计数吗？</strong>　还要恢复该位置对应的计数状态，或者用足够长的历史重新计算。</p>
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p>对齐事件时间、消费进度与输出状态，才能解释一次重放。</p>
+<h2 id="practice">【补充】项目练习 · 流处理与事件时间<a class="td-heading-self-link" href="#practice" aria-label="链接到此标题"></a>
+</h2>
+<p>一条点击发生在 10:01:58，网络中断后于 10:03:04 抵达。按处理时间统计会记在 10:03，按事件时间则记在 10:01。两种口径回答不同的问题。</p>
+<h3 id="时间窗口与水位线">时间窗口与水位线<a class="td-heading-self-link" href="#%e6%97%b6%e9%97%b4%e7%aa%97%e5%8f%a3%e4%b8%8e%e6%b0%b4%e4%bd%8d%e7%ba%bf" aria-label="链接到此标题"></a>
+</h3>
 <p>使用左闭右开的分钟窗口时，10:02:00 属于下一分钟。水位线表示处理系统对事件时间进度的估计。它帮助判断何时可以输出窗口结果，并不能保证更早的事件永远不会再来。</p>
-<h2 id="允许修正结果">允许修正结果<a class="td-heading-self-link" href="#%e5%85%81%e8%ae%b8%e4%bf%ae%e6%ad%a3%e7%bb%93%e6%9e%9c" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="允许修正结果">允许修正结果<a class="td-heading-self-link" href="#%e5%85%81%e8%ae%b8%e4%bf%ae%e6%ad%a3%e7%bb%93%e6%9e%9c" aria-label="链接到此标题"></a>
+</h3>
 <p>先发布暂定计数，允许一定时间内的迟到数据修正。超出范围的事件写入补算队列。</p>
 <p>例如初值 80，迟到 3 条，输出带版本号的新总数 83。下游采用按键覆盖且只接受更新版本的方式，避免把 80 和 83 相加。</p>
-<h2 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
+</h3>
 <p>流作业支持重放时，要确认外部存储如何处理重复结果。选择覆盖总数或增量累加，会直接影响恢复方案。</p>
 <hr>
 <p><strong>关联阅读</strong>　<a href="/design-notes/cases/ch1/#message-queue">消息队列与异步处理</a>　·　<a href="https://ddia.vonng.com/part-i/">DDIA 中文版阅读入口</a></p>
@@ -516,13 +676,13 @@
   
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
-  <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/transactions/"
-    aria-label="上一页 - 事务与幂等" title="事务与幂等" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">事务与幂等</span>
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/batch/"
+    aria-label="上一页 - 第 11 章 · 批处理" title="第 11 章 · 批处理" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 11 章 · 批处理</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/"
-    aria-label="下一页 - ByteByteGo · 架构案例" title="ByteByteGo · 架构案例" data-td-pager-next>
-    <span class="td-pager__title" dir="auto">ByteByteGo · 架构案例</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/ddia/streaming-systems/"
+    aria-label="下一页 - 第 13 章 · 流式系统的哲学" title="第 13 章 · 流式系统的哲学" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 13 章 · 流式系统的哲学</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -556,9 +716,28 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#时间窗口与水位线">时间窗口与水位线</a></li>
-    <li><a href="#允许修正结果">允许修正结果</a></li>
-    <li><a href="#再想一步">再想一步</a></li>
+    <li><a href="#review">一、术语速查</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的 19 个知识点</a>
+      <ul>
+        <li><a href="#消息读完后还能再读吗">消息读完后还能再读吗</a></li>
+        <li><a href="#数据库怎样带动搜索索引">数据库怎样带动搜索索引</a></li>
+        <li><a href="#持续维护查询结果">持续维护查询结果</a></li>
+        <li><a href="#给迟到的事件安排位置">给迟到的事件安排位置</a></li>
+        <li><a href="#两条输入怎样配对">两条输入怎样配对</a></li>
+        <li><a href="#从故障中恢复">从故障中恢复</a></li>
+      </ul>
+    </li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+    <li><a href="#practice">【补充】项目练习 · 流处理与事件时间</a>
+      <ul>
+        <li><a href="#时间窗口与水位线">时间窗口与水位线</a></li>
+        <li><a href="#允许修正结果">允许修正结果</a></li>
+        <li><a href="#再想一步">再想一步</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   </div>
@@ -775,7 +954,7 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5bb233a724e3eeb770feb5d934f02ed8.json"
+     data-td-index-src="/design-notes/offline-search-index.zh.129f684750ce63628cbe710e7a439498.json"
      data-td-max-results="12"
      data-td-t-empty="未找到结果"
      data-td-t-loading="正在加载搜索索引…"

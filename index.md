@@ -1,14 +1,13 @@
 # 阅读地图
-<div class="cover"><div><div class="over">SYSTEM DESIGN　 /　 NOTES</div><h1>设计笔记</h1><p>读懂数据系统，拆解架构案例，记录四个项目的设计与验证。</p><a href="/design-notes/ddia/reliability/">开始阅读　→</a></div><img src="/design-notes/nodes.svg" alt="通过消息链路相连的三层服务节点"></div>
-
+<div class="cover"><div><div class="over">SYSTEM DESIGN　 /　 NOTES</div><h1>设计笔记</h1><p>读懂数据系统，拆解架构案例，记录四个项目的设计与验证。</p><a href="/design-notes/ddia/tradeoffs/">开始阅读　→</a></div><img src="/design-notes/nodes.svg" alt="通过消息链路相连的三层服务节点"></div>
 
 
 ## DDIA · 数据系统原理
 
-从一次查询出发，理解数据如何写入、复制和分区，以及故障时如何恢复。
+[第二版全书目录 →](/design-notes/ddia/)　14 章笔记，附中文原文、小节与图表索引。
 
 
-<div class="chapters"><a href="/design-notes/ddia/tradeoffs/"><span>01</span>第 1 章 · 数据系统架构中的权衡<b>↗</b></a><a href="/design-notes/ddia/requirements/"><span>02</span>第 2 章 · 定义非功能性需求<b>↗</b></a><a href="/design-notes/ddia/reliability/"><span>03</span>可靠性与尾延迟<b>↗</b></a><a href="/design-notes/ddia/storage/"><span>04</span>索引与存储引擎<b>↗</b></a><a href="/design-notes/ddia/replication/"><span>05</span>复制与读写一致性<b>↗</b></a><a href="/design-notes/ddia/partition/"><span>06</span>分区与热点<b>↗</b></a><a href="/design-notes/ddia/transactions/"><span>07</span>事务与幂等<b>↗</b></a><a href="/design-notes/ddia/streams/"><span>08</span>流处理与事件时间<b>↗</b></a></div>
+<div class="chapters"><a href="/design-notes/ddia/tradeoffs/"><span>01</span>数据系统架构中的权衡<b>↗</b></a><a href="/design-notes/ddia/requirements/"><span>02</span>定义非功能性需求<b>↗</b></a><a href="/design-notes/ddia/data-models/"><span>03</span>数据模型与查询语言<b>↗</b></a><a href="/design-notes/ddia/storage/"><span>04</span>存储与检索<b>↗</b></a><a href="/design-notes/ddia/encoding/"><span>05</span>编码与演化<b>↗</b></a><a href="/design-notes/ddia/replication/"><span>06</span>复制<b>↗</b></a><a href="/design-notes/ddia/partition/"><span>07</span>分片<b>↗</b></a><a href="/design-notes/ddia/transactions/"><span>08</span>事务<b>↗</b></a><a href="/design-notes/ddia/distributed-systems/"><span>09</span>分布式系统的麻烦<b>↗</b></a><a href="/design-notes/ddia/consistency/"><span>10</span>一致性与共识<b>↗</b></a><a href="/design-notes/ddia/batch/"><span>11</span>批处理<b>↗</b></a><a href="/design-notes/ddia/streams/"><span>12</span>流处理<b>↗</b></a><a href="/design-notes/ddia/streaming-systems/"><span>13</span>流式系统的哲学<b>↗</b></a><a href="/design-notes/ddia/ethics/"><span>14</span>做正确的事情<b>↗</b></a></div>
 
 
 ## ByteByteGo · 架构案例
@@ -37,7 +36,7 @@
 
 本节页面：
 
-- [DDIA · 数据系统原理](/design-notes/ddia/)
+- [DDIA · 数据系统原理](/design-notes/ddia/): 《设计数据密集型应用》第二版全书导读与中文原文索引
 - [ByteByteGo · 架构案例](/design-notes/cases/)
 - [项目设计与复盘](/design-notes/projects/)
 - [面经八股](/design-notes/interview/)

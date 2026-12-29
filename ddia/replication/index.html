@@ -52,26 +52,26 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/ddia/replication/index.md">
 
-<link rel="prev" href="/design-notes/ddia/storage/">
+<link rel="prev" href="/design-notes/ddia/encoding/">
 <link rel="next" href="/design-notes/ddia/partition/"><meta name="robots" content="index, follow">
 
 
-<title>复制与读写一致性 | 设计笔记</title>
-<meta name="description" content="刚上传的手册，在搜索页为什么找不到？">
+<title>第 6 章 · 复制 | 设计笔记</title>
+<meta name="description" content="刚保存的资料一度显示正确，刷新后为什么又变成旧版本？">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/ddia/replication/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/ddia/replication/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/ddia/replication/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="复制与读写一致性">
-	<meta property="og:description" content="刚上传的手册，在搜索页为什么找不到？">
+	<meta property="og:title" content="第 6 章 · 复制">
+	<meta property="og:description" content="刚保存的资料一度显示正确，刷新后为什么又变成旧版本？">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="ddia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"刚上传的手册，在搜索页为什么找不到？","headline":"复制与读写一致性","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/replication/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/replication/","name":"复制与读写一致性","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"刚保存的资料一度显示正确，刷新后为什么又变成旧版本？","headline":"第 6 章 · 复制","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/ddia/replication/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/","name":"DDIA · 数据系统原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/ddia/replication/","name":"第 6 章 · 复制","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="复制与读写一致性">
-	<meta name="twitter:description" content="刚上传的手册，在搜索页为什么找不到？">
+	<meta name="twitter:title" content="第 6 章 · 复制">
+	<meta name="twitter:description" content="刚保存的资料一度显示正确，刷新后为什么又变成旧版本？">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -107,6 +107,11 @@
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+<link rel="stylesheet" href="/design-notes/ddia.css">
 
 
   </head>
@@ -282,51 +287,99 @@
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notesddiareliability-li">
+      id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/reliability/" title="可靠性与尾延迟"
+      <a href="/design-notes/ddia/data-models/" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
-        id="m-design-notesddiareliability"><span>可靠性与尾延迟</span></a>
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/" title="索引与存储引擎"
+      <a href="/design-notes/ddia/storage/" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
-        id="m-design-notesddiastorage"><span>索引与存储引擎</span></a>
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/ddia/replication/" aria-current="page" title="复制与读写一致性"
+      <a href="/design-notes/ddia/replication/" aria-current="page" title="第 6 章 · 复制"
         class="td-shell-tree__link active"
-        id="m-design-notesddiareplication"><span>复制与读写一致性</span></a>
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/" title="分区与热点"
+      <a href="/design-notes/ddia/partition/" title="第 7 章 · 分片"
         class="td-shell-tree__link"
-        id="m-design-notesddiapartition"><span>分区与热点</span></a>
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/" title="事务与幂等"
+      <a href="/design-notes/ddia/transactions/" title="第 8 章 · 事务"
         class="td-shell-tree__link"
-        id="m-design-notesddiatransactions"><span>事务与幂等</span></a>
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/" title="流处理与事件时间"
+      <a href="/design-notes/ddia/streams/" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
-        id="m-design-notesddiastreams"><span>流处理与事件时间</span></a>
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
     </div>
   </li></ul>
@@ -455,7 +508,7 @@
       <li class="breadcrumb-item">
         <a href="/design-notes/ddia/">DDIA · 数据系统原理</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        复制与读写一致性</li>
+        第 6 章 · 复制</li>
   </ol>
 </nav>
 
@@ -489,16 +542,113 @@
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1>复制与读写一致性</h1>
+  <h1>第 6 章 · 复制</h1>
 </div>
 
-	<div class="lead">刚上传的手册，在搜索页为什么找不到？</div>
+	<div class="lead">刚保存的资料一度显示正确，刷新后为什么又变成旧版本？</div>
 	<header class="td-article-meta">
 		
 </header>
-	<p>主库确认提交之后，读副本可能还没有回放这一条日志。此时从副本读取的结果落后于用户刚完成的操作。这叫复制延迟。</p>
-<h2 id="先区分两种延迟">先区分两种延迟<a class="td-heading-self-link" href="#%e5%85%88%e5%8c%ba%e5%88%86%e4%b8%a4%e7%a7%8d%e5%bb%b6%e8%bf%9f" aria-label="链接到此标题"></a>
+	<p class="ddia-links"><a href="https://ddia.vonng.com/ch6/">阅读第 6 章全文 ↗</a>　<a href="https://ddia.vonng.com/ch6/index.md">原文 Markdown</a>　<a href="/design-notes/ddia/replication/#main-idea">章节主旨</a>　<a href="/design-notes/ddia/replication/#mixups">易混点</a>　<a href="/design-notes/ddia/replication/#practice">项目练习</a></p>
+<details class="recall">
+  <summary>原文目录 · 43 个小节</summary>
+  <div><p><strong><a href="https://ddia.vonng.com/ch6/#sec_replication_leader">单主复制</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch6/#sec_replication_sync_async">同步复制与异步复制</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_new_replica">设置新的副本</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_failover">处理节点故障</a>　·　<a href="https://ddia.vonng.com/ch6/#follower-failure-catch-up-recovery">追随者失效：追赶恢复</a>　·　<a href="https://ddia.vonng.com/ch6/#leader-failure-failover">领导者失效：故障切换</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_implementation">复制日志的实现</a>　·　<a href="https://ddia.vonng.com/ch6/#statement-based-replication">基于语句的复制</a>　·　<a href="https://ddia.vonng.com/ch6/#write-ahead-log-wal-shipping">预写日志（WAL）传输</a>　·　<a href="https://ddia.vonng.com/ch6/#logical-row-based-log-replication">逻辑（基于行）日志复制</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch6/#sec_replication_lag">复制延迟的问题</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch6/#sec_replication_ryw">读己之写</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_monotonic_reads">单调读</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_consistent_prefix">一致前缀读</a>　·　<a href="https://ddia.vonng.com/ch6/#id131">复制延迟的解决方案</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch6/#sec_replication_multi_leader">多主复制</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch6/#sec_replication_multi_dc">跨地域运行</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_topologies">多主复制拓扑</a>　·　<a href="https://ddia.vonng.com/ch6/#problems-with-different-topologies">不同拓扑的问题</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_offline_clients">同步引擎与本地优先软件</a>　·　<a href="https://ddia.vonng.com/ch6/#real-time-collaboration-offline-first-and-local-first-apps">实时协作、离线优先和本地优先应用</a>　·　<a href="https://ddia.vonng.com/ch6/#pros-and-cons-of-sync-engines">同步引擎的利弊</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_write_conflicts">处理写入冲突</a>　·　<a href="https://ddia.vonng.com/ch6/#conflict-avoidance">冲突避免</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_lww">最后写入者胜（丢弃并发写入）</a>　·　<a href="https://ddia.vonng.com/ch6/#manual-conflict-resolution">手动冲突解决</a>　·　<a href="https://ddia.vonng.com/ch6/#automatic-conflict-resolution">自动冲突解决</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_crdts">CRDT 与操作变换</a>　·　<a href="https://ddia.vonng.com/ch6/#what-is-a-conflict">什么是冲突？</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch6/#sec_replication_leaderless">无主复制</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch6/#id287">当节点故障时写入数据库</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_read_repair">追赶错过的写入</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_quorum_condition">读写仲裁</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_quorum_limitations">仲裁一致性的局限</a>　·　<a href="https://ddia.vonng.com/ch6/#monitoring-staleness">监控陈旧性</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_leaderless_perf">单主与无主复制的性能</a>　·　<a href="https://ddia.vonng.com/ch6/#multi-region-operation">多地区操作</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_concurrent">检测并发写入</a>　·　<a href="https://ddia.vonng.com/ch6/#sec_replication_happens_before">“先发生”关系与并发</a>　·　<a href="https://ddia.vonng.com/ch6/#capturing-the-happens-before-relationship">捕获先发生关系</a>　·　<a href="https://ddia.vonng.com/ch6/#version-vectors">版本向量</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch6/#summary">总结</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch6/#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a></p>
+</div>
+</details>
+
+<details class="recall">
+  <summary>图表与示例 · 16 项</summary>
+  <div><p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch6/#fig_replication_leader_follower">图 6-1</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_sync_replication">图 6-2</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_read_your_writes">图 6-3</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_monotonic_reads">图 6-4</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_consistent_prefix">图 6-5</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_multi_dc">图 6-6</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_topologies">图 6-7</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_causality">图 6-8</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_write_conflict">图 6-9</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_amazon_anomaly">图 6-10</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_ot_crdt">图 6-11</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_quorum_node_outage">图 6-12</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_quorum_overlap">图 6-13</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_concurrency">图 6-14</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_causality_single">图 6-15</a>　<a href="https://ddia.vonng.com/ch6/#fig_replication_causal_dependencies">图 6-16</a></p>
+</div>
+</details>
+
+<h2 id="review">一、术语速查<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
 </h2>
+<details class="recall">
+  <summary>展开 7 个术语</summary>
+  <div><ul>
+<li><strong>领导者</strong>　单主复制里负责接收写入并安排先后次序的副本。</li>
+<li><strong>复制延迟</strong>　变更已在一处生效，另一处尚未追上的时间差。</li>
+<li><strong>读己之写</strong>　用户读数据时可以看到自己先前成功提交的修改。</li>
+<li><strong>单调读</strong>　一个会话已经看过较新的版本，后面的读取不会退回较旧版本。</li>
+<li><strong>一致前缀读</strong>　看到某个结果时，不会遗漏它所依赖的前置写入。</li>
+<li><strong>仲裁</strong>　获得规定数量的副本响应，才把一次操作视为成功。</li>
+<li><strong>版本向量</strong>　记录各副本所知的更新进度，用于区分先后关系与并发版本。</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>复制让同一份数据能在不同节点提供服务，却也让写入确认与读取可见性分开。先看谁有权接受写入，再看确认时哪些节点已经收到数据。若多处都能写，还要定义冲突怎样处理。</p>
+<h2 id="study-points">三、按原文顺序梳理的 17 个知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="单主写入如何传播">单主写入如何传播<a class="td-heading-self-link" href="#%e5%8d%95%e4%b8%bb%e5%86%99%e5%85%a5%e5%a6%82%e4%bd%95%e4%bc%a0%e6%92%ad" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch6/#sec_replication_leader">回看原文 · 单主复制</a></p>
+<ol>
+<li><em>核心</em> <strong>确认时机</strong>　等待同步副本会增加写延迟，异步确认则可能在切主时丢掉尚未复制的提交。</li>
+<li><em>支撑</em> <strong>添加副本</strong>　先复制一致快照，再从对应的日志位置追赶，避免漏掉复制期间发生的修改。</li>
+<li><em>支撑</em> <strong>恢复追随者</strong>　记住已应用的日志位置，重新上线后补齐缺口。</li>
+<li><em>支撑</em> <strong>故障切换</strong>　选出新主后，还要让客户端更新路由，并防止旧主恢复后继续接受写入。</li>
+<li><em>支撑</em> <strong>复制内容</strong>　语句可能依赖非确定性函数，物理日志依赖存储格式，逻辑行变更更容易跨系统使用。</li>
+</ol>
+<h3 id="一个用户能看到什么">一个用户能看到什么<a class="td-heading-self-link" href="#%e4%b8%80%e4%b8%aa%e7%94%a8%e6%88%b7%e8%83%bd%e7%9c%8b%e5%88%b0%e4%bb%80%e4%b9%88" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch6/#sec_replication_lag">回看原文 · 复制延迟的问题</a></p>
+<ol start="6">
+<li><em>核心</em> <strong>刚写完就读取</strong>　可以暂时读取主库，或者等目标副本追到所需位置。</li>
+<li><em>支撑</em> <strong>跨副本刷新</strong>　先读到快副本再读慢副本，界面可能出现内容倒退。</li>
+<li><em>支撑</em> <strong>因果顺序</strong>　回复先于问题出现在页面上，意味着读者看到的历史缺了前面一段。</li>
+</ol>
+<h3 id="多处同时接收修改">多处同时接收修改<a class="td-heading-self-link" href="#%e5%a4%9a%e5%a4%84%e5%90%8c%e6%97%b6%e6%8e%a5%e6%94%b6%e4%bf%ae%e6%94%b9" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch6/#sec_replication_multi_leader">回看原文 · 多主复制</a></p>
+<ol start="9">
+<li><em>核心</em> <strong>跨地区写入</strong>　就近提交可以缩短等待，异地复制时却可能遇到同一对象的不同修改。</li>
+<li><em>背景</em> <strong>离线协作</strong>　设备断网时仍可编辑，恢复连接后必须处理彼此不知情的变更。</li>
+<li><em>支撑</em> <strong>冲突避免</strong>　能把同一对象的修改集中到同一处时，可以减少并发冲突。</li>
+<li><em>支撑</em> <strong>最后写入者胜</strong>　用一个顺序选出赢家很方便，也可能直接丢弃另一位用户的有效修改。</li>
+<li><em>支撑</em> <strong>自动合并</strong>　CRDT 等方法要为具体操作定义合并规则，业务上互斥的决定仍需额外处理。</li>
+</ol>
+<h3 id="无主复制的边界">无主复制的边界<a class="td-heading-self-link" href="#%e6%97%a0%e4%b8%bb%e5%a4%8d%e5%88%b6%e7%9a%84%e8%be%b9%e7%95%8c" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="https://ddia.vonng.com/ch6/#sec_replication_leaderless">回看原文 · 无主复制</a></p>
+<ol start="14">
+<li><em>核心</em> <strong>副本修复</strong>　读取时比较版本可以修复刚读过的数据，后台同步还能照顾冷数据。</li>
+<li><em>支撑</em> <strong>集合相交</strong>　固定的 N 个副本上，W 加 R 大于 N 时读写集合一定相交。</li>
+<li><em>核心</em> <strong>仲裁的局限</strong>　并发写、失败写和临时替代副本都可能让简单的多数派推理失效。</li>
+<li><em>核心</em> <strong>判断并发</strong>　两次写入若互相都没有观察到对方，就可能要保留两个版本供后续合并。</li>
+</ol>
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<ul>
+<li>异步提交后立刻改读另一副本 <code>--因果--&gt;</code> 可能看不到刚才的修改</li>
+<li>不同设备离线编辑同一对象 <code>--因果--&gt;</code> 恢复同步时需要辨别并发版本</li>
+<li>单主集中排序 <code>--对比--&gt;</code> 多主允许独立写入后合并</li>
+</ul>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>复制和备份等价吗？</strong>　误删除也能传播给其他副本，恢复历史状态需要单独保留历史。</p>
+<p><strong>读己之写和单调读有什么区别？</strong>　前者盯住自己提交过的版本，后者盯住自己已经读到的版本。</p>
+<p><strong>读写集合相交就有线性一致性吗？</strong>　相交说明有机会遇到保存新值的节点，并发时如何选值和完成读写还要看协议。</p>
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p>先问写入何时确认，再问每种读法究竟能看到哪个版本。</p>
+<h2 id="practice">【补充】项目练习 · 复制与读写一致性<a class="td-heading-self-link" href="#practice" aria-label="链接到此标题"></a>
+</h2>
+<p>主库确认提交之后，读副本可能还没有回放这一条日志。此时从副本读取的结果落后于用户刚完成的操作。这叫复制延迟。</p>
+<h3 id="先区分两种延迟">先区分两种延迟<a class="td-heading-self-link" href="#%e5%85%88%e5%8c%ba%e5%88%86%e4%b8%a4%e7%a7%8d%e5%bb%b6%e8%bf%9f" aria-label="链接到此标题"></a>
+</h3>
 <figure class="td-diagram td-diagram--mermaid" data-td-diagram>
   <div class="td-diagram__stage" data-td-diagram-stage></div>
   <pre class="td-mermaid-source" tabindex="0"><code class="language-mermaid">flowchart LR
@@ -508,12 +658,12 @@
  D --&gt; E[全文检索]</code></pre>
   <script type="application/json" data-td-diagram-source>"flowchart LR\n A[上传文档] --\u003e B[(主库)]\n B --\u003e|复制日志| C[(只读副本)]\n B --\u003e|异步任务| D[解析与索引]\n D --\u003e E[全文检索]"</script>
 </figure><p>副本落后影响详情页，索引落后影响搜索结果。即便把详情查询全部切回主库，也不会加快 OCR。</p>
-<h2 id="如何读到自己的写入">如何读到自己的写入<a class="td-heading-self-link" href="#%e5%a6%82%e4%bd%95%e8%af%bb%e5%88%b0%e8%87%aa%e5%b7%b1%e7%9a%84%e5%86%99%e5%85%a5" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="如何读到自己的写入">如何读到自己的写入<a class="td-heading-self-link" href="#%e5%a6%82%e4%bd%95%e8%af%bb%e5%88%b0%e8%87%aa%e5%b7%b1%e7%9a%84%e5%86%99%e5%85%a5" aria-label="链接到此标题"></a>
+</h3>
 <p>上传响应直接返回文档 ID 和处理状态。详情页可短暂读取主库，或者等待副本追到指定提交位置。搜索页单独标明是否已建立索引。</p>
 <p>同步复制能缩小特定故障下的数据损失窗口，代价是写入确认要等待更多节点。</p>
-<h2 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="再想一步">再想一步<a class="td-heading-self-link" href="#%e5%86%8d%e6%83%b3%e4%b8%80%e6%ad%a5" aria-label="链接到此标题"></a>
+</h3>
 <p>模拟索引任务暂停 30 秒，检查详情是否可读，搜索是否解释了缺失原因，恢复后是否只出现一条文档。</p>
 <hr>
 <p><strong>关联阅读</strong>　<a href="/design-notes/cases/ch1/#replication">主从复制与故障切换</a>　·　<a href="https://ddia.vonng.com/part-i/">DDIA 中文版阅读入口</a></p>
@@ -524,13 +674,13 @@
   
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
-  <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/storage/"
-    aria-label="上一页 - 索引与存储引擎" title="索引与存储引擎" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">索引与存储引擎</span>
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/ddia/encoding/"
+    aria-label="上一页 - 第 5 章 · 编码与演化" title="第 5 章 · 编码与演化" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 5 章 · 编码与演化</span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/ddia/partition/"
-    aria-label="下一页 - 分区与热点" title="分区与热点" data-td-pager-next>
-    <span class="td-pager__title" dir="auto">分区与热点</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - 第 7 章 · 分片" title="第 7 章 · 分片" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 7 章 · 分片</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -564,9 +714,26 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#先区分两种延迟">先区分两种延迟</a></li>
-    <li><a href="#如何读到自己的写入">如何读到自己的写入</a></li>
-    <li><a href="#再想一步">再想一步</a></li>
+    <li><a href="#review">一、术语速查</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的 17 个知识点</a>
+      <ul>
+        <li><a href="#单主写入如何传播">单主写入如何传播</a></li>
+        <li><a href="#一个用户能看到什么">一个用户能看到什么</a></li>
+        <li><a href="#多处同时接收修改">多处同时接收修改</a></li>
+        <li><a href="#无主复制的边界">无主复制的边界</a></li>
+      </ul>
+    </li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+    <li><a href="#practice">【补充】项目练习 · 复制与读写一致性</a>
+      <ul>
+        <li><a href="#先区分两种延迟">先区分两种延迟</a></li>
+        <li><a href="#如何读到自己的写入">如何读到自己的写入</a></li>
+        <li><a href="#再想一步">再想一步</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   </div>
@@ -831,7 +998,7 @@
 </dialog>
 <script defer src="/design-notes/js/chunks/diagram.min.6206310be1a6d903022ecb44fc27c8a451a4e7a9ea6fbca9b7f606781c4d91a6.js" integrity="sha256-YgYxC&#43;Gm2QMCLstE/CfIpFGk56nqb7ypt/YGeBxNkaY=" crossorigin="anonymous"></script><script type="application/json" data-td-mermaid-config>{"integrity":"sha256-wIkeTAQT0HEK0ZO0MdjLvp0DFjblHEZ9EdqkchuiIJQ=","src":"/design-notes/third_party/mermaid/mermaid.min.c0891e4c0413d0710ad193b431d8cbbe9d031636e51c467d11daa4721ba22094.js"}</script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5bb233a724e3eeb770feb5d934f02ed8.json"
+     data-td-index-src="/design-notes/offline-search-index.zh.129f684750ce63628cbe710e7a439498.json"
      data-td-max-results="12"
      data-td-t-empty="未找到结果"
      data-td-t-loading="正在加载搜索索引…"

@@ -3,7 +3,33 @@
 > 首页一打开就有内容，刚发的帖子却迟迟看不到。这个系统到底快不快？
 ---
 
-[中文原文](https://ddia.vonng.com/ch2/)　·　[对照 Markdown](https://ddia.vonng.com/ch2/index.md)　·　[章节主旨](#main-idea)　·　[易混点](#mixups)
+[阅读第 2 章全文 ↗](https://ddia.vonng.com/ch2/)　[原文 Markdown](https://ddia.vonng.com/ch2/index.md)　[章节主旨](#main-idea)　[易混点](#mixups)　[专题练习](/design-notes/ddia/reliability/)
+{.ddia-links}
+
+<details class="recall">
+  <summary>原文目录 · 23 个小节</summary>
+  <div><p><strong><a href="https://ddia.vonng.com/ch2/#sec_introduction_twitter">案例研究：社交网络首页时间线</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch2/#id20">表示用户、帖子与关注关系</a>　·　<a href="https://ddia.vonng.com/ch2/#sec_introduction_materializing">时间线的物化与更新</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch2/#sec_introduction_percentiles">描述性能</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch2/#id23">延迟与响应时间</a>　·　<a href="https://ddia.vonng.com/ch2/#id24">平均值、中位数与分位数</a>　·　<a href="https://ddia.vonng.com/ch2/#sec_introduction_slo_sla">响应时间指标的应用</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch2/#sec_introduction_reliability">可靠性与容错</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch2/#id27">容错</a>　·　<a href="https://ddia.vonng.com/ch2/#sec_introduction_hardware_faults">硬件与软件故障</a>　·　<a href="https://ddia.vonng.com/ch2/#tolerating-hardware-faults-through-redundancy">通过冗余容忍硬件故障</a>　·　<a href="https://ddia.vonng.com/ch2/#software-faults">软件故障</a>　·　<a href="https://ddia.vonng.com/ch2/#id31">人类与可靠性</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch2/#sec_introduction_scalability">可伸缩性</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch2/#id33">描述负载</a>　·　<a href="https://ddia.vonng.com/ch2/#sec_introduction_shared_nothing">共享内存、共享磁盘与无共享架构</a>　·　<a href="https://ddia.vonng.com/ch2/#id35">可伸缩性原则</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch2/#sec_introduction_maintainability">可维护性</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch2/#id37">可运维性：让运维更轻松</a>　·　<a href="https://ddia.vonng.com/ch2/#id38">简单性：管理复杂度</a>　·　<a href="https://ddia.vonng.com/ch2/#sec_introduction_evolvability">可演化性：让变化更容易</a></p>
+<p><strong><a href="https://ddia.vonng.com/ch2/#summary">总结</a></strong></p>
+<p><a href="https://ddia.vonng.com/ch2/#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a></p>
+</div>
+</details>
+
+
+<details class="recall">
+  <summary>图表与示例 · 6 项</summary>
+  <div><p class="ddia-figlinks"><a href="https://ddia.vonng.com/ch2/#fig_twitter_relational">图 2-1</a>　<a href="https://ddia.vonng.com/ch2/#fig_twitter_timelines">图 2-2</a>　<a href="https://ddia.vonng.com/ch2/#fig_throughput">图 2-3</a>　<a href="https://ddia.vonng.com/ch2/#fig_response_time">图 2-4</a>　<a href="https://ddia.vonng.com/ch2/#fig_lognormal">图 2-5</a>　<a href="https://ddia.vonng.com/ch2/#fig_tail_amplification">图 2-6</a></p>
+</div>
+</details>
+
 
 **阅读说明**　文中数据保留案例假设和研究条件，图 2-1 至图 2-6 依照正文与图注解释。「核心、支撑、背景」表示复习优先级，原文未展开的常识标为【补充】。
 
