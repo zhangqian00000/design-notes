@@ -1,0 +1,1903 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/ch17/index.md">
+
+<link rel="prev" href="/design-notes/economics/ch16/">
+<link rel="next" href="/design-notes/economics/ch18/"><meta name="robots" content="index, follow">
+
+
+<title>第 17 章 · 寡头 | 设计笔记</title>
+<meta name="description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 388–414 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+如果你去商店买网球，回家时你拿的网球可能是WiIson、penn、DunIop或spalding四种牌子中的一种。在美国销售的全部网球几乎都是这四家公司出品的。这几家公司共同决定了网球的生产数量，而且，在市场需求曲线为既定时，也决定了网球的销售价格。">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/ch17/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/ch17/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/ch17/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 17 章 · 寡头">
+	<meta property="og:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 388–414 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+如果你去商店买网球，回家时你拿的网球可能是WiIson、penn、DunIop或spalding四种牌子中的一种。在美国销售的全部网球几乎都是这四家公司出品的。这几家公司共同决定了网球的生产数量，而且，在市场需求曲线为既定时，也决定了网球的销售价格。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 388–414 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n如果你去商店买网球，回家时你拿的网球可能是WiIson、penn、DunIop或spalding四种牌子中的一种。在美国销售的全部网球几乎都是这四家公司出品的。这几家公司共同决定了网球的生产数量，而且，在市场需求曲线为既定时，也决定了网球的销售价格。","headline":"第 17 章 · 寡头","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/ch17/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/ch17/","name":"第 17 章 · 寡头","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 17 章 · 寡头">
+	<meta name="twitter:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 388–414 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+如果你去商店买网球，回家时你拿的网球可能是WiIson、penn、DunIop或spalding四种牌子中的一种。在美国销售的全部网球几乎都是这四家公司出品的。这几家公司共同决定了网球的生产数量，而且，在市场需求曲线为既定时，也决定了网球的销售价格。">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/ch17/" aria-current="page" title="第 17 章 · 寡头"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-b/" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 17 章 · 寡头</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch17/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch17/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/ch17/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 17 章 · 寡头</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="/design-notes/economics/">经济学原理</a>　·　微观经济学分册　第 7 版　·　PDF 第 388–414 页　·　<a href="/design-notes/econ-text/ch17.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<p class="study-links"><a href="/design-notes/economics/ch17/#review">术语速查</a> <a href="/design-notes/economics/ch17/#main-idea">章节主旨</a> <a href="/design-notes/economics/ch17/#study-points">知识点清单</a> <a href="/design-notes/economics/ch17/#relations">逻辑关系</a> <a href="/design-notes/economics/ch17/#mixups">易混淆点</a> <a href="/design-notes/economics/ch17/#takeaway">一句话总结</a></p>
+<span id="page-a388" class="econ-anchor" aria-hidden="true"></span>
+
+<p>如果你去商店买网球，回家时你拿的网球可能是WiIson、penn、DunIop或spalding四种牌子中的一种。在美国销售的全部网球几乎都是这四家公司出品的。这几家公司共同决定了网球的生产数量，而且，在市场需求曲线为既定时，也决定了网球的销售价格。</p>
+<p>网球市场是寡头的例子。寡头（oligopoly）市场的本质是只有少数几只有少数几个卖者</p>
+<p>个卖者。因此，市场上任何一个卖者的行为对其他所有企业的利润都可提供相似或相同产</p>
+<p>能有很大的影响。寡头企业以一种竞争企业所没有的方式相互依存。本章中我们的目的是说明这种相互依存如何决定企业行为的形成，以及它给公共政策提出了什么问题。</p>
+<p>寡头分析为引人博弈论（game the。ry）提供了一个机会，博弈论研究研究在策略状况下</p>
+<p>在策略状况下人们如何行为、。我们说的“策略&quot;的意思是，一个人所处的人们如何行为的理</p>
+<p>一种状态，这种状态是当他在不同的行为之中做出选择时，必须考虑其他人会对他采取的行为做出什么反应。策略思维不仅在国际跳棋、国际象棋和井字棋游戏中是至关重要的，而且在许多商业活动中也是至关重要的。由于寡头市场上只有少数几家企业，因此每一家企业都必须有策略地行事。每一家企业都知道，它的利润不仅取决于它生产多少，而且还取决于其他企业生产多少。在做出自己的生产决策时，寡头市场的每一家企业都要考虑它的决策会如何影响市场上所有其他企业的生产决策。</p>
+<p>博弈论对于理解竞争或垄断市场是不必要的。在完全竞争或垄断竞争这两种市场上，每个企业与市场相比都如此之小，以至于它与其他企业在策略上的相互关系并不重要。在垄断市场上，也没有策略上的相互关系，因为市场上只有一家企业。但是，正如我们将说明的，博弈论对于理解寡头和许多其他只有几个相互关联的参与者的情况是有用的。博弈论有助于解释人们所选择的策略，无论他是打网球，还是出售网球。</p>
+<details class="recall">
+  <summary>页边注 · PDF 388</summary>
+  <div><p>347</p>
+<p>寡头：品的市场结构。</p>
+<p>348博弈论：论。</p>
+</div>
+</details>
+
+<span id="page-a389" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="171-只有少数几个卖者的市场">17.1 只有少数几个卖者的市场<a class="td-heading-self-link" href="#171-%e5%8f%aa%e6%9c%89%e5%b0%91%e6%95%b0%e5%87%a0%e4%b8%aa%e5%8d%96%e8%80%85%e7%9a%84%e5%b8%82%e5%9c%ba" aria-label="链接到此标题"></a>
+</h2>
+<p>由于寡头市场只有几个卖者，因此，寡头的关键特征是合作与利己之间的冲突。寡头集团合作起来并像一个垄断者那样行事——生产少量产品并收取高于边际成本的价格——情况会最好。但由于每个寡头只关心自己的利润，因此有一种强大的激励在起作用，使得企业集团很难维持合作的结果。</p>
+<h3 id="1711双头的例子">17.1.1.双头的例子<a class="td-heading-self-link" href="#1711%e5%8f%8c%e5%a4%b4%e7%9a%84%e4%be%8b%e5%ad%90" aria-label="链接到此标题"></a>
+</h3>
+<p>为了理解寡头的行为，我们考虑只有两个卖者的寡头，即双头。双头是寡头中最简单的类型。有三家或更多数量的寡头所面临的问题和只有双头所面临的问题是相同的，因此，我们从简单的情况开始并不会对分析结果有很大影响。</p>
+<p>设想在一个镇上只有两个居民—Jack和Jill—拥有能生产饮用水的水井。每周六，Jack和Jill要决定抽取多少加仑水带到镇上，并以市场所能承受的价格出售。为了简单起见，假设Jack和Jill可以无成本地想抽取多少水就抽取多少水，也就是说，水的边际成本等于零。</p>
+<p>表17.1表示镇上水的需求表。第一列表示总需求量，而第二列表示价格。如果两个水井的所有者总计出售10加仑水，1加仑水就是110美元。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a389-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 389 页">
+    <img src="/design-notes/economics/ch17/a389-0.svg" width="893" height="769" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 389 页">
+  </a>
+  <figcaption>图表 · PDF 第 389 页</figcaption>
+</figure>
+
+<p>第]7章<span id="page-a390" class="econ-anchor" aria-hidden="true"></span>
+如果他们总计出售20加仑水，价格将下降到1加仑100美元，以此类推。</p>
+<p>如果根据这两列的数字画成图形，你就将得到一个标准的向右下方倾斜的需求曲线。</p>
+<p>表17.1的最后一列表示卖水得到的总收益。它等于销售量乘以价格。因为不存在抽水的成本，所以两个生产者的总收益等于他们的总利润。</p>
+<p>现在，我们来考虑该镇水行业的组织是如何影响水的价格和销售量的。</p>
+<h3 id="1712-竞争垄断和卡特尔">17.1.2 竞争、垄断和卡特尔<a class="td-heading-self-link" href="#1712-%e7%ab%9e%e4%ba%89%e5%9e%84%e6%96%ad%e5%92%8c%e5%8d%a1%e7%89%b9%e5%b0%94" aria-label="链接到此标题"></a>
+</h3>
+<p>在考虑Jack和Jill这个双头会引起的水的价格和数量之前，先简单地讨论一下如果水的市场是完全竞争的或者垄断的，会出现什么结果。</p>
+<p>这两种极端情况是自然而然的基点。</p>
+<p>如果水的市场是完全竞争的话，每个企业的生产决策会使价格等于边际成本。由于我们已经假设，多抽1加仑水的边际成本是零，因此，完全竞争之下水的均衡价格也将是零。均衡数量将是120加仑。水的价格反映了生产它的成本，而且水的生产量与消费量将是有效率的数量。</p>
+<p>现在考虑垄断者将如何行事。表17.1表明，在产量为60加仑和每加仑价格为60美元时，总利润最大。因此，利润最大化的垄断者将生产这种产量并收取这种价格。价格大于边际成本是垄断者的标准情况。结果将是无效率的，因为水的生产量和消费量低于对社会有效率的120加仑。</p>
+<p>我们预期这一双头会带来什么结果呢？一种可能是Jack和Jill联合起来，并就水的生产量和收取的价格达成一致。企业之间有关生产与价格的这种协议被称为勾结（collusion），而且联合起来行事的企业集团被称一个市场上的企业</p>
+<p>为卡特尔(cartel)o一旦形成了卡特尔，市场实际上就是由一个垄断者提供服务，此时可以运用第巧章我们的分析。这就是说，如果Jack和Jill勾或收取的价格达成</p>
+<p>结起来，他们就会在垄断的结果上达成一致，因为该结果使生产者能从市场上得到的总利润最大化。这两个生产者将总共生产60加仑水，并以每加仑60美元的价格出售。价格又一次大于边际成本，而且从社会来看，联合起来行事的企</p>
+<p>该结果是无效率的。</p>
+<p>卡特尔不仅必须就总产量水平达成一致，而且还要就每个成员的生产量达成一致。在这个例子中，Jack和Jill还要就如何在他们之间分配60加仑水的垄断性生产达成一致。卡特尔的每个成员都想有较大的市场份额，因为市场份额越大，利润就越大。如果Jack和Jill同意平均地划分市场，那么，每个人将生产30加仑水，价格将是每加仑60美元，从而每个人可以得到1800美元利润。</p>
+<details class="recall">
+  <summary>页边注 · PDF 390</summary>
+  <div><p>349</p>
+<p>勾结：之间就生产的产量350的协议。</p>
+<p>卡特尔：业集团。</p>
+</div>
+</details>
+
+<span id="page-a391" class="econ-anchor" aria-hidden="true"></span>
+
+<p>新闻摘录</p>
+<p><strong>新闻摘录 公开的价格勾结</strong></p>
+<p>如果一个生产者集团在秘密的会议上协调他们的价格，他们就会由于违背反托拉斯法的罪行而被送去监狱。但是，如果他们公开地讨论同样的问题呢？</p>
+<p>市场对话</p>
+<p>AIistair Lindsay</p>
+<p>大多数公司都制定有遵从反托拉斯法的政策。它们一般——且十分正确地——规定了许多高管和员工不应该做的事，否则就要承担刑事责任、巨额罚金和做出无限赔偿。所有这些政策都清楚地表明公司不应该与其竞争对手就固定价格进行协商。这是一条明线规则。但是，这就引发了一个重要的问题：公司可以在不违背卡特尔规则的前提下协商提价吗？</p>
+<p>在竞争者需要公开自己的价格以赢得业务的市场（例如，许多零售市场），只要每个卖者在决定自己的收费时完全是独立行事的，追随竞争对手的提价就完全是合法的。寡头的定义正是只有少数供给者的市场，它们确定自己的商业策略，但要考虑到竞争对手。一个竞争者可能作为领导者出现，其他人就可以根据什么时候提价和提价多少的暗示行事。</p>
+<p>当价格在私人之间协商时——正如在许多工业市场上那样——顾客自愿提供竞争对手的价格以获取优势是很正常的：“你每吨定价为100英镑，但×是95英镑，除非你能做得更好，否则我就到他们那儿去&quot;。得到这种信息的公司也得到了关于竞争对手收费多少的有价值的情报，但这并不违背卡特尔规则一</p>
+<p>公司有时也通过与投资者的沟通相互发信号，无论是否是有意的。例如，一个向市场发布信息说自己预计价格战将在2月结束的竞争者是在向其实际和潜在的股票所有者提供信息。但是当然，它的对手也会读到同样的报告，并可以因此而改变其策略。因此，一份向市场公布的报告可以与在卡特尔会议中的声明一样起到向竞争者发出信号的作用。</p>
+<p>通过与投资者的沟通发信号带来了卡特尔规则实施上的一些难题。执法者想保护消费者不受公开的信号的不利影响，但又不愿意以丧失金融市场的透明度为代价。例如，让投资者知道一家航空公司预计下季度每公里乘客的收入将要增加很重要。一但是”另一家竞争的航空公司在确定自己下一季度的票价时就会把已宣布的数字作为一个标准。</p>
+<p>就目前的情况来看，卡特尔当局把精力集中在阻止信息畅通的市场上的合并，它们认为这类市场上的合并会通过更容易和更成功的协商进一步阻碍竞争。但是，它们还没有采取高调的行动，指控对投资者发布信息的公司违背了卡特尔规则。</p>
+<p>如果某项公报除了向竞争对手发信号之外没有什么正当理由，卡特</p>
+<p>第17章<span id="page-a392" class="econ-anchor" aria-hidden="true"></span>
+尔当局就应该介入。因为在这种情况下，公开发布信息和私底下与竞争对手直接讨论一样，而且，有消费者利益受到严重损害的可能。但大多数公告的确都出于合法的目的，例如向投资者披露相关信息。在这些情况下，因为有不同的政策目标发挥作用，卡特尔当局的干预看来就成为一件非常复杂的事情。</p>
+<p>资料来源：The／Street知rn，Copyright@2開7Dow Jones&amp;Company，lnc.</p>
+<h3 id="1713-寡头的均衡">17.1.3 寡头的均衡<a class="td-heading-self-link" href="#1713-%e5%af%a1%e5%a4%b4%e7%9a%84%e5%9d%87%e8%a1%a1" aria-label="链接到此标题"></a>
+</h3>
+<p>寡头希望形成卡特尔并赚到垄断利润，但这往往是不可能的。有时卡特尔成员之间对如何瓜分利润的争斗也使他们彼此很难达成协议。此外，反托拉斯法把禁止寡头之间的显性协议作为公共政策的关键。即使与竞争对手谈论定价和生产限制也可能构成犯罪。因此，我们来考虑如果Jack和Jill分别决定生产多少水，会出现什么情况。</p>
+<p>乍一看，可以预计Jack和Jill会联合起来共同达到垄断的结果，因为这种结果使他们共同的利润最大化。但是，在没有限制性协议时，垄断结果是不可能产生的。为了说明其原因，设想Jack预计Jill只生产30加仑水（垄断量的一半）。Jack的推理如下：</p>
+<p>“我也可以生产30加仑水。在这种情况下，总计60加仑水将以每加仑60美元的价格出售。我的利润将是1800美元（30加仑×60美元/加仑）。或者，我可以生产40加仑水。在这种情况下，总量为70加仑的水要以每加仑50美元的价格出售。我的利润将是2000美元（40加仑×50美元／加仑）。尽管市场的总利润减少了，但我的利润增加了，因为我将占有较大的市场份额。”</p>
+<p>当然，Jill也会以同样的方法推理。如果是这样的话，Jack和Jill将各带40加仑水来到镇上。总销售量将是80加仑，而价格将下降为40美元。</p>
+<p>因此，如果双头在决定生产量时追求自己的私利，他们生产的总量将大于垄断的产量，收取的价格会低于垄断价格，而且赚到的总利润也会小于垄断利润。</p>
+<p>虽然利己的逻辑使双头的产量增加到大于垄断水平，但不会使双头达到竞争状态下的分配。考虑当两人各生产40加仑水时会出现的情况。</p>
+<p>此时的价格是40美元，而且两人各能得到1600美元利润。在这种情况下，Jack利己的逻辑又得出了不同的结论：</p>
+<p>“现在我的利润是1600美元。假设我把我的生产增加到50加仑。</p>
+<p>在这种情况下，总计可以销售90加仑水，价格是每加仑30美元。这时我的利润只有巧00美元。与增加生产并使价格下降相比，将产量保持在<span id="page-a393" class="econ-anchor" aria-hidden="true"></span>
+40加仑时，我的状况会更好一些。”</p>
+<details class="recall">
+  <summary>页边注 · PDF 392</summary>
+  <div><p>357</p>
+</div>
+</details>
+
+<p>Jack和Jill各生产40加仑的结果看起来像是达到了某种均衡。实际上，这种结果被称为纳什均衡。[它是以经济理论家约翰．纳什（JohnNash）而命名，《美丽心灵》一书和同名电影描述了他的一生。]纳什均衡（Nash equilibrium）是相互作用的经济主体在假定其他主体所选择的策略为既定时，选择他们自己的最优策略的状态。在这个例子中，当Jill生产40加仑水为既定时，Jack的最优策略是生产40加仑水。同样，在Jack生产40加仑水为既定时，Jill的最优策略是生产40加仑水。一旦他们达到了这种纳什均衡，Jack和Jill都没有做出不同决策的激励。</p>
+<p>这个例子说明了合作和利己之间的冲突。合作并达到垄断的结果会使寡头的状况更好。但由于他们追求自己的私利，最后不能达到垄断结果，并且不能使他们共同的利润最大化。每一个寡头都面临扩大生产并攫取更大市场份额的诱惑。当他们每一个都努力这样做时，总产量增加了，而价格下降了。</p>
+<p>同时，利己也不能使市场一直达到竞争的结果。和垄断者一样，寡头认识到，他们生产的产品数量的增加降低了其产品的价格，这反过来又影响利润。因此，他们不会遵循竞争企业的规律，在价格等于边际成本的那个点上进行生产。</p>
+<p>总之，当寡头企业单独地选择利润最大化的产量时，它们生产的产量大于垄断但小于竞争的产量水平。寡头价格低于垄断价格，但高于竞争价格（竞争价格等于边际成本）。</p>
+<h3 id="1714-寡头数量如何影响市场结果">17.1.4 寡头数量如何影响市场结果<a class="td-heading-self-link" href="#1714-%e5%af%a1%e5%a4%b4%e6%95%b0%e9%87%8f%e5%a6%82%e4%bd%95%e5%bd%b1%e5%93%8d%e5%b8%82%e5%9c%ba%e7%bb%93%e6%9e%9c" aria-label="链接到此标题"></a>
+</h3>
+<p>我们可以用这种双头分析的结论来讨论寡头数量可能会如何影响市场结果。例如，假设John和Joan突然在他们的土地上发现了水源，并同Jack和Jill一起，成为水的寡头。需求表仍是表17.1，但现在可以满足这种需求的生产者多了。卖者从两个增加到四个，这将如何影响镇里水的价格和数量呢？</p>
+<p>如果水的卖者可以形成一个卡特尔，他们就又可以通过生产垄断产量，并收取垄断价格来使总利润最大化。正如只有两个卖者时的情况一样，卡特尔成员需要对每个成员的生产水平达成一致，并找出某种实施协议的方法。但随着卡特尔的扩大，这种结果更不可能了。随着集团规模的扩大，达成和实施协议会越来越困难。</p>
+<p>如果各寡头没有形成卡特尔——也许是由于反托拉斯法禁止这样做——他们就必须各自决定自己生产多少水。为了说明卖者数量增加如何影响结果，我们来考虑每个卖者面临的决策。在任何时候，每个水井拥有者都有权选择多生产1加仑水。在做出这个决策时，水井所有者要权衡两种效应：</p>
+<p>第17章<span id="page-a394" class="econ-anchor" aria-hidden="true"></span>
+·产量效应：由于价格高于边际成本，在现行价格时每多销售1加仑水将增加利润。</p>
+<details class="recall">
+  <summary>页边注 · PDF 393</summary>
+  <div><p>纳什均衡：相互作用的经济主体在假定所有其他主体所选策略为既定的情况下选择他们自己最优策略的状态。</p>
+<p>352</p>
+</div>
+</details>
+
+<p>·价格效应：提高产量将增加总销售量，这就会降低水的价格并减少所销售的所有其他水的利润。</p>
+<p>如果产量效应大于价格效应，水井所有者将增加产量；如果价格效应大于产量效应，所有者将不会增加产量（实际上，在这种情况下，减少产量是有利的）。每一个寡头都把其他企业的产量看成既定的，并一直增加产量，直至这两种边际效应恰好平衡为止。</p>
+<p>现在考虑行业中的企业数量如何影响每个寡头的边际分析。卖者的数量越多，每个卖者越不关心自己对市场价格的影响。一这就是说，随着寡头数量增加，价格效应的程度在减少。当寡头数量增加到极大时，价格效应就完全消失了。这就是说，个别企业的生产决策不再影响市场价格。</p>
+<p>在这种极端情况下，每个企业在决定生产多少时都把市场价格作为既定的。只要价格高于边际成本，它就增加生产。</p>
+<p>现在我们可以看到，一个大的寡头市场本质上是一个竞争企业集团。</p>
+<p>竞争企业在决定生产多少时只考虑产量效应，因为竞争企业是价格接受者，不存在价格效应。因此，随着寡头市场上卖者数量增加，寡头市场就越来越像竞争市场。其价格接近于边际成本，生产量接近于对社会有效率的水平。</p>
+<p>这种寡头分析提供了一种有关国际贸易影响的新视角。设想日本只有丰田和本田两家汽车制造商，德国只有大众和宝马两家汽车制造商，美国只有福特和通用两家汽车制造商。如果这些国家禁止汽车的国际贸易，每个国家就都是只有两个成员的寡头市场，而且，市场结果可能远远背离了竞争的理想水平。但是，有国际贸易时，汽车市场是一个世界市场，而且，在这个例子中寡头市场有六个成员。允许自由贸易增加了每个消费者可以选择的生产者数量，增加的竞争使价格接近于边际成本。因此，除了在第3章讨论的比较优势理论之外，寡头理论提供了各国可以从自由贸易中获益的另一个理由。</p>
+<p>即问即答·如果寡头成员能就总产量达成一致，他们会选择什么产量？·如果寡头并不同时行动，而是单独地做出生产决策，他们的总产量会比你在上一题中回答的产量大还是小？为什么？</p>
+<h2 id="172-合作经济学">17.2 合作经济学<a class="td-heading-self-link" href="#172-%e5%90%88%e4%bd%9c%e7%bb%8f%e6%b5%8e%e5%ad%a6" aria-label="链接到此标题"></a>
+</h2>
+<p>正如我们已经说明的，寡头想达到垄断的结果，而这样做需要合作，但合作往往是难以建立和维持的。在这一部分我们要更深人地考察当参与者之间的合作是合意的但却有困难时出现的问题。为了分析合作经济学，我们需要学习一点博弈论的知识。</p>
+<details class="recall">
+  <summary>页边注 · PDF 394</summary>
+  <div><p>353</p>
+</div>
+</details>
+
+<span id="page-a395" class="econ-anchor" aria-hidden="true"></span>
+
+<p>特别地，我们现在关注一个被称为囚徒困境（prisoners&rsquo;dilemma）的“博弈&quot;，这个博弈说明了为什么合作是困难的。即使在合作使所有人状况变好时，人们在生活中也往往不能相互合作。寡头正是一个例子。囚徒困境的故事包含着一个一般性结论，这个结论适用于任何一个力图维持其成员间合作的集团。</p>
+<h3 id="1721-囚徒困境">17.2.1 囚徒困境<a class="td-heading-self-link" href="#1721-%e5%9b%9a%e5%be%92%e5%9b%b0%e5%a2%83" aria-label="链接到此标题"></a>
+</h3>
+<p>囚徒困境是一个关于两名被警察抓住的罪犯的故事。我们把这两个罪犯称为Bonnie和Clyde。警察有足够的证据证明Bonnie和Clyde犯有非法携带枪支的轻罪，因此每人都要在狱中度过一年。警察还怀疑这两名罪犯曾合伙抢劫银行，但他们缺乏有力的证据证明这两名罪犯有该严重罪行。警察分别审问了Bonnie和Clyde，而且向他们每个人提出以下的交易：</p>
+<p>“现在我们可以关你1年。但如果你承认银行抢劫案，并供出合伙者，我们就免除你的监禁，你可以得到自由，你的同伙将在狱中度过20年。但如果你们两人都承认罪行，我们就不需要你的供词，而且我们可以节省一些审讯成本，这样我们就采用一种折中的方式，给你们每人判8年徒刑。”</p>
+<p>如果Bonnie和clyde是残忍的银行抢劫犯，只关心自己的刑期，你预计他们会怎么做呢？图17一1表明了他们的选择。每个囚徒都有两种策略：坦白与保持沉默。他们每个人的刑期取决于他所选择的策略，以及他的犯罪同伙选择的策略。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a395-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 395 页">
+    <img src="/design-notes/economics/ch17/a395-0.svg" width="1190" height="634" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 395 页">
+  </a>
+  <figcaption>图表 · PDF 第 395 页</figcaption>
+</figure>
+
+<p>么做。如果他保持沉默，我最好的策略是坦白，因为我将自由而不是在狱中待1年。如果他坦白，我最好的策略仍然是坦白，因为这样我将在狱中待8年而不是20年。因此，无论Clyde怎么做，我选择坦白都会更好些。&quot;</p>
+<p>第17章<span id="page-a396" class="econ-anchor" aria-hidden="true"></span>
+用博弈论的语言来说，如果无论其他参与者采取什么策略，某一策略都是一个参与者可以采取的最好的策略，那么，这种策略被称为占优策略（dominant strategy）。在这个例子中，坦白是Bonnie的占优策略。无论Clyde坦白还是保持沉默，如果坦白了，她在狱中待的时间都会比较短。</p>
+<details class="recall">
+  <summary>页边注 · PDF 395</summary>
+  <div><p>囚徒困境：两个被捕的囚徒之间的一种特殊“博弈”，说明为什么甚至在合作对双方都有利时，保持合作也是困难的。</p>
+<p>35#在两个被怀疑犯罪的罪犯之间的博弈中，每个人得到的刑期既取决于自己是坦白还是保持沉默的个人决策，又取决于另一个罪犯所做出的决策。</p>
+</div>
+</details>
+
+<p>现在考虑Clyde的决策。他面临着和Bonnie同样的选择，而且，他的推理也与Bonnie相似。无论Bonnie怎么做，Clyde都可以通过坦白减少他待在狱中的时间。换句话说，坦白也是Clyde的占优策略。</p>
+<p>最后，Bonnie和Clyde都坦白了，两人都要在狱中待8年。这个结果是一个纳什均衡：在其他人的策略为既定的情况下，每个罪犯都选择了可能的最优策略。但从他们的角度来看，这是一个糟糕的结果。如果他们两人都保持沉默，那么两人的状况都会更好些，这样他们只会因为持有枪支而在狱中待1年。由于各自追求自己的利益，两个囚徒共同达到了使每个人状况变坏的结果。</p>
+<p>你会想到，Bonnie和Clyde应该预见到这种情况，并提前做出计划。但是，即使有事先的计划，他们也仍然会遇到问题。设想在警察逮捕Bon-nie和Clyde之前，两个罪犯做出了不坦白的承诺。显然，如果他们两人坚持这种协议，两人的状况就会变好，因为这样的话他们每人将只在狱中待1年。然而，事实上，这两个罪犯会仅仅由于他们之间有协议就保持沉默吗？一旦他们被分别审问，利己的逻辑就会起主导作用，并使他们坦白。两个囚犯之间的合作是难以维持的，因为从个人的角度来看，合作是不理性的。</p>
+<h3 id="1722-作为囚徒困境的寡头">17.2.2 作为囚徒困境的寡头<a class="td-heading-self-link" href="#1722-%e4%bd%9c%e4%b8%ba%e5%9b%9a%e5%be%92%e5%9b%b0%e5%a2%83%e7%9a%84%e5%af%a1%e5%a4%b4" aria-label="链接到此标题"></a>
+</h3>
+<p>囚徒困境与市场和不完全竞争有什么关系呢？事实证明，寡头在力图达到垄断结果时的博弈也类似于两个处于囚徒困境的囚徒的博弈。</p>
+<p>再考虑Jack和Jill所面临的选择。在漫长的谈判之后，两个水的供给者一致同意把产量保持在30加仑，以便能保持高价位，同时共同赚到最大利润。但是，在他们就生产水平达成协议后，双方都要决定是合作并坚持这个协议，还是不管它并生产更多水。图17.2表示这两个生产者的利润如何取决于他们所选择的策略。</p>
+<p>假设你是Jack，你可能会这样推理：“我可以遵守协议将产量保持在低水平的30加仑，也可以把我的产量和销售量增加到40加仑。如果Jill遵守协议把产量保持在30加仑，那么，我在40加仑时就赚到2000美元，而在30加仑时赚到1800美元。在这种情况下，我保持高产量状况会更好。如果Jill不遵守协议并生产40加仑，那么，我在40加仑时赚到1600美元，而在30加仑时赚到1500美元。仍然是保持高产量会使我的状况更</p>
+<details class="recall">
+  <summary>页边注 · PDF 396</summary>
+  <div><p>占优策略：无论其他参与者选择什么策略，对一个参与者都为最优的策略。</p>
+</div>
+</details>
+
+<span id="page-a397" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a397-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 397 页">
+    <img src="/design-notes/economics/ch17/a397-0.svg" width="1189" height="733" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 397 页">
+  </a>
+  <figcaption>图表 · PDF 第 397 页</figcaption>
+</figure>
+
+<p>生产40加仑是Jack的占优策略。当然，Jill也以完全相同的方式推理，因此，他们两人都保持40加仑的高产量。结果是不利的（从Jack和Jill的角度看），因为两个生产者中的每一个都只得到了较低的利润。</p>
+<p>这个例子说明，为什么寡头维持垄断利润有困难。垄断结果对寡头整体来讲是理性的，但每个寡头都有违背协议的激励。正如利己使囚徒困境中的囚犯坦白一样，利己也使寡头难以维持低产量、高价格和垄断利润的合作性结果。</p>
+<p>案例研究</p>
+<p><strong>案例研究OPEC和世界石油市场</strong></p>
+<p>我们关于小镇水市场的故事是虚构的，但如果把故事中的水变成石油，把Jack和Jill变成伊朗和伊拉克，这个故事就接近于真实了。世界上大部分石油是由少数国家——主要是中东国家——生产的。这些国家一起组成了一个寡头市场。它们关于开采多少石油的决策与Jack和Jill关于抽多少水的决策大致相同。</p>
+<p>生产世界上大部分石油的国家形成了一个卡特尔，称为石油输出国组织(OPEC)0在1960年成立之初时．，OPEC包括伊朗、伊拉克、科威特、沙特阿拉伯和委内瑞拉。到1973年，又有其他8个国家加入：卡塔尔、印度尼西亚、利比亚、阿联酋、阿尔及利亚、尼日利亚、厄瓜多尔和加蓬。这些国家控制了世界石油储量的大约四分之三。与任何一个卡特尔一样，OPEC力图通过协调减少产量来提高其产品的价格，并努力确定每个成员国的产量水平。</p>
+<p>OPEC面临的问题与我们故事中Jack和謝面临的问题大致相同。</p>
+<p>第17章<span id="page-a398" class="econ-anchor" aria-hidden="true"></span>
+OPEC想维持石油的高价格，但是，卡特尔的每个成员都受到增加生产以得到总利润的更大份额的诱惑，因此OPEC成员常常就减少产量达成协议，然后又私下各自违背协议。</p>
+<details class="recall">
+  <summary>页边注 · PDF 397</summary>
+  <div><p>在Jack和之间的这个博弈中，每一个人从出售水中所赚到的利润取决于自己选择出售的数量和对方选择出售的数量。</p>
+<p>头377</p>
+</div>
+</details>
+
+<p>1973一1985年，OPEC最成功地维持了合作和高价格。原油价格从1972年的每桶3美元上升到1974年的每桶11美元，然后在1981年又上升到35美元。但在20世纪80年代中期，各成员国开始就产量水平发生争议，OPEC在维持合作方面变得无效率了。到了1986年，原油价格回落到每桶13美元。</p>
+<p>近年来，OPEC成员继续定期会谈，但它们在达成和实施协议上再也不那么成功了。因此，石油价格的波动已经更大程度上被供求的自然力量所驱动，而不是卡特尔人为对生产的限制。虽然OPEC各成员国之间合作的缺乏损害了产油国的利润，但却使全世界的消费者受益。</p>
+<h3 id="1723-囚徒困境的其他例子">17.2.3 囚徒困境的其他例子<a class="td-heading-self-link" href="#1723-%e5%9b%9a%e5%be%92%e5%9b%b0%e5%a2%83%e7%9a%84%e5%85%b6%e4%bb%96%e4%be%8b%e5%ad%90" aria-label="链接到此标题"></a>
+</h3>
+<p>我们已经说明了如何用囚徒困境来解释寡头面临的问题。同样的逻辑也可以应用于其他许多情况。下面我们考虑利己阻止了合作并导致各方不利结果的两个例子。</p>
+<p>军备竞赛在二战以后的几十年中，世界上两个超级大国——美国和苏联、——．进行了军备力量的长期竞争。这个题目引发了有关博弈论的一些早期研究。博弈论专家提出，军备竞赛非常像囚徒困境。</p>
+<p>为了说明这一点，考虑美国和苏联关于建造新式武器还是裁军的决策。每个国家都愿意拥有比另一国强大的军备，因为军事力量强大才能对世界事务有更大的影响。但是，每个国家也喜欢生活在一个不受另一个国家军备威胁的安全世界中。</p>
+<p>图17.3表示这种致命的博弈。如果苏联选择军备，美国做出同样选择以免权力丧失，美国状况就会变好；如果苏联选择裁军，美国选择军备，美国状况会变好，因为这样做会使美国更强大。对每一个国家来说，军备都是占优策略。因此，每个国家都选择继续进行军备竞赛，这就导致了两国都处于危险之中的不良结果。</p>
+<p>在整个冷战时期，美国和苏联企图通过军备控制谈判和协议来解决军备竞赛问题。两国面临的问题和寡头在力图维持卡特尔中遇到的问题是相似的。正如寡头争论产量水平一样，美国和苏联争论允许各国保留的军备数量；而且正如卡特尔在执行产量水平时会遇到麻烦一样，美国和苏联都担心另一国会违背协议。在军备竞赛和寡头的情况下，无情的利己逻辑都使参与者得到各方状况变坏的非合作性结果。</p>
+<span id="page-a399" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a399-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 399 页">
+    <img src="/design-notes/economics/ch17/a399-0.svg" width="1190" height="706" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 399 页">
+  </a>
+  <figcaption>图表 · PDF 第 399 页</figcaption>
+</figure>
+
+<p>源。可以把这个问题作为囚徒困境的一个例子。</p>
+<p>设想两家石油公司—Exxon和Texaco—拥有相邻的油田。在这些油田下储备的价值1200万美元的石油由它们共有。钻一口井要花100万美元。如果每个公司钻一口井，每个公司就将得到一半石油，并赚取500万美元的利润（收益600万美元减成本100万美元）。</p>
+<p>由于油田是公共资源，各家公司都不会有效率地使用。假设两个公司都可以钻第二口井。如果一家公司在三口井中有两口，这个公司就得到2/3的石油，这就带来600万美元的利润。另一家公司只得到1/3的石油，获得300万美元利润。但如果每个公司都钻第二口井，那么，两个公司又是平分石油。在这种情况下，每家公司都要承担第二口井的成本，因此，每家公司的利润只有400万美元。</p>
+<p>图17.4表示了这个博弈。钻两口井是每个公司的占优策略。这两</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a399-1.svg" target="_blank" rel="noopener" title="图表 · PDF 第 399 页">
+    <img src="/design-notes/economics/ch17/a399-1.svg" width="1191" height="643" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 399 页">
+  </a>
+  <figcaption>图表 · PDF 第 399 页</figcaption>
+</figure>
+
+<p>第17章</p>
+<details class="recall">
+  <summary>页边注 · PDF 399</summary>
+  <div><p>358</p>
+</div>
+</details>
+
+<span id="page-a400" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="1724-囚徒困境与社会福利">17.2.4 囚徒困境与社会福利<a class="td-heading-self-link" href="#1724-%e5%9b%9a%e5%be%92%e5%9b%b0%e5%a2%83%e4%b8%8e%e7%a4%be%e4%bc%9a%e7%a6%8f%e5%88%a9" aria-label="链接到此标题"></a>
+</h3>
+<p>囚徒困境可以用于描述生活中的许多情况，并说明了即使合作使每个博弈参与者的状况变好，要维持合作也是困难的。显然，缺乏合作对这些情况中所涉及的各方是个问题，但这种合作的缺乏从整个社会的角度来看是一个问题吗？答案取决于．环境。</p>
+<p>在某些情况下，非合作均衡对社会和参与者来说都是不利的。在图17.3的军备竞赛博弈中，美国和苏联最后都处于危险中。一在图17.4的公共资源博弈中，Exxon和Texaco公司额外钻的井完全是浪费。在这两种情况下，如果两个参与者能达到合作性的结果，社会的状况会变得更好。</p>
+<p>与此相反，在企图维持垄断利润的寡头情况下，从整个社会的角度来看，缺乏合作是合意的。垄断结果对寡头是好的，但对物品的消费者是糟糕的。正如我们最早在第7章中说明的，竞争结果对社会是最好的，因为这个结果使总剩余最大化。当寡头不能合作时，他们生产的数量接近于这个最优水平。换句话说，只有在市场竞争时，看不见的手才能引导资源有效地配置，而只有市场上的企业不能相互合作时，市场才是竞争的。</p>
+<p>类似地，考虑警察审问两个嫌疑犯的情况。嫌疑犯之间的缺乏合作是合意的，因为这样的话，警察可以使更多罪犯认罪服法。囚徒困境对囚犯来说是一种困境，但对其他每一个人来说是一种福音。</p>
+<h3 id="1725-人们有时能合作的原因">17.2.5 人们有时能合作的原因<a class="td-heading-self-link" href="#1725-%e4%ba%ba%e4%bb%ac%e6%9c%89%e6%97%b6%e8%83%bd%e5%90%88%e4%bd%9c%e7%9a%84%e5%8e%9f%e5%9b%a0" aria-label="链接到此标题"></a>
+</h3>
+<p>囚徒困境表明合作是困难的。但合作真的不可能吗？当被警察审问的时候，并不是所有囚犯都决定出卖他们的犯罪同伙。有时尽管卡特尔的个别成员有违规的激励，但卡特尔也能维持勾结性的协议。最经常的情况是，参与者可以解决囚徒困境是因为，他们的博弈不是一次性的，而是多次的。</p>
+<p>为了说明为什么在多次博弈中合作是容易的，让我们回到双头的例子—-Jack和Jill，图17.2给出了他们的选择。Jack和Jill都想达成协议以维持每人生产30加仑水的垄断结果。但如果Jack和Jill的博弈只是一次性的，他们就没有任何遵守协议的激励。利己使他们每个人都违背协议，并选择生产40加仑水的占优策略。</p>
+<p>现在假设Jack和Jill知道，他们每周将进行一次同样的博弈。当最初达成保持低产量的协议时，他们还可以规定，如果一方违约将如何处理。例如，他们可以达成协议，一旦他们之中有一个人违约并生产了40加仑水，那么两个人以后会永远生产40加仑水。这种惩罚是容易实施的，因为如果一方生产了较高的产量，另一方也有足够的理由这样做。</p>
+<details class="recall">
+  <summary>页边注 · PDF 400</summary>
+  <div><p>359</p>
+</div>
+</details>
+
+<span id="page-a401" class="econ-anchor" aria-hidden="true"></span>
+
+<p>这种惩罚的威胁可能就是维持合作所需要的一切。每个人都知道，欺骗会使自己的利润从1800美元增加到2000美元，但这种利益只能维持一周。以后，利润将降为1600美元，并从此固定在这一水平上。只要参与者都非常关心未来的利润，他们就将放弃违规带来的一次性好处。因此，在多次进行的囚徒困境博弈中，两个参与者可能达到合作性的结果。</p>
+<p>0案例研究</p>
+<p><strong>案例研究 囚徒困境的比赛</strong></p>
+<p>设想你正与被关在另一个屋子里的“嫌疑人&quot;进行囚徒困境的博弈。而且，再设想这种博弈不是进行一次而是多次。博弈结束后你的得分是你被监禁的总年数。你希望使这种得分尽可能地少。你应该用什么策略？你应该从坦白还是保持沉默开始？另一个参与者的行动会如何影响你以后的坦白决策？</p>
+<p>多次的囚徒困境是极为复杂的博弈。为了鼓励合作，参与者应该相互惩罚不合作行为。但以前描述的Jack和Jill的水卡特尔的策略——只要一方违约，另一方就永远违约——是非常不宽容的。在反复许多次的博弈中，在一段不合作时期之后，允许参与者回到合作性结果的策略，可能更好一些。</p>
+<p>为了说明哪一种策略最好，政治学家Robert Axelrod主持了一场比赛。人们通过提交为反复进行囚徒困境博弈而设计的电脑程序参加比赛。然后每个程序都与其他所有程序进行博弈比赛，得到待在狱中总年数最少的程序是“赢家&quot;。</p>
+<p>赢家最后是被称为&quot;一报还一报&quot;的简单策略。根据“一报还一报”的策略，参与者应该从合作开始，然后上一次另一个参与者怎么做自己也怎么做。因此，“一报还一报&quot;参与者要一直合作到另一方违约时为止，然后再违约到另一方重新合作时为止。换句话说，这种策略从友好开始，惩罚不友好的参与者，而且，如果对方做出保证，就给予原谅。令Axelrod惊讶的是，这种简单的策略比人们提交的所有更复杂的策略都好。</p>
+<p>一报还一报&quot;策略有悠久的历史。它实质上是《圣经》上“以眼还眼，以牙还牙&quot;的策略。囚徒困境的比赛表明，该策略可能是进行生活中某些博弈时的一个好的经验法则。</p>
+<p>即问即答·讲述囚徒困境的故事。写出表示囚徒选择的表格，并解释可能的结果是什么。·囚徒困境告诉我们关于寡头的什么道理？</p>
+<p>第口章</p>
+<details class="recall">
+  <summary>页边注 · PDF 401</summary>
+  <div><p>360</p>
+</div>
+</details>
+
+<span id="page-a402" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="173-针对寡头的公共政策">17.3 针对寡头的公共政策<a class="td-heading-self-link" href="#173-%e9%92%88%e5%af%b9%e5%af%a1%e5%a4%b4%e7%9a%84%e5%85%ac%e5%85%b1%e6%94%bf%e7%ad%96" aria-label="链接到此标题"></a>
+</h2>
+<p>第1章中的经济学十大原理之一是，政府有时可以改善市场结果。这个原理直接适用于寡头市场。正如我们已经说明的，从整个社会的角度来看，寡头之间的合作是不合意的，因为它使产量太低而价格太高。为了使资源配置接近于社会最优，决策者应该努力使寡头企业竞争而不是合作。我们来考虑决策者怎样处理这种情况，并考察其在公共政策领域所引起的争论。</p>
+<h3 id="1731-贸易限制与反托拉斯法">17.3.1 贸易限制与反托拉斯法<a class="td-heading-self-link" href="#1731-%e8%b4%b8%e6%98%93%e9%99%90%e5%88%b6%e4%b8%8e%e5%8f%8d%e6%89%98%e6%8b%89%e6%96%af%e6%b3%95" aria-label="链接到此标题"></a>
+</h3>
+<p>通过政策限制合作的一种方法是普通法。正常情况下，合约自由是市场经济的一个基本部分。企业和家庭用合约安排互利的贸易。在这样做时，它们依靠法院系统来履行合约。但几百年来，英国和美国法官都认定竞争者之间的减少产量并提高价格的协议违背了公共利益。因此，他们拒绝执行这类协议。</p>
+<p>1890年的《谢尔曼反托拉斯法》（以下简称《谢尔曼法》）把这个政策列人法规，并强化了这种政策：</p>
+<p>每一个限制各州之间和与外国之间贸易和商业往来的合约，以托拉斯或其他形式出现的联合或勾结，都被宣布为违法——每一个将要垄断、企图垄断或与他人联合或勾结起来，以垄断任何环节的州际或国际的贸易或商业往来的人，都被认为有罪或行为不当，而且在法庭根据罪行定罪时，应该处以5万美元以下的罚金，或一年以内的监禁，或两者并罚。</p>
+<p>《谢尔曼法》把寡头之间的协议从一种无法执行的合约提升为有罪的勾结。</p>
+<p>1914年的《克莱顿法》进一步强化了反托拉斯法。根据该法，如果一个人可以证明他受到限制贸易的非法协议的危害，他可以提起诉讼并得到三倍于他所受损害的赔偿。这种不寻常的三倍于损害的赔偿规定的目的是，鼓励反对勾结的寡头的私人法律诉讼。</p>
+<p>现在，美国司法部和私人方面都有权提起法律诉讼来履行反托拉斯法。正如我们在第巧章中讨论的，这些法律被用于防止引起过多的市场势力集中在任何单个企业中的合并。此外，这些法律也用于防止寡头以一种使自己的市场不太具竞争性的方式共同行事。</p>
+<span id="page-a403" class="econ-anchor" aria-hidden="true"></span>
+
+<p>案例研究</p>
+<p><strong>案例研究 一次违法的通话</strong></p>
+<p>在寡头市场上，企业有勾结起来以便减少产量、提高价格和增加利润的强烈激励。18世纪伟大的经济学家亚当·斯密已经深刻认识到这种潜在的市场失灵。在《国富论》中，他写道：“同业者往往很少聚在一起，但这种集会的结果是针对公众的合谋，或是某种提高价格的计谋。&ldquo;为了用现代的例子来说明斯密的这种观察，下面考虑一段20世纪80年代初两个航空公司的高级管理人员之间的电话谈话。1983年2月24日的《纽约时报〉报道了这段电话谈话。Robert Crandall是美国航空公司总裁，Howard Putnam是布拉尼夫航空公司总裁，当时的一家主要航空公司。Cranda|0我觉得我们在这里拼个你死我活，但一分钱也没赚到，这是很愚蠢的。&rdquo;</p>
+<p>“你有什么高见吗？&quot;</p>
+<p>Putnam。</p>
+<p>“有，我有个建议。将你的票价提高20％，明天一早我也这Crandall，</p>
+<p>么做。&quot;</p>
+<p>“Robe山我们一</p>
+<p>Putnam</p>
+<p>“你能赚更多的钱，我也是。”</p>
+<p>Crandall：</p>
+<p>“我们不能谈论定价问题！&quot;</p>
+<p>Putnam。</p>
+<p>Crandall：</p>
+<p>“哦，Howard0我们想谈什么就能谈什么。”</p>
+<p>Putnam是对的：《谢尔曼法》禁止相互竞争的企业高层管理人员哪怕仅仅是谈论定价问题。当Putnam把这段谈话的录音带交给司法部时，司法部立即对Crandall先生提出起诉。</p>
+<p>两年以后，Crandall和司法部达成一项解决方案。按这个方案，Crandall同意对他的业务活动进行的各种限制，其中包括他与其他航空公司官员的接触。司法部说，该方案的条款将“防止美国航空公司和Crand削通过与竞争者讨论航空服务价格以垄断任何一条航线上乘客飞行服务的任何进一步的企图，来保护民航业的竞争&quot;。</p>
+<h3 id="1732-关于反托拉斯政策的争论">17.3.2 关于反托拉斯政策的争论<a class="td-heading-self-link" href="#1732-%e5%85%b3%e4%ba%8e%e5%8f%8d%e6%89%98%e6%8b%89%e6%96%af%e6%94%bf%e7%ad%96%e7%9a%84%e4%ba%89%e8%ae%ba" aria-label="链接到此标题"></a>
+</h3>
+<p>长期以来，许多争论集中在反托拉斯法应该禁止哪一种行为的问题上。大多数评论者一致认为，竞争企业之间的价格勾结协议应该是非法的。但反托拉斯法还被用于谴责一些影响并不明显的经营做法。下面我们考虑三个例子。</p>
+<p>转售价格维持有争议的经营做法的一个例子是转售价格维持。设想超级电子公司以1佣美元的价格把蓝光光盘播放机卖给零售商。如果</p>
+<p>第17章<span id="page-a404" class="econ-anchor" aria-hidden="true"></span>
+超级电子公司要求零售商向顾客收取巧0美元，就可以认为该公司进行转售价格维持。任何一个收取价格低于150美元的零售商都违背了它与超级电子公司之间的合约。</p>
+<details class="recall">
+  <summary>页边注 · PDF 403</summary>
+  <div><p>367</p>
+</div>
+</details>
+
+<p>乍一看，转售价格维持似乎是反竞争的，从而对社会是不利的。正如卡特尔成员间的协议一样，它禁止零售商之间的价格竞争。由于这一原因，法庭往往认为转售价格维持违背了反托拉斯法。</p>
+<p>但一些经济学家根据两个理由为转售价格维持辩护。第一，他们否认这种做法是为了减少竞争。如果超级电子公司有任何市场势力，它可以通过批发价格而不是转售价格维持来实施这种力量。此外，并没有什么激励使超级电子公司控制其零售商之间的竞争。实际上，由于亠个零售商卡特尔出售的数量低于一群竞争的零售商出售的数量，因此，如果零售商是一个卡特尔，超级电子公司的状况会变坏。</p>
+<p>第二，经济学家认为，转售价格维持有合理的目标。超级电子公司可能希望它的零售商向顾客提供令人赏心悦目的展示间和知识丰富的销售人员队伍。但如果没有转售价格维持，一些顾客就会通过某家商店了解蓝光播放机的特点，然后在不提供这些服务的折扣零售店中购买。在某种程度上，良好的服务是出售超级电子公司产品的零售商们的公共物品。</p>
+<p>正如我们在第11章中讨论的，当一个人提供了一种公共物品时，其他人可以不付费就享用。在这种情况下，折扣零售商将搭其他零售商提供的服务便车，这就使服务低于合意的水平。转售价格维持是超级电子公司解决这种搭便车问题的一种方法。</p>
+<p>转售价格维持的例子阐明了一个重要的原则：看起来减少竞争的经营做法实际上可能有其合理的目的。这个原则使反托拉斯法的适用变得更为困难。那些负责实施这些法律的经济学家、律师和法官必须确定，公共政策应该禁止哪一类抑制竞争并减少经济福利的行为。这项工作通常并不容易。</p>
+<p>掠夺性定价有市场势力的企业通常用这种力量把价格提高到竞争性水平之上。但对于有市场势力的企业收取的价格太低的情况，决策者应该予以关注吗？这个问题是关于反托拉斯政策的另一种争论的焦点。</p>
+<p>设想一个名为Coyote的大航空公司垄断了一些航线。随后，Roadrun-ner公司进入，并夺走了20％的市场，留给Coyote航空公司80％的市场。</p>
+<p>为了应对这种竞争，coyote开始大幅度降低自己的收费。一些反托拉斯分析家认为,Coyote的行为可能是反竞争的：降价的目的可能是为了把Roadrunner赶出市场，以便可以重新恢复它的垄断地位，然后再提高价格。这种行为称为掠夺性定价。</p>
+<p>尽管掠夺性定价是反托拉斯诉讼中的一种普遍说法，但一些经济学家怀疑这种观点，并认为，掠夺性定价是不太可能，甚至根本不可能获利的经营策略。为什么呢？对于一场要赶走竞争对手的价格战而言，价格<span id="page-a405" class="econ-anchor" aria-hidden="true"></span>
+必须低于成本。但如果Coyote开始以亏损状态来出售廉价机票，它就最好准备多飞几次航班，因为低票价将吸引更多顾客。同时，Roadrunner也可以通过减少航班来对coyote的掠夺性定价做出反应。结果，Coyote最后承担了80％以上的亏损，使Roadrunner处于较好状况并能继续在价格战中生存。正如老式的Roadrunner-Coyote漫画所描述的一样，掠夺者遭受的苦难大于被掠夺者。</p>
+<details class="recall">
+  <summary>页边注 · PDF 404</summary>
+  <div><p>362</p>
+</div>
+</details>
+
+<p>经济学家一直在争论反托拉斯决策者是否应该关注掠夺性定价。各种问题仍然没有得到解决。掠夺性定价是一种有利可图的经营策略吗？如果是的话，在什么情况下有利可图？法庭能够说明哪一种降价是竞争性的，从而有利于消费者，而哪一种降价是掠夺性的吗？对此并没有简单的答案。</p>
+<p>搭售有争议的经营做法的第三个例子是搭售。假设M电影制片厂拍摄了两部新电影——《蜘蛛侠》和《哈姆雷特》。如果Make-money制片厂以单一价格向电影院同时提供两部电影，而不是对两部电影单独定价，就可以认为制片厂是在搭售它的两种产品。</p>
+<p>当搭售电影的做法在法庭上受到质疑后，联邦最高法院禁止了这种做法。法院的推理如下：假设《蜘蛛侠》是高票房影片，而《哈姆雷特》是不盈利的艺术片。这样，制片厂可以用《蜘蛛侠》的高需求迫使电影院购买《哈姆雷特》。看来制片厂可以用搭售作为扩大其市场势力的一种机制。</p>
+<p>许多经济学家怀疑这种推论。设想电影院愿意为《蜘蛛侠》支付2万美元，而不愿为《哈姆雷特》支付一分钱。这样，电影院愿意为两部电影总共支付的最高价格是2万美元，这与为《蜘蛛侠》支付的价格一样。把迫使电影院接受一文不值的电影作为交易的一部分，并没有提高电影院的支付意愿。Makemoney公司也不能简单地通过把两部电影捆绑在一起而增加它的市场势力。</p>
+<p>那么，为什么存在搭售呢？一种可能是它是价格歧视的一种形式。假设有两家电影院。城市电影院愿意为《蜘蛛侠》支付1巧万美元，为《哈姆雷特》支付5000美元；乡村电影院正好相反，愿意为《蜘蛛侠》支付5000美元，为《哈姆雷特》支付1巧万美元。如果Makemoney制片厂对两部电影分别收取价格，它的最优策略是，为每部电影收取1巧万美元，而每家电影院将选择只上映一部电影。但如果Makemoney制片厂将两部电影捆绑出售，它就可以从每家电影院收取2万美元。因此，如果不同的电影院对电影的评价不同，搭售就可以使制片厂通过收取接近于买者总支付意愿的联合价格而增加利润。</p>
+<p>搭售仍然是一种有争议的经营做法。联邦最高法院的观点——·搭售使一个企业可以把它的市场势力扩大到其他物品——是没有什么依据的，至少以这种最简单的形式来看是没有什么依据的。但是经济学家也提出了更为详尽的理论，说明搭售如何会阻碍竞争。在我们现在的经济知识状况下，搭售对整个社会是否有不利影响尚不明确。</p>
+<p>第]7章</p>
+<details class="recall">
+  <summary>页边注 · PDF 405</summary>
+  <div><p>363</p>
+</div>
+</details>
+
+<span id="page-a406" class="econ-anchor" aria-hidden="true"></span>
+
+<p><strong>案例研究 微软案</strong></p>
+<p>微软案</p>
+<p>近年来最重要，而且最有争议的反托拉斯案件是美国政府在1998年对微软公司的起诉。可以肯定的是，这个案件极富戏剧性。它使世界上最富有的人（比尔·盖茨）和世界上最有权力的监管机构（美国司法部）进行对抗。为政府作证的是一位著名经济学家——M|T的教授FranklinFishero为微软作证的同样是一位著名经济学家——M|T的教授Richard“我？一个垄断者？等</p>
+<p>Schmalenseeo受到威胁的是经济中增长最快的行业（电脑软件业）中一个世界上最有价值的公司（微软）的未来。</p>
+<p>图片来源：AP Photo/：</p>
+<p>微软案的中心问题涉及搭售——特别是，是否应该允许微软把它的互联网浏览器与Windows操作系统捆绑起来销售。政府声称，微软把这两种产品捆绑在一起是为了把它在电脑操作系统市场上的市场势力扩大到不相关的互联网浏览器市场。政府认为，允许微软把这些产品与操作系统组合起来，会阻止其他软件公司进入市场和提供新产品。</p>
+<p>微软的回应是指出把新功能融入老产品中是技术进步自然而然的一部分。今天的汽车包括音响和空调，这些东西曾经是分开销售的，而且，照相机也有内置的闪光灯。这一道理同样适用于操作系统。随着时间的推移，微软把许多功能融入以前是单一产品的Windows中，这使电脑更稳定、更容易使用，因为消费者会信任一起运行的各个组成部分。微软认为，互联网技术的整合是自然而然的下一步。</p>
+<p>关于微软市场势力的延伸是一个分歧点。政府注意到新个人电脑中使用微软操作系统的比例超过了80％，认为该公司已有相当大的垄断势力，而且还有扩大之势。微软申辩说，软件市场时刻都在变动，而且，微软的Windows一直受到竞争对手的挑战，例如苹果Mac和Linux操作系统。它还认为，自己对Windows收取的低价格——50美元左右，只占普是其市场势力受到严重限制的证据。</p>
+<p>通电脑价格的3％</p>
+<p>与许多大的反托拉斯诉讼一样，微软案陷入了法律的泥澤。1999年11月，在长期审讯之后，法官Penfield Jackson判定，微软有极大的垄断势力，并非法地滥用这种力量。2000年6月，在关于可能的补救措施的听证会之后，他命令微软拆分为两个公司</p>
+<p>一个销售操作系统，另一个销售应用软件。一年后，上诉法院驳回了Jackson的拆分命令，并把这个案件移交给一个新法官。2001年9月，司法部宣布，它不再要拆分该公司，并想尽快结案。</p>
+<p>最终，在2002年11月达成一项解决方案。微软接受对自已经营做法的某些限制，政府同意浏览器仍然可以作为Windows操作系统的一部分。但这项解决方案并没有结束微软的反托拉斯麻烦。近年来，该公司遇到了好几起私人反垄断诉讼，以及由欧盟认定的各种反竞争行为引起的诉讼。</p>
+<details class="recall">
+  <summary>页边注 · PDF 406</summary>
+  <div><p>Laura Ranch.364</p>
+</div>
+</details>
+
+<span id="page-a407" class="econ-anchor" aria-hidden="true"></span>
+
+<p>即问即答·企业所达成的哪些协议是非法的？·为什么反托拉斯法存在争议？</p>
+<p>新闻摘录</p>
+<p><strong>新闻摘录 应该把全国大学体育协会（NCAA）告上法庭吗</strong></p>
+<p>学院和大学定期开会讨论他们给予学生运动员的待遇问题。以下这篇新闻特写质疑了这种合作是不是违反了反托拉斯法。</p>
+<p>大学运动的卡特尔</p>
+<p>Joe Nocera</p>
+<p>石油输出国组织（OPEC）成员每年都会在维也纳开两次会，以决定短期石油价格的走向。有时OPEC同意削减石油产量，以推动石油价格上升。另外一些时候，它决定增加生产。会议的目的总是决定石油价格，而不是让价格由竞争的市场决定。的确，勾结和决定价格是卡特尔存在三卡特尔的牺牲品？的主要理由，这也是为什么卡特尔在美国是非法的。</p>
+<p>：图片来源：Getty lmages.但是，几周后在印第安纳波利斯，一个在美国土生土长的卡特尔将举行年会，年会的目的也是进行勾结并决定价格。这个卡特尔是全美大学体育协会（NCAA)。NCAA想让你相信，它是业余运动员的伟大保护者，防止大学运动员被大学体育里充斥的金钱大潮所玷污。</p>
+<p>实际上，NCAA真正的作用是监督大学体育部门之间的勾结，这些部门的目的是收益最大化，并压低其所吸引的劳动力，也就是运动员的工资。</p>
+<p>没有起码的一些勾结活动，体育联盟就无法存在。正如经济学家、诉讼顾问Andy Schwarz指出的：“如果钢铁公司聚在一起决定在什么时候和什么地方生产钢铁，这就违反了反托拉斯法。但是，如果一个联盟的运动队聚在一起决定在什么时候和什么地方进行比赛，这一般是被允许的。&ldquo;美国职业棒球大联盟（MLB）长期以来就享有反托拉斯豁免；其他一些职业联盟也有薪酬上限，它之所以合法是因为这是经过运动员同意的。NCAA既没有反托拉斯豁免，又没有运动员工会与之谈判。换言之，它缺乏能使职业运动避免受到反托拉斯法起诉的合法保护。而NCAA的成员全是梦想成为职业选手的年轻运动员，只要能帮助他们实现这一目标，无论义务多么繁重，他们都愿意签署任何文件。NCAA强迫他们签署的文件完全不利于他们。</p>
+<p>最近，NCAA主席Mark Emmert努力使其规则稍微温和一些。他让NCAA董事会批准一种选择性的2000美元薪金制和四年奖学金制，而不是现在对运动员的一年一签。</p>
+<p>卡特尔对这些温和的变动做出了什么反应呢？它奋起反抗。相当多的大学签署申请书，要求暫时冻结新薪金计划。对于四年奖学金制也是同样的反应。</p>
+<p>第17章<span id="page-a408" class="econ-anchor" aria-hidden="true"></span>
+Fort Worth的律师Christian Dennie专门从事体育法律工作，他找到了NCAA的一份内部文件，其中列出了某些反对意见。有一条意见尤其值得再三提到：“新教练可能有完全不同的进攻防守类型，这会使学生运动员不再适合该队。&ldquo;这条意见来自印第安纳州。四年奖学金制可能意味着学校将会无法摆脱某些对这个项目没有“运动&quot;用处的人。看看，至少有个学校就它如何看待自己的“学生运动员&quot;实话实说了．．NCAA对2000美元薪金制此一时彼一时的飘忽态度怎么能去规范业余运动员呢？它又如何能合理地中止像四年奖学金制这种真正帮助学生运动员的改革，仅仅因为教练想继续享有他们所掌握的生杀大权？</p>
+<details class="recall">
+  <summary>页边注 · PDF 407</summary>
+  <div><p>365</p>
+</div>
+</details>
+
+<p>NCAA怎么能够牢牢束缚着为其他每个人都赚了大钱的劳动力？</p>
+<p>NCAA声称它有进行以上甚至更多作为的合法权利。也许它确实有。但能看到有人在法庭上对这种卡特尔行为提出挑战肯定是有意义的。2000美元薪金制和四年奖学金制的不可避免的恢复将是一个非常不错的开端。</p>
+<p>资料来源：N脚Yo以石mes，December31，20]1．</p>
+<h2 id="174-结论">17.4 结论<a class="td-heading-self-link" href="#174-%e7%bb%93%e8%ae%ba" aria-label="链接到此标题"></a>
+</h2>
+<p>寡头喜欢像垄断者那样行事，但利己使他们趋近于竞争。因此，最终寡头介于这两者之间的何处，取决于寡头市场上的企业数量以及这些企业的合作程度如何。囚徒困境的故事说明了为什么寡头即使在合作符合它们的最大利益时也不能维持合作。</p>
+<p>决策者通过反托拉斯法管制寡头的行为。这种法律的适用范围是一366</p>
+<p>个一直备受争议的话题。虽然竞争企业之间的价格勾结显然减少了经济福利，应该是违法的，但一些看来减少了竞争的经营做法也可能有即便微小但却合理的目的。因此，决策者在运用反托拉斯法的巨大权力限制企业行为时，需谨慎行事。</p>
+<h2 id="内容提要">内容提要<a class="td-heading-self-link" href="#%e5%86%85%e5%ae%b9%e6%8f%90%e8%a6%81" aria-label="链接到此标题"></a>
+</h2>
+<p>0寡头通过形成一个卡特尔并像垄断者一样行事以使自己的总利润最大化。但如果寡头独立地做出产量决策，结果是产量大于垄断产量，价格低于垄断价格。</p>
+<p>在寡头市场上企业数量越多，产量和价</p>
+<p>格越接近于完全竞争状态下的水平。</p>
+<p>0囚徒困境表明，利己使人们即使在合作符合他们共同利益时也无法维持合作。</p>
+<p>囚徒困境的逻辑适用于许多情况，包括军备竞赛、公共资源问题和寡头。</p>
+<span id="page-a409" class="econ-anchor" aria-hidden="true"></span>
+
+<p>0决策者用反托拉斯法来防止寡头从事减少竞争的行为。这些法律的适用性是有</p>
+<h2 id="关键概念">关键概念<a class="td-heading-self-link" href="#%e5%85%b3%e9%94%ae%e6%a6%82%e5%bf%b5" aria-label="链接到此标题"></a>
+</h2>
+<p>寡头</p>
+<p>卡特尔博弈论</p>
+<p>纳什均衡勾结</p>
+<p>囚徒困境</p>
+<h2 id="复习题">复习题<a class="td-heading-self-link" href="#%e5%a4%8d%e4%b9%a0%e9%a2%98" aria-label="链接到此标题"></a>
+</h2>
+<p>1.如果一群卖者可以组成一个卡特尔，它们将试图设定怎样的产量和价格？</p>
+<p>2．比较寡头与垄断的产量与价格。</p>
+<p>土比较寡头与竞争市场的产量与价格。</p>
+<p>4，一个寡头市场上的企业数量如何影响市场结果？</p>
+<h2 id="快速多选">快速多选<a class="td-heading-self-link" href="#%e5%bf%ab%e9%80%9f%e5%a4%9a%e9%80%89" aria-label="链接到此标题"></a>
+</h2>
+<p>1.寡头市场的关键特征是：</p>
+<p>a.每个企业都生产与其他企业不同的产品。</p>
+<p>b.一个企业选择市场需求曲线上的某</p>
+<p>c·每个企业都把市场价格作为既定的。d.少数企业按策略行事。</p>
+<p>2．如果一个寡头行业把自己组成一个合作性卡特尔，它生产的产量将</p>
+<p>竞争水平，并</p>
+<p>垄断水平。</p>
+<p>低于，高于</p>
+<p>b.高于，低于一d.等于，高于c·低于，等于</p>
+<p>3．如果一个寡头不进行合作，而且每个企业都选择自己的产量，那么，这个行业生产的产量将</p>
+<p>竞争水平，并垄断水平。</p>
+<p>a.低于，高于</p>
+<p>b.高于，低于</p>
+<p>争议的，因为有些看来可能减少竞争的行为实际上可能有合理的经营目的。</p>
+<p>占优策略</p>
+<p>5．什么是囚徒困境？它与寡头有什么关</p>
+<p>6，举出寡头之外的两个例子，说明囚徒困境如何有助于解释行为。</p>
+<p>孔反托拉斯法禁止哪些类型的行为？</p>
+<p>c．低于，等于</p>
+<p>d.等于，高于生当一个寡头行业的企业数量越来越多时，所达到的产量水平将</p>
+<p>竞争水平，并</p>
+<p>垄断水平。</p>
+<p>a.低于，高于</p>
+<p>b.高于，低于c·低于，等于</p>
+<p>d.等于，高于</p>
+<p>5、囚徒困境是两个人的博弈，说明了：a.合作的结果对两个人来说可能比纳什均衡还坏。</p>
+<p>b.即使合作的结果对一个人来说比纳什均衡好，对另一个来说可能会更坏。</p>
+<p>c.即使合作比纳什均衡好，每个囚徒也367会有不合作的激励。</p>
+<p>d.理性、利己的人会自然而然地回避纳什均衡，因为这对他们都不好。</p>
+<p>第]7章<span id="page-a410" class="econ-anchor" aria-hidden="true"></span>
+6、反托拉斯法的目的是：</p>
+<p>a.促进寡头行业中企业之间的合作。</p>
+<p>b.鼓励合并以利用规模经济。</p>
+<h2 id="问题与应用">问题与应用<a class="td-heading-self-link" href="#%e9%97%ae%e9%a2%98%e4%b8%8e%e5%ba%94%e7%94%a8" aria-label="链接到此标题"></a>
+</h2>
+<p>l.全世界大部分的钻石供给来自俄罗斯和南非。假设采集每块钻石的边际成本是1000美元，而且，钻石的需求如下表</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a410-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 410 页">
+    <img src="/design-notes/economics/ch17/a410-0.svg" width="1140" height="676" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 410 页">
+  </a>
+  <figcaption>图表 · PDF 第 410 页</figcaption>
+</figure>
+
+<p>量会是多少？</p>
+<p>b.如果只有一个钻石供给者，价格和数量会是多少？</p>
+<p>c·如果俄罗斯和南非形成一个卡特尔，价格和数量会是多少？如果这两个国家平分市场，南非的产量和利润会是多少？如果南非产量增加10開块，而俄罗斯遵守卡特尔协议，南非的利润会有什么变化？</p>
+<p>d.用你对的答案解释为什么卡特尔协议往往是不成功的。</p>
+<p>2，《纽约时报》（1993年11月30日）报道：</p>
+<p>“OPEC上周不能就减少生产达成一致而使石油市场陷人混乱——（并导致了）</p>
+<p>c.不鼓励企业把生产设备迁至海外。</p>
+<p>d.阻止企业以减少竞争的方式行事。</p>
+<p>国内原油价格下降到自1990年6月以来的最低水平。&rdquo;</p>
+<p>·为什么OPEC成员国力图对减产达成</p>
+<p>买者的目标是什么？</p>
+<p>b.棒球大联盟的老板在棒球运动员市场上是寡头。这些老板考虑运动员薪水时的目标是什么？为什么这种目标难以达到？</p>
+<p>c.棒球运动员在1994年举行罢工是因为他们不愿接受老板想实行的薪水上限。如果这些老板已经就薪水进行了勾结，为什么他们还认为需要薪水上限？</p>
+<p>4，考虑美国和墨西哥之间的贸易关系。假定两国领导人认为不同贸易政策的支付如下：</p>
+<span id="page-a411" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a411-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 411 页">
+    <img src="/design-notes/economics/ch17/a411-0.svg" width="1130" height="1654" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 411 页">
+  </a>
+  <figcaption>图表 · PDF 第 411 页</figcaption>
+</figure>
+
+<p>b.Dynaco有占优策略吗？解释原因。c.这种情况下存在纳什均衡吗？解释</p>
+<p>衡的定义。）</p>
+<p>6．假设你和你的同学被分配到一个项目组，</p>
+<p>第17章<span id="page-a412" class="econ-anchor" aria-hidden="true"></span>
+你们将根据该项目得到一个共同的分数。</p>
+<p>你们每个人都想得到一个好成绩，但你们还想尽量少干点活。具体情况如下：</p>
+<p>·如果你们俩都努力工作，就都得A，</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a412-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 412 页">
+    <img src="/design-notes/economics/ch17/a412-0.svg" width="1074" height="678" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 412 页">
+  </a>
+  <figcaption>图表 · PDF 第 412 页</figcaption>
+</figure>
+
+<p>a.在以上的决策方框中填写结果。</p>
+<p>b、最可能的结果是什么？解释你的答案。</p>
+<p>c．如果你把这位同学作为你一年中一系列项目的合作者，而不只是一次的合作者，你预期b的结果会有什么改变？</p>
+<p>d.你的另一位同学更关心好成绩：他从B中得到50单位快乐，而从A中得到80单位快乐。如果这位同学是你的合作者（但你的偏好不变），你对a和b的答案会有什么改变？你希望这两位同学中的哪一位成为你的合作者？他也希望将你作为他的合作者吗？</p>
+<p>7．本章的案例研究描述了美国航空公司和布拉尼夫航空公司总裁的一段电话交谈。我们来分析这两家公司之间的博弈。假设每家公司既可以对机票收取高价格，也可以收取低价格。如果一家公司收取300美元，另一家公司也收取300</p>
+<p>就都得B，这给你们俩每人带来30单位快乐。</p>
+<p>·如果你们俩都不努力工作，就都得D，这给你们俩每人带来10单位</p>
+<p>美元，它就赚到低利润；如果另一家公司收取600美元，它就赚到高利润。另一方面，如果一家公司收取6美元，另一家公司收取300美元，它就赚到很低的利润；如果另一家公司也收取600美元，它就赚到中等的利润。</p>
+<p>a.画出这个博弈的决策方框。</p>
+<p>b.这个博弈中的纳什均衡是什么？解释原因。</p>
+<p>c·对两家航空公司来说，有比纳什均衡更好的结果吗？如何达到这种结果？</p>
+<p>如果达到的话，谁将蒙受损失？&amp;两名能力相同的运动员竞争1万美元的奖金。每个人都要决定是否使用一种危险的提高成绩的药物。如果一个运动员用这种药，而另一个人没用，那么，用药的运动员将获得奖金。如果两个运动员都用药或都不用药，他们就平局并平分奖金。用药给健康带来的风险相当于损失无美元。</p>
+<p>a.画出一个2×2的支付矩阵，以描述两名运动员面临的决策。</p>
+<span id="page-a413" class="econ-anchor" aria-hidden="true"></span>
+
+<p>b.生为多少时，服用药物将是纳什均衡？</p>
+<p>如果服用药物的安全性提高（即无降低），运动员的状况将变好还是变糟？解释原因。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a413-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 413 页">
+    <img src="/design-notes/economics/ch17/a413-0.svg" width="1105" height="661" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 413 页">
+  </a>
+  <figcaption>图表 · PDF 第 413 页</figcaption>
+</figure>
+
+<p>策略？</p>
+<p>b.你对的回答有助于你理解另一个参与者会怎么做吗？本例中的纳什均衡是什么？它是唯一的吗？</p>
+<p>c.Big Brew威胁Little Kona说：“如果</p>
+<p>9．Little Kona是一家小咖啡公司，正在考虑进入由Big Brew控制的市场。每家公司的利润取决于Little Kona是否进入以及Big Brew设定高价格还是低价格。</p>
+<p>你最好不要进入。”你认为Little Ko-na应该相信这种威胁吗？为什么？d.如果这两个企业可以勾结并就如何瓜分总利润达成协议，你预期他们会选择什么结果？</p>
+<p>第17章</p>
+<span id="page-a414" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="review">一、术语、人物与概念<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>本章术语速查 · 8 项</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch17/#page-a389">寡头</a>　·　§ 17.1　·　PDF 389</li>
+<li><a href="/design-notes/economics/ch17/#page-a390">勾结</a>　·　§ 17.1　·　PDF 390</li>
+<li><a href="/design-notes/economics/ch17/#page-a390">卡特尔</a>　·　§ 17.1　·　PDF 390</li>
+<li><a href="/design-notes/economics/ch17/#page-a393">纳什均衡</a>　·　§ 17.1　·　PDF 393</li>
+<li><a href="/design-notes/economics/ch17/#page-a396">占优策略</a>　·　§ 17.2　·　PDF 396</li>
+<li><a href="/design-notes/economics/ch17/#page-a395">囚徒困境</a>　·　§ 17.2　·　PDF 395</li>
+<li><a href="/design-notes/economics/ch17/#page-a394">重复博弈</a>　·　§ 17.2　·　PDF 394</li>
+<li><a href="/design-notes/economics/ch17/#page-a402">反垄断政策</a>　·　§ 17.3　·　PDF 402</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>寡头市场只有少数重要卖者，每家企业都要预判竞争对手的行动。共同限制产量能提高联合利润，单个成员却可能从违约中获利。博弈论解释了这种冲突。</p>
+<h2 id="study-points">三、按原文顺序梳理的知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><em>核心</em> <strong>寡头</strong>　市场上少数卖者相互依赖。 <a href="/design-notes/economics/ch17/#page-a389">§ 17.1 · PDF 389</a></li>
+<li><em>核心</em> <strong>勾结</strong>　企业就产量或价格达成协议。 <a href="/design-notes/economics/ch17/#page-a390">§ 17.1 · PDF 390</a></li>
+<li><em>核心</em> <strong>卡特尔</strong>　协调行动的一组企业。 <a href="/design-notes/economics/ch17/#page-a390">§ 17.1 · PDF 390</a></li>
+<li><em>核心</em> <strong>纳什均衡</strong>　给定其他参与者的选择，每个人都作出自己的最佳反应。 <a href="/design-notes/economics/ch17/#page-a393">§ 17.1 · PDF 393</a></li>
+<li><em>核心</em> <strong>占优策略</strong>　无论对手怎样做，对自己都最有利的行动。 <a href="/design-notes/economics/ch17/#page-a396">§ 17.2 · PDF 396</a></li>
+<li><em>核心</em> <strong>囚徒困境</strong>　个人激励可能破坏对双方都有利的合作。 <a href="/design-notes/economics/ch17/#page-a395">§ 17.2 · PDF 395</a></li>
+<li><em>核心</em> <strong>重复博弈</strong>　未来可能受到的惩罚能帮助维持合作。 <a href="/design-notes/economics/ch17/#page-a394">§ 17.2 · PDF 394</a></li>
+<li><em>核心</em> <strong>反垄断政策</strong>　限制减少竞争的协议，同时要识别具体行为的实际影响。 <a href="/design-notes/economics/ch17/#page-a402">§ 17.3 · PDF 402</a></li>
+</ol>
+<details class="recall">
+  <summary>回到原书 · 小节、专栏与案例</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch17/#page-a389">17.1.1.双头的例子</a>　·　PDF 389</li>
+<li><a href="/design-notes/economics/ch17/#page-a390">17.1.2 竞争、垄断和卡特尔</a>　·　PDF 390</li>
+<li><a href="/design-notes/economics/ch17/#page-a391">新闻摘录 公开的价格勾结</a>　·　PDF 391</li>
+<li><a href="/design-notes/economics/ch17/#page-a392">17.1.3 寡头的均衡</a>　·　PDF 392</li>
+<li><a href="/design-notes/economics/ch17/#page-a393">17.1.4 寡头数量如何影响市场结果</a>　·　PDF 393</li>
+<li><a href="/design-notes/economics/ch17/#page-a395">17.2.1 囚徒困境</a>　·　PDF 395</li>
+<li><a href="/design-notes/economics/ch17/#page-a396">17.2.2 作为囚徒困境的寡头</a>　·　PDF 396</li>
+<li><a href="/design-notes/economics/ch17/#page-a397">案例研究OPEC和世界石油市场</a>　·　PDF 397</li>
+<li><a href="/design-notes/economics/ch17/#page-a398">17.2.3 囚徒困境的其他例子</a>　·　PDF 398</li>
+<li><a href="/design-notes/economics/ch17/#page-a400">17.2.4 囚徒困境与社会福利</a>　·　PDF 400</li>
+<li><a href="/design-notes/economics/ch17/#page-a400">17.2.5 人们有时能合作的原因</a>　·　PDF 400</li>
+<li><a href="/design-notes/economics/ch17/#page-a401">案例研究 囚徒困境的比赛</a>　·　PDF 401</li>
+<li><a href="/design-notes/economics/ch17/#page-a402">17.3.1 贸易限制与反托拉斯法</a>　·　PDF 402</li>
+<li><a href="/design-notes/economics/ch17/#page-a403">案例研究 一次违法的通话</a>　·　PDF 403</li>
+<li><a href="/design-notes/economics/ch17/#page-a403">17.3.2 关于反托拉斯政策的争论</a>　·　PDF 403</li>
+<li><a href="/design-notes/economics/ch17/#page-a406">案例研究 微软案</a>　·　PDF 406</li>
+<li><a href="/design-notes/economics/ch17/#page-a407">新闻摘录 应该把全国大学体育协会（NCAA）告上法庭吗</a>　·　PDF 407</li>
+</ul>
+</div>
+</details>
+
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<p>联合限产抬高价格 → 个别企业有增产动机 → 合作可能瓦解</p>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>纳什均衡对所有人都最有利吗？</summary>
+  <div><p>给定对手行动，各方都不愿独自偏离，就可以形成纳什均衡。所有人一起改变行动仍可能得到更好的结果。</p>
+</div>
+</details>
+
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>各自最优的行动组合，未必带来最大的联合收益。</strong></p>
+<p><a href="/design-notes/economics/ch16/">第 16 章</a>　·　<a href="/design-notes/economics/">全书目录</a>　·　<a href="/design-notes/economics/ch18/">第 18 章</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/ch16/"
+    aria-label="上一页 - 第 16 章 · 垄断竞争" title="第 16 章 · 垄断竞争" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 16 章 · 垄断竞争</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/economics/ch18/"
+    aria-label="下一页 - 第 18 章 · 生产要素市场" title="第 18 章 · 生产要素市场" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 18 章 · 生产要素市场</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#171-只有少数几个卖者的市场">17.1 只有少数几个卖者的市场</a>
+      <ul>
+        <li><a href="#1711双头的例子">17.1.1.双头的例子</a></li>
+        <li><a href="#1712-竞争垄断和卡特尔">17.1.2 竞争、垄断和卡特尔</a></li>
+        <li><a href="#1713-寡头的均衡">17.1.3 寡头的均衡</a></li>
+        <li><a href="#1714-寡头数量如何影响市场结果">17.1.4 寡头数量如何影响市场结果</a></li>
+      </ul>
+    </li>
+    <li><a href="#172-合作经济学">17.2 合作经济学</a>
+      <ul>
+        <li><a href="#1721-囚徒困境">17.2.1 囚徒困境</a></li>
+        <li><a href="#1722-作为囚徒困境的寡头">17.2.2 作为囚徒困境的寡头</a></li>
+        <li><a href="#1723-囚徒困境的其他例子">17.2.3 囚徒困境的其他例子</a></li>
+        <li><a href="#1724-囚徒困境与社会福利">17.2.4 囚徒困境与社会福利</a></li>
+        <li><a href="#1725-人们有时能合作的原因">17.2.5 人们有时能合作的原因</a></li>
+      </ul>
+    </li>
+    <li><a href="#173-针对寡头的公共政策">17.3 针对寡头的公共政策</a>
+      <ul>
+        <li><a href="#1731-贸易限制与反托拉斯法">17.3.1 贸易限制与反托拉斯法</a></li>
+        <li><a href="#1732-关于反托拉斯政策的争论">17.3.2 关于反托拉斯政策的争论</a></li>
+      </ul>
+    </li>
+    <li><a href="#174-结论">17.4 结论</a></li>
+    <li><a href="#内容提要">内容提要</a></li>
+    <li><a href="#关键概念">关键概念</a></li>
+    <li><a href="#复习题">复习题</a></li>
+    <li><a href="#快速多选">快速多选</a></li>
+    <li><a href="#问题与应用">问题与应用</a></li>
+    <li><a href="#review">一、术语、人物与概念</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的知识点</a></li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/ch17/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/ch17/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/ch17/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/ch17/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>

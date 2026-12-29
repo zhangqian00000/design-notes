@@ -1,0 +1,1800 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/ch20/index.md">
+
+<link rel="prev" href="/design-notes/economics/ch19/">
+<link rel="next" href="/design-notes/economics/ch21/"><meta name="robots" content="index, follow">
+
+
+<title>第 20 章 · 收入不平等与贫困 | 设计笔记</title>
+<meta name="description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 458–480 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当今社会，我们可以关注到两个重要的事实。第一，运用市场机制来配置资源的国家一般都比不运用市场机制的国家实现了更大的繁荣。这是亚当．斯密的看不见的手在现实中的结果。第二，人们并不能平等地分享市场经济带来的繁荣。在经济阶梯中最上层与最下层的人之间收入极不平等。富人与穷人之间的收入差距是迷人而重要的研究课题——无论对生活舒适的富人，在困苦中挣扎的穷人，还是有进取心而又有所担忧的中产阶级，都是如此。">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/ch20/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/ch20/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/ch20/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 20 章 · 收入不平等与贫困">
+	<meta property="og:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 458–480 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当今社会，我们可以关注到两个重要的事实。第一，运用市场机制来配置资源的国家一般都比不运用市场机制的国家实现了更大的繁荣。这是亚当．斯密的看不见的手在现实中的结果。第二，人们并不能平等地分享市场经济带来的繁荣。在经济阶梯中最上层与最下层的人之间收入极不平等。富人与穷人之间的收入差距是迷人而重要的研究课题——无论对生活舒适的富人，在困苦中挣扎的穷人，还是有进取心而又有所担忧的中产阶级，都是如此。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 458–480 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n当今社会，我们可以关注到两个重要的事实。第一，运用市场机制来配置资源的国家一般都比不运用市场机制的国家实现了更大的繁荣。这是亚当．斯密的看不见的手在现实中的结果。第二，人们并不能平等地分享市场经济带来的繁荣。在经济阶梯中最上层与最下层的人之间收入极不平等。富人与穷人之间的收入差距是迷人而重要的研究课题——无论对生活舒适的富人，在困苦中挣扎的穷人，还是有进取心而又有所担忧的中产阶级，都是如此。","headline":"第 20 章 · 收入不平等与贫困","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/ch20/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/ch20/","name":"第 20 章 · 收入不平等与贫困","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 20 章 · 收入不平等与贫困">
+	<meta name="twitter:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 458–480 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当今社会，我们可以关注到两个重要的事实。第一，运用市场机制来配置资源的国家一般都比不运用市场机制的国家实现了更大的繁荣。这是亚当．斯密的看不见的手在现实中的结果。第二，人们并不能平等地分享市场经济带来的繁荣。在经济阶梯中最上层与最下层的人之间收入极不平等。富人与穷人之间的收入差距是迷人而重要的研究课题——无论对生活舒适的富人，在困苦中挣扎的穷人，还是有进取心而又有所担忧的中产阶级，都是如此。">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/ch20/" aria-current="page" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-b/" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 20 章 · 收入不平等与贫困</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch20/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch20/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/ch20/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 20 章 · 收入不平等与贫困</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="/design-notes/economics/">经济学原理</a>　·　微观经济学分册　第 7 版　·　PDF 第 458–480 页　·　<a href="/design-notes/econ-text/ch20.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<p class="study-links"><a href="/design-notes/economics/ch20/#review">术语速查</a> <a href="/design-notes/economics/ch20/#main-idea">章节主旨</a> <a href="/design-notes/economics/ch20/#study-points">知识点清单</a> <a href="/design-notes/economics/ch20/#relations">逻辑关系</a> <a href="/design-notes/economics/ch20/#mixups">易混淆点</a> <a href="/design-notes/economics/ch20/#takeaway">一句话总结</a></p>
+<span id="page-a458" class="econ-anchor" aria-hidden="true"></span>
+
+<p>当今社会，我们可以关注到两个重要的事实。第一，运用市场机制来配置资源的国家一般都比不运用市场机制的国家实现了更大的繁荣。这是亚当．斯密的看不见的手在现实中的结果。第二，人们并不能平等地分享市场经济带来的繁荣。在经济阶梯中最上层与最下层的人之间收入极不平等。富人与穷人之间的收入差距是迷人而重要的研究课题——无论对生活舒适的富人，在困苦中挣扎的穷人，还是有进取心而又有所担忧的中产阶级，都是如此。</p>
+<p>从前两章中，你应该对为什么不同的人有不同的收入有了一些了解。一个人的收入取决于这个人劳动的供给与需求，供给与需求又取决于天赋、人力资本、补偿性工资差别和歧视等。由于劳动收入构成了美国经济中总收入的2/3，因此，决定工资的因素也就是决定经济中总收入如何在各社会成员间分配的主要因素。换句话说，这些因素决定了谁是富人，谁是穷人。</p>
+<p>在本章中我们讨论收入分配</p>
+<p>一个引出有关经济政策作用的一些基本问题的论题。第1章中的经济学十大原理之一是政府有时可以改善市场结果。这种可能性在考虑收入分配时特别重要。市场中看不见的手有效地配置资源，但它并不一定能保证公平地配置资源。因此，许多经济学家——但不是全部．——认为，政府应该为了实现更大的平等而进行收人再分配。但是，在这样做时，政府又遇到了经济学十大原理的另一个：人们面临权衡取舍。当政府实施一些政策来使收入分配更平等时，它扭曲了激励，改变了行为，并使资源配置效率降低。</p>
+<p>我们对收入分配的讨论分三步进行：第一，确定社会中不平等的严重程度；第二，考虑有关政府在改变收入分配中应该起什么作用的不同观点；第三，讨论旨在帮助社会最贫困成员的各种公共政策。</p>
+<details class="recall">
+  <summary>页边注 · PDF 458</summary>
+  <div><p>引34丿4</p>
+</div>
+</details>
+
+<span id="page-a459" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="201-不平等的衡量">20.1 不平等的衡量<a class="td-heading-self-link" href="#201-%e4%b8%8d%e5%b9%b3%e7%ad%89%e7%9a%84%e8%a1%a1%e9%87%8f" aria-label="链接到此标题"></a>
+</h2>
+<p>我们从提出衡量不平等的四个问题开始对收入分配的研究：</p>
+<p>·社会中的不平等程度有多大？</p>
+<p>·有多少人生活在贫困之中？</p>
+<p>·衡量不平等程度时引出了哪些问题？</p>
+<p>·人们在不同收入阶层之间流动的频度如何？</p>
+<p>这些衡量问题是讨论旨在改变收入分配的公共政策的自然出发点。</p>
+<h3 id="2011-美国的收入不平等">20.1.1 美国的收入不平等<a class="td-heading-self-link" href="#2011-%e7%be%8e%e5%9b%bd%e7%9a%84%e6%94%b6%e5%85%a5%e4%b8%8d%e5%b9%b3%e7%ad%89" aria-label="链接到此标题"></a>
+</h3>
+<p>设想你根据年收入给经济中所有的家庭排队。然后你把家庭分为五个数量相等的群体：收入最低的1/5、次低的1巧、中间的1/5、次高的1/5，以及收入最高的1巧。表20.1表示每一个群体的收入范围，另外还列出了收入最高的5％家庭。你可以通过这个表找出你的家庭在收入分配中处于什么位置。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a459-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 459 页">
+    <img src="/design-notes/economics/ch20/a459-0.svg" width="1174" height="570" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 459 页">
+  </a>
+  <figcaption>图表 · PDF 第 459 页</figcaption>
+</figure>
+
+<p>为了考察随着时间推移收入分配的变化情况，经济学家发现提供像表20.2中这样的收入数据是有用的。该表表明了在所选的年份每个群体家庭得到的总收入的份额。在2011·年一，收入最低的1巧的家庭得到了所有收入的3，8％，而收入最高的1/5的家庭得到了所有收入的48，9％。换言之，虽然最高和最低的1巧包括了相同的家庭数，但收入最高的1巧家庭的年收入比收入最低的1巧家庭年收入高约12倍。</p>
+<p>表20.2的最后一列表示最富有的家庭的收入在总收入中所占的份额。2011年，最富有的5％家庭的收入占总收入的21.3％，比最穷的40％的家庭的总收入还多。</p>
+<p>第20章</p>
+<details class="recall">
+  <summary>页边注 · PDF 459</summary>
+  <div><p>“对我来说，只要他们不干涉最高工资，对最低工资怎么调整都可以。”#丿5</p>
+</div>
+</details>
+
+<span id="page-a460" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a460-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 460 页">
+    <img src="/design-notes/economics/ch20/a460-0.svg" width="1145" height="629" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 460 页">
+  </a>
+  <figcaption>图表 · PDF 第 460 页</figcaption>
+</figure>
+
+<p>资料来源：S.Bureau of the Census.</p>
+<p>表20.2还说明了1935年以来不同年份的收入分配状况。乍一看，收人分配似乎一直是相当稳定的。在过去几十年间，收入最低的1/5家庭得到4％一5％的收入，而收入最高的1巧家庭得到40％一50％的收入。进一步考察该表会发现不平等程度的某种趋势。从1935年到1970年，分配逐渐变得较为平等。收入最低的1/5家庭的收入份额由4.1％提高到5巧％，而收入最高的1/5家庭的收入份额由51.7％下降到40.9％。近年来这种趋势又倒过来了。从1970年到2011年，收入最低的1/5家庭的收入份额从5巧％下降到3.8％，而收入最高的1巧家庭的收入份额从</p>
+<p>40、9％上升到4&amp;9％。</p>
+<p>在第19章中，我们探讨了对近年来收入不平等程度加剧的某些解释。与低工资国家国际贸易的增长和技术变革倾向于减少对不熟练劳动的需求，并增加对熟练劳动的需求。因此，不熟练工人的工资相对于熟练工人的工资下降了，而且，这种相对工资的变动加剧了家庭收入的不平等。</p>
+<h3 id="2012-世界各国的不平等状况">20.1.2 世界各国的不平等状况<a class="td-heading-self-link" href="#2012-%e4%b8%96%e7%95%8c%e5%90%84%e5%9b%bd%e7%9a%84%e4%b8%8d%e5%b9%b3%e7%ad%89%e7%8a%b6%e5%86%b5" aria-label="链接到此标题"></a>
+</h3>
+<p>与其他国家相比，美国的收入分配不平等状况如何呢？这个问题是令人感兴趣的，但答案却是不确定的。有的国家得不到相关的数据。即使得到了数据，也并不是世界上每个国家都用同样的方法收集数据。例如，一些国家收集个人收入数据，而另一些国家收集家庭收入数据，还有一些国家收集支出数据而不是收入数据。结果，当我们发现两国之间的收入差别时，我们无法确定这是反映了经济中真实的差别，还是仅仅体现了收集资料方法上的差别。</p>
+<details class="recall">
+  <summary>页边注 · PDF 460</summary>
+  <div><p>该表表示收入分配中每1巧的家庭及收入最高的5％的家庭所得到的税前总收入的百分比。</p>
+<p>4丿6</p>
+</div>
+</details>
+
+<span id="page-a461" class="econ-anchor" aria-hidden="true"></span>
+
+<p>记住这一点提示，再来看图20.1，该图比较了25个人口最多的国家的不平等状况。不平等衡量标准是最富有的1/5人口得到的收入与最穷的1/5人口得到的收入的比率。日本最平等，在日本，最富有的1巧人口的收入是最穷的1巧人口的3，4倍。最不平等的是南非，在南非，最富有</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a461-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 461 页">
+    <img src="/design-notes/economics/ch20/a461-0.svg" width="1191" height="820" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 461 页">
+  </a>
+  <figcaption>图表 · PDF 第 461 页</figcaption>
+</figure>
+
+<p>点。美国的收入分配比大多数经济发达的国家，如日本和德国更不平等。但美国的收入分配比一些发展中国家如南非和巴西要平等。</p>
+<h3 id="2013-贫困率">20.1.3 贫困率<a class="td-heading-self-link" href="#2013-%e8%b4%ab%e5%9b%b0%e7%8e%87" aria-label="链接到此标题"></a>
+</h3>
+<p>常用的收入分配的判断标准是贫困率。贫困率（poverty rate)是家庭收入低于一个称为贫困线的绝对水平的人口百分比。贫困线（povertyline）是联邦政府按提供充足食物成本的大约三倍的标准确定的。贫困线根据价格水平的变动每年进行调整，同时它还取决于家庭规模。</p>
+<p>为了知道贫困率告诉我们一些什么信息，我们来考虑2011年的数据。这一年美国中值家庭收入为60974美元，四口之家的贫困线是23021美元。贫困率是巧％。换句话说，有巧％的人是那些按其家庭规模收入低于贫困线的家庭的成员。</p>
+<p>图20.2表示1959年以来的贫困率，官方数据是从这一年开始统计的。你可以看到，贫困率从1959年的22园％下降到1973年的11.1％。这种下降并不奇怪，因为在这一时期内经济中的平均收入（根据通货膨胀调<span id="page-a462" class="econ-anchor" aria-hidden="true"></span>
+整之后）增加了50％以上。由于贫困线是绝对标准而不是相对标准，因此，随着经济增长把整个收入分配向上推动，更多的家庭被推到贫困线之上。正如约翰·F.肯尼迪曾经指出的，水涨船高。</p>
+<details class="recall">
+  <summary>页边注 · PDF 461</summary>
+  <div><p>4丿7该图表示了一种不平等程度的衡量标准：属于最富有的20％人口的收人（或支出）除以最穷的20％人口的收入（或支出)0在这些国家中，日本和埃塞俄比亚经济福利的分配最平等，而南非和巴西最不平等。</p>
+<p>贫困率：家庭收入低于一个称为贫困线的绝对水平的人口百分比。</p>
+<p>贫困线：由联邦政府根据每个家庭规模确定的一种收入绝对水平，低于这一水平的家庭被认为处于贫困状态。</p>
+</div>
+</details>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a462-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 462 页">
+    <img src="/design-notes/economics/ch20/a462-0.svg" width="1187" height="656" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 462 页">
+  </a>
+  <figcaption>图表 · PDF 第 462 页</figcaption>
+</figure>
+
+<p>但是，自从20世纪70年代初以来，经济的水涨了而一些船却没有随之升高。尽管平均收入持续增加，但贫困率并没有下降到1973年达到的水平之下。近年来在减少贫困方面没有取得进展与我们在表20.2中看到的不平等状况加剧密切相关。虽然经济增长增加了一般家庭的收入，但不平等状况的加剧使最穷的家庭没有分享到经济更加繁荣的成果。</p>
+<p>贫困是一种影响所有人口群体的经济病症，但对各群体影响的大小</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a462-1.svg" target="_blank" rel="noopener" title="图表 · PDF 第 462 页">
+    <img src="/design-notes/economics/ch20/a462-1.svg" width="1162" height="621" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 462 页">
+  </a>
+  <figcaption>图表 · PDF 第 462 页</figcaption>
+</figure>
+
+<p>·贫困与种族相关。黑人和西班牙裔人生活在贫困中的可能性是白人的三倍左右。</p>
+<details class="recall">
+  <summary>页边注 · PDF 462</summary>
+  <div><p>贫困率表示收入低于一个称为贫困线的绝对水平的人口百分比。</p>
+<p>4丿8该表表明，在人口的不同群体之间，贫困率差别很大。</p>
+</div>
+</details>
+
+<span id="page-a463" class="econ-anchor" aria-hidden="true"></span>
+
+<p>·贫困与年龄相关。孩子比一般人更容易成为贫困家庭的成员，而老年人比一般人更不容易贫穷。</p>
+<p>·贫困与家庭结构相关。没有丈夫的以女性为家长的家庭生活在贫困中的可能性是已婚夫妇家庭的五倍多。</p>
+<p>这三个事实描述了多年来美国社会的情况，它们说明了哪些人更可能成为穷人。这些影响也会同时起作用：在以女性为家长的家庭中的黑人和西班牙裔孩子，有一半以上生活在贫困之中。</p>
+<h3 id="2014-衡量不平等时的问题">20.1.4 衡量不平等时的问题<a class="td-heading-self-link" href="#2014-%e8%a1%a1%e9%87%8f%e4%b8%8d%e5%b9%b3%e7%ad%89%e6%97%b6%e7%9a%84%e9%97%ae%e9%a2%98" aria-label="链接到此标题"></a>
+</h3>
+<p>虽然收入分配和贫困率数据有助于我们了解社会不平等的程度，但解释这些数据并不像看起来那么简单。这些数据是根据家庭年收入收集的，但人们所关心的并不是他们的收入，而是他们维持良好生活水平的能力。至少由于三个原因，收入分配与贫困率数据所给出的生活水平不平等状况是不完全的。</p>
+<p>实物转移支付收入分配和贫困率的衡量是基于家庭的货币收入。但是，通过各种政府计划，穷人得到了许多非货币物品，包括食品券、住房补贴和医疗服务。以物品和服务形式而不是以现金形式给予穷人的转移支付称为实物转移支付（in．kind transfers)。不平等程度的标准衡量方法并没有考虑这些实物转移支付。</p>
+<p>由于实物转移支付的对象主要是社会中最穷的成员，因此，没有把实物转移支付考虑在内就大大影响了所衡量的贫困率。根据美国人口普查局的研究，如果把实物转移支付按其市场价值纳人收入，生活在贫困中的家庭数量会比标准数据所显示的低10％左右。</p>
+<p>经济生命周期可以预见到人的一生中收入总在变动。一个年轻工人，尤其是还在学校的年轻人，收入是较低的。随着工人年龄增长和经验增加，收入在增加，在50岁左右达到最高，然后在工人65岁退休时收入又大幅度减少。这种有规律的收入变动形式称为生命周期(life cycle）。</p>
+<p>由于人们能以借款与储蓄来平缓收入的生命周期变动，所以他们在任何一年的生活水平更多地依赖于一生中的收入，而不是当年的收入。年轻人也许为了上学或买房子而借款，然后在收入增加时偿还这些贷款。人们在中年时的储蓄率最高。由于人们可以根据退休预期来储蓄，因此在退休时收入大大减少并不一定会引起生活水平的相应降低。这种正常的生命周期形式也会引起年度收入分配的不平等，但这并不一定代表生活水平的真正不平等。</p>
+<p>暂时收入与持久收入人一生的收入不仅仅因为预期的生命周期而变动，还因为随机的和暂时的力量而变动。某一年的霜冻摧毁了佛罗里达的橙子树，佛罗里达的橙子种植者的收入就会暂时减少。同时，佛罗里<span id="page-a464" class="econ-anchor" aria-hidden="true"></span>
+达的霜冻也使橙子价格上升，加利福尼亚的橙子种植者的收入就会暂时增加。下一年也可能会出现相反的情况。</p>
+<details class="recall">
+  <summary>页边注 · PDF 463</summary>
+  <div><p>实物转移支付：以物品和服务而不是以现金形式给予穷人的转移支付。</p>
+<p>生命周期：在人的一生中有规律的收入变动形式。</p>
+</div>
+</details>
+
+<p>正如人们能以借款和存款来平缓收入的生命周期变动一样，他们也能以借款和存款来平缓收入的暂时变动。在某种程度上，家庭在收入状况好的年份储蓄，而在收入状况差的年份借款（或动用储蓄）。在这个意义上，收人的暂时变动就并不一定影响他们的生活水平。家庭购买物品与服务的能力主要取决于其持久收入（income），即正常的或平均的收入。</p>
+<p>为了衡量生活水平的不平等程度，持久收入的分配比年度收入的分配更相关。许多经济学家认为，人们根据他们的持久收入来消费，因此，消费不平等是持久收入不平等的主要判断标准。由于持久收入和消费受收入的暂时变动的影响较小，因此持久收入的分配比当期收入的分配更平等。</p>
+<p>案例研究</p>
+<p><strong>案例研究 不平等的其他衡量标准</strong></p>
+<p>达拉斯联邦储备银行的Michael Cox和Richard Alm2008年的研究表明，不同的不平等衡量标准导致了极为不同的结论。Cox和Alm比较了美国最富的1/5的家庭与最贫穷的1/5的家庭的收入分配，来观察它们的差距有多大。</p>
+<p>根据Cox和Alm的研究，2006年美国最富有的1/5家庭的平均收^为149963美元，而最贫穷的1/5家庭的平均收入为9974美元。因此，最富有群体的收入是最贫穷群体的15倍。</p>
+<p>如果考虑到税收，富人与穷人的差距会缩小一点。由于税制是累进的，最富有群体的收入中税收的百分比高于最贫穷群体。Cox和Alm发现，最富有的1/5家庭的税后收入是最穷的1/5家庭的14倍。</p>
+<p>如果观察消费而不是收入，这个差距就大大缩小了。某一年年景特别好的家庭更可能进入富有群体，而且，他们更可能把收入中相当高的一部分储蓄起来。某一年年景特别坏的家庭更可能进入贫穷群体，而且，他们更可能把储蓄用于消费。根据Cox和Alm的研究，最富有的1/5家庭的消费仅仅是最贫穷的1/5家庭的3，9倍。</p>
+<p>如果根据家庭人数差别进行矫正，消费的差距变得更小。由于大家庭更有可能是两个人赚钱，他们更可能发现自己接近于收入分配的上层。但是，他们也要养活更多的人。Cox和Alm报告，最富有的1/5家庭平均有30人，而最穷的1/5家庭平均有1.7人。因此，最富有的1/5家庭的人均消费仅仅是最穷的1/5家庭的2.1倍。</p>
+<p>这些资料表明，实质生活水平上的不平等比年收入的不平等要小得多。</p>
+<details class="recall">
+  <summary>页边注 · PDF 464</summary>
+  <div><p>持久收入：一个人的正常收入。</p>
+</div>
+</details>
+
+<span id="page-a465" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2015-经济流动性">20.1.5 经济流动性<a class="td-heading-self-link" href="#2015-%e7%bb%8f%e6%b5%8e%e6%b5%81%e5%8a%a8%e6%80%a7" aria-label="链接到此标题"></a>
+</h3>
+<p>人们有时在谈及“富人&quot;与“穷人&quot;时，仿佛年复一年这些群体都由同样的家庭组成。实际上，情况根本不是这样。经济流动性，即人们在各收人阶层之间的变动，在美国经济中是相当常见的。沿着收入阶梯向上移动可能是由于好运气或勤奋工作，向下移动可能是由于坏运气或懒惰。这种流动性有一些反映在收入的暂时变动上，而另一些则反映在收入较持久的变动上。</p>
+<p>由于家庭收入随时间而变化，因此，暂时贫困比贫困率显示的更常见，而持久贫困则更少见。在一个典型的十年期中，四个家庭中约有一个至少在一年中处于贫困线之下，但只有不到3％的家庭在8年或更长时间中处于贫困状态。由于暂时贫困和持久贫困很可能面临不同的问题，因此，旨在反贫困的政策需要对这两个群体进行区分。</p>
+<p>判断经济流动性的另一个方法是经济成功的代际持续性。那些研究这个问题的经济学家发现，超过平均水平的收入会从父母延续到孩子，但这种持续性并不完全，表明在各收入阶层之间有相当大的流动性。如果父亲的收入比同辈人的平均收入高20％，他的儿子很可能比同辈人的平均收入高8％。祖父的收入与孙子的收入之间的关联性则很小。</p>
+<p>这种巨大的代际经济流动性的一个结果是，美国经济中存在大量自己致富的百万富翁（以及挥霍继承来的财产的继承人）。某项研究表明，美国有4巧的百万富翁是靠自己赚的钱，例如通过开办并建立企业或通过公司职务的晋升。只有1/5的百万富翁是继承了财产。</p>
+<p>即问即答·贫困率衡量了什么？·说明在解释所衡量的贫困率时存在的三个潜在问题。</p>
+<h2 id="202-收入再分配的政治哲学">20.2 收入再分配的政治哲学<a class="td-heading-self-link" href="#202-%e6%94%b6%e5%85%a5%e5%86%8d%e5%88%86%e9%85%8d%e7%9a%84%e6%94%bf%e6%b2%bb%e5%93%b2%e5%ad%a6" aria-label="链接到此标题"></a>
+</h2>
+<p>我们刚刚说明了一个经济的收入如何分配，并讨论了在解释所衡量出的不平等程度时遇到的问题。从这种解释仅仅描述了世界是什么样的意义上说，它是实证的。我们现在转向决策者面临的规范问题：政府对经济不平等应该做些什么？</p>
+<p>这个问题不仅仅是经济学问题。仅仅通过经济分析并不能告诉我们决策者是不是应该努力使社会更平等。我们对这个问题的观点在很大程度上是政治哲学问题。但由于政府在收入再分配中的作用是许多经济政策争论的中心，因此，我们暂且离开经济科学，考虑一点政治哲学。</p>
+<p>第20章</p>
+<details class="recall">
+  <summary>页边注 · PDF 465</summary>
+  <div><p>427</p>
+</div>
+</details>
+
+<span id="page-a466" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2021-功利主义">20.2.1 功利主义<a class="td-heading-self-link" href="#2021-%e5%8a%9f%e5%88%a9%e4%b8%bb%e4%b9%89" aria-label="链接到此标题"></a>
+</h3>
+<p>政治哲学中的一个主要学派是功利主义（utilit丽anism）。功利主义的奠基人是英国哲学家杰里米·边沁（Jeremy Bentham，1748一1832）和约翰·斯图亚特．穆勒（John stuart Mill，18％一1873）。在很大程度上，功利主义的目的是要把个人决策的逻辑运用于涉及道德与公共政策的问题中。</p>
+<p>功利主义的出发点是效用（utility）——人们从其环境中得到的幸福或满足程度。效用是福利的衡量指标，而且，根据功利主义者的看法，它也是所有公共政策和私人行动的最终目标。他们声称，政府的正确目标是使社会中每一个人的效用总和最大化。</p>
+<p>功利主义者支持收入再分配是根据边际效用递减的假设。一个穷人1美元的额外收入给其所带来的额外效用大于富人1美元的额外收入带来的效用，这看来是有道理的。换句话说，随着一个人收入的增加，从增加的1美元收入中得到的额外福利是递减的。这个似乎有道理的假设与功利主义者总效用最大化的目标意味着政府应该努力达到更平等的收入分配。</p>
+<p>道理很简单。设想Peter和Paul两人除了Peter收入8万美元而Paul收入2万美元之外其他条件完全相同。在这种情况下，拿走Peter的1美元支付给Paul将减少Peter的效用而增加Paul的效用。但由于边际效用递减，Peter效用的减少小于Paul效用的增加。因此，这种收入再分配增加了总效用，而这正是功利主义者的目标。</p>
+<p>乍一看，这种功利主义者的观点似乎意味着，政府应该一直进行收入再分配，直至社会上每个人的收入完全相同为止。实际上，如果收入总量是固定的——我们例子中的10万美元——那么，情况确实是这样。但实际情况并非如此。功利主义者否定收入的完全平等化，因为他们接受了第1章中提出的经济学十大原理之一：人们会对激励做出反应。</p>
+<p>要把Peter的钱支付给Paul，政府就应该实行收入再分配政策。美国的联邦所得税和福利制度就是例子。在这些政策之下，收入高的人支付高税收，而收入低的人得到收入转移支付。收入转移支付是逐渐减少的：随着一个人的收入的提高，他从政府得到的转移支付减少。但是，如果政府通过高所得税或减少的转移支付压低一个人可以赚到的额外收入，Peter和Paul勤奋工作的激励都变小了。当他们工作减少时，社会收入减少了，总效用也减少了。功利主义的政府必须使更大平等的好处与扭曲激励的损失保持平衡。因此，为了使总效用最大化，政府不会试图使社会完全平等。</p>
+<p>一个有名的寓言阐明了功利主义者的逻辑。设想Peter和Paul在一个沙漠的不同地方旅行，他们都感到口渴难耐。Peter所在的地方是一片绿洲，有许多水；而Paul所在的地方水很少。如果政府可以无成本地把一个绿洲的水转移到另一个地方，就可以通过使两个地方的水量相等而使<span id="page-a467" class="econ-anchor" aria-hidden="true"></span>
+水带来的总效用最大化。但假设政府只有一个漏水的桶。当它把水从一个地方运到另一个地方时，运输途中有一些水损失了。在这种情况下，功利主义的政府可能仍将根据Paul的口渴程度和水桶漏洞的大小，努力把一些水从Peter那里运到Paul那里。然而，在只有一个漏水的桶的情况下，一个功利主义的政府不会试图达到完全平等。</p>
+<details class="recall">
+  <summary>页边注 · PDF 466</summary>
+  <div><p>功利主义：一种政治哲学，根据这种政治哲学，政府应该选择使社会上所有人总效用最大化的政策。</p>
+<p>效用：衡量幸福或满足程度的指标。</p>
+</div>
+</details>
+
+<h3 id="2022-自由主义">20.2.2 自由主义<a class="td-heading-self-link" href="#2022-%e8%87%aa%e7%94%b1%e4%b8%bb%e4%b9%89" aria-label="链接到此标题"></a>
+</h3>
+<p>思考不平等的第二种方法可以称为自由主义（liberalism）。哲学家约自由主义：</p>
+<p>一种政治哲学，根翰·罗尔斯（John）在他的著作《正义论》中提出了这种观点。这本据这种政治哲学，书在1971年出版，并很快成为政治哲学中的一本经典之作。</p>
+<p>政府应该选择被认罗尔斯从一个社会的制度、法律和政策应该是公正的这个前提开始，为是公正的政策，提出了一个自然的问题：我们社会成员如何能对公正的含义有一致的认这种公正要由一位识呢？似乎每个人的观点必然要取决于自己所处的特定环境．——才能高在“无知面纱&quot;背还是才能低，勤奋还是懒惰，受教育多还是受教育少，出生在富裕家庭还后的无偏见观察者是贫穷家庭。我们能客观地决定一个公正的社会应该是什么样子吗？</p>
+<p>来评价。为了回答这个问题，罗尔斯提出了以下的思想实验。设想在任何一个人出生之前，所有人都要到一起开会设计统治社会的规则。这时我们对每个人最终将处的位置都一无所知。用罗尔斯的话来说，我们都处于“无知面纱”背后的“原始状态”。罗尔斯认为，在这种原始状态下，我们可以为社会选择一套公正的规则，因为我们必须考虑这些规则将如何影响每一个人。正如罗尔斯所指出的：“由于所有人都处于相似状况，没有一个人能设计出有利于自己特定状况的原则，因此，公正的原则是公平协商或谈判的结果。&ldquo;用这种方法设计公共政策和制度，能使我们在判断什么政策为公正的时候保持客观。</p>
+<p>然后，罗尔斯考虑在这种无知面纱遮蔽下所设计的政策要达到什么目标。特别是，如果一个人不知道自己最终是在收入分配的最上层、最下层还是中间层，那么他会认为什么样的收入分配是公正的。罗尔斯认为，处于原始状态下的人会特别关注处于收入分配最底层的可能性。因此，在设计公共政策时，我们的目标应该是提高社会中状况最差的人的福利。这就是说，不是像功利主义者所主张的那样使每个人效用的总和最大化，罗尔斯是要使最小效用最大化。罗尔斯的规则被称为最大最小准则最大最小准则：</p>
+<p>一种主张，认为政（maximin criterlon</p>
+<p>府的目标应该是使#由于最大最小准则强调的是社会上最不幸的人，因此，它证明了旨在社会上状况最差的使收入分配平等化的公共政策是正确的。通过把富人的收入转移给穷人的福利最大化。人，社会增进了最不幸者的福利。但是，最大最小准则并不会带来一个完全平等的社会。如果政府承诺使收入完全平等化，人们就没有勤奋工作的激励，社会的总收入就将大大减少，而且，最不幸者的状况肯定会更加恶化。因此，最大最小准则仍然允许收入不对称，因为这种不对称可以增<span id="page-a468" class="econ-anchor" aria-hidden="true"></span>
+强激励，从而提高社会帮助穷人的能力。然而，由于罗尔斯的哲学只重视最不幸的社会成员，因此它要求的收入再分配比功利主义者更多。</p>
+<p>罗尔斯的观点是有争议的，但他提出的思想实验非常引人注目。特别是这种思想实验使我们把收入再分配作为社会保险（social insurance）旨在保护人们规跷</p>
+<p>的一种形式。这就是说，从无知面纱遮蔽的原始状态的角度看，收入再分负面事件风险的政</p>
+<p>配很像一种保险政策。房主购买火灾保险是为了应对他们的房子着火的风险。同样，当我们作为一个社会选择向富人征税以补助穷人收入的政策时，我们就为自己成为穷人家庭成员的可能性上了保险。由于人们不喜欢风险，因此我们应该为自己出生在一个给我们提供了保险的社会而感到庆幸。</p>
+<p>但是，有一点还不是很清楚，受无知面纱遮蔽的理性人实际上厌恶风险的程度是否足以使他们遵循最大最小准则。实际上，由于原始状态的人最终可能处于收入分配的任何一个位置上，因此，在设计公共政策时，他可能平等地对待所有可能的结局。在这种情况下，在无知面纱之下最好的政策应该是使社会成员的平均效用最大化，而且，由此产生的公正概念就更接近于功利主义者而不是罗尔斯主义者。</p>
+<h3 id="2023-自由至上主义">20.2.3 自由至上主义<a class="td-heading-self-link" href="#2023-%e8%87%aa%e7%94%b1%e8%87%b3%e4%b8%8a%e4%b8%bb%e4%b9%89" aria-label="链接到此标题"></a>
+</h3>
+<p>关于不平等的第三种观点称为自由至上主义（。到现一种政治哲学，根</p>
+<p>在为止，我们考虑的两种观点——功利主义和自由主义——．都把社会总据这种政治哲学，</p>
+<p>收入作为社会计划者为了达到某种社会目标而能够自由地再分配的共享政府应该惩罚犯罪</p>
+<p>资源。与此相反，自由至上主义者认为，社会本身并没有赚到收入——只并实行自愿的协</p>
+<p>是单个社会成员赚到了收入。根据自由至上主义者的看法，政府不应该议，但不应该进行</p>
+<p>为了实现任何一种收入分配而拿走一些人的收入并给予另一些人。</p>
+<p>例如，哲学家罗伯特．诺齐克（Nozick)在他1974年的著作《无政府、国家与乌托邦》中写了下面一段话：</p>
+<p>我们并不是那些从某人那里分到一块蛋糕的孩子，分蛋糕的人可以对自己粗心的切割作最后的弥补。没有任何集中的分配，没有任何个人或群体有权控制所有的资源，来共同决定怎样发放这些资源。每个人得到的东西都是其他人通过交换或作为礼物送给他的。</p>
+<p>在一个自由社会里，不同的人们控制着不同的资源，新的持有来自于自愿的交换和人们的行动。</p>
+<p>在功利主义者和自由主义者努力判断社会上的不平等程度多高为合意时，诺齐克否定了这个问题的正当性。</p>
+<p>自由至上主义者评价经济结果的方法，是评价这些结果产生的过程。</p>
+<p>当收入分配是以不公正手段达到的时候，例如，当一个人偷了另一个人的东西时，政府有权利也有义务解决这个问题。但是，只要决定收入分配的</p>
+<p>4#8&lt;经济学象理（第7版）</p>
+<details class="recall">
+  <summary>页边注 · PDF 468</summary>
+  <div><p>社会保险：府政策。</p>
+<p>自由至上主义：收入再分配。</p>
+<p>42</p>
+</div>
+</details>
+
+<span id="page-a469" class="econ-anchor" aria-hidden="true"></span>
+
+<p>过程是正义的，那么分配结果无论如何不平等都是公正的。</p>
+<p>诺齐克通过进行社会收入分配与课程成绩分布之间的类比来批评罗尔斯的自由主义。假设有人要你判断你现在正在学习的经济学课程成绩的公正性，你会设想你自己处于无知面纱之下，在不知道每个学生的才能与努力程度的情况下，去选择某个成绩分布吗？还是你会保证评价学生成绩的过程是公正的，而不考虑成绩分布结果是否平均？至少就成绩的情况而言，自由至上主义者强调过程而不是结果的观点是非常有说服力的。自由至上主义者的结论是，机会平等比收入平等更重要。他们认为，政府应该落实个人的权利，以确保每个人有同样的发挥自己才能并获得成功的机会。一旦建立了这些游戏规则，政府就没有理由改变由此引起的收入分配。</p>
+<p>即问即答Pam赚的钱比Pauline多。一个人建议向Pam征税并补贴Pauline的收入。功利主义者、自由主义者和自由至上主义者会如何评价这种建议呢？</p>
+<h2 id="203-减少贫困的政策">20.3 减少贫困的政策<a class="td-heading-self-link" href="#203-%e5%87%8f%e5%b0%91%e8%b4%ab%e5%9b%b0%e7%9a%84%e6%94%bf%e7%ad%96" aria-label="链接到此标题"></a>
+</h2>
+<p>正如我们刚刚说明的，政治哲学家对政府在改变收入分配中应该起什么作用持有各种不同观点。占更大部分人口的选民中的政治争论反映了类似的分歧。尽管这些争论仍在继续，但大多数人认为，起码政府应该帮助那些最需要帮助的人。依照一个广为人知的比喻，政府应该提供一个“安全网”，以使任何一个公民免于陷人极度贫困。</p>
+<p>贫困是决策者面临的最困难的问题之一。贫困家庭的成员比一般人更可能经历无家可归、毒品依赖、健康问题、青少年怀孕、文盲、失业和受教育程度低等问题。贫困家庭成员更可能犯罪，也更可能成为犯罪的牺牲品。虽然很难把贫困的原因与结果分开，但毫无疑问，贫困与各种经济和社会病症相关。</p>
+<p>假设你是一个政府决策者，你的目标是减少生活在贫困中的人数。你应该如何实现这一目标呢？我们将考察一些你可能会考虑的政策选择。每一种选择都会帮助一些人脱贫，但没有哪一种选择是完美的，要确定哪一种政策组合最好并不容易。</p>
+<h3 id="2031-最低工资法">20.3.1 最低工资法<a class="td-heading-self-link" href="#2031-%e6%9c%80%e4%bd%8e%e5%b7%a5%e8%b5%84%e6%b3%95" aria-label="链接到此标题"></a>
+</h3>
+<p>规定雇主支付给工人的最低工资的法律总是争论的来源。支持者把最低工资作为帮助那些有工作的穷人而政府又不用花钱的一种方法，批评者把最低工资看成是对它想帮助的人的一种伤害。</p>
+<p>第20章<span id="page-a470" class="econ-anchor" aria-hidden="true"></span>
+正如我们最早在第6章中所说明的，很容易用供求工具来理解最低工资。对那些技能水平低和经验不足的工人来说，较高的最低工资导致其工资高于供求平衡的水平。因此它提高了企业的劳动成本，并减少了这些企业需求的劳动量。结果是受最低工资影响的这些工人群体的高失业。虽然那些仍然就业的工人从较高工资中受益，但那些原本在较低工资时能就业的工人的状况变坏了。</p>
+<p>这些影响的大小主要取决于劳动需求弹性。支持高水平最低工资的人认为，不熟练劳动的需求是较为缺乏弹性的，因此，高水平最低工资所减少的就业是微不足道的。批评最低工资的人则认为，劳动需求富有弹性，特别是在企业可以更充分地调整就业与生产的长期中更是如此。他们还注意到，许多最低工资工人是中产阶级家庭的青少年，因此，高水平最低工资作为帮助穷人的一种政策并不能完美地帮助其目标人群。</p>
+<h3 id="2032-福利">20.3.2 福利<a class="td-heading-self-link" href="#2032-%e7%a6%8f%e5%88%a9" aria-label="链接到此标题"></a>
+</h3>
+<p>提高穷人生活水平的一种方法是政府补贴其收入，政府主要是通过福利制度来实现。福利（welfare）是包括各种政府计划的一个广义术语。</p>
+<p>贫困家庭临时援助（TANF）是一项旨在帮助那些需要抚养孩子，但没有成年人能支撑生活的家庭的计划。在一个典型的接受这种援助的家庭中，没有父亲，而母亲在家抚养小孩。另一项福利计划是补充性保障收入（SSI)，它为有病或有残疾的穷人提供帮助。要注意的是，在这两项福利计划中，仅仅是收入低的穷人并没有资格获得帮助。要想获得帮助，他还应该有一些额外的困难，例如，有小孩或者残疾。</p>
+<p>反对福利计划的一种普遍观点是，它实际上激励了人们变成“需要帮助者”。例如，这些计划会鼓励家庭破裂，因为许多家庭只要没有父亲就有资格得到经济帮助。这个计划也会鼓励未婚生育，因为许多贫穷的单身女性只要有孩子就符合接受帮助的标准。由于贫穷的单身母亲是贫困问题中相当重要的一部分，而且，由于福利计划似乎增加了贫穷的单身母亲的数量，因此这种福利制度的批评者断言，这些政策恶化了它们原本打算解决的问题。基于这些意见，1996年的一部法律对福利制度进行了修订，该法律对可以领取福利的时间进行了限制。</p>
+<p>福利制度存在的上述潜在问题有多严重？没有一个人知道确切的情况。福利制度的支持者指出，贫穷的单身母亲依靠福利充其量也是艰难度日，而且他们怀疑，如果不是迫不得已，这种制度是否会鼓励许多人追求这种接受帮助的贫困生活。此外，长期趋势有时也不支持福利制度批评者所持的观点，即双亲家庭的减少主要是福利制度的结果。自从20世纪70年代初以来，福利补助（根据通货膨胀调整后的）一直在下降，但生活在单亲家庭中的儿童的百分比上升了。</p>
+<details class="recall">
+  <summary>页边注 · PDF 470</summary>
+  <div><p>425</p>
+<p>福利：补贴贫困者收入的政府计划。</p>
+</div>
+</details>
+
+<span id="page-a471" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2033-负所得税">20.3.3 负所得税<a class="td-heading-self-link" href="#2033-%e8%b4%9f%e6%89%80%e5%be%97%e7%a8%8e" aria-label="链接到此标题"></a>
+</h3>
+<p>只要政府选择一种制度来征税，它就影响了收入分配。在累进所得税的情况下这显然是正确的，在这种税制下，高收入家庭收入中纳税的百分比大于低收入家庭。正如我们在第12章中讨论的，在设计税制时各收人群体之间的平等是一个重要的标准。</p>
+<p>许多经济学家建议用负所得税（negative income tax）来补贴穷人的收人。根据这种政策，每个家庭都要向政府报告自己的收入。高收入家庭根据他们的收入纳税，而低收入家庭将得到补助。换句话说，这些低收入家庭将“支付&quot;一种“负税&rdquo;。</p>
+<p>例如，假设政府用以下公式来计算一个家庭的税收义务：</p>
+<p>应纳税额=收入×1/3一10000美元在这种情况下，一个收入6万美元的家庭要缴纳1万美元的税；一个收入9万美元的家庭要缴纳2万美元的税；一个收入3万美元的家庭不纳税；而一个收入1.5万美元的家庭“应纳”一50佣美元的税。换句话说，政府将给这个家庭送去一张5000美元的支票。在负所得税之下，贫困家庭不用表示需要就会得到经济帮助。得到帮助所需要的唯一资格就是收入低。根据不同人的观点，这个政策既有优点也有缺点。一方面，负所得税不鼓励非婚生育和家庭破裂，正如福利制度的批评者认为现行的政策鼓励了非婚生育和家庭破裂；另一方面，负所得税不仅补贴那些不幸运的人，也会补贴那些仅仅是由于懒惰而陷于贫穷的人，而一些人认为，政府不应该补贴这样的人。一种和负所得税有相同作用的现实税收条款是劳动所得税抵免（EI．TC）。这种优惠使贫困劳动家庭一年中得到的所得税返还大于其缴纳的税收。由于劳动所得税抵免只适用于工作的穷人，它就不会像其他反贫困计划那样鼓励得到补贴的人不工作。但由于同样的原因，它也无助于减轻由于失业、生病或其他无工作能力引起的贫困。</p>
+<h3 id="2034-实物转移支付">20.3.4 实物转移支付<a class="td-heading-self-link" href="#2034-%e5%ae%9e%e7%89%a9%e8%bd%ac%e7%a7%bb%e6%94%af%e4%bb%98" aria-label="链接到此标题"></a>
+</h3>
+<p>帮助穷人的另一种方法是直接向他们提供提高生活水平所需的某些物品与服务。例如，慈善机构向需要者提供食物、衣服、居住场所和圣诞节的玩具。政府向贫困家庭提供食品券，食品券是政府发放的、可以用来在商店购买食物的票证，然后商店可以把这些票证兑换为现金。政府也通过所谓的医疗援助计划向穷人提供医疗保健。是用这些实物转移支付帮助穷人好，还是直接给穷人现金好呢？对此并没有一个明确的答案。</p>
+<p>负所得税：</p>
+<p>向高收入家庭征税6并给低收入家庭补贴的税制。</p>
+<p>第20章<span id="page-a472" class="econ-anchor" aria-hidden="true"></span>
+实物转移支付的支持者认为，这种转移支付确保穷人得到他们最需要的东西。最贫困社会成员中的嗜酒和吸毒与整个社会中存在的这种情况相比更为普遍。通过向穷人提供食物和居住场所，社会可以更确信自己不是在助长这些恶习。这是实物转移支付比现金支付在政治上更受欢迎的一个原因。</p>
+<p>另一方面，现金支付的支持者认为，实物转移支付是无效率的和不尊重穷人的做法。政府并不知道穷人最需要什么物品与服务。许多穷人是运气不好的普通人。尽管他们不幸、但由他们来决定如何提高自己的生活水平是最适当的。与其通过实物转移支付来为穷人提供他们可能并不需要的物品与服务，还不如给他们现金以购买他们认为最需要的东西，这样会使他们的状况更好。</p>
+<p>新闻摘录</p>
+<p><strong>新闻摘录 收入再分配的国际差距</strong></p>
+<p>许多国家比美国有更为慷慨的社会安全网，但它们也有极为不同的税收制度。</p>
+<p>战胜不平等可能需要更广泛的税收</p>
+<p>Eduardo Porter</p>
+<p>我们很少经历过如此多的意见聚合在提高富人征税这个话题上。在赢得了以税收和支出为焦点的艰难连选战之后，奥巴马总统终于从选民那里获得了权力，有理由拿富人开刀来应付我们的赤字问题。</p>
+<p>更重要的是，从富人那里筹集资金可能是在开辟修正我们不平衡的经济的漫长之路。在经济复苏的前两年，我们收入增长中的93％为最富有的1％家庭享有，而我们其他人只享有7％。</p>
+<p>向经济全球化的那些赢家收取更多税负只是一个开始，它可能有助于堵上我们眼前的财政漏洞，但这仍不足以解决我们长期所需。其他许多发达国家的经验表明，向政府缴纳更多钱财以期政府能够帮助穷人和中产阶层更好地应对全球化了的全新世界，结果最后还是得中产阶层自己多掏腰包。</p>
+<p>许多美国人会觉得这有点难以置信。但是几项研究都表明，在发达世界里，美国是实行最具累进性的税制的国家之一，美国从富人那里得到的收入多于其他国家。美国家庭的税收对于资源再分配和降低不平等等方面的作用已超过了大多数其他富国的税收所及。</p>
+<p>但是，税收提供的仅仅是财政所需资金的一半。根据一项对经合组织（OECD）各成员国财政的研究，尽管我们的税收是累进的，但在应对收一个主要的原因是：我们的税入不平等上我们还是最无效的政府之一</p>
+<p>法并没有收上足够的钱。</p>
+<p>这个悖论强调了我们可以从我们全球的伙伴身上学到的两个重要教<span id="page-a473" class="econ-anchor" aria-hidden="true"></span>
+训。第一，政府在消除不平等上的成功不取决于税法或收益的累进性，而更多地取决于政府可以用于使中产阶层和穷人受益的福利项目的税收收</p>
+<p>第二，在筹集资金问题上，最具累进性的税法并不非常有效。我们可以推断——由加州大学戴维斯分校的Peter Lindert在他2004年的著作《增长的公共财政》（Growing Public）中提出的——相对于依靠更平缓的、更“累退&quot;的税制，向每一个人筹集资金使其付钱给政府，以保证每一个家庭能有一定的生活水准而言，坚守从富人那里筹集大部分收入的高累进税制会加剧社会不平等。</p>
+<p>考虑政府对家庭的补贴。根据OECD的研究，我们的贫困家庭临时援助计划是22个发达国家中最具累进性的家庭现金福利计划，且完全针对穷人设置。</p>
+<p>但美国家庭现金福利在降低不平等的作用上是效率最低的。原因是它们的数额太低了。美国家庭现金福利的全部预算是全国经济总产量的千分之一。OECD各国的平均值是这个数字的11倍。即使包括税收减免和直接政府服务，我们用于家庭援助的金额占我们经济产量的份额也几乎远远低于任何一个其他发达国家。</p>
+<p>在各种政府计划中我们也可以发现同样的模式。原因总是相同的．它们的相对数额太小。根据研究，总体上看，美国所有的政府现金补贴——包括养老金、残疾人补贴、失业保险等——平均只占家庭收入的10％左右。工业化各国这一项的平均值是我们的两倍。</p>
+<p>我们的预算反映了我们与其他发达国家的主要哲学差异。在像西欧各国这样大政府的社会民主国家，对政府的期待就是要确保一系列普惠公共服务．——从医疗到儿童抚养再到养老金，这被视为公民的基本权利。为了支付这种一揽子最低福利，每个人都得出自己那份力。</p>
+<p>美国政府有不同的目标。福利要少得多。社会保障和医疗遵循了普惠服务模式，但仅仅是针对老年人。其他社会支出只是为穷人量身定做。这种福利制度通过更为激进的累进税制来实现，它看来更像个慈善事业，而不是一项普遍权利。就最高原则而言，我们的哲学立场实际上是确保小政府的存在。</p>
+<p>累进税制使筹资变得困难，因为这扭曲了人们的行为。它鼓励纳税人减少纳税义务，而不是增加自己的税前收入。高公司所得税鼓励公司税。高资本所得税也鼓励避税及资本外流。最高收入者的高所得税也抑制了工作和投资。所以，试图用我们的累进税制筹集大量资金也许非但不会达到目的，反而会危害经济增长。</p>
+<p>与此相比，大政府的社会民主国家依靠较为平缓的税收来为其公共支出筹资，比如汽油税和消费增值税。例如，北欧国家对资本所得征收的税率远远低于对工资收入征收的税率。而且它们的消费税较高。在丹麦，消费税的税收收入占该国经济的11％。在美国，香烟和其他物品的销售税和消费税总共大约只占4％。</p>
+<p>第20章<span id="page-a474" class="econ-anchor" aria-hidden="true"></span>
+自由民主党人长期以来就反对这种征税方案，因为它们更多地要靠穷人支持，而穷人将其收入用于支出的比例高于富人。但其实这些税种有一个很大的好处：它们很难逃避，从而对工作或投资的负激励也更小。这意味着，这些税种可以用于筹集多很多的收入。</p>
+<p>由于各国政府正努力应对我们长期的全球性衰退以及婴儿潮的老龄化问题，今天大西洋两岸的财政都面临巨大压力。在南欧，削减普惠福利体制的压力相当大。在美国，两党的政治领导人都认识到，靠我们那点税收甚至连维持我们那一点点可怜的一揽子公共物品都不够了。</p>
+<p>但是，美国有一个大多数欧洲摇摇晃晃的经济体都没有的可能选择。美国的税收收入如此之低，换个角度来看，就是有更大的增税空间。更有效率的、更平缓的税制可以使我们在不妨碍经济活动的同时增加税收。</p>
+<p>曾服务于罗纳德．里根和乔治·布什政府的税收专家Bruce Bartlett在上周和我说，他认为联邦税收可以增加到经济产量的22％，远远超出18.5％的历史平均水平，而且不会伤害经济。但是，如果奥巴马总统想沿这条路走下去，他就必须建立一种较为平缓的税制。</p>
+<p>布鲁金斯学会的税收政策专家、无党派的税收政策中心联合主任William Gale在电子邮件中写道：“我们应该改革税制，这毫无疑问。为了增加我们所需要的收入，我们需要超越现有的税收工具——增值税以及（或者）碳税看来是显而易见应该实行的。&ldquo;Bartlett先生也指出“我们不可能从富人那里拿到所有所需的收入。最终，每个人都不得不多缴纳点儿。”</p>
+<p>资料来源：New以Times，November28，2012．</p>
+<h3 id="2035-反贫困计划和工作激励">20.3.5 反贫困计划和工作激励<a class="td-heading-self-link" href="#2035-%e5%8f%8d%e8%b4%ab%e5%9b%b0%e8%ae%a1%e5%88%92%e5%92%8c%e5%b7%a5%e4%bd%9c%e6%bf%80%e5%8a%b1" aria-label="链接到此标题"></a>
+</h3>
+<p>许多旨在帮助穷人的政策可能对鼓励穷人依靠自己的力量脱贫有意想不到的不利影响。为了说明这一点，让我们来看看下面这个例子。假设一个家庭维持合理的生活水平需要20000美元。再假设出于对穷人的关心，政府承诺每个家庭都会达到这个收入。无论一个家庭赚多少钱，政府都会补足收入和20000美元之间的差额。你预期这种政策会产生什么影响呢？</p>
+<p>这种政策的激励效应是显而易见的：任何一个工作收入在20000美元以下的人没有找工作和保持工作的激励。这个人每赚到1美元，政府就会减少1美元的收入补贴。实际上，这相当于政府对增加的收入征收100％的税。有效边际税率为100％的政策必定会招致巨大的无谓损失。</p>
+<p>这种高有效税率的负面影响会一直持续下去。一个被鼓励不工作的人失去了工作中提供的在职培训的机会。此外，他的孩子也不能通过观<span id="page-a475" class="econ-anchor" aria-hidden="true"></span>
+察有全职工作的父母而学到一些经验，而这可能对他们自己找工作和保持工作的能力有负面的影响。</p>
+<p>虽然我们讨论的这个反贫困计划是假设的，但并不是像乍看起来那样不切实际。福利、医疗援助、食品券和劳动所得税抵免都是旨在帮助穷人的计划，而且这些计划都与家庭收入相关。随着一个家庭收入的增加，该家庭就不再具有符合这些计划的资格。当把所有这些计划放在一起时，这些家庭就会面临很高的有效边际税率。有时，有效边际税率甚至超过100％，以至于当贫穷家庭的人们赚到更多钱时，他们的状况反而变坏了。政府努力帮助穷人，然而结果却是鼓励这些家庭的人们不工作。根据反贫困计划批评者的看法，这些计划改变了工作态度，并创造了一种“贫困文化”。</p>
+<p>对这个问题似乎有一个简单的解决办法：随着贫困家庭收入的增加，更逐渐地减少对他们的补贴。例如，如果一个贫困家庭每赚1美元就减少30美分补贴，那么，它就面临30％的有效边际税率。虽然这种有效税率在某种程度上降低了工作的努力程度，但并没有完全消除对工作的激励。</p>
+<p>这种解决方法存在的问题是，它会大大增加反贫困计划的成本。如果随着贫困家庭收入的增加逐渐减少补贴，那么，正好在贫困水平以上的家庭也有资格得到大量补贴。补贴减少得越慢，符合补贴资格的家庭越多，实施这个计划的成本也越大。因此，决策者面临着用高有效边际税率增加穷人负担与用高成本减少贫困计划增加纳税人负担之间的权衡取舍。</p>
+<p>还有各种其他方法可用于减少反贫困计划的非激励性。一种方法是要求任何一个得到补贴的人接受一份政府提供的工作——有时称为劳动福利的制度。还有一种方法是只在有限的时间内提供补贴。1996年的福利改革法案遵循了这种思路，该法案把接受福利的年限定为一生中5年。当克林顿总统签署这个法案时，他是这样解释这种政策的：“福利应该成为第二次机会，而不是一种生活方式。”</p>
+<p>即问即答列出旨在帮助穷人的三项政策，并讨论每种政策的优缺点。</p>
+<h2 id="204-结论">20.4 结论<a class="td-heading-self-link" href="#204-%e7%bb%93%e8%ae%ba" aria-label="链接到此标题"></a>
+</h2>
+<p>人们长期以来一直在思考社会的收入分配。古希腊哲学家柏拉图得出的结论是：在一个理想的社会中，最富的人的收入不超过最穷的人的收入的四倍。虽然不平等程度的衡量是很困难的，但显然我们社会的不平等已大大超过了柏拉图所建议的程度。</p>
+<p>第1章中的经济学十大原理之一是政府有时可以改善市场结果。但</p>
+<p>第20章<span id="page-a476" class="econ-anchor" aria-hidden="true"></span>
+是，对于应该如何把这一原理运用到收入分配中很少有一致的看法。对于多大程度的收入不平等为合意的，或者甚至对于公共政策是否应该以改革收入分配为目的，现在的哲学家和决策者的看法并不一致。许多公共争论反映了这种不一致。例如，当税收提高时，法律制定者就会为富人应该承担多少、中产阶级应该承担多少，以及穷人应该承担多少而争论不休。</p>
+<details class="recall">
+  <summary>页边注 · PDF 475</summary>
+  <div><p>#28</p>
+</div>
+</details>
+
+<p>经济学十大原理中还有一个是人们面临权衡取舍。当考虑经济不平等时，记住这个原理是很重要的訂惩罚成功和奖励失败的政策减少了对成功者的激励。因此，决策者面临平等和效率之间的权衡取舍。越平等地分割蛋糕，蛋糕就会变得越小。这是几乎每一个人都同意的有关收入分配的一个结论。</p>
+<h2 id="内容提要">内容提要<a class="td-heading-self-link" href="#%e5%86%85%e5%ae%b9%e6%8f%90%e8%a6%81" aria-label="链接到此标题"></a>
+</h2>
+<p>0收入分配数据表明了美国社会中存在的巨大不平等。最富有的1/5家庭的收入是最穷的1/5家庭的收入的12倍还多。0由于实物转移支付、经济生命周期、暂时收入和经济流动性对于理解收入变动如此重要，以至于要用某一年的收入分配数据来判断我们社会中的不平等程度是很困难的。当考虑到这些其他因素时，它们总倾向于表明经济福利的分配比年收入的分配更平等。</p>
+<p>0政治哲学家关于政府在改变收入分配中的作用的观点并不相同。功利主义者（例如，约翰·斯图亚特·穆勒）选择使社会中每个人效用之和最大化的收入分配。自由主义者（例如，约翰．罗尔斯）</p>
+<h2 id="关键概念">关键概念<a class="td-heading-self-link" href="#%e5%85%b3%e9%94%ae%e6%a6%82%e5%bf%b5" aria-label="链接到此标题"></a>
+</h2>
+<p>贫困率</p>
+<p>功利主义贫困线</p>
+<p>效用实物转移支付</p>
+<p>自由主义生命周期</p>
+<p>最大最小准则持久收入</p>
+<p>社会保险</p>
+<p>在决定收入分配时，我们仿佛被置于不了解自己的生活状况“无知面纱”之下。</p>
+<p>自由至上主义者（例如，罗伯特·诺齐克）要求政府保护个人权利以保证一个公正的过程，但不用关注其所引起的收人分配结果的不平等。</p>
+<p>0有许多旨在帮助穷人的不同政策——最低工资法、福利、负所得税以及实物转移支付。虽然这些政策都帮助了一些家庭脱贫，但它们也有意料之外的副作用。</p>
+<p>由于经济援助随着收入增加而减少，因此，穷人往往面临很高的有效边际税率。</p>
+<p>这种高有效税率不鼓励贫困家庭依靠自己的力量脱贫。</p>
+<p>自由至上主义福利</p>
+<p>负所得税</p>
+<span id="page-a477" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="复习题">复习题<a class="td-heading-self-link" href="#%e5%a4%8d%e4%b9%a0%e9%a2%98" aria-label="链接到此标题"></a>
+</h2>
+<p>1.最富有的1/5美国人的收入是最贫穷的1巧美国人的收入的3倍、6倍，还是</p>
+<p>12．倍？</p>
+<p>2、过去四十年间，美国最富裕的1/5人口的收入份额发生了什么变化？</p>
+<p>3，美国人口中哪一个群体最可能生活在贫困之中？</p>
+<p>生在衡量不平等程度时，为什么收入的暂时变动和生命周期变动带来了一些</p>
+<h2 id="快速多选">快速多选<a class="td-heading-self-link" href="#%e5%bf%ab%e9%80%9f%e5%a4%9a%e9%80%89" aria-label="链接到此标题"></a>
+</h2>
+<p>1.在美国，最贫穷的1/5人口的收入是全部收入的百分之</p>
+<p>，而最富有的1/5人口的收入是全部收入的百分之a.2，65</p>
+<p>b.4，45</p>
+<p>c·10，35</p>
+<p>d.巧，25</p>
+<p>2，当与其他国家的收入不平等相比时，你会发现美国</p>
+<p>a.是世界上最平等的国家之一b.是世界上最不平等的国家之一c．比大多数发达国家平等，但比许多发展中国家不平等</p>
+<p>d、比大多数发达国家不平等，但比许多发展中国家平等</p>
+<p>3、功利主义者相信，在什么情况下从富人向穷人的收入再分配是有用的？</p>
+<p>最穷的社会成员由此得到好处。</p>
+<p>b.对这种制度作出贡献的人同意它。c·在税收和转移支付之后，每个人的收人都反映了其边际产量。</p>
+<p>d.对工作激励的扭曲效应并不太大。4，罗尔斯关于在“无知面纱&quot;背后的“原始状态&quot;的思想实验是要引起对以下事实的注意：</p>
+<p>难题？</p>
+<p>5．功利主义者、自由主义者和自由至上主义者各是如何决定多大程度的收入不平等是可允许的？</p>
+<p>6．对穷人的实物（而不是现金）转移支付有什么优缺点？</p>
+<p>7，描述反贫困计划如何不鼓励穷人工作。你能如何减少这种障碍？你所建议的政策的不利之处是什么？</p>
+<p>出大多数穷人并不知道如何找到更好的工作并脱贫。</p>
+<p>b.我们每个人出生的状态很大程度上依靠幸运。</p>
+<p>c·富人有许多不知如何花完的钱。</p>
+<p>d.只要每个人开始时有平等的机会，结果就是有效率的。</p>
+<p>5．负所得税是指在这种政策下：</p>
+<p>a.低收入者从政府得到转移支付。</p>
+<p>b.政府在不扭曲激励的情况下提高税收收入。</p>
+<p>c·每个人支付的税收都少于传统所得税之下支付的税收。</p>
+<p>d.一些纳税人处于拉弗曲线不利的亻37</p>
+<p>6．如果从某个反贫困项目中得到的收益随个人收入增加而减少，那么，该项目将</p>
+<p>a.鼓励穷人更努力工作</p>
+<p>b.引起不熟练工人的劳动供给过剩c·提高穷人面临的有效边际税率d.使政府的成本大于对每个人都有好处的项目的成本</p>
+<p>第20章</p>
+<span id="page-a478" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="问题与应用">问题与应用<a class="td-heading-self-link" href="#%e9%97%ae%e9%a2%98%e4%b8%8e%e5%ba%94%e7%94%a8" aria-label="链接到此标题"></a>
+</h2>
+<p>1.表20.2表明自从20世纪70年代以来美国的收入不平等加剧了。第19章中讨论的一些因素对这种加剧起了作用。这些因素是什么？</p>
+<p>2，表20.3表明，收入低于贫困线的家庭中儿童的百分比远远高于这些家庭中老年人的百分比。政府在不同社会计划之间的资金配置如何引起了这种现象？（提示：参见第12章。）</p>
+<p>3，本章讨论了经济流动性的重要性。</p>
+<p>a.政府可以采取什么政策来提高一代人之内的经济流动性？</p>
+<p>b.政府可以采取什么政策来提高几代人之间的经济流动性？</p>
+<p>c·你认为我们应该为了增加对提高经济流动性计划的支出而减少对现期福利计划的支出吗？这样做有什么有利之处与不利之处？</p>
+<p>4．考虑两个社区。在一个社区中，有10个家庭每家有10万美元收入，还有10个家庭每家有2万美元收入。</p>
+<p>在另一个社区，有10个家庭每家有20万美元收入，还有10个家庭每家有2，2万美元收入。</p>
+<p>a.在哪个社区中收入分配更不平等？</p>
+<p>在哪个社区中贫困问题可能更严重？</p>
+<p>b.罗尔斯更喜欢哪一种收入分配？解释原因。</p>
+<p>c·你更喜欢哪一种收入分配？解释原因。</p>
+<p>士为什么有人有相反的偏好？</p>
+<p>5．本章用“漏水的桶&quot;的比喻来解释一种对收入再分配的限制。</p>
+<p>a.美国收入再分配制度中有哪些因素引起了桶中水的漏出？具体说明。</p>
+<p>b.你认为一般情况下，是共和党还是民</p>
+<p>主党认为用于收入再分配的桶会漏出更多？这种信念是如何影响他们关于政府应该进行多大程度的收入再分配的观点的？</p>
+<p>6，假设在一个有10个人的社会中存在两种可能的收入分配方案。在第一种分配方案中，有9个人的收入为3万美元，有1个人的收入为1万美元。在第二种分配方案中，10个人每人的收入都是2巧万美元。</p>
+<p>a.如果社会中存在的是第一种分配方案，功利主义者支持对收入进行再分配的论据是什么？</p>
+<p>b.罗尔斯会认为哪一种收入分配方案更平等？解释原因。</p>
+<p>c.诺齐克会认为哪一种收入分配方案更平等？解释原因。</p>
+<p>7．如果把实物转移支付的市场价值加到家庭收入中，贫困率会大大降低。最大的实物转移支付是医疗援助——政府为穷人提供的医疗计划。假设该计划用于每个受援助家庭的支出为10000美元。</p>
+<p>a.如果政府给每个受援助家庭一张IO000美元的支票，而不是把它们列人医疗援助计划，你认为大多数这种家庭会用这笔钱去买医疗保险吗？</p>
+<p>为什么？（记住，四口之家的贫困线大约是23000美元。）</p>
+<p>b.你对a的回答如何影响你关于我们是否应该通过评估政府为实物转移支付的价格来确定贫困率的观点？</p>
+<p>解释原因。</p>
+<p>c．你对a的回答如何影响你关于我们是应该以现金转移支付还是实物转移支付来向穷人提供帮助的观点？</p>
+<p>解释原因。</p>
+<span id="page-a479" class="econ-anchor" aria-hidden="true"></span>
+
+<p>&amp;考虑美国的两种收入保障方案：贫困家庭临时援助（TANF）和劳动所得税抵免（EITC）。</p>
+<p>，当一个有孩子而且收入极低的女性多赚到1美元时，她得到的TANF收人减少了。你认为TANF的这个特点对低收入女性的劳动供给有什么</p>
+<p>影响？解释原因。</p>
+<p>b.低收入工人赚到的收入越多（直到某一点为止），EITC给予的利益越多。</p>
+<p>你认为这个方案对低收入者的劳动供给有什么影响？解释原因。</p>
+<p>c·取消TANF并将节省下来的钱给予EITC的不利之处是什么？</p>
+<p>第20章</p>
+<span id="page-a480" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="review">一、术语、人物与概念<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>本章术语速查 · 8 项</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch20/#page-a461">贫困率</a>　·　§ 20.1　·　PDF 461</li>
+<li><a href="/design-notes/economics/ch20/#page-a463">实物转移</a>　·　§ 20.1　·　PDF 463</li>
+<li><a href="/design-notes/economics/ch20/#page-a463">生命周期</a>　·　§ 20.1　·　PDF 463</li>
+<li><a href="/design-notes/economics/ch20/#page-a463">持久收入</a>　·　§ 20.1　·　PDF 463</li>
+<li><a href="/design-notes/economics/ch20/#page-a466">功利主义</a>　·　§ 20.2　·　PDF 466</li>
+<li><a href="/design-notes/economics/ch20/#page-a467">自由主义</a>　·　§ 20.2　·　PDF 467</li>
+<li><a href="/design-notes/economics/ch20/#page-a468">自由至上主义</a>　·　§ 20.2　·　PDF 468</li>
+<li><a href="/design-notes/economics/ch20/#page-a471">负所得税</a>　·　§ 20.3　·　PDF 471</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>衡量不平等先要确定比较的是收入、消费还是长期生活水平。不同政治哲学对再分配有不同判断。减少贫困的政策还会影响劳动激励。</p>
+<h2 id="study-points">三、按原文顺序梳理的知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><em>核心</em> <strong>贫困率</strong>　家庭收入低于规定贫困线的人口比例。 <a href="/design-notes/economics/ch20/#page-a461">§ 20.1 · PDF 461</a></li>
+<li><em>核心</em> <strong>实物转移</strong>　以食品或住房等物品和服务发放的援助。 <a href="/design-notes/economics/ch20/#page-a463">§ 20.1 · PDF 463</a></li>
+<li><em>核心</em> <strong>生命周期</strong>　一个人的收入会随年龄和工作经历变化。 <a href="/design-notes/economics/ch20/#page-a463">§ 20.1 · PDF 463</a></li>
+<li><em>核心</em> <strong>持久收入</strong>　剔除暂时变化后反映长期资源状况的收入。 <a href="/design-notes/economics/ch20/#page-a463">§ 20.1 · PDF 463</a></li>
+<li><em>核心</em> <strong>功利主义</strong>　按社会成员效用总和判断政策。 <a href="/design-notes/economics/ch20/#page-a466">§ 20.2 · PDF 466</a></li>
+<li><em>核心</em> <strong>自由主义</strong>　从不知道自己社会位置的视角考虑制度安排，关注最不利者。 <a href="/design-notes/economics/ch20/#page-a467">§ 20.2 · PDF 467</a></li>
+<li><em>核心</em> <strong>自由至上主义</strong>　强调权利和取得收入过程的正当性。 <a href="/design-notes/economics/ch20/#page-a468">§ 20.2 · PDF 468</a></li>
+<li><em>核心</em> <strong>负所得税</strong>　收入较低的人从税制中得到净支付。 <a href="/design-notes/economics/ch20/#page-a471">§ 20.3 · PDF 471</a></li>
+</ol>
+<details class="recall">
+  <summary>回到原书 · 小节、专栏与案例</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch20/#page-a459">20.1.1 美国的收入不平等</a>　·　PDF 459</li>
+<li><a href="/design-notes/economics/ch20/#page-a460">20.1.2 世界各国的不平等状况</a>　·　PDF 460</li>
+<li><a href="/design-notes/economics/ch20/#page-a461">20.1.3 贫困率</a>　·　PDF 461</li>
+<li><a href="/design-notes/economics/ch20/#page-a463">20.1.4 衡量不平等时的问题</a>　·　PDF 463</li>
+<li><a href="/design-notes/economics/ch20/#page-a464">案例研究 不平等的其他衡量标准</a>　·　PDF 464</li>
+<li><a href="/design-notes/economics/ch20/#page-a465">20.1.5 经济流动性</a>　·　PDF 465</li>
+<li><a href="/design-notes/economics/ch20/#page-a466">20.2.1 功利主义</a>　·　PDF 466</li>
+<li><a href="/design-notes/economics/ch20/#page-a467">20.2.2 自由主义</a>　·　PDF 467</li>
+<li><a href="/design-notes/economics/ch20/#page-a468">20.2.3 自由至上主义</a>　·　PDF 468</li>
+<li><a href="/design-notes/economics/ch20/#page-a469">20.3.1 最低工资法</a>　·　PDF 469</li>
+<li><a href="/design-notes/economics/ch20/#page-a470">20.3.2 福利</a>　·　PDF 470</li>
+<li><a href="/design-notes/economics/ch20/#page-a471">20.3.3 负所得税</a>　·　PDF 471</li>
+<li><a href="/design-notes/economics/ch20/#page-a471">20.3.4 实物转移支付</a>　·　PDF 471</li>
+<li><a href="/design-notes/economics/ch20/#page-a472">新闻摘录 收入再分配的国际差距</a>　·　PDF 472</li>
+<li><a href="/design-notes/economics/ch20/#page-a474">20.3.5 反贫困计划和工作激励</a>　·　PDF 474</li>
+</ul>
+</div>
+</details>
+
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<p>收入增加 → 部分福利减少 → 实际可支配收入增加较少 → 工作激励可能减弱</p>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>一年收入低等于长期贫困吗？</summary>
+  <div><p>收入会随年龄和暂时冲击变化，还可能存在实物转移。应结合收入流动性与长期状况判断。</p>
+</div>
+</details>
+
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>衡量贫困先看口径，设计救助还要看激励。</strong></p>
+<p><a href="/design-notes/economics/ch19/">第 19 章</a>　·　<a href="/design-notes/economics/">全书目录</a>　·　<a href="/design-notes/economics/ch21/">第 21 章</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/ch19/"
+    aria-label="上一页 - 第 19 章 · 收入与歧视" title="第 19 章 · 收入与歧视" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 19 章 · 收入与歧视</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/economics/ch21/"
+    aria-label="下一页 - 第 21 章 · 消费者选择理论" title="第 21 章 · 消费者选择理论" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 21 章 · 消费者选择理论</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#201-不平等的衡量">20.1 不平等的衡量</a>
+      <ul>
+        <li><a href="#2011-美国的收入不平等">20.1.1 美国的收入不平等</a></li>
+        <li><a href="#2012-世界各国的不平等状况">20.1.2 世界各国的不平等状况</a></li>
+        <li><a href="#2013-贫困率">20.1.3 贫困率</a></li>
+        <li><a href="#2014-衡量不平等时的问题">20.1.4 衡量不平等时的问题</a></li>
+        <li><a href="#2015-经济流动性">20.1.5 经济流动性</a></li>
+      </ul>
+    </li>
+    <li><a href="#202-收入再分配的政治哲学">20.2 收入再分配的政治哲学</a>
+      <ul>
+        <li><a href="#2021-功利主义">20.2.1 功利主义</a></li>
+        <li><a href="#2022-自由主义">20.2.2 自由主义</a></li>
+        <li><a href="#2023-自由至上主义">20.2.3 自由至上主义</a></li>
+      </ul>
+    </li>
+    <li><a href="#203-减少贫困的政策">20.3 减少贫困的政策</a>
+      <ul>
+        <li><a href="#2031-最低工资法">20.3.1 最低工资法</a></li>
+        <li><a href="#2032-福利">20.3.2 福利</a></li>
+        <li><a href="#2033-负所得税">20.3.3 负所得税</a></li>
+        <li><a href="#2034-实物转移支付">20.3.4 实物转移支付</a></li>
+        <li><a href="#2035-反贫困计划和工作激励">20.3.5 反贫困计划和工作激励</a></li>
+      </ul>
+    </li>
+    <li><a href="#204-结论">20.4 结论</a></li>
+    <li><a href="#内容提要">内容提要</a></li>
+    <li><a href="#关键概念">关键概念</a></li>
+    <li><a href="#复习题">复习题</a></li>
+    <li><a href="#快速多选">快速多选</a></li>
+    <li><a href="#问题与应用">问题与应用</a></li>
+    <li><a href="#review">一、术语、人物与概念</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的知识点</a></li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/ch20/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/ch20/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/ch20/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/ch20/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>

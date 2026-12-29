@@ -1,0 +1,1963 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/ch21/index.md">
+
+<link rel="prev" href="/design-notes/economics/ch20/">
+<link rel="next" href="/design-notes/economics/ch22/"><meta name="robots" content="index, follow">
+
+
+<title>第 21 章 · 消费者选择理论 | 设计笔记</title>
+<meta name="description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 483–508 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+走进商店时，你会见到成千上万种可以买的物品。然而，由于财力是有限的，你不能买想买的一切。因此，你会考虑各种可供销售的物品的价格，并在你既有的财力下购买最适合你需要和意愿的一组商品。">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/ch21/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/ch21/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/ch21/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 21 章 · 消费者选择理论">
+	<meta property="og:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 483–508 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+走进商店时，你会见到成千上万种可以买的物品。然而，由于财力是有限的，你不能买想买的一切。因此，你会考虑各种可供销售的物品的价格，并在你既有的财力下购买最适合你需要和意愿的一组商品。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 483–508 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n走进商店时，你会见到成千上万种可以买的物品。然而，由于财力是有限的，你不能买想买的一切。因此，你会考虑各种可供销售的物品的价格，并在你既有的财力下购买最适合你需要和意愿的一组商品。","headline":"第 21 章 · 消费者选择理论","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/ch21/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/ch21/","name":"第 21 章 · 消费者选择理论","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 21 章 · 消费者选择理论">
+	<meta name="twitter:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 483–508 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+走进商店时，你会见到成千上万种可以买的物品。然而，由于财力是有限的，你不能买想买的一切。因此，你会考虑各种可供销售的物品的价格，并在你既有的财力下购买最适合你需要和意愿的一组商品。">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/ch21/" aria-current="page" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-b/" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 21 章 · 消费者选择理论</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch21/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch21/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/ch21/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 21 章 · 消费者选择理论</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="/design-notes/economics/">经济学原理</a>　·　微观经济学分册　第 7 版　·　PDF 第 483–508 页　·　<a href="/design-notes/econ-text/ch21.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<p class="study-links"><a href="/design-notes/economics/ch21/#review">术语速查</a> <a href="/design-notes/economics/ch21/#main-idea">章节主旨</a> <a href="/design-notes/economics/ch21/#study-points">知识点清单</a> <a href="/design-notes/economics/ch21/#relations">逻辑关系</a> <a href="/design-notes/economics/ch21/#mixups">易混淆点</a> <a href="/design-notes/economics/ch21/#takeaway">一句话总结</a></p>
+<span id="page-a483" class="econ-anchor" aria-hidden="true"></span>
+
+<p>走进商店时，你会见到成千上万种可以买的物品。然而，由于财力是有限的，你不能买想买的一切。因此，你会考虑各种可供销售的物品的价格，并在你既有的财力下购买最适合你需要和意愿的一组商品。</p>
+<p>在本章中，我们将提出描述消费者如何做出购买决策的理论。到现在为止，我们一直用需求曲线来概括消费者决策。正如前面所说的，一种物品的需求曲线反映消费者对该物品的支付意愿。当一种物品价格上升时，消费者愿意购买的数量将减少，因此其需求量减少。现在我们深人考察需求曲线背后的决策。本章中所提出的消费者选择理论对需求提供了更全面的解释，正如第14章的竞争企业理论对供给提供了更全面的解释一样。</p>
+<p>第1章讨论的经济学十大原理之一是人们面临权衡取舍。消费者选择理论考察了人们在作为消费者时面临的权衡取舍。当消费者多购买某种物品时，他只能少购买其他物品。当他把更多时间用于休闲并用更少的时间工作时，他的收入就减少，并只能减少消费。当他把收入更多地用于现在并减少储蓄时，他就必须接受未来的低消费水平。消费者选择理论考察的是面临这些权衡取舍的消费者如何做出选择，以及他们如何对他们环境的变化做出反应。</p>
+<p>在提出消费者选择的基本理论之后，我们把它应用于几个家庭决策问题。特别是，我们要问：</p>
+<p>·所有需求曲线都向右下方倾斜吗？</p>
+<p>·工资如何影响劳动供给？</p>
+<p>·利率如何影响家庭储蓄？</p>
+<p>乍一看，这些问题似乎是毫不相关的。但正如下文将要说明的，这三个问题都可以用消费者选择理论来解决。</p>
+<h2 id="211-预算约束消费者能买得起什么">21.1 预算约束：消费者能买得起什么<a class="td-heading-self-link" href="#211-%e9%a2%84%e7%ae%97%e7%ba%a6%e6%9d%9f%e6%b6%88%e8%b4%b9%e8%80%85%e8%83%bd%e4%b9%b0%e5%be%97%e8%b5%b7%e4%bb%80%e4%b9%88" aria-label="链接到此标题"></a>
+</h2>
+<p>什么</p>
+<p>大多数人都想提高他们所消费的物品的数量或质量——度更长时间<span id="page-a484" class="econ-anchor" aria-hidden="true"></span>
+的假、开更豪华的车，或者在更好的餐馆吃饭。人们消费的之所以比他们想要的少是因为他们受到收入的约束，或者说限制。我们从考察收入和支出之间的这种联系来开始对消费者选择的研究。</p>
+<details class="recall">
+  <summary>页边注 · PDF 483</summary>
+  <div><p>#35436</p>
+</div>
+</details>
+
+<p>为了使问题简化，我们考察一个只购买两种物品——比萨饼与百事可乐——的消费者面临的决策。当然，人们实际上购买成千上万不同种类的物品。但假设只有两种物品极大地简化了问题，而又不改变关于消费者选择的基本观点。</p>
+<p>首先考虑消费者的收入如何约束用于比萨饼和百事可乐的支出量。假设消费者每月收入为1000美元，而且全部用于消费比萨饼和百事可乐。一个比萨饼的价格是10美元，而一升百事可乐的价格是2美元。</p>
+<p>图21q中的表格说明了消费者可以购买的比萨饼和百事可乐的多种组合。该表的第一行数据表示，如果消费者把全部收入用于买比萨饼，他一个月可以吃100个比萨饼，但此时就不能买百事可乐；第二行数据表示另一种可能的消费组合：90个比萨饼和50升百事可乐；以此类推。表</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a484-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 484 页">
+    <img src="/design-notes/economics/ch21/a484-0.svg" width="1120" height="1182" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 484 页">
+  </a>
+  <figcaption>图表 · PDF 第 484 页</figcaption>
+</figure>
+
+<details class="recall">
+  <summary>页边注 · PDF 484</summary>
+  <div><p>预算约束线表示消费者在某种既定收入时能买得起的物品的各种组合。这里指消费者购买比萨饼和百事可乐的组合。其中的表和图说明如果消费者的收入为1美元，比萨饼的价格是10美元而百事可乐的价格是2美元时，他能买得起的东西。</p>
+</div>
+</details>
+
+<span id="page-a485" class="econ-anchor" aria-hidden="true"></span>
+
+<p>图2凵中的图形说明了消费者可以选择的消费组合。纵轴代表百事可乐的升数，横轴代表比萨饼的个数。该图上标出了三个点：在点，消费者不买百事可乐而消费100个比萨饼；在点，消费者不买比萨饼而消费500升百事可乐；在C点，消费者买50个比萨饼和250升百事可乐。C点正好是线段AB的中点，在这一点上消费者在比萨饼和百事可乐上的支出相同（500美元）。这只是消费者可以选择的比萨饼和百事可乐的许多组合中的三种。线段君上所有各点都是可能的选择。这条线称为预算约束线(budget constraint），它表示消费者支付得起的消费组合。在本例中，它表示消费者面临的比萨饼和百事可乐之间的权衡取舍。</p>
+<p>预算约束线的斜率衡量的是消费者用一种物品换另一种物品的比率。回想一下，可以用纵轴距离变动除以横轴距离变动〈向上量比向前量）来计算两点之间的斜率。从点到B点，纵轴距离是500升百事可乐，横轴距离是100个比萨饼。因此，斜率是每个比萨饼5升百事可乐（实际上，由于预算约束线向右下方倾斜，斜率是一个负数。但为了达到分析的目的，我们可以略去负号）。</p>
+<p>要注意的是，预算约束线的斜率等于两种物品的相对价格物品与另一种物品的价格之比。1个比萨饼的价格是1升百事可乐价格的5倍，因此，1个比萨饼的机会成本是5升百事可乐。预算约束线的斜率为5，反映了市场提供给消费者的权衡取舍：1个比萨饼换5升百事可乐。</p>
+<p>即问即答如果百事可乐的价格为5美元，比萨饼的价格为10美元，画出收入为1000美元的预算约束线。这条预算约束线的斜率是多少？</p>
+<h2 id="212-偏好消费者想要什么">21.2 偏好：消费者想要什么<a class="td-heading-self-link" href="#212-%e5%81%8f%e5%a5%bd%e6%b6%88%e8%b4%b9%e8%80%85%e6%83%b3%e8%a6%81%e4%bb%80%e4%b9%88" aria-label="链接到此标题"></a>
+</h2>
+<p>本章的目的是说明消费者如何做出选择。预算约束是分析该问题的一个方面，它表明消费者在收入与物品价格既定时所能买得起的物品组合。但是，消费者的选择不仅取决于他的预算约束，而且还取决于他对这两种物品的偏好。因此，消费者的偏好是我们分析的另一个方面。</p>
+<h3 id="2121-用无差异曲线代表偏好">21.2.1 用无差异曲线代表偏好<a class="td-heading-self-link" href="#2121-%e7%94%a8%e6%97%a0%e5%b7%ae%e5%bc%82%e6%9b%b2%e7%ba%bf%e4%bb%a3%e8%a1%a8%e5%81%8f%e5%a5%bd" aria-label="链接到此标题"></a>
+</h3>
+<p>消费者的偏好使其在比萨饼与百事可乐的不同组合中做出选择。如果提供给消费者的是两个不同的组合，他将选择最适合他爱好的组合。如果两种组合同等程度地适合他的爱好，我们说，消费者在这两种组合之间是无差异的。</p>
+<p>第21章<span id="page-a486" class="econ-anchor" aria-hidden="true"></span>
+正如用图形表示消费者的预算约束一样，我们也可以用图形来表示他的偏好。我们用无差异曲线来实现这一目的。无差异曲线（indifferencecurve）表示给消费者带来相同满足程度的消费组合。在本例中，无差异曲线表示使消费者同样满足的比萨饼和百事可乐的组合。</p>
+<details class="recall">
+  <summary>页边注 · PDF 485</summary>
+  <div><p>预算约束线：“7对消费者可以支付得起的消费组合的限制。</p>
+</div>
+</details>
+
+<p>图21.2表示消费者的许多无差异曲线中的两条。消费者在，4和C的组合中是无差异的，因为它们都在同一条曲线上。毫不奇怪，如果消费者消费的比萨饼减少了，比如说从、4点减少到B点，百事可乐的消费必然增加，以使他同样满足；如果比萨饼的消费再减少，比如从点减少到C点，百事可乐的消费量还会增加。</p>
+<p>圈2新消费者偏好</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a486-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 486 页">
+    <img src="/design-notes/economics/ch21/a486-0.svg" width="1191" height="692" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 486 页">
+  </a>
+  <figcaption>图表 · PDF 第 486 页</figcaption>
+</figure>
+
+<p>tion，MRS)。在本例中，边际替代率衡量了为了补偿一单位比萨饼消费的减少，消费者要得到多少单位百事可乐。要注意的是，由于无差异曲线并不是一条直线，因此，在一条既定的无差异曲线上，所有各点的边际替代率并不相同。消费者愿意用一种物品交换另一种物品的比率取决于他已经消费的物品量。这就是说，消费者愿意用比萨饼换取百事可乐的量取决于他的饥饿或干渴程度，而这种程度又取决于他消费了多少比萨饼和百事可乐。</p>
+<p>在任何一条既定的无差异曲线的所有点上，消费者的满足程度相同，但他对某些无差异曲线较为偏好。因为他对较多消费的偏好大于较少消费，所以，对较高无差异曲线的偏好大于较低的无差异曲线。在图21.2中，消费者对无差异曲线/2上任何一点的偏好都大于无差异曲线/1上任何一点。</p>
+<p>消费者的无差异曲线束给出了消费者偏好的完整排序。这就是说，我们可以用无差异曲线来给任意两种物品的组合排序。例如，无差异曲<span id="page-a487" class="econ-anchor" aria-hidden="true"></span>
+线告诉我们，消费者对D点的偏好大于A点，因为刀点所在的无差异曲线高于点所在的无差异曲线（然而，这个结论可能是显而易见的，因为D点向消费者提供了更多的百事可乐和更多的比萨饼）。无差异曲线还告诉我们，消费者对点的偏好大于C点，因为点在更高的无差异曲线上。尽管D点时的百事可乐比C点少，但其额外的比萨饼足以使消费者更偏好它。通过找出更高无差异曲线上的一点，我们可以用无差异曲线束来给出任何比萨饼和百事可乐组合的排序。</p>
+<details class="recall">
+  <summary>页边注 · PDF 486</summary>
+  <div><p>无差异曲线：一条表示给消费者带来相同满足程度的消费组合的曲线。</p>
+<p>可以用无差异曲线表示消费者偏好，它代表使消费者同样满足的比萨饼与百事可乐的组合。</p>
+<p>由于消费者偏好更多的某种物品，因此，他对较高无差异曲线（/2）上各点的偏好大于较低无差异曲线）上的各点。</p>
+<p>边际替代率（S）表示消费者愿意用百事可乐换取比萨饼的比率。它衡量消费者为了交换一个比萨饼必须给出的百事可乐的数量。</p>
+<p>边际替代率：消费者愿意以一种物品交换另一种物品的比率。</p>
+</div>
+</details>
+
+<h3 id="2122-无差异曲线的四个特征">21.2.2 无差异曲线的四个特征<a class="td-heading-self-link" href="#2122-%e6%97%a0%e5%b7%ae%e5%bc%82%e6%9b%b2%e7%ba%bf%e7%9a%84%e5%9b%9b%e4%b8%aa%e7%89%b9%e5%be%81" aria-label="链接到此标题"></a>
+</h3>
+<p>由于无差异曲线代表消费者偏好，因此，它们具有某些反映这些偏好的特征。下面我们考虑可以描述大多数无差异曲线的四个特征：</p>
+<p>·特征1：消费者对较高无差异曲线的偏好大于较低无差异曲线。消费者通常偏好消费更多而不是更少的商品。这种对更大数量的偏好反映在无差异曲线上。正如图21.2所示，较高的无差异曲线所代表的物品量多于较低的无差异曲线。因此，消费者偏好较高的无差异曲线。</p>
+<p>·特征2：无差异曲线向右下方倾斜。无差异曲线的斜率反映了消费者愿意用一种物品替代另一种物品的比率。在大多数情况下，消费者两种物品都喜欢。因此，如果要减少一种物品的量，为了使消费者同样满足，就必须增加另一种物品的量。由于这个原因，大多数无差异曲线向右下方倾斜。</p>
+<p>·特征3：无差异曲线不相交。为了证明这一点，假设两条无差异曲线相交，如图21.3所示。这样，由于，4点和B点在同一条无差异曲线上，两点能使消费者同样满足。此外，由于点与C点在同一条无差异曲线上，这两点也能使消费者同样满足。但这些结论意味着，尽管在C点时对于两种物品都可以消费更多，但点与c点能使消费者同样满足。这就与消费者对较多两种物品的偏好大于较少两种物品的假设相矛盾。因此，无差异曲线不能相交。</p>
+<p>·特征4：无差异曲线凸向原点。无差异曲线的斜率是边际替代率——消费者愿意用一种物品替代另一种物品的比率。边际替代率通常取决于消费者目前消费的每一种物品的量。特别是，由于人们更愿意放弃他们已经拥有的数量较多的物品，而不愿意放弃他们不多的物品，因此，无差异曲线凸向原点。例如，考虑图24中的例子。在点时，由于消费者有大量百事可乐而只有少量比萨饼，他非常饿但并不太渴。为了使消费者放弃1个比萨饼，就要给他6升百事可乐：边际替代率是每个比萨饼6升百事可乐。与此相反，在B点时，消费者有少量百事可乐和大量比萨饼，因此他很渴但不太饿。在这一点时，他愿意放弃1个比萨饼来得到1升百事可乐：边际替代率是每个比萨饼1升百事可乐。因此，无差异曲线凸向原点，反映了消费者更愿意放弃他已大量拥有的那一种物品。</p>
+<p>第21章</p>
+<details class="recall">
+  <summary>页边注 · PDF 487</summary>
+  <div><p>440</p>
+</div>
+</details>
+
+<span id="page-a488" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a488-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 488 页">
+    <img src="/design-notes/economics/ch21/a488-0.svg" width="1192" height="1449" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 488 页">
+  </a>
+  <figcaption>图表 · PDF 第 488 页</figcaption>
+</figure>
+
+<h3 id="2123-无差异曲线的两个极端例子">21.2.3 无差异曲线的两个极端例子<a class="td-heading-self-link" href="#2123-%e6%97%a0%e5%b7%ae%e5%bc%82%e6%9b%b2%e7%ba%bf%e7%9a%84%e4%b8%a4%e4%b8%aa%e6%9e%81%e7%ab%af%e4%be%8b%e5%ad%90" aria-label="链接到此标题"></a>
+</h3>
+<p>无差异曲线的形状告诉我们消费者用一种物品交换另一种物品的意愿。当物品很容易相互替代时，无差异曲线呈现出较小的凸性；当物品难以替代时，无差异曲线呈现出很大的凸性。为了说明这两种情况存在的原因，我们考虑两种极端的情况。</p>
+<details class="recall">
+  <summary>页边注 · PDF 488</summary>
+  <div><p>程度。</p>
+<p>无差异曲线通常是凸向原点的。这种形状意味着，边际替代率（MRS）取决于消费者正消费的两种物品量。在点时，消费者有大量百事可乐和少量比萨饼，因此，让他放弃1个比萨饼，他就要求有大量额外的百事可乐：边际替代率是每个比萨饼6升百事可乐。在B点时，消费者有大量比萨饼和少量百事可乐，因此，让他放弃1个比萨饼，他只要求少量額外的百事可乐：边际替代率是每个比萨饼升百事可乐。</p>
+</div>
+</details>
+
+<span id="page-a489" class="econ-anchor" aria-hidden="true"></span>
+
+<p>完全替代品假设某人向你提供5美分硬币和10美分硬币的组合。你如何对这些不同的组合排序呢？</p>
+<p>很可能的情况是，你只关心每种组合的总货币价值。如果是这样的话，无论一组组合中5美分的硬币和10美分的硬币是多少，你总愿意用2个5美分的硬币换一个10美分的硬币。你在5美分硬币和10美分硬币之间的边际替代率是一个不变的数——2。</p>
+<p>我们可以用图21巧（）中的无差异曲线表示你对5美分硬币和10美分硬币的偏好。由于边际替代率是不变的，无差异曲线都是直线。在这种无差异曲线为直线的极端情况下，我们说这两种物品是完全替代品（perfect substitutes）。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a489-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 489 页">
+    <img src="/design-notes/economics/ch21/a489-0.svg" width="1179" height="579" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 489 页">
+  </a>
+  <figcaption>图表 · PDF 第 489 页</figcaption>
+</figure>
+
+<p>完全互补品假设某人向你提供了一些鞋的组合。一些鞋适合于你的左脚，另一些鞋适合于你的右脚。你如何对这些不同的组合排序呢？</p>
+<p>在这种情况下，你只关心鞋的对数。换句话说，你将根据从这些鞋中配成的对数来判断某个组合。5只左脚鞋和7只右脚鞋的组合只有5双。如果不同时给左脚鞋，多给一只右脚鞋没有价值。</p>
+<p>我们可以用图21巧（b）的无差异曲线来代表你对右脚鞋和左脚鞋的偏好。在这种情况下，5只左脚鞋和5只右脚鞋与5只左脚鞋和7只右脚鞋的组合是等同的，它也与7只左脚鞋和5只右脚鞋的组合等同。因此，无差异曲线是直角形。在这种无差异曲线为直角形的情况下，我们说这两种物品是完全互补品（perfect complements）。</p>
+<p>当然，在现实世界中，大多数物品既不是完全替代品（像5美分硬币和10美分硬币）也不是完全互补品（像右脚鞋与左脚鞋）。更典型的情况是，无差异曲线凸向原点，但不会成为直角形的形状。</p>
+<p>即问即答画出比萨饼和百事可乐的一些无差异曲线。解释这些无差异曲线的四个特征。</p>
+<p>第21章</p>
+<details class="recall">
+  <summary>页边注 · PDF 489</summary>
+  <div><p>4亻7</p>
+<p>完全替代品：无差异曲线为直线的两种物品。</p>
+<p>当两种物品很容易替代时，比如5美分硬币和10美分硬币，无差异曲线是一条直线，如（a）幅所示。当两种物品非常互补时，例如左脚的鞋和右脚的鞋，无差异曲线是直角形，如（b）幅所示。</p>
+<p>完全互补品：无差异曲线为直角形的两种物品。</p>
+</div>
+</details>
+
+<span id="page-a490" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="213-最优化消费者选择什么">21.3 最优化：消费者选择什么<a class="td-heading-self-link" href="#213-%e6%9c%80%e4%bc%98%e5%8c%96%e6%b6%88%e8%b4%b9%e8%80%85%e9%80%89%e6%8b%a9%e4%bb%80%e4%b9%88" aria-label="链接到此标题"></a>
+</h2>
+<p>本章的目的是说明消费者如何做出选择。我们已经说明了这种分析所需的两个方面：消费者预算约束（他能支付得起的数量）与消费者的偏好（他想为之支出的东西）。现在我们把这两个方面结合起来，考察消费者关于购买什么的决策。</p>
+<h3 id="2131-消费者的最优选择">21.3.1 消费者的最优选择<a class="td-heading-self-link" href="#2131-%e6%b6%88%e8%b4%b9%e8%80%85%e7%9a%84%e6%9c%80%e4%bc%98%e9%80%89%e6%8b%a9" aria-label="链接到此标题"></a>
+</h3>
+<p>再来考虑比萨饼与百事可乐的例子。消费者想达到比萨饼和百事可乐最好的可能组合——也就是说，在他的最高可能无差异曲线上的组合。但消费者还必须达到或低于他的预算约束线，预算约束线衡量他可以得到的总资源。</p>
+<p>图21.6表示消费者的预算约束线和其许多无差异曲线中的三条。消费者可以达到的最高无差异曲线（图中的/2）是正好与预算约束线相切的那条无差异曲线，相切的点被称为最优点。消费者也许更偏爱A点，但他负担不起那一点，因为这一点在他的预算约束线之外。消费者可以负担得起B点，但这一点在较低的无差异曲线上，因此，给消费者带来的满足程度较低。最优点代表消费者可以得到的比萨饼和百事可乐的最优组合。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a490-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 490 页">
+    <img src="/design-notes/economics/ch21/a490-0.svg" width="1182" height="757" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 490 页">
+  </a>
+  <figcaption>图表 · PDF 第 490 页</figcaption>
+</figure>
+
+<details class="recall">
+  <summary>页边注 · PDF 490</summary>
+  <div><p>消费者选择预算约束线上位于最高无差异曲线上的一点。在这个被称为最优点的点上，边际替代率等于两种物品的相对价格。图中消费者可以达到的最高无差异曲线是0消费者更偏好A点点在无差异曲线/3上，但消费者负担不起这种比萨饼和百事可乐的组合。与此相比点是消费者能负担得起的，但由于它在较低的无差异曲线上，消费者不偏好这一点。</p>
+</div>
+</details>
+
+<span id="page-a491" class="econ-anchor" aria-hidden="true"></span>
+
+<p>要注意的是，在最优点时，无差异曲线的斜率等于预算约束线的斜率，此时我们说，无差异曲线与预算约束线相切。无差异曲线的斜率是比萨饼和百事可乐之间的边际替代率，而预算约束线的斜率是比萨饼和百事可乐的相对价格。因此，消费者选择的两种物品组合要使边际替代率等于相对价格。</p>
+<p>在第7章中，我们说明了市场价格如何反映消费者对物品的边际评价。这种对消费者选择的分析以另一种方法说明了同样的结论。消费者在做出自己的消费选择时，把两种物品的相对价格作为既定的，然后选择使他的边际替代率等于这种相对价格的最优点。相对价格是市场愿意用一种物品交换另一种物品的比率，而边际替代率是消费者愿意用一种物品交换另一种物品的比率。在消费者最优点，消费者对两种物品的评价（用边际替代率表示）等于市场的评价（用相对价格表示）。所以，作为这种消费者最优选择的结果，不同物品的市场价格反映了消费者对这些物品的评价。</p>
+<p>参考资料</p>
+<p><strong>参考资料 效用：描述偏好和最优化的另一种方法</strong></p>
+<p>我们常用无差异曲线来表示消费者的偏好。另一种表示偏好的常用方法是用效用的概念。效用是对消费者从一组物品中得到的满足程度和幸福程度的抽象衡量。经济学家说，如果第一种物品组合提供的效用大于第二种，那么消费者对第一种组合的偏好就大于第二种。</p>
+<p>无差异曲线和效用是密切相关的。由于消费者偏好于更高无差异曲线上的各点，因此，更高无差异曲线上物品的组合提供了更高的效用。由于消费者在同一条无差异曲线所有各点上的满足程度都相同，因此，所有这些组合都提供了同样的效用。你可以把一条无差异曲线作为一条“等效用&quot;曲线。</p>
+<p>任何一种物品的边际效用是消费者从多消费一单位该物品中得到的效用的增加。一般假设大多数物品表现出边际效用递减：消费者已经拥有的某种物品越多，额外一单位该物品所提供的边际效用就越低。</p>
+<p>两种物品之间的边际替代率取决于它们的边际效用。例如，如果×物品的边际效用是Y物品边际效用的两倍，那么，一个人需要两个单位的Y物品来补偿失去的一单位×物品，则边际替代率等于2。也就是说，边际替代率（从而无差异曲线的斜率）等于一种物品的边际效用除以另一种物品的边际效用。</p>
+<p>效用分析提供了描述消费者最优化的另一种方法。回想一下，在消费者最优点，边际替代率等于两种物品价格的比率，即</p>
+<p>MRS=Px/PY</p>
+<p>由于边际替代率等于边际效用的比率，因此我们可以把这个最优化的条件写为</p>
+<p>=Px/PY</p>
+<p>MUx/MUY</p>
+<p>第2]章<span id="page-a492" class="econ-anchor" aria-hidden="true"></span>
+整理得</p>
+<p>MUx/Px=MUY/PY</p>
+<p>对该等式有一个简单的解释：在最优点，用于×物品支出的每美元的边际效用等于用于Y物品支出的每美元的边际效用。（为什么？如果该等式不成立，消费者就可以通过减少对每美元边际效用较少的物品的支出，增加对每美元边际效用较多的物品的支出，来增加效用。）当经济学家讨论消费者选择理论时，他们可能会用不同的词语来表达。一个经济学家可能会说，消费者的目标是效用最大化；另一个经济学家可能会说，消费者的目标是最后达到最高可能的无差异曲线。第一个经济学家的结论是，在消费者最优点，用于所有物品的每美元的边际效用都是相等的；而第二个经济学家的结论是，无差异曲线与预算约束线相切。在本质上，这是表述同一件事情的两种方法。</p>
+<h3 id="2132-收入变动如何影响消费者的选择">21.3.2 收入变动如何影响消费者的选择<a class="td-heading-self-link" href="#2132-%e6%94%b6%e5%85%a5%e5%8f%98%e5%8a%a8%e5%a6%82%e4%bd%95%e5%bd%b1%e5%93%8d%e6%b6%88%e8%b4%b9%e8%80%85%e7%9a%84%e9%80%89%e6%8b%a9" aria-label="链接到此标题"></a>
+</h3>
+<p>我们已经说明了消费者如何做出消费决策，现在来考察消费决策如何对收入变动做出反应。具体来说，假设收入增加了。在收入更高时，消费者可以买得起更多的两种物品。因此，收入增加使预算约束线向外移动，如图21刁所示。由于两种物品的相对价格并没有变，新预算约束线的斜率与原来的预算约束线一样。这就是说，收入增加引起预算约束线平行移动。</p>
+<p>乍河力收入增加</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a492-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 492 页">
+    <img src="/design-notes/economics/ch21/a492-0.svg" width="1167" height="726" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 492 页">
+  </a>
+  <figcaption>图表 · PDF 第 492 页</figcaption>
+</figure>
+
+<details class="recall">
+  <summary>页边注 · PDF 492</summary>
+  <div><p>当消费者收入增加时，预算约束线向外移动。</p>
+<p>如果两种物品是正常物品，消费者对收入增加的反应是购买更多的这两种物品。在这里，消费者会购买更多的比萨饼和更多的百事可乐。</p>
+</div>
+</details>
+
+<span id="page-a493" class="econ-anchor" aria-hidden="true"></span>
+
+<p>预算约束的扩大允许消费者选择更好的比萨饼和百事可乐的组合。换句话说，消费者现在可以达到更高的无差异曲线。在预算约束线的移动和用无差异曲线代表的消费者偏好为既定时，消费者的最优点从“原来的最优点”移动到“新最优点&quot;。</p>
+<p>要注意的是，在图21习中，消费者选择消费更多的百事可乐和更多的比萨饼。虽然这个模型的逻辑并不要求两种物品的消费都随收入的增加而增加，但这种情况是最常见的。回忆一下第4章，如果当消费者收入增加时，他想更多地购买一种物品，经济学家就称这种物品是正常物品（normal good）。图21一7中的无差异曲线所依据的假设是，比萨饼和百事可乐都是正常物品。</p>
+<p>图21.8表示收入增加引起消费者多买比萨饼而少买百事可乐的例子。如果消费者在收入增加时减少某种物品的购买量，经济学家就称这种物品是低档物品(inferior good)。图21.8就是依据比萨饼是正常物品而百事可乐是低档物品的假设而绘出的。</p>
+<p>云．@低档物品</p>
+<p>百事可乐</p>
+<p>数量</p>
+<p>新预算约束线</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a493-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 493 页">
+    <img src="/design-notes/economics/ch21/a493-0.svg" width="1236" height="816" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 493 页">
+  </a>
+  <figcaption>图表 · PDF 第 493 页</figcaption>
+</figure>
+
+<h3 id="2133-价格变动如何影响消费者的选择">21.3.3 价格变动如何影响消费者的选择<a class="td-heading-self-link" href="#2133-%e4%bb%b7%e6%a0%bc%e5%8f%98%e5%8a%a8%e5%a6%82%e4%bd%95%e5%bd%b1%e5%93%8d%e6%b6%88%e8%b4%b9%e8%80%85%e7%9a%84%e9%80%89%e6%8b%a9" aria-label="链接到此标题"></a>
+</h3>
+<p>现在我们用消费者选择模型来考察一种物品价格变动如何改变消费者的选择。具体来说，假设百事可乐的价格由每升2美元下降到1美元。</p>
+<details class="recall">
+  <summary>页边注 · PDF 493</summary>
+  <div><p>正常物品：收入增加引起需求量增加的物品。</p>
+<p>低档物品：收入增加引起需求量减少的物品。</p>
+<p>如果消费者收入增加时对一种物品的购买量减少，这种物品就是低档物品。在这里，百事可乐是低档物品：当消费者收入增加和预算约束线向外移动时，消费者购买的比萨饼多了，但购买的百事可乐少了。</p>
+<p>#45</p>
+</div>
+</details>
+
+<span id="page-a494" class="econ-anchor" aria-hidden="true"></span>
+
+<p>毫不奇怪，较低的价格增加了消费者的购买机会。换句话说，任何一种物品价格的下降都会使预算约束线向外移动。</p>
+<p>图21.9更具体地描述了价格下降如何影响预算约束线。如果消费者把全部1佣0美元的收入用于购买比萨饼，那么，百事可乐的价格是不会影响消费者的购买决策的。因此，图中的，4点仍然不变。但如果消费者把他1佣0美元的全部收入用于购买百事可乐，那么他现在可以买1000升，而不是500升。因此，预算约束线的端点从B点移动到刀点。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a494-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 494 页">
+    <img src="/design-notes/economics/ch21/a494-0.svg" width="1192" height="916" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 494 页">
+  </a>
+  <figcaption>图表 · PDF 第 494 页</figcaption>
+</figure>
+
+<p>格。由于百事可乐的价格从2美元下降到1美元，而比萨饼的价格仍然是10美元，消费者要用10升而不是5升百事可乐换1个比萨饼。因此，新预算约束线更为陡峭。</p>
+<p>预算约束线的这种变动如何改变两种物品的消费量取决于消费者的偏好。就图21.9中的无差异曲线而言，消费者将购买更多的百事可乐和更少的比萨饼。</p>
+<h3 id="2134-收入效应与替代效应">21.3.4 收入效应与替代效应<a class="td-heading-self-link" href="#2134-%e6%94%b6%e5%85%a5%e6%95%88%e5%ba%94%e4%b8%8e%e6%9b%bf%e4%bb%a3%e6%95%88%e5%ba%94" aria-label="链接到此标题"></a>
+</h3>
+<p>一种物品价格变动对消费的影响可以分解为两种效应：收入效应（income effect)和替代效应（substitution effect)。为了说明这两种效应，考<span id="page-a495" class="econ-anchor" aria-hidden="true"></span>
+虑当消费者得知百事可乐价格下降时会做出什么反应。他可能会以以下方式推理：</p>
+<details class="recall">
+  <summary>页边注 · PDF 494</summary>
+  <div><p>当百事可乐价格下降时，消费者的预算约束线向外移动，而且斜率发生了变化。消费者从原来的最优点移动到新最优点，这改变了他对比萨饼和百事可乐的购买量。在本例中，消费者对百事可乐的消费量增加了，而对比萨饼的消费量减少了。</p>
+<p>收入效应：当价格的某种变动使消费者移动到更高或更低无差异曲线时所引起的消费变动。</p>
+<p>替代效应：446当价格的某种变动使消费者沿着一条既定的无差异曲线变动到有新边际替代率的一点时所引起的消费变动。</p>
+</div>
+</details>
+
+<p>“好消息！现在百事可乐便宜了，我的收入的购买力增加了。其实就是我比以前更富了。因为我变富了，所以我可以买更多的比萨饼和更多的百事可乐。”（这是收入效应。）</p>
+<p>。“现在百事可乐的价格下降了，我放弃一个比萨饼可以得到更多百事可乐。因为现在比萨饼相对来说更贵了，所以我要少买比萨饼多买百事可乐。&quot;（这是替代效应。）</p>
+<p>你觉得哪一种说法更有说服力？</p>
+<p>事实上，这两种说法都有道理。百事可乐价格下降使消费者状况变好。如果比萨饼和百事可乐都是正常物品，消费者将要把他提高的购买力分配到用于消费这两种物品。这种收入效应倾向于使消费者购买更多比萨饼和更多百事可乐。但同时，百事可乐的消费相对于比萨饼的消费变得便宜了。这种替代效应使消费者选择更少比萨饼和更多百事可乐。</p>
+<p>现在考虑这两种效应同时发挥作用的结果。消费者肯定会购买更多百事可乐，因为收入效应和替代效应都增加了对百事可乐的购买。但消费者是否会多购买比萨饼是难以确定的，因为收入效应与替代效应在相</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a495-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 495 页">
+    <img src="/design-notes/economics/ch21/a495-0.svg" width="1229" height="549" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 495 页">
+  </a>
+  <figcaption>图表 · PDF 第 495 页</figcaption>
+</figure>
+
+<p>我们可以用无差异曲线解释收入效应与替代效应。收入效应是向更高无差异曲线移动所引起的消费变动；替代效应是沿着无差异曲线变动到有不同边际替代率的一点所引起的消费变动。</p>
+<p>图2凵0用图形表示如何把消费者决策的变动分解为收入效应和替代效应。当百事可乐的价格下降时．；消费者从原来的最优点点移动到新最优点C点。我们可以认为这种变动是分两步发生的。首先，消费者沿着最初的无差异曲线/1从A点变动到点。在这两点时消费者获得同样的满足，但在B点，边际替代率反映了新的相对价格（过B点的虚线与新的预算约束线平行，反映了新的相对价格）。其次，消费者移动到更高的无差异曲线/2，从B点变动到C点。尽管B点和点在不同的无差异曲线上，但它们有相同的边际替代率。这就是说，B点上无差异曲线/1的</p>
+<p>第21章<span id="page-a496" class="econ-anchor" aria-hidden="true"></span>
+斜率等于C点上无差异曲线/2的斜率。</p>
+<details class="recall">
+  <summary>页边注 · PDF 495</summary>
+  <div><p>4#7</p>
+</div>
+</details>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a496-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 496 页">
+    <img src="/design-notes/economics/ch21/a496-0.svg" width="1191" height="836" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 496 页">
+  </a>
+  <figcaption>图表 · PDF 第 496 页</figcaption>
+</figure>
+
+<p>虽然消费者实际上绝不会选择B点，但这个假设的点在阐释决定消费者选择的两种效应时是有用的。要注意的是，从点变动到B点仅仅代表边际替代率的变动而消费者的福利没有任何变动。同样，从B点到C点的变动仅仅代表福利的变动而边际替代率没有任何变动。因此，从A点到召点的变动表示替代效应，而从召点到C点的变动表示收入效应。</p>
+<h3 id="2135-需求曲线的推导">21.3.5 需求曲线的推导<a class="td-heading-self-link" href="#2135-%e9%9c%80%e6%b1%82%e6%9b%b2%e7%ba%bf%e7%9a%84%e6%8e%a8%e5%af%bc" aria-label="链接到此标题"></a>
+</h3>
+<p>我们刚刚说明了一种物品价格的变动如何改变了消费者的预算约束线，从而也改变了他选择购买的两种物品量。物品的需求曲线反映了这些消费决策。你应该记得，需求曲线表示一种物品在每一价格水平下的需求量。我们可以把消费者的需求曲线作为由他的预算约束线和无差异曲线引起的最优决策的总结。</p>
+<p>例如，图21.11考虑百事可乐的需求。（a）幅表示，当1升百事可乐的价格从2美元下降到1美元时，消费者的预算约束线向外移动。由于收入效应与替代效应，消费者购买的百事可乐从250升增加到750升。（b）幅表示由这种消费者决策引起的需求曲线。用这种方法，消费者选择理论为消费者需求曲线提供了一个理论基础。</p>
+<details class="recall">
+  <summary>页边注 · PDF 496</summary>
+  <div><p>价格变动的效应可以分解为替代效应和收入效应。替代效应——船着一条无差异曲线变动到有不同边际替代率的一点上——在图中表示为沿着无差异曲线不从A点移动到B点。收入效应——移动到更高的无差异曲线上——．在图中表示为从无差异曲线不上的B点变动到无差异曲线/2上的c点。</p>
+<p>4#9</p>
+</div>
+</details>
+
+<span id="page-a497" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a497-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 497 页">
+    <img src="/design-notes/economics/ch21/a497-0.svg" width="1187" height="611" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 497 页">
+  </a>
+  <figcaption>图表 · PDF 第 497 页</figcaption>
+</figure>
+
+<p>了解到需求曲线自然产生于消费者选择理论或许是很容易的，但需求曲线的推导本身并没有证明这一理论。仅仅确定人们对价格变动的反应并不需要建立一个严格的分析框架，但是，正如我们将在下一节中说明的，消费者选择理论对研究人们在生活中做出的各种决策是有用的。</p>
+<p>即问即答画出百事可乐和比萨饼的预算约束线和无差异曲线。说明当比萨饼价榕上升时，预算约束线与消费者最优点会发生什么变动。用图形把这种变动分解为收入效应与替代效应。</p>
+<h2 id="214-三种应用">21.4 三种应用<a class="td-heading-self-link" href="#214-%e4%b8%89%e7%a7%8d%e5%ba%94%e7%94%a8" aria-label="链接到此标题"></a>
+</h2>
+<p>我们已经提出了消费者选择的基本理论，现在可以用它来说明三个关于经济如何运行的问题。乍一看，这三个问题似乎是不相关的。但是，由于每个问题都涉及家庭决策，因此，我们可以用刚刚提出的消费者行为模型来解决这些问题。</p>
+<h3 id="2141-所有的需求曲线都向右下方倾斜吗">21.4.1 所有的需求曲线都向右下方倾斜吗<a class="td-heading-self-link" href="#2141-%e6%89%80%e6%9c%89%e7%9a%84%e9%9c%80%e6%b1%82%e6%9b%b2%e7%ba%bf%e9%83%bd%e5%90%91%e5%8f%b3%e4%b8%8b%e6%96%b9%e5%80%be%e6%96%9c%e5%90%97" aria-label="链接到此标题"></a>
+</h3>
+<p>一般来说，当一种物品价格上升时；．人们对其的购买量减少。这种正常行为被称为需求定理，它反映在需求曲线向右下方倾斜上。</p>
+<p>但是，就经济理论而言，需求曲线有时也会向右上方倾斜。换句话说，消费者有时会违背需求定理，并在一种物品价格上升时购买更多。为了说明这种情况如何发生，考虑图21.12。在这个例子中，消费者购买两肉和土豆。最初，消费者预算约束线是从点到B点的直线，种物品</p>
+<p>此时最优点是C点。当土豆价格上升时，预算约束线向内移动，现在是从<span id="page-a498" class="econ-anchor" aria-hidden="true"></span>
+，4点到D点的一条直线，此时最优点是点。要注意的是，土豆价格上升</p>
+<details class="recall">
+  <summary>页边注 · PDF 497</summary>
+  <div><p>（a)幅表示当百事可乐的价格从2美元下降为1美元时，消费者的最优点从A点移动到B点，百事可乐的消费量也从250升增加到750升。</p>
+<p>（b)幅的需求曲线反映了价格和需求量之间的关系。</p>
+</div>
+</details>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a498-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 498 页">
+    <img src="/design-notes/economics/ch21/a498-0.svg" width="1187" height="753" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 498 页">
+  </a>
+  <figcaption>图表 · PDF 第 498 页</figcaption>
+</figure>
+
+<p>为什么消费者以一种看似反常的方式做出反应呢？在这个例子中，土豆是一种非常低档的物品。当土豆价格上升时，消费者变穷了。收入效应使消费者想少买肉而多买土豆。同时，由于土豆相对于肉来说变贵了，替代效应使消费者想多买肉而少买土豆。但是，在这种特定情况下，收入效应如此之大，以至于超过了替代效应。结果，消费者对土豆高价格的反应是少买肉，多买土豆。</p>
+<p>经济学家用吉芬物品（Giffen good）这个术语来描述这种违背需求定理的物品，这个术语是以最早注意到这种可能性的经济学家罗伯特，吉芬（Robert Giffen)的名字命名的。在这个例子中，土豆是一种吉芬物品，即收人效应大于替代效应的物品。因此，吉芬物品的需求曲线向右上方倾斜。</p>
+<p>案例研究</p>
+<p><strong>案例研究 寻找吉芬物品</strong></p>
+<p>有谁见过任何真实的吉芬物品吗？一些历史学家指出，在19世纪爱兰土豆灾荒时期，土豆实际上是吉芬物品。土豆是当时对人们如此重刁丶</p>
+<p>要的食物，以至于其价格上升会产生很强的收入效应。人们对自己生活水平下降的反应是削减奢侈品</p>
+<p>肉，从而更多地购买土豆这种主食。</p>
+<p>因此，可以认为土豆价格上升实际上引起了土豆需求量增加。</p>
+<p>Robert Jensen和Nolan MilIer最近的研究提出了类似但更为具体的存在吉芬物品的证据。这两位经济学家在中国湖南省进行了5个月的实地考察。他们随机地送给所选家庭购物券以补贴这些家庭对当地主要食</p>
+<p>478&lt;经济学象理（第7版）</p>
+<details class="recall">
+  <summary>页边注 · PDF 498</summary>
+  <div><p>在这个例子中，当土豆价格上升时，消费者最优点从c点变动到E点。在这种情况下，消费者对土豆价格上升的反应是少买肉而多买土豆。</p>
+<p>吉芬物品：价格上升引起需求量增加的物品。</p>
+<p>#50</p>
+</div>
+</details>
+
+<span id="page-a499" class="econ-anchor" aria-hidden="true"></span>
+
+<p>物大米的购买，并利用调查来衡量大米消费量对价格变动的反应。他们发现了有力的证据，贫穷的家庭表现出吉芬行为。补贴带来的大米价格下降引起这些家庭减少它们的大米消费，取消补贴则起了相反的作用。Jensen和Miller写道：“就我们所知，这是吉芬行为的第一个严格的经验证据。”</p>
+<p>因此，消费者选择理论使需求曲线可以向上方倾斜，而且，有时这种奇怪的现象的确会发生。因此，我们在第4章中首次说明的需求定理并不完全可靠。但是，可以确定的是，吉芬物品是极为罕见的。</p>
+<h3 id="2142-工资如何影响劳动供给">21.4.2 工资如何影响劳动供给<a class="td-heading-self-link" href="#2142-%e5%b7%a5%e8%b5%84%e5%a6%82%e4%bd%95%e5%bd%b1%e5%93%8d%e5%8a%b3%e5%8a%a8%e4%be%9b%e7%bb%99" aria-label="链接到此标题"></a>
+</h3>
+<p>到现在为止，我们用消费者选择理论分析了人们如何在两种物品间分配自己的收入。我们可以用同样的理论分析人们如何分配时间。人们将一部分时间用于享受闲暇，一部分时间用于工作以便购买消费品。这种时间分配的本质是闲暇与消费之间的权衡取舍。</p>
+<p>考虑自由职业软件设计者Carrie面临的决策。Carrie每周除了睡觉之外有100小时。她把一些时间用于享受闲暇——骑自行车、看电视、学习经济学，其余时间用于开发电脑软件。她开发软件每个小时赚50美元，她把这些钱用于消费——食物、衣服、音乐下载。因此，她的工资（50美元）反映了她面临的闲暇和消费之间的权衡取舍。对于她放弃的每小时闲暇，她都多工作1小时，并得到了50美元的消费。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a499-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 499 页">
+    <img src="/design-notes/economics/ch21/a499-0.svg" width="1188" height="755" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 499 页">
+  </a>
+  <figcaption>图表 · PDF 第 499 页</figcaption>
+</figure>
+
+<details class="recall">
+  <summary>页边注 · PDF 499</summary>
+  <div><p>亻57该图表示Carrie决定工作多少时间时的预算约束线、她消费与闲暇的无差异曲线，以及她的最优点，</p>
+</div>
+</details>
+
+<span id="page-a500" class="econ-anchor" aria-hidden="true"></span>
+
+<p>闲暇，她就没有消费；如果她把100小时全部用于工作，她每周可以得到5000美元的消费，但没有闲暇时间；如果她一周正常工作40小时，那么她将享受60小时闲暇，并且每周消费2000美元。</p>
+<p>图2凵3用无差异曲线代表Carrie对消费和闲暇的偏好。在这里，消费和闲暇是carrie要做出选择的两种“物品”。由于Carrie总喜欢更多闲暇和更多消费，因此，她对较高无差异曲线上各点的偏好大于较低无差异曲线上的各点。在每小时工资为50美元时，图21q3中“最优点”代表carrie选择的消费与闲暇的组合一、佗是同时位于预算约束线和最高可能的无差异曲线/2上的那一点。</p>
+<p>现在考虑当carrie的工资从每小时50美元增加到60美元时会发生什么变动。图21.14表示两种可能的结果。在每种情况下，左图所示的预算约束线都从向外移动至召。在这个过程中，预算约束线变得陡峭了，这反映了相对价格的变动：在工资较高时，所放弃的每小时闲暇得到了更多消费。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a500-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 500 页">
+    <img src="/design-notes/economics/ch21/a500-0.svg" width="1191" height="988" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 500 页">
+  </a>
+  <figcaption>图表 · PDF 第 500 页</figcaption>
+</figure>
+
+<p>对更高工资的反应。在这两幅图中，消费都增加了。但在这两种情况下，闲暇对工资变动的反应不同。在（）幅中，对更高工资的反应是享受更少闲暇；在（b）幅中，Carrie对更高工资的反应是享受更多闲暇。</p>
+<details class="recall">
+  <summary>页边注 · PDF 500</summary>
+  <div><p>该图表示一个人会如何对工资增加做出反应。</p>
+<p>左图表示消费者最初的预算约束线BCI和新预算约束线B‰以及消费者对消费和闲暇的最优选择。右图表示所引起的劳动供给曲线。由于工作小时数等于可以得到的总小时数减闲暇小时数，因此，闲暇的任何一种变动都意味着劳动供给量的反方向变动。</p>
+<p>在（a）幅中，当工资上升时，消费增加而闲暇减少，导致向右上方倾斜的劳动供给曲线。在（b）幅中，当工资增加时，消费和闲暇都增加了，导致向右下方倾斜的劳动供给曲线。</p>
+</div>
+</details>
+
+<span id="page-a501" class="econ-anchor" aria-hidden="true"></span>
+
+<p>Ca補e对闲暇与消费的决策决定了她的劳动供给，因为她享受的闲暇越多，用于工作的时间就越少。图2凵4中每幅中的右图都表示Carrie决策所暗含的劳动供给曲线。在（a）幅中，Ca“ie更高的工资使她享受更少闲暇和更多工作，因此，她的劳动供给曲线向右上方倾斜；在（b）幅中，更高的工资使Carrie享受更多闲暇和更少工作，因此劳动供给曲线“向后&quot;倾斜。</p>
+<p>乍一看，向后倾斜的劳动供给曲线很令人费解：为什么人们对更高工资的反应是减少工作？要回答这个问题，我们先来考虑高工资的收入效应与替代效应。</p>
+<p>首先来考虑替代效应。当Carrie工资增加时，相对于消费而言，闲暇变得更昂贵了，而这就鼓励Carrie用消费替代闲暇。换句话说，替代效应使Carrie因为更高的工资而更勤奋地工作，这就倾向于使劳动供给曲线向右上方倾斜。</p>
+<p>现在考虑收入效应。当Carrie工资增加时，她移动到更高的无差异曲线上。现在她的状况变得比以前好了。只要消费和闲暇都是正常物品，她就倾向于用这种福利增加来享受更高消费和更多闲暇。换句话说，收入效应导致她减少工作，这就倾向于使劳动供给曲线向右下方倾斜。</p>
+<p>最后，工资增加会导致Carrie工作更多还是更少，经济理论并没有给出明确的预期。如果对Carrie来说，替代效应大于收入效应，她就增加工作；如果收入效应大于替代效应，她就减少工作。因此，劳动供给曲线既可能向右上方倾斜，也可能向右下方倾斜。</p>
+<p>案例研究</p>
+<p><strong>案例研究 劳动供给的收入效应：历史趋势、彩票赢家及卡内基的猜测</strong></p>
+<p>及卡内基的猜测</p>
+<p>向右下方倾斜的劳动供给曲线的想法乍看起来似乎仅仅是一个理论上的新奇想法，但实际上并非如此。证据表明，从长期来看，劳动供给曲线实际上是向右下方倾斜的。一百多年前，许多人每周工作6天，现在人们一般是每周工作5天。在每周工作时间减少的同时，一般工人的工资（根据通货膨胀调整后）则一直在增加。</p>
+<p>：五了。&ldquo;经济学家是这样解释这种历史模式的：长期中技术进步提高了工人的生产率，从而增加了劳动需求。劳动需求的增加提高了均衡工资。賄：图片来源：Mirrorpix/．Alamy.着工资增加，工人的报酬也增加了。但大多数工人对此的反应不是工作更多，而是以更多闲暇的方式分享自．己的更多的财富。换句话说，更高工资的收入效应大于替代效应。</p>
+<p>劳动供给的收入效应的进一步证据来自一种非常不同的数据：彩票的赢家。巨额彩票奖金赢家的收入极大增加，因此，预算约束线大大向外移动。但是，由于赢家的工资并没有变，他们预算约束线的斜率仍然没有变，因此就没有替代效应。通过考察彩票贏家的行为，我们可以把劳动供给的收入效应分离出来。</p>
+<p>第2]章<span id="page-a502" class="econ-anchor" aria-hidden="true"></span>
+对彩票赢家研究的结果是惊人的。那些赢得5万美元以上奖金的人们中有几乎25％在一年内辞职，还有9％减少了他们工作的小时数。那些赢得100万美元以上奖金的人们中有几乎40％不再工作。赢得这种巨额奖金对劳动供给的收入效应是显著的。</p>
+<details class="recall">
+  <summary>页边注 · PDF 501</summary>
+  <div><p>#53“我再也不用朝九晚</p>
+</div>
+</details>
+
+<p>发表在1993年《经济学季刊》（Quarterly Journal0Economics)上的一项研究也得出了类似的结论，该研究说明了获得遗产对人们劳动供给的影响。这项研究发现，一个继承遗产超过15万美元的人不再工作的可能性是继承遗产少于2.5万美元的人的4倍。19世纪的工业家安德鲁·卡内基(Andrew Carnegie）也许对此并不会感到吃惊。卡内基警告人们：“给儿子留下巨额财产的父母会使他们儿子的才能和热情大大丧失，而且使他的生活不如没有遗产时那样有用和有价值。&ldquo;这就是说，卡内基认为劳动供给的收入效应是相当大的，从而给孩子留下巨额遗产的父母们会后悔。卡内基在有生之年和死后，把他巨额财产的大部分都捐给了慈善机构。</p>
+<h3 id="2143-利率如何影响家庭储蓄">21.4.3 利率如何影响家庭储蓄<a class="td-heading-self-link" href="#2143-%e5%88%a9%e7%8e%87%e5%a6%82%e4%bd%95%e5%bd%b1%e5%93%8d%e5%ae%b6%e5%ba%ad%e5%82%a8%e8%93%84" aria-label="链接到此标题"></a>
+</h3>
+<p>每个人所面临的一个重要决策是把多少收入用于今天的消费，把多少收入用于以备未来之需的储蓄。我们可以用消费者选择理论来分析人们如何做出这种决策，以及他们的储蓄量如何取决于储蓄将会赚到的利率。</p>
+<p>考虑为退休计划的工人Saul面临的决策。为了使问题简化，我们把Saul的一生分为两个时期。在第一个时期，saul年轻并且工作；在第二个时期，他年老并且退休。saul年轻时，赚了10万美元收入。他把这笔收人分为现期消费和储蓄。当他年老时，将消费他所储蓄的钱，及其储蓄所赚到的利息。</p>
+<p>假设利率是10％。那么Saul年轻时每储蓄1美元，年老时就可以消费1.1美元。我们可以把“年轻时的消费&quot;和“年老时的消费&quot;作为两种物品，而Saul必须在两者之间做出选择。利率决定了这两种物品的相对价格。</p>
+<p>图21·巧表示saul的预算约束线。如果他不储蓄，则他年轻时消费10万美元而年老时没有消费；如果把所有收入都储蓄起来，那么他年轻时没有消费，而年老时有ll万美元的消费。预算约束线表示这两种以及所有中间的可能性。</p>
+<p>图2凵5用无差异曲线代表Saul对两个时期中消费的偏好。由于Saul偏好在两个时期都多消费，因此他对较高无差异曲线上各点的偏好大于较低无差异曲线上的各点。在这种既定的偏好之下，Saul选择生命中两个时期消费的最优组合，这是既在最高可能无差异曲线上又在预算约束线上的一点。在这个最优点，Saul年轻时消费5万美元，年老时消费5巧万美元。</p>
+<details class="recall">
+  <summary>页边注 · PDF 502</summary>
+  <div><p>5##55</p>
+</div>
+</details>
+
+<span id="page-a503" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a503-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 503 页">
+    <img src="/design-notes/economics/ch21/a503-0.svg" width="1177" height="756" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 503 页">
+  </a>
+  <figcaption>图表 · PDF 第 503 页</figcaption>
+</figure>
+
+<p>示两种可能的结果。在这两种情况下，预算约束线都向外移动，并且变得更陡蛸了。在新的高利率时，Saul在年轻时所放弃的每1美元消费将使</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a503-1.svg" target="_blank" rel="noopener" title="图表 · PDF 第 503 页">
+    <img src="/design-notes/economics/ch21/a503-1.svg" width="1188" height="631" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 503 页">
+  </a>
+  <figcaption>图表 · PDF 第 503 页</figcaption>
+</figure>
+
+<p>两幅图表示saul的不同偏好下的结果。在这两种情况下，年老时的消费都增加了，但年轻时的消费对利率变动的反应是不同的。在（a)幅中，对高利率的反应是减少年轻时的消费；在（b）幅中，saul对高利率的反应是增加年轻时的消费。</p>
+<p>saul的储蓄是他年轻时的收入减去他年轻时的消费。在（a)幅中，当利率上升时，年轻时的消费减少，因此，储蓄必然增加；在（）幅中，年轻时的消费增加，因此，储蓄必然减少。</p>
+<p>（b）幅中所反映的情况乍一看有点奇怪：Saul对储蓄收益增加的反应<span id="page-a504" class="econ-anchor" aria-hidden="true"></span>
+是减少储蓄。但这种行为实际上并不奇怪。我们可以通过利率上升的收人效应与替代效应来说明这一点。</p>
+<details class="recall">
+  <summary>页边注 · PDF 503</summary>
+  <div><p>巧6</p>
+</div>
+</details>
+
+<p>首先来考虑替代效应。当利率上升时，相对于年轻时的消费而言，年老时消费的成本变低了。因此，替代效应使Saul年老时消费得更多，而年轻时消费得更少。换句话说，替代效应使saul储蓄得更多。</p>
+<p>然后来考虑收入效应。当利率上升时，saul移动到更高的无差异曲线上。他现在的状况比过去改善了。只要两个时期消费的都是正常物品，他就倾向于用这种福利增加来在两个时期中享受更多消费。换句话说，收入效应使他储蓄减少。</p>
+<p>结果既取决于收入效应又取决于替代效应。如果利率上升的替代效应大于收入效应，则储蓄增加；如果收入效应大于替代效应，则储蓄减少。因此，消费者选择理论说明了，利率上升既可能鼓励储蓄，也可能抑制储蓄。</p>
+<p>虽然从经济理论的角度看这种不确定的结果是令人感兴趣的，但从经济政策的角度看，这种结果令人失望。事实证明，税收政策的一个重要问题部分取决于储蓄对利率的反应。一些经济学家主张减少对利息和其他资本收入的税收，认为这种政策变化会提高储蓄者可以赚到的税后利率，从而鼓励人们多储蓄。另一些经济学家则认为，由于收入效应与替代效应的相互抵消，这种税收变化可能不会增加储蓄，甚至反而会减少储蓄。遗憾的是，对利率如何影响储蓄在研究领域还没有一致的看法。因此，经济学家对旨在鼓励储蓄的税收政策变动实际上是否会达到预期效果仍然存在争论。</p>
+<p>即问即答解释工资增加可能如何减少一个人想要工作的量。</p>
+<h2 id="215-结论人们真的这样想吗">21.5 结论：人们真的这样想吗<a class="td-heading-self-link" href="#215-%e7%bb%93%e8%ae%ba%e4%ba%ba%e4%bb%ac%e7%9c%9f%e7%9a%84%e8%bf%99%e6%a0%b7%e6%83%b3%e5%90%97" aria-label="链接到此标题"></a>
+</h2>
+<p>消费者选择理论描述了人们如何做出决策。正如我们所说明的，它有广泛的适用性。它可以解释一个人如何在比萨饼与百事可乐之间、工作与闲暇之间、消费与储蓄之间等进行选择。</p>
+<p>但是，现在你也许会对消费者选择理论有一些怀疑，毕竟你也是一个消费者。你每次走进商店时都要决定买什么。而且你也知道，你并不是通过画出预算约束线和无差异曲线来做出这种决策。这种对你自己做出决策的了解是否提供了与该理论相反的证据？</p>
+<p>回答是否定的。消费者选择理论并不想对人们如何做出决策提供一种精确的描述，它只是一个模型。而且，正如我们最早在第2章中所讨论的，模型不一定是完全符合现实的。</p>
+<p>看待消费者选择理论的最好方法是把它作为消费者如何做出决策的<span id="page-a505" class="econ-anchor" aria-hidden="true"></span>
+一个比喻。没有一个消费者（除非一位职业经济学家）是明确地借助这种理论中设想的最优化来做出决策的。但消费者知道他们的选择要受到自己财力的约束。而且，在这些约束为既定时，他们会尽其所能达到最高满足程度。消费者选择理论试图用清晰的经济学分析方法来描述这种隐含的心理过程。</p>
+<p>正如布丁好不好，吃了才知道，理论的检验在于其运用。在本章最后一节，我们把消费者选择理论运用于与经济有关的三个实际问题。如果你选修高级经济学课程，你将看到，这种理论为更多的分析提供了一个框架。</p>
+<h2 id="内容提要">内容提要<a class="td-heading-self-link" href="#%e5%86%85%e5%ae%b9%e6%8f%90%e8%a6%81" aria-label="链接到此标题"></a>
+</h2>
+<p>0消费者预算约束线表示在其收入与物品价格为既定时，他可以购买的不同物品的可能组合。预算约束线的斜率等于这些物品的相对价格。</p>
+<p>0消费者的无差异曲线代表其偏好。无差异曲线表示能使消费者同样满足的各种物品组合。消费者对较高无差异曲线上各点的偏好大于对较低无差异曲线上的各点。无差异曲线上任何一点的斜率是消费者的边际替代率——消费者愿意用一种物品交换另一种物品的比率。</p>
+<p>0消费者通过选择既在预算约束线上又在最高无差异曲线上的一点来实现最优化。在这一点上，无差异曲线的斜率（物品之间的边际替代率）等于预算约束线的斜率（物品的相对价格），而且，消费者对两种物品的评价（由边际替代</p>
+<h2 id="关键概念">关键概念<a class="td-heading-self-link" href="#%e5%85%b3%e9%94%ae%e6%a6%82%e5%bf%b5" aria-label="链接到此标题"></a>
+</h2>
+<p>预算约束线</p>
+<p>完全互补品无差异曲线</p>
+<p>正常物品边际替代率</p>
+<p>低档物品完全替代品</p>
+<p>收入效应</p>
+<p>产衡量）等于市场的评价（由相对价格衡量）。</p>
+<p>0当一种物品价格下降时，对消费者选择的影响可以分解为收入效应和替代效应。收入效应是由于价格降低使消费者状况变好而引起的消费变动。替代效应是由于价格变动鼓励更多地消费变得相对便宜的物品而引起的消费变动。收入效应反映在从较低无差异曲线向较高无差异曲线的移动上，而替代效应表现为沿着一条无差异曲线向有不同斜率的点的变动上。</p>
+<p>0消费者选择理论适用于许多情况。它可以解释为什么需求曲线有可能向右上方倾斜，为什么工资提高既可能增加也可能减少劳动供给量，以及为什么高利率既可能增加也可能减少储蓄。</p>
+<p>替代效应</p>
+<p>口芬物品</p>
+<p>第21章</p>
+<span id="page-a506" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="复习题">复习题<a class="td-heading-self-link" href="#%e5%a4%8d%e4%b9%a0%e9%a2%98" aria-label="链接到此标题"></a>
+</h2>
+<p>1.某消费者收入为30開美元。1杯红酒3美元，1磅奶酪6美元。画出该消费者的预算约束线，红酒为纵坐标。这条预算约束线的斜率是多少？</p>
+<p>2．画出消费者对红酒和奶酪的无差异曲线。描述并解释这些无差异曲线的四个特征。</p>
+<p>选出红酒与奶酪无差异曲线上的一点，说明边际替代率。边际替代率告诉我们什么？</p>
+<p>4．说明消费者红酒与奶酪的预算约束线及无差异曲线。说明最优消费选择。如果1杯红酒的价格是3美元，而1磅奶酪的价格是6美元，在最优点，边际替代率</p>
+<h2 id="快速多选">快速多选<a class="td-heading-self-link" href="#%e5%bf%ab%e9%80%9f%e5%a4%9a%e9%80%89" aria-label="链接到此标题"></a>
+</h2>
+<p>1、Emilio购买价格为10美元的比萨饼和价格为2美元的苏打水。他的收入为1佣美元。如果以下哪一个事件出现，他的预算约束线就会平行向外移动？</p>
+<p>a.比萨饼的价格下降到5美元，苏打水的价格下降到1美元，而他的收入减少为50美元。</p>
+<p>b.比萨饼的价格上升到20美元，苏打水的价格上升到4美元，而他的收入仍保持不变。</p>
+<p>c。比萨饼的价格下降到8美元，苏打水的价格下降到1美元，而他的收入增加到120美元。</p>
+<p>d.比萨饼的价格上升为20美元苏打水的价格上升至4美元，而他的收入增加到400美元。</p>
+<p>2，在无差异曲线上的任何一点，该曲线的斜率衡量消费者的</p>
+<p>a.收入</p>
+<p>是多少？</p>
+<p>5．某个消费红酒和奶酪的人得到晋升，因此，其收入从3000美元增加到4000美元。如果红酒和奶酪都是正常物品，会、发生什么变动？如果奶酪是低档物品，会发生什么变动？</p>
+<p>6．奶酪的价格由1磅6美元上升为1磅10美元，而红酒的价格仍然是1杯3美元。</p>
+<p>对一个收入为3000美元不变的消费者来说，红酒和奶酪的消费会发生什么变动？把这种变动分解为收入效应和替代效应。</p>
+<p>7．奶酪价格上升有可能使消费者购买更多奶酪吗？解释原因。</p>
+<p>b.用一种物品换另一种物品的意愿c·对两种物品是替代品还是互补品的认知</p>
+<p>d.需求弹性</p>
+<p>3．Matthew和susan是衬衫和帽子市场上的两个追求最优化的消费者，他们用100美元买一件衬衫，用50美元买一顶帽子。Mauhew买了4件衬衫和6顶帽子，而Susan买了6件衬衫和12顶帽子。</p>
+<p>从这些信息，我们推断，Matthew的边际替代率是每件衬衫</p>
+<p>顶帽子，而Susan是每件衬衫</p>
+<p>顶帽子。</p>
+<p>b.2，2d.4，2</p>
+<p>4．Charlie只购买牛奶和早餐麦片。牛奶是正常物品，而早餐麦片是低档物品。当牛奶价格上升时，Charlie购买的a.两种物品都更少</p>
+<p>b.牛奶更多，早餐麦片更少<span id="page-a507" class="econ-anchor" aria-hidden="true"></span>
+c.牛奶更少，早餐麦片更多</p>
+<p>士牛奶更少，但对早餐麦片的影响并不清楚</p>
+<p>5．如果通心粉价格上升而消费者购买更多通心粉，我们就可以推断出：</p>
+<p>a.通心粉是正常物品，而且收入效应大于替代效应。</p>
+<p>b.通心粉是正常物品，而且替代效应大于收入效应。</p>
+<p>c．通心粉是低档物品，而且收入效应大</p>
+<h2 id="问题与应用">问题与应用<a class="td-heading-self-link" href="#%e9%97%ae%e9%a2%98%e4%b8%8e%e5%ba%94%e7%94%a8" aria-label="链接到此标题"></a>
+</h2>
+<p>1.Jennifer把她的收入用于消费咖啡和牛角面包（这两种物品都是正常物品）。巴西早来的寒流使美国咖啡的价格大幅度上升。</p>
+<p>a.说明寒流对Jennifer预算约束线的影响。</p>
+<p>假定牛角面包的替代效应大于收入效应，说明寒流对Jennifer最优消费组合的影响。</p>
+<p>c.假定牛角面包的收入效应大于替代效应，说明寒流对Jennifer最优消费组合的影响。</p>
+<p>2．比较下列两对物品．</p>
+<p>·可口可乐与百事可乐</p>
+<p>·滑雪板和滑雪板上的固定装置a.在哪一种情况下两种物品是互补品？</p>
+<p>在哪一种情况下它们是替代品？</p>
+<p>b.在哪种情况下你预期无差异曲线完全是一条直线？而在哪种情况下你预期无差异曲线有很强的凸性？一c，在哪种情况下，消费者对两种物品相对价格的变动反应更大？</p>
+<p>3，你只消费苏打水和比萨饼。有一天，苏打水的价格上升了，比萨饼的价格下降了，而且，你与价格变动以前的满足程度相同。</p>
+<p>于替代效应。</p>
+<p>d.通心粉是低档物品，而且替代效应大于收入效应。</p>
+<p>6，在哪种情况下，劳动供给曲线向上方倾斜？</p>
+<p>a.闲暇是正常物品。</p>
+<p>b.消费是正常物品。</p>
+<p>c·对闲暇的收入效应大于替代效应。</p>
+<p>d.对闲暇的替代效应大于收入效应。</p>
+<p>a.用图形说明这种情况。</p>
+<p>溪你对这两种物品的消费量会如何变动？你的反应如何取决于收入效应和替代效应？</p>
+<p>c·你能买得起价格变动前你消费的苏打水和比萨饼的组合吗？</p>
+<p>4．Mario只消费奶酪和饼干。</p>
+<p>a.对Mario来说，奶酪和饼干可能都是低档物品吗？解释原因。</p>
+<p>b.假设奶酪对Mario而言是正常物品，而饼干是低档物品。如果奶酪的价格下降，Mario的饼干消费量会发生什么变动？他的奶酪消费量会发生什么变动？解释原因。</p>
+<p>5．Jim只买牛奶和点心。</p>
+<p>a.在第一年中，Jim赚了100美元，牛奶为每夸脱2美元，点心为每打4美元。画出Jim的预算约束线。</p>
+<p>b.现在假设在第二年所有价格都上升了10％，而Jim的薪水也增加了10％。画出Jim的新预算约束线。</p>
+<p>与第一年的最优组合相比，Jim第二年牛奶和点心的最优组合会如何变动？</p>
+<p>6、说明下面每一种说法正确还是错误。解释你的答案。</p>
+<p>第21章<span id="page-a508" class="econ-anchor" aria-hidden="true"></span>
+a.“所有的吉芬物品都是低档物品。&ldquo;b、“所有的低档物品都是吉芬物品。</p>
+<p>7．某个大学生有两种吃饭的选择：到食堂吃每份6美元的饭，或者吃每份1.5美元的方便面。他每周的食物预算是60美元。</p>
+<p>a．画出表示到食堂吃饭和吃方便面的预算约束线。假设二者的支出量相等，画出一条表示最优选择的无差异曲线。用点来标明最优点。</p>
+<p>b.假设方便面的价格现在上升到2美元。用你a中的图说明这种价格变动的结果。假设现在我们的学生只能把30％的收入用于到食堂吃饭。</p>
+<p>用点标明新的最优点。</p>
+<p>c·由于这种价格变动，方便面的消费量会发生什么变动？这种结果说明了收入效应与替代效应的什么关系？</p>
+<p>解释原因。</p>
+<p>d.用A点和B点画一条方便面的需求曲线。这类物品被称为什么物品？</p>
+<p>8．考虑你关于工作多少小时的决策。</p>
+<p>a.画出假设你的收入不纳税时的预算约束线。在同一个图上，画出假设纳</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a508-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 508 页">
+    <img src="/design-notes/economics/ch21/a508-0.svg" width="1183" height="511" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 508 页">
+  </a>
+  <figcaption>图表 · PDF 第 508 页</figcaption>
+</figure>
+
+<p>10，画出某人决定如何分配工作和闲暇的无差异曲线。假设工资增加了，这个人的消费可能会减少吗？这是否合理？讨论之。</p>
+<p>（提示：考虑收入效应和替代效应。）11.考虑一对夫妇关于要多少孩子的决策。</p>
+<p>假定这对夫妇一生中有20万个小时可</p>
+<p>以用于工作或抚养孩子。工资为每小时10美元。抚养一个孩子需要2万个小时。</p>
+<p>a.画出表示一生中消费量和孩子数量之间的权衡取舍关系的预算约束线（不考虑孩子只能以整数进入家庭这一事实）。标明无差异曲线和最优选择。</p>
+<p>b.假设工资增加到每小时12美元。</p>
+<p>说明预算约束线如何移动。用收入效应和替代效应讨论这种变动对孩子数量和一生中消费量的影响。</p>
+<p>c·我们观察到，随着社会变得越来越富裕以及工资的增加，人们要的孩子数量通常也少了。该事实与这个模型一致吗？解释原因。</p>
+<p>1差经济学家乔治·斯蒂格勒（George Sti-gler)曾经写道，根据消费者理论，“当消费者收入增加时，如果他们不减少某种商品的购买量，那么当这种商品价格上升时，他们肯定要少买这种商品”。</p>
+<p>用收入效应和替代效应的概念解释这句话。</p>
+<p>每个苹果的价格是1美元，每个梨的价格是2美元。这些消费者中哪一个的水果选择是最优的（如果有的话）？</p>
+<p>对那些没有实现最优选择的人，他们应该如何改变自己的支出？</p>
+<h2 id="review">一、术语、人物与概念<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>本章术语速查 · 9 项</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch21/#page-a483">预算约束线</a>　·　§ 21.1　·　PDF 483</li>
+<li><a href="/design-notes/economics/ch21/#page-a483">相对价格</a>　·　§ 21.1　·　PDF 483</li>
+<li><a href="/design-notes/economics/ch21/#page-a486">无差异曲线</a>　·　§ 21.2　·　PDF 486</li>
+<li><a href="/design-notes/economics/ch21/#page-a486">边际替代率</a>　·　§ 21.2　·　PDF 486</li>
+<li><a href="/design-notes/economics/ch21/#page-a489">完全互补品</a>　·　§ 21.2　·　PDF 489</li>
+<li><a href="/design-notes/economics/ch21/#page-a490">内点最优</a>　·　§ 21.3　·　PDF 490</li>
+<li><a href="/design-notes/economics/ch21/#page-a494">替代效应</a>　·　§ 21.3　·　PDF 494</li>
+<li><a href="/design-notes/economics/ch21/#page-a494">收入效应</a>　·　§ 21.3　·　PDF 494</li>
+<li><a href="/design-notes/economics/ch21/#page-a497">劳动与闲暇</a>　·　§ 21.4　·　PDF 497</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>预算约束说明消费者负担得起什么，无差异曲线描述消费者喜欢什么。最优选择兼顾这两个条件。价格变化既改变相对价格，也改变实际购买力。</p>
+<h2 id="study-points">三、按原文顺序梳理的知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><em>核心</em> <strong>预算约束线</strong>　给定收入和价格，恰好花完收入的消费组合。 <a href="/design-notes/economics/ch21/#page-a483">§ 21.1 · PDF 483</a></li>
+<li><em>核心</em> <strong>相对价格</strong>　购买额外一单位某物品要放弃多少另一种物品。 <a href="/design-notes/economics/ch21/#page-a483">§ 21.1 · PDF 483</a></li>
+<li><em>核心</em> <strong>无差异曲线</strong>　消费者认为同样满意的各种组合。 <a href="/design-notes/economics/ch21/#page-a486">§ 21.2 · PDF 486</a></li>
+<li><em>核心</em> <strong>边际替代率</strong>　保持满意程度不变时，消费者愿意交换两种物品的比率。 <a href="/design-notes/economics/ch21/#page-a486">§ 21.2 · PDF 486</a></li>
+<li><em>核心</em> <strong>完全互补品</strong>　按固定比例搭配使用，形成直角形无差异曲线。 <a href="/design-notes/economics/ch21/#page-a489">§ 21.2 · PDF 489</a></li>
+<li><em>核心</em> <strong>内点最优</strong>　在光滑且相切的情形下，边际替代率等于相对价格。 <a href="/design-notes/economics/ch21/#page-a490">§ 21.3 · PDF 490</a></li>
+<li><em>核心</em> <strong>替代效应</strong>　在效用不变的比较中，相对价格变化导致消费组合改变。 <a href="/design-notes/economics/ch21/#page-a494">§ 21.3 · PDF 494</a></li>
+<li><em>核心</em> <strong>收入效应</strong>　实际购买力变化引起的消费改变。 <a href="/design-notes/economics/ch21/#page-a494">§ 21.3 · PDF 494</a></li>
+<li><em>核心</em> <strong>劳动与闲暇</strong>　工资同时改变闲暇的机会成本与个人购买力。 <a href="/design-notes/economics/ch21/#page-a497">§ 21.4 · PDF 497</a></li>
+</ol>
+<details class="recall">
+  <summary>回到原书 · 小节、专栏与案例</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch21/#page-a485">21.2.1 用无差异曲线代表偏好</a>　·　PDF 485</li>
+<li><a href="/design-notes/economics/ch21/#page-a487">21.2.2 无差异曲线的四个特征</a>　·　PDF 487</li>
+<li><a href="/design-notes/economics/ch21/#page-a488">21.2.3 无差异曲线的两个极端例子</a>　·　PDF 488</li>
+<li><a href="/design-notes/economics/ch21/#page-a490">21.3.1 消费者的最优选择</a>　·　PDF 490</li>
+<li><a href="/design-notes/economics/ch21/#page-a491">参考资料 效用：描述偏好和最优化的另一种方法</a>　·　PDF 491</li>
+<li><a href="/design-notes/economics/ch21/#page-a492">21.3.2 收入变动如何影响消费者的选择</a>　·　PDF 492</li>
+<li><a href="/design-notes/economics/ch21/#page-a493">21.3.3 价格变动如何影响消费者的选择</a>　·　PDF 493</li>
+<li><a href="/design-notes/economics/ch21/#page-a494">21.3.4 收入效应与替代效应</a>　·　PDF 494</li>
+<li><a href="/design-notes/economics/ch21/#page-a496">21.3.5 需求曲线的推导</a>　·　PDF 496</li>
+<li><a href="/design-notes/economics/ch21/#page-a497">21.4.1 所有的需求曲线都向右下方倾斜吗</a>　·　PDF 497</li>
+<li><a href="/design-notes/economics/ch21/#page-a498">案例研究 寻找吉芬物品</a>　·　PDF 498</li>
+<li><a href="/design-notes/economics/ch21/#page-a499">21.4.2 工资如何影响劳动供给</a>　·　PDF 499</li>
+<li><a href="/design-notes/economics/ch21/#page-a501">案例研究 劳动供给的收入效应：历史趋势、彩票赢家及卡内基的猜测</a>　·　PDF 501</li>
+<li><a href="/design-notes/economics/ch21/#page-a502">21.4.3 利率如何影响家庭储蓄</a>　·　PDF 502</li>
+</ul>
+</div>
+</details>
+
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<p>一种物品降价 → 相对价格与实际购买力改变 → 替代效应和收入效应共同决定购买量</p>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>低档品一定是吉芬物品吗？</summary>
+  <div><p>还要看收入效应的方向及大小。只有相反的收入效应压过替代效应，才会出现价格上升而需求量增加。</p>
+</div>
+</details>
+
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>预算决定能买什么，偏好决定怎样选。</strong></p>
+<p><a href="/design-notes/economics/ch20/">第 20 章</a>　·　<a href="/design-notes/economics/">全书目录</a>　·　<a href="/design-notes/economics/ch22/">第 22 章</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/ch20/"
+    aria-label="上一页 - 第 20 章 · 收入不平等与贫困" title="第 20 章 · 收入不平等与贫困" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 20 章 · 收入不平等与贫困</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/economics/ch22/"
+    aria-label="下一页 - 第 22 章 · 微观经济学前沿" title="第 22 章 · 微观经济学前沿" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 22 章 · 微观经济学前沿</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#211-预算约束消费者能买得起什么">21.1 预算约束：消费者能买得起什么</a></li>
+    <li><a href="#212-偏好消费者想要什么">21.2 偏好：消费者想要什么</a>
+      <ul>
+        <li><a href="#2121-用无差异曲线代表偏好">21.2.1 用无差异曲线代表偏好</a></li>
+        <li><a href="#2122-无差异曲线的四个特征">21.2.2 无差异曲线的四个特征</a></li>
+        <li><a href="#2123-无差异曲线的两个极端例子">21.2.3 无差异曲线的两个极端例子</a></li>
+      </ul>
+    </li>
+    <li><a href="#213-最优化消费者选择什么">21.3 最优化：消费者选择什么</a>
+      <ul>
+        <li><a href="#2131-消费者的最优选择">21.3.1 消费者的最优选择</a></li>
+        <li><a href="#2132-收入变动如何影响消费者的选择">21.3.2 收入变动如何影响消费者的选择</a></li>
+        <li><a href="#2133-价格变动如何影响消费者的选择">21.3.3 价格变动如何影响消费者的选择</a></li>
+        <li><a href="#2134-收入效应与替代效应">21.3.4 收入效应与替代效应</a></li>
+        <li><a href="#2135-需求曲线的推导">21.3.5 需求曲线的推导</a></li>
+      </ul>
+    </li>
+    <li><a href="#214-三种应用">21.4 三种应用</a>
+      <ul>
+        <li><a href="#2141-所有的需求曲线都向右下方倾斜吗">21.4.1 所有的需求曲线都向右下方倾斜吗</a></li>
+        <li><a href="#2142-工资如何影响劳动供给">21.4.2 工资如何影响劳动供给</a></li>
+        <li><a href="#2143-利率如何影响家庭储蓄">21.4.3 利率如何影响家庭储蓄</a></li>
+      </ul>
+    </li>
+    <li><a href="#215-结论人们真的这样想吗">21.5 结论：人们真的这样想吗</a></li>
+    <li><a href="#内容提要">内容提要</a></li>
+    <li><a href="#关键概念">关键概念</a></li>
+    <li><a href="#复习题">复习题</a></li>
+    <li><a href="#快速多选">快速多选</a></li>
+    <li><a href="#问题与应用">问题与应用</a></li>
+    <li><a href="#review">一、术语、人物与概念</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的知识点</a></li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/ch21/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/ch21/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/ch21/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/ch21/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>

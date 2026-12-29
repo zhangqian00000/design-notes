@@ -1,0 +1,1771 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/ch25/index.md">
+
+<link rel="prev" href="/design-notes/economics/ch24/">
+<link rel="next" href="/design-notes/economics/ch26/"><meta name="robots" content="index, follow">
+
+
+<title>第 25 章 · 生产与增长 | 设计笔记</title>
+<meta name="description" content="经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 65–89 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当你在世界各国旅行时，你会看到生活水平的巨大差别。在美国、日本或德国这样的富国，人均收入是印度、印度尼西亚或尼日利亚这样的穷国人均收入的十几倍。这种巨大的收入差异反映在生活质量的巨大差异上。富国的人们拥有更好的营养、更安全的住房、更好的医疗、更长的预期寿命，以及更多的汽车、电话和电视机">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/ch25/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/ch25/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/ch25/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 25 章 · 生产与增长">
+	<meta property="og:description" content="经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 65–89 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当你在世界各国旅行时，你会看到生活水平的巨大差别。在美国、日本或德国这样的富国，人均收入是印度、印度尼西亚或尼日利亚这样的穷国人均收入的十几倍。这种巨大的收入差异反映在生活质量的巨大差异上。富国的人们拥有更好的营养、更安全的住房、更好的医疗、更长的预期寿命，以及更多的汽车、电话和电视机">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 65–89 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n当你在世界各国旅行时，你会看到生活水平的巨大差别。在美国、日本或德国这样的富国，人均收入是印度、印度尼西亚或尼日利亚这样的穷国人均收入的十几倍。这种巨大的收入差异反映在生活质量的巨大差异上。富国的人们拥有更好的营养、更安全的住房、更好的医疗、更长的预期寿命，以及更多的汽车、电话和电视机","headline":"第 25 章 · 生产与增长","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/ch25/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/ch25/","name":"第 25 章 · 生产与增长","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 25 章 · 生产与增长">
+	<meta name="twitter:description" content="经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 65–89 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当你在世界各国旅行时，你会看到生活水平的巨大差别。在美国、日本或德国这样的富国，人均收入是印度、印度尼西亚或尼日利亚这样的穷国人均收入的十几倍。这种巨大的收入差异反映在生活质量的巨大差异上。富国的人们拥有更好的营养、更安全的住房、更好的医疗、更长的预期寿命，以及更多的汽车、电话和电视机">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/ch25/" aria-current="page" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-b/" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 25 章 · 生产与增长</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch25/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch25/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/ch25/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 25 章 · 生产与增长</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="/design-notes/economics/">经济学原理</a>　·　宏观经济学分册　第 7 版　·　PDF 第 65–89 页　·　<a href="/design-notes/econ-text/ch25.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<p class="study-links"><a href="/design-notes/economics/ch25/#review">术语速查</a> <a href="/design-notes/economics/ch25/#main-idea">章节主旨</a> <a href="/design-notes/economics/ch25/#study-points">知识点清单</a> <a href="/design-notes/economics/ch25/#relations">逻辑关系</a> <a href="/design-notes/economics/ch25/#mixups">易混淆点</a> <a href="/design-notes/economics/ch25/#takeaway">一句话总结</a></p>
+<span id="page-b065" class="econ-anchor" aria-hidden="true"></span>
+
+<p>当你在世界各国旅行时，你会看到生活水平的巨大差别。在美国、日本或德国这样的富国，人均收入是印度、印度尼西亚或尼日利亚这样的穷国人均收入的十几倍。这种巨大的收入差异反映在生活质量的巨大差异上。富国的人们拥有更好的营养、更安全的住房、更好的医疗、更长的预期寿命，以及更多的汽车、电话和电视机</p>
+<p>即使在一个国家内，生活水平也会随着时间的推移而发生巨大变化过去一个世纪以来，美国按人均真实GDP衡量的平均收入每年增长2％左右。虽然2％看起来无足轻重，但这种增长率意味着人均收入每35年翻番。由于这种增长，普通美国人享有比他们的父辈、祖辈和曾祖辈好得多的富裕生活。</p>
+<p>国与国之间的增长率差别很大。在最近的历史上，一些东亚国家，如新加坡、韩国，经历了每年约7％的经济增长；按这个比率，人均收入每10年就翻一番。过去20年间，中国甚至有更高的增长率，根据某些人的估计，大约每年12％左右。一个经历如此迅速增长的国家，经过一代人的时间，就可以从世界上最穷的国家一跃跻身于世界上最富裕国家的行列。与此相反，撒哈拉以南的一些非洲国家，许多年来平均收入一直是停滞的。津巴布韦是增长最差的国家：从1991年到2011年，人均收入总计下降了38％。</p>
+<p>用什么来解释这些不同的经历呢？富国怎样才能维持它们的高生活水平呢？穷国应该采取什么政策来加快经济增长，并加人发达国家的行列呢？这些问题是宏观经济学中最重要的问题。正如诺贝尔奖获得者、经济学家罗伯特·卢卡斯（Robert Lucas）所指出的：“这些问题对人类福利的影响简直令人吃惊：一旦开始考虑这些问题，就很难再考虑其他任何问题”</p>
+<p>在前两章中，我们讨论了经济学家如何衡量宏观经济的数量和价格现在我们开始研究决定这些变量的因素。正如我们已经说明的，一个经济的国内生产总值（GDP）既衡量经济中赚到的总收入，又衡量经济中用于物品与服务产出的总支出。真实GDP的水平是判断经济繁荣与否的</p>
+<p>第25章<span id="page-b066" class="econ-anchor" aria-hidden="true"></span>
+一个良好标准，而真实GDP的增长是判断经济进步与否的一个良好标准。在这一章中，我们将集中研究真实GDP水平及其增长的长期决定因素。在本书的后面，我们将研究围绕真实GDP长期趋势的短期波动在本章我们分三步进行研究：第一，考察人均真实GDP的国际数据，这些数据可使我们对世界各国生活水平与增长的差别大小有一个大体了解。第二，我们考察生产率——个工人每小时生产的物品与服务量——．一的作用。特别是说明一国的生活水平是由其工人的生产率决定的，并且考虑决定一国生产率的因素。第三，考虑生产率和一国采取的经济政策之间的联系</p>
+<details class="recall">
+  <summary>页边注 · PDF 65</summary>
+  <div><p>52352#</p>
+</div>
+</details>
+
+<h2 id="251-世界各国的经济增长">25.1 世界各国的经济增长<a class="td-heading-self-link" href="#251-%e4%b8%96%e7%95%8c%e5%90%84%e5%9b%bd%e7%9a%84%e7%bb%8f%e6%b5%8e%e5%a2%9e%e9%95%bf" aria-label="链接到此标题"></a>
+</h2>
+<p>作为研究长期增长的出发点，我们先考察世界上一些国家的经济发展历程。表25q说明了13个国家人均真实GDP的数据。对于每一个国家，数据都涵盖一个世纪的历史。该表的第一栏和第二栏列出了国家与</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch25/b066-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 66 页">
+    <img src="/design-notes/economics/ch25/b066-0.svg" width="1265" height="878" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 66 页">
+  </a>
+  <figcaption>图表 · PDF 第 66 页</figcaption>
+</figure>
+
+<p>York：McGraw-HilI，1995），Tables10.2and]0.3；缈“Development lndicators on-line；and author S calculations.</p>
+<p>人均真实GDP数据表明各国生活水平差别很大。例如，美国的人均<span id="page-b067" class="econ-anchor" aria-hidden="true"></span>
+收入约为中国的6倍左右，印度的14倍左右。最穷国家的人均收入水平是发达国家几十年来所未见的。2010年普通印度人的真实收入比1870年普通英国人的水平还低。2010年普通孟加拉国人的真实收入不足一个世纪以前普通美国人的一半。</p>
+<p>表25一1的最后一栏列出了每个国家的增长率。它衡量的是在正常的一年中人均真实GDP的增长速度。例如，美国在1870年的人均真实GDP是4044美元，而2010年是47210美元，年增长率为l.77％。这意味着，如果人均真实GDP从4044美元开始，140年中每年增长l.77％，那么最后就是47210美元。当然，人均真实GDP实际上并不是每年正好增长l.77％：一些年份增长快而另一些年份增长慢，而在其他年份会下降。每年1，77％的增长率没有考虑围绕长期趋势的短期波动，它代表许多年来人均真实GDP的平均增长率。</p>
+<p>表25一1中的国家按其增长率从高到低排序。日本在最上端，它的年增长率为2.65％。一百年前，日本并不是一个富国。日本的人均收入只比墨西哥略高一点，而且远远落后于阿根廷。日本在1890年的生活水平低于今天印度的一半。但是，由于其惊人的增长速度，日本现在是一个超级经济大国，人均收入是墨西哥和阿根廷的两倍多，与德国、加拿大和英国的水平相当。在这个表的最下面是巴基斯坦和孟加拉国，在过去的个世纪中它们的年增长率等于或小于1.2％。结果，这些国家的普通居民仍然生活在悲惨的贫困之中。</p>
+<p>由于增长率的差别，随着时间的推移，各国按收入的排序会有很大的变动。正如我们所看到的，相对于其他国家，日本在上升。排名下降的一个国家是英国。在1870年，英国是世界上最富的国家，人均收入比美国高20％左右，是加拿大的两倍多。现在，英国的人均收入比美国低25％，比加拿大低7％。</p>
+<p>这些数据表明，世界上最富的国家并不能保证它们将来也是最富的，而世界上最穷的国家也并不注定永远处于贫困状态。但是，用什么来解释长期中的这些变化呢？为什么有些国家快速增长，而另一些国家落后了呢？这些正是我们以下要论述的问题</p>
+<p>即问即答</p>
+<p>美国人均真实GDP的长期年均增长率约为多少？举出比其增长快的一个国家和比其增长慢的一个国家。</p>
+<p>参考资料</p>
+<p>你比最富的美国人还富吗</p>
+<p>《美国传统》杂志曾公布各个时期最富的美国人的名单。第一位是生活于1839一]937年的石油企业家约翰．D.洛克菲勒（John D.Rockefeller）。根据该杂志的计算，他的财富相当于今天的2）亿美元，几乎是今天最富的美国软件企业家比尔·盖茨（Bill Gates〕的三倍。</p>
+<p>第25章<span id="page-b068" class="econ-anchor" aria-hidden="true"></span>
+尽管洛克菲勒拥有巨额的财富，但他并没有享受到现在我们认为理所当然的许多便利。他无法看电视，无法玩电子游戏，无法上互联网，无法发电子邮件。在炎热的夏天，他无法用空调让家里凉爽下来。在他一生的大部分时间中，他无法乘汽车或飞机旅行，也无法给朋友和家人打电话。如果他生了病，他也无法使用许多药物，比如抗生素——今天医生经常用它来延长患者的生命和提高他们的生活质量。</p>
+<details class="recall">
+  <summary>页边注 · PDF 67</summary>
+  <div><p>526</p>
+</div>
+</details>
+
+<p>现在想一想有人要让你在以后的生活中放弃洛克菲勒没有享受到的所有现代便利，他得给你多少钱呢7你会为2000亿美元这样做吗7也许不会。如果你不会这么做，是否就可以说，你的状况比所谓的美国最富的人约翰·D．洛克菲勒还好呢？</p>
+<p>前一章讨论了用来比较不同时点上货币量的标准物价指数如何无法充分反映经济中新物品的引入。因此，通货膨胀率被高估了，其暗含的则是真实经济增长率被低估了。洛克菲勒的生活表明，这个问题是多么重要。由于巨大的技术进步，今天普通美国人大概比一个世纪以前最富的美国人还富，尽管在标准经济统计中这个事实并不存在。</p>
+<h2 id="252-生产率作用及决定因素">25.2 生产率：作用及决定因素<a class="td-heading-self-link" href="#252-%e7%94%9f%e4%ba%a7%e7%8e%87%e4%bd%9c%e7%94%a8%e5%8f%8a%e5%86%b3%e5%ae%9a%e5%9b%a0%e7%b4%a0" aria-label="链接到此标题"></a>
+</h2>
+<p>从某种意义上说，解释世界各国生活水平的悬殊是非常容易的正如我们将要说明的，这种解释可以归结为一个词——生产率。但是，从另一种意义上说，这种国际差异也令人深感困惑。为了解释为什么一些国家的收入比另一些国家高得多，我们必须考察决定一国生产率的许多因素。</p>
+<h3 id="2521-为什么生产率如此重要">25.2.1 为什么生产率如此重要<a class="td-heading-self-link" href="#2521-%e4%b8%ba%e4%bb%80%e4%b9%88%e7%94%9f%e4%ba%a7%e7%8e%87%e5%a6%82%e6%ad%a4%e9%87%8d%e8%a6%81" aria-label="链接到此标题"></a>
+</h3>
+<p>我们对生产率和经济增长的研究从根据丹尼尔，笛福（Daniel De-foe）的著名小说《鲁滨孙漂流记》建立的一个简单模型开始，这本小说是关于一个流落在荒岛上的水手鲁滨孙·克洛索（Crusoe）的。由于克洛索独自生活，所以他自己捕鱼，自己种菜，自己缝制衣服。我们可以把克洛索的活动——捕鱼、种菜和做衣服的生产和消费——作为一个简单的经济。通过考察克洛索的经济，我们可以了解一些适用于更复杂、更现实的经济的结论</p>
+<p>什么因素决定了克洛索的生活水平呢？用一个词来说，就是生产率每单位劳动投入所</p>
+<p>（productivity），它是每单位劳动投入所生产的物品和服务的数量。如果生产的物品和服务</p>
+<p>克洛索在捕鱼、种菜和做衣服方面是一把好手，他就能生活得很好。如果<span id="page-b069" class="econ-anchor" aria-hidden="true"></span>
+他对这些事情极不擅长，他的生活就很糟。由于克洛索只能消费他所生产的东西，所以他的生活水平就与他的生产率密切相关。</p>
+<details class="recall">
+  <summary>页边注 · PDF 68</summary>
+  <div><p>约．洛克勒图片来源：AP Photos.527</p>
+<p>生产率：的数量。</p>
+</div>
+</details>
+
+<p>在克洛索经济的情况下，显然，生产率是生活水平的关键决定因素，而生产率的增长是生活水平提高的关键决定因素。克洛索每小时能捕到的鱼越多，他晚餐吃的鱼就越多。如果克洛索能够找到捕鱼的更好地方，他的生产率就提高了。生产率的这种提高使克洛索的状况变好：他可以吃到更多的鱼，或者他可以缩减用于捕鱼的时间，而把更多的时间用于制造他享用的其他物品。</p>
+<p>生产率在决定处于困境的水手生活水平方面所起的关键作用对一国来说同样正确。回想一下，一个经济的国内生产总值（GDP）同时衡量两件事：经济中所有人赚到的总收入和经济中用于物品与服务产出的总支出。GDP可以同时衡量这两件事是因为，对整体经济而言，它们必然是相等的。简单来说，一个经济的收入就是该经济的产出。</p>
+<p>与克洛索一样，一个国家只有生产出大量物品与服务，它才能享有更高的生活水平。美国人比尼日利亚人生活得好，是因为美国工人的生产率比尼日利亚工人的高。日本人生活水平的提高比阿根廷人快，是因为日本工人的生产率提高得更迅速。实际上，第1章中的经济学十大原理之一是，一国的生活水平取决于它生产物品与服务的能力。</p>
+<p>因此，为了理解我们所观察到的各国或各个时期的生活水平的巨大差别，我们必须关注物品和服务的生产。但是，说明生活水平和生产率之间的联系只是第一步。它自然而然地引出了下一个问题：为什么一些经济在生产物品与服务方面比另一些经济强得多？</p>
+<p>参考资料</p>
+<p>一张图片顶一千个统计数字</p>
+<p>乔治·萧伯纳（George Bernard Shaw）曾经说过：“一个真正受过教育的人的标志是他能深深被统计数字打动。&ldquo;但是，我们大多数人只有知道GDP数据代表什么，才能深深地被这些统计数据打动。</p>
+<p>下面的三张照片显示分别来自三个国家——英国、墨西哥和马里——的三个普通家庭的情况。每个家庭及其所拥有的全部物质财产都在他们的房子外面被拍照。</p>
+<p>根据这些照片、GDP或其他统计数字来判断，这些国家的生活水平有着极大的差别。</p>
+<p>英国是一个发达国家。在2011年，它的人均GDP是36010美元。只有极少数人生活在极端贫困中，此处极端贫困的定义是每天的生活费低于2美元。一个在英国出生的婴儿可以预期一个相对健康的帝年仅有5‰的儿童会在五岁之前死亡。受教育程度高：在处于高中入学年龄的孩子中，98％的人上学。</p>
+<p>第25章<span id="page-b070" class="econ-anchor" aria-hidden="true"></span>
+墨西哥是一个中等收入国家。在20凵年，它的人均GDP是巧390美元。约有5％的人每天的生活费不到2美元，有16‰的儿辛会在五岁之前死亡。在处于高中入学年龄的孩子中，7]％的人上学。</p>
+<details class="recall">
+  <summary>页边注 · PDF 69</summary>
+  <div><p>528</p>
+</div>
+</details>
+
+<p>马里是穷国。在2011年，它的人均GDP只有]040美元。极端贫困在这里是正常的：超过3/4的人每天的生活费不到2美元。生命经常夭折：有17.6％的儿辛在五岁之前死亡。马里的教育水平低：在处于高中入学年龄的孩子中，只有31％的人上学。</p>
+<p>那些研究经济增长的经济学家试图解释是什么引起生活水平上如此巨大的差别。</p>
+<p>图片来源：@David Reed-</p>
+<p>一个普通的英国家庭</p>
+<p>图片来源：@Men-</p>
+<p>一个普通的墨西哥家庭<span id="page-b071" class="econ-anchor" aria-hidden="true"></span>
+zel/menzelphoto.com/</p>
+<details class="recall">
+  <summary>页边注 · PDF 70</summary>
+  <div><p>from MATERIAL WORLD.529zel/menzelphoto.四皿</p>
+</div>
+</details>
+
+<p>一个普通的马里家庭</p>
+<h3 id="2522-生产率是如何决定的">25.2.2 生产率是如何决定的<a class="td-heading-self-link" href="#2522-%e7%94%9f%e4%ba%a7%e7%8e%87%e6%98%af%e5%a6%82%e4%bd%95%e5%86%b3%e5%ae%9a%e7%9a%84" aria-label="链接到此标题"></a>
+</h3>
+<p>虽然生产率在决定鲁滨孙·克洛索的生活水平方面是极为重要的，但是有许多因素决定着克洛索的生产率。例如，如果他有更多渔具，如果他学到了最好的捕鱼技术，如果岛上有大量的鱼的供给，或者如果他发明了更好的鱼饵，他在捕鱼方面就会做得更好。这每一种克洛索生产率的决定因素——我们称之为物质资本、人力资本、自然资源和技术知识——在更复杂、更现实的经济中都有相应的部分。下面我们依次考虑每一种因素。</p>
+<p>人均物质资本如果工人用工具进行工作，生产率就更高。用于生物质资本．产物品与服务的设备和建筑物存量称为物质资本（physi capital)，或简称为资本。例如，当木工制造家具时，他们用的锯、车床和电钻都是资本。</p>
+<p>务的设备和建筑物工具越多，木工越能迅速而精确地生产更多的产品：只有基本手工工具的存量。木工每周生产的家具少于使用更精密、更专业化设备的木工。</p>
+<p>你可以回想一下，用于生产物品与服务的投入——劳动、资本，等等——称为生产要素。资本的重要特征是，它是一种生产出来的生产要素。也就是说，资本是生产过程的投入，也是过去生产过程的产出。木工用一部车床制造桌子腿，而车床本身是制造车床的企业的产出，车床制造者又用其他设备来制造它的产品。因此，资本是用于生产各种物品与服务，包括更多资本的生产要素。</p>
+<p>人力资本，人均人力资本生产率的第二个决定要素是人力资本。人力资本工人通过教育、培（human capital)是经济学家用来指工人通过教育、培训和经验而获得的知训和经验而获得的识与技能的一个术语。人力资本包括在早期儿童教育、小学、中学、大学知识与技能。</p>
+<p>第25章<span id="page-b072" class="econ-anchor" aria-hidden="true"></span>
+和成人劳动力在职培训中所积累的技能</p>
+<details class="recall">
+  <summary>页边注 · PDF 71</summary>
+  <div><p>图片来源:@PeterM艹50用于生产物品与服</p>
+</div>
+</details>
+
+<p>虽然教育、培训和经验没有车床、推土机和建筑物那样具体，但是人力资本在许多方面与物质资本类似。和物质资本一样，人力资本提高了一国生产物品与服务的能力，人力资本也是一种生产出来的生产要素。生产人力资本要求教师、图书馆和学生时间等形式的投入。实际上，可以把学生看作“工人”，他们的重要工作就是生产将用于未来生产的人力资本生产率的第三个决定因素是自然资源（natural艹人均自然资源</p>
+<p>）。自然资源是自然界提供的生产投入，如土地、河流和矿藏。自sources</p>
+<p>于生产物品与服务</p>
+<p>然资源有两种形式：可再生的与不可再生的。森林是可再生资源的一个的投入，如土地、河</p>
+<p>例子。当伐倒一棵树后，可以在这个地方播下种子，以便未来再长成树石油是不可再生资源的一个例子。由于石油是自然界在几百万年中形成的，其供给极其有限。一旦石油供给枯竭，要再创造出来就是不可能的自然资源的差别引起了世界各国生活水平的一些差别。美国历史上的成功部分是由于有大量适于农耕的土地供给。现在中东的某些国家，例如科威特和沙特阿拉伯，它们之所以富有，只是因为它们正好位于世界上最大的储油区。</p>
+<p>虽然自然资源很重要，但是它们并不是一个经济在生产物品与服务方面具有高生产率的必要条件。例如，日本尽管自然资源不多，但它仍是世界上最富裕的国家之一。国际贸易使日本的成功成为可能。日本进口大量它所需要的自然资源，如石油，再向自然资源丰富的经济出口其制成品。</p>
+<p>技术知识生产率的第四个决定因素是技术知识（53/社会对生产物品与</p>
+<p>knowledge）——对生产物品与服务的最好方法的了解。一百年前，大多数美国人在农场上干活，这是因为农业技术要求大量的劳动投入才能养活所有的人。现在，由于农业技术进步，少数人就可以生产足以养活整个国家的食物。这种技术变革使劳动可以用于生产其他物品与服务技术知识有多种形式。一种技术是公共知识——在某个人使用这种技术后，每个人就都了解了这种技术。例如，一旦亨利．福特成功地引进装配线生产，其他汽车制造商就很快模仿了这种技术。另一种技术是由私人拥有的——只有发明它的公司知道。例如，只有可口可乐公司知道生产这种著名软饮料的秘方。还有一种技术在短期内是由私人拥有的当一家制药公司发明了一种新药时，专利制度给予该公司暂时排他性地生产这种药物的权利。然而，当专利期满时，就允许其他公司生产这种药品。所有这些技术知识形式对经济中物品与服务的生产都是重要的。</p>
+<p>区分技术知识和人力资本是有必要的。虽然它们密切相关，但也有重大差别。技术知识是指社会对世界如何运行的理解，人力资本是指把这种理解传递给劳动力的资源消耗。用一个相关的比喻来说，知识是社会教科书的质量，而人力资本是人们用于阅读这本教科书的时间量。工人的生产率既取决于人们可以得到的教科书的质量，又取决于他们用来阅读教科书的时间量。</p>
+<details class="recall">
+  <summary>页边注 · PDF 72</summary>
+  <div><p>自然资源：由自然界提供的用流和矿藏。</p>
+<p>技术知识：服务的最好方法的了解。</p>
+</div>
+</details>
+
+<span id="page-b073" class="econ-anchor" aria-hidden="true"></span>
+
+<p>参考资料</p>
+<p>生产函数</p>
+<p>经济学家经常用生产函数来描述生产中所用的投入量与生产的产出量之间的关系。例如，假设Y表示产量，L表示劳动量，K表示物质资本量表示人力资本量，N表示自然资源量，那么我们可以写出：</p>
+<p>式中，0）是一个表示这些投入如何结合起来以生产产出的函数。表示一个可得到的生产技术的变量。随着技术进步而上升，这样，一个经济就可以用既定的投入组合获得更多产量。</p>
+<p>许多生产函数具有一种称为规模收益不变的特性。如果生产函数为规模收益不变的，那么所有投入翻一番就会使产出也翻一番。在数学上，对于任何一个正数，可以把生产函数的规模收益不变写为</p>
+<p>xY=，4F（无L，无K，无H，无N）</p>
+<p>在这个式子中，所有投入翻一番用无=2来表示。右边表示投入翻一番，而左边表示产出翻一番。</p>
+<p>规模收益不变的生产函数有一种有趣且有用的含义。为了说明这种含义，设无=1/标则上式变为：</p>
+<p>Y/L=AF(1，K/L，/L，N/L）</p>
+<p>要注意的是，Y/L是每个工人的产量，它也是生产率的衡量指标。这个公式说明，生产率取决于人均物质资本（K/L）、人均人力资本（H/L）以及人均自然资源（N/。生产率还取决于用变量A代表的技术状况。因此，这个公式对我们刚刚讨论过的生产率的四个决定因素提供了一个数学上的概括。</p>
+<p>案例研究</p>
+<p>自然资源是增长的限制吗</p>
+<p>今天，世界人口大约是70亿，超过了一个世纪以前的4倍。同时，许多人享有的生活水平大大高于他们的曾祖辈。关于人口和生活水平的增长能否持续到未来，始终存在争论。</p>
+<p>许多评论家认为，自然资源最终是世界经济能够增长多少的一个限制。乍一看，这种观点似乎很难忽视。如果世界只有固定的不可再生性自然资源的供给，那么人口、生产和生活水平如何能保持长期的持续增长呢0石油和矿藏的供给最终不会耗尽吗？当这些资源的短缺开始出现时，不仅会使经济增长停止，也许还会迨使生活水平下降吧？</p>
+<p>尽管这些观点言之有理，但大多数经济学家并不像想象的那样关注这种增长的限制。他们认为，技术进步会提供避免这些限制的方法。如果我们拿今天的经济与过去比较，我们就会发现各种使用自然资源的方法已经</p>
+<p>第25章<span id="page-b074" class="econ-anchor" aria-hidden="true"></span>
+得到了改进。现代汽车耗油更少。新住房有更好的隔热设备，所需要的用于调节室温的能源也少了。更有效的采油装置使得采油过程中浪费的石油较少。资源回收使一些不可再生性资源被重复利用。可替代燃料的开发，例如用乙醇代替汽油，使我们能用可冉生性资源来代替不可再生性资源。</p>
+<p>70年前，一些环保人士担心锡和铜的过度使用。在那时，锡和铜是关键商品锡用于制造食物容器，而铜用于制造电话线。一些人建议对锡和铜实行强制回收利用和配给，以便子孙后代也能得到锡和铜的供给。但是，今天塑料已取代锡成为制造许多食物容器的材料，而电话通信通常可以利用以沙子为原料生产的光导纤维来传输。技术进步使一些曾经至关重要的自然资源变得不那么必要了。</p>
+<p>然而，所有这些努力足以保证经济持续增长吗？回答这个问题的一种方法是考察自然资源的价格。在一个市场经济中，稀缺性反映在市场价格上。如果世界陷入了自然资源短缺，那么这些资源的价格就会一直上升。但实际情况往往与此相反。自然资源的价格表现出相当大的短期波动，但在长期里，大多数自然资源的价格（根据整体通货膨胀调整过的）是稳定的或下降的。看来我们保存这些资源的能力的增长比它们的供给减少的速度要快。市场价格使我们没有理由相信，自然资源是经济增长的限制。</p>
+<p>即问即答</p>
+<p>列出并说明一国生产率的四个决定因素。</p>
+<h2 id="253-经济增长和公共决策">25.3 经济增长和公共决策<a class="td-heading-self-link" href="#253-%e7%bb%8f%e6%b5%8e%e5%a2%9e%e9%95%bf%e5%92%8c%e5%85%ac%e5%85%b1%e5%86%b3%e7%ad%96" aria-label="链接到此标题"></a>
+</h2>
+<p>到现在为止，我们已经确定了社会的生活水平取决于它生产物品与服务的能力，以及其生产率取决于物质资本、人力资本、自然资源和技术知识。现在我们转向全世界各国决策者面临的问题：哪些政府政策可以提高生产率和生活水平？</p>
+<h3 id="2531-储蓄和投资">25.3.1 储蓄和投资<a class="td-heading-self-link" href="#2531-%e5%82%a8%e8%93%84%e5%92%8c%e6%8a%95%e8%b5%84" aria-label="链接到此标题"></a>
+</h3>
+<p>由于资本是生产出来的生产要素，因此，一个社会可以改变它所拥有的资本量。如果经济今天生产了大量新资本品，那么明天它就拥有大量资本存量，并能生产更多的物品与服务。因此，提高未来生产率的一种方法是把更多的现期资源投资于资本的生产。</p>
+<p>第1章提出的经济学十大原理之一是人们面临权衡取舍。当考虑资本积累时，这个原理尤其重要。由于资源是稀缺的，把更多资源用于生产资本就要求把较少资源用于生产现期消费的物品与服务。这就是说，社会如果更多地投资于资本，它就必然少消费并把更多的现期收入储蓄<span id="page-b075" class="econ-anchor" aria-hidden="true"></span>
+起来。由资本积累所引起的增长并不是免费午餐：它要求社会牺牲现期物品与服务的消费，以便未来享有更多消费。</p>
+<p>下一章要更详细地考察经济的金融市场如何协调储蓄与投资，还要考察政府政策如何影响所进行的储蓄与投资量。现在重要的是注意，鼓励储蓄和投资是政府促进增长的一种方法，并且在长期中也是提高一个经济生活水平的一种方法。</p>
+<h3 id="2532-收益递减和追赶效应">25.3.2 收益递减和追赶效应<a class="td-heading-self-link" href="#2532-%e6%94%b6%e7%9b%8a%e9%80%92%e5%87%8f%e5%92%8c%e8%bf%bd%e8%b5%b6%e6%95%88%e5%ba%94" aria-label="链接到此标题"></a>
+</h3>
+<p>假设一个政府，推行一种提高国民储蓄率的政策．——提高用于储蓄而不是消费的GDP百分比。这会出现什么结果呢？随着一国储蓄的增加，用于生产消费品的资源少了，而更多的资源用于生产资本品。结果，资本存量增加了，这就引起生产率的提高和GDP更快的增长。但是，这种高增长率能持续多长时间呢？假设储蓄率处于新的高水平之上，GDP增长率会一直高下去，还是只能持续一段时间呢？</p>
+<p>对于生产过程的传统观点是，资本要受到收益递减（diminishing re-turns）的制约：随着资本存量的增加，由增加的一单位资本生产的额外产量减少。换句话说，当工人已经用大量资本存量生产物品与服务时，再给他们增加一单位资本所提高的生产率是微小的。图25一1说明了这一点，该图表明，在所有其他决定产量的因素不变的情况下，人均资本量如何决</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch25/b075-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 75 页">
+    <img src="/design-notes/economics/ch25/b075-0.svg" width="1214" height="836" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 75 页">
+  </a>
+  <figcaption>图表 · PDF 第 75 页</figcaption>
+</figure>
+
+<p>第25章<span id="page-b076" class="econ-anchor" aria-hidden="true"></span>
+由于收益递减，储蓄率的增加所引起的高增长只是暂时的。随着高储蓄率使积累的资本更多，从增加的资本中得到的收益一直在减少，因此增长放慢。在长期中，高储蓄率引起高水平的生产率和收入，但在这些变量中并没有高增长。然而，达到这种长期可能需要相当一段时间。根据对经济增长国际数据的研究，提高储蓄率可以在几十年内引起相当高的增长。</p>
+<details class="recall">
+  <summary>页边注 · PDF 75</summary>
+  <div><p>收益递减．随着投入量的增加，每一单位额外投^得到的收益减少的特性。</p>
+<p>该图说明了人均资本量如何影响人均产量。其他决定产量的因素，包括人力资本、自然资源和技术，都是不变的。随着资本量的增加，曲线越来越平坦是因为资本的收益递减</p>
+</div>
+</details>
+
+<p>资本的收益递减还有一层重要的含义：在其他条件相同的情况下，如果一国开始时较穷，它就更易实现迅速增长。这种初始状况对随后增长的影响有时称为追赶效应（catch．up effect）。在贫穷国家中，工人甚至缺乏最原始的工具，因此生产率极低。少量的资本投资会大大提高这些工人的生产率。与此相反，富国的工人用大量资本工作，这部分解释了他们的高生产率。但由于人均资本量已经如此之高，所以增加的资本投资对生产率只有较小的影响。对经济增长国际数据的研究证明了这种追赶效应：当控制住其他变量，例如用于投资的GDP百分比时，穷国往往增长得比富国快</p>
+<p>这种追赶效应有助于解释某些令人费解的事实。这里有一个例子：从1960年到1990年，美国和韩国用于投资的GDP份额相似，但在这一期间，美国只有2％左右的适度增长，而韩国却以超过6％的惊人速度增长。对这种差别的解释就是追赶效应。在1960年，韩国人均GDP不到美国的1/10，这部分是由于以前的投资极低。在初始资本存量较少时，韩国资本积累的收益就大得多，这使韩国后来有较高的增长率。</p>
+<p>这种追赶效应也表现在生活的其他方面。当一个学校在年末向“进步最大的&quot;学生颁奖时，这种学生往往是年初成绩较差的学生。那些年初不学习的学生发现，他们的进步比那些总是刻苦学习的学生容易。要注意的是，在起点既定的情况下，“进步最大&quot;是好的，但成为“最好的学生”更好。同样，最近几十年间韩国的经济增长一直比美国快得多，但人均GDP仍然是美国更高。</p>
+<h3 id="2533-来自国外的投资">25.3.3 来自国外的投资<a class="td-heading-self-link" href="#2533-%e6%9d%a5%e8%87%aa%e5%9b%bd%e5%a4%96%e7%9a%84%e6%8a%95%e8%b5%84" aria-label="链接到此标题"></a>
+</h3>
+<p>到现在为止，我们讨论了目的在于提高一国储蓄率的政策如何增加投资，进而提高长期的经济增长率。但国内居民的储蓄并不是一国投资于新资本的唯一方法。另一种方法是外国人的投资。</p>
+<p>来自国外的投资采取了几种形式。福特汽车公司可以在墨西哥建一个汽车厂。由外国实体拥有并经营的资本投资称为国外直接投资。另一种方式是，一个美国人可以购买墨西哥公司的股票（也就是说，购买该公司的所有权份额）；墨西哥公司可以用卖股票的收入来建立一个新工厂。用外国货币筹资，但由国内居民经营的投资称为国外有价证券投资。在这两种情况下，美国人提供了墨西哥资本存量增加所必需的资源。这就<span id="page-b077" class="econ-anchor" aria-hidden="true"></span>
+是说，用美国人的储蓄为墨西哥人的投资筹资</p>
+<details class="recall">
+  <summary>页边注 · PDF 76</summary>
+  <div><p>53#</p>
+<p>追赶效应：开始时贫穷的国家倾向于比开始时富裕的国家增长史快的特征。</p>
+</div>
+</details>
+
+<p>当外国人在一个国家投资时，他们这样做是因为他们期望获得投资收益。福特公司的汽车厂增加了墨西哥的资本存量，因此提高了墨西哥的生产率，增加了墨西哥的GDP。但福特公司也以利润的形式把一些额外收入带回美国。同样，当一个美国投资者购买墨西哥股票时，投资者也有权得到墨西哥公司赚到的一部分利润</p>
+<p>因此，来自国外的投资对经济繁荣的所有衡量指标的影响并不相同我们还记得，国内生产总值（GDP）是本国公民和非本国公民在国内赚到的收入，而国民生产总值（GNP）是一国公民在国内外赚到的收入。当福特公司在墨西哥开办它的汽车厂时，工厂产生的一些收入属于并不生活在墨西哥的人。因此，在墨西哥的国外投资所增加的墨西哥人的收入（用GNP衡量）小于在墨西哥增加的生产（用GDP衡量）。</p>
+<p>此外，利用来自国外的投资是一国增长的一种方法。即使来自这种投资的一部分收益流回外国所有者手中，这种投资也增加了一国的资本存量，导致该国更高的生产率和更高的工资。而且，来自国外的投资也是穷国学习富国开发并运用先进技术的一种方式。由于这些原因，许多在欠发达国家当顾问的经济学家都提倡鼓励来自外国投资的政策。这往往意味着取消政府对外国人拥有国内资本的限制</p>
+<p>鼓励资本流人穷国的一个组织是世界银行。这个国际组织从美国这样的先进国家得到资金，并用这些资金向欠发达国家发放贷款，以便这些国家能投资于道路、排水系统、学校和其他类型的资本。它也向这些国家就关于如何最有效地运用这些资金提供咨询。世界银行与其姐妹组织国际货币基金组织都是在第二次世界大战后建立起来的。战争给我们的个教训是，经济不景气往往引起政治动乱、国际局势紧张以及军事冲突。因此，每个国家都应关心和促进世界各国的经济繁荣。世界银行和国际货币基金组织成立的目的就在于此</p>
+<h3 id="2534-教育">25.3.4 教育<a class="td-heading-self-link" href="#2534-%e6%95%99%e8%82%b2" aria-label="链接到此标题"></a>
+</h3>
+<p>教育——人力资本投资．——对一个国家的长期经济繁荣至少和物质资本投资同样重要。在美国，从历史上看，每一年学校教育使人的工资增加平均10％左右。在人力资本特别稀缺的欠发达国家，受过教育的工人与未受过教育的工人之间的工资差距甚至更大。因此，政府政策能够提高生活水平的一种方法是提供良好的学校，并鼓励人们利用这些学校人力资本投资和物质资本投资一样也有机会成本。当学生上学时，他们放弃了本可以作为劳动力赚到的收入。在欠发达国家，尽管学校教育的收益非常高，但儿童往往小小年纪就退学了，这只是因为需要他们的劳动来帮助养家糊口。</p>
+<p>一些经济学家认为，人力资本对经济增长特别重要，因为人力资本带</p>
+<p>第25章<span id="page-b078" class="econ-anchor" aria-hidden="true"></span>
+来正外部性。外部性是一个人的行为对旁观者福利的影响。例如，一个受过教育的人会产生一些有关如何最好地生产物品与服务的新思想。如果这些新思想进入社会的知识宝库，从而每一个人都可以利用，那么这些思想就是教育的外部收益。在这种情况下，学校教育的社会收益就远远大于个人收益。这种观点证明了我们看到的以公共教育为形式的大量人力资本投资补贴的正确性。</p>
+<p>一些穷国面临的一个问题是人才外流——许多受过最高教育的工人移民到富国，他们在这些国家可以享有更高的生活水平。如果人力资本有正外部性，那么这种人才外流就使那些留下来的人比未发生人才外流时更穷。这个问题使决策者进退两难。一方面，美国和其他富国有最好的高等教育制度，而且穷国把它们最好的学生派到国外获得更高学位看来是正常的。另一方面，这些在国外生活过一段时间的学生可能选择不回国，这种人才外流将进一步减少穷国的人力资本存量。</p>
+<h3 id="2535-健康与营养">25.3.5 健康与营养<a class="td-heading-self-link" href="#2535-%e5%81%a5%e5%ba%b7%e4%b8%8e%e8%90%a5%e5%85%bb" aria-label="链接到此标题"></a>
+</h3>
+<p>虽然人力资本这个术语通常指教育，但它也可以用来描述另一种类型的对人的投资：使人口更健康的支出。在其他条件相同时，更健康的工人生产率更高。对人口的健康进行适当投资是一国提高生产率和生活水平的一种方法。</p>
+<p>根据近年来经济史学家罗伯特·福格尔（Robert Fogel）的研究，长期经济增长的一个重要因素是通过更好的营养改善健康状况。他估算出，1780年在英国，约有五分之一的人缺乏营养，以至于他们不能从事体力劳动。在那些能工作的人中，摄人的热量不足大大减少了他们可以付出的工作努力。随着营养改善，工人的生产率也提高了。</p>
+<p>福格尔部分通过观察人口的身高来研究这些历史趋势。个子矮可能是营养不良的标志，特别是在胎儿时期和儿童时期。福格尔发现，随着一国经济的发展，人们吃得更多了，而且人的个子也高了。从1775年到1975年，英国人均的热量摄人增加了26％，男性的平均身高也增加了3.6英寸。同样，在1962一1995年韩国迅猛的经济增长期间，热量的消费增加了44％，男性的平均身高则增加了2英寸。当然，人的身高是由遗传因素和环境共同决定的，但由于人的基因结构变化很慢，所以平均身高的增加最大可能是由于环境引起的、．——营养是最显而易见的解释。</p>
+<p>而且，研究发现，身高是生产率的一个衡量指标。研究者观察某一个时点上大量的工人数据时，发现高个子的工人往往赚钱更多。由于工资反映了工人的生产率，这一发现表明，高个子工人生产率更高。身高对工资的影响在穷国特别显著，在这些国家营养不良是一个较大的风险福格尔在1993年因其对经济史的研究获得了诺贝尔经济学奖，其研究不仅包括他对营养的研究，而且还包括他对美国奴隶制和铁路在美国<span id="page-b079" class="econ-anchor" aria-hidden="true"></span>
+经济发展中的作用的研究。在他被授予诺贝尔奖时所做的演讲中，他概括了健康和经济增长之间关系的证据。他的结论是：“总体营养的改善对英国1790一1980年间人均收入增长的贡献约为30％。</p>
+<details class="recall">
+  <summary>页边注 · PDF 78</summary>
+  <div><p>537</p>
+</div>
+</details>
+
+<p>今天，营养不良现象在英国和美国这些发达国家已经很少见了（肥胖是更普遍的问题）。但对发展中国家的人们而言，健康状况差和营养不足仍然是提高生产率和改善生活水平的障碍。联合国估计，在撒哈拉以南的非洲几乎有三分之一的人口处于营养不良的状太健康和财富之间的因果关系也是双向的。穷国的贫穷，部分是因为人们不健康，而人们不健康部分又是因为他们穷，负担不起必要的医疗和营养费用。这是一个恶性循环。但是，这个事实也揭示了良性循环的可能性：引起更快经济增长的政策自然会改善人们的健康状况，而这又会进一步促进经济增长。</p>
+<p>新闻摘录</p>
+<p>食品援助计划有益还是有害</p>
+<p>经济政策经常适得其反。下文就是一个例子。</p>
+<p>对发展中国家的食品援助计划可能加剧武装冲突Justin Lahart国家陷于纷争，人民处于饥饿状态。</p>
+<p>我们很自然的反应是送去食物，但事实上这样做可能有问题。几十年以来，救援人员、记者和其他一些人都提供了事实说明食品援助经常被当地武装滥用于自己的给养以及武器购买。护送食品的卡车和其他设备经常被劫持。</p>
+<p>这些报告最终都被视为奇闻轶事，或者仅仅是极端、少数的案例。更何况“鸡生蛋，蛋生鸡&quot;的问题总是存在的，比如说，是食品援助加剧了冲突纷争，还是酝酿中的争斗带来了食品援助。</p>
+<p>但是，哈佛大学的Nathan Nunn和耶鲁大学的Nancy Qian发明了一个新方法，回避了鸡与蛋的问题，更直接地估量出到底发生了什么。他们的结论发人深省。</p>
+<p>这两位经济学家发现，美国食品援助计划的流向与小麦关系很大。在丰收年份里，美国政府囤积小麦，作为价格支持项目的一部分。而在次年，多余的小麦就被作为食品援助运送到发展中国家。这就使经济学家们能够梳理出1972一2006年间食品流向134个发展中国家产生的影响。</p>
+<p>他们发现，食品援助计划增加了受援国发生武装冲突的概率和持续时间。而且在拥有道路更少——食品护送车队更难绕开麻烦——的国家，以及有严重的民族分裂问题的国家，这种问题就更为突出。</p>
+<p>经济学家们认为，由于食品体积庞大，可能需要通过政府无法控制的地区运输，因此，特别容易成为武装力量袭击的目标。因此，他们说道</p>
+<p>&lsquo;、0</p>
+<p>第25章<span id="page-b080" class="econ-anchor" aria-hidden="true"></span>
+“我们的研究成果不应该被推之于国外援助总体影响之用。&rdquo;</p>
+<p>资料来源：Wa/I&amp;“以知rn，ReaI Time Economics blog，January30，</p>
+<p>2012．</p>
+<h3 id="2536-产权和政治稳定">25.3.6 产权和政治稳定<a class="td-heading-self-link" href="#2536-%e4%ba%a7%e6%9d%83%e5%92%8c%e6%94%bf%e6%b2%bb%e7%a8%b3%e5%ae%9a" aria-label="链接到此标题"></a>
+</h3>
+<p>决策者可以促进经济增长的另一种方法是保护产权和促进政治稳定。这个问题正是市场经济如何运行的核心问题。</p>
+<p>市场经济中的生产产生于千百万个个人与企业的相互交易。例如，当你买一辆汽车时，你就购买了汽车中间商、汽车制造商、钢铁公司、铁矿公司等的产出。生产分别在许多企业进行，就使经济的生产要素可以得到尽可能有效的利用。为了达到这个结果，经济必须协调这些企业之间以及企业和消费者之间的交易。市场经济通过市场价格实现这种协调这就是说，市场价格是市场这个看不见的手用来使组成经济的成千上万个市场实现供求平衡的工具。</p>
+<p>价格制度发生作用的一个重要前提是经济中广泛尊重产权。产权指人们对自己拥有的资源行使权力的能力。如果一家铁矿公司预计铁矿会被偷走，它就不会努力开采铁矿。只有公司相信它将从铁矿的随后销售中获得收益，它才会开采铁矿。由于这个原因，法院在市场经济中所起的一个重要作用是强制保护产权。在整个刑事审判制度中，法院禁止偷窃。此外，在整个民事审判制度中，法庭保证买者和卖者履行他们的合同</p>
+<p>发达国家的人们往往把产权视为理所当然的，而那些生活在欠发达国家的人们也明白缺乏产权会是一个严重问题。在许多国家中，司法制度不能很好地运行。合同很难得到实施，而且欺诈往往没有受到应有的惩罚。在较为极端的情况下，政府不仅不能保护产权，而且实际上还侵犯产权。在一些国家中，企业为了进行经营，需要贿赂有权的政府官员。这种腐败阻碍了市场的协调能力，它还抑制了国内储蓄和来自国外的投资</p>
+<p>对产权的一个威胁是政治的不稳定性。当革命和政变很普遍时，产权在未来能否得到尊重就很值得怀疑。如果一个发生革命性巨变的政府没收一些企业的资本，国内居民就很少有储蓄、投资和开办新企业的激励了。同时，外国人也很少有在该国投资的激励了。革命性巨变的威胁甚至会降低一国的生活水平。</p>
+<p>因此，经济繁荣部分取决于政治繁荣。一个拥有有效的法院体系、忠诚的政府官员和稳定的政治局势的国家享有的生活水平将高于一个缺乏法院体系、官员腐败和经常发生革命和政变的国家。</p>
+<span id="page-b081" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2537-自由贸易">25.3.7 自由贸易<a class="td-heading-self-link" href="#2537-%e8%87%aa%e7%94%b1%e8%b4%b8%e6%98%93" aria-label="链接到此标题"></a>
+</h3>
+<p>世界上最穷的一些国家企图通过实施内向型政策来实现更快的经济增长。这些政策的目的在于通过避免与世界其他国家的相互交易来提高国内的生产率和生活水平。一些声称需要保护以避开外国竞争来生存和成长的国内企业，通常支持这种幼稚产业论。这种幼稚产业保护论与对外国人的普遍不信任结合在一起，有时会使欠发达国家的决策者实行关税和其他贸易限制。</p>
+<p>今天大多数经济学家相信，穷国实行与世界经济融为一体的外向型政策会使其状况变好。物品与服务的国际贸易能改善一国公民的经济福利。在某些方面，贸易是一种技术。当一个国家出口小麦并进口纺织品时，该国就如同发明了一种把小麦变为纺织品的技术一样而获益。因此，取消贸易限制的国家，将经历重大技术进步之后出现的同种经济增长。</p>
+<p>当考虑到许多欠发达国家规模不大时，内向型发展的不利影响就显而易见了。例如，阿根廷的GDP总量与得克萨斯州的休斯敦的相近。设想一下，如果休斯敦市议会禁止本市居民与住在该市范围外的人进行贸易，会出现什么情况。当不能利用贸易的好处时，休斯敦就要生产它消费的所有物品。它还要生产它所需的所有资本品，而不是进口其他城市最先进的设备。休斯敦的生活水平马上就会下降，而且问题会一直恶化下去。这正是阿根廷在20世纪大部分时间里实行内向型政策所出现的情况。与此相反，实行外向型政策的国家和地区，例如韩国、新加坡和中国台湾，都有很高的经济增长率</p>
+<p>一国与其他国家的贸易量不仅取决于政府政策，还取决于地理环境。有天然海港的国家发现它们进行贸易要比没有这种资源的国家容易。世界上许多重要城市，例如纽约、旧金山和香港，都位于海边并不是偶然的同样，由于内陆国家进行国际贸易更为困难，所以它们的收入水平往往低于容易接近世界航道的国家。例如，超过80％的居民住在离海岸线100公里以内的国家，其人均GDP是不到20％的居民住在海岸线附近的国家的4倍。靠近大海的关键重要性有助于解释为什么由许多内陆国家构成的非洲大陆如此贫穷。</p>
+<h3 id="2538-研究与开发">25.3.8 研究与开发<a class="td-heading-self-link" href="#2538-%e7%a0%94%e7%a9%b6%e4%b8%8e%e5%bc%80%e5%8f%91" aria-label="链接到此标题"></a>
+</h3>
+<p>今天的生活水平高于一个世纪前的主要原因是技术知识的进步。电话、晶体管、电脑和内燃机是提高生产物品与服务能力的成千上万个创新中的一些</p>
+<p>虽然大多数技术进步来自企业和个人发明家所进行的私人研究，但</p>
+<p>第25章<span id="page-b082" class="econ-anchor" aria-hidden="true"></span>
+这之中也有政府对促进这些努力的关心。在很大程度上，知识是公共物品：这就是说，一旦某个人发现了一个思想，这个思想就进入社会的知识宝库，而且其他人可以免费使用。正如政府在提供国防这类公共物品上起作用一样，它在鼓励新技术的研究和开发中也应该起作用</p>
+<details class="recall">
+  <summary>页边注 · PDF 81</summary>
+  <div><p>5#0</p>
+</div>
+</details>
+
+<p>美国政府长期以来在创造和传播技术知识方面起着作用。一个世纪前，政府就资助耕作方法研究，建议农民如何最好地利用他们的土地。近年来，美国政府一直通过空军和国家航空航天局支持空间研究，因此，美国成为火箭和航天飞机的主要制造者。政府继续用来自国家科学基金和国家医疗研究所的研究资金鼓励知识进步，并用减税鼓励企业从事研究与开发。</p>
+<p>政府政策鼓励研究的另一种方式是通过专利制度。当一个人或一个企业发明了一种新产品，例如一种新药品时，发明者可以申请专利。如果认定该产品的确是原创性的，政府就授予专利，从而给予发明者在规定年限内排他性地生产该产品的权利。在本质上，专利给予发明者对其发明的产权，这就把他的新思想从公共物品变成私人物品。通过允许发明者从其发明中获得利润——尽管只是暂时的——专利制度就增加了对个人和企业从事研究的激励</p>
+<h3 id="2539-人口增长">25.3.9 人口增长<a class="td-heading-self-link" href="#2539-%e4%ba%ba%e5%8f%a3%e5%a2%9e%e9%95%bf" aria-label="链接到此标题"></a>
+</h3>
+<p>经济学家和其他社会科学家已经就人口是如何影响社会的问题争论了很久。最直接的影响是劳动力规模：人口多意味着生产物品和服务的工人多。中国人口众多是中国在世界经济中起着如此重要作用的原因之一但是，同时人口多也意味着消费这些物品与服务的人多。因此，尽管人口众多意味着物品与服务的总产出更多，但是它不一定意味着普通公民的生活水平高。的确，在各种经济发展层次上都可以发现大国与小国。</p>
+<p>在这些明显的人口规模影响之外，人口增长与其他生产要素以更为微妙且引起更多争论的方式相互作用</p>
+<p>导致自然资源紧张英国牧师和早期经济思想家托马斯，罗伯特，马尔萨斯（Thornas Robert Malthus，1766一1834）以其名为《论人口对未来社会进步影响的原理》*的著作而闻名于世。在这本书中，马尔萨斯提出了可能是历史上最耸人听闻的预言。马尔萨斯认为，不断增长的人口将始终制约着社会养活自己的能力，结果人类注定要永远生活在贫困之中马尔萨斯的逻辑是非常简单的。他从指出“食物是人类生存所必需图片来源：ARPlJTop</p>
+<p>的&quot;以及“两性间的性欲是必然的，且将几乎保持现状&quot;开始，得出的结论是“人口的力量永远大于地球上生产维持人类生存的必需品的力量&quot;。根据马尔萨斯的观点，对人口增长的唯一限制是“灾难和罪恶”。他认为，教</p>
+<p>简称《人凵论》。——译者注<span id="page-b083" class="econ-anchor" aria-hidden="true"></span>
+会或政府减缓贫困的努力都是反生产的，因为这些努力仅仅是让穷人多生孩子，这对社会生产能力造成了更大的限制</p>
+<details class="recall">
+  <summary>页边注 · PDF 82</summary>
+  <div><p>托马斯，罗伯特，马尔萨斯5丿hanb/lhe1“geW《，</p>
+</div>
+</details>
+
+<p>马尔萨斯也许正确地描述了他生活的时代，但幸运的是，他的可怕预言并没有变为现实。尽管过去200年间世界人口增长了6倍左右，但全世界的平均生活水平也大大提升了。由于经济增长，长期的饥饿和营养不良现在远没有马尔萨斯时代那么普遍。饥荒虽不时出现，但通常都是收入分配不平等或政治不稳定的结果，而不是食物生产不足的结果。</p>
+<p>马尔萨斯错在哪里呢？正如我们在本章前面的案例研究中所讨论的，人类创造力的增长抵消了人口增加所产生的影响。马尔萨斯从未想到过的农药、化肥、机械化农业设备、新作物品种以及其他技术进步使每个农民可以养活越来越多的人。尽管要养活的人变多了，但由于每个农民的生产率更高了，需要的农民反而越来越少了。</p>
+<p>新闻摘录</p>
+<p>一个经济学家的回答</p>
+<p>为什么一些国家兴旺发达，而另一些国家远非如此，本文对这个深奥的问題提供了一个分析视角。</p>
+<p>使一国富裕的是什么</p>
+<p>l)aron Acemoglu</p>
+<p>我们是富国，有财产，发达。但世界上的其他大多数国家．——在非洲、南亚和南美，如索马里、玻利维亚和孟加拉国——并非如此。情况总是这样，全球分为富裕与贫穷、健康与疾病流行、食物充足与饥荒，各国的不平等是空前的。平均每个美国公民的财富是危地马拉的十倍，朝鲜的Daron Acemoglu二十多倍，马里、埃塞俄比亚、刚果或塞拉利昂的四十多倍。</p>
+<p>图片来源：由本人提供。</p>
+<p>几个世纪以来，社会科学家无法成功地解决这个问题，这是为什么？但其实，他们应该提的问题是，如何才能解决？因为不平等并不是先天的。国家并不像孩子一样——并不出生于富裕之家或贫穷之家。它们的政府决定了他们的种种状况。</p>
+<p>你可以研究法国政治哲学家孟德斯鸠的不平等理论，他在18世纪中期给出了一种极为简单的解释热带地区的人天生就懒。其后陆陆续续还有各种各样的解样是不是马克斯·韦伯的新教伦理之工作道德是经济成功真正的驱动力。或者也许富国过去都是英国的殖民地？或者也许就是追踪哪个国家的主要人口有欧洲血统那么简单7所有这些理论的问题在于，当它们表面上适用于某些特殊情况时，另一些情况则从根本上驳倒了这些理论。</p>
+<p>今天提出的理论也同样如此。哥伦比亚大学地球研究所主任、经济学家Jeffrey Sachs把相对成功的国家归因于地理和气候。他认为，在世界上最穷的地区，贫瘠而炎热的土壤使农业遇到挑战，而且炎热的天气容易</p>
+<p>第25章<span id="page-b084" class="econ-anchor" aria-hidden="true"></span>
+引起疾病，特别是疟疾。也许如果我们能解决这些问题，教导这些国家的人民掌握更好的农业技术，消灭疟疾，或者至少可以给他们配备青霉素，以便战胜这些致命的疾病，这样就可以消除贫穷。更好的方法也许是让这些人民移民，放弃他们荒凉的土地。</p>
+<p>著名的生态学家和畅销书作者Jared l)iamond提出了一种不同的理论．世界不平等的起源是动植物物种的历史禀赋以及技术进步。按Dia-mond的说法，最早学会耕种作物的文化也是最早学会使用犁的文化，从而就最早采用其他技术，这就是每一个成功经济的发动机。那么也许解决世界的不平等问题取决于技术——用互联网和手机把发展中国家联系在一起。</p>
+<p>尽管sachs和l)iarnond对贫穷的某些内容提出了不错的观点，但是他们与孟德斯鸠和其他追随者有某些共同之处，即他们忽略了激励。人们需要投资和远景的激励；他们需要知道，如果他们努力工作，他们就可以赚到钱，并能实际上持有这些钱。而且，确保这种激励的关键是健全的制度——为实现目标和创新提供机会的法治、安全感以及政府体系。这正是决定从无到有的因素——不是地理、天气、技术、疾病或道德伦理。</p>
+<p>简单地说，解决了激励你就解决了贫穷。而如果你希望解决制度问题，就必须解决政府问题。</p>
+<p>我们如何知道制度对国家贫富如此重要呢？我们从被美国一墨西哥边界分成两半的城市Nogales开始。Nogales的两个部分在地理上没有差别。天气是相同的，风是相同的，土壤也一样。在地理和气候相同的条件下，流行病的类型相同，居民的道德、文化和语言背景也相同。按逻辑，这个城市两边在经济上应该是相同的。</p>
+<p>但它们大不相同。</p>
+<p>边界的一边在亚利桑那州Santa Cruz县，家庭中位收入为30000美元；离此几米之外，家庭中位收入为]0000美元。在一边，大多数青少年都在公立高中，而且大多数成年人拥有高中毕业学历；在另一边，只有少数居民能上高中，更不用说大学了。亚利桑那州65岁以上的老人享有良好的保健和医疗服务，更不用说有效的道路网、电力、电话服务，以及可靠的活水处理和公共卫生体系；边界那边这些一件也没有，道路是坏的，婴儿死亡率高，电力和电话服务昂贵且弊端丛生。</p>
+<p>关键的差别是边界北边的人享有法律和秩序，以及可靠的政府服务——他们可以不用担心生命、安全或财产权去从事日常活动和工作。</p>
+<p>在另一边，居民有引起犯罪、受贿和不安全的制度。</p>
+<p>Nogales也许是最明显的例子，但绝不是唯一的。以新加坡来说，曾经是一个贫瘠的热带岛屿，在英国殖民者建立起产权并鼓励贸易之后，变成亚洲最富的国家。再以中国来说，曾经有几十年的停滞与灾荒，在邓小平先生开始在农业中以及又在工业中明晰产权之后改变了。再看博茨瓦纳，它的经济经历了四十年的繁荣，而非洲其他国家却在衰退，这是由于博茨瓦纳强大的部落制度以及早期民选领导人富有远见的国家<span id="page-b085" class="econ-anchor" aria-hidden="true"></span>
+建设。</p>
+<p>现在看看经济和政治上的失败。可以从塞拉利昂开始，这是一个缺乏有效的制度而钻石极其丰富的国家，几十年来陷于内战和动乱之中，贪污至今仍未得到制止。或者再看看朝鲜，它在地理、道德、文化上与韩国相同，但要贫穷十多倍。再看看埃及，这是世界上伟大文明的发源地之一，自从及其以后欧洲人的殖民以来经济上一直停滞，战后的独立政府使情况更坏，这个政府限制所有经济活动和市场。实际上，这个理论是可以用来说明世界大多数国家的不平等模式的。</p>
+<p>如果我们知道了为什么一些国家贫穷，那么接下来的问题就是为了帮助它们，我们能做些什么。我们从外部改善制度的能力是有限的，正如近年来美国在阿富汗和伊拉克的经验所证明的。但是，我们并不是无所作为的，而是，在很多情况下，可以做许多事情。当时机来临时，甚至世界上最受压迨的人民也会起来反对专制。我们最近在伊朗看到了这种情况，而几年前在乌克兰的橙色革命期间也看到了这种情况。</p>
+<p>美国在鼓励这类运动中不应该起被动作用。在微观层次上，我们可以通过教育，并用现代的行动主义的工具来帮助外国公民，其中最值得注意的是互联网，也许需要提供加密技术和手机平台。这些可以打破专制政府设置的防火墙和检查制度。</p>
+<p>毫无疑问，全球不平衡已经存在了上千年而且在过去一百五十年间扩大到空前的水平，要消除这种不平衡并不容易。但是，我们承认失败的政府和制度在引起贫穷上的作用，我们就有为改变它而斗争的机会Daron Acemoglu是麻省理工学院（MIT）的经济学家</p>
+<p>资料来源，猕q re，November18，2009．</p>
+<p>稀释了资本存量</p>
+<p>马尔萨斯担心人口对自然资源使用的影响，而一些现代经济增长理论则强调人口对资本积累的影响。根据这些理论，高人口增长降低了每个工人的GDP，因为工人数量的迅速增长使资本存量被更稀薄地分摊。换句话说，当人口迅速增长时，每个工人配备的资本就减少了。每个工人分摊的资本量的减少引起生产率和人均GDP的降低就人力资本的情况而言，这个问题最明显。高人口增长的国家存在着大量学龄儿童，这就使教育体系负担更重。因此，毫不奇怪，在高人口增长的国家，教育成就往往较低</p>
+<p>世界各国人口的增长差别很大。在发达国家，例如美国和西欧一些国家，近几十年来每年人口增长1％左右，而且预期未来人口增长会更慢与此相反，在许多贫穷的非洲国家，人口每年增长3％左右。按这种比率，人口每23年就要翻一番。这种快速的人口增长使得向工人提供他们实现高生产率水平所需的工具和技能变得很困难</p>
+<p>虽然快速的人口增长并不是欠发达国家贫穷的主要原因，但一些分析家相信，降低人口增长率将有助于这些国家的人民提高他们的生活水平。在一些国家，用控制家庭生养孩子数量的法律就可以直接达到这个</p>
+<p>第25章<span id="page-b086" class="econ-anchor" aria-hidden="true"></span>
+目标；在另一些国家，降低人口增长的目标是通过提高对生育控制技术的了解来间接实现的</p>
+<p>国家可以影响人口增长的另一种方法是运用经济学十大原理之一人们会对激励做出反应。抚养孩子也像任何一种决策一样有机会成本。</p>
+<p>当机会成本增加时，人们就将选择较小的家庭。特别是，有机会获得良好教育和满意工作的妇女往往要的孩子少于那些在家庭外工作机会少的妇女。因此，促进平等对待妇女的政策是欠发达国家降低人口增长率的种方法，也许还能提高其生活水平。</p>
+<p>促进了技术进步虽然快速的人口增长会通过减少每个工人拥有的资本量而抑制经济繁荣，但它也有某些好处。一些经济学家提出，世界人口增长一直是技术进步和经济繁荣的发动机。机制很简单：如果有更多的人，那么就会有更多对技术进步做出贡献的科学家、发明家和工程师，每一个人都将因此而受益</p>
+<p>经济学家迈克尔·克瑞默（Michael Krem“）在一篇题为《人口增长与技术变革：公元前100万年到四90年》的文章中对这种假说提供了一些支持，这篇文章发表在1993年的《经济学季刊》上。克瑞默注意到，在漫长的人类历史中，世界经济增长率随着世界人口的增长而增长。例如，世界人口为10亿时0800年左右）世界经济的增长比人口只有1亿时（公元前500年左右）要迅速。这个事实与更多的人口引起更快的技术进步的假设一致。</p>
+<p>克瑞默的第二个证据来自对世界不同地区的比较。公元前1万年冰川纪结束时，极地冰雪融化形成的洪水冲破了大陆之间的连接地带，并把世界分为几千年中无法相互联系的几个地区。如果说当有更多的人做出发明时技术进步较为迅速，那么更大的地区就应该有更快的经济增长。</p>
+<p>根据克瑞默的说法，这正是发生过的事情。在巧00年（这一年哥伦布重建了联系）世界上最成功的地区组成了大部分欧亚非地区的“古老世界&quot;文化。上一个技术进步是美洲的阿兹特克和玛雅文明，再往上是澳大利亚的狩猎采集者，再之前是塔斯马尼亚的原始人，他们甚至不知道用火，大多数工具是石头和骨头</p>
+<p>最小的岛屿地区是Flinders岛，它是塔斯马尼亚和澳大利亚之间的一个小岛。由于人口最少，Flinders岛取得技术进步的机会最少，实际上它是在退步。在公元前3000年左右，Flinders岛上的人口完全消失了。克瑞默的结论是，人口多是技术进步的前提</p>
+<p>即问即答</p>
+<p>描述政府决策者可以努力提高社会生活水平的三种方式。这些政策有什么缺点吗？</p>
+<details class="recall">
+  <summary>页边注 · PDF 86</summary>
+  <div><p>5423</p>
+</div>
+</details>
+
+<span id="page-b087" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="254-结论长期增长的重要性">25.4 结论：长期增长的重要性<a class="td-heading-self-link" href="#254-%e7%bb%93%e8%ae%ba%e9%95%bf%e6%9c%9f%e5%a2%9e%e9%95%bf%e7%9a%84%e9%87%8d%e8%a6%81%e6%80%a7" aria-label="链接到此标题"></a>
+</h2>
+<p>在本章中，我们讨论了什么因素决定一国的生活水平，以及决策者如何通过促进经济增长的政策提高生活水平。本章的大部分内容概括在经济学十大原理之一中：一国的生活水平取决于它生产物品与服务的能力。想促进生活水平提高的决策者应该把目标定为，通过鼓励生产要素的迅速积累和保证这些要素尽可能得到有效运用来提高自己国家的生产能力。经济学家关于政府在促进经济增长中的作用的观点并不一致。但至少政府可以通过维护产权和政治稳定来支持看不见的手。争论较多的是，政府是否应该确定并补贴那些对技术进步特别重要的特定行业。毫无疑问，这些问题是经济学中最重要的。一代决策者在学习经济增长基本结论方面成功与否将决定下一代会继承一个什么样的世界。</p>
+<p>内容提要</p>
+<p>0按人均GDP衡量的经济繁荣在世界各国差别很大。世界上最富裕国家的平均收入是最贫穷国家的十倍以上。由于真实GDP增长率差别也很大，所以各国的相对地位一直在急剧变动。</p>
+<p>0一个经济的生活水平取决于该经济生产物品与服务的能力。生产率又取决于物质资本、人力资本、自然资源和工人所得到的技术知识</p>
+<p>0政府政策能以许多方式影响经济的增长率：鼓励储蓄和投资、鼓励来自国外的投资、促进教育、促进健康、维护产权与政治稳定、允许自由贸易以及促进新技术的研究与开发。</p>
+<p>0资本积累收益递减的限制：一个经济</p>
+<p>关键概念</p>
+<p>生产率</p>
+<p>自然资源物质资本</p>
+<p>技术知识人力资本</p>
+<p>545</p>
+<p>拥有的资本越多，该经济从新增加的一单位资本中得到的产量的增加就越少结果，尽管高储蓄会引起一定时期内的高增长，但是随着资本、生产率和收入的增加，增长最终会放慢。由于收益递减，在穷国资本的收益特别高。在其他条件相同时，由于追赶效应这些国家可以增长得更快</p>
+<p>0人口增长对经济增长有多种影响。一方面，更加迅速的人口增长会通过使自然资源供给紧张和减少每个工人可以得到的资本量而降低生产率。另一方面，更多的人口也可以提高技术进步的速度，因为会有更多的科学家和工程师</p>
+<p>收益递减</p>
+<p>追赶效应</p>
+<p>第25章<span id="page-b088" class="econ-anchor" aria-hidden="true"></span>
+复习题</p>
+<p>1.一国的GDP水平衡量什么？GDP的增长率衡量什么？你是愿意生活在一个高GDP水平而增长率低的国家，还是愿意生活在一个低GDP水平而增长率高的国家？</p>
+<p>2．列出并说明生产率的四个决定因素。</p>
+<p>3．大学学位是哪一种形式的资本？</p>
+<p>4．解释高储蓄如何带来高生活水平。什么</p>
+<p>快速选</p>
+<p>1，在过去一个世纪中，美国真实人均GDP的增长约为——，这就意味着每——年</p>
+<p>a.2，14</p>
+<p>b.2，35</p>
+<p>d.5，35</p>
+<p>2．世界上最富裕的国家（如日本和德国）的人均收入是世界上最穷的国家（如巴基斯坦和印度）的——倍。</p>
+<p>c·12</p>
+<p>d.36</p>
+<p>大多数经济学家——自然资源最终会限</p>
+<p>53．</p>
+<p>制经济增长。作为证据，他们注意到，大多数自然资源的价格在根据整体通货膨胀调整之后倾向于</p>
+<p>a·相信，上升</p>
+<p>b.相信，下降</p>
+<p>c·不相信，上升</p>
+<p>d.不相信，下降</p>
+<p>4、由于资本往往会收益递减，所以，高储蓄</p>
+<p>因素会阻碍决策者努力提高储蓄率？</p>
+<p>5．高储蓄率引起暂时的高增长还是永远的高增长？</p>
+<p>6．为什么取消关税这类贸易限制会引起更快的经济增长？</p>
+<p>7，人口增长率如何影响人均GDP的水平？</p>
+<p>&amp;说明美国政府努力鼓励技术知识进步的两种方法。</p>
+<p>和投资并不会引起更高的</p>
+<p>．长期收入</p>
+<p>b.短期收入</p>
+<p>·长期增长</p>
+<p>d.短期增长</p>
+<p>5，当日本汽车制造商丰田扩建其在美国的一个汽车厂时，这个事件对美国的GDP和GNP会有什么影响？</p>
+<p>a·GDP增加，而GNP减少</p>
+<p>b.GNP增加，而GDP减少</p>
+<p>c·GDP的增加大于GNP的增加。</p>
+<p>d.GNP的增加大于GDP的增加。</p>
+<p>6．托马斯·罗伯特·马尔萨斯认为人口增长将会：</p>
+<p>出对经济生产食物的能力带来压力，人们注定要生活在贫困之中。</p>
+<p>b.把资本存量分摊到更少的劳动力中，降低了每个工人的生产率。</p>
+<p>c．促进技术进步，因为会有更多科学家和发明者</p>
+<p>d.最终会下降到可持续的水平，因为生育控制技术得到改进，而且人们的家庭规模变小。</p>
+<span id="page-b089" class="econ-anchor" aria-hidden="true"></span>
+
+<p>问题与应用</p>
+<p>l.包括美国在内的大多数国家都从其他国家进口大量物品与服务。但本章认为，只有一国本身能生产大量物品与服务，它才能享有高生活水平。你能使这两个事实一致吗？</p>
+<p>2．假定社会决定减少消费并增加投资。</p>
+<p>a.这种变化会如何影响经济增长？</p>
+<p>b.哪些社会群体会从这种变化中获益？</p>
+<p>哪些群体会受到损害？</p>
+<p>3，社会选择把多少资源用于消费和把多少资源用于投资。这些决策中的一部分涉及私人支出，另一些涉及政府支出。</p>
+<p>a.说明代表消费的一些私人支出形式，以及代表投资的一些私人支出形式。</p>
+<p>国民收入账户把学费作为消费支出的一部分。按你的看法，把资源用于教育是一种消费的形式，还是一种投资的形式？</p>
+<p>b.说明代表消费的一些政府支出形式，以及代表投资的一些政府支出形式。</p>
+<p>按你的看法，我们应该把政府用于医疗计划的支出作为一种消费的形式，还是一种投资的形式？你能区分青年人的医疗计划和老年人的医疗计划吗？</p>
+<p>4．投资于资本的机会成本是什么？你认为一国有可能对资本“过度投资&quot;吗？人力资本投资的机会成本是什么？你认为一国可能对人力资本“过度投资”吗？</p>
+<p>解释原因。</p>
+<p>5、在20世纪90年代和21世纪前十年，来自日本和中国这些亚洲经济体的投资者在美国进行了大量直接投资和有价证券投资。那时许多美国人对这种投资的出现表示不满</p>
+<p>a.在哪些方面美国接受这种外国投资比不接受好？</p>
+<p>b.在哪些方面美国人进行这种投资会更好？</p>
+<p>6，在许多发展中国家，年轻女性的中学人学率低于男性。说明如果年轻女性有更多的教育机会，可以加快这些国家经济增长的几种方式。</p>
+<p>7．国际数据表明，人均收入与人口健康之间存在正相关关系。</p>
+<p>a．解释收入更高如何引起更好的健康状况</p>
+<p>b.解释更好的健康状况如何引起更高的收入。</p>
+<p>c．如何使这两个假说的重要性适用于公共政策？</p>
+<p>8.18世纪伟大的经济学家亚当·斯密写道：“使一个国家从最野蛮的状态进入最富裕状态的必要条件不过是和平、轻税和较好的司法行政机构而已，其余则是自然而然的事情。&ldquo;解释亚当·斯密所说的三个条件如何促进经济增长。</p>
+<p>第25章</p>
+<h2 id="review">一、术语、人物与概念<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>本章术语速查 · 8 项</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch25/#page-b066">复利增长</a>　·　§ 25.1　·　PDF 66</li>
+<li><a href="/design-notes/economics/ch25/#page-b068">生产率</a>　·　§ 25.2　·　PDF 68</li>
+<li><a href="/design-notes/economics/ch25/#page-b071">物质资本</a>　·　§ 25.2　·　PDF 71</li>
+<li><a href="/design-notes/economics/ch25/#page-b071">人力资本</a>　·　§ 25.2　·　PDF 71</li>
+<li><a href="/design-notes/economics/ch25/#page-b071">自然资源</a>　·　§ 25.2　·　PDF 71</li>
+<li><a href="/design-notes/economics/ch25/#page-b071">技术知识</a>　·　§ 25.2　·　PDF 71</li>
+<li><a href="/design-notes/economics/ch25/#page-b076">追赶效应</a>　·　§ 25.3　·　PDF 76</li>
+<li><a href="/design-notes/economics/ch25/#page-b074">制度与增长</a>　·　§ 25.3　·　PDF 74</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>不同国家的生活水平差距与每个劳动者能生产多少密切相关。资本、知识和资源共同决定生产率。积累资本需要放弃一部分当期消费，长期效果受到收益递减影响。</p>
+<h2 id="study-points">三、按原文顺序梳理的知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><em>核心</em> <strong>复利增长</strong>　小幅增长率差异长期累积会造成很大的收入差距。 <a href="/design-notes/economics/ch25/#page-b066">§ 25.1 · PDF 66</a></li>
+<li><em>核心</em> <strong>生产率</strong>　每单位劳动投入所生产的物品与服务数量。 <a href="/design-notes/economics/ch25/#page-b068">§ 25.2 · PDF 68</a></li>
+<li><em>核心</em> <strong>物质资本</strong>　生产中使用的设备和建筑物。 <a href="/design-notes/economics/ch25/#page-b071">§ 25.2 · PDF 71</a></li>
+<li><em>核心</em> <strong>人力资本</strong>　劳动者通过教育、培训和经验获得的技能。 <a href="/design-notes/economics/ch25/#page-b071">§ 25.2 · PDF 71</a></li>
+<li><em>核心</em> <strong>自然资源</strong>　土地和矿产等自然界提供的生产投入。 <a href="/design-notes/economics/ch25/#page-b071">§ 25.2 · PDF 71</a></li>
+<li><em>核心</em> <strong>技术知识</strong>　社会对怎样生产物品和服务的理解。 <a href="/design-notes/economics/ch25/#page-b071">§ 25.2 · PDF 71</a></li>
+<li><em>核心</em> <strong>追赶效应</strong>　其他条件相同时，资本较少的经济体从新增资本中获益可能更大。 <a href="/design-notes/economics/ch25/#page-b076">§ 25.3 · PDF 76</a></li>
+<li><em>核心</em> <strong>制度与增长</strong>　产权保护和政治稳定会影响人们投资与创新的意愿。 <a href="/design-notes/economics/ch25/#page-b074">§ 25.3 · PDF 74</a></li>
+</ol>
+<details class="recall">
+  <summary>回到原书 · 小节、专栏与案例</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch25/#page-b068">25.2.1 为什么生产率如此重要</a>　·　PDF 68</li>
+<li><a href="/design-notes/economics/ch25/#page-b071">25.2.2 生产率是如何决定的</a>　·　PDF 71</li>
+<li><a href="/design-notes/economics/ch25/#page-b074">25.3.1 储蓄和投资</a>　·　PDF 74</li>
+<li><a href="/design-notes/economics/ch25/#page-b075">25.3.2 收益递减和追赶效应</a>　·　PDF 75</li>
+<li><a href="/design-notes/economics/ch25/#page-b076">25.3.3 来自国外的投资</a>　·　PDF 76</li>
+<li><a href="/design-notes/economics/ch25/#page-b077">25.3.4 教育</a>　·　PDF 77</li>
+<li><a href="/design-notes/economics/ch25/#page-b078">25.3.5 健康与营养</a>　·　PDF 78</li>
+<li><a href="/design-notes/economics/ch25/#page-b080">25.3.6 产权和政治稳定</a>　·　PDF 80</li>
+<li><a href="/design-notes/economics/ch25/#page-b081">25.3.7 自由贸易</a>　·　PDF 81</li>
+<li><a href="/design-notes/economics/ch25/#page-b081">25.3.8 研究与开发</a>　·　PDF 81</li>
+<li><a href="/design-notes/economics/ch25/#page-b082">25.3.9 人口增长</a>　·　PDF 82</li>
+</ul>
+</div>
+</details>
+
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<p>储蓄增加 → 资本投资增加 → 劳动生产率提高 → 人均收入水平提高</p>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>提高储蓄率能让增速永久变高吗？</summary>
+  <div><p>资本收益递减意味着新增资本的增产效果逐步缩小。过渡期增长可以加快，长期收入水平与长期增长率要分开判断。</p>
+</div>
+</details>
+
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>生产率支撑生活水平，资本和技术影响增长路径。</strong></p>
+<p><a href="/design-notes/economics/ch24/">第 24 章</a>　·　<a href="/design-notes/economics/">全书目录</a>　·　<a href="/design-notes/economics/ch26/">第 26 章</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/ch24/"
+    aria-label="上一页 - 第 24 章 · 生活费用的衡量" title="第 24 章 · 生活费用的衡量" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 24 章 · 生活费用的衡量</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/economics/ch26/"
+    aria-label="下一页 - 第 26 章 · 储蓄、投资和金融体系" title="第 26 章 · 储蓄、投资和金融体系" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 26 章 · 储蓄、投资和金融体系</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#251-世界各国的经济增长">25.1 世界各国的经济增长</a></li>
+    <li><a href="#252-生产率作用及决定因素">25.2 生产率：作用及决定因素</a>
+      <ul>
+        <li><a href="#2521-为什么生产率如此重要">25.2.1 为什么生产率如此重要</a></li>
+        <li><a href="#2522-生产率是如何决定的">25.2.2 生产率是如何决定的</a></li>
+      </ul>
+    </li>
+    <li><a href="#253-经济增长和公共决策">25.3 经济增长和公共决策</a>
+      <ul>
+        <li><a href="#2531-储蓄和投资">25.3.1 储蓄和投资</a></li>
+        <li><a href="#2532-收益递减和追赶效应">25.3.2 收益递减和追赶效应</a></li>
+        <li><a href="#2533-来自国外的投资">25.3.3 来自国外的投资</a></li>
+        <li><a href="#2534-教育">25.3.4 教育</a></li>
+        <li><a href="#2535-健康与营养">25.3.5 健康与营养</a></li>
+        <li><a href="#2536-产权和政治稳定">25.3.6 产权和政治稳定</a></li>
+        <li><a href="#2537-自由贸易">25.3.7 自由贸易</a></li>
+        <li><a href="#2538-研究与开发">25.3.8 研究与开发</a></li>
+        <li><a href="#2539-人口增长">25.3.9 人口增长</a></li>
+      </ul>
+    </li>
+    <li><a href="#254-结论长期增长的重要性">25.4 结论：长期增长的重要性</a></li>
+    <li><a href="#review">一、术语、人物与概念</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的知识点</a></li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/ch25/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/ch25/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/ch25/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/ch25/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>

@@ -1,0 +1,1749 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/ch22/index.md">
+
+<link rel="prev" href="/design-notes/economics/ch21/">
+<link rel="next" href="/design-notes/economics/ch23/"><meta name="robots" content="index, follow">
+
+
+<title>第 22 章 · 微观经济学前沿 | 设计笔记</title>
+<meta name="description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 509–530 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+经济学研究人们做出的选择以及由此而引发的人们相互之间的影响。正如我们在前面章节中所看到的，这种研究包括许多内容。但你要是认为前面所学的内容组成了一个已然完备的知识宝库，完美而恒久，那就错了。正如所有科学家一样，经济学家总是关注着新的研究领域，解释着新现象。本章，也是微观经济学的最后一章，提出了经济学前沿中的三个主题，以说明经济学家如何努力扩展他们对人类行为和社会的理解。">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/ch22/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/ch22/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/ch22/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 22 章 · 微观经济学前沿">
+	<meta property="og:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 509–530 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+经济学研究人们做出的选择以及由此而引发的人们相互之间的影响。正如我们在前面章节中所看到的，这种研究包括许多内容。但你要是认为前面所学的内容组成了一个已然完备的知识宝库，完美而恒久，那就错了。正如所有科学家一样，经济学家总是关注着新的研究领域，解释着新现象。本章，也是微观经济学的最后一章，提出了经济学前沿中的三个主题，以说明经济学家如何努力扩展他们对人类行为和社会的理解。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 509–530 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n经济学研究人们做出的选择以及由此而引发的人们相互之间的影响。正如我们在前面章节中所看到的，这种研究包括许多内容。但你要是认为前面所学的内容组成了一个已然完备的知识宝库，完美而恒久，那就错了。正如所有科学家一样，经济学家总是关注着新的研究领域，解释着新现象。本章，也是微观经济学的最后一章，提出了经济学前沿中的三个主题，以说明经济学家如何努力扩展他们对人类行为和社会的理解。","headline":"第 22 章 · 微观经济学前沿","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/ch22/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/ch22/","name":"第 22 章 · 微观经济学前沿","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 22 章 · 微观经济学前沿">
+	<meta name="twitter:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 509–530 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+经济学研究人们做出的选择以及由此而引发的人们相互之间的影响。正如我们在前面章节中所看到的，这种研究包括许多内容。但你要是认为前面所学的内容组成了一个已然完备的知识宝库，完美而恒久，那就错了。正如所有科学家一样，经济学家总是关注着新的研究领域，解释着新现象。本章，也是微观经济学的最后一章，提出了经济学前沿中的三个主题，以说明经济学家如何努力扩展他们对人类行为和社会的理解。">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/ch22/" aria-current="page" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-b/" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 22 章 · 微观经济学前沿</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch22/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch22/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/ch22/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 22 章 · 微观经济学前沿</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="/design-notes/economics/">经济学原理</a>　·　微观经济学分册　第 7 版　·　PDF 第 509–530 页　·　<a href="/design-notes/econ-text/ch22.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<p class="study-links"><a href="/design-notes/economics/ch22/#review">术语速查</a> <a href="/design-notes/economics/ch22/#main-idea">章节主旨</a> <a href="/design-notes/economics/ch22/#study-points">知识点清单</a> <a href="/design-notes/economics/ch22/#relations">逻辑关系</a> <a href="/design-notes/economics/ch22/#mixups">易混淆点</a> <a href="/design-notes/economics/ch22/#takeaway">一句话总结</a></p>
+<span id="page-a509" class="econ-anchor" aria-hidden="true"></span>
+
+<p>经济学研究人们做出的选择以及由此而引发的人们相互之间的影响。正如我们在前面章节中所看到的，这种研究包括许多内容。但你要是认为前面所学的内容组成了一个已然完备的知识宝库，完美而恒久，那就错了。正如所有科学家一样，经济学家总是关注着新的研究领域，解释着新现象。本章，也是微观经济学的最后一章，提出了经济学前沿中的三个主题，以说明经济学家如何努力扩展他们对人类行为和社会的理解。</p>
+<p>第一个主题是不对称信息经济学。在很多不同情景中，一些人往往拥有比其他人更多的信息，而且，这种拥有信息的不平衡会影响他们做出的决策以及他们如何相互影响。考虑这种不对称性可以阐明现实中的许多事情，从二手车市场到送礼物的习惯均有涉及。</p>
+<p>第二个主题是政治经济学。在本书中，我们说明了许多市场失灵和政府政策可以潜在地改善现实问题的例子。但“潜在地&quot;是需要加以限定的：这种潜力能否实现取决于政治制度良好运行的程度。政治经济学学科运用经济学工具去理解政府的职能。</p>
+<p>第三个主题是行为经济学。这个学科把一些心理学观点用于研究经济问题。它提供了一种关于比传统经济理论中更微妙、更复杂的人类行为的观点，这种观点可能更接近于现实。</p>
+<p>本章包括了许多领域的内容。为了做到这一点，本章对这三个主题的介绍并非面面俱到，而是浅尝辄止。本章的一个目的是表明经济学家为了拓展对经济如何运作的理解，正在着力研究的几个方向；另一个目的是激发你对经济学的更多课程的兴趣。</p>
+<h2 id="221-不对称信息">22.1 不对称信息<a class="td-heading-self-link" href="#221-%e4%b8%8d%e5%af%b9%e7%a7%b0%e4%bf%a1%e6%81%af" aria-label="链接到此标题"></a>
+</h2>
+<p>“我知道一些你不知道的事。”这是在孩子们中常听到的一句嘲弄人的话，但它包含了人们有时如何相互影响的深刻真理。在生活中的许多<span id="page-a510" class="econ-anchor" aria-hidden="true"></span>
+时候，一个人对正在发生的事情知道得比另一个人多。人们在获得与相互影响相关的知识上的差别被称为信息不对称。</p>
+<p>信息不对称的例子有很多。一个工人对自己会把多少精力用于工作比他的雇主知道得多；一个二手车的卖者对车况的了解比买者多。第一个是隐蔽性行为的例子，而第二个是隐蔽性特性的例子。在每种情况下，没有信息的一方（雇主、买车者）都想知道相关信息，但有信息的一方（工人、卖车者）都有掩盖这些信息的激励。</p>
+<p>由于不对称信息如此普遍地存在，因此，经济学家近几十年中把许多精力用于研究它所产生的影响。下面我们来讨论这种研究已经提出的一些观点。</p>
+<h3 id="2211-隐蔽性行为委托人代理人及道德风险">22.1.1 隐蔽性行为：委托人、代理人及道德风险<a class="td-heading-self-link" href="#2211-%e9%9a%90%e8%94%bd%e6%80%a7%e8%a1%8c%e4%b8%ba%e5%a7%94%e6%89%98%e4%ba%ba%e4%bb%a3%e7%90%86%e4%ba%ba%e5%8f%8a%e9%81%93%e5%be%b7%e9%a3%8e%e9%99%a9" aria-label="链接到此标题"></a>
+</h3>
+<p>道德风险（moral hazard)是在一个人，即所谓的代理人（）代表另一个人，即所谓的委托人（principal)完成一些工作时出现的问题。如果委托人不能完全监督代理人的行为，代理人就倾向于不会像委托人期望的那样努力。道德风险这个词指代理人从事不适当或“不道德”行为的风险或“危险”。在这种情况下，委托人就要试图用各种方法鼓励代理人更负责地行事。</p>
+<p>雇佣关系是经典的例子。雇主是委托人，而工人是代理人。道德风险问题是工人在没有受到充分监督时责任心下降的现象。雇主可以用各种方法对这个问题做出反应：</p>
+<p>．更好的监督。雇主可能安装隐蔽录像机，以便记录工人的行为。其目的是抓住在监督者不在时的不负责的行为。</p>
+<p>·高工资。根据效率工资理论（在第19章中讨论的），一些雇主会选择向其工人支付高于劳动市场供求均衡水平的工资。赚到这种高于均衡水平工资的工人不太可能会怠工，因为如果他被抓住并被解雇，他就可能无法再找到另一份高工资工作。</p>
+<p>·延期支付。企业可以延迟支付工人的部分报酬，因此如果工人被抓住怠工并被解雇，他就会遭受较大的惩罚。延期报酬的一个例子是年终奖金。类似地，一个企业可能会选择在工人生命的后期进行支付。因此，工人的工资随着年龄而增加可能不仅反映经验带来的利益，也是对道德风险的一种反映。</p>
+<p>雇主可以将这些用于减少道德风险问题的各种机制组合起来使用。</p>
+<p>在工作场所之外，也有许多关于道德风险的例子。投保了火灾保险的房东可能购买过少的灭火器，因为房东要承担灭火器的费用，而保险公司却得到了灭火器带来的大部分利益。家庭可能选择住在洪水风险较高的河边，因为家庭要享受美景，而洪水之后灾难补贴的成本则由政府承担。许多管制的目的正是要解决这个问题：保险公司会要求房东买灭火<span id="page-a511" class="econ-anchor" aria-hidden="true"></span>
+器，而且，政府禁止在洪水风险较高的土地上安家落户。但是，保险公司并没有关于房东谨慎程度的完全信息，政府也没有关于家庭选择住所时有多大风险的完全信息。因此，道德风险问题就不可避免。</p>
+<details class="recall">
+  <summary>页边注 · PDF 510</summary>
+  <div><p>道億风险：一个没有受到完全监督的人从事不诚实或不合意行为的倾向。</p>
+<p>代理人：一个为另一个人（称为委托人）完成某种行为的人。</p>
+<p>委托人：让另一个人（称为63代理人）完成某种行为的人。</p>
+</div>
+</details>
+
+<p><strong>参考资料 公司管理</strong></p>
+<p>公司管理</p>
+<p>现代经济中许多生产是在公司内进行的。公司和其他企业一样，在生产要素市场上购买投入品，并在物品与服务市场上出售它们的产品。，它们也与其他企业一样，在决策中受利润最大化目标的指引。但大公司要解决一些小企业（如小型家庭企业）中没有出现的问题。</p>
+<p>大公司的特点是什么呢？从法律的角度看，公司是被授予许可证，并被认为是权利与责任与其所有者和雇员分开的独立法律实体的一种组织。从经济的角度看，公司这种组织形式最重要的特点是所有权与控制权的分离。一个称为股东的群体拥有公司并分享利润，另一个称为管理者的群体受雇于公司并做出如何配置公司资源的决策。</p>
+<p>所有权与控制权分离引起了委托一代理问题。在这种情况下，股东是委托人，而管理者是代理人。CEO和其他管理者处于了解企业可获得的商业机会的最有利地位，并承担为股东实现利润最大化的任务。但要确保他们执行这个任务并不总是一件容易的事。管理者可能有自己的目标，例如，使生活更轻松，有豪华的办公室和私人飞机，举行豪华宴会，或者统治一个大企业帝国。管理者的目标可能并不总是与股东利润最大化的目标一致。</p>
+<p>公司董事会负责雇用与解雇高层管理人员。董事会考察管理者的业绩并设计其工资福利。这种工资福利通常包括旨在使股东利益与管理人员利益一致的激励，它可能会根据业绩给予管理者奖金或给予其公司股票的期权，如果公司业绩好，这种股票的价值就更大。</p>
+<p>但是，要注意的是，董事本身是股东的代理人。监督管理者的董事会的存在仅仅是转变了委托一代理问题。这个问题变成如何确保董事会履行按股东的最大利益行事的法律责任。如果董事们与管理者足够友好，他们可能就不会提供所规定的监督。</p>
+<p>2005年，公司的委托一代理问题成了一个大新闻。安然、泰科、世通等几个著名公司的高管人员被发现从事以损害股东利益为代价使自己致富的活动。在这些案例中，高管人员的行为如此过分，以至于被认定有罪，公司管理者不仅被解雇，而且还被判入狱。一些股东由于董事会没有充分监督管理者而向其提起诉讼。</p>
+<p>幸运的是，公司管理人员的犯罪活动是很少见的，但从某种角度来说，这只是冰山一角。只要所有权与控制权分离，像在大多数大公司中那样，股东利益和管理者利益之间的冲突就是不可避免的。</p>
+<p>第22章</p>
+<span id="page-a512" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2212-隐蔽性特征逆向选择和次品问题">22.1.2 隐蔽性特征：逆向选择和次品问题<a class="td-heading-self-link" href="#2212-%e9%9a%90%e8%94%bd%e6%80%a7%e7%89%b9%e5%be%81%e9%80%86%e5%90%91%e9%80%89%e6%8b%a9%e5%92%8c%e6%ac%a1%e5%93%81%e9%97%ae%e9%a2%98" aria-label="链接到此标题"></a>
+</h3>
+<p>逆向选择（adverse selection）是在卖者对所出售物品的特征了解得比买者多的市场上产生的问题。在这种情况下，买者要承担物品质量低的风险。这就是说，从无信息买者的角度看，所出售物品的“选择&quot;可能是“逆向的”</p>
+<p>逆向选择的经典例子是二手车市场。二手车的卖者知道自己汽车的缺陷，而买者通常并不知道。由于最破旧的二手车的车主比那些拥有最好的二手车的车主更可能出售自己的车，买者就担心得到一个“次品&quot;。结果，许多人都不去二手车市场上买车。这个次品问题可以解释为什么只使用了几周的二手车比同一种型号的新车卖得低几千美元这个现象。二手车的买者可能会推测，卖者这么快把车出手是因为他知道买者不知道的一些情况。</p>
+<p>逆向选择的第二个例子出现在劳动市场上。根据另一种效率工资理论，工人的能力有差别，而且，他们比雇用自己的企业更了解自己的能力。当企业降低其支付的工资时，能力较强的工人就会离去，因为他们知道自己能找到其他更好的工作。因此，企业会选择支付高于均衡水平的工资，以此吸引更好的工人组合。</p>
+<p>逆向选择的第三个例子出现在保险市场上。例如，购买医疗保险的人比保险公司更了解自己的健康问题。由于有较多隐蔽性健康问题的人比其他人更可能购买医疗保险，因此，医疗保险的价格反映的是病人的成本而不是普通人的成本。结果，高价格可能会阻止拥有正常健康水平的人购买医疗保险。</p>
+<p>当市场受逆向选择困扰时，看不见的手就不一定能发挥其魔力。在二手车市场上，好的二手车的车主可能选择留下这些车，而不是以持怀疑态度的买者愿意支付的低价格出售；在劳动市场上，工资会处于高于使供求平衡的水平之上，这就会引起失业；在保险市场上，低风险的买者可能选择不买保险，因为向他们提供的保险单没有反映他们的真实特征。支持政府提供医疗保险的人有时把逆向选择问题作为不相信私人市场能自行提供合适医疗保险数量的一个原因。</p>
+<h3 id="2213-为传递私人信息发信号">22.1.3 为传递私人信息发信号<a class="td-heading-self-link" href="#2213-%e4%b8%ba%e4%bc%a0%e9%80%92%e7%a7%81%e4%ba%ba%e4%bf%a1%e6%81%af%e5%8f%91%e4%bf%a1%e5%8f%b7" aria-label="链接到此标题"></a>
+</h3>
+<p>虽然不对称信息有时是公共政策的动因，但它也激励了一些用其他理由很难解释的个人行为。市场以多种方式对不对称信息问题做出反应，发信号就是其中之一。发信号（signaling）是指有信息的一方仅仅为了获得信任而披露自己私人信息所采取的行动。</p>
+<details class="recall">
+  <summary>页边注 · PDF 512</summary>
+  <div><p>逆向选择：从无信息一方的角度看，无法观察到的特征组合变为不合意的倾向。</p>
+<p>发信号：有信息的一方向无信息的一方披露自己私人信息所采取的行动。</p>
+</div>
+</details>
+
+<span id="page-a513" class="econ-anchor" aria-hidden="true"></span>
+
+<p>在前几章中，我们已经说明了一些发信号的例子。我们在第16章中看到，企业会花钱做广告，来向潜在顾客发出它们有高质量产品的信号；我们在第20章中看到，学生通过获得大学学历向潜在雇主发出他们能力强的信号，而不是为了提高他们的生产率。有关发信号的这两个例子（广告、教育）看来似乎是非常不同的，但在表面现象之下它们有许多相同之处：在这两种情况下，有信息的一方（企业、学生）都用信号让无信息的一方（顾客、雇主）相信有信息的一方正在提供高质量的东西。</p>
+<p>怎样才能使一项行动成为一种有效信号呢？显然，其成本必然是很高昂的。如果信号是免费的，任何人就都可以使用它，它也就传递不了信息。由于同样的原因，还有另一个要求：对有高质量产品的人来说，信号必须是成本更低或是更有利的。否则，每一个人都有使用信号的同样激励，信号也就不能说明什么了。</p>
+<p>再来考虑我们的两个例子。在广告的例子中，有好产品的企业从广告中得到了更大的利益，因为尝试过一次这种产品的顾客更可能成为经常性顾客。因此，有好产品的企业为信号（广告）付费是理性的，而且，顾客把信号作为一条有关产品质量的信息也是理性的。在教育的例子中，有能力的人会比没有能力的人更容易从学校毕业。因此，有能力的人为信号（教育）付费是理性的，而且，雇主把信号作为一条有关个人能力的信息也是理性的。</p>
+<p>世界上充满了发信号的例子。杂志的广告有时包括“正如在电视上看到的”这样的短语。为什么在杂志上出售产品的企业会强调这个事实？一种可能性是，企业力图传递它支付昂贵信号（电视上的广告时间）的意愿，希望你由此推断出它的产品是高质量的。由于同样的原因，精英学校的毕业生总是很有信心地在他们的简历上加人此类事实。</p>
+<p>案例研究</p>
+<p><strong>案例研究 作为信号的礼物</strong></p>
+<p>一个男人正为女朋友的生日送什么礼物而发愁。“我知道了，&ldquo;他自言自语，“我认为我应该给她现金。我毕竟不像她自己知道自己的喜好；有了现金，她可以买她想要的任何东西。&ldquo;但是，当他把钱给她的时候，他把这位女孩得罪了女孩觉得他并不是真正爱她，于是跟他分手了。</p>
+<p>“现在让我看看他到底这个故事的背后有什么经济学道理呢？</p>
+<p>：有多爱我。”在某些方面，送礼是一种奇妙的习惯．。正如我们故事中的男人所指，图片来源：wavebreakme-出的，人们通常比其他人更知道自己的偏好，因此，我们可以预期每个人dia/Shutterstock.com对现金的偏好都大于实物。如果你的雇主要用商品代替你的工资支票，你很可能拒绝这种支付手段。但是，当（你希望是）爱你的某个人做同样的事时，你的反应会完全不同。</p>
+<p>送礼的一种解释是，礼物反映了不对称信息和发信号。我们故事中的男人拥有女朋友想知道的私人信息：他真的爱她吗？为她选择一件好<span id="page-a514" class="econ-anchor" aria-hidden="true"></span>
+礼物是他的爱的信号。可以肯定，挑选一件礼物而不是直接给现金的行动才能成为一个适当的信号。其代价是高昂的（需要时间），而且，它的代价取决于私人信息（他多爱她）。如果他是真的爱她，选择一件好礼物就不难，因为他时刻在想着她。如果他并不爱她，找到适当的礼物就较为困难。因此，送一件适合女朋友的礼物是他传递自己爱她这种私人信息的一种方法。送现金表明他甚至懒得去试一试。</p>
+<details class="recall">
+  <summary>页边注 · PDF 513</summary>
+  <div><p>#66</p>
+</div>
+</details>
+
+<p>送礼物的发信号理论与另一种观察是一致的：在感情的多少最受到质疑时，人们最在乎这一习惯。、一因此，给女朋友或男朋友送现金是一个很糟糕的举动。但是，当大学生收到父母的支票时，他们通常并不感觉被得罪了。父母的爱不容置疑，因此，接受者也许并不会把现金礼物理解为缺乏感情的信号。</p>
+<h3 id="2214-引起信息披露的筛选">22.1.4 引起信息披露的筛选<a class="td-heading-self-link" href="#2214-%e5%bc%95%e8%b5%b7%e4%bf%a1%e6%81%af%e6%8a%ab%e9%9c%b2%e7%9a%84%e7%ad%9b%e9%80%89" aria-label="链接到此标题"></a>
+</h3>
+<p>当有信息的一方采取披露自己私人信息的行动时，这种现象称为发信号。当无信息的一方采取行动以引起有信息的一方披露私人信息时，这种现象称为筛选(screening)o</p>
+<p>一些筛选是常识。一个买二手车的人会要求这辆车在出售之前经过汽车技师的检验。拒绝这个要求的卖者披露了他的车是次品的私人信息。买者会决定出一个低价或去寻找另一辆车。</p>
+<p>筛选的另一个例子较为微妙。例如，考虑一个出售汽车保险的企业。这个企业想向安全驾驶的司机收取较低的保险费，而向爱冒险的司机收取较高的保险费。但是，如何才能把这两种司机区分开呢？司机知道他们自己是习惯安全驾驶的还是爱冒险的，但爱冒险的司机不会承认这一点。司机的历史记录是一种（保险公司实际上在使用的）信息，但由于汽车事故固有的随机性，历史记录是预期未来风险的一种不完美的指标。</p>
+<p>保险公司通过提供能使司机自行分开的不同保险单来区分两类司机。一种保单保险费较高，但补偿所发生的任何一次事故的全部费用；另一种保单保险费较低，但要免赔1000美元（就是说，司机要对事故的第一个1000美元负责，而保险公司只补偿剩余的风险）。要注意的是，对于爱冒险的司机，有免赔条款的保单会带来更大的负担，因为他们更可能发生事故。因此，在免赔额足够大时，含有免赔条款的低保险费保单将吸引安全驾驶的司机，而没有免赔条款的高保险费保单将吸引爱冒险的司机。面对这两种保单，两类司机就会通过选择不同的保险单而披露自己的私人信息。</p>
+<details class="recall">
+  <summary>页边注 · PDF 514</summary>
+  <div><p>筛选：无信息的一方所采取的引起有信息的一方披露信息的行动。</p>
+</div>
+</details>
+
+<span id="page-a515" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2215-不对称信息与公共政策">22.1.5 不对称信息与公共政策<a class="td-heading-self-link" href="#2215-%e4%b8%8d%e5%af%b9%e7%a7%b0%e4%bf%a1%e6%81%af%e4%b8%8e%e5%85%ac%e5%85%b1%e6%94%bf%e7%ad%96" aria-label="链接到此标题"></a>
+</h3>
+<p>我们已经考察了两种不对称信息．——道德风险和逆向选择。而且，我们也说明了个人如何用发信号和筛选对这个问题做出反应。现在我们考虑研究信息不对称对于公共政策的适当范围的意义。</p>
+<p>市场成功和市场失灵之间的紧张关系是微观经济学的中心。我们在第7章中知道了，从使社会可以在市场上实现总剩余最大化的意义上说，供求均衡是有效率的。亚当·斯密的看不见的手似乎是至高无上的。这个结论被外部性（第10章）、公共物品（第11章）、不完全竞争（第巧一17章）和贫困（第20章）的研究弱化了。在这些章节中，我们发现政府有时可以改善市场结果。</p>
+<p>关于不对称信息的研究给了我们一个警惕市场的新理由。当一些人知道的比另一些人多时，市场也不能使资源得到最好的利用。由于买者担心买到次品，那些拥有高质量二手车的人会在卖车时遇到麻烦。由于保险公司把那些很少生病的人与那些有大病（但隐瞒起来了）的人放在一起，前者将很难得到低成本医疗保险。</p>
+<p>尽管不对称信息可以在一些情况下要求政府有所作为，但以下三个事实使这个问题复杂化了：第一，正如我们已经说明的，私人市场有时可以用发信号和筛选的组合，从而依靠自己解决不对称信息问题。第二，政府也并不比私人各方拥有更多信息。尽管市场的资源配置不是最优的，但它可能是可以达到的最好的。这就是说，当存在信息不对称时，决策者会发现很难改善所普遍承认的市场的不完美结果。第三，政府本身也是一种不完善的制度——我们将在下一节讨论这个主题。</p>
+<p>即问即答某个人购买了一份人寿保险，他每年要支付一定数量的保费，在他死时，他的家人会得到比保费多得多的赔付。你预计购买人寿保险的人的死亡率是高于还是低于普通人？这如何成为一个道德风险的例子呢？如何成为一个逆向选择的例子呢？人寿保险公司会如何处理这些问题？</p>
+<h2 id="222-政治经济学">22.2 政治经济学<a class="td-heading-self-link" href="#222-%e6%94%bf%e6%b2%bb%e7%bb%8f%e6%b5%8e%e5%ad%a6" aria-label="链接到此标题"></a>
+</h2>
+<p>正如我们已经说明的，市场依靠自身并不总能实现合意的资源配置。当我们断定市场结果无效率或不平等时，可能就需要政府介人并改善这种状况。但是，在引人一个积极干预的政府之前，我们需要再考虑一个事实：政府也是一种不完善的机构。政治经济学（political economy)学科（有<span id="page-a516" class="econ-anchor" aria-hidden="true"></span>
+时称为公共选择学科）运用经济学的方法来研究政府如何运作。</p>
+<details class="recall">
+  <summary>页边注 · PDF 515</summary>
+  <div><p>467</p>
+<p>政治经济学：用经济学的分析方法研究政府。</p>
+</div>
+</details>
+
+<h3 id="2221-康多塞投票悖论">22.2.1 康多塞投票悖论<a class="td-heading-self-link" href="#2221-%e5%ba%b7%e5%a4%9a%e5%a1%9e%e6%8a%95%e7%a5%a8%e6%82%96%e8%ae%ba" aria-label="链接到此标题"></a>
+</h3>
+<p>大多数先进的社会依靠民主原则来决定政府政策。例如，当一个城市决定在两个地方中选一个建一个新公园时，就有一种简单的选择方法：多数获胜。但是，对大多数政策问．题来说，可能的结果往往会超过两个。例如，新公园可以建在许多可能的地方。在这种情况下，正如18世纪法国政治理论家马奎斯·康多塞（de Condorcet）的著名论断所指出的那样，民主在试图选出最好的结果时会遇到一些问题。</p>
+<p>例如，假设有三种可能的结果，分别记为A、B和C，而且有三类具有表22.1所示偏好的选民。市长想把这些个人偏好整合为整个社会的偏</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch22/a516-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 516 页">
+    <img src="/design-notes/economics/ch22/a516-0.svg" width="1189" height="474" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 516 页">
+  </a>
+  <figcaption>图表 · PDF 第 516 页</figcaption>
+</figure>
+
+<p>首先选什么，类型1和类型2选民将投B的票，B得到了多数票。然后，如果他让选民在A和B中选择，类型1和类型3选民将投A的票，A得到了多数票。观察到A击败了B，B击败了c之后，市长可能会得出结论，A是选民的明确选择。</p>
+<p>但是等一等，假设市长让选民在A和C中选择呢？在这种情况下，类型2和类型3选民将投C的票，C得到多数票。这就是说，在两两多数投票的方式之下，A击败了B，B击败了C，而C又击败了A。按常规来说，我们期望偏好表现出所谓传递性的特征：如果A优于B，而B优于c，那么，我们应该期望A会优于C。康多塞悖论（paradox)是指民主的结果并不总是遵照这个特性。两两投票在某些情况下可能会产生有传递性的社会偏好，但正如我们的例子所表明的，不能期望它总可以这样。</p>
+<p>康多塞悖论的一个含义是，投票的顺序会影响结果。如果市长建议先在A和B中选择，然后将赢家与C相比较，该市最终会选择C。但是，如果选民先在B和之间选择，然后将赢家与A相比较，该市最终会选择AO而且，如果选民先在A和C之间选择，然后将赢家与B相比较，该市最终会选择BO<span id="page-a517" class="econ-anchor" aria-hidden="true"></span>
+从康多塞悖论中可以得出两个结论。狭义的结论是，当有两种以上的选择时，确定议程（也就是决定对事项进行投票的顺序）会对民主选举结果有重大影响。广义的结论是，多数投票本身并没有告诉我们社会真正想要什么结果。</p>
+<details class="recall">
+  <summary>页边注 · PDF 516</summary>
+  <div><p>如果选民对结果A、B和C有这样的偏好，那么，在两两多数投票中，A击败B，B击败C，而C击</p>
+<p>康多塞悖论：多数原则没有产生可传递的社会偏好。</p>
+</div>
+</details>
+
+<h3 id="2222-阿罗不可能性定理">22.2.2 阿罗不可能性定理<a class="td-heading-self-link" href="#2222-%e9%98%bf%e7%bd%97%e4%b8%8d%e5%8f%af%e8%83%bd%e6%80%a7%e5%ae%9a%e7%90%86" aria-label="链接到此标题"></a>
+</h3>
+<p>自从政治理论家最早注意到康多塞悖论以来，他们花费了大量精力研究投票制度并提议了一些新制度。例如，作为对两两多数投票的一种可供选择的替代，市长可以让每一个选民对可能的结果进行排序。对每一个选民，我们可以给排在最后的1分，排在倒数第二的2分，排在倒数第三的3分，以此类推。总分最高的获胜。在表22.1中，结果B是赢家（你可以自己计算）。这种投票方法称为博达计算，以纪念提出这种计算方法的18世纪法国数学家和政治学家博达（Borda）。在为运动队排序的投票中常使用这种方法。</p>
+<p>有没有一种完美的投票制度？经济学家肯尼思·阿罗（Kenneth Ar-row)在他1951年的著作《社会选择与个人价值》中探讨了这个问题。阿罗从定义什么是完美的投票制度开始。他假设，社会中的个人对各种可能的结果A、B、C等都有偏好。他又假设，社会想设计出一种能在这些结果中选出满足以下几个特征的结果的投票方案：</p>
+<p>·确定性：如果每个人对A的偏好都大于B，那么，A就击败了B。</p>
+<p>·传递性：如果A击败了B，B击败了C，那么，A一定击败CO·不相关选择的独立性：任何两个结果A和B之间的排序不应取决于是否还存在某个第三种结果C。</p>
+<p>·没有独裁者：没有一个人总能获胜，无论其他每个人的偏好如何。</p>
+<p>所有这些看来都是一种投票制度具有的合意特征。但是，阿罗证明了，从数学上可以毫无疑问地说，没有一种投票制度能满足所有这些特征。这个令人惊讶的结果被称为阿罗不可能性定理（Arrow&rsquo;s impossibilitytheorem）。</p>
+<p>证明阿罗定理所需的数学知识超出了本书的范围，但是我们可以从两个例子中理解这个定理为什么是正确的。我们已经说明了多数原则方法的问题。康多塞悖论表明，多数原则并不能产生一个总满足传递性的排序结果。</p>
+<p>作为另一个例子，博达计算不能满足不相关选择的独立性。回想一下表22.1中的偏好，用博达计算，结果是B胜了。但是，假设作为另一种可能的C突然消失了。如果博达计算仅仅用于A和B，那么A就将获胜（你还是可以自己计算）。因此，消除了可供选择的C，就改变了A和B之间的排序。这种变化的发生是因为，博达计算的结果取决于A和B得到的分数，而分数又取决于是否还有不相关的选择，即CO</p>
+<p>第22章<span id="page-a518" class="econ-anchor" aria-hidden="true"></span>
+阿罗不可能性定理是一个深刻而又使人不安的结果。它并没有说，我们不应该把民主作为政府的形式。但是，它认为，无论社会在把其成员的偏好加总时采用哪一种投票方案，作为一种社会选择机制，它在某些方面都是有缺陷的。</p>
+<details class="recall">
+  <summary>页边注 · PDF 517</summary>
+  <div><p>阿罗不可能性</p>
+<p>定理：一个数学结论，它表明在某些假设条件之下，没有一种方案能把个人偏好加总为一组正当的社会偏好。</p>
+</div>
+</details>
+
+<h3 id="2223-中值选民说了算">22.2.3 中值选民说了算<a class="td-heading-self-link" href="#2223-%e4%b8%ad%e5%80%bc%e9%80%89%e6%b0%91%e8%af%b4%e4%ba%86%e7%ae%97" aria-label="链接到此标题"></a>
+</h3>
+<p>尽管有阿罗定理，但投票仍然是大多数社会选出领导人和公共政策的方式，其中通常是使用多数原则。研究政府的下一步是要考察采取多数原则的政府如何运作。这就是说，在一个民主社会里，谁来决定选择什么政策？在某些情况下，民主政府理论也产生了一个惊人的简单答案。</p>
+<p>我们考虑一个例子。设想一个社会正在决定把多少钱用于一些公共物品，比如说军队或国家公园。每个选民都有他自己最偏好的预算，而且，他对离自己最偏好的值较近的结果的喜爱总是大于离自己最偏好的值较远的结果。因此，我们可以按偏好最少预算到偏好最大预算将选民排序。图22.1是一个例子。这里有100个选民，而且，预算规模从0到200亿美元不等。在这些偏好既定的情况下，你预期民主会产生什么结果呢？</p>
+<p>根据称为中值选民定理（median voter theorem）的著名结论，多数原则将产生中值选民最偏好的结果。中值选民是正好处在分布的中间的选民。在这个例子中，如果你按选民所偏好的预算给他们排序，而且，无论从这个队列的哪一头数50个选民，你将发现，中值选民想要100亿美元的预算。与此相比，平均偏好的结果（把偏好的结果相加再除以选民的数</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch22/a518-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 518 页">
+    <img src="/design-notes/economics/ch22/a518-0.svg" width="1191" height="787" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 518 页">
+  </a>
+  <figcaption>图表 · PDF 第 518 页</figcaption>
+</figure>
+
+<details class="recall">
+  <summary>页边注 · PDF 518</summary>
+  <div><p>“0中值选民定理：一个数学结论，表明如果要选民沿着一条线选一个点，而且，每个选民都想选离他最偏好的点最近的点，那么，多数原则将选出中值选民最偏好的点。</p>
+<p>这个柱形图表明了1佣个选民最偏好的预算如何分布在0一200亿美元的五种选择上。如果社会用多数原则做出选择，那么中值选民（偏好1佣亿美元的选民）决定了结果。</p>
+</div>
+</details>
+
+<span id="page-a519" class="econ-anchor" aria-hidden="true"></span>
+
+<p>中值选民决定了投票结果，因为他偏好的结果战胜了两边任何一种其他主张。在我们的例子中，有一半以上的选民想要100亿美元或更多的预算，有一半以上的选民想要100亿美元或更少的预算。如果有人建议80亿美元而不是1佣亿美元，每一个偏好100亿美元或更多的选民就将与中值选民一起投票。同样，如果有人建议120亿美元而不是100亿美元，每个偏好1佣亿美元或更少的选民就将与中值选民一起投票。在这两种情况下，中值选民这边都有一半以上的票数。</p>
+<p>这与康多塞投票悖论有什么关系呢？结果是，当选民沿着一条线寻找一点，而且，每个选民的目的都是自己最偏好的一点时，康多塞悖论就不会产生了。中值选民最偏好的结果击败了所有的挑战者。</p>
+<p>中值选民定理的一个含义是，如果两个政党各自努力使自己当选的机会最大化，它们就要使自己的立场接近中值选民。例如，假设民主党主张150亿美元的预算，而共和党主张100亿美元的预算。从150亿美元的支持者多于其他任何一种选择的意义上说，民主党的立场更受欢迎。然而，共和党将得到50％以上的选票：它们吸引了20位想要100亿美元的选民、巧位想要50亿美元的选民以及25位想要零预算的选民。如果民主党想获胜，也要使其立场向中值选民靠近。因此，这种理论可以解释为什么两党制下各党是相互类似的，因为它们都向中值选民靠近。</p>
+<p>中值选民定理的另一个含义是，少数人的观点不会被过多重视。设想40％的人想把大量的钱用在国家公园上，而60％的人不想花钱。在这种情况下，中值选民的偏好是零，而无论少数人的观点有多强烈。这是民主的逻辑。多数原则并不是达到考虑到每个人偏好的一种折中，而是只关注正好处在分布中间的那个人。</p>
+<p>“这不就是民主的真正</p>
+<h3 id="2224-政治家也是人">22.2.4 政治家也是人<a class="td-heading-self-link" href="#2224-%e6%94%bf%e6%b2%bb%e5%ae%b6%e4%b9%9f%e6%98%af%e4%ba%ba" aria-label="链接到此标题"></a>
+</h3>
+<p>精神吗？，一，．最终该批评的是选民。”当经济学家研究消费者行为时，他们假设消费者购买一组能给他们图片来源：www.C灬·带来最大满足水平的物品与服务的组合。当经济学家研究企业行为时，stock.com/Chris Wildt.他们假设企业生产能带来最高利润水平的物品与服务量。当他们研究卷人政治活动的人时，他们应该假设什么呢？</p>
+<p>政治家也是有目标的。最好假设政治领导人总是追求整个社会的福利，即他们的目标是效率与平等的最优结合。这也许是最好的，但并不现实。利己是政治活动者的强大动机，．正如它是消费者和企业所有者的动机一样。一些政治家的动机是想再次当选，为了加强他们的选民基础而愿意牺牲国家利益。另一些政治家的动机只是贪婪。如果你对此有疑问，你就应该看看世界上的穷国，在这些国家，政府官员的腐败普遍制约了经济发展。</p>
+<p>本书并不想提出某种政治行为理论。但是，在考虑经济政策时要记住，这种政策并不是由仁慈的国王（甚至是仁慈的经济学家）制定的，而是<span id="page-a520" class="econ-anchor" aria-hidden="true"></span>
+由具有所有人类欲望的真实的人所制定的。有时他们的动机是增进国家利益，但有时他们的动机是自己的政治和金钱野心。当经济政策并不像经济学教科书中得出的那么理想时，我们不应该大惊小怪。</p>
+<p>即问即答某公立学校所在的地区正就学校预算和由此引起的学生一教员比率进行投票。调查发现，20％的选民想要的比率是9：1，25％的选民想要的比率是10：1，巧％的选民想要的比率是11：1，40％的选民想要的比率是12：1。如果这个地区使用多数投票制，你预计该地区的投票会是什么结果？解释原因。</p>
+<h2 id="223-行为经济学">22.3 行为经济学<a class="td-heading-self-link" href="#223-%e8%a1%8c%e4%b8%ba%e7%bb%8f%e6%b5%8e%e5%ad%a6" aria-label="链接到此标题"></a>
+</h2>
+<p>经济学是研究人类行为的，但它并不是研究人类行为的唯一学科。社会心理学也可以说明人们在他们生活中做出的选择。经济学和心理学通常独立进行研究，这部分是因为它们解决的是不同范畴的问题。但是，最近出现了一个称为行为经济学（behavioral economics）的学科，在这个学科中，经济学家运用了心理学的基本观点。下面我们来讨论其中某些观点。</p>
+<h3 id="2231-人们并不总是理性的">22.3.1 人们并不总是理性的<a class="td-heading-self-link" href="#2231-%e4%ba%ba%e4%bb%ac%e5%b9%b6%e4%b8%8d%e6%80%bb%e6%98%af%e7%90%86%e6%80%a7%e7%9a%84" aria-label="链接到此标题"></a>
+</h3>
+<p>经济理论植根于一种特定的“物种&rdquo;，有时称为理性经济人。这个物种的成员总是理性的。作为企业所有者，他们使利润最大化；作为消费者，他们使效用最大化（或者也可以说，在最高的无差异曲线上选一点）。在他们面对的约束为既定时，他们理性地评价所有成本与收益，并总是选择尽可能好的行为过程。</p>
+<p>但是，现实的人是人类。虽然在许多方面他们类似于经济学中假设的理性的、精明计算的人，但他们要复杂得多。他们可能是健忘的、冲动的、困惑的、有感情的和目光短浅的。人类理性的这些不完善是心理学家的主要研究对象，但直到最近，经济学家才对这些不完善给予重视。</p>
+<p>第一位从事经济学和心理学边缘研究的社会学家赫伯特·西蒙（Her-bert Simon）提出，不应该把人作为理性最大化者，而应该作为满意者。他们并不总是选择最好的行为过程，而是做出仅仅足够好的决策。同样，其他经济学家也提出，人仅仅是“接近理性”，或者他们表现出“有限理性”。</p>
+<p>对人类决策过程的研究力图查明人们犯下的系统性错误。下面是几个发现：</p>
+<p>·人们过分自信。设想有人向你请教一些数字问题，比如，联合国有多少非洲国家，北美最高的山有多高，等等。但是，不是要你给出一个<span id="page-a521" class="econ-anchor" aria-hidden="true"></span>
+单个的数字，而是要你给出90％的置信区间，即你有90％的自信真实数字会落人其中。当心理学家进行这类实验时，他们发现，大多数人给出的范围是极小的：真实数字落人其区间的概率大大小于90％。这就是说，大多数人过分相信自己的能力。</p>
+<details class="recall">
+  <summary>页边注 · PDF 520</summary>
+  <div><p>行为经济学：经济学中将心理学的观点考虑进来的分支学科。</p>
+<p>#72</p>
+</div>
+</details>
+
+<p>·人们过分重视从现实生活中观察到的细枝末节。设想你正在考虑买一辆X牌的小汽车。为了了解这种车的可靠性，你阅读《消费者报告》（Consumer Reports)，这个报告调查了1000位X车的车主。然后你找有X车的朋友，而且，他告诉你他的车不怎么样。你如何看待你朋友的意见呢？如果你理性地思考，你将认识到，他仅仅使你的样本从1000个增加到1佣1个，这并没有提供更多新的信息。但是，由于你的朋友的故事就发生在身边，在你做出决策时，你给予它的重视就会比你应有的更大。</p>
+<p>·人们不愿改变自己的观念。人们倾向于用证据来坚定自己已有的信念。在一项研究中，让被试者阅读并评价一份死刑能否制止犯罪的研究报告。在阅读了这份报告后，那些本来就支持死刑的人说，他们更加坚信自己的观点；而那些原来就反对死刑的人也说，他们更加坚信自己的观点。这两组人用完全相反的方法解释同一个证据。</p>
+<p>考虑一下你在自己的生活中所做出的决策。你表现出了一些这类特点了吗？</p>
+<p>一个争议激烈的问题是，背离理性对于理解经济现象是不是很重要。在研究401（k）计划，即一些企业向工人提供的享受税收优惠的退休金储蓄账户时，出现了一个令人感兴趣的例子。在一些企业，工人填一个简单的表就可以参与这个计划。在另一些企业，工人们被自动加人该计划，并可以通过填一个简单的表而退出这个计划。结果，在第二种情况下参与的工人比第一种情况下多得多。如果工人是完全的理性最大化者，无论他们的雇主提供的计划是否为默认的，工人都应该选择最优量的退休金储蓄。实际上，工人的行为似乎表现出相当大的惯性。一旦我们放弃了理性人模型，理解他们的行为似乎就容易多了。</p>
+<p>你会问，为什么当心理学和常识都怀疑理性假设时，经济学却仍要建立在这个假设之上呢？一种回答是，即使这一假设不是完全真实的，也仍然足够接近于真实来建立合理准确的行为模型。例如，当我们研究竞争企业和垄断企业之间的差别时，企业理性的利润最大化假设就得出了许多重要而适用的观点。将一些复杂的心理偏差加人分析之中，可能会增加其现实性，但也可能把水搅浑，使我们难以得出上述洞见。回想一下第2章，经济模型并不意味着复制现实，只是要说明所涉及问题的本质，以有助于理解。</p>
+<p>经济学家经常做出理性假设的另一个原因可能是经济学家本身也不是理性的最大化者。与大多数人一样，他们也过分自信，而且，他们也不愿改变自己的观念。他们在可供选择的人类行为理论中做出的选择也表现出巨大的惯性。而且，经济学家也会满足于并不完美但足够好的理论。理性人模型可能是社会科学家所选择的令其感到满意的理论。</p>
+<p>第22章<span id="page-a522" class="econ-anchor" aria-hidden="true"></span>
+门案例研究</p>
+<p><strong>案例研究 左位偏差</strong></p>
+<p>你可能已经注意到了，价格通常以0.99结尾。在某些情况下，这种现象是奇怪的。为什么收4.99美元，而不是5.00美元？如果人确实是理性的，卖者就没什么充分的理由去关注以0.99结尾的价格。但实际上，事实证明卖者用这种方法定价是聪明的。各种研究表明，买者对价格的最左边的数字是极为敏感的。尽管生99美元只比5.00美元少一分钱，但买者不会这样看它。由于再多加一分钱使最左边的数字从4增加到5，这种变化可能对消费者的行为有出乎意料的相当大的影响。一种对最左边位置的非理性关注被称为左位偏差。</p>
+<p>在一项研究中，让参与者选择购买两种不同的笔，一种便宜，另一种好一些，也贵一些。当笔标价2、00元和3.99元时，44％的人购买更贵的笔。当价格是1.99元和4.00元时，只有18％的人买更贵的笔。对如此小的价格变动的重大行为变化看起来很难与标准的理性模型一致。但如果设想消费者过度关注最左边的数字，就很容易理解这种情况。对这种消费者来说，在第一次看到的价格像是2元和3元，而在第二次看到的价格像是1元和4元，所以从第一次到第二次的变动可能看起来比实际的大。</p>
+<p>左位偏差的另一项研究是考察汽车里程表的里程数目如何影响二手车的价格。该项研究考察了拍卖市场上销售的几百万辆二手车的数据。毫不奇怪，行驶里程多的汽车卖出的价格低，但影响并不平均。例如，当里程表上显示从78英里增加到79000英里（最左边位置的数字相同）时，汽车的价格下跌10美元。但是，当里程表显示从79英里增加到80OOO英里（最左边的数字增大）时，价格下跌了210美元。在每个100英里的节点（即里程表最左边的数字变动时），二手车的价格都大跌。</p>
+<p>无论是在看价格还是在看里程表时，买者看来都受到了最左边数字的非理性影响。</p>
+<h3 id="2232-人们关注公正">22.3.2 人们关注公正<a class="td-heading-self-link" href="#2232-%e4%ba%ba%e4%bb%ac%e5%85%b3%e6%b3%a8%e5%85%ac%e6%ad%a3" aria-label="链接到此标题"></a>
+</h3>
+<p>关于人类行为的另一种观点可以用一个称为最后通牒博弈的实验来作最好的说明。实验如下进行：两位志愿者（他们相互不认识）被告知，他们将要去进行一个实验并可以赚到100美元。在玩之前，他们要了解规则。实验从掷硬币开始，硬币用来将两位志愿者分配到玩家A和玩家B的角色。玩家A的工作是在他自己和玩家B之间分100美元奖金。在玩家A提出他的建议后，玩家B决定是接受还是拒绝。如果他接受了，两个<span id="page-a523" class="econ-anchor" aria-hidden="true"></span>
+玩家根据这个建议得到钱。如果玩家B拒绝了建议，两个玩家都空手离开。无论在哪一种情况下，实验都结束了。</p>
+<details class="recall">
+  <summary>页边注 · PDF 522</summary>
+  <div><p>新价格．新价格慚价格</p>
+<p>为什么不在这个价格上：加一分钱？</p>
+<p>图片来源：Vector脒：partment/Shutterstock.4川</p>
+</div>
+</details>
+
+<p>在继续进行之前，停下来并想想在这种情况下你会怎么做。如果你是玩家A，你会建议如何分这100美元？如果你是玩家B，你会接受什么建议？</p>
+<p>传统的经济理论假设在这种情况下，人们是理性的财富最大化者。这个假设得出了一个简单的预期：玩家A应该建议他得99美元，而B得1美元；而且，玩家B应该接受这个建议。毕竟，一旦提出了建议，玩家B只要从中得到点什么，他接受建议状况就会改善。此外，由于玩家A知道，接受建议符合玩家B的利益，所以，玩家A就没有理由给他的钱多于1美元。用博弈论（第17章中讨论的）的语言说，99一1分配是纳什均衡。</p>
+<p>但是，当实验经济学家让现实的人玩最后通牒博弈时，结果与这种预期差别很大。充当玩家B角色的人通常拒绝只给他1美元或类似的少量钱的建议。由于预料到这一点，扮演玩家A角色的人通常建议给玩家B的钱远远多于1美元。一些人将提出50一50的分法，但更经常的是，玩家A建议给玩家B30美元或40美元这样的量，并把大部分留给自己。在这种情况下，玩家B通常会接受建议。</p>
+<p>这说明了什么呢？合理的解释是人们部分受天生的公正观念的驱使。99一1的分法在许多人看来如此之不公正，以至于即使自己一无所获也要拒绝。与此相反，70一30的分法虽然仍不公正，但没有不公正到使人们放弃正常的利己。</p>
+<p>在我们对家庭和企业行为的整个研究中，天生的公正观念没有起到任何作用。但是，最后通牒博弈的结果表明，也许应该考虑这一点。例如，在第18章和第19章，我们讨论了劳动供求如何决定工资。一些经济学家提出，应该把企业支付给工人的工资的可观察到的公正性也包括在内。因此，当企业某一年获利特别丰厚时，工人（和玩家B一样）可能期望得到一份公正的奖金，尽管标准的均衡并没有给出这样的结果。企业（和玩家A一样）也可能由于担心工人会用降低努力、罢工甚至恶意破坏来惩罚企业而决定向工人支付高于均衡水平的工资。</p>
+<h3 id="2233-人们是前后不一致的">22.3.3 人们是前后不一致的<a class="td-heading-self-link" href="#2233-%e4%ba%ba%e4%bb%ac%e6%98%af%e5%89%8d%e5%90%8e%e4%b8%8d%e4%b8%80%e8%87%b4%e7%9a%84" aria-label="链接到此标题"></a>
+</h3>
+<p>设想有一些枯燥的工作，比如，洗衣服、扫自己门前路上的雪，或填写你的所得税表。现在考虑以下几个问题：</p>
+<p>（1）你偏好A（立即花50分钟做完这些事），还是B（明天花60分钟做这些事）？</p>
+<p>（2）你偏好A（在90天内花50分钟做这些事），还是B（花60分钟在91天内做这些事）？</p>
+<p>当提出这类问题时，许多人对问题（1）选B，而对问题（2）选当预<span id="page-a524" class="econ-anchor" aria-hidden="true"></span>
+期未来时[正如问题（2）那样]，他们使用于枯燥工作的时间最小化。但面对立即做这些事的情况时[正如问题0）那样]，他们又选择了拖延。</p>
+<details class="recall">
+  <summary>页边注 · PDF 523</summary>
+  <div><p>475</p>
+</div>
+</details>
+
+<p>在一些方面，这种行为并不令人惊讶：每个人都时常会拖一拖。但是，从理性人理论的角度看，这令人困惑。假设，对问题（2）的回答，一个人选择在90天内花50分钟。然后，当第90天到来时，我们允许他改变自己的主意。实际上，这时他就面对问题（1），因此，他选择在明天做这件事。但是，为什么仅仅是时间的流逝就会影响他做出的选择呢？</p>
+<p>生活中人们经常为自己制订计划一，但他们并没有遵守计划。一个吸烟者答应戒烟，但在吸完最后一支烟的几小时里，他又要求再吸一支并违背了诺言</p>
+<p>一个想减肥的人答应不再吃甜点，但当侍者端来甜点盘时，他又把诺言忘了。在这两种情况下，即时满足的欲望使他们放弃了自己过去的计划。</p>
+<p>一些经济学家认为，消费一储蓄决策是人们总是表现出这种不一致性的重要例子。对许多人来说，支出提供了即时满足。储蓄，如同放弃香烟和甜点一样，要求为遥远未来的报酬而做出现时的牺牲。而且，也正如许多吸烟者希望自己戒烟和许多超重的人希望自己吃得少一点一样，许多消费者希望自己储蓄更多的收入。根据一份调查，76％的美国人说他们的储蓄将不够退休后使用。</p>
+<p>这种前后不一致性暗含着人们应该努力用一些方法使自己忠于未来并按计划行事。想戒烟的吸烟者可以把他的烟扔掉，想减肥的人可以锁住电冰箱。一个储蓄太少的人该怎么做呢？他应该找到某种方法在他花钱之前把钱锁起来。一些退休金账户，如(k)，正是起到了这一作用。一个工人可以同意在他看到钱之前就从他的工资支票中划出一些钱。在退休之前可以使用存人这个账户的钱，但需要交罚金。也许这就是这些退休金账户如此受欢迎的原因之一：它们制止了人们自己即时满足的欲望。</p>
+<p>即问即答描述人的决策不同于传统经济理论中理性人决策的至少三个方面。</p>
+<p>新闻摘录</p>
+<p><strong>新闻摘录 脑科学能改善经济学吗</strong></p>
+<p>一些学者认为，研究大脑生物学能改善我们对经济行为的理解。</p>
+<p>神经经济学革命</p>
+<p>Robert上ShiIIer</p>
+<p>经济学正处于一次革命的开端，这场革命的源起出人意料：医学院及§其研究设备。神经科学——研究大脑这种物质器官如何实际运行的科学．——正开始改变我们对人是如何做出决策的认识。这些发现将不可避<span id="page-a525" class="econ-anchor" aria-hidden="true"></span>
+免地改变我们思考经济如何运行的方式。简言之，我们正处在“神经经济学&quot;的开端。</p>
+<details class="recall">
+  <summary>页边注 · PDF 524</summary>
+  <div><p>0一位神经经济学家正在工作。</p>
+<p>图片来源：Andrew Rich/、</p>
+</div>
+</details>
+
+<p>努力把神经科学与经济学联系起来仅仅是最近几年的事，神经经济学的发展仍处于初级阶段。但它的开端遵循了一个模式：科学的革命往往来自完全不可预测的地方。如果一门科学没有彻底的新研究方法进入视野，这门科学就会死气沉沉。学者仍会陷入他们的方法之中——用大家取得共识的语言与方法来研究其学科原理——从而使科学研究变得单调乏味，琐碎平庸。</p>
+<p>然后，某一天某个完全没有在这些研究方法中浸淫过的人带来了令人振奋的东西——种新想法，这种新想法吸引了年轻学者和极少数叛逆的老学者，他们愿意学习一门不同的科学及其不同的研究方法。在这个过程的某一点上，一场科学革命就诞生了。</p>
+<p>就在最近，神经经济学经历了几个关键的里程碑，尤其是去年神经科学家保罗·格利姆彻（Paul Glimcher）的《神经经济学分析基础》（Founda-冂s Neuroeconomic Analysis)的出版——书名直指保罗．萨缪尔森（Paul Samuelson）1947年出版的经典著作《经济分析基础〉（Foundations0了Economi℃Analysis)，后面这本书奠定了经济理论早期革命的开始。格利姆彻现在任教于纽约大学经济系（他也在纽约大学神经科学中心工作）。</p>
+<p>但是，在大多数经济学家看来，格利姆彻好像来自外太空。毕竟，他的博士学位来自宾夕法尼亚大学医学院的神经科学系。而且，像他这样的神经经济学家之所以进行这些远远超出了他们传统同事们所习惯的范围的研究，是因为他们通过把经济学与特定脑结构联系在一起来试图改进某些经济学的核心概念。</p>
+<p>现代经济学和金融学理论主要根据的假设是，人是理性的，因此，他们有条理地使自己的幸福最大化，或者像经济学家所说的，使自己的“效用&quot;最大化。当萨缪尔森在他的1947年的著作中论述这个问题时，他并没有观察人们的大脑，而是借用了“显示性偏好&quot;这个概念。人们的目标只能通过观察他们的经济活动显示出来。在萨缪尔森的指引下，一代又一代经济学家并没有把他们的研究建立在构成思想和行为基础的任何物质结构之上，而仅仅是建立在理性假设基础之上。</p>
+<p>因此，格利姆彻质疑流行的经济理论，并要在大脑中寻找经济理论的物质基础。他想通过发现构成效用基础的大脑机制，把“软&quot;的效用理论转变为“硬&quot;的效用理论．。</p>
+<p>格利姆彻特别想确定的是当人们面对不确定性时，处理效用理论的关键因素的脑结构到底是怎样的：0）主观价值，（2）概率，（3）主观价值与概率的产物（预期主观价值），以及（4）某种神经运算机制，这种机制可以把具有最高“预期主观价值”的因素挑选出来“</p>
+<p>虽然格利姆彻和他的同事发现了引人入胜的证据，但是，他们还没有找到大部分基础性的脑结构。也许这是因为这些结构根本不存在，效用最大化理论是错误的，或者至少需要彻底改造。如果是这样的话，这个发<span id="page-a526" class="econ-anchor" aria-hidden="true"></span>
+现就可以动摇经济学的基础。</p>
+<p>另一个让神经科学家们激动的研究方向是大脑如何处理模糊的情形，比如不知道概率有多大，或者没有其他高度相关的信息。科学家发现，当概率确定时和概率未明时用于处理问题的脑区域是不同的。这些研究有助于我们解释人们如何处理不确定性和风险，比如说，危机时的金融市场。</p>
+<p>约翰·梅纳德·凯恩斯认为，大多数经济决策是在不知概率的模糊状态下做出的。他得出结论说：我们的许多经济周期是由“动物精神&quot;的波动而引发的，这种头脑里的想法是经济学家还无法作出解释的。</p>
+<p>当然，经济学的问题是，对于任何一次危机，往往是有多少经济学家就有多少种解释。一个经济体显然是一个相当复杂的结构，如何弄清它的真相取决于对其法律、管制、商业实践和惯例，以及资产负债表等许多细节的理解。</p>
+<p>但有可能会有一天，我们能通过更好地理解构成脑功能基础的物质结构来更深入地了解经济如何运行——或者如何不运行。这些结构通过轴突和树突相互联系的神经网络——使大脑可以与计算机相类比——计算机是通过电流相互联系的晶体管网络。经济是下一个类比、通过电子设备和其他联结相互交流的人的网络。</p>
+<p>大脑、计算机和经济是三种设备，这三种设备的目的都是为了在协调个体的行为时解决关键的信息问题。大脑对应的个体是神经元，计算机对应的个体是晶体管，经济对应的个体是独立的个人。如果我们能够对这三种设备之一能解决的问题——以及它是如何排除障碍的——．有更深入的了解，我们就能学习到对这三者而言都有价值的东西。</p>
+<p>Shiller先生是耶鲁大学经济学教授。</p>
+<p>资料来源：Project Syndicate，November21，201L</p>
+<h2 id="224-结论">22.4 结论<a class="td-heading-self-link" href="#224-%e7%bb%93%e8%ae%ba" aria-label="链接到此标题"></a>
+</h2>
+<p>本章考察了微观经济学的前沿问题。你可能已经注意到，我们只是简述了思想，而没有完全展开这些思想。这不是偶然的。一个原因是，你可能在高级课程中会更详细地学习这些主题。另一个原因是，这些主题仍然是活跃的研究领域，因此，仍然在不断更新。</p>
+<p>为了说明这些主题如何适用于更广泛的情况，回想一下第1章中的经济学十大原理。其中一个原理是，市场通常是组织经济活动的一种好方法。另一个原理是，政府有时可以改善市场结果。当你学习经济学时，你可以更充分地领悟这些原理的真实性以及运用这些原理时应该注意的问<span id="page-a527" class="econ-anchor" aria-hidden="true"></span>
+题。不对称信息的研究应该使你更谨慎地对待市场结果；政治经济学的研究应该使你更谨慎地对待政府的解决方法；而行为经济学的研究应该使你更谨慎地对待依靠人的决策的任何一种制度，既包括市场也包括政府。</p>
+<p>如果说这些主题有一个统一的观点，那就是：生活是杂乱的。信息是不完全的，政府是不完善的，人也是不完美的。当然，在你开始学习经济学之前，你早就知道这些。但是，如果经济学家要解释，或者甚至要改善周围的世界，就需要尽可能准确地理解这些不完善之处。</p>
+<h2 id="内容提要">内容提要<a class="td-heading-self-link" href="#%e5%86%85%e5%ae%b9%e6%8f%90%e8%a6%81" aria-label="链接到此标题"></a>
+</h2>
+<p>0在许多经济交易中，信息是不对称的。当存在隐蔽性行为时，委托人会关注因代理人道德风险问题引起的损失。当存在隐蔽性特征时，买者会关注卖者中的逆向选择问题。私人市场有时用发信号和筛选来应对不对称信息。</p>
+<p>0虽然政府政策有时可以改善市场结果，但政府本身也是不完善的制度。康多塞悖论说明，多数原则并没有产生可传递的社会偏好；而阿罗不可能性定理说</p>
+<h2 id="关键概念">关键概念<a class="td-heading-self-link" href="#%e5%85%b3%e9%94%ae%e6%a6%82%e5%bf%b5" aria-label="链接到此标题"></a>
+</h2>
+<p>道德风险</p>
+<p>发信号代理人</p>
+<p>筛选委托人</p>
+<p>政治经济学康多塞悖论逆向选择</p>
+<h2 id="复习题">复习题<a class="td-heading-self-link" href="#%e5%a4%8d%e4%b9%a0%e9%a2%98" aria-label="链接到此标题"></a>
+</h2>
+<p>1.．什么是道德风险？列出雇主为了降低这个问题的严重性可能会做的三件事。</p>
+<p>2．什么是逆向选择？举出可能存在逆向选择问题的一个市场的例子。</p>
+<p>3．给发信号和筛选下定义，并各举出一个例子。</p>
+<p>4．康多塞发现的投票的非正常特征是</p>
+<p>#78</p>
+<p>明，没有一种投票制度是完美的。在许多情况下，民主制度将产生中值选民想要的结果，而无论其他选民的偏好是什么。此外，那些决定政府政策的人会受到利己而不是国家利益的驱动。</p>
+<p>0心理学和经济学的研究表明，人的决策比传统经济理论所假设的要复杂。人们并不总是理性的，他们关心经济结果的公正性（即使对他们自己有不利影响),而且，他们可能具有前后不一致性。</p>
+<p>阿罗不可能性定理中值选民定理</p>
+<p>行为经济学</p>
+<p>什么？</p>
+<p>5．解释为什么多数原则代表了中值选民的偏好，而不是平均选民的偏好。</p>
+<p>6．描述最后通牒博弈。传统经济理论预期这个博弈的结果是什么？实验证实了这种预期吗？解释原因。</p>
+<p>第22章</p>
+<span id="page-a528" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="快速多选">快速多选<a class="td-heading-self-link" href="#%e5%bf%ab%e9%80%9f%e5%a4%9a%e9%80%89" aria-label="链接到此标题"></a>
+</h2>
+<p>1.由于Elaine有重大的家族遗传病史，她购买了医疗保险，而她的朋友Jerry家族健康，没有买医疗保险。这是</p>
+<p>的例子。</p>
+<p>a.道德风险</p>
+<p>b.逆向选择c·发信号</p>
+<p>d.筛选</p>
+<p>#79</p>
+<p>2，George有人寿保险，如果他去世，就会给他家人100万美元。因此，他毫不犹豫地享受他喜欢的蹦极爱好。这是的例子。</p>
+<p>a.道德风险</p>
+<p>溪逆向选择c·发信号</p>
+<p>d.筛选</p>
+<p>3，在出售任何一份医疗保险之前，Kramer保险公司都要求申请者进行体检。那些有重大先天健康问题的人要交纳更多的保费。这是</p>
+<p>的例子。</p>
+<p>a.道德风险</p>
+<p>b.逆向选择c，发信号</p>
+<p>d.筛选</p>
+<p>4．康多塞悖论通过说明两两多数领先的投票</p>
+<p>，证明了阿罗不可能性定理。</p>
+<h2 id="问题与应用">问题与应用<a class="td-heading-self-link" href="#%e9%97%ae%e9%a2%98%e4%b8%8e%e5%ba%94%e7%94%a8" aria-label="链接到此标题"></a>
+</h2>
+<p>1.下列每一种情况都涉及道德风险。在每种情况下，确定委托人和代理人，并解释为什么存在不对称信息。所描述的行为如何减少了道德风险问题？</p>
+<p>a.房东要求房客支付保证金。</p>
+<p>b.企业把在未来以既定价格购买公司股票的期权作为对高层管理人员的报酬。</p>
+<p>c庵汽车保险公司对在汽车上安装防盗器的客户提供折扣。</p>
+<p>2，假设“长寿健康医疗保险公司”对一种家庭保险单每年收取5000美元。公司总裁建议，为了增加利润，公司把每年的价格提高到6000美元。如果企业采纳</p>
+<p>·与确定性原则并不一致</p>
+<p>b.引起不可传递的社会偏好c．违背了不相关选择的独立性d.会使一个人成为独裁者</p>
+<p>5．两、个政党候选人竞选某镇镇长，竞选的关键问题是每年7月4日国庆烟火晚会上花多少钱。在100个选民中，40个人想花3万美元，30个人想花1万美元，而30个人想一分不花。在这个问题中获胜的立场是</p>
+<p>b.1.5万美元a.1万美元</p>
+<p>c·2万美元</p>
+<p>d.3万美元</p>
+<p>6．被称为最后通牒博弈的实验说明人们</p>
+<p>·对自己的能力过度自信</p>
+<p>b.在策略上采用了纳什均衡即使对自己不利，也关注公正d.会做出前后不一致的决策</p>
+<p>了这个建议，会产生什么经济问题？平均而言，企业的客户群中健康的人会更多还是不健康的人会更多？公司的利润一定会增加吗？</p>
+<p>3、本章的案例研究描述了男朋友如何通过向女朋友赠送适当的礼物发出“他爱她”的信号。你认为说“我爱你”能否也算做一种信号？为什么？</p>
+<p>4．一些艾滋病宣传员认为，不应该允许医疗保险公司问申请者是否感染了引起艾滋病的HIV病毒。这种规定将帮助还是伤害那些HIV呈阳性的人？这种规定将帮助还是伤害那些HIV不呈阳性的人？这种规定将加剧还是减缓医疗保</p>
+<span id="page-a529" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch22/a529-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 529 页">
+    <img src="/design-notes/economics/ch22/a529-0.svg" width="1247" height="1760" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 529 页">
+  </a>
+  <figcaption>图表 · PDF 第 529 页</figcaption>
+</figure>
+
+<p>第22章<span id="page-a530" class="econ-anchor" aria-hidden="true"></span>
+买一张DVD的成本为巧美元，由室友平分，因此，每部电影每人支付3美元。</p>
+<p>a.有效率的看电影数量（即使总剩余最大化的数量）是几部？</p>
+<p>b.从每个室友的角度看，偏好的电影数量是几部？</p>
+<p>c“中值室友的偏好是什么？</p>
+<p>d.如果室友在有效结果和中值投票人的偏好之间进行投票，每个人会如何投票？哪一个结果会得到大多数票？</p>
+<p>e.如果一个室友提出了一个不同数量的电影的建议，他的建议能战胜中投票的赢者吗？</p>
+<p>f.在公共物品的提供中，多数原则能达到有效率的结果吗？</p>
+<p>9．两家冰淇淋店正在一条一英里的海岸上</p>
+<p>选址。人们都沿着海岸均匀分布，坐在海滩上的每个人每天从离自己最近的店买一个冰淇淋蛋卷。每个冰淇淋卖者都想使自己的顾客数量最大化。这两家店应设在沿海岸的什么地方？这种结果使你想到了本章中的哪一个结论？</p>
+<p>10．政府正考虑两种帮助穷人的方法：给他、们分发现金或给他们分发免费食物：</p>
+<p>a.根据标准的理性消费者理论，给出一种支持分发现金的论点。</p>
+<p>b.根据信息不对称，给出一种支持分发免费食物比分发现金好的观点。</p>
+<p>c·根据行为经济学理论，给出一种支持分发免费食物好于分发现金的观点。</p>
+<h2 id="review">一、术语、人物与概念<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>本章术语速查 · 8 项</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch22/#page-a510">代理人</a>　·　§ 22.1　·　PDF 510</li>
+<li><a href="/design-notes/economics/ch22/#page-a510">道德风险</a>　·　§ 22.1　·　PDF 510</li>
+<li><a href="/design-notes/economics/ch22/#page-a512">逆向选择</a>　·　§ 22.1　·　PDF 512</li>
+<li><a href="/design-notes/economics/ch22/#page-a512">发信号</a>　·　§ 22.1　·　PDF 512</li>
+<li><a href="/design-notes/economics/ch22/#page-a514">筛选</a>　·　§ 22.1　·　PDF 514</li>
+<li><a href="/design-notes/economics/ch22/#page-a516">投票悖论</a>　·　§ 22.2　·　PDF 516</li>
+<li><a href="/design-notes/economics/ch22/#page-a515">中位选民</a>　·　§ 22.2　·　PDF 515</li>
+<li><a href="/design-notes/economics/ch22/#page-a520">行为经济学</a>　·　§ 22.3　·　PDF 520</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>经济决策会受到信息不完整、集体决策规则和人的心理偏差影响。隐藏行动与隐藏特征需要不同的应对方法。个人偏好一致有序也不能保证集体选择同样有序。</p>
+<h2 id="study-points">三、按原文顺序梳理的知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><em>核心</em> <strong>代理人</strong>　代表委托人行动、但利益可能与委托人不同的人。 <a href="/design-notes/economics/ch22/#page-a510">§ 22.1 · PDF 510</a></li>
+<li><em>核心</em> <strong>道德风险</strong>　行动难以观察时，行为者可能降低努力或谨慎程度。 <a href="/design-notes/economics/ch22/#page-a510">§ 22.1 · PDF 510</a></li>
+<li><em>核心</em> <strong>逆向选择</strong>　信息较少的一方可能遇到不利的交易对象组合。 <a href="/design-notes/economics/ch22/#page-a512">§ 22.1 · PDF 512</a></li>
+<li><em>核心</em> <strong>发信号</strong>　有私人信息的一方用行动传递可信信息。 <a href="/design-notes/economics/ch22/#page-a512">§ 22.1 · PDF 512</a></li>
+<li><em>核心</em> <strong>筛选</strong>　信息较少的一方设计选择，让对方显露特征。 <a href="/design-notes/economics/ch22/#page-a514">§ 22.1 · PDF 514</a></li>
+<li><em>核心</em> <strong>投票悖论</strong>　两两多数表决可能出现循环，结果受到议程影响。 <a href="/design-notes/economics/ch22/#page-a516">§ 22.2 · PDF 516</a></li>
+<li><em>核心</em> <strong>中位选民</strong>　在单维议题和单峰偏好等条件下，中位选民的偏好举足轻重。 <a href="/design-notes/economics/ch22/#page-a515">§ 22.2 · PDF 515</a></li>
+<li><em>核心</em> <strong>行为经济学</strong>　研究有限理性、公平偏好与时间不一致如何影响选择。 <a href="/design-notes/economics/ch22/#page-a520">§ 22.3 · PDF 520</a></li>
+</ol>
+<details class="recall">
+  <summary>回到原书 · 小节、专栏与案例</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch22/#page-a510">22.1.1 隐蔽性行为：委托人、代理人及道德风险</a>　·　PDF 510</li>
+<li><a href="/design-notes/economics/ch22/#page-a511">参考资料 公司管理</a>　·　PDF 511</li>
+<li><a href="/design-notes/economics/ch22/#page-a512">22.1.2 隐蔽性特征：逆向选择和次品问题</a>　·　PDF 512</li>
+<li><a href="/design-notes/economics/ch22/#page-a512">22.1.3 为传递私人信息发信号</a>　·　PDF 512</li>
+<li><a href="/design-notes/economics/ch22/#page-a513">案例研究 作为信号的礼物</a>　·　PDF 513</li>
+<li><a href="/design-notes/economics/ch22/#page-a514">22.1.4 引起信息披露的筛选</a>　·　PDF 514</li>
+<li><a href="/design-notes/economics/ch22/#page-a515">22.1.5 不对称信息与公共政策</a>　·　PDF 515</li>
+<li><a href="/design-notes/economics/ch22/#page-a516">22.2.1 康多塞投票悖论</a>　·　PDF 516</li>
+<li><a href="/design-notes/economics/ch22/#page-a517">22.2.2 阿罗不可能性定理</a>　·　PDF 517</li>
+<li><a href="/design-notes/economics/ch22/#page-a518">22.2.3 中值选民说了算</a>　·　PDF 518</li>
+<li><a href="/design-notes/economics/ch22/#page-a519">22.2.4 政治家也是人</a>　·　PDF 519</li>
+<li><a href="/design-notes/economics/ch22/#page-a520">22.3.1 人们并不总是理性的</a>　·　PDF 520</li>
+<li><a href="/design-notes/economics/ch22/#page-a522">案例研究 左位偏差</a>　·　PDF 522</li>
+<li><a href="/design-notes/economics/ch22/#page-a522">22.3.2 人们关注公正</a>　·　PDF 522</li>
+<li><a href="/design-notes/economics/ch22/#page-a523">22.3.3 人们是前后不一致的</a>　·　PDF 523</li>
+<li><a href="/design-notes/economics/ch22/#page-a524">新闻摘录 脑科学能改善经济学吗</a>　·　PDF 524</li>
+</ul>
+</div>
+</details>
+
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<p>卖者更了解质量 → 买者只能按平均质量出价 → 优质商品可能退出 → 市场平均质量下降</p>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>投保前不知道谁风险高，和投保后疏于防范有什么不同？</summary>
+  <div><p>前者涉及隐藏特征与逆向选择，后者涉及隐藏行动与道德风险。</p>
+</div>
+</details>
+
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>先分清谁知道什么，再看制度怎样改变行为。</strong></p>
+<p><a href="/design-notes/economics/ch21/">第 21 章</a>　·　<a href="/design-notes/economics/">全书目录</a>　·　<a href="/design-notes/economics/ch23/">第 23 章</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/ch21/"
+    aria-label="上一页 - 第 21 章 · 消费者选择理论" title="第 21 章 · 消费者选择理论" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 21 章 · 消费者选择理论</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/economics/ch23/"
+    aria-label="下一页 - 第 23 章 · 一国收入的衡量" title="第 23 章 · 一国收入的衡量" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 23 章 · 一国收入的衡量</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#221-不对称信息">22.1 不对称信息</a>
+      <ul>
+        <li><a href="#2211-隐蔽性行为委托人代理人及道德风险">22.1.1 隐蔽性行为：委托人、代理人及道德风险</a></li>
+        <li><a href="#2212-隐蔽性特征逆向选择和次品问题">22.1.2 隐蔽性特征：逆向选择和次品问题</a></li>
+        <li><a href="#2213-为传递私人信息发信号">22.1.3 为传递私人信息发信号</a></li>
+        <li><a href="#2214-引起信息披露的筛选">22.1.4 引起信息披露的筛选</a></li>
+        <li><a href="#2215-不对称信息与公共政策">22.1.5 不对称信息与公共政策</a></li>
+      </ul>
+    </li>
+    <li><a href="#222-政治经济学">22.2 政治经济学</a>
+      <ul>
+        <li><a href="#2221-康多塞投票悖论">22.2.1 康多塞投票悖论</a></li>
+        <li><a href="#2222-阿罗不可能性定理">22.2.2 阿罗不可能性定理</a></li>
+        <li><a href="#2223-中值选民说了算">22.2.3 中值选民说了算</a></li>
+        <li><a href="#2224-政治家也是人">22.2.4 政治家也是人</a></li>
+      </ul>
+    </li>
+    <li><a href="#223-行为经济学">22.3 行为经济学</a>
+      <ul>
+        <li><a href="#2231-人们并不总是理性的">22.3.1 人们并不总是理性的</a></li>
+        <li><a href="#2232-人们关注公正">22.3.2 人们关注公正</a></li>
+        <li><a href="#2233-人们是前后不一致的">22.3.3 人们是前后不一致的</a></li>
+      </ul>
+    </li>
+    <li><a href="#224-结论">22.4 结论</a></li>
+    <li><a href="#内容提要">内容提要</a></li>
+    <li><a href="#关键概念">关键概念</a></li>
+    <li><a href="#复习题">复习题</a></li>
+    <li><a href="#快速多选">快速多选</a></li>
+    <li><a href="#问题与应用">问题与应用</a></li>
+    <li><a href="#review">一、术语、人物与概念</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的知识点</a></li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/ch22/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/ch22/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/ch22/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/ch22/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>

@@ -1,0 +1,1877 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/ch23/index.md">
+
+<link rel="prev" href="/design-notes/economics/ch22/">
+<link rel="next" href="/design-notes/economics/ch24/"><meta name="robots" content="index, follow">
+
+
+<title>第 23 章 · 一国收入的衡量 | 设计笔记</title>
+<meta name="description" content="经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 19–44 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当你上完学并开始寻找一份全职工作时，你的经历将在很大程度上受当时经济状况的制约。在一些年份，整个经济的企业都在扩大其物品与服务的生产，就业增加，找到一份工作很容易。而在另一些年份，企业削减生产，就业减少，找到一份好工作要花费很长时间。毫不奇怪，任何一个大学毕业生都愿意在经济扩张的年份进入劳动力队伍，而不愿意在经济收缩的年份进入。">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/ch23/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/ch23/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/ch23/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 23 章 · 一国收入的衡量">
+	<meta property="og:description" content="经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 19–44 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当你上完学并开始寻找一份全职工作时，你的经历将在很大程度上受当时经济状况的制约。在一些年份，整个经济的企业都在扩大其物品与服务的生产，就业增加，找到一份工作很容易。而在另一些年份，企业削减生产，就业减少，找到一份好工作要花费很长时间。毫不奇怪，任何一个大学毕业生都愿意在经济扩张的年份进入劳动力队伍，而不愿意在经济收缩的年份进入。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 19–44 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n当你上完学并开始寻找一份全职工作时，你的经历将在很大程度上受当时经济状况的制约。在一些年份，整个经济的企业都在扩大其物品与服务的生产，就业增加，找到一份工作很容易。而在另一些年份，企业削减生产，就业减少，找到一份好工作要花费很长时间。毫不奇怪，任何一个大学毕业生都愿意在经济扩张的年份进入劳动力队伍，而不愿意在经济收缩的年份进入。","headline":"第 23 章 · 一国收入的衡量","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/ch23/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/ch23/","name":"第 23 章 · 一国收入的衡量","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 23 章 · 一国收入的衡量">
+	<meta name="twitter:description" content="经济学原理　·　宏观经济学分册　第 7 版　·　PDF 第 19–44 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当你上完学并开始寻找一份全职工作时，你的经历将在很大程度上受当时经济状况的制约。在一些年份，整个经济的企业都在扩大其物品与服务的生产，就业增加，找到一份工作很容易。而在另一些年份，企业削减生产，就业减少，找到一份好工作要花费很长时间。毫不奇怪，任何一个大学毕业生都愿意在经济扩张的年份进入劳动力队伍，而不愿意在经济收缩的年份进入。">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/ch23/" aria-current="page" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-b/" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 23 章 · 一国收入的衡量</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch23/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch23/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/ch23/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 23 章 · 一国收入的衡量</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="/design-notes/economics/">经济学原理</a>　·　宏观经济学分册　第 7 版　·　PDF 第 19–44 页　·　<a href="/design-notes/econ-text/ch23.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<p class="study-links"><a href="/design-notes/economics/ch23/#review">术语速查</a> <a href="/design-notes/economics/ch23/#main-idea">章节主旨</a> <a href="/design-notes/economics/ch23/#study-points">知识点清单</a> <a href="/design-notes/economics/ch23/#relations">逻辑关系</a> <a href="/design-notes/economics/ch23/#mixups">易混淆点</a> <a href="/design-notes/economics/ch23/#takeaway">一句话总结</a></p>
+<span id="page-b019" class="econ-anchor" aria-hidden="true"></span>
+
+<p>当你上完学并开始寻找一份全职工作时，你的经历将在很大程度上受当时经济状况的制约。在一些年份，整个经济的企业都在扩大其物品与服务的生产，就业增加，找到一份工作很容易。而在另一些年份，企业削减生产，就业减少，找到一份好工作要花费很长时间。毫不奇怪，任何一个大学毕业生都愿意在经济扩张的年份进入劳动力队伍，而不愿意在经济收缩的年份进入。</p>
+<p>由于整体经济的健康深深地影响着我们每一个人，所以，新闻媒体广泛报道经济状况的变动。实际上我们在翻阅报纸、浏览网上新闻或观看电视时都会看到新发布的经济统计数字。这些统计数字可以衡量经济中所有人的总收入（国内生产总值，即GDP）、平均物价上升或下降的比率（通货膨胀或通货紧缩）、劳动力中失去工作的人所占的百分比（失业）、商店的总销售额（零售额），或者美国与世界其他国家之间贸易的不平衡量（贸易赤字）。所有这些统计数字都是宏观经济的。它们告诉我们的不是关于某个家庭、企业或市场的情况，而是关于整体经济的情况</p>
+<p>你可以回忆一下第2章，经济学分为两个分支：微观经济学和宏观经济学。微观经济学（mi“oeconomics）研究家庭和企业如何做出决策，以及它们如何在市场上相互影响。宏观经济学(macroeconomics)研究整个经济。宏观经济学的目标是解释同时影响许多家庭、企业和市场的经济变化。宏观经济学家解决各种各样的问题：为什么一些国家的平均收入高，而另一些国家的平均收入低？为什么物价有时上升迅速，而在另一些时候较为稳定？为什么生产和就业在一些年份扩张，而在另一些年份收缩？如果可能的话，政府可以用什么方法来促进收入迅速增长、通货膨胀率降低和就业稳定呢？这些问题在本质上都是属于宏观经济的，因为它们涉及整体经济的运行。</p>
+<p>由于整体经济只是在许多市场上相互影响的许多家庭和企业的集合，所以微观经济学和宏观经济学密切相关。例如，供给和需求这种基本工具既是微观经济分析的中心，又是宏观经济分析的中心。但对经济整<span id="page-b020" class="econ-anchor" aria-hidden="true"></span>
+体的研究又提出了一些新颖而且迷人的挑战</p>
+<details class="recall">
+  <summary>页边注 · PDF 19</summary>
+  <div><p>#83微观经济学，研究家庭和企业如何做出决策，以及它们如何在市场上相互影响。</p>
+<p>宏观经济学，研究整体经济现象，包括通货膨胀、失业和经济增长。</p>
+</div>
+</details>
+
+<p>在本章和下一章中，我们将讨论经济学家和决策者用来监测整体经济状况的一些数据。这些数据反映了宏观经济学家试图解释的经济变动。本章考察国内生产总值，它衡量的是一国的总收入。GDP是最受瞩目的经济统计数字，因为它被认为是衡量社会经济福利最好的一个指标</p>
+<h2 id="231-经济的收入与支出">23.1 经济的收入与支出<a class="td-heading-self-link" href="#231-%e7%bb%8f%e6%b5%8e%e7%9a%84%e6%94%b6%e5%85%a5%e4%b8%8e%e6%94%af%e5%87%ba" aria-label="链接到此标题"></a>
+</h2>
+<p>如果你要判断一个人在经济上是否成功，你首先要看他的收入。高收入者负担得起生活必需品和奢侈品。毫不奇怪，高收入者享有较高的生活水平——更好的住房、更好的医疗、更豪华的汽车、更充分的休假，等等。</p>
+<p>同样的逻辑也适用于一国的整体经济。当判断一国经济是富裕还是贫穷时，自然就会考察经济中所有人赚到的总收入。这正是国内生产总值的作用</p>
+<p>GDP同时衡量两件事：经济中所有人的总收入和用于经济中物品与服务产出的总支出。由于这两件事实际上是相同的，所以GDP既衡量总收入又衡量总支出。对一个整体经济而言，收入必定等于支出</p>
+<p>为什么这是正确的呢？一个经济的收入和其支出相同的原因就是每一次交易都有两方：买者和卖者。某个买者的1美元支出正是某个卖者的1美元收入。例如，Karen为Doug给她修剪草坪而支付100美元。在这种情况下，L)oug是服务的卖者，而Karen是买者。Doug赚了100美元，而Karen支出了100美元。因此，交易对经济的收入和支出做出了相同的贡献。无论作为总收入来衡量还是作为总支出来衡量，GDP都增加了100美元。</p>
+<p>说明收入和支出相等的另一种方法是用图23一1所示的循环流量图你也许还记得在第2章中这个图描述了一个简单经济中的家庭和企业之间的全部交易。这个图通过假设所有物品与服务由家庭购买，而且家庭支出了他们的全部收入而使事情简单化。在这个经济中，当家庭从企业购买物品与服务时，这蚱支出通过物品与服务市场流动。当企业反过来用从销售中得到的钱来支付工人的工资、土地所有者的租金和企业所有者的利润时，这些收入通过生产要素市场流动。货币不断地从家庭流向企业，然后又流回家庭</p>
+<p>GDP衡量货币的流量。我们可以用两种方法中的一种来计算这个经济的GDP：加总家庭的总支出或加总企业支付的总收入（工资、租金和利润）。由于经济中所有的支出最终要成为某人的收入，所以无论我们如何计算，GDP都是相同的</p>
+<span id="page-b021" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b021-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 21 页">
+    <img src="/design-notes/economics/ch23/b021-0.svg" width="1203" height="994" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 21 页">
+  </a>
+  <figcaption>图表 · PDF 第 21 页</figcaption>
+</figure>
+
+<p>当然，现实经济比图23所说明的经济要复杂得多。家庭并没有支出其全部收入：家庭要把他们的部分收入用于支付政府税收，还要为了未来使用而把部分收入用于储蓄。此外，家庭并没有购买经济中生产的全部物品与服务：一些物品与服务由政府购买，还有一些由计划未来用这些物品与服务生产自己产品的企业购买。但基本经验是相同的：无论是家庭、政府还是企业购买物品或服务，交易总有买者与卖者。因此，对整个经济而言，支出和收入总是相同的</p>
+<p>即问即答</p>
+<p>国内生产总值衡量哪两件事情？它如何可以同时衡量这两件事情？</p>
+<h2 id="232-国内生产总值的衡量">23.2 国内生产总值的衡量<a class="td-heading-self-link" href="#232-%e5%9b%bd%e5%86%85%e7%94%9f%e4%ba%a7%e6%80%bb%e5%80%bc%e7%9a%84%e8%a1%a1%e9%87%8f" aria-label="链接到此标题"></a>
+</h2>
+<p>我们已经在一般意义上讨论了国内生产总值的含义，现在可以更准确地说明如何衡量这个统计数字。下面是GDP的定义，这个定义的中心是把GDP作为对总支出的衡量：</p>
+<p>国内生产总值（灬5domestic product，GDP)是在某一既定时期个国家内生产的所有最终物品与服务的市场价值。</p>
+<p>第23章</p>
+<details class="recall">
+  <summary>页边注 · PDF 21</summary>
+  <div><p>家庭从企业购买物品与服务，企业用销售得到的收入来支付工人的工资、土地所有者的租金和企业所有者的利润。</p>
+<p>GDP等于家庭在市场上为物品和服务支付的总额。它也等于企业在市场上为生产要素支付的工资、租金和利润的总额。</p>
+<p>国内生产总值在某一既定时期一个国家内生产的所有最终物品与服务的市场价值。</p>
+</div>
+</details>
+
+<span id="page-b022" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2322-所有">23.2.2 “……所有……”<a class="td-heading-self-link" href="#2322-%e6%89%80%e6%9c%89" aria-label="链接到此标题"></a>
+</h3>
+<h3 id="2323-最终">23.2.3 “……最终……”<a class="td-heading-self-link" href="#2323-%e6%9c%80%e7%bb%88" aria-label="链接到此标题"></a>
+</h3>
+<p>这个定义看来是相当简单的。但实际上，在计算一个经济的GDP时许多微妙的问题出现了。因此，我们来仔细探讨这个定义中的每一个词</p>
+<h3 id="2321-市场价值">23.2.1 “……市场价值”<a class="td-heading-self-link" href="#2321-%e5%b8%82%e5%9c%ba%e4%bb%b7%e5%80%bc" aria-label="链接到此标题"></a>
+</h3>
+<p>你也许听到过一句谚语：“你无法比较苹果与橘子。&ldquo;但GDP正是要这样做。GDP要把许多种不同物品加总为一个经济活动价值的衡量指标。为了这样做，它使用了市场价格。由于市场价格衡量人们愿意为各种不同物品支付的量，所以市场价格反映了这些物品的价值。如果一个苹果的价格是一个橘子价格的2倍，那么一个苹果对GDP的贡献就是一个橘子的2倍</p>
+<p>一所有．．</p>
+<p>23.2.2</p>
+<p>GDP要成为全面的衡量指标。它包括在经济中生产并在市场上合法出售的所有东西。GDP不仅衡量苹果和橘子的市场价值，而且还衡量梨和葡萄、书和电影、理发和医疗等的市场价值</p>
+<p>GDP还包括由经济中住房存量提供的住房服务的市场价值。就租赁住房而言，这种价值很容易计算——．租金既等于房客的支出，又等于房东的收入。但许多人对自己所住的房子有所有权，因此并不付租金。政府通过估算租金价值而把这种自有房产的价值包括在GDP中。实际上，GDP是基于这样一个假设：所有者将房屋出租给自己，隐含的租金既包括在房东的支出中，又包括在其收入中，因此，它计人GDP。</p>
+<p>但是，还有一些物品没有纳人GDP中，因为衡量这些物品的价值十分困难。GDP不包括非法生产与销售的东西，例如非法的毒品。GDP也不包括在家庭内生产和消费，从而没有进入市场的东西。你在杂货店买的蔬菜是GDP的一部分，但你在自己花园里种的蔬菜却不是。</p>
+<p>这些没有包括在GDP中的东西有时会引起一些似是而非的结果例如，当Karen为给她修剪草坪而进行支付时，这种交易是GDP的一部分。如果Karen与Doug结婚，情况就变了。尽管l)oug仍然会为Ka-ren修剪草坪，但修剪草坪的价值就不属于GDP了，因为Doug的服务不再在市场上出售。因此，如果Karen和Doug结婚了,GDP就减少了。</p>
+<p>23，2，3</p>
+<p>当国际纸业公司生产出纸张，Hallmark公司用纸来生产贺卡时，纸被称为中间物品，而贺卡被称为最终物品。GDP只包括最终物品的价值<span id="page-b023" class="econ-anchor" aria-hidden="true"></span>
+这样做是因为中间物品的价值已经包括在最终物品的价格中了。把纸的市场价值与贺卡的市场价值相加就会重复计算。这就是说，会（不正确地）把纸的价值计算两次。</p>
+<p>当生产出来的一种中间物品没有被使用，而是增加了企业以后使用或出售的存货时，这个原则就出现了一个重要的例外。在这种情况下，中间物品被暂时作为“最终”物品，其价值作为存货投资成为GDP的一部分包括在内。因此，把存货加到GDP上，而当存货中的物品以后被使用或出售时，存货的减少再从GDP中扣除</p>
+<h3 id="2324-物品与服务">23.2.4 “……物品与服务……”<a class="td-heading-self-link" href="#2324-%e7%89%a9%e5%93%81%e4%b8%8e%e6%9c%8d%e5%8a%a1" aria-label="链接到此标题"></a>
+</h3>
+<p>GDP既包括有形的物品（食物、衣服、汽车），又包括无形的服务（理发、打扫房屋、看病）。当你购买了你最喜爱的乐队的CD时，你购买的是一种物品，购买价格是GDP的一部分。当你花钱去听同一个乐队的音乐会时，你购买的是服务，票价也是GDP的一部分。</p>
+<h3 id="2325-生产的">23.2.5 “……生产的……”<a class="td-heading-self-link" href="#2325-%e7%94%9f%e4%ba%a7%e7%9a%84" aria-label="链接到此标题"></a>
+</h3>
+<p>GDP包括现期生产的物品与服务。它不包括涉及过去生产的东西的交易。当福特汽车公司生产并销售一辆新汽车时，这辆汽车的价值包括在GDP中。当一个人把一辆二手车出售给另一个人时，二手车的价值不包括在GDP中</p>
+<h3 id="2326-一个国家内">23.2.6 “……一个国家内……”<a class="td-heading-self-link" href="#2326-%e4%b8%80%e4%b8%aa%e5%9b%bd%e5%ae%b6%e5%86%85" aria-label="链接到此标题"></a>
+</h3>
+<p>GDP衡量的生产价值局限于一个国家的地理范围之内。当一个加拿大公民暂时在美国工作时，他的产出是美国GDP的一部分。当一个美国公民在海地拥有一个工厂时，这个工厂的产出不是美国GDP的一部分（它是海地GDP的一部分）。因此，如果东西是在一国国内生产的，无论生产者的国籍如何，都包括在该国的GDP之中。</p>
+<h3 id="2327-在某一既定时期">23.2.7 “在某一既定时期……”<a class="td-heading-self-link" href="#2327-%e5%9c%a8%e6%9f%90%e4%b8%80%e6%97%a2%e5%ae%9a%e6%97%b6%e6%9c%9f" aria-label="链接到此标题"></a>
+</h3>
+<p>GDP衡量某一特定时期内发生的生产的价值。这个时期通常是一年或一个季度（三个月）。GDP衡量在这一段时期内经济收入与支出的流量。</p>
+<p>第23章<span id="page-b024" class="econ-anchor" aria-hidden="true"></span>
+当政府公布一个季度的GDP时，它通常按“年增长率&quot;来计算GDP。这意味着，所公布的季度GDP的数字是那个季度的收入与支出量乘以4。政府采用这种习惯做法是为了更易于比较季度与年度的GDP数字。</p>
+<p>此外，当政府公布季度GDP时，它提供的是用称为季度调整的统计程序修改之后的数据。未经调整的数据清楚表明，一年中某个时期生产的物品与服务多于其他时期。（正如你会猜到的，12月份的圣诞节购物旺季是一个高点。）当监测经济状况时，经济学家和决策者通常想撇开这些有规律的季节性变动。因此，政府统计学家调整季度数据，以避开季度性周期。在新闻中公布的GDP数据总是进行了这种季度性调整的现在我们再复习一下GDP的定义：</p>
+<p>国内生产总值（GDP）是在某一既定时期一个国家内生产的所有最终物品与服务的市场价值</p>
+<p>这个定义的中心是把GDP作为经济中的总支出。但是，不要忘记，一种物品或服务的买者的每一美元支出都要变为那种物品或服务卖者的收入。因此，除了运用这个定义以外，政府还要加总经济中的总收入《计算GDP的两种方法得出了几乎完全相同的答案。（为什么是“丿L乎”？尽管这两种衡量应该是完全相同的，但数据来源并不完全。GDP这两种计算结果之间的差额称为统计误差。）</p>
+<p>显然，GDP是衡量经济活动价值的一种复杂指标。在高级宏观经济学课程中，你将进一步了解由这种计算所产生的细微差别。但即使现在你也可以看到，这个定义中的每个词都有某种含义</p>
+<p>即问即答</p>
+<p>生产一磅汉堡包和生产一磅鱼子酱，哪一个对GDP的贡献更大？为什么？</p>
+<p>参考资料</p>
+<p>其他收入衡量指标</p>
+<p>当美国商务部每三个月计算一次本国的GDP时，它还计算收入的其他衡量指标，以更全面地反映经济中所出现的情况。这些其他衡量指标与GDP的不同之处是不包括或包括某些收入范畴。以下按从大到小的顺序简要地描述了五种收入衡量指标。</p>
+<p>国民生产总值（GNP）是一国永久居民（称为国民）所赚到的总收入。它与GDP的不同之处在于：它包括本国公民在国外赚到的收入，而不包括外国人在本国赚到的收入。例如，当一个加拿大公民暫时在美国工作时，他的产出是美国GDP的一部分，但不是美国GNP的一部分（而是加拿大GNP的一部分）。对包括美国在内的大部分国家来说，国内居民是大部分国内生产的承担者。因此，GDP和GNP是非常接近的。</p>
+<p>国民生产净值（NNP）是一国居民的总收入（）减折旧。折旧是经济中设备和建筑物存量的磨损或损耗，例如卡车报废和电脑过时。</p>
+<span id="page-b025" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="233-gdp的组成部分">23.3 GDP的组成部分<a class="td-heading-self-link" href="#233-gdp%e7%9a%84%e7%bb%84%e6%88%90%e9%83%a8%e5%88%86" aria-label="链接到此标题"></a>
+</h3>
+<p>在商务部提供的国民收入账户中，折旧被称为“固定资本的消费&rdquo;。</p>
+<p>国民收入是一国居民在物品与服务生产中赚到的总收入。它与国民生产净值几乎是相同的。这两个指标的不同是由于数据收集问题引起的统计误差。</p>
+<p>·个人收入是家庭和非公司制企业得到的收入。与国民收入不同，个人收入不包括留存收益——公司获得的但没有支付给其所有者的收入。它还要减去间接营业税（例如销售税）、公司所得税和对社会保障的支付（主要是社会保障税）。此外，个人收入还包括家庭从其持有的政府债券中得到的利息收入，以及家庭从政府转移支付项目中得到的收入，如福利和社会保障收入。</p>
+<p>个人可支配收入是家庭和非公司制企业在完成它们对政府的义务之后剩下的收入。它等于个人收入减个人税收和某些非税收支付（例如交通罚单）。</p>
+<p>虽然各种收入衡量指标在细节上不同，但是它们几乎总是说明了相同的经济状况。当GDP迅速增长时，这些收入衡量指标通常也迅速增长。当GDP减少时，这些衡量指标通常也减少。就监测整体经济的波动而言，我们用哪一种收入衡量指标无关紧要。</p>
+<h2 id="233-gdp-的组成部分">23.3 GDP 的组成部分<a class="td-heading-self-link" href="#233-gdp-%e7%9a%84%e7%bb%84%e6%88%90%e9%83%a8%e5%88%86" aria-label="链接到此标题"></a>
+</h2>
+<p>经济中的支出有多种形式。在任何时候,Smith一家人可能在BurgerKing餐馆吃午饭；福特汽车公司可能建立一个汽车厂；海军可能获得一艘潜艇；而英国航空公司可能从波音公司购买一架飞机。GDP包括了用于国内生产的物品和服务的所有支出形式。</p>
+<p>为了了解经济如何使用稀缺资源，经济学家研究GDP在各种类型支出中的构成。为了做到这一点，GDP（用Y表示）被分为四个组成部分：消费（c）、投资（/）、政府购买（0和净出口（NX）：</p>
+<p>Y=C+/+G+NX</p>
+<p>这个等式是一个恒等式——按等式中各个变量的定义，该等式必定成立。在这种情况下，由于GDP中每一美元的支出都属于GDP四个组成部分中的一个，所以四个组成部分的总和必然等于GDP。现在我们来进一步考察这四个组成部分。</p>
+<h3 id="2331-消费">23.3.1 消费<a class="td-heading-self-link" href="#2331-%e6%b6%88%e8%b4%b9" aria-label="链接到此标题"></a>
+</h3>
+<p>消费（“nsurn@（)ll）是家庭除购买新住房之外用于物品与服务的支<span id="page-b026" class="econ-anchor" aria-hidden="true"></span>
+出。“物品”包括家庭购买的汽车与家电等耐用品，以及食品和衣服等非耐用品。“服务”包括理发和医疗这类无形的东西。家庭用于教育的支出也包括在服务消费中〈虽然有人会认为教育更适合下一个组成部分）。</p>
+<details class="recall">
+  <summary>页边注 · PDF 25</summary>
+  <div><p>消费：#89家庭除购买新住房之外用于物品与服务的支出。</p>
+</div>
+</details>
+
+<h3 id="2332-投资">23.3.2 投资<a class="td-heading-self-link" href="#2332-%e6%8a%95%e8%b5%84" aria-label="链接到此标题"></a>
+</h3>
+<p>投资（investment）是对用于未来生产更多物品和服务的物品的购买。它是资本设备、存货和建筑物购买的总和。建筑物投资包括新住房支出。按习惯，新住房购买是划人投资而不划人消费的一种家庭支出形式。</p>
+<p>正如本章前面所提到的，存货累积的处理值得注意。当苹果公司生产了一台电脑但并不出售它，而是将它加到其存货中时，则假设自己“购买了”这台电脑。这就是说，国民收入会计师会把这台电脑作为苹果公司投资支出的一部分来处理。（如果苹果公司以后卖出了存货中的这台电脑，这时其存货投资就将是负的，抵消了买者的正支出。）用这种方法处理存货是因为GDP衡量的是经济生产的价值，而且增加到存货中的物品是这个时期生产的一部分。</p>
+<p>要注意的是，GDP核算中用的投资这个词不同于你在日常谈话中所听到的这个词。当你听到投资这个词时，你也许会想到金融投资，如股票、债券以及共同基金——在本书的后面我们要研究这个问题。与此相反，由于GDP衡量对物品与服务的支出，因此这里投资这个词是指购买未来用于生产其他物品的物品（例如资本设备、建筑物和存货）。</p>
+<h3 id="2333-政府购买">23.3.3 政府购买<a class="td-heading-self-link" href="#2333-%e6%94%bf%e5%ba%9c%e8%b4%ad%e4%b9%b0" aria-label="链接到此标题"></a>
+</h3>
+<p>政府购买（government purchase)包括地方州和联邦政府用于物品与服务的支出。它包括政府员工的薪水和用于公务的支出。近年来，美国国民收入账户更名为更长的“政府消费支出和总投资”，但在本书中，我们将继续采用传统且较短的术语“政府购买”</p>
+<p>要对“政府购买”的含义做一个说明。当政府为一位陆军将军或中小学教师支付薪水时，这份薪水是政府购买的一部分。但是，当政府向一个老年人支付社会保障补助或者向刚刚被解雇的工人支付失业保险补助时，事情就完全不同了：这些政府支出被称为转移支付，因为它们并不用于交换现期生产的物品与服务。转移支付改变了家庭收入，但并没有反映经济的生产。（从宏观经济的角度看，转移支付像负的税收。）由于GDP要衡量来自物品与服务生产的收入和用于这些物品与服务生产的支出，所以转移支付不计人政府购买。</p>
+<details class="recall">
+  <summary>页边注 · PDF 26</summary>
+  <div><p>投资．用于资本设备、存货和建筑物的支出，包括家庭用于购买新住房的支出。</p>
+<p>4叨</p>
+<p>政府购买：地方、廾和联邦政府用于物品与服务的支出。</p>
+</div>
+</details>
+
+<span id="page-b027" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="2334-净出口">23.3.4 净出口<a class="td-heading-self-link" href="#2334-%e5%87%80%e5%87%ba%e5%8f%a3" aria-label="链接到此标题"></a>
+</h3>
+<p>净出口（export）等于外国对国内生产的物品的购买（出口）减国内对外国物品的购买（进口）。一家国内企业把产品卖给别国的买者，比如，波音向英国航空公司销售一架飞机，就增加了美国的净出口。</p>
+<p>“净出口&quot;中的“净&quot;指从出口中减去进口这一事实。之所以要减去进口，是因为GDP的其他组成部分包括进口的物品与服务。例如，假设一个家庭向瑞典汽车制造商沃尔沃公司购买了一辆价值4万美元的汽车。这个交易增加了4万美元的消费，因为购买汽车是消费支出的一部分。它还减少了净出口4万美元，因为汽车是进口的。换句话说，净出口包括国外生产的物品与服务（符号为负），因为这些物品和服务包括在消费、投资和政府购买中（符号为正）。因此，当国内的家庭、企业或政府购买了国外的物品与服务时，这种购买就减少了净出口，但由于它还增加了消费、投资或政府购买，所以并不影响GDP</p>
+<p>案例研究</p>
+<p>美国GDP的组成部分</p>
+<p>表23一1说明了2012年美国GDP的构成。这一年美国的GDP超过了巧万亿美元。把这个数字除以2012年美国的人口3，14亿，得出每个人的C,D以有时称为人均GDP)。2012年平均每个美国人的收入和支出是49923美元。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b027-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 27 页">
+    <img src="/design-notes/economics/ch23/b027-0.svg" width="1216" height="643" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 27 页">
+  </a>
+  <figcaption>图表 · PDF 第 27 页</figcaption>
+</figure>
+
+<p>买外国物品的支出。</p>
+<p>第23章<span id="page-b028" class="econ-anchor" aria-hidden="true"></span>
+这些数据来自经济分析局，它是美国商务部中提供国民收入核算的部门。你可以在它的网站http://www.bea.gov上找到最新的GDP数据。</p>
+<details class="recall">
+  <summary>页边注 · PDF 27</summary>
+  <div><p>净出口．外国人对国内生产的物品的支出（出口）减国内居民对外国物品的支出（进口）。</p>
+<p>49/该表说明了2012年美国经济的GDP总量及其在四个组成部分中的细分。在看这个表时，要记住Y=C+7+C+NX这个恒等式。</p>
+</div>
+</details>
+
+<p>即问即答</p>
+<p>列出支出的四个组成部分。哪一部分最大？</p>
+<p>新闻摘录</p>
+<p>经济分析局改变了投资和GDP的定义</p>
+<p>2m3年，经济分析局（Bureau of Economic Analysis，BEA）宣布将扩大投资和GDP的定义范围，把各种形式的知识产权的生产也计入。本文讨论了这种改变。本书出版时由于新的数据还没有公布，这里所引用的数据都是传统的狭义定义范围内的。</p>
+<p>是的，女歌神Lady Gaga的歌曲也对GDP做出了贡献()sagie lmasogie&amp;Thaddeus J.Kobylarz</p>
+<p>美国政府最近宣布了估算国内生产总值（GDP）的一项受欢迎的革新。从7月31日开始，BEA将记录用于“研发、娱乐、文学和艺术原创之类固定资产投资&quot;的支出，把这种支出与软件支出合并，计入一个新的投资门类“知识产权产品&quot;。</p>
+<p>这对于GDP来说意味着什么7威尔斯利（Wellesley)学院的经济学家Daniel Sichel告诉国家公共广播电台（NPR），在这项GDP统计方法改变之前，“如果Lady Gaga举办演唱会售票，票款是计入GDP的”，但她用于写歌、录制唱片的开支并不计入。Sichel先生指出，艺术家为一首歌或一部电影所投入的金钱“与工厂投资购买一部新机器是基本一样的&quot;，所以，这种GDP计算方法是不对的。同理，为开发新药品或者智能手机投入的金钱也应该计入GDP。</p>
+<p>如此看来，这次GDP计算范围的修订比1999年将软件开发支出计入国民核算的改革更为重要。为什么呢？第一，由于把计入GDP的知识产权投资扩大到了研发以及艺术和娱乐产业，因此现有美国经济的规模比人们预想的扩大了大约3％——相当于4000亿美元。（但这并不意味着7月份以后我们就能看出GDP的剧增；数据的调整会追溯至1929年，以减少改变对于现期增长率的影响。）第二，这种改变反映出整体经济已经从以工业为要务平稳地转型为以知识和信息产业为基础。第三，这种改变开启了未来GDP计算方法的变革之路，因为BEA已经从根本上认识到了GDP指标的现有意义已经远远落后于当今的经济现实。</p>
+<p>这种改变不仅仅是经济学家才会有兴趣的那种晦涩难解的问题。政府的GDP数字决定了许多影响公民日常生活的基础政策，比如预算决策、联邦项目的资金等。观察GDP数据也是评估国家整体经济表现的捷径。</p>
+<p>BEA这次决策的目标非常清晰，就是更好地反映知识产权作为国家<span id="page-b029" class="econ-anchor" aria-hidden="true"></span>
+经济的关键贡献因素的作用。这种GDP衡量标准的改变不仅仅会影响与知识产权相关的政策决策，还会影响我们如何作为一个社会整体理解自身。</p>
+<p>目前美国最高法院有几个重要案子，是关于专利保护的合法范围和民众态度问题的，包括在日益增长的基因研究领域，至少有25％的人类基因已被私人注册了专利。我们所面临的重大决策还有教育基金的筹措及使用方面，特别是在科学、技术、工程、数学和早期儿童教育领域中。</p>
+<p>在过去20年里，知识产权已经崛起，成为美国和其他一些发达国家经济增长的主要发动机。从许多方面来看，知识产权现在是全球新货币。这在很大程度上是由于美国成功地在全世界推广了其知识产权保护对于经济重要性的观念，尽管盗版仍然一直是严峻的挑战。简而言之，美国之所以成为世界经济的领导者，就是因为它有能力培养出富有创新意义的“造币厂&quot;，从而生成这种新的全球货币并从中获益。</p>
+<p>政府新的GDP衡量方法说明经济学家正在积极正确地适应经济新形势。传统保守主义者仍然在将土地、劳动和资本视为生产的决定性要素，但经济学家们已经越来越认识到那些更无形的要素的生产性意义。它包括知识产权，更广泛地说，是智力资本。</p>
+<p>资料来源：77，，彬“／/凿“回.JournaI，May28，2013．</p>
+<h2 id="234-真实gdp与名义gdp">23.4 真实GDP与名义GDP<a class="td-heading-self-link" href="#234-%e7%9c%9f%e5%ae%9egdp%e4%b8%8e%e5%90%8d%e4%b9%89gdp" aria-label="链接到此标题"></a>
+</h2>
+<p>正如我们已经说明的，GDP衡量经济中所有市场上用于物品与服务的总支出。如果从这一年到下一年总支出增加了，下述两种情况中至少有一种必然是正确的：0）生产了更多的物品与服务；（2）以更高的价格销售物品与服务。当研究随着时间的流逝在经济中发生的变动时，经济学家们想区分这两种影响。特别是他们想衡量不受物品与服务价格变动影响所生产的物品与服务的总量。</p>
+<p>为了这样做，经济学家使用了一种被称为真实GDP的衡量指标。真实GDP回答了一个假设的问题：如果我们以过去某一年的价格来确定今年生产的物品与服务的价值，那么这些物品与服务的价值是多少？通过用固定在过去水平上的价格来评价现期生产，真实GDP说明了一段时期内经济的整体物品与服务生产的变动</p>
+<p>为了更准确地说明如何构建真实GDP，我们来看一个例子。</p>
+<h3 id="2341-一个数字例子">23.4.1 一个数字例子<a class="td-heading-self-link" href="#2341-%e4%b8%80%e4%b8%aa%e6%95%b0%e5%ad%97%e4%be%8b%e5%ad%90" aria-label="链接到此标题"></a>
+</h3>
+<p>表23.2表示一个只生产两种物品</p>
+<p>热狗与汉堡包</p>
+<p>的经济的</p>
+<p>第23章一国收．人的衡量73<span id="page-b030" class="econ-anchor" aria-hidden="true"></span>
+该表说明了在2013年、2014年和20巧年这两种物品的价格一些数据</p>
+<details class="recall">
+  <summary>页边注 · PDF 29</summary>
+  <div><p>#92</p>
+</div>
+</details>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b030-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 30 页">
+    <img src="/design-notes/economics/ch23/b030-0.svg" width="1259" height="1339" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 30 页">
+  </a>
+  <figcaption>图表 · PDF 第 30 页</figcaption>
+</figure>
+
+<p>狗的总支出等于100美元。在同一年，50个汉堡包以每个2美元的价格售出，因此，用于汉堡包的支出也等于100美元。该经济的总支出．——用于热狗的支出和用于汉堡包的支出之和——是200美元。这个量是按现期价格评价的物品与服务的生产，称为名义GDP(nominal GDP)。</p>
+<p>表23.2说明了这三年名义GDP的计算过程。总支出从2013年的200美元增加到2014年的600美元，然后增加到20巧年的1200美元。这种增加部分是由于热狗和汉堡包数量的增加，部分是由于热狗和汉堡包价格的上升。</p>
+<p>为了得到不受价格变动影响的产量的衡量指标，我们使用真实GDP，真实GDP(real GDP）是按不变价格评价的物品与服务的生产。我<span id="page-b031" class="econ-anchor" aria-hidden="true"></span>
+们在计算真实GDP时，首先指定一年作为基年，然后用基年热狗和汉堡包的价格来计算所有各年的物品与服务的价值。换句话说，基年的价格为比较不同年份的产量提供了一个基础。</p>
+<details class="recall">
+  <summary>页边注 · PDF 30</summary>
+  <div><p>亻93该表说明了如何计算假设只生产热狗和汉堡包的经济的真实GDP、名义GDP和GDP平减指数名义GDP•按现期价格评价的物品与服务的生产。</p>
+<p>真实GDP，按不变价格评价的物品与服务的生产。</p>
+</div>
+</details>
+
+<p>假设在这个例子中我们选择2013年作为基年，然后用2013年热狗和汉堡包的价格计算2013年、2014年和20巧年生产的物品与服务的价值。表23一2显示了计算过程。为了计算2013年的真实GDP，我们用2013年（基年）热狗和汉堡包的价格和2013年生产的热狗和汉堡包的数量。（对基年而言，真实GDP总是等于名义GDP。）为了计算2014年的真实GDP，我们用2013年（基年）热狗和汉堡包的价格和2014年生产的热狗和汉堡包的数量。同样，为了计算20巧年的真实GDP，我们用2013年的价格和20巧年的产量。当我们发现真实GDP从2013年的200美元增加到2014年的350美元，然后又增加到20巧年的500美元时，我们知道，这种增加是由于产量的增加，因为价格被固定在基年的水平上。</p>
+<p>总之，名义GDP是用当年价格来评价经济中物品与服务生产的价值；真实GDP是用不变的基年价格来评价经济中物品与服务生产的价值。由于真实GDP不受价格变动的影响，所以真实GDP的变动只反映生产的产量的变动。因此，真实GDP也是经济中物品与服务生产的一个衡量指标。</p>
+<p>我们计算GDP的目的是衡量整个经济的运行状况。由于真实GDP衡量经济中物品与服务的生产，所以它反映经济满足人们需要与欲望的能力。这样，真实GDP作为衡量经济福利的指标要优于名义GDP。当经济学家谈到经济的GDP时，他们通常是指真实GDP，而不是名义GDP。而且，当他们谈论经济增长时，他们用从一个时期到另一个时期真实GDP变动的百分比来衡量增长。</p>
+<h3 id="2342-gdp平减指数">23.4.2 GDP平减指数<a class="td-heading-self-link" href="#2342-gdp%e5%b9%b3%e5%87%8f%e6%8c%87%e6%95%b0" aria-label="链接到此标题"></a>
+</h3>
+<p>正如我们刚刚说明的，名义GDP既反映经济中生产的物品与服务的数量，又反映这些物品与服务的价格。与此相反，通过把价格固定在基年水平上，真实GDP只反映生产的数量。从这两个统计指标中，我们可以计算出被称为GDP平减指数的第三个统计指标，GDP平减指数（GDP de-flator）只反映物品与服务的价格</p>
+<p>GDP平减指数的计算如下：</p>
+<p>名义GDP</p>
+<p>GDP平减指数=</p>
+<p>×100</p>
+<p>真实GDP</p>
+<p>山于基年的名义GDP与真实GDP必定是相同的，所以基年的GDP平减指数总是等于100以后各年的GDP平减指数衡量的是不能归因于真实GDP变动的相对于基年名义GDP的变动</p>
+<p>第23章<span id="page-b032" class="econ-anchor" aria-hidden="true"></span>
+GDP平减指数衡量相对于基年价格的现期物价水平。为了说明为什么这是正确的，来看一对简单的例子。首先，设想经济中的产量一直在增加，但价格保持不变。在这种情况下，名义GDP和真实GDP同时增加，因此，GDP平减指数不变。现在假设，物价水平一直在上升，但产量保持不变。在这种情况下，名义GDP增加，面真实GDP保持不变，因此，GDP平减指数也上升了。要注意的是，在这两种情况下，GDP平减指数反映了价格的变动，而不是产量的变动</p>
+<details class="recall">
+  <summary>页边注 · PDF 31</summary>
+  <div><p>GDP平减指数用名义GDP与真实GDP的比率乘以100计算的物价水平衡量指标。</p>
+</div>
+</details>
+
+<p>现在回到表23一2的数字例子中。GDP平减指数的计算在表的底部。对于2013年，名义GDP是200美元，真实GDP是200美元，因此，GDP平减指数是100（基年的GDP平减指数总是]00）。对于2014年，名义GDP是600美元，真实GDP是350美元，因此，GDP平减指数是171。</p>
+<p>经济学家用通货膨胀这个词来描述经济中整体物价水平上升的情况。通货膨胀率是从一个时期到下一个时期某个物价水平衡量指标变动的百分比。如果用GDP平减指数表示，两个相连年份的通货膨胀率用如下方法计算：</p>
+<p>第二年的GDP第一年的GDP</p>
+<p>平减指数</p>
+<p>平减指数</p>
+<p>第二年的通货膨胀率=</p>
+<p>×100％第一年的GDP平减指数</p>
+<p>由于2014年的GDP平减指数从1佣上升到171，所以通货膨胀率就是100％×（171一100）/100，即71％。在20巧年，GDP平减指数从前一年的171上升到240，因此，通货膨胀率是1開％×（240一171）/171，即40％。</p>
+<p>GDP平减指数是经济学家用来监测经济中平均物价水平，从而监测通货膨胀率的一个衡量指标。GDP平减指数的得名是因为它可以用来从名义GDP中剔除通货膨胀一．一也就是说，“平减&quot;名义GDP中由于物价上升而引起的上升。在下一章中，我们将考察经济中物价水平的另一个衡量指标——消费物价指数，届时我们还要说明这两个衡量指标之间的差别。</p>
+<p>案例研究</p>
+<p>两近年来的真实GDP</p>
+<p>既然我们知道了如何定义和衡量真实GDP，那么我们就来考虑这个宏观经济变量说明了近年来美国经济的什么情况。图23.2显示了1965年以来美国经济真实GDP的季度数据。</p>
+<p>这些数据最明显的特点是真实GDP一直在增长。美国经济2012年的真实GDP几乎是1965年水平的4倍。换言之，美国生产的物品与服务的产量平均每年增长3％左右。这种真实GDP的持续增长使普通美国人比他的父辈和祖父辈享有更大的经济繁荣。</p>
+<p>GDP数据的第二个特点是其增长并不稳定。真实(I)P的上升有时被称为衰退的GDP减少时期打断。图23.2用垂直的阴影条显示了衰退。（官方确定经济周期的委员会什么时候宣布衰退已经开始并没有什么固<span id="page-b033" class="econ-anchor" aria-hidden="true"></span>
+定的规则，但一个古老的经验规则是真实GDP连续两个季度下降。）衰退不仅与低收入相关，而且还与其他形式的经济灾难相关，如失业增加、利润减少、破产增加，等等。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b033-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 33 页">
+    <img src="/design-notes/economics/ch23/b033-0.svg" width="1208" height="831" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 33 页">
+  </a>
+  <figcaption>图表 · PDF 第 33 页</figcaption>
+</figure>
+
+<p>动。正如我们将在以后几章中说明的，出于这两个目的，我们需要不同的模型。由于短期波动代表着对长期趋势的背离，所以我们首先考察长期中包括真实GDP在内的关键宏观经济变量的状况。然后在后面的章节中以这种分析为基础解释短期波动。</p>
+<p>即问即答</p>
+<p>定义真实GDP与名义GDP。哪一个是更好的经济福利衡量指标？为什么？</p>
+<h2 id="235-gdp是衡量经济福利的好指标吗">23.5 GDP是衡量经济福利的好指标吗<a class="td-heading-self-link" href="#235-gdp%e6%98%af%e8%a1%a1%e9%87%8f%e7%bb%8f%e6%b5%8e%e7%a6%8f%e5%88%a9%e7%9a%84%e5%a5%bd%e6%8c%87%e6%a0%87%e5%90%97" aria-label="链接到此标题"></a>
+</h2>
+<p>指标吗</p>
+<p>在本章的开始，GDP被称为衡量社会经济福利最好的指标。现在我们知道了GDP是什么，那么我们就可以评价这种说法了。</p>
+<p>正如我们已经说明的，GDP既衡量经济的总收入，又衡量经济用于物品与服务的总支出。因此，人均GDP能够告诉我们经济中每个人的平均收入与支出。由于大多数人喜欢得到更高的收入并有更高的支出，所以人均GDP似乎自然就成为平均经济福利的衡量指标。</p>
+<p>第23章<span id="page-b034" class="econ-anchor" aria-hidden="true"></span>
+但一些人对GDP作为福利衡量指标的正确性持有异议。当参议员罗伯特·肯尼迪（Robert Kennedy）在1968年竞选总统时，他慷慨激昂地批评了这种经济衡量指标：</p>
+<details class="recall">
+  <summary>页边注 · PDF 33</summary>
+  <div><p>该图显示了]965年以来美国经济真实GDP的季度数据。衰退——真实GDP下降的时期——用重直的阴影条表示。</p>
+</div>
+</details>
+
+<p>（国内生产总值）并没有考虑到我们孩子的健康、他们的教育质量，或者他们做游戏的快乐。它也没有包括我们的诗歌之美和婚姻的稳定，以及我们关于公共问题争论的智慧和我们公务员的廉正它既没有衡量我们的勇气、我们的智慧，也没有衡量我们对祖国的热爱。简言之，它衡量一切，但并不包括使我们的生活有意义的东西；它可以告诉我们关于美国人的一切，但没有告诉我们为什么我们以做一个美国人而骄傲</p>
+<p>罗伯特·肯尼迪所说的话大部分是正确的。那么，为什么我们还要关注GDP呢？</p>
+<p>答案是GDP高实际上有助于我们过上好生活。GDP没有衡量我们孩子的健康，但GDP高的国家能够为孩子提供更好的医疗；GDP没有衡量孩子们的教育质量，但GDP高的国家能够提供更好的教育体系；GDP没有衡量我们的诗歌之美，但GDP高的国家可以教育更多公民去阅读和欣赏诗歌；GDP没有考虑到我们的知识、廉正、勇气、智慧和对国家的热爱，但当人们不用过多关心是否能够提供生活的物质必需品时，这一切美好的品性也容易养成。简言之，GDP没有直接衡量这些使生活有意义的东西，但它确实衡量了我们获得过上这份有意义生活的许多投入的能力</p>
+<p>然而，GDP并不是衡量福利的完美指标。对美好生活做出贡献的某些东西并没有包括在GDP中。一种是闲暇。例如，假设经济中的每个人突然开始每天都工作，而不是在周末享受闲暇。这将生产更多的物品和服务，GDP肯定增加。然而，尽管GDP增加了，但我们不应该得出每个人状况更好的结论。减少闲暇引起的福利损失抵消了人们从生产并消费更多的物品和服务中所获得的福利利益。</p>
+<p>由于GDP用市场价格来评价物品与服务，所以它几乎未包括所有在市场之外进行的活动的价值。特别是，GDP漏掉了在家庭中生产的物品与服务的价值。当厨师做出美味佳肴并将其在餐馆出售时，这顿饭的价值是GDP的一部分。但是，如果厨师为他的家人做一顿同样的饭，那么他增加到原材料中的价值并不属于GDP。同样，幼儿园提供的对孩子的照顾是GDP的一部分，而父母在家照料孩子就不是。义工也为社会福利做出了贡献，但GDP并不反映这些贡献</p>
+<p>GDP没有包括的另一种东西是环境质量。设想政府取消了所有环境管制，那么企业就可以不考虑它们引起的污染而生产物品与服务，GDP会增加，但福利很可能会下降。空气和水质量的恶化要大于更多生产所带来的福利利益。</p>
+<p>GDP也没有涉及收入分配。一个由100个每年收入为5万美元的人组<span id="page-b035" class="econ-anchor" aria-hidden="true"></span>
+成的社会，GDP为5万美元，毫不奇怪，人均GDP是5万美元。一个有10个人赚到50万美元而90个人因一无所有而受苦的社会，其GDP也为5佣万美元。很少有人在考虑这两种情况时认为它们是相同的。人均GDP告诉我们平均每个人的情况，但平均量的背后是个人经历的巨大差异。</p>
+<details class="recall">
+  <summary>页边注 · PDF 34</summary>
+  <div><p>#970GDP反映了工厂的生产，但没有反映它对环境的损害。</p>
+<p>图片来源：@B扁m．berg/Cetty lmages.</p>
+</div>
+</details>
+
+<p>最后，我们可以得出这样一个结论：就大多数情况——但不是所有情况——而言，GDP是衡量经济福利的一个好指标。重要的是，要记住GDP包括了什么，而又遗漏了什么。</p>
+<p>新闻摘录</p>
+<p>地下经济</p>
+<p>国内生产总值忽略了许多发生在地下经济中的交易。</p>
+<p>寻找隐蔽的经济</p>
+<p>Doug Carnpbell</p>
+<p>这里有一个我最近如何参与地下经济的简单而不起眼的故事在今年冬天最冷的一天的午后，一个人敲我家的前门。他问道．“要清扫雪道吗？只要5美元。&quot;</p>
+<p>外面是冷风刺骨的华氏巧度。我说：“好吧。&ldquo;半个小时后我给他5美元钞票，并感谢他为我省了不少麻烦。</p>
+<p>在官方看来，这是非官方的交易——没有记录，没有交税，也没有遵守安全管制。（至少我认为这种临时雇用不必烦琐地报告收入或到相应的机构登记。）就其本身而言，在技术上这是非法的。当然，这只是一直在发生的一种事情。</p>
+<p>2004年按国内生产总值（GDP)衡量，美国官方经济的规模将近12万亿美元。对非官方经济的衡量——不包括毒品交易和卖淫这类非法活动——却有很大差异。但是，普遍认为非官方经济的规模相当大——大约占GDP的6％一20％。按中间值计算，一年大约是l.5万亿美元。</p>
+<p>按广义的定义，地下经济、灰色经济、非正式经济或影子经济包括合法但没有报告或记录的交易。这是一张大网，包括从照料孩子的费用到与邻居一起修缮房屋的物物交易，再到月光下即兴表演没有报告的收费等。“地下&quot;这个标签使这些事看起来比其实际情况邪恶得多。</p>
+<p>犯罪活动构成了可以称为总地下经济的大部分，关于毒品交易、卖淫、赌博的经济学的研究有许多。但是，由于来自犯罪的钱财几乎从未被披露过，所以许多决策者更关心地下经济中如果不向当局隐瞒本来就是合法的那一部分，例如清扫雪道这样的事。</p>
+<p>尽管它不正当，但非正式经济的重要性及其后果也仍然是有争议的。原因正如威斯康星大学的经济学家Ed Feige所说的，“你要去衡量的这种现象，其全部目的就在于不被发现&rdquo;。</p>
+<p>第23章</p>
+<details class="recall">
+  <summary>页边注 · PDF 35</summary>
+  <div><p>这是一个影子企业吗？</p>
+<p>图片来源：RosemarieGearhart/ArusticCap-tures/iStockph0t0.corn.</p>
+</div>
+</details>
+
+<span id="page-b036" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b036-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 36 页">
+    <img src="/design-notes/economics/ch23/b036-0.svg" width="993" height="784" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 36 页">
+  </a>
+  <figcaption>图表 · PDF 第 36 页</figcaption>
+</figure>
+
+<p>和原因，他们如何能决定对它做点什么呢——如果能做点什么的话？</p>
+<p>那个给我清扫雪道的人所做的从社会角度来看是正的活动还是负的活动？我所做的呢？不必多说，某些经济学家终其一生来回答关于地下经济的问题，但是，仍然没有对其规模或描述达成一致意见，</p>
+<p>经济学家普遍认为，发展中国家的影子经济更严重，这些国家官僚作风和腐败是臭名昭著的。例如，经济学家Friedrich Schneider在2003年出版的《影子经济》中（广义定义为所有市场上的、有意避开当局的合法的物品与服务的生产）对以下国家的影子经济进行了估算：津巴布韦影子经济占GDP的63，2％，泰国占GDP的54、1％，玻利维亚占GDP的68，3％，格鲁吉亚占GDP的68％。这些国家的地下经济平均占GDP的40.1％，相比之下，这一比例在西方国家平均为卮7％</p>
+<p>研究型作家Eric schlosser在其2003年的著作——《冷藏的愤怒：美国黑市上的性、毒品和廉价劳动力》中援引亚当·斯密的“看不见的手&quot;理论，即人们追求自己的私利将给整个社会带来利益。这只看不见的手产生了相当大规模的地下经济，而我们如果不了解隐蔽经济如何起作用，就不能了解我们的整个经济制度。schlosser写道：“地下经济很好地衡量了一个国家的进步和健康程度。当许多事情是错误的时候，就需要将其隐藏起来。&ldquo;Schlosser这句话的含义是，美国的许多事是错误的。如果他从全球的角度看，他可能就会觉得相对而言美国其实隐藏得并不多。</p>
+<p>资料来源：Doug CampbeII，“Region Focus”，FederaI Reserve Bank of Rich-mond，Sprmg2005，<span id="page-b037" class="econ-anchor" aria-hidden="true"></span>
+案例研究</p>
+<p>GDP与生活质量的国际差异</p>
+<p>确定GDP作为经济福利衡量指标的有用性的一个方法是考察国际数据。富国与穷国人均GDP水平差异巨大。如果更多的GDP能够带来更高的生活水平，那么我们就应该认为GDP与生活质量的多种衡量指标是密切相关的。而且，事实上我们也是这样做的。</p>
+<p>表23.3列示了按人均GDP排序的世界上12个人口最多的国家。该表还显示了这些国家人口的预期寿命、平均上学年数以及对水质的满意程度。这些数据表现出一种明显的格局。在美国、德国和日本这些富国，人们预期可以活到80岁左右，并上学]2年，而且十个人中有九个对他们喝的水满意。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b037-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 37 页">
+    <img src="/design-notes/economics/ch23/b037-0.svg" width="1218" height="915" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 37 页">
+  </a>
+  <figcaption>图表 · PDF 第 37 页</figcaption>
+</figure>
+
+<p>家往往存在如下情况．婴儿出生时体重轻，婴儿死亡率高，母亲生孩子时的死亡率高，儿帝营养不良的比率高。在人均GDP低的国家，学龄儿章实际入学率较低，上学的儿童也只能在人均教师数量很少的条件下学习，而且成人文盲较普遍。这些国家往往拥有的电视机少，电话少，铺设的道路少，有电的家庭少，而且接触互联网的机会也少。国际数据无疑表明，一国的人均GDP与其公民的生活水平密切相关。</p>
+<p>即问即答</p>
+<p>为什么决策者应该关注GDP？</p>
+<p>第23章<span id="page-b038" class="econ-anchor" aria-hidden="true"></span>
+新闻摘录</p>
+<details class="recall">
+  <summary>页边注 · PDF 37</summary>
+  <div><p>该表显示了12个主要国家的人均GDP和其他，项生活质量衡量指标</p>
+</div>
+</details>
+
+<p>。衡量宏观经济福利</p>
+<p>有没有比用国内生产总值更好的方法呢？</p>
+<p>各国在寻求超越GDP的成功</p>
+<p>Mark Whitehouse</p>
+<p>金钱不是万能的。但在衡量国家成功与否时，很难找到金钱的替亻弋口口0</p>
+<p>政治领袖们越来越表达出了对国内生产总值（GDP）的不满，用一国所生产的物品和服务总和的货币衡量一．——来判断一国在提GDP</p>
+<p>高生活水平方面是否成功是不够的。</p>
+<p>英国首相David cameron11月份时宣布，计划建立衡量国民福利的指标，该指标会包括人民生活满意度这样的因素。法国总统Nicolas SarKozy也做出了类似的表态。</p>
+<p>他们的努力直指经济学的核心</p>
+<p>什么使我们更幸福。我们怎么才能更幸福7但是，想得到直截了当答案的人恐怕要失望了。</p>
+<p>“生活当然比GDP广泛得多，但是，很难用一个衡量指标来代替GDP，而且，我们也很难确定使用一个衡量指标就够了&rdquo;，英国国家统计办公室衡量国民福利项目的负责人Paul Allin说，“可能我们生活在一个多维度的世界里，而我们不得不适应处理相当数量的佇&quot;</p>
+<p>布鲁金斯研究所（Brookings lnstitution）的研究员Carol Graham周五在美国经济学会年会有关创建国家成功指标的讨论后总结说·“这就像一种新科学，还有好多活儿没做呢。&quot;</p>
+<p>过去四十年的大部分时间里，经济学家一直困惑于是否应该把GDP作为世界上最主要的衡量成功的指标。</p>
+<p>富裕国家的人并没有显得比贫穷国家的人更幸福。宾夕法尼亚大学的经济学家Richard Easterlin从20世纪70年代就开始的研究发现，国民收入——按人均GDP计算——与人们所讲的幸福水平之间并没有直接关联。</p>
+<p>更新的研究表明，GDP也没有那么糟。通过使用更多的数据以及不同的统计方法，宾夕法尼亚大学沃顿商学院的三位经济学家—l)anielSacks、Betsey Stevenson以及Justin Wolfers—发现，人均GDP的某种比例的增加通常伴随幸福感的同比例增加。这种相关性适用于各个不同国家以及不同时期。</p>
+<p>但用GDP来衡量政策是否成功远远未尽如人意。每人每周工作120小时会极大地抬高一国的人均GDP，但它绝不会使人们觉得更幸福。取消污染限制会提高每工作小时的GDP，但这不可能带给我们宜居的世界。</p>
+<p>一个解决方案是把GDP和其他主观指标结合起来，比如不平等、闲暇和预期寿命。在周六美国经济学会的会议上，斯坦福大学经济学家Pe-ter Klenow和Charles Jones的论文说明了这样做能带来巨大的不同。</p>
+<span id="page-b039" class="econ-anchor" aria-hidden="true"></span>
+
+<p>根据他们的计算，如果计入更长的预期寿命、更多的闲暇时间和更低的不平等水平，法国和德国的生活水平看起来与美国一样，但如果不包括上述几项，那差距可就大了。</p>
+<p>KIenow先生提到，他们的计算困难重重，其中之一是许多国家在诸如预期寿命这样关键的因素上数据很少。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b039-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 39 页">
+    <img src="/design-notes/economics/ch23/b039-0.svg" width="998" height="1281" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 39 页">
+  </a>
+  <figcaption>图表 · PDF 第 39 页</figcaption>
+</figure>
+
+<p>有许多民意调查对不同国家评价自身表现都有很重要的作用，比如美国的消费者信心指数、荷兰的生活状态指数，这些研究都考虑了人与人之间的关系以及社区参与度等因素。</p>
+<p>为了更好地衡量福利，英国计划在家庭调查中加入更多的主观问题。</p>
+<p>但也有一些民意调查对政策有误导作用。比如wolfers先生就发现，对美国妇女的幸福感调查结果显示她们不如四十年前幸福，尽管工资、教</p>
+<p>第23章<span id="page-b040" class="econ-anchor" aria-hidden="true"></span>
+育和其他客观性衡量指标都提升了。他说，这并不意味着女权运动要被推翻。这种结果其实与被采访妇女的期望值提高以及坦诚度提高有关。</p>
+<p>人们的真实偏好其实更多的是由行动而不是言语来体现的。民意调查认为，有孩子的人幸福感不如没孩子的人高，但人们还是选择要孩子．——没人会提倡集体绝育来提升整体幸福感。</p>
+<p>Wolfers先生说：“我们认为人生在世最重要的不仅仅是幸福，如果断章取义地只衡量整个生命的一部分，你肯定会损伤生命里的其他东西。&ldquo;现在对于决策者来说，能选择的衡量成功的方法只能是最合适解决手头问题的方法。这当然不够理想，但这是经济学所能提供的最佳答案了。</p>
+<p>资料来源：7&rsquo;辰“/／Street Journal，January10，2011.</p>
+<h2 id="236-结论">23.6 结论<a class="td-heading-self-link" href="#236-%e7%bb%93%e8%ae%ba" aria-label="链接到此标题"></a>
+</h2>
+<p>本章讨论了经济学家如何衡量一国的总收入。当然，衡量只是起点。</p>
+<p>宏观经济学的大部分内容是要说明一国国内生产总值的长期与短期决定因素。例如，为什么美国和日本的GDP高于印度和尼日利亚？最穷国家的政府可以用什么方法来加快GDP的增长？为什么美国GDP在某些年份增长迅速而在另一些年份却下降？美国决策者可以用什么方法降低GDP中这些波动的剧烈性？这蚱是我们马上要讨论的问题50丿</p>
+<p>现在重要的仅仅是要了解衡量GDP的重要性。我们在生活中对经济状况如何总有某种感觉，但是，研究经济变动的经济学家和制定经济政策的决策者需要了解的比这种大致感觉要多得多——他们需要做判断时可以依据的具体数据。因此，用GDP这样的统计数字把经济状况量化是发展宏观经济学这门科学的第一步。</p>
+<p>内容提要</p>
+<p>0由于每一次交易都有买者与卖者，所以经济中的总支出必定等于经济中的总收入。</p>
+<p>0国内生产总值（GDP）衡量经济用于新生产的物品与服务的总支出，以及生产这些物品与服务所赚到的总收入。更确切地说，GDP是在某一既定时期一个国家内生产的所有最终物品和服务的市场价值。</p>
+<p>0GDP分为四个组成部分：消费、投资、政府购买和净出口。消费包括家庭用于物品与服务的支出，但不包括购买新住房的支出。投资包括用于新设备和建筑物的支出，也包括家庭购买新住房的支出。</p>
+<p>政府购买包括地方、州和联邦政府用于物品与服务的支出。净出口等于国内生产并销售到国外的物品与服务的价值（出口）减国外生产并在国内销售的物<span id="page-b041" class="econ-anchor" aria-hidden="true"></span>
+品与服务的价值（进口）。</p>
+<p>0名义GDP用现期价格来评价经济中物品与服务的生产。真实GDP用不变的基年价格来评价经济中物品与服务的生产。GDP平减指数——用名义GDP与真实GDP的比率计算——衡量经济中</p>
+<p>关键概念</p>
+<p>微观经济学</p>
+<p>投资宏观经济学</p>
+<p>政府购买国内生产总值（GDP）</p>
+<p>净出口消费</p>
+<p>复习题</p>
+<p>1．解释为什么一个经济的收入必定等于其支出。</p>
+<p>2．生产一辆经济型轿车和生产一辆豪华型轿车，哪一个对GDP的贡献更大？为什么？</p>
+<p>3．一个农民以2美元的价格把小麦卖给面包师。面包师用小麦制成面包，以3美元的价格出售。这些交易对GDP的贡献是多少呢？</p>
+<p>4，许多年以前，Peggy为了收集唱片而花了500美元。今天她在旧货市场中把她收集的物品卖了100美元。这种销售如何影响现期GDP？</p>
+<p>5，列出GDP的四个组成部分。各举一个</p>
+<p>快速选</p>
+<p>1.如果热狗的价格是2美元，而汉堡包的价格是4美元，那么，30个热狗对GDP的贡献和——个汉堡包一样。</p>
+<p>的物价水平。</p>
+<p>0GDP是经济福利的一个良好衡量指标，因为人们对高收入的偏好大于低收入但GDP并不是衡量福利的一个完美指标。例如，GDP不包括闲暇的价值和清洁的环境的价值。</p>
+<p>名义GDP</p>
+<p>真实GDP</p>
+<p>GDP平减指数</p>
+<p>例子。</p>
+<p>6，为什么经济学家在判断经济福利时用真实GDP，而不用名义GDP？</p>
+<p>7，在2013年，某个经济生产100个面包，每个以2美元的价格售出。在2014年，这个经济生产200个面包，每个以3美元的价格售出。计算每年的名义GDP、真实GDP和GDP平减指数。（以2013年为基年。）从一年到下一年这三个统计数字的百分比分别提高了多少？</p>
+<p>8．为什么一国的GDP多是人们所希望的？</p>
+<p>举出一个增加了GDP但并不是人们所希望的事情的例子。</p>
+<p>b.巧</p>
+<p>c·30</p>
+<p>d.60</p>
+<p>2．牧羊农民Angus以20美元把羊毛卖给<span id="page-b042" class="econ-anchor" aria-hidden="true"></span>
+织毛衣者Barnabyo Barnaby织了两件毛衣，每件的市场价格为40美元。Collette买了其中一件，另一件仍在Barnaby的商店货架上等待以后卖出。这里的CI)P是多少？</p>
+<p>上40美丿匚</p>
+<p>b.60美元</p>
+<p>c．80美元</p>
+<p>山100，美</p>
+<p>3．以．下哪一项没有计人美国的GDP中？</p>
+<p>a.法国空军向美国的飞机制造商波音公司购买了一架飞机。</p>
+<p>b.通用汽车在北卡罗来纳州建立了一个新汽车生产厂。</p>
+<p>c·纽约市为一个警察支付工资d.联邦政府向一个美国老年人送去一张社会保障支票。</p>
+<p>4．一个美国人买了一双意大利制造的鞋。</p>
+<p>美国的国民收入核算如何处理这笔交易？</p>
+<p>a，净出口和GDP都增加</p>
+<p>问题与应用</p>
+<p>i.下列每一种交易会影响GDP的哪一部分（如果有影响的话）？解释之。</p>
+<p>·家庭购买了一台新冰箱。</p>
+<p>溪姑妈Jane买了一套新房子。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b042-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 42 页">
+    <img src="/design-notes/economics/ch23/b042-0.svg" width="1141" height="388" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 42 页">
+  </a>
+  <figcaption>图表 · PDF 第 42 页</figcaption>
+</figure>
+
+<p>括用于社会保障这类转移支付的支出想想GDP的定义，解释为什么转移支付不包括在政府购买之内？</p>
+<p>b.净出口和GDP都减少</p>
+<p>。净出口减少，GDP不变。</p>
+<p>d.净出口不变，GDP增加</p>
+<p>5．以下哪一个是GDP的最大组成部分？</p>
+<p>a·消费</p>
+<p>b.投资</p>
+<p>。政府购买</p>
+<p>d.净出口</p>
+<p>6，如果所有产品的生产都增加了10％，且所有价格都下降了]0％，会发生以下哪一种情况？</p>
+<p>上真实GDP增加10％，而名义GDP减少]0％</p>
+<p>b.真实GDP增加10％，而名义GDP不变。</p>
+<p>c．真实GDP不变，而名义GDP增加10％。</p>
+<p>真实GDP不变，而名义GDP减少10％</p>
+<p>3．正如本章所说明的，GDP不包括再销售的二手货的价值。为什么包括这类交易会使GDP变为一个参考价值小的经济福利衡量指标？</p>
+<p>义GDP、真实GDP和GDP平减指数b.计算2m4年和20巧年从上一年以<span id="page-b043" class="econ-anchor" aria-hidden="true"></span>
+来名义（；DP、真实GDP和GDP平减指数变动的百分比。对每一年，确定未发生变动的变量。解释为什么你的回答有意义</p>
+<p>c·在2014年和20巧年，经济福利增加了吗？解释之。</p>
+<p>5．考虑一个只生产巧克力棒的经济。在第一年，生产量是3个巧克力棒，价格是4美元。在第二年，生产量是4个巧克力棒，价格是5美元。在第三年，生产量是5个巧克力棒，价格是6美元。以第一年为基年。</p>
+<p>a·这三年每年的名义GDP是多少？</p>
+<p>b.这三年每年的真实GDP是多少？</p>
+<p>·这三年每年的GDP平减指数是多少？</p>
+<p>d.从第二年到第三年，真实GDP的增长率是多少？</p>
+<p>·从第二年到第三年，用GDP平减指数衡量的通货膨胀率是多少？</p>
+<p>f.在这种只有一种产品的经济中，当没有前面（b）与（c）题的答案时，你应该如何回答（d）与（e）题？</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b043-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 43 页">
+    <img src="/design-notes/economics/ch23/b043-0.svg" width="1210" height="379" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 43 页">
+  </a>
+  <figcaption>图表 · PDF 第 43 页</figcaption>
+</figure>
+
+<p>长率是多少？（提示：变量在第N年中的增长率用100×[0最后一年一0来汁算0</p>
+<p>开始一年</p>
+<p>b.2002年到2012年间，GDP平减指数的增长率是多少？</p>
+<p>c·按2005年的价格衡量，2002年的真实GDP是多少？</p>
+<p>d.按2005年的价格衡量，2012年的真实GDP是多少？</p>
+<p>巳2002年到2012年间，真实GDP的增</p>
+<p>长率是多少？</p>
+<p>f.名义GDP的增长率高于还是低于真实GDP的增长率？解释原因7，经过修改的美国GDP的估算值通常在接近每个月月底时山政府公布。查找报道最新公布数据的报纸文章，或者在美国经济分析局的网站http://www.bea.gov上阅读新闻。讨论真实GDP、名义GDP以及GDP各组成部分的最新变动。8，一个农民种小麦，她以100美元把小麦卖给磨坊主。磨坊主又把小麦加工成面粉，并将其以巧0美元卖给面包师。面包师把面粉做成面包，再以180美元卖给消费者。消费者吃了这些面包。</p>
+<p>·在这个经济中，GDP是多少？解释原因</p>
+<p>溪增加值的定义是生产者生产的产品的价值减生产者购买的用于生产产品的中间物品的价值。假设在以上所描述的之外再没有中间物品，计算这三个生产者每个的增加值c．在这个经济中，三个生产者的总增加</p>
+<p>引起误导吗？解释原因。</p>
+<p>10．自从1970年以来，美国的劳动力中妇女参工率急剧上升</p>
+<p>“你认为这种上升会如何影响GDP？</p>
+<p>b、现在设想一种包括用于家务的劳动时间和闲暇时间的福利衡量指标。</p>
+<p>应该如何比较这种福利衡量指标的变动和GDP的变动？</p>
+<p>．你会认为福利的其他方面与妇女劳50#动力参工率的提高相关吗？构建一个包括这些方面的福利衡量指标现</p>
+<p>第23章<span id="page-b044" class="econ-anchor" aria-hidden="true"></span>
+实吗？</p>
+<p>11.一天Barry理发公司得到400美元理发收入。在这一天，其设备折旧价值为50美元。在其余的350美元中，Barry向政府交纳了30美元销售税，作为工资拿回家220美元，留100美元在公司以在未来增加设备。在他拿回家的220美元中，他交纳了70美元的所得</p>
+<p>税。根据这些信息，计算Barry对以下收入衡量指标的贡献：</p>
+<p>·国内生产总值</p>
+<p>b．国民生产净值</p>
+<p>·国民收入</p>
+<p>d.个人收入</p>
+<p>·个人可支配收入</p>
+<h2 id="review">一、术语、人物与概念<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>本章术语速查 · 10 项</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch23/#page-b020">收入与支出</a>　·　§ 23.1　·　PDF 20</li>
+<li><a href="/design-notes/economics/ch23/#page-b021">国内生产总值</a>　·　§ 23.2　·　PDF 21</li>
+<li><a href="/design-notes/economics/ch23/#page-b021">最终产品</a>　·　§ 23.2　·　PDF 21</li>
+<li><a href="/design-notes/economics/ch23/#page-b025">支出核算</a>　·　§ 23.3　·　PDF 25</li>
+<li><a href="/design-notes/economics/ch23/#page-b025">投资</a>　·　§ 23.3　·　PDF 25</li>
+<li><a href="/design-notes/economics/ch23/#page-b025">转移支付</a>　·　§ 23.3　·　PDF 25</li>
+<li><a href="/design-notes/economics/ch23/#page-b030">名义 GDP</a>　·　§ 23.4　·　PDF 30</li>
+<li><a href="/design-notes/economics/ch23/#page-b029">真实 GDP</a>　·　§ 23.4　·　PDF 29</li>
+<li><a href="/design-notes/economics/ch23/#page-b031">GDP 平减指数</a>　·　§ 23.4　·　PDF 31</li>
+<li><a href="/design-notes/economics/ch23/#page-b033">福利局限</a>　·　§ 23.5　·　PDF 33</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>一个人的支出会成为另一个人的收入。GDP 从国内最终生产活动出发，将同一期的总支出与总收入联系起来。比较不同时期的产出，要把数量变化与价格变化分开。</p>
+<h2 id="study-points">三、按原文顺序梳理的知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><em>核心</em> <strong>收入与支出</strong>　同一笔市场交易是买者的支出，也是卖者的收入。 <a href="/design-notes/economics/ch23/#page-b020">§ 23.1 · PDF 20</a></li>
+<li><em>核心</em> <strong>国内生产总值</strong>　一定时期内一国境内生产的全部最终物品与服务的市场价值。 <a href="/design-notes/economics/ch23/#page-b021">§ 23.2 · PDF 21</a></li>
+<li><em>核心</em> <strong>最终产品</strong>　中间投入的价值已经包含在最终产品中，重复相加会高估产出。 <a href="/design-notes/economics/ch23/#page-b021">§ 23.2 · PDF 21</a></li>
+<li><em>核心</em> <strong>支出核算</strong>　Y = C + I + G + NX，把总支出分为消费、投资、政府购买和净出口。 <a href="/design-notes/economics/ch23/#page-b025">§ 23.3 · PDF 25</a></li>
+<li><em>核心</em> <strong>投资</strong>　新资本设备、存货和建筑物等支出，包括新住房。 <a href="/design-notes/economics/ch23/#page-b025">§ 23.3 · PDF 25</a></li>
+<li><em>核心</em> <strong>转移支付</strong>　没有换取当期生产的物品或服务，不计入政府购买。 <a href="/design-notes/economics/ch23/#page-b025">§ 23.3 · PDF 25</a></li>
+<li><em>核心</em> <strong>名义 GDP</strong>　按当期价格计算产出价值。 <a href="/design-notes/economics/ch23/#page-b030">§ 23.4 · PDF 30</a></li>
+<li><em>核心</em> <strong>真实 GDP</strong>　按固定价格计算产出价值。 <a href="/design-notes/economics/ch23/#page-b029">§ 23.4 · PDF 29</a></li>
+<li><em>核心</em> <strong>GDP 平减指数</strong>　名义 GDP 除以真实 GDP 再乘 100。 <a href="/design-notes/economics/ch23/#page-b031">§ 23.4 · PDF 31</a></li>
+<li><em>核心</em> <strong>福利局限</strong>　闲暇、环境质量、部分非市场劳动与收入分配无法由 GDP 充分反映。 <a href="/design-notes/economics/ch23/#page-b033">§ 23.5 · PDF 33</a></li>
+</ol>
+<details class="recall">
+  <summary>回到原书 · 小节、专栏与案例</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch23/#page-b022">23.2.1 “……市场价值”</a>　·　PDF 22</li>
+<li><a href="/design-notes/economics/ch23/#page-b022">23.2.2 “……所有……”</a>　·　PDF 22</li>
+<li><a href="/design-notes/economics/ch23/#page-b022">23.2.3 “……最终……”</a>　·　PDF 22</li>
+<li><a href="/design-notes/economics/ch23/#page-b023">23.2.4 “……物品与服务……”</a>　·　PDF 23</li>
+<li><a href="/design-notes/economics/ch23/#page-b023">23.2.5 “……生产的……”</a>　·　PDF 23</li>
+<li><a href="/design-notes/economics/ch23/#page-b023">23.2.6 “……一个国家内……”</a>　·　PDF 23</li>
+<li><a href="/design-notes/economics/ch23/#page-b023">23.2.7 “在某一既定时期……”</a>　·　PDF 23</li>
+<li><a href="/design-notes/economics/ch23/#page-b025">23.3 GDP的组成部分</a>　·　PDF 25</li>
+<li><a href="/design-notes/economics/ch23/#page-b025">23.3.1 消费</a>　·　PDF 25</li>
+<li><a href="/design-notes/economics/ch23/#page-b026">23.3.2 投资</a>　·　PDF 26</li>
+<li><a href="/design-notes/economics/ch23/#page-b026">23.3.3 政府购买</a>　·　PDF 26</li>
+<li><a href="/design-notes/economics/ch23/#page-b027">23.3.4 净出口</a>　·　PDF 27</li>
+<li><a href="/design-notes/economics/ch23/#page-b029">23.4.1 一个数字例子</a>　·　PDF 29</li>
+<li><a href="/design-notes/economics/ch23/#page-b031">23.4.2 GDP平减指数</a>　·　PDF 31</li>
+</ul>
+</div>
+</details>
+
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<p>当期价格提高而产量不变 → 名义 GDP 增加 → 真实 GDP 不变 → 平减指数上升</p>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>二手车转售和经销商提供的服务都计入当年 GDP 吗？</summary>
+  <div><p>车在生产当年计入。若本期新增经纪服务，这部分新生产的服务价值计入当期。</p>
+</div>
+</details>
+
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>GDP 计当期国内最终产出，真实量要剔除价格变化。</strong></p>
+<p><a href="/design-notes/economics/ch22/">第 22 章</a>　·　<a href="/design-notes/economics/">全书目录</a>　·　<a href="/design-notes/economics/ch24/">第 24 章</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/ch22/"
+    aria-label="上一页 - 第 22 章 · 微观经济学前沿" title="第 22 章 · 微观经济学前沿" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 22 章 · 微观经济学前沿</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/economics/ch24/"
+    aria-label="下一页 - 第 24 章 · 生活费用的衡量" title="第 24 章 · 生活费用的衡量" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 24 章 · 生活费用的衡量</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#231-经济的收入与支出">23.1 经济的收入与支出</a></li>
+    <li><a href="#232-国内生产总值的衡量">23.2 国内生产总值的衡量</a>
+      <ul>
+        <li><a href="#2322-所有">23.2.2 “……所有……”</a></li>
+        <li><a href="#2323-最终">23.2.3 “……最终……”</a></li>
+        <li><a href="#2321-市场价值">23.2.1 “……市场价值”</a></li>
+        <li><a href="#2324-物品与服务">23.2.4 “……物品与服务……”</a></li>
+        <li><a href="#2325-生产的">23.2.5 “……生产的……”</a></li>
+        <li><a href="#2326-一个国家内">23.2.6 “……一个国家内……”</a></li>
+        <li><a href="#2327-在某一既定时期">23.2.7 “在某一既定时期……”</a></li>
+        <li><a href="#233-gdp的组成部分">23.3 GDP的组成部分</a></li>
+      </ul>
+    </li>
+    <li><a href="#233-gdp-的组成部分">23.3 GDP 的组成部分</a>
+      <ul>
+        <li><a href="#2331-消费">23.3.1 消费</a></li>
+        <li><a href="#2332-投资">23.3.2 投资</a></li>
+        <li><a href="#2333-政府购买">23.3.3 政府购买</a></li>
+        <li><a href="#2334-净出口">23.3.4 净出口</a></li>
+      </ul>
+    </li>
+    <li><a href="#234-真实gdp与名义gdp">23.4 真实GDP与名义GDP</a>
+      <ul>
+        <li><a href="#2341-一个数字例子">23.4.1 一个数字例子</a></li>
+        <li><a href="#2342-gdp平减指数">23.4.2 GDP平减指数</a></li>
+      </ul>
+    </li>
+    <li><a href="#235-gdp是衡量经济福利的好指标吗">23.5 GDP是衡量经济福利的好指标吗</a></li>
+    <li><a href="#236-结论">23.6 结论</a></li>
+    <li><a href="#review">一、术语、人物与概念</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的知识点</a></li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/ch23/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/ch23/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/ch23/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/ch23/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>

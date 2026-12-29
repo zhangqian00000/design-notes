@@ -1,0 +1,1929 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/ch04/index.md">
+
+<link rel="prev" href="/design-notes/economics/ch03/">
+<link rel="next" href="/design-notes/economics/ch05/"><meta name="robots" content="index, follow">
+
+
+<title>第 4 章 · 供给与需求的市场力量 | 设计笔记</title>
+<meta name="description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 91–116 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当寒流袭击佛罗里达时，全国超市的橙汁价格都上升了。每年夏天，当新英格兰地区天气变暖时，加勒比地区旅店房间的价格呈直线下降。当中东爆发战争时，美国的汽油价格上升，并且二手凯迪拉克轿车的价格下降。这些事件的共同之处是什么呢？它们都表明了供给与需求的作用。">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/ch04/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/ch04/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/ch04/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 4 章 · 供给与需求的市场力量">
+	<meta property="og:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 91–116 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当寒流袭击佛罗里达时，全国超市的橙汁价格都上升了。每年夏天，当新英格兰地区天气变暖时，加勒比地区旅店房间的价格呈直线下降。当中东爆发战争时，美国的汽油价格上升，并且二手凯迪拉克轿车的价格下降。这些事件的共同之处是什么呢？它们都表明了供给与需求的作用。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 91–116 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n当寒流袭击佛罗里达时，全国超市的橙汁价格都上升了。每年夏天，当新英格兰地区天气变暖时，加勒比地区旅店房间的价格呈直线下降。当中东爆发战争时，美国的汽油价格上升，并且二手凯迪拉克轿车的价格下降。这些事件的共同之处是什么呢？它们都表明了供给与需求的作用。","headline":"第 4 章 · 供给与需求的市场力量","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/ch04/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/ch04/","name":"第 4 章 · 供给与需求的市场力量","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 4 章 · 供给与需求的市场力量">
+	<meta name="twitter:description" content="经济学原理　·　微观经济学分册　第 7 版　·　PDF 第 91–116 页　·　逐页文字稿 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+当寒流袭击佛罗里达时，全国超市的橙汁价格都上升了。每年夏天，当新英格兰地区天气变暖时，加勒比地区旅店房间的价格呈直线下降。当中东爆发战争时，美国的汽油价格上升，并且二手凯迪拉克轿车的价格下降。这些事件的共同之处是什么呢？它们都表明了供给与需求的作用。">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/ch04/" aria-current="page" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-b/" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 4 章 · 供给与需求的市场力量</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch04/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/ch04/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/ch04/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 4 章 · 供给与需求的市场力量</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="/design-notes/economics/">经济学原理</a>　·　微观经济学分册　第 7 版　·　PDF 第 91–116 页　·　<a href="/design-notes/econ-text/ch04.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<p class="study-links"><a href="/design-notes/economics/ch04/#review">术语速查</a> <a href="/design-notes/economics/ch04/#main-idea">章节主旨</a> <a href="/design-notes/economics/ch04/#study-points">知识点清单</a> <a href="/design-notes/economics/ch04/#relations">逻辑关系</a> <a href="/design-notes/economics/ch04/#mixups">易混淆点</a> <a href="/design-notes/economics/ch04/#takeaway">一句话总结</a></p>
+<span id="page-a091" class="econ-anchor" aria-hidden="true"></span>
+
+<p>当寒流袭击佛罗里达时，全国超市的橙汁价格都上升了。每年夏天，当新英格兰地区天气变暖时，加勒比地区旅店房间的价格呈直线下降。当中东爆发战争时，美国的汽油价格上升，并且二手凯迪拉克轿车的价格下降。这些事件的共同之处是什么呢？它们都表明了供给与需求的作用。</p>
+<p>供给与需求是经济学家最经常——而且有充分的理由使用的两个词。供给与需求是使市场经济运行的力量。它们决定了每种物品的产量及其出售的价格。如果你想知道任何一种事件或政策将如何影响经济，你就应该先考虑它将如何影响供给和需求。</p>
+<p>本章将介绍供给与需求理论。该理论考虑买者与卖者的行为，以及他们相互之间的影响。该理论将说明市场经济中供给与需求如何决定价格，以及价格又如何配置经济中的稀缺资源。</p>
+<h2 id="41-市场与竞争">4.1 市场与竞争<a class="td-heading-self-link" href="#41-%e5%b8%82%e5%9c%ba%e4%b8%8e%e7%ab%9e%e4%ba%89" aria-label="链接到此标题"></a>
+</h2>
+<p>供给与需求这两个术语是指人们在竞争市场上相互交易时的行为。在讨论买者与卖者如何行事之前，让我们先更充分地考察一下市场和竞争这两个术语的含义。</p>
+<h3 id="411-什么是市场">4.1.1 什么是市场<a class="td-heading-self-link" href="#411-%e4%bb%80%e4%b9%88%e6%98%af%e5%b8%82%e5%9c%ba" aria-label="链接到此标题"></a>
+</h3>
+<p>市场（market）是由某种物品或服务的买者与卖者组成的一个群体。买者作为一个群体决定了一种产品的需求，而卖者作为一个群体决定了一种产品的供给。</p>
+<details class="recall">
+  <summary>页边注 · PDF 91</summary>
+  <div><p>市场：由某种物品或服务的买者与卖者组成的一个群体。</p>
+</div>
+</details>
+
+<span id="page-a092" class="econ-anchor" aria-hidden="true"></span>
+
+<p>市场有很多种形式。一些市场组织健全，如许多农产品市场。在这些市场上，买者与卖者在特定的时间与地点聚集在一起，市场上还有拍卖者帮助确定价格并安排销售。</p>
+<p>更通常的情况是，市场并没有什么组织。例如，考虑一下某个镇上的冰淇淋市场。冰淇淋的买者并没有在任何一个时间聚集在一起；冰淇淋的卖者分散在不同的地方，并提供略有差别的产品；也没有报出冰淇淋价格的拍卖者。各个卖者标出冰淇淋的价格，而各个买者决定在每个店买多少冰淇淋。然而，这些冰淇淋的消费者和生产者是紧密联系的。冰淇淋买者都从各个冰淇淋卖者中进行选择，来满足其需求，而冰淇淋卖者都努力吸引同样这些冰淇淋买者，以便经营成功。尽管这个市场没有人去组织，但由冰淇淋买者和冰淇淋卖者组成的群体形成了一个市场。</p>
+<h3 id="412-什么是竞争">4.1.2 什么是竞争<a class="td-heading-self-link" href="#412-%e4%bb%80%e4%b9%88%e6%98%af%e7%ab%9e%e4%ba%89" aria-label="链接到此标题"></a>
+</h3>
+<p>冰淇淋市场也和经济中的大多数市场一样，是高度竞争的。每个买者都知道有一些卖者可供选择，并且每个卖者也都认识到，他的产品与其他卖者提供的产品是相似的。因此，冰淇淋的价格和销售量并不是由任何一个买者或卖者决定的。确切地说，冰淇淋的价格和销售量是由所有买者和卖者通过在市场上相互交易而共同决定的。</p>
+<p>经济学家用竞争市场（competitive market)这个术语来描述有许多买者与卖者并且每一个人对市场价格的影响都微乎其微的市场。每一个冰淇淋卖者对价格的控制都是有限的，因为其他卖者也提供类似的产品。卖者没有理由以低于现行价格的价格出售产品，而如果他以较高价格出售的话，买者就将到其他地方购买。同样，没有一个冰淇淋买者能影响冰淇淋的价格，因为每个买者的购买量都很少。</p>
+<p>在本章中，我们假设市场是完全竞争的。为了达到这种竞争的最高形式，一个市场必须具备两个特征：（1）可供销售的物品是完全相同的；</p>
+<p>（2）买者和卖者人数众多，以至于没有任何一个买者或卖者可以影响市场价格。由于完全竞争市场上的买者与卖者必须接受市场决定的价格，所以，他们被称为价格接受者。在市场价格上，买者可以购买他们想购买的所有东西，而卖者可以出售他们想出售的所有东西。</p>
+<p>在某些市场上完全竞争的假设完全适用。例如，在小麦市场上，有千百万出售小麦的农民和千百万使用小麦和小麦产品的消费者。由于没有一个买者或卖者能影响小麦价格，所以每个人都把价格视为既定的。</p>
+<p>但是，并不是所有物品与服务都在完全竞争市场上出售。一些市场只有一个卖者，而且这个卖者决定价格。这样的卖者被称为垄断者。例如，你们本地的有线电视公司可能就是一个垄断者。你们镇上的居民也许只能从一家有线电视公司购买有线电视服务。还有一些市场介于完全竞争和垄断这两种极端形式之间。</p>
+<details class="recall">
+  <summary>页边注 · PDF 92</summary>
+  <div><p>竞争市场：有许多买者与卖者，以至于每个人对市场价格的影响都微乎其微的市场。</p>
+</div>
+</details>
+
+<span id="page-a093" class="econ-anchor" aria-hidden="true"></span>
+
+<p>尽管我们在世界上看到的市场类型是多种多样的，但完全竞争假设是一种很有用的简化，因此，我们的分析也自然从完全竞争市场开始。完全竞争市场是最容易分析的，因为每个市场参与者都会接受市场条件决定的价格。而且，由于大多数市场上都存在某种程度的竞争，所以，我们在研究完全竞争条件下的供给与需求时所得到的许多结论也适用于更复杂的市场。</p>
+<p>即问即答·什么是市场？·一个完全竞争的市场具有哪些特征？</p>
+<h2 id="42-需求">4.2 需求<a class="td-heading-self-link" href="#42-%e9%9c%80%e6%b1%82" aria-label="链接到此标题"></a>
+</h2>
+<p>我们对市场的研究从考察买者的行为开始。为了将我们的思考集中，让我们考虑一种特定的物品——冰淇淋。</p>
+<h3 id="421-需求曲线价格和需求量之间的关系">4.2.1 需求曲线：价格和需求量之间的关系<a class="td-heading-self-link" href="#421-%e9%9c%80%e6%b1%82%e6%9b%b2%e7%ba%bf%e4%bb%b7%e6%a0%bc%e5%92%8c%e9%9c%80%e6%b1%82%e9%87%8f%e4%b9%8b%e9%97%b4%e7%9a%84%e5%85%b3%e7%b3%bb" aria-label="链接到此标题"></a>
+</h3>
+<p>一种物品的需求量（quantity demanded）是买者愿意并且能够购买的该种物品的数量。正如我们将看到的，任何一种物品的需求量都是由很多因素决定的，但在我们对市场如何运行的分析中，有一种因素起着主要作用——物品的价格。如果每勺冰淇淋的价格上升到20美元，你就会少买一些冰淇淋。你可能会去买一些冷冻酸奶。如果每勺冰淇淋的价格下降到0.2美元，你就会多买一些。价格与需求量之间的这种关系对于经济中大部分物品来说都是存在的，而且，实际上这种关系非常普遍，因此经济学家称之为需求定理(law of demand)：在其他条件不变时，一种物品的价格上升，对该物品的需求量减少；一种物品的价格下降，对该物品的需求量增加。</p>
+<p>图4.1中的表格表示在不同的价格水平下，Catherine每个月买多少个冰淇淋蛋卷。如果是免费的，Catherine吃12个冰淇淋蛋卷。当价格为0巧美元时，Catherine买10个冰淇淋蛋卷。随着价格继续上升，她的需求量越来越少。当价格达到3美元时，Catherine就一个冰淇淋蛋卷都不买了。这个表是一个需求表（demand schedule），它表明在影响消费者想购买的数量的其他因素都保持不变的情况下，一种物品的价格与其需求量之间的关系。</p>
+<p>图4一1中的图形用表中的数字说明需求定理。根据习惯，纵轴代表冰淇淋蛋卷的价格，而横轴代表对冰淇淋蛋卷的需求量。把价格与需求量联系在一起的曲线被称为需求曲线（demand curve）。需求曲线向右下方倾斜是因为在其他条件不变的情况下，更低的价格意味着更多的需求量。</p>
+<p>第4章</p>
+<details class="recall">
+  <summary>页边注 · PDF 93</summary>
+  <div><p>需求量：买者愿意并且能够购买的一种物品的数量。</p>
+<p>需求定理：认为在其他条件不变时，一种物品的价格上升，对该物品的需求量减少的观点。</p>
+<p>需求表：表示一种物品的价格与需求量之间关系的表格。</p>
+<p>需求曲线：表示一种物品的价格与需求量之间关系的图形。</p>
+</div>
+</details>
+
+<span id="page-a094" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a094-0.svg" target="_blank" rel="noopener" title="图 4-1　Catherine 的需求表和需求曲线">
+    <img src="/design-notes/economics/ch04/a094-0.svg" width="1080" height="550" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-1　Catherine 的需求表和需求曲线">
+  </a>
+  <figcaption>图 4-1　Catherine 的需求表和需求曲线</figcaption>
+</figure>
+
+<h3 id="422-市场需求与个人需求">4.2.2 市场需求与个人需求<a class="td-heading-self-link" href="#422-%e5%b8%82%e5%9c%ba%e9%9c%80%e6%b1%82%e4%b8%8e%e4%b8%aa%e4%ba%ba%e9%9c%80%e6%b1%82" aria-label="链接到此标题"></a>
+</h3>
+<p>图4.1中的需求曲线表示某个人对某种产品的需求。为了分析市场如何运行，我们需要确定市场需求，市场需求是所有个人对某种特定物品或服务的需求的总和。</p>
+<p>表4.2中的表格是市场上的两个人—Catherine和Nicholas—的冰淇淋需求表。在任何一种价格水平下，Catherine的需求表告诉我们她购买多少冰淇淋，而Nicholas的需求表告诉我们他购买多少冰淇淋。市场需求是在每一种价格水平下这两人的个人需求量的总和。</p>
+<details class="recall">
+  <summary>页边注 · PDF 94</summary>
+  <div><p>需求表是表示每种价格水平下的需求量的表。</p>
+<p>根据需求表画出的需求曲线表示一种物品的需求量如何随其价格变动而变动。由于价格下降，需求量增加，因此需求曲线向右下方倾斜。</p>
+</div>
+</details>
+
+<span id="page-a095" class="econ-anchor" aria-hidden="true"></span>
+
+<p>图4.2中的图形表示了对应于这些需求表的需求曲线。要注意的是，我们把个人需求曲线水平相加得出市场需求曲线。这就是说，为了得出任何一种价格水平下的总需求量，我们要把在个人需求曲线的横轴上标出的个人需求量相加。由于我们想要分析市场如何运行，所以我们最经常使用的将是市场需求曲线。市场需求曲线表示在所有影响消费者想购买的数量的其他因素保持不变时，一种物品的总需求量如何随该物品价格的变动而变动。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a095-0.svg" target="_blank" rel="noopener" title="图 4-2　市场需求是个人需求之和">
+    <img src="/design-notes/economics/ch04/a095-0.svg" width="1080" height="710" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-2　市场需求是个人需求之和">
+  </a>
+  <figcaption>图 4-2　市场需求是个人需求之和</figcaption>
+</figure>
+
+<h3 id="423-需求曲线的移动">4.2.3 需求曲线的移动<a class="td-heading-self-link" href="#423-%e9%9c%80%e6%b1%82%e6%9b%b2%e7%ba%bf%e7%9a%84%e7%a7%bb%e5%8a%a8" aria-label="链接到此标题"></a>
+</h3>
+<p>由于市场需求曲线假设其他条件不变，但随着时间的推移，该曲线不一定是稳定的，如果某种因素改变了任何一种既定价格水平下的需求量，需求曲线就会移动。例如，假设美国医学会发现，那些经常吃冰淇淋的人更长寿，也更健康。这个发现将会增加对冰淇淋的需求。在任何一种既定价格水平下，买者现在想购买更多冰淇淋，于是冰淇淋的需求曲线就会移动。</p>
+<p>图4.3说明了需求曲线的移动。使每一种价格水平下的需求量增加的任何变动（例如，我们假设的美国医学会的一项发现），都会使需求曲线向右移动，我们称之为需求增加。使每一种价格水平下的需求量减少的任何变动都会使需求曲线向左移动，我们称之为需求减少。</p>
+<p>第4章</p>
+<details class="recall">
+  <summary>页边注 · PDF 95</summary>
+  <div><p>一个市场的需求量是所有买者在每一价格水平下需求量的总和。因此，可以通过把个人需求曲线水平相加而得出市场需求曲线。在价格为2美元时，Catherine的需求量是4个冰淇淋蛋卷，而Nicholas的需求量是3个冰淇淋蛋卷。</p>
+<p>在这一价格水平下，市场的需求量是7个冰淇淋蛋卷。</p>
+</div>
+</details>
+
+<span id="page-a096" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a096-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 96 页">
+    <img src="/design-notes/economics/ch04/a096-0.svg" width="1172" height="802" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 96 页">
+  </a>
+  <figcaption>图表 · PDF 第 96 页</figcaption>
+</figure>
+
+<p>收入如果某个夏天你失业了，你对冰淇淋的需求会发生什么变化呢？很可能的情况是，需求会减少。收入降低意味着你的总支出减少，因此你不得不在某些物品上——也许是大多数物品上——少支出一些。当收入减少时，如果一种物品的需求量减少，这种物品就被称为正常物品(normal good）。</p>
+<p>并不是所有物品都是正常物品。当收入减少时，如果一种物品的需求量增加，这种物品就被称为低档物品（inferior good）。低档物品的一个例子是坐公共汽车。随着你收入的减少，你不大可能买汽车或乘出租车，而更可能去坐公共汽车。</p>
+<p>相关物品的价格假设冷冻酸奶的价格下降。根据需求定理，你将多买冷冻酸奶。同时，你也许会少买冰淇淋。因为冰淇淋和冷冻酸奶都是冷而甜的奶油甜食，它们能满足相似的愿望。当一种物品价格下降引起对另一种物品的需求量减少时，这两种物品被称为替代品（substi-tutes）。替代品是那些经常相互替代使用的成对物品，例如热狗与汉堡包、毛衣与长袖衫、电影票和DVD租赁，等等。</p>
+<p>现在假设奶昔价格下降。根据需求定理，你将买更多的奶昔。但在这种情况下，你也将买更多冰淇淋，因为冰淇淋和奶昔通常是一起吃的。当一种物品价格下降引起另一种物品的需求量增加时，这两种物品被称为互补品（complements）。互补品是那些经常同时使用的成对物品，例如汽油和汽车、电脑和软件、花生酱和果酱，等等。</p>
+<p>爱好决定你需求的最明显因素是你的爱好。如果你喜欢冰淇淋，你就会多买一些。经济学家通常并不试图解释人们的爱好，因为爱好基于超越了经济学范围的历史与心理因素。但是，经济学家要考察当爱好<span id="page-a097" class="econ-anchor" aria-hidden="true"></span>
+变动时会发生什么变化。</p>
+<details class="recall">
+  <summary>页边注 · PDF 96</summary>
+  <div><p>使任何既定价格水平下买者想购买的数量都增加的任何一种变动都会使需求曲线向右移动。</p>
+<p>使任何既定价格水平下买者想购买的数量都减少的任何一种变动都会使需求曲线向左移动。</p>
+<p>正常物品在其他条件相同时，收入增加引起需求量增加的物品。</p>
+<p>低档物品．在其他条件相同时，收入增加引起需求量减少的物品。</p>
+<p>替代品：一种物品价格的上升引起另一种物品需求量的增加的两种物品。</p>
+<p>互补品：一种物品价格的上升引起另一种物品需求量的减少的两种物品。</p>
+</div>
+</details>
+
+<p>预期你对未来的预期也会影响你现在对物品与服务的需求。例如，如果你预期下个月会赚到更多收入，你可能就会选择少储蓄，而用更多的当前收入去买冰淇淋。如果你预期明天冰淇淋的价格会下降，你就会不太愿意以今天的价格去买冰淇淋。</p>
+<p>买者的数量除了以上影响单个买者行为的因素以外，市场需求还取决于这些买者的数量。如果Peter作为冰淇淋的消费者加人Catherine和Nicholas的行列，则在每种价格水平下的市场需求量都会增加，从而市场需求就增加了。</p>
+<p>总结需求曲线表示在其他所有影响买者的变量保持不变的情况下，一种物品的价格变动时，该物品的需求量会发生什么变动。当这些变量中的一个变动时，需求曲线会发生移动。表4.1列出了影响消费者购买物品数量的变量。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a097-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 97 页">
+    <img src="/design-notes/economics/ch04/a097-0.svg" width="1186" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 97 页">
+  </a>
+  <figcaption>图表 · PDF 第 97 页</figcaption>
+</figure>
+
+<p>想一下第2章附录中的结论是有帮助的：只有当除了用坐标轴表示的变量以外的其他相关变量变动时，曲线才会移动。由于价格用纵轴表示，所以，价格的变动表现为沿着需求曲线的变动。与此相反，收入、相关物品价格、爱好、预期和买者的数量不能用任何一条坐标轴表示，因此其中任何一种变量的变动都将使需求曲线移动。</p>
+<p>案例研究</p>
+<p><strong>案例研究 减少香烟需求量的两种方法</strong></p>
+<p>公共政策制定者经常想减少人们吸烟的数量，因为吸烟对健康有不利的影响。可以使用两种政策方法来实现这一目标。</p>
+<p>减少吸烟的一种方法是使香烟或其他烟草产品的需求曲线移动。公§“什么是制止这种行为益广告、强制性的香烟盒上有害健康的警示以及禁止在电视上做香烟广§最好的方法？”告，都是旨在减少任何一种既定价格水平下香烟需求量的政策。如果奏图片来源：Edyta Pawlo-效，这些政策就会使香烟的需求曲线向左移动，正如图4.4〈a）所示。</p>
+<p>：k u№“k．com</p>
+<span id="page-a098" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a098-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 98 页">
+    <img src="/design-notes/economics/ch04/a098-0.svg" width="1177" height="1496" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 98 页">
+  </a>
+  <figcaption>图表 · PDF 第 98 页</figcaption>
+</figure>
+
+<p>(b)沿着需求曲线的变动</p>
+<p>此外，政策制定者可以试着提高香烟的价格。例如，如果政府对香烟制造商征税，烟草公司就会以提高价格的形式把这种税的大部分转嫁给消费者。较高的价格促使吸烟者减少他们的吸烟量。在这种情况下，吸；烟量的减少就不表现为需求曲线的移动，而是表现为沿着同一条需求曲线变动到价格更高而数量较少的一点上，如图4.4（b）所示。</p>
+<details class="recall">
+  <summary>页边注 · PDF 98</summary>
+  <div><p>如果香烟盒上的警示能</p>
+<p>说服吸烟者少吸烟，香：烟的需求曲线就向左移动。在（a)幅中，需求曲．</p>
+<p>线从移动到在：每包香烟价格为2美元时，需求量从每天20支减少到10支，如图中从点移动到B点所示。</p>
+<p>与此相比，如果税收提高了香烟价格，需求曲线没有移动，而是变动到需求曲线上的另一个·点。在（b）幅中，当香烟价格从每包2美元上升到4美元时，需求量从每天20支减少为12支，如图中从点移动到C点所示。</p>
+</div>
+</details>
+
+<span id="page-a099" class="econ-anchor" aria-hidden="true"></span>
+
+<p>吸烟量对香烟价格变动的反应有多大？经济学家试图通过研究当香烟税变动时吸烟量所发生的变动来回答这个问题。他们发现，价格上升10％，会使需求量减少4％。他们还发现，年轻人对香烟价格特别敏感价格上升10％，会使青少年的吸烟量减少12％。</p>
+<p>一个相关的问题是，香烟的价格如何影响大麻这类非法毒品的需求。香烟税的反对者经常争论说，烟草与大麻是替代品，因此，香烟的高价格鼓励了大麻的使用。与此相反，许多毒品专家把烟草喻为“毒品之门&quot;，它诱使青年人尝试其他有害物质。大多数数据研究的结论与后一种观点是一致的．他们发现较低的香烟价格与更多地使用大麻是相关的。换句话说，烟草和大麻似乎是互补品，而不是替代品。</p>
+<p>即问即答·编出一个比萨饼月需求表的例子，并画出隐含的需求曲线。举出一个将使这．条需求曲线移动的因素的例子，并简要解释你的推理。比萨饼价格的变动会使这条需求曲线移动吗？</p>
+<h2 id="43-供给">4.3 供给<a class="td-heading-self-link" href="#43-%e4%be%9b%e7%bb%99" aria-label="链接到此标题"></a>
+</h2>
+<p>现在我们转向市场的另一方，考察卖者的行为。为了将我们的思考集中，我们仍然考虑冰淇淋市场。</p>
+<h3 id="431-供给曲线价格与供给量之间的关系">4.3.1 供给曲线：价格与供给量之间的关系<a class="td-heading-self-link" href="#431-%e4%be%9b%e7%bb%99%e6%9b%b2%e7%ba%bf%e4%bb%b7%e6%a0%bc%e4%b8%8e%e4%be%9b%e7%bb%99%e9%87%8f%e4%b9%8b%e9%97%b4%e7%9a%84%e5%85%b3%e7%b3%bb" aria-label="链接到此标题"></a>
+</h3>
+<p>一种物品或服务的供给量（quantity supplied）是卖者愿意并且能够出售的该种物品的数量。决定供给量的因素有许多，但在我们的分析中，价格仍然起着一种特殊作用。当冰淇淋价格较高时，出售冰淇淋是有利可图的，因此，供给量也较大。这样，冰淇淋卖者工作时间更长，购买许多台冰淇淋机，并雇用许多工人。相反，当冰淇淋价格较低时，出售冰淇淋的获利较少，因此卖者将供应较少的冰淇淋。当价格很低时，一些卖者甚至会选择停止营业，其供给量减少为零。价格与供给量之间的这种关系被称为供给定理(law of supply）：在其他条件不变时，一种物品价格上升，该物品供给量增加；一种物品价格下降，该物品供给量也减少。</p>
+<p>图4巧中的表格表明了市场上的一个冰淇淋卖者Ben在各种冰淇淋价格时的供给量。当价格低于1美元时，Ben根本不供给冰淇淋。随着价格上升，他供给的数量越来越多。这是供给表(supply schedule），它表示在影响某种物品的生产者想出售数量的其他因素都保持不变的情况下，该物品的价格和供给量之间的关系。</p>
+<p>第4章</p>
+<details class="recall">
+  <summary>页边注 · PDF 99</summary>
+  <div><p>供给量：卖者愿意并且能够出售的一种物品的数量。</p>
+<p>供给定理：认为在其他条件不变时，一种物品的价格上升，该物品的供给量增加的观点。</p>
+<p>供给表：表示一种物品的价格与供给量之间关系的表格。</p>
+</div>
+</details>
+
+<span id="page-a100" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a100-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 100 页">
+    <img src="/design-notes/economics/ch04/a100-0.svg" width="1190" height="1441" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 100 页">
+  </a>
+  <figcaption>图表 · PDF 第 100 页</figcaption>
+</figure>
+
+<p>是因为在其他条件相同的情况下，价格越高意味着供给量越多。</p>
+<h3 id="432-市场供给与个人供给">4.3.2 市场供给与个人供给<a class="td-heading-self-link" href="#432-%e5%b8%82%e5%9c%ba%e4%be%9b%e7%bb%99%e4%b8%8e%e4%b8%aa%e4%ba%ba%e4%be%9b%e7%bb%99" aria-label="链接到此标题"></a>
+</h3>
+<p>正如市场需求是所有买者需求的总和一样，市场供给也是所有卖者供给的总和。图4一6中的表格是市场上的两个冰淇淋生产者——Ben和Jerry—的供给表。在任何一种价格水平下，Ben的供给表告诉我们Ben<span id="page-a101" class="econ-anchor" aria-hidden="true"></span>
+供给多少冰淇淋，而Jerry的供给表告诉我们Jerry供给多少冰淇淋。市场</p>
+<details class="recall">
+  <summary>页边注 · PDF 100</summary>
+  <div><p>供给表是表示在每种价格水平下的供给量的表格。根据供给表画出的供给曲线表示一种物品的供给量如何随其价格的变动而变动。由于价格越高，供给量越多，所以，供给曲线向右上方倾斜。</p>
+<p>供给曲线：表示一种物品的价格与供给量之间关系的图形。</p>
+</div>
+</details>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a101-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 101 页">
+    <img src="/design-notes/economics/ch04/a101-0.svg" width="1187" height="913" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 101 页">
+  </a>
+  <figcaption>图表 · PDF 第 101 页</figcaption>
+</figure>
+
+<p>我们水平地加总个人供给曲线来得出市场供给曲线。这就是说，为了得出任何一种价格水平下的总供给量，我们把个人供给曲线横轴上标出的个人供给量相加。市场供给曲线表示，在影响某种物品的生产者想出售数量的其他因素都保持不变的条件下，该物品的总供给量如何随其价格的变动而变动。</p>
+<h3 id="433-供给曲线的移动">4.3.3 供给曲线的移动<a class="td-heading-self-link" href="#433-%e4%be%9b%e7%bb%99%e6%9b%b2%e7%ba%bf%e7%9a%84%e7%a7%bb%e5%8a%a8" aria-label="链接到此标题"></a>
+</h3>
+<p>由于市场供给曲线假设其他条件不变，当这些因素中的一个因素变动时，该曲线将发生移动。例如，假设糖的价格下降了。糖是生产冰淇淋的一种投入品，所以，糖的价格下降使销售冰淇淋更有利可图。这就增加了冰淇淋的供给：在任何一种既定价格水平下，卖者现在愿意生产更多的冰淇淋。冰淇淋的供给曲线向右移动。</p>
+<p>图4.7说明了供给曲线的移动。使每一种价格水平下的供给量都增加的任何一种变动（例如，糖的价格下降），都会使供给曲线向右移动，我们称之为供给增加。同样，使每一种价格水平下的供给量都减少的任何一种变动，都会使供给曲线向左移动，我们称之为供给减少。</p>
+<p>第4章</p>
+<details class="recall">
+  <summary>页边注 · PDF 101</summary>
+  <div><p>市场供给量是在每种价格水平下所有卖者的供给量之和。因此，可以通过水平地相加个人供给曲线得出市场供给曲线。在价格为2美元时，Ben供给3个冰淇淋蛋卷，而Jerry供给4个冰淇淋蛋卷。在这一价格水平下，市场供给量是7个冰淇淋蛋卷。</p>
+</div>
+</details>
+
+<span id="page-a102" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a102-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 102 页">
+    <img src="/design-notes/economics/ch04/a102-0.svg" width="1182" height="795" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 102 页">
+  </a>
+  <figcaption>图表 · PDF 第 102 页</figcaption>
+</figure>
+
+<p>有许多变量会使供给曲线移动，以下是一些最重要的变量。</p>
+<p>投入品价格为了生产冰淇淋，卖者使用各种投入品：奶油、糖、香料、冰淇淋机、生产冰淇淋的厂房，以及搅拌各种材料并操作机器的工人的劳动。当这些投入品中的一种或几种价格上升时，生产冰淇淋就变得不那么有利可图，企业供给的冰淇淋就会变少。如果投入品价格大幅度上升，企业可能会停止营业，根本不再供给冰淇淋。因此，一种物品的供给量与生产这种物品所用的投入品的价格负相关。</p>
+<p>技术把各种投入品变为冰淇淋的技术也是供给量的另一个决定因素。例如，机械化冰淇淋机的发明减少了生产冰淇淋所必需的劳动量。这一技术进步通过降低企业的生产成本而增加了冰淇淋的供给量。</p>
+<p>预期企业现在的冰淇淋供给量还取决于其对未来的预期。例如，如果预期未来冰淇淋的价格会上升，企业就会把现在生产的一些冰淇淋储存起来，而减少当前的市场供给。</p>
+<p>卖者的数量除了以上影响单个卖者行为的因素以外，市场供给还取决于这些卖者的数量。如果Ben或Jerry退出冰淇淋经营市场，市场供给将减少。</p>
+<p>总结供给曲线表示在其他所有影响卖者的变量保持不变的情况下，一种物品的价格变动时，该物品的供给量会发生什么变动。当这些变量中的一个变动时，供给曲线就会发生移动。表4.2列出了影响生产者出售物品数量的变量。</p>
+<details class="recall">
+  <summary>页边注 · PDF 102</summary>
+  <div><p>使任何既定价格水平下卖者愿意生产的数量都增加的任何一种变动，都会使供给曲线向右移动。使任何既定价格水平下卖者愿意生产的数量都减少的任何一种变动，都会使供给曲线向左移动。</p>
+</div>
+</details>
+
+<span id="page-a103" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a103-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 103 页">
+    <img src="/design-notes/economics/ch04/a103-0.svg" width="1179" height="526" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 103 页">
+  </a>
+  <figcaption>图表 · PDF 第 103 页</figcaption>
+</figure>
+
+<p>再重复一次，为了记住是供给曲线的移动还是沿着供给曲线的变动，要记住，只有当不用坐标轴表示的相关变量发生变动时，曲线才会移动。价格用纵轴表示，因此价格的变动表现为沿着供给曲线的变动。与此相反，由于投入品的价格、技术、预期和卖者的数量不用任何一条坐标轴表示，因此其中任何一个变量的变动都将使供给曲线移动。</p>
+<p>即问即答</p>
+<p>·编出一个比萨饼月供给表的例子，并画出隐含的供给曲线。举出一个将使这条供给曲线移动的因素的例子，并简要解释你的推理。比萨饼价格的变动会使这条供给曲线移动吗？</p>
+<h2 id="44-供给与需求的结合">4.4 供给与需求的结合<a class="td-heading-self-link" href="#44-%e4%be%9b%e7%bb%99%e4%b8%8e%e9%9c%80%e6%b1%82%e7%9a%84%e7%bb%93%e5%90%88" aria-label="链接到此标题"></a>
+</h2>
+<p>在分别分析了供给和需求之后，现在我们把它们结合起来说明它们将如何决定市场上一种物品的价格和销售量。</p>
+<h3 id="441-均衡">4.4.1 均衡<a class="td-heading-self-link" href="#441-%e5%9d%87%e8%a1%a1" aria-label="链接到此标题"></a>
+</h3>
+<p>图4.8中同时给出了市场供给曲线与市场需求曲线。可以注意到，供给曲线和需求曲线相交于一点，这一点被称为市场的均衡（equilibri．）。这两条曲线相交时的价格被称为均衡价格（equilibrium price)，而相交时的数量被称为均衡数量（equilibrium quantity）。在这里，冰淇淋蛋卷的均衡价格为2美元，均衡数量是7个。</p>
+<p>字典中，均衡这个词的定义是各种力量处于平衡的状态——这个定义也描述了市场均衡。在均衡价格时，买者愿意而且能够购买的物品量正好与卖者愿意而且能够出售的数量相平衡。均衡价格有时也被称为市场出清价格，因为在这一价格水平下，市场上的每一个人都得到了</p>
+<details class="recall">
+  <summary>页边注 · PDF 103</summary>
+  <div><p>该表列出了可以影响生产者选择出售多少某种物品的变量。要注意价格所起的特殊作用：价格变动表现为沿着供给曲线的变动，而其他任何一个变量的变动都将使供给曲线移动。</p>
+<p>均衡：市场价格达到使供给量与需求量相等的水平时的状态。</p>
+<p>均衡价格：使供给与需求平衡的价格。</p>
+<p>均衡数量，均衡价格下的供给量与需求量。</p>
+</div>
+</details>
+
+<span id="page-a104" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a104-0.svg" target="_blank" rel="noopener" title="图 4-8　供给与需求的均衡">
+    <img src="/design-notes/economics/ch04/a104-0.svg" width="1000" height="580" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-8　供给与需求的均衡">
+  </a>
+  <figcaption>图 4-8　供给与需求的均衡</figcaption>
+</figure>
+
+<p>满足：买者买到了他想买的所有东西，而卖者卖出了他想卖的所有东西。</p>
+<p>买者与卖者的行为自然而然地使市场向供给与需求的均衡变动。为了说明原因，我们来看一下当市场价格不等于均衡价格时会出现什么情况。</p>
+<p>首先假设市场价格高于均衡价格，如图4.9（a）所示。在每个冰淇淋蛋卷的价格为2巧美元时，物品的供给量（10个冰淇淋蛋卷）超过了需求量（4个冰淇淋蛋卷）。此时存在物品的过剩（surplus）：在现行价格下，供给者不能卖出他们想卖的所有物品。过剩有时也被称为超额供给的状态。当在冰淇淋市场上存在过剩时，冰淇淋卖者会发现，他们的冰箱装满了越来越多的他们想卖却卖不出去的冰淇淋。他们对过剩的反应是降低其价格。反过来，价格下降增加了需求量，并减少了供给量。这种变化表现为沿着供给和需求曲线的变动，而不是曲线的移动。价格会持续下降，直到市场达到均衡时为止。</p>
+<p>假设现在市场价格低于均衡价格，如图4.9（b）所示。在这种情况下，每个冰淇淋蛋卷的价格是1.5美元，物品的需求量超过了供给量。此时存在物品的短缺（shortage）：在现行价格下，需求者不能买到他们想买的所有物品。短缺有时也被称为超额需求的状态。当冰淇淋市场出现短缺时，买者不得不排长队等候购买现有的几个冰淇淋蛋卷。由于太多的买者抢购太少的物品，卖者可以抬高自己的价格而又不会降低销售量。价格上升引起需求量减少，供给量增加。这种变化又一次表现为沿着供给和需求曲线的变动，并推动市场走向均衡。</p>
+<p>因此，无论起初价格是太高还是太低，许多买者与卖者的活动都会自发地使市场价格向均衡价格移动。一旦市场达到其均衡价格，所有买者</p>
+<details class="recall">
+  <summary>页边注 · PDF 104</summary>
+  <div><p>均衡出现在供给曲线与需求曲线相交的那一点。在均衡价格时，供给量等于需求量。在这里，均衡价格是2美元；在这一价格时，冰淇淋蛋卷的供给量是7个，需求量也是7个。</p>
+<p>过剩：供给量大于需求量的状态。</p>
+<p>短缺：需求量大于供给量的状态。</p>
+</div>
+</details>
+
+<span id="page-a105" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a105-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 105 页">
+    <img src="/design-notes/economics/ch04/a105-0.svg" width="1185" height="1451" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 105 页">
+  </a>
+  <figcaption>图表 · PDF 第 105 页</figcaption>
+</figure>
+
+<p>和卖者都得到满足，也就不存在价格上升或下降的压力。不同市场上达到均衡的速度是不同的，这取决于价格调整的速度。在大多数自由市场上，由于价格最终要变动到其均衡水平，所以，过剩与短缺都只是暂时的。</p>
+<p>供求定理：</p>
+<p>认为任何一种物品实际上，这种现象非常普遍，因此被称为供求定理（law of supply and de-的价格都会自发调mand）：任何一种物品的价格都会自发调整，使该物品的供给与需求达到整，使该物品的供平衡。</p>
+<p>给与需求达到平衡的观点。</p>
+<p>第4章</p>
+<span id="page-a106" class="econ-anchor" aria-hidden="true"></span>
+
+<h3 id="442-分析均衡变动的三个步骤">4.4.2 分析均衡变动的三个步骤<a class="td-heading-self-link" href="#442-%e5%88%86%e6%9e%90%e5%9d%87%e8%a1%a1%e5%8f%98%e5%8a%a8%e7%9a%84%e4%b8%89%e4%b8%aa%e6%ad%a5%e9%aa%a4" aria-label="链接到此标题"></a>
+</h3>
+<p>到现在为止，我们已经明白了供给与需求如何共同决定市场均衡，市场均衡又决定了物品价格，以及买者所购买和卖者所生产的该物品数量。均衡价格和均衡数量取决于供给曲线和需求曲线的位置。当某些事件使其中一条曲线移动时，市场上的均衡就改变了，从而将在买者和卖者之间产生新的均衡价格和均衡数量。</p>
+<p>当分析某个事件如何影响一个市场上的均衡时，我们按三个步骤进行：第一，我们确定该事件是使供给曲线移动还是使需求曲线移动，还是（在某些情况下）使两种曲线都移动。第二，我们确定曲线是向右移动，还是向左移动。第三，我们用供求图来比较原来的均衡与新均衡，以说明这种移动如何影响均衡价格和均衡数量。表4.3概括了这三个步骤。为了</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a106-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 106 页">
+    <img src="/design-notes/economics/ch04/a106-0.svg" width="854" height="374" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 106 页">
+  </a>
+  <figcaption>图表 · PDF 第 106 页</figcaption>
+</figure>
+
+<p>相信我，Harold，这不是供给或</p>
+<p>`．9coN€%需求一．．而是供给和需求。</p>
+<p>举例：由于需求移动引起的市场均衡变动假设某一年夏季，天气特别炎热。这种情况将如何影响冰淇淋市场呢？为了回答这个问题，我们遵循以上三个步骤进行。</p>
+<p>（1）天气炎热通过改变人们对冰淇淋的爱好而影响需求曲线。这就是说，天气改变了人们在任何一种既定价格水平下想购买的冰淇淋数量。供给曲线不变，因为天气并不直接影响销售冰淇淋的企业。</p>
+<p>（2）由于天气炎热使人们想吃更多的冰淇淋，所以，需求曲线向右移动。图4.10表示随着需求曲线从移动到刀2，需求增加了。这种移动表明，在每种价格水平下，冰淇淋的需求量都增加了。</p>
+<details class="recall">
+  <summary>页边注 · PDF 106</summary>
+  <div><p>图片来源：NON SEQUITUR@Wiley Miller.Dist.ByUNIVERSAL PRESS SYN-DICATE.Reprinted withpermission.AII rights</p>
+</div>
+</details>
+
+<span id="page-a107" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a107-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 107 页">
+    <img src="/design-notes/economics/ch04/a107-0.svg" width="1170" height="811" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 107 页">
+  </a>
+  <figcaption>图表 · PDF 第 107 页</figcaption>
+</figure>
+
+<p>（3）在原有价格2美元时，现在有对冰淇淋的过剩需求，而且，这种短缺引起企业提高价格。如图4.10所示，需求增加使均衡价格由2美元上升到2巧美元，均衡数量由7个增加到10个。换句话说，天气炎热提高了冰淇淋的价格，增加了冰淇淋的销售量。</p>
+<p>曲线的动与沿着曲线的变动我们注意到，当天气炎热使冰淇淋的需求增加，并使其价格上升时，尽管供给曲线仍然相同，但企业供给的冰淇淋数量增加了。在这种情况下，经济学家说，“供给量”增加，但“供给&quot;不变。</p>
+<p>供给指供给曲线的位置，而供给量指供给者希望出售的数量。在这个例子中，供给没有改变，因为天气炎热并没有改变在任何一种既定价格水平下企业的销售愿望，而是改变了在任何一种既定价格水平下消费者的购买愿望，从而使需求曲线向右移动。需求增加引起均衡价格上升。当价格上升时，供给量增加了。这种供给量的增加表现为沿着供给曲线的变动。</p>
+<p>总结一下：供给曲线的移动被称为“供给变动&quot;，而需求曲线的移动被称为“需求变动”。沿着一条固定供给曲线的变动被称为“供给量的变动”，而沿着一条固定需求曲线的变动被称为“需求量的变动&quot;</p>
+<p>举例：由于供给移动引起的市场均衡变动假设在另一个夏季，台风摧毁了部分甘蔗田，并使糖的价格上升。这一事件将如何影响冰淇淋市场呢？为了回答这个问题，我们还是遵循以上三个步骤进行。</p>
+<p>（1)作为投入品之一，糖的价格上升影响了冰淇淋供给曲线。它通过增加生产成本，减少了企业在任何一种既定价格水平下生产并销售的冰淇淋数量。需求曲线没变，因为投入品成本的增加并没有直接改变家<span id="page-a108" class="econ-anchor" aria-hidden="true"></span>
+庭希望购买的冰淇淋数量。</p>
+<p>（2）供给曲线向左移动，因为在任何一种价格水平下，企业愿意并能够出售的总量减少了。图4.11表明，随着供给曲线从SI移动到，供给减少了。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a108-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 108 页">
+    <img src="/design-notes/economics/ch04/a108-0.svg" width="1189" height="807" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 108 页">
+  </a>
+  <figcaption>图表 · PDF 第 108 页</figcaption>
+</figure>
+
+<p>缺促使企业提高冰淇淋的价格。如图41所示，供给曲线的移动使均衡价格从2美元上升到2巧美元，使均衡数量从7个减少为4个。由于糖价上升，冰淇淋的价格上升了，而销售量减少了。</p>
+<p>举例：供给和需求都移动现在假设天气炎热和台风发生在同一个夏季。为了分析两个事件的共同影响，我们仍遵循三个步骤进行。</p>
+<p>（1）我们确定，两条曲线都应该移动。天气炎热影响需求曲线，因为它改变了家庭在任何一种既定价格水平下想要购买的冰淇淋的数量。同时，当台风使糖价上升时，它改变了冰淇淋的供给曲线，因为它改变了企业在任何一种既定价格水平下想要出售的冰淇淋的数量。</p>
+<p>（2）这两条曲线移动的方向与我们前面的分析中它们的移动方向相同：需求曲线向右移动，而供给曲线向左移动，如图4.12所示。</p>
+<p>（3）如图4.12所示，根据需求和供给移动幅度的相对大小，可能会出现两种结果。在这两种情况下，均衡价格都上升了。在（a)幅中，需求大幅度增加，而供给减少很少，均衡数量增加了。与此相比，在（b）幅中，供给大幅度减少，而需求增加很少，均衡数量减少了。因此，这些事件肯定会提高冰淇淋的价格，但它们对冰淇淋销售量的影响是不确定的（也就是说，销售量朝哪个方向变动都是可能的）。</p>
+<details class="recall">
+  <summary>页边注 · PDF 108</summary>
+  <div><p>使任何一种既定价格水平下供给量减少的事件使供给曲线向左移动。</p>
+<p>均衡价格上升，而均衡数量减少。本例中，糖（投入）的价格上升使卖者供给的冰淇淋减少了。供给曲线从S,移动到S2，从而使均衡价格从2美元上升到2巧美元，使均衡数量从7个减少到4个。</p>
+</div>
+</details>
+
+<span id="page-a109" class="econ-anchor" aria-hidden="true"></span>
+
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a109-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 109 页">
+    <img src="/design-notes/economics/ch04/a109-0.svg" width="1225" height="1577" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 109 页">
+  </a>
+  <figcaption>图表 · PDF 第 109 页</figcaption>
+</figure>
+
+<p>第4章<span id="page-a110" class="econ-anchor" aria-hidden="true"></span>
+总结我们刚刚看到了如何用供求曲线分析均衡变动的三个例子。只要一个事件移动了供给曲线或需求曲线，或同时移动了这两条曲线，你就可以用这些工具预测这个事件将如何改变均衡时的销售量和销售价格。表4.4表示这两条曲线移动的任意一种组合的预期结果。为了确保你懂得了如何运用供求工具，在这个表中挑出几项，确保你可以解释表中给出的预期结果。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a110-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 110 页">
+    <img src="/design-notes/economics/ch04/a110-0.svg" width="1179" height="461" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 110 页">
+  </a>
+  <figcaption>图表 · PDF 第 110 页</figcaption>
+</figure>
+
+<p>·用供求图分析，如果西红柿价格上升，比萨饼市场会发生什么变动。·用供求图分析，如果汉堡包价格下降，比萨饼市场会发生什么变动。</p>
+<p>新闻摘录</p>
+<p><strong>新闻摘录 大灾之后的物价上升</strong></p>
+<p>当台风这样的灾难袭击一个地区时，由于需求增加或供给减少，许多商品都有价格上升的压力。政治家反对这种物价暴涨，但以下这篇文章认可了市场这种自然而然的反应。</p>
+<p>哄抬物价是变相抢劫吗</p>
+<p>John Carney</p>
+<p>一罐可乐4美元，在Brooklyn市中心住一晚旅馆500美元，一对电池6，99美元。</p>
+<p>这仅仅是我和我的朋友在Sandy台风前后个人亲历的几桩物价暴涨的例子。通常人们把这种情况称为哄抬物价，在突发事件期间这种情况会普遍出现。</p>
+<p>左右派政治家一致认为自然灾害时哄抬物价是一件可怕的、辜无任何好处的恶劣事件。纽约州总检察长Eric Schneiderman发表紧急声明．“反对在Sandy台风期间必需品与必需的服务价格膨胀。&ldquo;新泽西州州长Chris Christie发表强制性警告说：“哄抬物价会导致高额罚款。&ldquo;政府设立了热线让消费者举报哄抬物价的行为。</p>
+<p>新泽西州的法律极为明确。在宣布本州有突发事件时，物价上升超<span id="page-a111" class="econ-anchor" aria-hidden="true"></span>
+过10％就被认为是过分的。去年热带风暴lrene期间，新泽西州一家加油站由于汽油涨价16％而支付了5万美元罚金。纽约州的法律甚至更严厉。据总检祭长Schneiderman所说：“任何必需品与必需的服务的价格上涨都被视为哄抬物价。&ldquo;这位纽约州总检察长在公告中说：“普通商业法禁止在自然灾害或其他干扰市场的突发事件期间，食品、水、煤气、发电机、电池和手电这些基本用品的价格以及交通这类服务的费用上涨。”这些法律是根据完全传统的观点制定的。这种观点认为，企业利用灾害追求自己的利润是不道德的。企业所有者从自己邻居的苦难中赚钱看起来是不对的。商人由于灾难而赚到更多钱被看作通过涨价来不劳而获。</p>
+<details class="recall">
+  <summary>页边注 · PDF 110</summary>
+  <div><p>作为一种即问即答，确保你能用供求图解释该表中的至少儿种情况。</p>
+<p>1你愿意为买一罐可乐花4美元吗？</p>
+<p>图片来源：@The Powerof Forever Photography/生“kp扁№．com</p>
+</div>
+</details>
+
+<p>我在Brooklyn的一位邻居在谈到当地电器店电池的价格时说：“这是变相抢劫。&rdquo;</p>
+<p>不幸的是，道德掺和进经济学里对法律肯定是有害的。只有在需求的物品出现短缺的情况下，哄抬物价才会出现。如果没有短缺，正常的市场过程会阻止物价突然上升。对每罐百事可乐收取4美元的熟食店店主会发现，他正把顾客赶到下条街的店里去，因为人家每罐可乐只卖1美元。但是，当每个人都担心停电而突然开始购买电池或瓶装水时，就发生了短缺。有时，由于需求的突然剧增，会有某种物品就是供应不足了。这样就引发了一个问题：我们如何决定哪一位顾客应该得到电池、杂货或者汽油？我们可以抽彩。也许人们可以在杂货店拿到彩票。赢家能以正常价格购物。输家则会挨饿。或者更可能的情况是，输家被迫以更高的价格向中签者购买食品，因为没有人购买食品是为了以相同的价格卖出去。因此，哄抬物价的人只是从商人变成了中签的顾客。我们可以有某种配给方案。根据家庭需求，每个人都可以配给一部分必需品。这是第二次世界大战期间美国采用的方法。问题是配给方案需要巨量计划</p>
+<p>以及难以达到的知识水平。制定配给方案的官员必须准确地知道在既定的地区可以得到的每种物品的数量，以及有多少人需要它。如果台风这样的灾难降临到你所在的城市，要想得到上述信息，只能祝你好运了。</p>
+<p>我们也可以简单地按先来先得的原则卖出物品。事实上这就是反哄抬物价法所鼓励的事情。结果是大家都知道的：人们囤积物品，商店的货架都空了。而且，你不得不怀疑：为什么比谁能先跑到收银台就比另一种价格体系更公正？速度看来不能很好地代表公正。在极端需求情形下允许价格上涨限制了过度消费。人们会更仔细地考虑他们的购买，而不是购买成打的电池（或瓶装水、煤气），也许他们只会买一半的量。结果是在极端需求情形下会有更多顾客买得到物品。市场过程的结果实际上比反哄抬物价法更能实现较为平等的分配。一旦我们理解了这一点，就很容易明白实际上商人并没有从灾难中获利。商人是通过对物价的管理来获利的，这种对于自己物价的管理实<span id="page-a112" class="econ-anchor" aria-hidden="true"></span>
+际上扩大了商品的分配范围，并限制了囤积居奇，从而产生了有益的社会效应。简言之，他们是由于提供了重要的公共服务而正当地获得了回报。</p>
+<p>有反对意见认为，在价格自由浮动的价格体系里，哄抬物价合法化会让富人买得到一切物品，而穷人什么也没有。这种担心过重了。就大多数情况而言，灾难期间价格上升实际上并没有使最穷的人无法获得必需品与必需的服务。这只是让穷人的开支雪上加霜了。相对于一开始就进行价格管制来说，通过转移支付来减轻家庭赤字是更有效的解决方案。</p>
+<p>与其打击哄抬物价，我们应该一用我们在这次危机中的经验来启动我们现有的适得其反的法律的改革。下一次灾难袭来时，我们应该期待哄抬物价的情况更多些，但空货架更少些。</p>
+<p>资料来源：Courtesy of CNBC.</p>
+<h2 id="45-结论价格如何配置资源">4.5 结论：价格如何配置资源<a class="td-heading-self-link" href="#45-%e7%bb%93%e8%ae%ba%e4%bb%b7%e6%a0%bc%e5%a6%82%e4%bd%95%e9%85%8d%e7%bd%ae%e8%b5%84%e6%ba%90" aria-label="链接到此标题"></a>
+</h2>
+<p>本章分析了单个市场上的供给与需求。尽管我们的讨论集中在冰淇淋市场上，但所得出的结论也适用于大多数其他市场。只要你到商店去买东西，你就对该物品的需求做出了贡献。只要你找工作，你就对劳动服务的供给做出了贡献。由于供给与需求是如此普遍的经济现象，所以，供求模型是一种十分有用的分析工具。在以后各章中我们会经常使用这个模型。</p>
+<p>第1章中讨论的经济学十大原理之一是，市场通常是一种组织经济活动的好方法。虽然要判断市场结果是好还是坏仍然为时过早，但在本章中，我们开始了解市场是如何运行的。在任何一种经济制度中，都不得不在各种竞争性的用途之间分配稀缺的资源。市场经济利用供给与需求的力量来实现这个目标。供给与需求共同决定了经济中许多不同物品与服务的价格，而价格又是引导资源配置的信号。</p>
+<p>一零75美分。</p>
+<p>图片来源：@Robert J.Day/The New Yorker CoIIection/www.cartoonbank.com<span id="page-a113" class="econ-anchor" aria-hidden="true"></span>
+例如，考虑一下海滩土地的配置。由于这种土地的数量有限，并不是每一个人都能享受到住在海边的奢华生活。谁会得到这种资源呢？答案是任何一个愿意而且能够支付这种价格的人。海滩土地的价格会不断调整，直到这种土地的需求量与供给量达到平衡。因此，在市场经济中，价格是配置稀缺资源的机制。</p>
+<details class="recall">
+  <summary>页边注 · PDF 112</summary>
+  <div><p>“2美元。”</p>
+</div>
+</details>
+
+<p>同样，价格决定了谁生产哪种物品，以及生产多少。例如，考虑一下农业的情况。由于我们生存需要食物，所以必须要有一些人从事农业。什么因素决定了谁是农民，谁不是农民呢？在一个自由的社会中，并没有一个做出这种决策并确保食物供给充足的政府计划机构。相反，把一部分人配置到农业中是基于千百万人的工作决策。这种分散的决策制度运行良好，因为这些决策是根据价格做出的。食物的价格和农民的工资（他们劳动的价格）会不断调整，从而确保有足够的人选择从事农业。如果一个人从未见过运行中的市场经济，则上述整个思想看起来可能是荒谬的。经济是由许多从事各种相互依存活动的人组成的群体。用什么来避免分散决策陷人混乱呢？用什么来协调千百万有不同能力与欲望的人的行动呢？用什么来保证需要完成的事情实际上也得以完成呢？用一个词来回答，那就是价格。如果正如亚当·斯密的著名论断所说，有一只看不见的手引导着市场经济，那么，价格制度就是这只看不见的手用来指挥经济交响乐队的指挥棒。</p>
+<h2 id="内容提要">内容提要<a class="td-heading-self-link" href="#%e5%86%85%e5%ae%b9%e6%8f%90%e8%a6%81" aria-label="链接到此标题"></a>
+</h2>
+<p>0经济学家用供求模型来分析竞争市场。在竞争市场上，有许多买者和卖者，他们每个人对市场价格影响很小，甚至没有影响。</p>
+<p>0需求曲线表示价格如何决定一种物品的需求量。根据需求定理，随着一种物品价格下降，需求量增加。因此，需求曲线向右下方倾斜。</p>
+<p>0除了价格之外，决定消费者想购买多少物品的其他因素包括收入、替代品和互补品的价格、爱好、预期和买者的数量．。一如果这些因素中的一种改变了，需求曲线就会移动。</p>
+<p>0供给曲线表示价格如何决定一种物品的供给量。根据供给定理，随着一种物品价格上升，供给量增加。因此，供给曲线向右上方倾斜。</p>
+<p>0除了价格之外，决定生产者想出售多少物品的其他因素包括投入品价格、技术、预期和卖者的数量。如果这些因素中的一种改变了，供给曲线就会移动。</p>
+<p>0供给曲线与需求曲线的交点决定了市场均衡。当价格为均衡价格时，需求量等85于供给量。</p>
+<p>0买者与卖者的行为会自然而然地使市场趋向于均衡。当市场价格高于均衡价格时，存在物品的过剩，引起市场价格下降。当市场价格低于均衡价格时，存在物品的短缺，引起市场价格上升。</p>
+<p>0为了分析某个事件如何影响一个市场，我们用供求图来考察该事件对均衡价格和均衡数量的影响。我们遵循三个步骤进行：第一，确定该事件是使供给曲线移动，还是使需求曲线移动（还是使两者<span id="page-a114" class="econ-anchor" aria-hidden="true"></span>
+都移动）。第二，确定曲线移动的方向。</p>
+<p>第三，比较新均衡与原来的均衡。</p>
+<p>0在市场经济中，价格是引导经济决策从而配置稀缺资源的信号。对于经济中的</p>
+<h2 id="关键概念">关键概念<a class="td-heading-self-link" href="#%e5%85%b3%e9%94%ae%e6%a6%82%e5%bf%b5" aria-label="链接到此标题"></a>
+</h2>
+<p>低档物品市场</p>
+<p>竞争市场</p>
+<p>替代品需求量</p>
+<p>互补品供给量需求定理</p>
+<p>需求表</p>
+<p>供给定理需求曲线</p>
+<p>供给表正常商品</p>
+<p>供给曲线</p>
+<h2 id="复习题">复习题<a class="td-heading-self-link" href="#%e5%a4%8d%e4%b9%a0%e9%a2%98" aria-label="链接到此标题"></a>
+</h2>
+<p>1.什么是竞争市场？简单描述一种不是完全竞争的市场。</p>
+<p>2．什么是需求表和需求曲线？它们之间是什么关系？为什么需求曲线向右下方倾斜？</p>
+<p>3．消费者爱好的变化引起沿着需求曲线的变动，还是需求曲线的移动？价格的变化引起沿着需求曲线的变动，还是需求曲线的移动？</p>
+<p>4、Popeye的收入减少了，结果他买了更多的菠菜。菠菜是低档物品，还是正常物品？Popeye的菠菜需求曲线会发生什么变化？</p>
+<p>5．什么是供给表和供给曲线？它们之间是</p>
+<h2 id="快速多选">快速多选<a class="td-heading-self-link" href="#%e5%bf%ab%e9%80%9f%e5%a4%9a%e9%80%89" aria-label="链接到此标题"></a>
+</h2>
+<p>1.以下哪一种变动不会使汉堡包的需求曲线移动？</p>
+<p>a.热狗的价格。</p>
+<p>每一种物品来说，价格确保供给与需求达到平衡。均衡价格决定了买者选择购买多少这种物品，以及卖者选择生产多少这种物品。</p>
+<p>均衡</p>
+<p>均衡价格一</p>
+<p>均衡数量</p>
+<p>过剩</p>
+<p>短缺</p>
+<p>供求定理</p>
+<p>什么关系？为什么供给曲线向右上方倾斜？</p>
+<p>6．生产者技术的变化引起沿着供给曲线的变动，还是供给曲线的移动？价格的变化引起沿着供给曲线的变动，还是供给曲线的移动？</p>
+<p>7．给市场均衡下定义。描述使市场向均衡变动的力量。</p>
+<p>&amp;啤酒与比萨饼是互补品，因为人们常常边吃比萨饼，边喝啤酒。当啤酒价格上升时，比萨饼市场的供给、需求、供给量、需求量以及价格会发生什么变动？</p>
+<p>9．描述市场经济中价格的作用。</p>
+<p>溪汉堡包的价格。</p>
+<p>c.汉堡包面包的价格。</p>
+<p>d.汉堡包消费者的收入。</p>
+<span id="page-a115" class="econ-anchor" aria-hidden="true"></span>
+
+<p>增加将引起沿着既定需求曲线的变动，这种变动称为</p>
+<p>的变动。</p>
+<p>a.供给，需求</p>
+<p>b.供给，需求量</p>
+<p>c·需求，供给</p>
+<p>d.需求，供给量</p>
+<p>土电影票和DVD是替代品。如果DVD的价格上升，电影票市场会发生什么变动？a.供给曲线向左移动。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a115-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 115 页">
+    <img src="/design-notes/economics/ch04/a115-0.svg" width="1179" height="397" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 115 页">
+  </a>
+  <figcaption>图表 · PDF 第 115 页</figcaption>
+</figure>
+
+<h2 id="问题与应用">问题与应用<a class="td-heading-self-link" href="#%e9%97%ae%e9%a2%98%e4%b8%8e%e5%ba%94%e7%94%a8" aria-label="链接到此标题"></a>
+</h2>
+<p>1.用供求图分别解释以下表述：</p>
+<p>“当寒流袭击佛罗里达时，全国超市中的橙汁的价格上升。”</p>
+<p>b.“当每年夏天新英格兰地区天气变暖时，加勒比地区旅馆房间的价格直线下降。”</p>
+<p>“当中东爆发战争时，汽油价格上升，而二手凯迪拉克车的价格下降。&ldquo;2，“练习本需求增加提高了练习本的需求量，但没有提高练习本的供给量。”这句话是对还是错？解释原因。</p>
+<p>3，考虑家用旅行车市场。根据下面所列的事件，分别指出哪一种需求或供给的决定因素将受到影响。同时还要指出，需求或供给是增加了，还是减少了。然后画图说明该事件对家用旅行车价格和数量的影响。</p>
+<p>a.人们决定多生孩子。</p>
+<p>b.钢铁工人罢工，致使钢材价格上涨。</p>
+<p>d.需求，下降</p>
+<p>5．如果经济进入衰退而且收入下降，低档商品市场会发生什么变动？</p>
+<p>a.价格和数量都提高。</p>
+<p>b.价格和数量都下降。</p>
+<p>c·价格提高，数量下降。</p>
+<p>d、价格下降，数量提高。</p>
+<p>6．以下哪一种情况会引起果酱的均衡价格上升和均衡数量减少？</p>
+<p>87</p>
+<p>c·工程师开发出用于家用旅行车生产的新的自动化机器。</p>
+<p>d.运动型多功能车价格上升。</p>
+<p>e@股市崩溃减少了人们的财产。</p>
+<p>4，考虑DVD、电视和电影院门票市场。</p>
+<p>a.对每一对物品，确定它们是互补品还是替代品：</p>
+<p>·DVD和电视</p>
+<p>·DVD和电影票</p>
+<p>·电视和电影票</p>
+<p>b.假设技术进步降低了制造电视的成本。画一个图说明电视市场会发生什么变动。</p>
+<p>c·再画两个图说明电视市场的变动如何影响DVD市场和电影票市场。</p>
+<p>5，过去30年间，技术进步降低了电脑芯片的成本。你认为这会对电脑市场产生怎样的影响？对电脑软件呢？对打字机</p>
+<p>第4章<span id="page-a116" class="econ-anchor" aria-hidden="true"></span>
+6．运用供求图，说明下列事件对运动衫市场的影响。</p>
+<p>a.南卡罗来纳的飓风损害了棉花作物。</p>
+<p>b.皮夹克价格下降。</p>
+<p>c，所有大学都要求学生穿合适的服装做早操。</p>
+<p>d.新织布机被发明出来。</p>
+<p>7、番茄酱是热狗的互补品（以及调味品）。</p>
+
+<figure class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a116-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 116 页">
+    <img src="/design-notes/economics/ch04/a116-0.svg" width="1186" height="1143" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 116 页">
+  </a>
+  <figcaption>图表 · PDF 第 116 页</figcaption>
+</figure>
+
+<p>它们是互补品。</p>
+<p>a.我们观察到奶酪的均衡价格与百吉圈的均衡数量同时上升。什么因素会引起这种变动——是面粉价格下降，还是牛奶价格下降？说明并解释你的答案。</p>
+<p>b.再假设奶酪的均衡价格上升了，但百吉圈的均衡数量减少了。什么因素会引起这种变动——是面粉价格上升，还是牛奶价格上升？说明并解释你的答案。</p>
+<p>11．假设你们大学里篮球票的价格是由市场力量决定的。现在，需求与供给表、如下：</p>
+<p>新的均衡价格和均衡数量是多少？</p>
+<h2 id="review">一、术语、人物与概念<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>本章术语速查 · 11 项</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch04/#page-a091">竞争市场</a>　·　§ 4.1　·　PDF 91</li>
+<li><a href="/design-notes/economics/ch04/#page-a093">需求量</a>　·　§ 4.2　·　PDF 93</li>
+<li><a href="/design-notes/economics/ch04/#page-a093">需求定理</a>　·　§ 4.2　·　PDF 93</li>
+<li><a href="/design-notes/economics/ch04/#page-a094">市场需求</a>　·　§ 4.2　·　PDF 94</li>
+<li><a href="/design-notes/economics/ch04/#page-a096">替代品</a>　·　§ 4.2　·　PDF 96</li>
+<li><a href="/design-notes/economics/ch04/#page-a096">互补品</a>　·　§ 4.2　·　PDF 96</li>
+<li><a href="/design-notes/economics/ch04/#page-a099">供给量</a>　·　§ 4.3　·　PDF 99</li>
+<li><a href="/design-notes/economics/ch04/#page-a099">供给移动</a>　·　§ 4.3　·　PDF 99</li>
+<li><a href="/design-notes/economics/ch04/#page-a103">均衡</a>　·　§ 4.4　·　PDF 103</li>
+<li><a href="/design-notes/economics/ch04/#page-a105">过剩与短缺</a>　·　§ 4.4　·　PDF 105</li>
+<li><a href="/design-notes/economics/ch04/#page-a112">价格信号</a>　·　§ 4.5　·　PDF 112</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>买者在不同价格下愿意买多少，卖者在相同价格下愿意卖多少，共同决定市场均衡。分析事件时先判断哪条曲线受影响，再看移动方向。两条曲线同时移动时，某个结果可能无法单独判断。</p>
+<h2 id="study-points">三、按原文顺序梳理的知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><em>核心</em> <strong>竞争市场</strong>　买卖者众多，单个参与者很难影响市场价格。 <a href="/design-notes/economics/ch04/#page-a091">§ 4.1 · PDF 91</a></li>
+<li><em>核心</em> <strong>需求量</strong>　在给定条件下，买者愿意且能够购买的数量。 <a href="/design-notes/economics/ch04/#page-a093">§ 4.2 · PDF 93</a></li>
+<li><em>核心</em> <strong>需求定理</strong>　其他条件不变时，价格上升会使需求量减少。 <a href="/design-notes/economics/ch04/#page-a093">§ 4.2 · PDF 93</a></li>
+<li><em>核心</em> <strong>市场需求</strong>　固定同一单价，把所有买者的需求量水平相加。 <a href="/design-notes/economics/ch04/#page-a094">§ 4.2 · PDF 94</a></li>
+<li><em>核心</em> <strong>替代品</strong>　一种物品价格提高使另一种物品的需求增加。 <a href="/design-notes/economics/ch04/#page-a096">§ 4.2 · PDF 96</a></li>
+<li><em>核心</em> <strong>互补品</strong>　一种物品价格提高使另一种物品的需求减少。 <a href="/design-notes/economics/ch04/#page-a096">§ 4.2 · PDF 96</a></li>
+<li><em>核心</em> <strong>供给量</strong>　卖者愿意且能够出售的数量。 <a href="/design-notes/economics/ch04/#page-a099">§ 4.3 · PDF 99</a></li>
+<li><em>核心</em> <strong>供给移动</strong>　投入品价格、技术或卖者数量变化会改变供给。 <a href="/design-notes/economics/ch04/#page-a099">§ 4.3 · PDF 99</a></li>
+<li><em>核心</em> <strong>均衡</strong>　供给量等于需求量，市场出清。 <a href="/design-notes/economics/ch04/#page-a103">§ 4.4 · PDF 103</a></li>
+<li><em>核心</em> <strong>过剩与短缺</strong>　价格高于均衡时有过剩，低于均衡时有短缺。 <a href="/design-notes/economics/ch04/#page-a105">§ 4.4 · PDF 105</a></li>
+<li><em>核心</em> <strong>价格信号</strong>　价格引导稀缺资源流向不同用途。 <a href="/design-notes/economics/ch04/#page-a112">§ 4.5 · PDF 112</a></li>
+</ol>
+<details class="recall">
+  <summary>回到原书 · 小节、专栏与案例</summary>
+  <div><ul>
+<li><a href="/design-notes/economics/ch04/#page-a091">4.1.1 什么是市场</a>　·　PDF 91</li>
+<li><a href="/design-notes/economics/ch04/#page-a092">4.1.2 什么是竞争</a>　·　PDF 92</li>
+<li><a href="/design-notes/economics/ch04/#page-a093">4.2.1 需求曲线：价格和需求量之间的关系</a>　·　PDF 93</li>
+<li><a href="/design-notes/economics/ch04/#page-a094">4.2.2 市场需求与个人需求</a>　·　PDF 94</li>
+<li><a href="/design-notes/economics/ch04/#page-a095">4.2.3 需求曲线的移动</a>　·　PDF 95</li>
+<li><a href="/design-notes/economics/ch04/#page-a097">案例研究 减少香烟需求量的两种方法</a>　·　PDF 97</li>
+<li><a href="/design-notes/economics/ch04/#page-a099">4.3.1 供给曲线：价格与供给量之间的关系</a>　·　PDF 99</li>
+<li><a href="/design-notes/economics/ch04/#page-a100">4.3.2 市场供给与个人供给</a>　·　PDF 100</li>
+<li><a href="/design-notes/economics/ch04/#page-a101">4.3.3 供给曲线的移动</a>　·　PDF 101</li>
+<li><a href="/design-notes/economics/ch04/#page-a103">4.4.1 均衡</a>　·　PDF 103</li>
+<li><a href="/design-notes/economics/ch04/#page-a106">4.4.2 分析均衡变动的三个步骤</a>　·　PDF 106</li>
+<li><a href="/design-notes/economics/ch04/#page-a110">新闻摘录 大灾之后的物价上升</a>　·　PDF 110</li>
+</ul>
+</div>
+</details>
+
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<p>需求增加且供给不变 → 原价下出现短缺 → 价格上升 → 成交量增加</p>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>降价以后多买，能说需求增加吗？</summary>
+  <div><p>自身价格变动引起需求量沿曲线变化。收入、偏好等因素改变同一价格下的购买量，才会移动需求曲线。</p>
+</div>
+</details>
+
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>先判断曲线和方向，再比较新旧均衡。</strong></p>
+<p><a href="/design-notes/economics/ch03/">第 3 章</a>　·　<a href="/design-notes/economics/">全书目录</a>　·　<a href="/design-notes/economics/ch05/">第 5 章</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/ch03/"
+    aria-label="上一页 - 第 3 章 · 相互依存性与贸易的好处" title="第 3 章 · 相互依存性与贸易的好处" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 3 章 · 相互依存性与贸易的好处</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/economics/ch05/"
+    aria-label="下一页 - 第 5 章 · 弹性及其应用" title="第 5 章 · 弹性及其应用" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 5 章 · 弹性及其应用</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#41-市场与竞争">4.1 市场与竞争</a>
+      <ul>
+        <li><a href="#411-什么是市场">4.1.1 什么是市场</a></li>
+        <li><a href="#412-什么是竞争">4.1.2 什么是竞争</a></li>
+      </ul>
+    </li>
+    <li><a href="#42-需求">4.2 需求</a>
+      <ul>
+        <li><a href="#421-需求曲线价格和需求量之间的关系">4.2.1 需求曲线：价格和需求量之间的关系</a></li>
+        <li><a href="#422-市场需求与个人需求">4.2.2 市场需求与个人需求</a></li>
+        <li><a href="#423-需求曲线的移动">4.2.3 需求曲线的移动</a></li>
+      </ul>
+    </li>
+    <li><a href="#43-供给">4.3 供给</a>
+      <ul>
+        <li><a href="#431-供给曲线价格与供给量之间的关系">4.3.1 供给曲线：价格与供给量之间的关系</a></li>
+        <li><a href="#432-市场供给与个人供给">4.3.2 市场供给与个人供给</a></li>
+        <li><a href="#433-供给曲线的移动">4.3.3 供给曲线的移动</a></li>
+      </ul>
+    </li>
+    <li><a href="#44-供给与需求的结合">4.4 供给与需求的结合</a>
+      <ul>
+        <li><a href="#441-均衡">4.4.1 均衡</a></li>
+        <li><a href="#442-分析均衡变动的三个步骤">4.4.2 分析均衡变动的三个步骤</a></li>
+      </ul>
+    </li>
+    <li><a href="#45-结论价格如何配置资源">4.5 结论：价格如何配置资源</a></li>
+    <li><a href="#内容提要">内容提要</a></li>
+    <li><a href="#关键概念">关键概念</a></li>
+    <li><a href="#复习题">复习题</a></li>
+    <li><a href="#快速多选">快速多选</a></li>
+    <li><a href="#问题与应用">问题与应用</a></li>
+    <li><a href="#review">一、术语、人物与概念</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的知识点</a></li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/ch04/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/ch04/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/ch04/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/ch04/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>

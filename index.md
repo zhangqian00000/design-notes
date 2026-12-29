@@ -19,6 +19,10 @@
 <div class="chapters"><a href="/design-notes/cases/ch1/">第 1 章 · 从零扩展到数百万用户<b>↗</b></a><a href="/design-notes/cases/ch2/">第 2 章 · 粗略估算<b>↗</b></a><a href="/design-notes/cases/ch3/">第 3 章 · 系统设计面试框架<b>↗</b></a><a href="/design-notes/cases/ch4/">第 4 章 · 设计限流器<b>↗</b></a><a href="/design-notes/cases/ch5/">第 5 章 · 设计一致性哈希<b>↗</b></a></div>
 
 
+## 经济学原理
+
+[全书目录 →](/design-notes/economics/)　[微观经济学 · 第 1 至 22 章](/design-notes/economics/#micro)　[宏观经济学 · 第 23 至 36 章](/design-notes/economics/#macro)
+
 ## 项目设计与复盘
 
 把原理放回实际的调用链，区分设计目标、测量结果和还需验证的假设。
@@ -38,5 +42,6 @@
 
 - [DDIA · 数据系统原理](/design-notes/ddia/): 《设计数据密集型应用》第二版全书导读与中文原文索引
 - [ByteByteGo · 架构案例](/design-notes/cases/)
+- [经济学原理](/design-notes/economics/)
 - [项目设计与复盘](/design-notes/projects/)
 - [面经八股](/design-notes/interview/)

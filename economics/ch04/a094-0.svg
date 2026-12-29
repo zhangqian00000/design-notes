@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550" role="img" aria-label="Catherine 的需求表和需求曲线"><title>Catherine 的需求表和需求曲线</title><rect width="100%" height="100%" fill="#fff"/><g font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif" fill="#1a3143">
+<rect x="26" y="76" width="414" height="46" fill="#e8f1f3"/>
+<text x="129.5" y="106" fill="#193e4b" text-anchor="middle" font-size="19" font-weight="600">蛋卷价格（美元）</text>
+<text x="336.5" y="106" fill="#193e4b" text-anchor="middle" font-size="19" font-weight="600">需求量（个）</text>
+<text x="129.5" y="154" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">0.00</text>
+<text x="336.5" y="154" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">12</text>
+<path d="M26 172 L440 172" stroke="#d1dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="129.5" y="204" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">0.50</text>
+<text x="336.5" y="204" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">10</text>
+<path d="M26 222 L440 222" stroke="#d1dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="129.5" y="254" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">1.00</text>
+<text x="336.5" y="254" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">8</text>
+<path d="M26 272 L440 272" stroke="#d1dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="129.5" y="304" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">1.50</text>
+<text x="336.5" y="304" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">6</text>
+<path d="M26 322 L440 322" stroke="#d1dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="129.5" y="354" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">2.00</text>
+<text x="336.5" y="354" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">4</text>
+<path d="M26 372 L440 372" stroke="#d1dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="129.5" y="404" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">2.50</text>
+<text x="336.5" y="404" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">2</text>
+<path d="M26 422 L440 422" stroke="#d1dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="129.5" y="454" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">3.00</text>
+<text x="336.5" y="454" fill="#283948" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<path d="M26 472 L440 472" stroke="#d1dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="520" y="52" fill="#006e69" text-anchor="start" font-size="20" font-weight="600">冰淇淋蛋卷的价格（美元）</text>
+<text x="529" y="406.1666666666667" fill="#405665" text-anchor="end" font-size="19" font-weight="400">0.50</text>
+<path d="M540 400.1666666666667 L1012 400.1666666666667" stroke="#e3eaee" stroke-width="1" stroke-dasharray=""/>
+<text x="529" y="345.3333333333333" fill="#405665" text-anchor="end" font-size="19" font-weight="400">1.00</text>
+<path d="M540 339.3333333333333 L1012 339.3333333333333" stroke="#e3eaee" stroke-width="1" stroke-dasharray=""/>
+<text x="529" y="284.5" fill="#405665" text-anchor="end" font-size="19" font-weight="400">1.50</text>
+<path d="M540 278.5 L1012 278.5" stroke="#e3eaee" stroke-width="1" stroke-dasharray=""/>
+<text x="529" y="223.66666666666666" fill="#405665" text-anchor="end" font-size="19" font-weight="400">2.00</text>
+<path d="M540 217.66666666666666 L1012 217.66666666666666" stroke="#e3eaee" stroke-width="1" stroke-dasharray=""/>
+<text x="529" y="162.83333333333331" fill="#405665" text-anchor="end" font-size="19" font-weight="400">2.50</text>
+<path d="M540 156.83333333333331 L1012 156.83333333333331" stroke="#e3eaee" stroke-width="1" stroke-dasharray=""/>
+<text x="529" y="102" fill="#405665" text-anchor="end" font-size="19" font-weight="400">3.00</text>
+<path d="M540 96 L1012 96" stroke="#e3eaee" stroke-width="1" stroke-dasharray=""/>
+<path d="M540 86 L540 461" stroke="#394e5f" stroke-width="1.9" stroke-dasharray=""/>
+<path d="M540 461 L1019 461" stroke="#394e5f" stroke-width="1.9" stroke-dasharray=""/>
+<path d="M540 461 L540 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="540" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">0</text>
+<path d="M579.3333333333334 461 L579.3333333333334 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="579.3333333333334" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">1</text>
+<path d="M618.6666666666666 461 L618.6666666666666 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="618.6666666666666" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">2</text>
+<path d="M658 461 L658 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="658" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">3</text>
+<path d="M697.3333333333334 461 L697.3333333333334 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="697.3333333333334" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">4</text>
+<path d="M736.6666666666666 461 L736.6666666666666 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="736.6666666666666" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">5</text>
+<path d="M776 461 L776 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="776" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">6</text>
+<path d="M815.3333333333333 461 L815.3333333333333 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="815.3333333333333" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">7</text>
+<path d="M854.6666666666667 461 L854.6666666666667 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="854.6666666666667" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">8</text>
+<path d="M894 461 L894 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="894" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">9</text>
+<path d="M933.3333333333333 461 L933.3333333333333 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="933.3333333333333" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">10</text>
+<path d="M972.6666666666667 461 L972.6666666666667 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="972.6666666666667" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">11</text>
+<path d="M1012 461 L1012 466" stroke="#394e5f" stroke-width="1" stroke-dasharray=""/>
+<text x="1012" y="485" fill="#243b4a" text-anchor="middle" font-size="18" font-weight="400">12</text>
+<text x="776" y="516" fill="#405665" text-anchor="middle" font-size="19" font-weight="400">冰淇淋蛋卷的需求量（个）</text>
+<path d="M540 400.1666666666667 L933.3333333333333 400.1666666666667" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M933.3333333333333 461 L933.3333333333333 400.1666666666667" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M540 339.3333333333333 L854.6666666666667 339.3333333333333" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M854.6666666666667 461 L854.6666666666667 339.3333333333333" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M540 278.5 L776 278.5" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M776 461 L776 278.5" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M540 217.66666666666666 L697.3333333333334 217.66666666666666" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M697.3333333333334 461 L697.3333333333334 217.66666666666666" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M540 156.83333333333331 L618.6666666666666 156.83333333333331" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M618.6666666666666 461 L618.6666666666666 156.83333333333331" stroke="#89a4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M1012 461 L540 96" stroke="#006e69" stroke-width="4" stroke-dasharray=""/>
+<circle cx="1012" cy="461" r="6.2" fill="#006e69" stroke="#fff" stroke-width="1.5"/>
+<circle cx="933.3333333333333" cy="400.1666666666667" r="6.2" fill="#006e69" stroke="#fff" stroke-width="1.5"/>
+<circle cx="854.6666666666667" cy="339.3333333333333" r="6.2" fill="#006e69" stroke="#fff" stroke-width="1.5"/>
+<circle cx="776" cy="278.5" r="6.2" fill="#006e69" stroke="#fff" stroke-width="1.5"/>
+<circle cx="697.3333333333334" cy="217.66666666666666" r="6.2" fill="#006e69" stroke="#fff" stroke-width="1.5"/>
+<circle cx="618.6666666666666" cy="156.83333333333331" r="6.2" fill="#006e69" stroke="#fff" stroke-width="1.5"/>
+<circle cx="540" cy="96" r="6.2" fill="#006e69" stroke="#fff" stroke-width="1.5"/>
+<text x="866.4666666666667" y="315" fill="#006e69" text-anchor="start" font-size="20" font-weight="600">需求曲线</text>
+<text x="870.4000000000001" y="132.49999999999994" fill="#b04417" text-anchor="middle" font-size="18" font-weight="400">1. 价格下降……</text>
+<path d="M966.7666666666667 134.93333333333334 L966.7666666666667 195.76666666666665" stroke="#b04417" stroke-width="2.4" stroke-dasharray=""/>
+<text x="966.7666666666667" y="200.63333333333333" fill="#b04417" text-anchor="middle" font-size="15" font-weight="400">▼</text>
+<text x="854.6666666666667" y="235.91666666666666" fill="#b04417" text-anchor="middle" font-size="17" font-weight="400">2. ……冰淇淋蛋卷的需求量增加</text>
+<path d="M736.6666666666666 211.58333333333337 L988.4000000000001 211.58333333333337" stroke="#b04417" stroke-width="2.4" stroke-dasharray=""/>
+<text x="992.3333333333333" y="216.58333333333337" fill="#b04417" text-anchor="middle" font-size="15" font-weight="400">▶</text>
+</g></svg>

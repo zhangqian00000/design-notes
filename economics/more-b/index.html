@@ -1,0 +1,3018 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/economics/more-b/index.md">
+
+<link rel="prev" href="/design-notes/economics/more-a/">
+<link rel="next" href="/design-notes/projects/"><meta name="robots" content="index, follow">
+
+
+<title>宏观分册 · 目录、篇页与附录 | 设计笔记</title>
+<meta name="description" content="曼昆 著　·　梁小民、梁砾 译　·　逐页文字稿 丨第7版|
+封面 〔美〕，，又．匕著N.Gregory Mankiw经济学原理
+宏观经济学分册">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/economics/more-b/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/economics/more-b/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/economics/more-b/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="宏观分册 · 目录、篇页与附录">
+	<meta property="og:description" content="曼昆 著　·　梁小民、梁砾 译　·　逐页文字稿 丨第7版|
+封面 〔美〕，，又．匕著N.Gregory Mankiw经济学原理
+宏观经济学分册">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="economics">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"曼昆 著　·　梁小民、梁砾 译　·　逐页文字稿 丨第7版|\n封面 〔美〕，，又．匕著N.Gregory Mankiw经济学原理\n宏观经济学分册","headline":"宏观分册 · 目录、篇页与附录","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/economics/more-b/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/","name":"经济学原理","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/economics/more-b/","name":"宏观分册 · 目录、篇页与附录","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="宏观分册 · 目录、篇页与附录">
+	<meta name="twitter:description" content="曼昆 著　·　梁小民、梁砾 译　·　逐页文字稿 丨第7版|
+封面 〔美〕，，又．匕著N.Gregory Mankiw经济学原理
+宏观经济学分册">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=a4184251df"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=a4184251df" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=a4184251df" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=a4184251df" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=a4184251df" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=a4184251df" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=a4184251df" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=a4184251df" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=a4184251df" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=a4184251df" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=a4184251df" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=a4184251df" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=a4184251df" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=a4184251df" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=a4184251df" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=a4184251df" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notescases-children"
+        aria-label="展开章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-noteseconomics-children"
+        aria-label="收起章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsmore-a-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/more-a/" title="微观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsmore-a"><span>微观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-noteseconomicsmore-b-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/economics/more-b/" aria-current="page" title="宏观分册 · 目录、篇页与附录"
+        class="td-shell-tree__link active"
+        id="m-design-noteseconomicsmore-b"><span>宏观分册 · 目录、篇页与附录</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/economics/">经济学原理</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        宏观分册 · 目录、篇页与附录</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/economics/more-b/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/economics/more-b/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/economics/more-b/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>宏观分册 · 目录、篇页与附录</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p>曼昆 著　·　梁小民、梁砾 译　·　<a href="/design-notes/econ-text/more-b.txt" target="_blank" rel="noopener">逐页文字稿</a>
+</p>
+<span id="page-b001" class="econ-anchor" aria-hidden="true"></span>
+
+<p>丨第7版|</p>
+<h2 id="封面">封面<a class="td-heading-self-link" href="#%e5%b0%81%e9%9d%a2" aria-label="链接到此标题"></a>
+</h2>
+<p>〔美〕，，又．匕著N.Gregory Mankiw经济学原理</p>
+<p>宏观经济学分册</p>
+<p>0京豸出版社《、</p>
+<details class="recall">
+  <summary>页边注 · PDF 1</summary>
+  <div><p>梁小民梁砾泽CENGAGELearning•</p>
+</div>
+</details>
+
+<span id="page-b002" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="书名">书名<a class="td-heading-self-link" href="#%e4%b9%a6%e5%90%8d" aria-label="链接到此标题"></a>
+</h2>
+<span id="page-b003" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="版权">版权<a class="td-heading-self-link" href="#%e7%89%88%e6%9d%83" aria-label="链接到此标题"></a>
+</h2>
+<p>著作权合同登记号图字：-2014-6505图书在版编目{CIP）数据</p>
+<p>经济字原理：第7版，宏观经济学分册/（美）曼昆（Mankiw.N.G.）著；梁小民，梁砾译·一北京：北京大学出版社，20巧，5</p>
+<p>ISBN978.7一301一25688一6</p>
+<p>仁(J)经一工曼一梁，，，梁一III，工宏观经济学一高等学校一教材中国版本图书馆CIP数据核字（20巧）第078516号</p>
+<p>、．（；“g《．Mankiu</p>
+<p>PrincipIes of Economics，seventb edition</p>
+<p>Copyright@20巧，2m2C,engage Learning.</p>
+<p>OnginaI edition published Cengage1“嶧．AII Rights“&rsquo;““《．本原版山圣智学习出版公司出版。版权所有．盗印必究。Peking U“it，Press is authonzed b，“．l•earning怖publish and distribute“elu“《，山这氤m@山“《C柘艹艹冚“．11editioo“uth《““《for、£&lsquo;山the性叫彘，、R巪地bl China only（Hong Kong、Maeao SAR，and T““0、U十“山艹“副export tbis edition这a violation《辰C《甲，right Act.、《》part this publicatton tnay“p&quot;“司可山对r山ut司“，0““，“对“in a database“““司、，，@m，“it1山酽凹““禳《“rn小，而n the publisber.本书中文的体字翻译版由圣智学习出版公司授叹北京大学出版社独家出版发行。此版本仅在中华人民共和国境内{不包括中国香港、澳门特别行政区及中国台湾地区1销售。未经授权的本书出口将枧为违反版权法的行为。未经出版者预先书面许可，不得以任何方式复制或发行本书的任何部分。本书封面黏有Cengage Learning防伪标，无标答者不得售</p>
+<p>本书采用出版物版权追溯防伪凭证，读者可通过手机下载APP扫封底二雖码，或者登录互联网查询产品信息。</p>
+<p>经济学原理（第7版）：宏现经济学分册书</p>
+<p>名</p>
+<p>〔美〕昆著梁小民梁砾译著作责任者</p>
+<p>责任壩辑</p>
+<p>标准书号</p>
+<p>卜B、978一7—301一25688一6出版发行</p>
+<p>北京大学出版社</p>
+<p>址</p>
+<p>北京市海啶区成府路205号丨闐87丨地</p>
+<p>址．</p>
+<p>网</p>
+<p>ht中：//www．pup.cn</p>
+<p>电子信箱</p>
+<p>QQ：5523295em@pup.“》</p>
+<p>@北京大学出版吐北京大学出版社经管图朽新浪微博</p>
+<p>邮部627520巧发行部627脂72编辑部62752926北京大学印刷，·</p>
+<p>印</p>
+<p>刷</p>
+<p>者</p>
+<p>经</p>
+<p>销</p>
+<p>者</p>
+<p>新华书店</p>
+<p>787毫米092毫米16开本275印张470千字20巧年5月第I版20巧年6月第2次印刷定</p>
+<p>价</p>
+<p>56．元</p>
+<p>太经许可，不得以何方式抄本1，之部分或全内，，侵权必究</p>
+<p>版权所有</p>
+<p>举报电话：OIO·62752唣4电子生箱：瞓@中．u、“图朽如有印装质同，翡与出版部联系．电话：OIO．627％3川</p>
+<span id="page-b004" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="前言">前言<a class="td-heading-self-link" href="#%e5%89%8d%e8%a8%80" aria-label="链接到此标题"></a>
+</h2>
+<p>献给饧“加·，，，和叨，</p>
+<p>作为我给下一代的另一种贡献<span id="page-b005" class="econ-anchor" aria-hidden="true"></span>
+作者介绍</p>
+<p>佛大学的罗伯特．M．伯瑞（Robert M.Beren）讲座经济学教授。作为学生，他曾在普林斯顿大学和麻省理工学院学习经济学。作为教师，他讲授过宏观经济学、微观经济学、统计学和经济学原理。</p>
+<p>多年前他还在新泽西方的长滩岛当过一个夏天的帆船运动教练。</p>
+<p>与政治争论的经常参与者。他的著作发表在许多学术期刊上，例如《美国经济评论》《政治经济学杂为志》和《经济学季刊》，以及更具普及性的报刊上，例如《纽约时报》和《华尔街日报》。他也是最畅销的中级经济学教科书《宏观经济学》（沃思出版公司出版）的作者。除了教学、研究和写作之外，船昆教授还是美国国家经济研究局（NBER）的研究人员，国会预算办公室、波士顿和纽约联邦储备银、．格里高利．曼昆</p>
+<p>行的顾问，以及美国教育考试服务中心〔ETS）的经济学先修课程考试研发委员会成员。2003一2005图片来源山rdi Cabre</p>
+<p>年，他曾担任美国总统经济顾问委员会主席。</p>
+<p>erine、Nicholas和Peter，以及宠物狗Tobin住在马萨诸塞州的威尔斯利。</p>
+<p>N．格里高利·曼昆（№Gregory Mankiw）是哈</p>
+<p>曼昆教授是一位高产的作者，也是一位学术</p>
+<p>曼昆教授现在与妻子Deborah，三个孩子Cath-<span id="page-b006" class="econ-anchor" aria-hidden="true"></span>
+中文版序</p>
+<p>我写经济学教科书的最大乐趣之一是看到它们能在全世界范围内被广泛采用。我在出国访学碰到他国学生，或碰到访问哈佛大学的外国学生时，他们往往会告诉我，我为他们提供了经济学的人门读本，尽管有时是被翻泽成各种我所不懂的语言。关于究竟有多少学生接触过我的教科书的报道是粗略的，但很明确的是，在成为一位教科书作者二十余年后，我在全球数以百万计学生的经济学教育中扮演了一个小小的角色</p>
+<p>正因为经济学的基础知识是如此基本，这种全球范围内的普遍使用才成为可能。经济学领域的伟大洞见，如亚当·斯密的“看不见的手&quot;的概念、大卫·李嘉图的比较优势原理，以及约翰·梅纳德·凯恩斯的总需求理论，并不旨在仅适用于某个特定的时间和空间。相反，它们给机敏的学生提供了观察世界的新透镜和有助于设计更好的公共政策的新工具。当然，个人透过该透镜看到了什么，以及他或她如何运用这些工具，将取决于特定的历史、政治和文化条件。经济学理论本身并不会给出所有问题的正确答案，但作为通才教育的一部分，它为找到诸多重大问题的正确答案提供了关键要素</p>
+<p>美国学生通常对了解中国经济的发展颇感兴趣，我相信许多中国学生也会关注美国经济。我向我的学生们指出，中国在过去几十年里的经济增长极为引人注目。考虑到中国庞大的人口规模，人类历史上很可能没有其他事件，能比这一快速增长时期使更多人口脱离贫困对此，我们唯一正确而合适的反应无疑是掌声和赞许</p>
+<p>这种快速增长强化了中国作为世界经济主要参与者的角色。未来几年，将有许多经济议题需要中美两国领导人共同讨论，如全球气候变化、知识产权保护及国际贸易和金融规则这些讨论应基于以下认识而展开：繁荣并非一个零和博弈，而是能以一种合作和共赢的精神共同实现。就我的教科书在经济学基础课程上推动了中美两国学生的教育而言，我希望自己能以某种微不足道的方式对两国的持续发展有所贡献</p>
+<p>N.格里高利·曼昆20巧年4月<span id="page-b007" class="econ-anchor" aria-hidden="true"></span>
+前言：致学生</p>
+<p>四世纪伟大的经济学家阿尔弗雷德·马歇尔（Alfred Marshall）在他的教科书《经济学原理》中这样写道：“经济学是一门研究人类一般生活事务的学问。&ldquo;虽然自从马歇尔那个时代以来，我们对经济了解得更多了，但经济学的这一定义在今天依然如同在1890年他的教科书第1版出版时一样正确</p>
+<p>作为一个21世纪初的学生，为什么你还应该学习经济学呢？原因有三个：</p>
+<p>学习经济学的第一个原因是，它有助于你理解你所生活在其中的世界。有许多经济问题会激起你的好奇心。为什么在纽约市找公寓如此困难？为什么如果旅客周六停留一个晚上，航空公司对往返机票的收费就要低一些？为什么莱昂纳多·迪卡普里奥（Leonardo DiCapno)出演电影得到的报酬如此之高？为什么许多非洲国家的生活水平如此低下？为什么一些国家通货膨胀率高，而另一些国家物价稳定？为什么在一些年份找工作容易，而在另一些年份困难？这些只是经济学课程可以帮助你回答的几个问题。</p>
+<p>学习经济学的第二个原因是，它将使你更精明地参与经济。在你的日常生活中，你要做出许多经济决策。当你是学生时，你要决定在学校学习多少年。一旦你参加了工作，你要决定把多少收入用于支出，多少用于储蓄，以及如何将你的储蓄用于投资。也许有一天你要管理一家小企业或一个大公司，而且你要决定为你的产品制定多高的价格。本书各章提出的观点将使你从一个新角度去思考如何最好地做出这些决策。学习经济学本身不会使你富有，但它将提供一些有助于你努力致富的工具。</p>
+<p>学习经济学的第三个原因是，它将使你更好地理解经济政策的潜力与局限性。经济问题总是市政府办公室、州政府大厦和白宫决策者所关心的。各种不同形式税收带来的负担是什么？与其他国家自由贸易的影响是什么？保护环境的最好方法是什么？政府的预算赤字如何影响经济？作为一个选民，你可以帮助政府在这些引导全社会资源配置的政策之间做出选择。对经济学的理解将有助于你履行这一职责。而且说不准，也许有一天你自己也会成为那些决策者中的一员。</p>
+<p>因此，经济学原理可以运用到生活中的方方面面。无论以后你阅读报纸、管理企业还是坐在白宫椭圆形的办公室中，你都将会为学习过经济学而感到欣慰</p>
+<p>N.格里高利．曼昆2013年]2月<span id="page-b008" class="econ-anchor" aria-hidden="true"></span>
+学习指南图</p>
+<p>导</p>
+<p>1</p>
+<p>扁</p>
+<p>第</p>
+<p>经济学十大原理</p>
+<p>1</p>
+<p>早</p>
+<p>第</p>
+<p>像经济学家一样思考2</p>
+<p>早</p>
+<p>第</p>
+<p>相互亻衣存性与贸易的好处3</p>
+<p>早</p>
+<p>第</p>
+<p>市场如何运行</p>
+<p>2</p>
+<p>扁</p>
+<p>4章</p>
+<p>供纟合与需求的市场力量第</p>
+<p>第</p>
+<p>弹性及其应用</p>
+<p>5</p>
+<p>早</p>
+<p>第</p>
+<p>6章</p>
+<p>供给、需求与政府政策</p>
+<p>.3篇</p>
+<p>市场和福利</p>
+<p>第</p>
+<p>消费者、生产者与市场效率7</p>
+<p>早</p>
+<p>第</p>
+<p>应用：赋税的代价</p>
+<p>8</p>
+<p>早</p>
+<p>第</p>
+<p>应用：国际贸易</p>
+<p>9</p>
+<p>早</p>
+<p>公共部门经济学</p>
+<p>第</p>
+<p>4</p>
+<p>扁</p>
+<p>第10章</p>
+<p>外部性</p>
+<p>第11章</p>
+<p>公共物品和公共资源第12章</p>
+<p>税制的设计</p>
+<p>企业行为与产业组织第5篇</p>
+<p>生产成本</p>
+<p>第13章</p>
+<p>第14章</p>
+<p>竞争市场上的企业</p>
+<p>第15章</p>
+<p>垄断</p>
+<p>垄断竞争</p>
+<p>第16章</p>
+<p>第17章</p>
+<p>寡头</p>
+<p>第</p>
+<p>6篇</p>
+<p>劳动lli场经济学</p>
+<p>生产要素市场</p>
+<p>第18章</p>
+<p>收入与歧视</p>
+<p>第19章</p>
+<p>收入不平等与贫困</p>
+<p>第20章</p>
+<p>少数几个重要思想指导着经济学的研究经济学家既可以作为科学家来观察世界，也可以作为决策者来观察世界</p>
+<p>比较优势理论解释了人们如何从经济上的相依存性中获益</p>
+<p>经济如何协调立的经济4《体？通过供求的市场力量</p>
+<p>用供求的工具来考察各种政府政策的效应。</p>
+<p>为什么供求均衡对整个社会是合意的？消费者和生产者剩余的概念解释了市场的效率、赋税的代价，以及国际贸易的收益。</p>
+<p>市场结果并不总是有效率的，政府有时可以弥补市场失灵，，</p>
+<p>为了给政府的各种计划提供资金，政府通过其税制筹集收入，设计税制要关注效率与平等的平衡</p>
+<p>企业理论阐明了竞争市场供给背后的决策</p>
+<p>有市场势力的企业会使市场结果无效率。</p>
+<p>这几章考察了劳动市场的特点，大多数人在劳动市场上赚到了自己的人部分收入。</p>
+<span id="page-b009" class="econ-anchor" aria-hidden="true"></span>
+
+<p>深人研究的论题</p>
+<p>第7扁</p>
+<p>第21章</p>
+<p>消费者选择理论</p>
+<p>《〔〔二〔二二二二二二二二〔〔二：〔二：二二二二二二二《二二二}一微观经济学中增加的论题包括家庭决策、不对称第22章</p>
+<p>微观经济学前沿</p>
+<p>第</p>
+<p>8篇</p>
+<p>宏观经济学的数据</p>
+<p>第23章</p>
+<p>一国收入的衡量</p>
+<p>《二二二二二二〔：〔〔〔二：二二二二二二二：二二：]——用于监测整体经济发展的生产总量和物价总水平。</p>
+<p>生活费用的衡量</p>
+<p>第24章</p>
+<p>长期中的真实经济第</p>
+<p>9篇</p>
+<p>第25章</p>
+<p>生产与增长</p>
+<p>第26章</p>
+<p>储蓄、投资和全融体系金融学的基本工具第27章</p>
+<p>第28章</p>
+<p>失业</p>
+<p>第10篇</p>
+<p>长期中的货币与物价</p>
+<p>货币制度</p>
+<p>第29早</p>
+<p>货币增长与通货膨胀第30章</p>
+<p>第11篇</p>
+<p>开放经济的宏观经济学</p>
+<p>开放经济的宏观经济学：第31章</p>
+<p>基本概念</p>
+<p>开放经济的宏观经济理论第32章</p>
+<p>第12篇</p>
+<p>短期经济波动</p>
+<p>凸“求与总供给</p>
+<p>第33章</p>
+<p>货币政策和财政政策第34章</p>
+<p>对总需求的影响</p>
+<p>通货膨胀与失业之间第35章</p>
+<p>的短期权衡取舍</p>
+<p>第13篇</p>
+<p>最后的思考</p>
+<p>第36章</p>
+<p>宏观经济政策的六个争论问题</p>
+<p>信息、政治经济学以及行为经济学。</p>
+<p>这儿章描述了长期中决定关键真实变量的力量，这些变量包括GDP的增长、储蓄、投资、真实利率和尖业</p>
+<p>在决定物价水平、通货膨胀率和其他名义变量的长期行为时，货巾制度至关重要</p>
+<p>用贸易余额、国外净投资和汇率描述了一国与其他国家的交易</p>
+<p>开放经济的长期模型解释了决定贸易余额、真实汇率和其他真实变量的因素</p>
+<p>总需求与总供给模型解释了短期经济波动、货币政策和财政政策的短期效应，以及真实变量和名义变量之间的短期联系</p>
+<p>最后一章提出了在经济政策六个主要争论问题上争论双方的观点</p>
+<span id="page-b010" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="目录">目录<a class="td-heading-self-link" href="#%e7%9b%ae%e5%bd%95" aria-label="链接到此标题"></a>
+</h2>
+<p>第8篇</p>
+<p>宏观经济学的数据</p>
+<p>第23章</p>
+<p>一国收入的衡量</p>
+<p>经济的收入与支出</p>
+<p>23.1</p>
+<p>国内生产总值的衡量5</p>
+<p>23，2</p>
+<p>一市场价值”6</p>
+<p>23，2口</p>
+<p>一所有灬·</p>
+<p>23.2、2</p>
+<p>6</p>
+<p>23，2，3</p>
+<p>一物品与服务一</p>
+<p>23.24</p>
+<p>7一生产的“</p>
+<p>23.2，5</p>
+<p>7一个国家内“、</p>
+<p>23.26</p>
+<p>723.2，7“在某一既定时期“</p>
+<p>7参考资料其他收入衡量指标823，3GDP的组成部分9</p>
+<p>23.3.1消费9</p>
+<p>23，3.2投资10</p>
+<p>23就3政府购买“</p>
+<p>23，3，4净出口7/</p>
+<p>案例研究美国GDP的组成部分“新闻摘录经济分析局改变了投资和GDP的定义/2</p>
+<p>本完全沿用《经济学原理》（第7版）英文版的篇章序号，同时为照顾读者的阅读习惯，对全书页码进行了重新编排</p>
+<p>23.4真实GDP与名义GDP73</p>
+<p>23.4口一个数字例子73</p>
+<p>23.4.2GDP平减指数巧</p>
+<p>案例研究近年来的真实GDP“23.5GDP是衡量经济福利的好指标吗”</p>
+<p>新闻摘录地下经济“</p>
+<p>案例研究GDP与生活质量的国际差异2/新闻摘录衡量宏观经济福利2223.6结论</p>
+<p>内容提要“</p>
+<p>关键概念25</p>
+<p>复习题25</p>
+<p>快速多选2下</p>
+<p>问题与应用26</p>
+<p>第24章</p>
+<p>生活费用的衡量</p>
+<p>24.1消费物价指数羽</p>
+<p>24.1.1如何计算消费物价指数参考资料CPI的篮子中有些什么3224.1.2衡量生活费用中的问题33新闻摘录在网络时代监控通货膨胀“24，1.3GDP平减指数与消费物价指数3624.2根据通货膨胀的影响校正经济变量24.2.1不同时期的美元数字38参考资料指数先生进入好莱坞39<span id="page-b011" class="econ-anchor" aria-hidden="true"></span>
+25，3，9人口增长24.2.2指数化39</p>
+<p>新闻摘录一个经济学家的回答6724.2.3真实利率与名义利率</p>
+<p>25，4结论：长期增长的重要性“案例研究美国经济中的利率</p>
+<p>内容提要7/</p>
+<p>24.3结论亻2</p>
+<p>关键概念7/</p>
+<p>内容提要</p>
+<p>关键概念</p>
+<p>复习题72</p>
+<p>复习题</p>
+<p>快速多选72</p>
+<p>快速多选“</p>
+<p>问题与应用73问题与应用“</p>
+<p>第26章储蓄、投资和金融体系第9篇</p>
+<p>长期中的真实经济</p>
+<p>26.1美国经济中的金融机构75</p>
+<p>26．凵金融市场75参考资料对股市观察者而言的关键第25章</p>
+<p>数字77生产与增长</p>
+<p>26，1.2金融中介机构</p>
+<p>26．l.3总结7925，1世界各国的经济增长50</p>
+<p>新闻摘录大学生应该把自己作为资产参考资料你比最富的美国人还富吗57</p>
+<p>销售吗“25.2生产率：作用及决定因素52</p>
+<p>国民收入账户中的储蓄与投资眉蚯2</p>
+<p>2501为什么生产率如此重要52</p>
+<p>2601一些重要的恒等式82参考资料一张图片顶一千个统计数字53</p>
+<p>26.2，2储蓄与投资的含义2502生产率是如何决定的55</p>
+<p>可贷资金市场26.3</p>
+<p>参考资料生产函数丷</p>
+<p>26.3.1可贷资金的供给与需求案例研究自然资源是增长的限制吗57</p>
+<p>26.3.2政策1：储蓄激励25.3经济增长和公共政策</p>
+<p>26，3，3政策2：投资激励8725.3.1储蓄和投资5</p>
+<p>26.3.4政策3：政府预算赤字与盈余25.3.2收益递减和追赶效应59</p>
+<p>案例研究美国政府债务史叨25，3.3来自国外的投资</p>
+<p>参考资料金融危机9225，3，4教育6/</p>
+<p>26.4结论9325.3巧健康与营养62</p>
+<p>内容提要93</p>
+<p>新闻摘录食品援助计划有益还是</p>
+<p>关键概念“</p>
+<p>有害63</p>
+<p>复习题</p>
+<p>产权和政治稳定“</p>
+<p>25.3.6</p>
+<p>快速多选舛</p>
+<p>自由贸易65</p>
+<p>25.3.7</p>
+<p>问题与应用巧研究与开发65</p>
+<p>25，3.8<span id="page-b012" class="econ-anchor" aria-hidden="true"></span>
+第27章</p>
+<p>金融学的基本工具</p>
+<p>27.1现值：衡量货币的时间价值97参考资料复利计算的魔力与70规则9927.2风险管理丿</p>
+<p>2701风险厌恶丿羽</p>
+<p>27，2，2保险市场“/</p>
+<p>2703企业特有风险的多元化丿022704风险与收益的权衡取舍27.3资产评估“下</p>
+<p>27，3.1基本面分析/</p>
+<p>让3.2有效市场假说“6</p>
+<p>案例研究随机游走与指数基金/07新闻摘录有效市场假说过时了吗7佣27.3，3市场非理性/“</p>
+<p>27，4结论7</p>
+<p>内容提要丿“</p>
+<p>关键概念/“</p>
+<p>复习题“/</p>
+<p>快速多选“2</p>
+<p>问题与应用“2</p>
+<p>第28章</p>
+<p>28.1失业的确认“5</p>
+<p>28，凵如何衡量失业</p>
+<p>案例研究美国经济中男性与女性的劳动力参工率//8</p>
+<p>28．l.2失业率衡量了我们想要衡量的内容吗“9</p>
+<p>2&amp;l.3失业者没有工作的时间有多长丿2</p>
+<p>28．l.4为什么总有些人是失业者/27参考资料就业岗位数丿22</p>
+<p>28.2寻找工作722</p>
+<p>28.2.1为什么一些摩擦性失业是不可免的丿22</p>
+<p>28.2.2公共政策和寻找工作723</p>
+<p>28之3失业保险7“</p>
+<p>新闻摘录就业为什么下滑/2528，3最低工资法727</p>
+<p>参考资料谁在领取最低工资/28.4工会和集体谈判丿29</p>
+<p>28，4.1工会经济学/29</p>
+<p>28.4、2工会对经济是好还是坏73728.5效率工资理论丿3丿</p>
+<p>28巧．1工人健康732</p>
+<p>28巧．2工人流动率732</p>
+<p>28巧．3工人素质733</p>
+<p>28巧．4工人努力程度733</p>
+<p>案例研究亨利，福特及其极为慷慨的每天5美元工资/3亻28，6结论丿巧</p>
+<p>内容提要735</p>
+<p>关键概念/36</p>
+<p>复习题736</p>
+<p>快速多选736</p>
+<p>问题与应用737</p>
+<p>第10篇</p>
+<p>长期中的货币与物价</p>
+<p>第29章</p>
+<p>货币制度</p>
+<p>29.1货币的含义“2</p>
+<p>29，凵货币的职能“2</p>
+<p>29．l.2货币的种类“3</p>
+<p>新闻摘录为什么是黄金/“</p>
+<p>29.1.3美国经济中的货币“5参考资料为什么信用卡不是货币“6案例研究所有的通货都在哪里7</p>
+<p>29、2联邦储备体系“8</p>
+<p>29，2.1美联储的结构“8</p>
+<p>29.2.2联邦公开市场委员会</p>
+<p>/49<span id="page-b013" class="econ-anchor" aria-hidden="true"></span>
+29.3银行与货币供给巧&rdquo;</p>
+<p>29，3、1百分之百准备金银行的简单情况巧</p>
+<p>29.3.2部分准备金银行的货币创造巧/293货币乘数巧2</p>
+<p>29，3.4银行资本、杠杆以及2008一2009年的金融危机巧3</p>
+<p>29，4美联储控制货币的工具巧5</p>
+<p>291美联储如何影响准备金量巧5292美联储如何影响准备金率巧729.43控制货币供给中的问题巧7案例研究银行挤兑和货币供给巧新闻摘录美联储工具箱上的伯南克巧929.4、4联邦基金利率/62</p>
+<p>29.5结论/63</p>
+<p>内容提要3</p>
+<p>关键概念7“</p>
+<p>复习题7</p>
+<p>快速多选/</p>
+<p>问题与应用5</p>
+<p>第30章</p>
+<p>货币增长与通货膨胀</p>
+<p>古典通货膨胀理论/砧</p>
+<p>30，1</p>
+<p>物价水平与货币价值/</p>
+<p>30．l.</p>
+<p>1</p>
+<p>货币供给、货币需求与货币30.1</p>
+<p>，2</p>
+<p>均衡丿矽</p>
+<p>货币注人的影响/7/</p>
+<p>30．</p>
+<p>上3</p>
+<p>调整过程简述”2</p>
+<p>30．</p>
+<p>l.4</p>
+<p>古典二分法和货币中性/7230，1</p>
+<p>巧</p>
+<p>货币流通速度与货币数量</p>
+<p>30．l.</p>
+<p>6</p>
+<p>方程式/“</p>
+<p>案例研究四次超速通货膨胀期间的货币与物价7巧</p>
+<p>30主7通货膨胀税/76</p>
+<p>参考资料津巴布韦的超速通货膨胀”78费雪效应/78</p>
+<p>30.1.</p>
+<p>通货膨胀的成本/79</p>
+<p>30.2</p>
+<p>购买力下降？通货膨胀的谬误．2，1</p>
+<p>30</p>
+<p>780皮鞋成本180</p>
+<p>．2.2</p>
+<p>30</p>
+<p>菜单成本丿8/</p>
+<p>．2.3</p>
+<p>30</p>
+<p>相对价格变动与资源配置不当30，</p>
+<p>2，4</p>
+<p>丿82通货膨胀引起的税收扭曲“22巧</p>
+<p>30．</p>
+<p>混乱与不方便/</p>
+<p>30.2.6</p>
+<p>未预期到的通货膨胀的特殊成本：任</p>
+<p>30．</p>
+<p>2.7</p>
+<p>意的财富再分配/</p>
+<p>通货膨胀不好，但通货紧缩可能30</p>
+<p>，2.8</p>
+<p>更坏/肟</p>
+<p>案例研究《欧兹国历险记》与银币自由铸造的争论/“</p>
+<p>30，3结论熠7</p>
+<p>内容提要/</p>
+<p>关键概念“8</p>
+<p>复习题7</p>
+<p>快速多选丿№</p>
+<p>问题与应用熠9</p>
+<p>第11篇</p>
+<p>开放经济的宏观经济学</p>
+<p>第31章</p>
+<p>开放经济的宏观经济学，基本概念</p>
+<p>3L1物品与资本的国际流动“3</p>
+<p>3凵、1物品的流动：出口、进口以及净出口</p>
+<p>79</p>
+<p>案例研究美国经济日益提高的开放程度丿舛</p>
+<p>新闻摘录美国出口的属性改变“6金融资源的流动：资本净流出“7上2</p>
+<p>3上</p>
+<p>净出口与资本净流出相等73上1</p>
+<p>储蓄、投资及其与国际流动的l.4</p>
+<p>31.</p>
+<p>关系2“</p>
+<p>总结2</p>
+<p>31.上5<span id="page-b014" class="econ-anchor" aria-hidden="true"></span>
+案例研究美国的贸易赤字是一个全国性问题吗2&quot;2</p>
+<p>3L2国际交易的价格：真实汇率与名义汇率2</p>
+<p>31.2.1名义汇率2</p>
+<p>参考资料欧元2</p>
+<p>31.2.2真实汇率2俑</p>
+<p>31.3第一种汇率决定理论：购买力平价2”</p>
+<p>31.3.1购买力平价理论的基本逻辑23上3.2购买力平价理论的含义2佣案例研究超速通货膨胀时期的名义汇率2</p>
+<p>31.3，3购买力平价理论的局限性2“案例研究汉堡包标准2“</p>
+<p>31.4结论272</p>
+<p>内容提要273</p>
+<p>关键概念2/3</p>
+<p>复习题2/3</p>
+<p>快速多选273</p>
+<p>问题与应用2“</p>
+<p>第32章</p>
+<p>开放经济的宏观经济理论</p>
+<p>32，1可贷资金市场与外汇市场的供给与需求2/7</p>
+<p>32，l.1可贷资金市场2”</p>
+<p>32.1.2外汇市场2“</p>
+<p>参考资料购买力平价是一种特例22732，2开放经济中的均衡22/</p>
+<p>3201资本净流出：两个市场之间的联系22丿</p>
+<p>32.2.2两个市场的同时均衡222参考资料区分供给与需求2“</p>
+<p>32、3政策和事件如何影响开放经济2“32，3.1政府预算赤字22下</p>
+<p>32.3.2贸易政策226</p>
+<p>323政治不稳定与资本外逃225案例研究中国的资本流动230</p>
+<p>新闻摘录国家总是想要强势货币吗23732.4结论233</p>
+<p>内容提要233</p>
+<p>关键概念2“</p>
+<p>复习题2“</p>
+<p>快速多选2“</p>
+<p>问题与应用23下</p>
+<p>第12篇</p>
+<p>短期经济波动</p>
+<p>第33章</p>
+<p>总需求与总供给</p>
+<p>关于经济波动的三个关键事实2“33.1</p>
+<p>33．凵事实1：经济波动是无规律的且不可预测的2羽</p>
+<p>33.1.2事实2：大多数宏观经济变量同时波动2羽</p>
+<p>33.1.3事实3：随着产量减少，失业增加“2</p>
+<p>解释短期经济波动2亻2</p>
+<p>33.2</p>
+<p>33之1古典经济学的假设“233.2，2短期波动的现实性243新闻摘录经济衰退的社会影响2“3303总需求与总供给模型2巧总需求曲线“7</p>
+<p>33，3</p>
+<p>33.3，1为什么总需求曲线向右下方倾斜2“</p>
+<p>33，3，2为什么总需求曲线会移动2“总供给曲线2s2</p>
+<p>33.4</p>
+<p>为什么长期中总供给曲线是33，</p>
+<p>垂直的252</p>
+<p>为什么长期总供给曲线会移动2下33土</p>
+<p>4、2</p>
+<p>用总需求和总供给来描述长期增长33</p>
+<p>．4.3</p>
+<p>与通货膨胀2“<span id="page-b015" class="econ-anchor" aria-hidden="true"></span>
+33.4，4为什么短期中总供给曲线向右上方倾斜255</p>
+<p>33.4巧为什么短期总供给曲线会移动25933巧经济波动的两个原因2</p>
+<p>33巧，1总需求移动的影响26/参考资料再度审视货币中性263案例研究总需求两次重大的移动：大萧条与第二次世界大战2“案例研究2008一2009年的衰退2新闻摘录我们学到了什么2673302总供给移动的影响2矽案例研究石油与经济27/</p>
+<p>参考资料总需求与总供给模型的来源27233，6结论273</p>
+<p>内容提要273</p>
+<p>关键概念2</p>
+<p>复习题2“</p>
+<p>快速多选27亻</p>
+<p>问题与应用275</p>
+<p>第34章</p>
+<p>货币政策和财政政策对总需求的影响</p>
+<p>34.1货币政策如何影响总需求2</p>
+<p>34、1.1流动性偏好理论278</p>
+<p>参考资料长期利率与短期利率234，l.2总需求曲线向右下方倾斜234.1.3货币供给的变动2</p>
+<p>34.1.4美联储政策中利率目标的作用2参考资料利率降至零28s</p>
+<p>案例研究为什么美联储注视着股市（而且股市也注视着美联储）2跖34.2财政政策如何影响总需求2乊34，2口政府购买的变动2乊</p>
+<p>34.2.2乘数效应287</p>
+<p>34.2.3支出乘数的公式2</p>
+<p>34，2，4乘数效应的其他应用2</p>
+<p>34，2巧挤出效应2叨</p>
+<p>34.2.6税收变动29/</p>
+<p>参考资料财政政策如何影响总供给29234.3运用政策来稳定经济293</p>
+<p>34这1支持积极稳定政策论293案例研究白宫的凯恩斯主义者2新闻摘录财政政策的乘数有多大2”34.3.2反对积极稳定政策论2</p>
+<p>34.3.3自动稳定器2佣</p>
+<p>34.4结论2</p>
+<p>内容提要2”</p>
+<p>关键概念2”</p>
+<p>复习题3羽</p>
+<p>快速多选3“</p>
+<p>问题与应用3</p>
+<p>第35章</p>
+<p>通货膨胀与失业之间的短期权衡取舍</p>
+<p>菲利普斯曲线303</p>
+<p>35.1</p>
+<p>35．凵菲利普斯曲线的山来3“</p>
+<p>35．l.2总需求、总供给和菲利普斯曲线羽5</p>
+<p>菲利普斯曲线的移动：预期的作用35.2</p>
+<p>30635，2，1长期菲利普斯曲线3</p>
+<p>35.2，2“自然&quot;的含义3佣</p>
+<p>3503使理论与证据一致3“</p>
+<p>3504短期菲利普斯曲线3</p>
+<p>35.2巧自然率假说的自然试验3“菲利普斯曲线的移动：供给冲击的35.3</p>
+<p>作用3/3</p>
+<p>降低通货膨胀的代价3</p>
+<p>35.4</p>
+<p>牺牲率3</p>
+<p>35</p>
+<p>．4，1</p>
+<p>理性预期与无代价的反通货．4.2</p>
+<p>35</p>
+<p>膨胀的可能性3”</p>
+<p>沃尔克的反通货膨胀3“35</p>
+<p>．4、3</p>
+<p>格林斯潘时代3川</p>
+<p>4.4</p>
+<p>35．<span id="page-b016" class="econ-anchor" aria-hidden="true"></span>
+35.4巧金融危机使美国符合菲利普斯曲线32/</p>
+<p>35巧结论322</p>
+<p>内容提要323</p>
+<p>关键概念323</p>
+<p>复习题324</p>
+<p>快速多选3“</p>
+<p>问题与应用325</p>
+<p>第13篇</p>
+<p>最后的思考</p>
+<p>第36章</p>
+<p>宏观经济政策的六个争论问题</p>
+<p>361货币政策与财政政策决策者应该试图稳定经济吗329</p>
+<p>36.1.1正方：决策者应该试图稳定经济329</p>
+<p>36．l.2反方：决策者不应该试图稳定经济330</p>
+<p>新闻摘录美联储还要把零利率维持多久33/</p>
+<p>36.2政府反衰退应该增加支出还是减税3333601正方：政府应该增加支出来反衰退333</p>
+<p>3602反方：政府应该减税来反衰退33363货币政策应该按规则制定还是相机抉择33s</p>
+<p>36.3.1正方：货币政策应该按规则制定336</p>
+<p>参考资料通货膨胀目标化33736，3.2反方：货币政策不应该按规则制定3</p>
+<p>36.4中央银行应该把零通货膨胀作为目标吗339</p>
+<p>36，4.1正方：中央银行应该把零通货膨胀作为目标339</p>
+<p>36.4.2反方：中央银行不应该把零通货膨胀作为目标3“</p>
+<p>新闻摘录最优通货膨胀率是多少3“36巧政府应该平衡其预算吗3</p>
+<p>36巧．1正方：政府应该平衡其预算3“36.5.2反方：政府不应该平衡其预算3巧新闻摘录美国的财政危机会是什么样3“36.6应该为了鼓励储蓄而修改税法吗3“36五1正方：应该为了鼓励储蓄而修改税法3“</p>
+<p>36，6，2反方：不应该为了鼓励储蓄而修改税法350</p>
+<p>36.7结论357</p>
+<p>内容提要3</p>
+<p>复习题352</p>
+<p>快速多选352</p>
+<p>问题与应用353</p>
+<p>术语表3“</p>
+<p>索引35</p>
+<span id="page-b017" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="第8篇-宏观经济学的数据">第8篇 宏观经济学的数据<a class="td-heading-self-link" href="#%e7%ac%ac8%e7%af%87-%e5%ae%8f%e8%a7%82%e7%bb%8f%e6%b5%8e%e5%ad%a6%e7%9a%84%e6%95%b0%e6%8d%ae" aria-label="链接到此标题"></a>
+</h2>
+<p>第8篇</p>
+<p>数据</p>
+<span id="page-b018" class="econ-anchor" aria-hidden="true"></span>
+
+<span id="page-b063" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="第9篇-长期中的真实经济">第9篇 长期中的真实经济<a class="td-heading-self-link" href="#%e7%ac%ac9%e7%af%87-%e9%95%bf%e6%9c%9f%e4%b8%ad%e7%9a%84%e7%9c%9f%e5%ae%9e%e7%bb%8f%e6%b5%8e" aria-label="链接到此标题"></a>
+</h2>
+<p>长中的真笋9篇经</p>
+<span id="page-b064" class="econ-anchor" aria-hidden="true"></span>
+
+<span id="page-b155" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="第10篇-长期中的货币与物价">第10篇 长期中的货币与物价<a class="td-heading-self-link" href="#%e7%ac%ac10%e7%af%87-%e9%95%bf%e6%9c%9f%e4%b8%ad%e7%9a%84%e8%b4%a7%e5%b8%81%e4%b8%8e%e7%89%a9%e4%bb%b7" aria-label="链接到此标题"></a>
+</h2>
+<p>与物价</p>
+<span id="page-b156" class="econ-anchor" aria-hidden="true"></span>
+
+<span id="page-b207" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="第11篇-开放经济的宏观经济学">第11篇 开放经济的宏观经济学<a class="td-heading-self-link" href="#%e7%ac%ac11%e7%af%87-%e5%bc%80%e6%94%be%e7%bb%8f%e6%b5%8e%e7%9a%84%e5%ae%8f%e8%a7%82%e7%bb%8f%e6%b5%8e%e5%ad%a6" aria-label="链接到此标题"></a>
+</h2>
+<p>宏观经济学</p>
+<span id="page-b208" class="econ-anchor" aria-hidden="true"></span>
+
+<span id="page-b253" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="第12篇-短期经济波动">第12篇 短期经济波动<a class="td-heading-self-link" href="#%e7%ac%ac12%e7%af%87-%e7%9f%ad%e6%9c%9f%e7%bb%8f%e6%b5%8e%e6%b3%a2%e5%8a%a8" aria-label="链接到此标题"></a>
+</h2>
+<span id="page-b254" class="econ-anchor" aria-hidden="true"></span>
+
+<span id="page-b343" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="第13篇-最后的思考">第13篇 最后的思考<a class="td-heading-self-link" href="#%e7%ac%ac13%e7%af%87-%e6%9c%80%e5%90%8e%e7%9a%84%e6%80%9d%e8%80%83" aria-label="链接到此标题"></a>
+</h2>
+<span id="page-b344" class="econ-anchor" aria-hidden="true"></span>
+
+<span id="page-b370" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="术语表">术语表<a class="td-heading-self-link" href="#%e6%9c%af%e8%af%ad%e8%a1%a8" aria-label="链接到此标题"></a>
+</h2>
+<p>术语</p>
+<p>总需求曲线（aggregate-demand curve）表示在每一种物价水平时，家庭、企业、政府和外国客户想要购买的物品与服务数量的曲线总供给曲线（aggregate-supply curve）表示在每一种物价水平时，企业选择生产并销售的物品与服务数的曲线</p>
+<p>升值（appreciation）按所能购买到的外国通货量衡量的一国通货的价值增加0自动稔定器（automatic stabilizers)当经济进入衰退时，决策者不必采取任何有意的行动就可以刺激总需求的财政政策变动。</p>
+<p>贸易平衡（balanced trade)出口等于进口的状况</p>
+<p>银行资本（bank capital)银行所有者投入机构的资源。</p>
+<p>债券(bond)一种债务证明．书预算赤字（budget deficit）</p>
+<p>政府支出引起的税收收入短缺</p>
+<p>预算盈余（budget surplus）</p>
+<p>税收收入大于政府支出的余额</p>
+<p>资本外逃（capital flight）</p>
+<p>一国资产需求大量且突然地减少</p>
+<p>资本需要量（capital requirement）政府规定的最低银行资本量。</p>
+<p>追赶效应（catch-up effect)开始时贫穷的国家倾向于比开始时富裕的国家增长更快的特征</p>
+<p>中央银行（central bank）为了监管银行体系和调节经济中的货币量而设计的机构。</p>
+<p>古典二分法（dichotomy）名义变量和真实变量的理论区分</p>
+<p>封闭经济（closed economy）不与世界上其他经济相互交易的经济，、</p>
+<p>集体谈判（collective bargaining)工会和企业就就业条件达成一致的过程。</p>
+<p>商品货币（commodity money）以有内在价值的商品为形式的货币</p>
+<p>表</p>
+<p>复利（compounding)货币量的累积，比如说银行账户上货币量的累积，即赚得的利息仍留在账户上以赚取未来更多的利息</p>
+<p>消费物价指数（consumer price index，CPI）普通消费者所购买的物品与服务的总费用的衡量指标。</p>
+<p>消费（consumption)家庭除购买新住房之外用于物品与服务的支出</p>
+<p>挤出（crowding out）政府借款所引起的投资减少。</p>
+<p>挤出效应（crowding-out effect）当扩张性财政政策引起利率上升，从而减少了投资支出时所引起的总需求减少。</p>
+<p>通货（currency〕公众手中持有的纸币钞票和铸币</p>
+<p>周期性失业（cyclical unemployment）失率对自然失业率的背离。</p>
+<p>活期存款（demand deposits)储户可以通过开支票而随时支取的银行账户余额贬值（depreciation）按所能购买到的外国通货量衡量的一国通货的价值减少萧条（depression)严重的衰退收益递减（diminishing returns)随着投入量的增加，每一单位额外投入得到的收益减少的特性。</p>
+<p>贴现率（discount rate）美联储向银行发放贷款的利率。</p>
+<p>丧失信心的工人（discouraged workers）想工作但已放弃寻找工作的人。</p>
+<p>多元化（diversification）通过用大量不相关的小风险代替一种风险来降低风险效率工资（efficiency wages）企业为了提高工人生产率而支付的高于均衡水平的工资。</p>
+<p>有效市场假说（efficient markets hypothesis）认为资产价格反映了关于一种资产价值的所有公开的、可获得的信息的理论</p>
+<p>出口（exports)在国内生产而在国外销售<span id="page-b371" class="econ-anchor" aria-hidden="true"></span>
+的物品与服务。</p>
+<p>银行向联邦基金利率（federal funds rate）</p>
+<p>另一家银行进行隔夜贷款时的利率。</p>
+<p>美国的联邦储备（Federal Reserve，Fed）</p>
+<p>中央银行</p>
+<p>法定货币（fiat money）没有内在价值、由政府法令确定作为通货使用的货币</p>
+<p>金融学（finance)研究人们如何在某一时期内做出关于配置资源和应对风险的学科。</p>
+<p>金融中介机构（financial intermediaries）储蓄者可以借以间接地向借款者提供资金的金融机构</p>
+<p>金融市场（financial markets）储蓄者可以借以直接向借款者提供资金的金融机构。</p>
+<p>金融体系（financial system）经济中促使个人的储蓄与另一个人的投资相匹配的一组机构</p>
+<p>企业特有风险（firm-specific risk）只影响一个公司的风险。</p>
+<p>财政政策（fisical policy）政府决策者对政府支出和税收水平的确定。</p>
+<p>费雪效应（Fisher effect）名义利率对通货膨胀率所进行的一对一的调整。</p>
+<p>部分准备金银行（fractional-reserve bank-ing)只把部分存款作为准备金的银行制度。摩擦性失业（frictional unemployment）由于工人寻找最适合自己嗜好和技能的工作需要时间而引起的失业。</p>
+<p>基本面分析（fundamental analysis）为决定一家公司的价值而对其会计报表和未来前景进行的研究。</p>
+<p>终值（future value）在现行利率既定时，现在货币量将带来的未来货币量。</p>
+<p>GDP平减指数（GDP deflator）用名义GDP与真实GDP的比率乘以100计算的物价水平衡量指标</p>
+<p>政府购买（government purchase）地方州和联邦政府用于物品与服务的支出</p>
+<p>国内生产总值（gross domestic product，GDP)在某一既定时期一个国家内生产的所有最终物品与服务的市场价值</p>
+<p>人力资本（human capital)工人通过教育、培训和经验而获得的知识与技能。</p>
+<p>进口（imports）在国外生产而在国内销售的物品与服务。</p>
+<p>指数化（indexation)根据法律或合同对通货膨胀的影响进行货币数量的自动调整。</p>
+<p>通货膨胀率（inflation rate）前一个时期以来物价指数变动的白．分比</p>
+<p>通货膨胀税（inflation tax）政府通过创造货币而筹集的收入。</p>
+<p>信息有效（informational efficiency）以理性方式反映所有可获得的信息的有关资产价格的描述。</p>
+<p>投资（investment）用于资本设备、存货和建筑物的支出，包括家庭用于购买新住房的支出</p>
+<p>寻找工作（job search）在工人的嗜好与技能既定时工人寻找适当工作的过程。</p>
+<p>劳动力(labor force)既包括就业者又包括失业者的工人总数</p>
+<p>劳动力参工率（labor-force participationrate）劳动力占成年人口的百分比。</p>
+<p>杠杆(leverage)将借到的货币追加到用于投资的现有资金上。</p>
+<p>杠杆率（leverage ratio）资产与银行资本的比率。</p>
+<p>一种资产兑换为经济中流动性（liquidity）</p>
+<p>交换媒介的容易程度。</p>
+<p>宏观经济学（macroeconomics）研究整体经济现象，包括通货膨胀、失业和经济增长。</p>
+<p>可贷资金市场（market for loanable funds）想储蓄的人借以提供资金、想借钱投资的人借以借贷资金的市场</p>
+<p>市场风险（market risk）影响股市上所有公司的风险。</p>
+<p>交换媒介（medium of exchange）买者在购买物品与服务时给予卖者的东西。</p>
+<p>菜单成本(menu costs）改变价格的成本微观经济学（microeconomics)研究家庭和企业如何做出决策，以及它们如何在市场上相互交易总需求与总供给模型（model of aggregatedemand and aggregate supply）大多数经济学家用来解释经济活动围绕其长期趋势的短期波动的模型</p>
+<p>货币中性（monetary neutrality）认为货币<span id="page-b372" class="econ-anchor" aria-hidden="true"></span>
+供给变动并不影响真实变量的观点。</p>
+<p>货币政策（monetary policy）中央银行的决策者对货币供给的安排。</p>
+<p>货币（money）经济中人们经常用于向其他人购买物品与服务的一组资产。</p>
+<p>货币乘数（money multiplier）银行体系用1美元准备金所产生的货币量。</p>
+<p>货币供给（supply）经济中可得到的货币量。</p>
+<p>乘数效应（multiplier effect）当扩张性财政政策增加了收入，从而增加了消费支出时引起的总需求的额外变动。</p>
+<p>共同基金（mutual fund）向公众出售股份，并用收入来购买股票与债券资产组合的机构。</p>
+<p>国民储蓄（national saving）在用于消费和政府购买后剩下的一个经济中的总收入。</p>
+<p>自然产出水平（natural level of output)个经济在长期中当失业处于其正常率时达到的物品与服务的生产水平。</p>
+<p>自然失业率（natural rate of unemployment)失业率围绕它而波动的正常失业率。</p>
+<p>自然资源（natural resources）由自然界提供的用于生产物品与服务的投入，如土地、河流和矿藏。</p>
+<p>自然率假说（natural-rate hypothesis）认为无论通货膨胀率如何，失业最终都要回到其正常率或自然率的观点。</p>
+<p>资本净流出（net capital outflow）本国居民购买的外国资产减外国人购买的本国资产。</p>
+<p>净出口（net exports）外国人对国内生产的物品的支出（出口）减国内居民对外国物品的支出（进口）。</p>
+<p>一个人名义汇率（nominal exchange rate)可以用一国通货交换另一国通货的比率。</p>
+<p>名义GDP（nominal GDP)按现期价格评价的物品与服务的生产。</p>
+<p>名义利率（nominal interest rate）通常公布的、未根据通货膨胀的影响校正的利率。</p>
+<p>名义变量（nominal variables）按货币单位衡量的变量。</p>
+<p>开放经济(open economy）与世界上其他经济自由交易的经济</p>
+<p>公开市场操作（open-market operations）美联储买卖美国政府债券。</p>
+<p>菲利普斯曲线（Phillips curve）一条表示通货膨胀与失业之间短期权衡取舍的曲线。</p>
+<p>物质资本（physical capital）用于生产物品与服务的设备和建筑物存量。</p>
+<p>现值（present value）用现行利率产生一定量未来货币所需要的现在货币量。</p>
+<p>私人储蓄（private saving）家庭在支付了税收和消费之后剩下来的收入。</p>
+<p>生产物价指数（producer price index，PPI）企业所购买的一篮子物品与服务的费用的衡量指标</p>
+<p>生产率（productivity）每单位劳动投入所生产的物品与服务数量。</p>
+<p>公共储蓄（public saving)政府在支付其支出后剩下的税收收入。</p>
+<p>购买力平价（purchasing-power parity）种认为任何一单位既定通货应该能在所有国家买到等量物品的汇率理论。</p>
+<p>数量方程式（quantity equation）即方程式M×V：P×Y,它把货币量、货币流通速度和经济中物品与服务产出的美元价值联系在一起货币数量论（quantity theory of money）种认为可得到的货币量决定物价水平，可得到的货币量的增长率决定通货膨胀率的理论。</p>
+<p>随机游走（random walk）一种不可预期的变量变动的路径。</p>
+<p>理性预期（rational expectations）一种认为当人们预测未来时，可以充分运用他们所拥有的全部信息，包括有关政府政策的信息的理论。</p>
+<p>真实汇率(real exchange rate）一个人可以用一国的物品与服务交换另一国的物品与服务的比率。</p>
+<p>真实GDP(real GDP)按不变价格评价的物品与服务的生产。</p>
+<p>真实利率（real interest rate）根据通货膨胀的影响校正过的利率。</p>
+<p>真实变量（rea丨variables）按实物单位衡量的变量。</p>
+<p>衰退（recession）真实收入下降和失业增加的时期</p>
+<p>准备金率（reserve ratio）银行作为准备金</p>
+<span id="page-b373" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="索引">索引<a class="td-heading-self-link" href="#%e7%b4%a2%e5%bc%95" aria-label="链接到此标题"></a>
+</h2>
+<p>持有的存款比例</p>
+<p>法定准备金（reserve requirements）关于银行必须根据其存款持有的最低准备金量的规定。</p>
+<p>准备金（reserves)银行得到但没有贷出去的存款。</p>
+<p>风险厌恶（小k aversion）不喜欢不确定性。牺牲率（sacrifice ratio）在通货膨胀减少一个百分点的过程中每年产量损失的百分点数皮鞋成本（shoeleather cost)当通货膨胀鼓励人们减少货币持有量时所浪费的资源。</p>
+<p>滞胀（stagnation）产量减少而物价上升的时期</p>
+<p>股票（stock)企业部分所有权的索取权价值储藏手段（store of value）人们可以用来把现在的购买力转变为未来的购买力的东西。罢工（strike）工会有组织地从企业撤出劳动</p>
+<p>结构性失业（structural unemployment)由于某些劳动市场上可提供的工作岗位数量不足以为每个想工作的人提供工作而引起的失业。</p>
+<p>供给冲击(supply shock）直接改变企业的成本和价格，使经济中的总供给曲线移动，进而使菲利普斯曲线移动的事件。</p>
+<p>技术知识（technoiogical knowledge）社会对生产物品与服务的最好方法的了解</p>
+<p>流动性偏好理论（theory of liquidity prefer-ence）凯恩斯的理论，认为利率的调整使货币供给与货币需求平衡</p>
+<p>贸易余额（trade balance）</p>
+<p>一国的出口值减进口值，又称净出口。</p>
+<p>贸易赤字(trade deficit）进口大于出口的部分。</p>
+<p>贸易政策（trade policy）直接影响一国进口或出口的物品与服务数量的政府政策。</p>
+<p>贸易盈余(trade surplus）出口大于进口的部分。</p>
+<p>失业保险（unemployment insurance）当工人失业时为他们提供部分收入保障的政府计划。失业率（unemployment rate）劳动力中失业者所占的百分比。</p>
+<p>工会（union)与雇主谈判工资和工作条件的工人协会。</p>
+<p>计价单位(unit of account）人们用来表示价格和记录债务的标准</p>
+<p>货币流通速度（velocity of money）货币易手的速度。</p>
+<span id="page-b374" class="econ-anchor" aria-hidden="true"></span>
+
+<p>索</p>
+<p>说明：索引中的页码为英文原书页码，在正文边际处黑体的页码指给出关键术语定义的页码</p>
+<p>计价单位（，unit(f)，611</p>
+<p>会计（Accounting)，554</p>
+<p>Acernoglu，l)aron，542一巧43</p>
+<p>积极稳定政策论（Active stabilization policy）反对的观点（against），764</p>
+<p>支持的观点（case for），761一763调整过程（Adjustrnent process），63&amp;一639逆向选择（Adverse selection），574总需求（Aggregate demand），707一708。参看总需求曲线、总需求与总供给模型（See“Aggregate-demand curve；Model of aggregatedemand and aggregate supply）</p>
+<p>自动稳定器（automatic stabilizers），764一．765政府购买的变动（changes in government purcha-ses），755</p>
+<p>货币供给的变动(changes in money supply），75]一．752</p>
+<p>税收的变动(changes in taxes），759一76()挤出效应（crowding-out effect），758一．759经济波动（econornic fluctuations(f)，707——714移动的影响（effects of shift(n)，729一733财政政策与（fiseal policy and），755一760支出乘数公式（formula for spending multiplier)，757</p>
+<p>大萧条（Creat Depression），732——733货币政策与（monetary policy and），746一755乘数效应（multiplier effect），756菲利普斯曲线（Philli curve)，771一773200一2佣9年的衰退（recession of2（用8一．2（用9），733一．736</p>
+<p>稳定政策（stabilization policy），760一．765流动性偏好理论（theory of liquidity prefer-ence），747——749</p>
+<p>引</p>
+<p>第二次世界大战（War(I)，732一733总需求曲线（Aggregate-demand curve），712714一7四。参看总需求、总需求与总供给模型(See also Aggregate demand；Mod国of ag-gregate demand and aggregate supply）向右下方倾斜（downward slope(f)，7]4一717，749一751</p>
+<p>汇率效应（exchange-rate effeet)，716一717利率效应（interest-rate effect），7巧——716总需求曲线移动（shifts(n)，717一718财富效应(wealth effect)，7巧</p>
+<p>总供给（Aggregate supply），712，7]2一7凵。参看总供给曲线、总需求与总供给模型（alsoAggregate-supply curve;Model of aggregate de-rnand and aggregate supply)</p>
+<p>对总供给的不利冲击（shock№），781经济波动（economic fluetuation(f)，707一7]4总供给移动的影响（e伍，小of shift in），736一738</p>
+<p>财政政策与（依“policy and)，760石油与经济（oil and economy），738一740菲利普斯曲线（Philhps“rve），771一773滞胀(stagflation），737</p>
+<p>工资一价格螺旋上升（wage-price spiral)，737总、供给曲线（Aggregate-supply curve），7]3，7]9一728。参看总供给、总需求与总供给模型0““衣0Aggregate supply；Model aggregate de-mand and aggregate supply)</p>
+<p>菜单成本（menu costs)，725</p>
+<p>错觉理论（misperception theory），726自然产出水平（natural level of output)，721总供给曲线移动（shi依in），72j一722短期总供给曲线向右上方倾斜（slopes upwardin short run)，723一．726</p>
+<p>黏性价格理论（sticky-price theory），725黏性工资理论（sticky-wage theory），724一．725长期总供给曲线垂直（“山以in long run)，7]9<span id="page-b375" class="econ-anchor" aria-hidden="true"></span>
+AkerIof，George，770</p>
+<p>《美国复兴与再投资法案》（American Recoveryand Reinvestment Act)，799</p>
+<p>“反通货膨胀政策分析&quot;（萨缪尔森与索洛）[“Analytics of Anti-lnflation Policy&quot;（Samuel-son&amp;SoIow）]，770</p>
+<p>年金（Annuity)，573</p>
+<p>升值（Appreciation），671</p>
+<p>套利（Arbitrage），674</p>
+<p>阿根廷（Argentina</p>
+<p>资本外逃（capi flight)，699</p>
+<p>经济增长（economic growth(f)，525</p>
+<p>GDP，539</p>
+<p>内向型贸易政策（inward-oriented</p>
+<p>policies oftrade），539</p>
+<p>地下经济（underground economy(n)，498．一499假设（Assumptions)，710一7]1</p>
+<p>澳大利亚，地下经济（Australia，underground econ-orny(n)，498．一499</p>
+<p>奥地利，超速通货膨胀（Austria,</p>
+<p>hyperinflationin），642</p>
+<p>自动稳定器（Automatic stabilizers)，</p>
+<p>764——765Autor，David，597</p>
+<p>平衡预算争论（Balance budget debate），808一812预算平衡（Balanced budget），561</p>
+<p>贸易平衡（Balanced trade），661</p>
+<p>资产负债表（Balance sheet)，618</p>
+<p>孟加拉国（Bangladesh）</p>
+<p>经济增长（economic growth(f)，525</p>
+<p>GDP和生活质量（GDP and quality life in498</p>
+<p>银行资本（Bank capital)，620，620．一622银行(Banks)0参看中央银行、欧洲中央银行[s“also CentraI bank；European Central BankJ银行资本、杠杆和2008一2009年的金融危机（bank capital，leverage，and financial crisis of</p>
+<p>2008．一2009），620622</p>
+<p>美联储对银行的贷款（Fed lending to），622一623</p>
+<p>作为金融中介机构（as financial intermediar-</p>
+<p>ies)，550，一551</p>
+<p>百分之百准备金银行（100-percent-reserve bank-ing)，617一618</p>
+<p>部分准备金银行的货币创造（money creationwith fractional-reserve banking)，6]8——619货币乘数（money multiplier)，619——620货印供给与（</p>
+<p>money supply and），617一．622挤兑、货币供给与（runs，money supply and），625罗伯特·巴罗（Barro，Robert)，784，789物物交换（Barter），610</p>
+<p>基年（Base year)，492</p>
+<p>一篮子物品与服务（Basket of goods and services）506一507</p>
+<p>Baum，L.Frank，653</p>
+<p>本·伯南克（Bernanke，Ben），6巧，626一627，700一．701，735，788，807</p>
+<p>亿万价格项目（Billion Prices Project)，</p>
+<p>5llBlanchard，()livier，734——735，807</p>
+<p>艾伦·布林德（Blinder，Alan)，808</p>
+<p>玻利维亚（Bolivia)</p>
+<p>超速通货膨胀（hyperinflation(n)，648地下经济（underground economy(n)，498——499债券（Bonds)，548549</p>
+<p>债券市场（Bond market)，548一549</p>
+<p>人才外流（Brain drain)，536</p>
+<p>巴西（Brazil)</p>
+<p>经济增长（economic growth(f)，525</p>
+<p>GDP和生活质量（GDP and quality of life in），498</p>
+<p>英国购买力平价（Britain，purchasing-power pari-(y)，678</p>
+<p>预算（Budget)，808一，812</p>
+<p>预算赤字（Budget deficit)，555</p>
+<p>挤出（crowding out)，562</p>
+<p>可贷资金市场与（market for loanable fundsand），561——563</p>
+<p>开放经济中的预算赤字()n open ecoru，mies）</p>
+<p>692、一694</p>
+<p>预算盈余（Budget surplus)，555</p>
+<p>可贷资金市场与（market for loanable fundsand)，56r一563</p>
+<p>经济分析局[Bureau of Economic Analysis<span id="page-b376" class="econ-anchor" aria-hidden="true"></span>
+（BEA）]，491，662</p>
+<p>投资和GDP的定义（definitions of investmentand GDP)，492——493</p>
+<p>目标（goal(f)，493</p>
+<p>劳工统计局[Bureau of Labor Statistics（BLS)]，586，693</p>
+<p>计算CPI(computing CPI)，506</p>
+<p>乔治·w.布什（Bush，George w.），788任命伯南克（appointing Bernanke)，6巧这一时期的政府债务（government debt under），564</p>
+<p>这一时期的减税（tax cuts under），798经济周期（B cycle），708</p>
+<p>Cameron，David，500</p>
+<p>CampbeII，Doug，498．一499</p>
+<p>加拿大（Canada)</p>
+<p>经济增长（economic growth(f)，525资本（Capital)</p>
+<p>总供给曲线移动与（aggregate-supply curve shiftsand），721</p>
+<p>银行资本（bank），620，620一622人力资本（human)，527，530，536国际资本流动（international flows of），660一670</p>
+<p>物质资本（physical)，530</p>
+<p>资本外逃（Capital flight)，697，697一699来自中国的资本流动（Capital flow from China)，699</p>
+<p>资本净流出（Capital outflow，net），664664——665与净出口相等（equallty of net exports and),665一．666</p>
+<p>两个市场之间的联系（link between two mar-kets），689</p>
+<p>美国的资本净流出（in United States），668一670资本需要量（Capital requirement)，621资本存量，人口增长稀释了资本存量（stock，population growth diluting00，541——542卡特尔（Carter)，739。参看石油输出国组织[See衣0()rganization of Petroleum Exporting Coun-tries（OPEC)]</p>
+<p>工会是卡特尔的一种类型（as type(f)，599——600</p>
+<p>口米·卡特（Carter，Jimmy)，634，803追赶效应（Catch-up effect)，533——535，534Cavallo，Alberto，511</p>
+<p>中央银行（Central bank），6巧。参看欧洲中央银行、联邦储备[See“／“European CentralBank；FederaI Reserve(Fed）]</p>
+<p>零通货膨胀争论（zero inflation debate)，804一808</p>
+<p>中国（China)</p>
+<p>来自中国的资本流动（capital flows from)，699经济增长（economic growth(f)，525经济增长率（economie growth rate(f)，524GDP和生活质量（GDP and quality of life in），498</p>
+<p>人民币（Chinese Renminbi)，701</p>
+<p>古典二分法（Classical dichotomy)，639，639一．640古典经济学，假设（Classical econornics，assum的tions00，710一71</p>
+<p>比尔·克林顿（Clinton,Bill)</p>
+<p>政府债务（government debt and），564封闭经济（Closed economy)，554，660集体谈判（CoIIective bargaining)，598——601599商品货币（Commodity money)，611</p>
+<p>复利（Compounding），570</p>
+<p>复利的魔力（(f)，572</p>
+<p>70规则（rule of70），572</p>
+<p>国会预算办公室（Congressional Budget0伍“），589</p>
+<p>规模收益不变（Constant returns to scale），531消费物价指数[Consumer price index（CPI)]，506，506——513</p>
+<p>消费（Consumption）489</p>
+<p>消费的变动（changes in），717</p>
+<p>作为GDP的组成部分（as component of GDP)，489，49[</p>
+<p>核心通货膨胀（Core inflation)，5]1</p>
+<p>生活费用（Cost of living)</p>
+<p>津贴[allowance（COLA)]</p>
+<p>消费物价指数（eonsumer price index），506衡量生活费用（measuring），505一506，509一<span id="page-b377" class="econ-anchor" aria-hidden="true"></span>
+512</p>
+<p>降低通货膨胀的成本（Cost of reducing inflation</p>
+<p>782．一789</p>
+<p>无代价的反通货膨胀的可能性（disin-flation，possibilities），784——785</p>
+<p>格林斯潘时代（Greenspan era），787一788理性预期（rational expectations），784一7852008——2009年的衰退（recession of200一</p>
+<p>2009），788——789</p>
+<p>牺牲率（sacrifice ratio），783．一784</p>
+<p>沃尔克的反通货膨胀（volcker disinflation），785——786</p>
+<p>成本[Cost(s)〕</p>
+<p>不便利、通货膨胀与0</p>
+<p>mflationlnconvemence，and），650一．651</p>
+<p>通货膨胀成本（of inflation），646一653菜单成本(menu)，648，725</p>
+<p>皮鞋成本（shoeleather)，647，647一648Cowen，Tyler，712——713</p>
+<p>CPIO参看“消费物价指数&quot;[See Consumer prtceindex]</p>
+<p>信用卡，货币（Credit cards，money and)，614信用危机（Credit crunch），622</p>
+<p>信用风险，债券（Credit risk，bonds），549挤出（Crowding out），562</p>
+<p>挤出效应（Crowding-out effect），758——759通货（Currency)，613，6巧</p>
+<p>当前人口调查（Current Population Survey），586——587</p>
+<p>周期性失业（Cyclical unemployment），586，589</p>
+<p>到期日，债券（Date of maturity，bonds），549Deaton，Angus，501</p>
+<p>债务融资（Debt finance），549一550</p>
+<p>债务[Debt（s)]</p>
+<p>应对债务（dealing with)，808一812</p>
+<p>美元主导的（dollar denominated），805政府债务（government)，561，563一564，806，808一812</p>
+<p>拖欠，债券(Default,bonds），549</p>
+<p>赤字（Deficits)</p>
+<p>预算赤字(budget)。参看预算赤字（see Budgetdeficit)</p>
+<p>应对预算赤字（deahng with)，808一812贸易赤字(trade)，661，668670</p>
+<p>孪生赤字(twin)，694</p>
+<p>通货紧缩（Deflation），634，652，783</p>
+<p>衡量一国的收入（measurmg a nation，s income），483——484</p>
+<p>Defoe，Daniel，527</p>
+<p>需求（Demand)。参看总需求、总需求与总供给模型（See Aggregate demand；Model of aggregatedemand and aggregate supply）</p>
+<p>活期存款（Demand deposits），613</p>
+<p>Denhart，Chnstopher，597</p>
+<p>劳工统计局（l)epartment of Labor），506，586，599贬值（Depreciation），489，671</p>
+<p>l)iarnond，Jared，542</p>
+<p>收益递减（Diminishing returns），533，533——535贴现（Discounting），571</p>
+<p>贴现率（Discount rate），623</p>
+<p>贴现窗口（Discount window），623</p>
+<p>丧失信心的工人（Discouraged workers)，</p>
+<p>591反通货膨胀（Disinflation），793</p>
+<p>无代价的（costless)，786</p>
+<p>定义（defined)，783</p>
+<p>理性预期与无代价的可能性（rational expecta-tions and possibility of costless），784——785沃尔克（Volcker)，785一786</p>
+<p>个人可支配收入（l)isposable personal income），489多元化（Diversification），574574一巧75</p>
+<p>红利（Dividend)，551</p>
+<p>美元的汇率（DoIIar，exchange rate for)，700一．701欲望的双向一致性（Double coincidence of wants），610</p>
+<p>道·琼斯工业平均指数（Dow Jones lndustrial Av-erage），550</p>
+<p>Easterlin，Rechard500</p>
+<p>《经济学》（Economica)，770</p>
+<p>经济波动（Economic fluctuations）</p>
+<p>经济波动的原因（(f)，728</p>
+<p>——740<span id="page-b378" class="econ-anchor" aria-hidden="true"></span>
+总需求移动的影响（effects of shift in aggregatedemand），728一740</p>
+<p>总供给移动的影响（effects of shift in aggregatesupply），736一738</p>
+<p>有关经济波动的事实（facts about)，710一714无规律的且不可预测的经济波动（irregular andunpredictable），708</p>
+<p>短期经济波动（short-run)，7]2一714经济增长（Economic growth）</p>
+<p>描述长期经济增长的总供给与总需求（agg艹gate demand and aggregate supply to depictlong-run），722</p>
+<p>全世界的经济增长（around world），524一526收益递减和追赶效应（diminishing returns andcatch-up effect），533一535</p>
+<p>教育与（education and），536</p>
+<p>经历，多样性（experience，variety00，525总需求与总供给描述长期经济增长（aggregatedemand and aggregate supply tO depict long-run），734</p>
+<p>自由贸易与（free trade and），539健康与营养（health and nutrition），536一巧37长期增长的重要性（importance of long-rungrowth），544</p>
+<p>来自国外的投资（investment from ahroad），535自然资源的限制（natural resources as limit to），532</p>
+<p>人口增长与（population growth and），540——544生产率与（productivity and)，526．一532产权和政治稳定（property rights and politicalstability)，537．一539</p>
+<p>公共政策与(public policy and），532一544研究与开发（research and development），540储蓄和投资（saving and investment），533经济学（Economics)</p>
+<p>工会经济学（of unions)，599一600经济变量〈Economic variables），513．一517经济（Economy)</p>
+<p>封闭经济（），554，660</p>
+<p>金融危机（financial crisis），734一735日益开放的美国经济（increasing openness ofU.&amp;），661——664</p>
+<p>美国经济的利率（interest rates in U．&amp;），517美国男性和女性的劳动力参工率（labor-forceparticipation Of men and women in U.S.），589一巧90</p>
+<p>美国经济中的货币（money in0&amp;），613一614，6巧</p>
+<p>石油与总供给移动（0i1and shifts in aggregatesupply)，738——740</p>
+<p>开放经济(open)，554，660</p>
+<p>地下经济（underground)，498一499工会，对经济是好是坏（union，good or bad for)，600——601</p>
+<p>用政策稳定经济（using policy to stabilize），</p>
+<p>760．．一765，796一．798</p>
+<p>教育（Education</p>
+<p>经济增长与（economic growth and），536正的外部性（as positi、re externality)，536公共政策与（public policy and)，536效率（Efficiency)</p>
+<p>信息有效（informational)，578</p>
+<p>效率工资（Efficiency wages），601601．一603有效市场假说（Efficient markets hypothesis)，577577——578</p>
+<p>努力，和工资（，and)，603“四次重大通货膨胀的结束&quot;（萨金特）[“End ofthe Four Big lnflaiions，The”（Sargent)]，785相等（Equality）</p>
+<p>净出口与资本净流出相等（of net exports andnet capital outflow），665——．666</p>
+<p>均衡（Equilibrium)</p>
+<p>长期均衡（long-run），729</p>
+<p>货币均衡（monetary），635一636</p>
+<p>货币市场均衡0</p>
+<p>m money market)，748，749开放经济中的均衡（而open econornies），689一691</p>
+<p>均衡利率（Equilibrium interest rate)，749权益融资（Equity finance），549一550《人口论》（马尔萨斯）[5叮“&lsquo;辰杵而砌／e可．Population“九4彦öcts the丆“忉“lmprovement可、Society（Malthus)]，540</p>
+<p>欧元(Euro),671</p>
+<p>购买力平价（purchasing-power panty），678<span id="page-b379" class="econ-anchor" aria-hidden="true"></span>
+欧洲中央银行[European Central Bank（ECB）]，671</p>
+<p>超额准备金（Excess reserves），618</p>
+<p>汇率效应（Exchange-rate effect），7]6．一717，746汇率（Exchange rate），670．一678</p>
+<p>预期（Expectations）</p>
+<p>理性预期（rational)，784一785</p>
+<p>预期的作用（role(f)，773一780</p>
+<p>菲利普斯曲线的移动（shifts in Phillips curve），</p>
+<p>773．一782</p>
+<p>预期通货膨胀（Expected inflation)，776一778短期菲利普斯曲线与（short-run Phillips curveand），778</p>
+<p>支出，和一国经济的总支出（Expenditures，nation&rsquo;soverall economy and)，484——486</p>
+<p>出口（Exports），660</p>
+<p>净出口（net)，490，490——491，660</p>
+<p>外部性（Externality），536</p>
+<p>生产要素（Factors of production)，527</p>
+<p>联邦存款保险公司「Federal Deposit lnsurance Cor-poration（FDIC)]，625</p>
+<p>联邦基金利率（Federal funds rate），628，753一754</p>
+<p>联邦公开市场委员会[Federal Open Market Com-mittee（FOMC）]，616，626——627，745，753．．一754，761，798——799，802</p>
+<p>联邦储备（美联储）[Federal Reserve（Fed)]，615降低通货膨胀的成本（of reducing infla-tion），782——783，785，787一789</p>
+<p>退出策略（exit strategy），626一627</p>
+<p>联邦基金利率(federal funds rate），628联邦公开市场委员会（FOMC)，616</p>
+<p>格林斯潘时代（Greenspan era），787一788向银行贷款（lending№banks)，623</p>
+<p>货币政策与（monetary policy and），802一804美联储的结构（organization(f)，6巧一616金融危机期间的菲利普斯曲线（Phillips curvedurmg financial crisis），788——789</p>
+<p>控制货币供给过程中存在的问题（problems incontrolling money supply)，624——625</p>
+<p>准备金数量（quantity of reserves），622623理性预期与反通货膨胀（rational expectationsand disinflation)，784——785</p>
+<p>准备金率（reserve ratio），623一624</p>
+<p>利率目标的作用（role of interest-rate target in753——755</p>
+<p>牲率（sacrifice ratio），783——784</p>
+<p>股票市场与(stock market and），754一755联邦储备体系（”stem），6巧一617</p>
+<p>货币控制工具（to小of monetary control），622一628</p>
+<p>沃尔克的反通货膨胀（Volcker disinflation78s一．786</p>
+<p>零通货膨胀争论(zero inflation debate），805，808</p>
+<p>法定货币（Fiat money），612</p>
+<p>最终物品，GDP包含的是最终物品的价值（Finalgoods，GDP includes value(f)，487</p>
+<p>金融学（Finance)，569．一570，570</p>
+<p>金融中介机构（Financial intermediaries），550，550一552</p>
+<p>银行（banks），558一巧59</p>
+<p>共同基金（mutual funds），551一552</p>
+<p>金融资源，流动（Financial resources，flow of），</p>
+<p>664、一665</p>
+<p>金融体系（Financial system），547——548，548企业特有风险（Firm-specific risk），574一575，575</p>
+<p>财政政策（Fiscal policy），746。参看政府支出（See also Government spending）</p>
+<p>总需求与（aggregate demand and），755——760总供给与（aggregate supply and)，760</p>
+<p>自动稳定器（automatic stabilizers），764．一765政府购买变动（changes in government purcha-ses），755</p>
+<p>税收变动（changes in taxes），759一760挤出效应（crowding-out effect），758——759乘数效应（multiplier effect)，756</p>
+<p>支出乘数，公式（spending multiplier，formulafor)，757</p>
+<p>稳定（stabilization），760——765，796．一798<span id="page-b380" class="econ-anchor" aria-hidden="true"></span>
+阿尔文·费雪（Fisher，lrving)，645费雪效应（Fisher effect)，644一646，645固定成本（Fixed costs)</p>
+<p>每天5美元工资（$5-a-day wage），603罗伯特·福格尔（Fogel，Robert)，536一537FOMC0参看联邦公开市场委员会（Federal OpenMarket Committee)</p>
+<p>食品救助计划（Food aid)，538</p>
+<p>亨利·福特（Ford，Henry)，603</p>
+<p>取消赎回权（），734一735外汇交易（Foreign-currency exchange），684——689国外投资（Foreign investment）</p>
+<p>国外直接投资（direct)，535，664经济增长与（ecoru，mic growth and)，535国外有价证券投资（portfolio），535，664401（k),813</p>
+<p>403（b），813</p>
+<p>部分准备金银行（Fractional-reserve banking），618，618一．619</p>
+<p>银币自由铸造争论（Free-silver debate），652一653</p>
+<p>自由贸易（Free trade)，539</p>
+<p>摩擦性失业（Frictional unemployment)，593，594米尔顿，弗里德曼（Friedman，Milton），634，637，652，773——780，784</p>
+<p>充分就业产量（Full-employment output），721基本面分析（Fundamental analysis），577终值（Future value)，570</p>
+<p>20国集团经济体（G20group of economies），762GDP。参看国内生产总值（G灬s domesticproduct）</p>
+<p>GDP平减指数（GDP deflator），494494一495用GDP平减指数计算通货膨胀率（computinginflation rate），495</p>
+<p>与消费物价指数相比（vs．consumer pnce in-dex），5]2一巧13</p>
+<p>关税与贸易总协定[General Agreement on Tariffsand Trade(GATT)]，664</p>
+<p>《就业、利息和货币通论》（凯恩斯）[侥“ra/7‰艹0&rsquo;of Employment，/“e豆，an Mo”0&rsquo;，The</p>
+<p>（Keynes</p>
+<p>）]，739，747，761，798德国（Germany)</p>
+<p>平均收入（average incorne in），523经济增长（economic growth(f)，525GDP和生活质量（GDP and quality of life in），498</p>
+<p>超速通货膨胀（hyperinflation(n)，64220世纪20年代早期的超速通货膨胀（hyperin-flation of early1920s），676</p>
+<p>购买力平价与（purchasing-power pantY and），673678</p>
+<p>Gilbert，Daniel，713</p>
+<p>金本位（Gold standard)，611</p>
+<p>GoIdstein Jacob，612</p>
+<p>《乱世佳人》（儲“e恝），5巧物品[Good(s)J</p>
+<p>CPI的一篮子物品（CPI basket00，506——510当期生产的物品，GDP包括的（currently pro-duced，GDP includes)，487</p>
+<p>最终物品(final)，487</p>
+<p>中间物品（），487</p>
+<p>物品的国际流动（international flow of），660一670</p>
+<p>有形物品（tangible），487</p>
+<p>谷歌（GoogIe），510一5]]</p>
+<p>谷歌价格指数（Google Price lndex），5llGooslbee，Austan，662一．663</p>
+<p>政府（Government)</p>
+<p>平衡预算争论（balanced budget debate），</p>
+<p>808．一812</p>
+<p>预算赤字（budget deficits)，561．一563，692一694</p>
+<p>政府支出增加的争论（debate over spendinghikes），798——801</p>
+<p>政府债务（Government debt），561</p>
+<p>挤出（crowding out），562</p>
+<p>美国的政府债务史（history of U.&amp;），563一564</p>
+<p>政府购买（Government purchases），490由于政府购买变动引起总需求曲线的移动（ag·gregate-demand curve shifts due to changesin），718<span id="page-b381" class="econ-anchor" aria-hidden="true"></span>
+政府购买的变动(changes in），755</p>
+<p>作为GDP的组成部分（as component of GDP），490，491</p>
+<p>政府支出（Government spending)。参看财政政策（See also Fiscal policy)</p>
+<p>种（three kinds(f)，800</p>
+<p>Graham，Carol，500</p>
+<p>英国（Great Britain)</p>
+<p>热量消耗与人的身高（caloric consumption andheight訂population），536</p>
+<p>大萧条（Great Depression），797，798，800，805银行挤兑（bank runs during），625</p>
+<p>总需求曲线移动（shift aggregate demand），732一．733</p>
+<p>大温和时代（Great Moderation），580</p>
+<p>艾伦·格林斯潘（Greenspan，Alan），579，787一788</p>
+<p>格林斯潘时代（Greenspan era），787一788国内生产总值[G灬s domestic product(GDP)]，483——484，486535</p>
+<p>GDP之外（beyond），500一501</p>
+<p>消费（consumption)，489</p>
+<p>作为经济的收入与支出（as economy，s·lncomeand expenditures)，48一486</p>
+<p>作为经济福利的衡量指标（as measureOf eCO-nomic well-being），503一巧08</p>
+<p>组成部分（components(f)，488——491</p>
+<p>GDP中的遗漏（exclusions from)，496一巧00GDP平减指数（GDP deflator)，494．一495政府购买（government purchases），490</p>
+<p>投资（investment)，489一490</p>
+<p>Lady Gaga的歌曲也对GDP做出了贡献（LadyGaga&rsquo;s songs contribution to），492．一493衡量（measurement00，486——488</p>
+<p>作为经济健康状况的衡量指标（as rneasure ofeconornic health），496——500</p>
+<p>净出口（net exports），490——491</p>
+<p>名义GDP(nominal)。参看名义GDP(See Nom-inal GDP)</p>
+<p>人均资本（per capital），491</p>
+<p>自1900年以来美国的真实GDP增长（realgrowth in U.S.since1900），732</p>
+<p>地下经济与（underground economy and)，498一499</p>
+<p>国民生产总值〔Gross national product（GNP）]，489，535</p>
+<p>增长，生产（Growth，production and)，523一．524</p>
+<p>《冷静的头脑，仁慈的心》（布林德）[司橇在小，Soft Hearts（Blinder)]，808</p>
+<p>健康（Health）</p>
+<p>经济增长与（economic growth and），536一．537效率工资与（efficiency wages and），601一602医疗保险（HeaIth insurance），573．一574</p>
+<p>HiIsenrath，Jon，807</p>
+<p>哈伯特·胡佛（，Herbert)，505，514住房（Housing)</p>
+<p>CPI一篮子物品中的住房（in basket of goods ofCPI)，508</p>
+<p>2008一．2009年的衰退（recession of2008——2009and)，733．一736</p>
+<p>人力资本(Human capital)，527，530，536经济增长与（econornic growth and)，532．一544作为教育的人力资本（education as），536作为健康与营养投资的人力资本（health andnutrition as investment(n)，536——537</p>
+<p>人均人力资本（per worker），530</p>
+<p>大卫·休谟(Hume,David)，634，639、一640匈牙利，超速通货膨胀（Hungary，hyperinflation(n)，642</p>
+<p>超速通货膨胀（Hypermflation</p>
+<p>），634</p>
+<p>玻利维亚（in Bolivia)，648</p>
+<p>德国（in Germany），676</p>
+<p>其间的货币与物价（rnoney and prices during)，642</p>
+<p>其间的名义汇率（</p>
+<p>nominal exchange dur—ing），676．一677</p>
+<p>津巴布韦（in Zimbabwe），644</p>
+<p>lmasogie，()sagie，492</p>
+<p>进口配额（lmport quota），694</p>
+<p>进口配额的影响(effects(f)，</p>
+<p>695<span id="page-b382" class="econ-anchor" aria-hidden="true"></span>
+进口（lmports），660</p>
+<p>激励（lncentive）</p>
+<p>投资激励（investment），580</p>
+<p>储蓄激励（savings），558一560</p>
+<p>收入(lncome)</p>
+<p>个人可支配收入（disposable personal)，489衡量一国的收入（a nation，s），483一484</p>
+<p>国民收入（national)，489</p>
+<p>一国整体经济与（nation，s overall economy and），</p>
+<p>484．一486</p>
+<p>收入的其他衡量指标（other measures(f)，489个人收入（personal)，489</p>
+<p>收入效应（lncome effect），814</p>
+<p>指数化（lndexation），514，514一巧巧指数基金（lndex funds），552，578．一579印度(lndia)</p>
+<p>平均收入（average income in），523经济增长（economic growth00，525GDP和生活质量（GDP and quality of life in），498</p>
+<p>个人退休金账户[lndividual Retirement Account813</p>
+<p>印度尼西亚(lndonesia）</p>
+<p>平均收入（average income in），523资本外逃（capital flight），699</p>
+<p>经济增长（</p>
+<p>economic growth00，525GDP和生活质量（GDP and quality of life(n)，498</p>
+<p>购买力平价（purchasing-power parity），678通货膨胀（lnflation），495，506，737财富任意再分配（arbitrary redistribution ofwealth)，65]一．652</p>
+<p>简要看一下调整过程（brief100k at adjustmentprocess），638．一639</p>
+<p>古典二分法与货币中性（classical dichotomy andmonetary neutrality），639．一640混乱与不方便（confusion and inconvenience），650一651</p>
+<p>核心通货膨胀（“re inflation），511根据通货膨胀的影响修正经济变量（correctingeconormc variables for effect(f)，513——517</p>
+<p>降低通货膨胀的代价（of reducing)，782一789</p>
+<p>通货膨胀的成本（00，646一653货币注人的影响（effects of monetary infection），637</p>
+<p>通货膨胀对票房收入的影响（effect of on boxoffice receipts)，5巧</p>
+<p>预期通货膨胀（expected），776一778购买力下降（fall in purchasing power)，647费雪效应(Fisher effect)，644646通货膨胀引起的税收扭曲（lnflation-induced taxdistortions），649．一650</p>
+<p>通货膨胀税（inflation tax），642一644物价水平与货币价值（level of prices and valueof money），635</p>
+<p>低通货膨胀信条（low-inflation doctrine），807衡量指标（measures00，513</p>
+<p>衡量一国的收入（measurmg a nation，s mcome），483一．484</p>
+<p>菜单成本（menu costs），648</p>
+<p>货币增长与（money growth and），633一634货币供给、货币需求和货币均衡（money sup-ply，money dernand and monetary equilibri-urn），63，一636</p>
+<p>在网络时代监控通货膨胀（monitoring inflationin internet age)，510．一511</p>
+<p>以网上数据为基础的衡量方法（online-basedmeasures），511</p>
+<p>提高储蓄的税收负担（raises tax burden on sav-ing)，650</p>
+<p>相对价格变动与资源配置不当（relative-pricevariability and rnisallocation Of resources648——649</p>
+<p>皮鞋成本（shoeleather costs），647、一648通货膨胀与失业之间的短期权衡取舍（short-run-trade-off between unemployment and），773一．792</p>
+<p>六种成本（</p>
+<p>six costs(f)，805</p>
+<p>未预期到的通货膨胀的特殊成本（special cost0f unexpected），65卜一652</p>
+<p>通货膨胀理论（theory(f)，634一646货币流通速度和数量方程式（ocity and quan-<span id="page-b383" class="econ-anchor" aria-hidden="true"></span>
+tity equation)，640一．642</p>
+<p>零通货膨胀（zero），804一808</p>
+<p>通货膨胀的谬误（lnflation fallacy)，647通货膨胀引起的税收扭曲（lnflation-induced taxdistortions），649．一650</p>
+<p>通货膨胀率(lnflation rate），495，506，508通货膨胀率的计算（calculating(f)，507高通货膨胀率（high），510一511</p>
+<p>名义利率与（nominal interest rate and），646最优通货膨胀率(optimal)，807</p>
+<p>通货膨胀目标（lnflation targeting），804通货膨胀税（lnflation tax），642一644，643信息有效（lnformational efficiency），578破产（lnsolveney），621</p>
+<p>保险（lnsurance)</p>
+<p>逆向选择（reverse selection)，574</p>
+<p>医疗保险（health），573一574</p>
+<p>保险市场（market for)，573一574</p>
+<p>道德风险(moral hazard），574</p>
+<p>社会保险（social)。参看“社会保险税&rsquo;，（SeeSocial insurance taxes）</p>
+<p>失业保险（unemployment)，595</p>
+<p>无形服务，GDP包括的（lntangible services，GDPincludes)，487</p>
+<p>知识产权产品（intellectual property products），492——493</p>
+<p>利率效应（lnterest-rate effect)，746</p>
+<p>总需求曲线（aggregate-demand curve），</p>
+<p>715．一7]6</p>
+<p>利率[lnterest rate(s)l</p>
+<p>均衡利率（equilibrium)，749</p>
+<p>联邦基金利率（federal funds rate），628，753．一754</p>
+<p>长期利率与短期利率()n long run and shortrun)，750</p>
+<p>名义利率（norninal)，5巧——517，516，645，747真实利率(real)，5巧一517，516，645，747次级贷款者（subprime borrowers），733一736可贷资金的供给与需求（supply and demand forloanable funds)，557一558</p>
+<p>美联储政策中的利率目标，利率的作用（targetsin Fed policy，role(f)，753——755</p>
+<p>流动性偏好理论（theory of liquidity prefer-ence），747一．749</p>
+<p>美国经济中的利率()n U．economy），517中间物品（lntermediate good），487</p>
+<p>国际货币基金组织（lnternational Monetary Fund），734——735</p>
+<p>国际交易，价格（lnternational transaction，pncesfor)，670一．673</p>
+<p>网络（lnternet)</p>
+<p>与通货膨胀（and inflation），5]0一5]1</p>
+<p>购物通过（shopping through），5]0——511内在价值（lntrinsic value</p>
+<p>存货，与GDP(lnventory，GDP and)，490投资（lnvestment），489，489．一490，555——556，563一．564</p>
+<p>投资加速数（accelerator），756</p>
+<p>由于投资变动引起总需求曲线移动（aggregate．demand curve shifts due t0changes m)，717——，718</p>
+<p>作为GDP的一个组成部分（as component ofGDP)，489——490</p>
+<p>可贷资金需求与（demand for loanable fundsand），557——558</p>
+<p>经济增长与（economic growth and），533，535国外投资(foreign)，535，664</p>
+<p>激励（incentives），560．一561</p>
+<p>物价水平与投资，总需求曲线向右下方倾斜（pnce level and，aggregate-demand curvedownward slope），7]5一716</p>
+<p>储蓄，它们与国际流动的关系（saving，and theirrelationship t0inlernational flows)，666一．667税收减免（tax credit)，560</p>
+<p>美国贸易赤字与投资（U．S.trade deficit and），668一．670</p>
+<p>看不见的手（lnvisible hand），499</p>
+<p>内向型政策（lnward-oriented policies），539意大利，购买力平价（ltaly，purchasing-power parityand），673一678</p>
+<p>日本（Japan）</p>
+<p>平均收入（average income in），523<span id="page-b384" class="econ-anchor" aria-hidden="true"></span>
+经济增长（economic growth(f)，525GDP和生活质量（GDP and quality of life in），498</p>
+<p>通货膨胀率（inflation rate），634购买力平价与（purchasing-power pantY and），674——676，678</p>
+<p>地下经济（underground economy m），498一．499工作(Jobs)</p>
+<p>职位数（number），593</p>
+<p>寻找工作（Job search），593，593一595公共政策与（public policy and)，594．一595某种摩擦性失业是不可避免的（some frictionalunemployment is inevitable），594Jones，CharIes，500</p>
+<p>垃圾债%(Junk bonds），549</p>
+<p>Kasman，Bruce，807</p>
+<p>Kennedy，John F.762，一．763</p>
+<p>罗伯特·肯尼迪（Kennedy,Robert），496Kestenbaum，David，612</p>
+<p>约翰．梅纳德·凯恩斯（Keynes，John Maynard），739，747，761一．762，798</p>
+<p>白宫的凯恩斯主义者（Keynesians in WhiteHouse)，762一763</p>
+<p>Klenow，Peter，500</p>
+<p>KobyIarz，Thaddeus J.，492</p>
+<p>迈克尔·克瑞默（Kremer，Michael)，552Kumar，Sanat，612——613</p>
+<p>科威特（Kuwait)，738一740</p>
+<p>劳动（Labor）</p>
+<p>总供给曲线移动与（aggregate-supply curve shiftsand），72]</p>
+<p>劳动利用不足的可供选择衡量指标（alternativemeasurement Of underutilization），591劳动力（Labor force</p>
+<p>587</p>
+<p>劳动力参工率（Labor-force participation rate），587Lady Gaga，歌曲也对GDP做出了贡献（LadyGa-ga，songs contribution to GDP)，492一493Lahart，Justin，538</p>
+<p>一价定律(Law of one price），674</p>
+<p>最后贷款人（Lender of last resort），6]6杠杆，620一622，621</p>
+<p>杠杆率，621</p>
+<p>Lin，Jeremy，662，663</p>
+<p>流动性（Liquidity)，611</p>
+<p>资产的（of asset)，749</p>
+<p>货币的（of money)，749</p>
+<p>流动性偏好理论（theory of liquidity prefer-ence)，747．一749</p>
+<p>流动性陷阱（tra的，753</p>
+<p>可贷资金（Loanable funds)</p>
+<p>可贷资金市场（market for），556一565，684一686</p>
+<p>可贷资金的供给与需求（supply and demandfor），557一巧58，684一．689</p>
+<p>长期（Long run)</p>
+<p>总供给曲线（aggregate-supply curve），719一723，731——734</p>
+<p>长期中反通货膨胀的货币政策（disinflationarymonetary policy(n)，783</p>
+<p>长期均衡（equilibrium)，729</p>
+<p>利§（interest rates in</p>
+<p>），750</p>
+<p>菲利普斯曲线（Phillips curve)，773一775Lowrey，Annie，510</p>
+<p>罗伯特·卢卡斯（Lueas，Robert），784，789</p>
+<p>宏观经济学（M ics），484</p>
+<p>分析波动（analyzing fluctuations(f)，729宏观经济变量同时波动（quantities fluctuate“gether in），7]0</p>
+<p>宏观经济政策的六个争论问题（six debates overpolicy for)，795．一816</p>
+<p>开放经济理论（theory of open economy for），683——684</p>
+<p>宏观经济福利，衡量（Macroeconomic well-being，measuring），500一501</p>
+<p>马里，贫穷国家（Mali，poor eountry），528一529Malmendier，Ulrike，7]3</p>
+<p>托马斯．罗伯特·马尔萨斯（Malthus，ThomasRobert)，540——541<span id="page-b385" class="econ-anchor" aria-hidden="true"></span>
+边际消费亻向[Marginal propensity t0consume(MPC)],757</p>
+<p>可贷资金市场（Market for loanable funds)，556556——565，684——686</p>
+<p>政府预算赤字和盈余（government budget defi-cits and surpluses），56于一563</p>
+<p>投资激励（investment incentives），560一．561储蓄激励（saving incentives），558——560可贷资金的供给与需求（supp]y and demand forloanable funds)，557一558</p>
+<p>市场非理性（Market irrationallty），579市场风险（Market nsk），575</p>
+<p>市场[Market(s)]</p>
+<p>债券市场（bond），548一549</p>
+<p>金融市场（financial)，548548一550外汇市场（for foreign-currency exchange），</p>
+<p>686、一689</p>
+<p>保险市场（for insurance），573一574股票市场（stock)，549一550</p>
+<p>交换媒介（Medium of exchange），551，611菜单成本(Menu costs），648，725</p>
+<p>墨西哥（Mexico）</p>
+<p>经济增长（</p>
+<p>econornic growth(f)，525资本外逃对经济的影响（effect of capital flighton economy），697</p>
+<p>GDP和生活质量（GDP and quality of life in）498</p>
+<p>中等收入国家（middle-income country），528一529</p>
+<p>购买力平价（purchasing-power panty），678地下经济（underground economy(n)，498——499微观经济学（Microeconomics），</p>
+<p>484</p>
+<p>中东，原油的产地（Middle East，source of crudeoil)，738一．740</p>
+<p>最低工资（Minirnum wage）</p>
+<p>谁赚取最低工资（who earns），599</p>
+<p>最低工资法（Minimum-wage laws），596一598痛苦指数（Misery index），773</p>
+<p>错觉理论，总供给曲线（Misperception theory，艹gregate-supply curve and），726</p>
+<p>总需求与总供给模型（Model of aggregate demandand aggregate supply），712，712——714</p>
+<p>总需求曲线（aggregate-demand curve），714一719</p>
+<p>总供给曲线（aggregate-supply curve），719一728来源（origins00，739</p>
+<p>菲利普斯曲线（Phillips curve），771一773，775货币均衡（Monetary equilibnum)，635636货币中性（Monetary neutrality)，639——640，640费雪效应（Fisher effect)，644一645</p>
+<p>再度审视货币中性(revisited)，731</p>
+<p>货币政策（Monetary policy），616</p>
+<p>总需求与（aggregate dernand and)，746一755货币供给的变动（changes in money supply），751——752</p>
+<p>降低通货膨胀的成本（cost of reducing infla-tion），783，785一刁86</p>
+<p>争论，按规则制定的政策与相机抉择（debate，policy made by rule or discretion），802．一804反通货膨胀（disinflation)，783</p>
+<p>货币注人的影响（effects of monetary injection），</p>
+<p>637．一638</p>
+<p>扩张性的货币政策（expansionary)，753银币自由铸造争论（free-silver debate），652一653</p>
+<p>通货膨胀目标（inflation targeting），804菲利普斯曲线与（Phillips curve and），773一775</p>
+<p>美联储政策中利率目标的作用（role of interest-rate targets in Fed policy），753——755稳定政策论（stabilization policy arguments），</p>
+<p>760、一763，796——798</p>
+<p>流动性偏好理论（theory of liquidity prefer-ence），747．一749</p>
+<p>利率降至零(zero lower bound)，753</p>
+<p>货币制度（Monetary system），609一610银行与货币供给（banks and money supply），617622</p>
+<p>联邦储备体系（Federal Reserve system），6巧一617，622一628</p>
+<p>货币的含义（meaning of money），610一6巧货币(Money)，610</p>
+<p>商品货币（），611</p>
+<p>部分准备金银行创造货币（</p>
+<p>creation with frac-<span id="page-b386" class="econ-anchor" aria-hidden="true"></span>
+tional-reserve banking)，618．一619信用卡与（credit card and），614</p>
+<p>法定货币(fiat),612</p>
+<p>货币的职能（functions(f)，611</p>
+<p>终值（future value)，570</p>
+<p>超速通货膨胀期间的货币（duringhyperinfla-tions)，642</p>
+<p>货币的种类（kinds(f)，6]1一612衡量货币的时间价值（measuringtime value(f)，570一572</p>
+<p>现值（present value)，570——572</p>
+<p>货币数量论（quantity theory(f)，634，637存量（stock），613</p>
+<p>美国经济中的货币()n tJ.&amp;economy），</p>
+<p>623．一．624</p>
+<p>货币价值（value00，635</p>
+<p>货币流通速度（velocity(f)，640一642货币需求（Money demand），635一636流动性偏好理论（theory of liquidityprefer-ence），749</p>
+<p>货币市场（Money market)</p>
+<p>均衡（equilibrium(n)，748，749</p>
+<p>与总供给曲线的斜率（and slope of aggregate de-mand curve），751</p>
+<p>货币乘数（Money multiplier)，619——620，620货币存量〈Money stock)，613</p>
+<p>货币供给（Money supply），616，635一636银行资本、杠杆和2008一2009年金融危机（bank capital，leverage，and financial crisis of</p>
+<p>2008．一2009），620——622</p>
+<p>银行挤兑与（bank runs and），625银行与（banks and)，612一622</p>
+<p>货币供给变动（changes in），751一752部分准备金银行创造货币（</p>
+<p>frac-creationtional-reserve banking)，618——619贴现率（discount rate），623</p>
+<p>美联储控制货币供给的工具（Fed，s tools for mo-netary control)，622628</p>
+<p>大萧条（Great Depression），732一．733货币中性（monetary neutrality)，640货币乘数（money multiplier)，619一620公开市场操作（open-market operations），622一623</p>
+<p>控制货币供给中的问题（problems in control-ling)，624．一，625</p>
+<p>法定准备金（reserve requirements），624流动性偏好理论（theory of liquidity prefer-ence），747一．748</p>
+<p>道德风险（Moral hazard）</p>
+<p>保险（insurance)，574</p>
+<p>住房抵押贷款支持证券（Mortgage-backed secu小ties），733</p>
+<p>抵押贷款拖欠（Mortgage default)，734乘数效应（Multiplier effect)，756</p>
+<p>总需求（aggregate demand)，756</p>
+<p>支出乘数公式（formula for spending)，757其他应用（other application(f)，758市政债券（Municipal bonds），549</p>
+<p>共同基金（Mutual funds)，551，551一552作为金融中介机构（as financial intermediar-ies)，55卜一552</p>
+<p>指数基金（index funds)，552</p>
+<p>资产组合（portfolio），551</p>
+<p>《大萧条之谜》（Potts）[Myth。丿．the Great”叩r艹sion，7&rsquo;（Potts）]，</p>
+<p>7]3</p>
+<p>Nagel，Stefan，713</p>
+<p>纳斯达克（全国证券商协会自动报价系统）「NASDAQ（National Association of Secur1tiesDealers Automated Quotation system）]，550国民收入（National income)，489</p>
+<p>国民收入账户（National income accounts），554一556</p>
+<p>全国劳工关系委员会[National Labor RelationsBoard（NLRB)]，600</p>
+<p>国民储蓄（National saving)，555，809，812一814经济福利与（economic well-being and)，812美国贸易赤字与（U.&amp;trade deficit and），</p>
+<p>668、一670</p>
+<p>增加国民储蓄的方法（ways to increase），刚4国家科学基金会（National Science Foundation），540</p>
+<p>自然率假说（Natural-rate hypothesis），794794一795<span id="page-b387" class="econ-anchor" aria-hidden="true"></span>
+自然试验（natural expertment for），778——779自然产出水平（Natural le词of output），733自然失业率（Natural rate of unemployrnent)，586，588，774</p>
+<p>自然资源（Natural resources)，527，530总供给曲线移动与（aggregate-supply curve shiftsand)，721</p>
+<p>对增长的限制（limit to growth），532</p>
+<p>人口增长紧张（population growth stretching(f)，540一54]</p>
+<p>负的公共储蓄（Negative public saving），809资本净流出（Net capital outflow），664664一．665与净出口相等（equality訂net exports and），665一．666</p>
+<p>美国的资本净流出()n United States)，668一670</p>
+<p>两个市场之间的联系（link between two mar-kets），689</p>
+<p>净出口（Net exports），490490．一491，660由于净出口变动引起的总需求曲线移动（ag-gregate-demand curve shifts due to changesin），718</p>
+<p>作为GDP的一个组成部分（as component ofGDP)，490——491</p>
+<p>汇率效应（exchange-rate effect)，7]6一7]7与资本净流出，相等（and net capital outflows，e-quality00，665一．666</p>
+<p>物价水平，总需求曲线向右下方倾斜（pricele“1and，aggregate-demand curve downwardslope），7]6——717</p>
+<p>贸易政策（trade policies），694一697</p>
+<p>国外净投资（Net foreign investment)，664国民生产净值[Net national product(NNP)]，489纽约证券交易所（New York Stock Exchange），550尼日利亚（Nigeria)</p>
+<p>人均收入（average income(n)，531</p>
+<p>GDP和生活质量（GDP and quality of life in498</p>
+<p>名义汇率（Nominal exchange rate），670，670——672</p>
+<p>在超速通货膨胀期间（during hyperinflation</p>
+<p>676．一677</p>
+<p>名义GDP(NominaI GDP)，492，641</p>
+<p>名义GDP与真实GDP的数字举例（numerical），492．一494</p>
+<p>example of real vs.</p>
+<p>与真实GDP比较（real GDP vs.），491一496货币流通速度与数量方程式（velocity and quan-tity equation），640</p>
+<p>名义利率（Nominal interest rate），515．一517，516747</p>
+<p>费雪效应（Fisher effect），645</p>
+<p>通货膨胀率与（inflation rate and)，646美国经济的名义利率()n U．S.economy），517名义变量（Nominal variables），9</p>
+<p>北美自由贸易协定[North American Free TradeAgreement（NAFTA)]，664</p>
+<p>Nunn，Nathan，538</p>
+<p>营养，与健康（Nutrition，health and)，536一537</p>
+<p>0</p>
+<p>巴拉克·奥巴马（()bama，Barack），</p>
+<p>662——663，700，736，788，798一．8（</p>
+<p>石油行业（Oil industry)</p>
+<p>经济与总供给移动（economy and shifts in aggre-gate supply），750．一752</p>
+<p>OPEC。参看“石油输出国组织”[see()rganizationof PetroIeum Exporting Countnes（OPEC)]开放经济（Open economies），554，，</p>
+<p>净出口与资本净流出相等（of net ex-po小and net capital outflow），665——666开放经济中的均衡（equilibrium in），689一691欧元（Euro)，671</p>
+<p>金融资源的流动（flow of financial resources），664一．665</p>
+<p>物品的流动（flow of goods），660一670政府预算赤字（government budget deficit），692一694</p>
+<p>政策和事件如何影响开放经济（how policiesand events a仃“0，692一．700</p>
+<p>提高美国经济的开放度（increasing openness ofU．&amp;economy），661——664</p>
+<p>物品与资本的国际流动（international flows ofgoods and capital)，662——670</p>
+<p>外汇市场（market for foreign-currency ex-<span id="page-b388" class="econ-anchor" aria-hidden="true"></span>
+change），686——689</p>
+<p>可贷资金市场（market for loanable funds)，</p>
+<p>684．一686</p>
+<p>名义汇率（nominal exchange rates），670一．672，676——677</p>
+<p>政治不稳定和资本外逃（political instability andcapital flight)，697一699</p>
+<p>国际交易价格（prices for international transac-tions），670一．673</p>
+<p>购买力平价（purchasing-power parity），673、一，678</p>
+<p>真实汇率（real exchange rates），672一673贸易政策（trade policy），694一697公开市场操作（Open-market operation），616，622，622——623，747——748，753一刁54石油输出国组织[()rganization of Petroleum Expor-ting Countnes（OPEC）]</p>
+<p>石油与经济（oil and economy），738一740菲利普斯曲线移动（shifts in Phillips curve），780，782</p>
+<p>供给冲击与（supply shocks and），780，782产量（Output)，750</p>
+<p>充分就业产量（full-employment)，721自然产出水平（natural level(f)，733潜在产量（potential)，721</p>
+<p>产量下降引起的失业上升（unemployment risesas（，utput falls)，711·一712</p>
+<p>外向型政策（Outward-oriented policies)，539</p>
+<p>巴基斯坦（Pakistan）</p>
+<p>经济增长（economic growth(f)，525GDP和生活质量（GDP and quality of life in498</p>
+<p>Parker，Jonathan A，，712——713</p>
+<p>佩尔助学金（Pell grants），597</p>
+<p>永久债券（Perpetuity，bonds），549</p>
+<p>个人收入（Personal income），489</p>
+<p>秘鲁地下经济（Peru，underground economy(n)，498——499</p>
+<p>爱德蒙·费尔普斯（Pheips，Edmund），773一780，784</p>
+<p>菲利普斯（Phillips，A.w.），770</p>
+<p>菲利普斯曲线（Phillips curve)，770在20世纪60年代（in1960s），779总需求和总供给（aggregate demand，aggregatesupply and)，771．一773</p>
+<p>破灭（breakdown(f)，780</p>
+<p>金融危机期间（durmg financial crisis），788一789</p>
+<p>长期菲利普斯曲线（long-run)，773一775自然率假说（natural-rate hypothesis），778一779由来（orrgins(f)，770一．771</p>
+<p>理性预期（rational expectations），784牺牲率（sacrifice ratio)，783——784菲利普斯間线的移动（shift(n)，773一782短期菲利普斯曲线（short run），777一778供给冲击与（supply shocks and)，780一782物质资本（Physical capital)，530</p>
+<p>人均物质资本（per worker），530</p>
+<p>波兰，超速通货膨胀（Poland，hyperinflation in642</p>
+<p>政治性经济周期（Political business cycle），802一803</p>
+<p>政治不稳定与资本外逃（Political instability，cap-ital flight and)，697一699</p>
+<p>政治稳定与经济增长（Political，economicgrowth and），537——539</p>
+<p>人口增长与经济增长（Population growth，econom-ic growth and)，540．一544</p>
+<p>共同基金中的有价证券组合（Portfolio，mutualfunds)，551</p>
+<p>Potts，David，713</p>
+<p>现值（Present value)，570570一572价格一收益比（Price-earnings ratio)，55]物价水平（Price level），750</p>
+<p>消费与（consumption and），7巧</p>
+<p>汇率效应（exchange-rate effect)，7]6一．7口投资与（investment and），7巧——7]6净出口与（net export and），7]6一717价格[Price(s)),551。参看消费物价指数[5“衣0COnsurner]</p>
+<p>超速通货膨胀期间的价格（hypermfla-tions），642<span id="page-b389" class="econ-anchor" aria-hidden="true"></span>
+国际交易价格（for international transactions）670一673</p>
+<p>一价定律(law of one），674</p>
+<p>物价水平（1“00，635</p>
+<p>相对价格（，648一649</p>
+<p>物价指数（Prrce indexers，in field with)，518、一519本金（Principal)</p>
+<p>债券本金（of bond)，549</p>
+<p>私人储蓄（Private saving），555</p>
+<p>生产物价指数（Producer@“index)，509生产（Production）</p>
+<p>一国内生产，GDP衡量生产的价值（withincountry，GDP measures value(f)，487增长与生产（growth and），523一524特定时期内，GDP衡量生产的价值（withinspe-卣fic interv引Of time，GDP measures value487</p>
+<p>生产函数（Production function)，531</p>
+<p>图示（illustration），534</p>
+<p>生产率（），527</p>
+<p>决定因素（determinants(f)，526——532健康与营养影响生产率（health and nutrition af-fects)，536一537</p>
+<p>人均人力资本（capital per worker），530重要性（importance00，527</p>
+<p>生活水平与（living standards and），527人均自然资源（natural resources per worker)，530</p>
+<p>人均物质资本（physical capital per worker），530</p>
+<p>生产函数（production function），531</p>
+<p>技术知识（technological knowledge)，530．一531产权（Property rights）</p>
+<p>经济增长与（economic growth and)，537一539公共物品（Public goods），548</p>
+<p>公共政策（Public policy)。参看财政政策、货币政策（See also Fiscal policy；Monetary policy)收益递减与追赶效应（diminishing returns andcatch-up effect)，533．一535</p>
+<p>经济增长与（</p>
+<p>economic growth and），532一巧44教育与（education and)，536</p>
+<p>自山贸易与（free trade and)，539</p>
+<p>健康与营养（health and nutrition），536一巧37来自国外的投资（investment from abroad），535寻找工作（job search and），594一595</p>
+<p>人口增长（population growth and)，540．一544产权与政治稳定（property rights and politicalstability)，537一539</p>
+<p>研究与开发（research and development），540储蓄与投资（saving and investment），533公共储蓄（public saving），555，809一814预算赤字与（budget deficit and），814</p>
+<p>负的（negative），809</p>
+<p>储蓄激励与（saving incentives and)，814购买力与通货膨胀（Purchasmg power，inflationand），647</p>
+<p>购买力平价（Purchasing-power parity），673一678，674</p>
+<p>基本逻辑（basic logic(f)，674</p>
+<p>汉堡包标准（hamburger standard），677一678含义（implications(f)，674一．676</p>
+<p>局限性（limitations(f)，677</p>
+<p>作为特例（as special case），688</p>
+<p>Qian，Nancy，538</p>
+<p>质量（Quality）</p>
+<p>质量变动与CPI(change in，and CPI)，511效率工资与质量(efficiency wages and），602效率工资理论与工人素质（theory of efficiencywages and worker quality)，602</p>
+<p>数量（Quantity)</p>
+<p>准备金数量，美联储影响（of reserves，Fed influ-ence），622．一623</p>
+<p>数量方程式（Quantity equation），640一642，641货币数量论（Quantity theory of money)，634，637</p>
+<p>随机游走（Random walk），578</p>
+<p>指数基金与（index funds and），578一579理性预期（RationaI expectations），784</p>
+<p>与无代价的反通货膨胀的可能性（and possibil-ity of costless disinflation），784——785罗纳德·里根（Reagan，Ronald），6弘，701，800，803<span id="page-b390" class="econ-anchor" aria-hidden="true"></span>
+政府债务与（government debt and)，564真实汇率（Real exchange rate），672672——673真实GDP(Real GDP)，492</p>
+<p>与名义GDP比较（、～nominal GDP)，491一496</p>
+<p>名义GDP与真实（；DP的数字例子（numerical·），492．一494exarnple Of VS</p>
+<p>各国的真实GDP(of various countries），498近代史上的真实GDP（over recent history），495——496</p>
+<p>真实利率（ReaI interest rate），5巧、一517，516747</p>
+<p>费雪效应（Fisher effect），644一645美国经济的真实利率()n tJ.&amp;economy），517真实变量（Real vanables），639</p>
+<p>衰退（Recession），564，707，708，709，7]0衰退的文化与社会影响（and socialeffect(f)，7]2，713</p>
+<p>支出增加和减税的政策争论（government debateover spending hikes or tax cuts)，798——801真实GDP与（real GDP and），495沃尔克的结论（volcker&rsquo;s decision)，803《冷藏的愤怒：美国黑市上的性、毒品和廉价劳动力》（SchIosser）[橇M“而“、：S，Drugsand C叩Labor而the American BIack M“以（SchIosser）]，499</p>
+<p>0861一1957年英国失业和货币工资变动率之间的关系》（菲利普斯）[“Relationship betweenUnemployment and the Rate of Change訂Mon-ey Wages in the United Kingdorn,18611957”（PhilIips)]，770</p>
+<p>相对价格（Relative pnce）</p>
+<p>相对价格变动与资源配置不当(vanability andmisa location of resources)，648一649研究与开发，经济增长与（Research and develop-ment，economic growth and），540准备金率（Reserve rati(，），618，623一．624法定准备金（Reserve requirements），618，624准备金（Reserves），617，622．一624</p>
+<p>资源（Resources)</p>
+<p>金融资源的流动（flow of financial)，664一665自然资源（natural)，527，530721</p>
+<p>相对价格变动与资源配置不当（relative-pricevariability and misallocation00，64一649留存收益（Retained earnings)，489</p>
+<p>工作权利法（Right-to-work laws)，600Rigobon，Roberto，5凵</p>
+<p>风险(Risk)</p>
+<p>企业特有风险（firm-specific)，575</p>
+<p>管理风险（managing)，572一576</p>
+<p>市场风险（market)，575</p>
+<p>风险与收益，二者之间的权衡取舍（and return，trade-off between），575一巧76</p>
+<p>风险厌恶（柘sk aversion)，572，572．一573Robe，Jonathan，597</p>
+<p>《鲁滨孙漂流记》（笛福）（巧“crusoe，De-foe），527</p>
+<p>约翰·D.洛克菲勒（Rockefeller，John D.），526Rodriquez，AIex，505</p>
+<p>《货币政策的作用》（弗里德曼）[“Role of Mone-（Friedman）]，773tary Policy，The”</p>
+<p>Romer,Christina D.，700．一701</p>
+<p>Ruhm，Christopher J.，713</p>
+<p>70规则（Rule of70），572</p>
+<p>Rumsfeld，Donald，734</p>
+<p>俄罗斯（Russia)</p>
+<p>资本外逃（capilal flight)，699</p>
+<p>GDP和生活质量（GDP and quality of life in），498</p>
+<p>通货膨胀率（inflation rate），634</p>
+<p>Ruth，Babe，514</p>
+<p>Sachs,Jeffrey，550</p>
+<p>Sacks，Damel，500</p>
+<p>牺牲率（Saerifice ratio)，783——784</p>
+<p>保罗·萨缪尔森（Samuelson，Paul），770一771773，776一777，779</p>
+<p>托马斯·萨金特(Sargent,Thomas），784一785Sarkozy，Nicolas，500</p>
+<p>沙特阿拉伯(Saudi Arabia)，738一740储蓄[Saving(s)l，547．一548，555812一8]4与国民收入账户中的投资（and investment innational income accounts），554一巧56<span id="page-b391" class="econ-anchor" aria-hidden="true"></span>
+作为可贷资金的供给（as supply of loanablefunds)，558．一559</p>
+<p>定义（defined)，556</p>
+<p>经济增长与（economic growth and），533通货膨胀增加了储蓄的税收负担（inflation rai-ses tax burden on），650</p>
+<p>国际流动（international fl灬5），666一667国民储蓄（，</p>
+<p>555，</p>
+<p>668．一670，809，8]2一814</p>
+<p>私人储蓄（），555</p>
+<p>公共储蓄（public)，555，809</p>
+<p>一·814</p>
+<p>负的公共储蓄（negaUve public)，809</p>
+<p>对鼓励储蓄的税法修改的争论（tax law reformdebate to encourage saving），812．一814储蓄激励（Savings incentives)，55&amp;一560Schlosser，Enc,499</p>
+<p>季度调整（Seasonal adjustment)，488</p>
+<p>部门转移（Sectoral shifts），594</p>
+<p>证券化（Securitization），733</p>
+<p>服务（services)</p>
+<p>CPI篮子（CPI basket(f)，506一509</p>
+<p>当期生产的服务，GDP包括（</p>
+<p>currentlypro-duced，GDP includes)，487</p>
+<p>无形的服务（mtangible），487</p>
+<p>影子经济（Shadow economy），498．一499</p>
+<p>乔治·萧伯纳（Sh“，George Bernard)，528皮鞋成本（ShoeIeather costs），647，647一648短期（Short run）</p>
+<p>短期总供给曲线向右下方倾斜（aggregate-sup-ply curve slopes upward in），722——726短期中的反通货膨胀货币政策（disinflationarymonetary policy in），783</p>
+<p>经济波动（</p>
+<p>economiC fluctuations</p>
+<p>in），72]724一刁26，709</p>
+<p>利率（interest rates(n)，750</p>
+<p>菲利普斯曲线（Phillips curve），777</p>
+<p>一刁78Sichel，l)aniel，492</p>
+<p>Siegel,Jeremy，580</p>
+<p>新加坡（Singapore)</p>
+<p>经济增长率（economic growth rate(f)，524追求外向型政策（pursued outward-oriented po罹cies)，539</p>
+<p>业当·斯密(Smith，Adam)，499</p>
+<p>社会保障（Secunty)</p>
+<p>社会保障下的收益指数化（of bene-fits under），514一巧巧</p>
+<p>用于补助残疾人的社会保障支出（Social securitydisability payments），597</p>
+<p>罗伯特·索洛（Solow，Robert)，770一771，773，776一777，779</p>
+<p>韩国（South Korea）</p>
+<p>热量消耗和人的身高（caloric consumption andheight0f population），537</p>
+<p>资本外逃（capital flight），699</p>
+<p>经济增长率（economic growth rate00，524用于投资的GDP(GDP to investment），534购买力平价（purchasing-power parity），678追求外向型政策（pursued outward-oriented poli-cies），539</p>
+<p>投机泡沫（Speculative bubble），579</p>
+<p>支出乘数，公式（Spending multiplier，formula for)，757</p>
+<p>稳定（StabiIization</p>
+<p>自动稳定器（automatic stabilizers），764一765争论（debate），796一．798</p>
+<p>政策观点（policy arguments），760</p>
+<p>——765滞胀（stagflation），737780</p>
+<p>停滞（），737</p>
+<p>标准普尔（Standard&amp;Poor，s），550</p>
+<p>统计误差（Statistical discrepancy)，488，489Stevenson，Betsey，500</p>
+<p>黏性价格理论与总供给曲线（Sticky-price theory，aggregate-supply curve and），725</p>
+<p>黏性工资理论与总供给曲线（Sticky．wage theory，aggregate-supply curve and)，72牟一725股票（stocks），549</p>
+<p>企业特有风险的分散（diversification of firm-specific risk），574——575</p>
+<p>有效市场假说（efficient markets hypothesis），</p>
+<p>577．一578</p>
+<p>基本面分析（fundamental analysis），577市场非理性（market irrationality），579</p>
+<p>随机游走与指数基金（random walks and indexfunds），57&amp;一579<span id="page-b392" class="econ-anchor" aria-hidden="true"></span>
+股票指数（Stock index)，550</p>
+<p>股票市场（Stock market），549一550联邦储备（FederaI Reserve and），754．一755价值储藏（Store value），55]，611罢工（Strike)，599</p>
+<p>结构性失业（Structural unemployment)，593最低工资法与（minimum-wage laws and），596一，598</p>
+<p>次级贷款者（Subprime borrowers），733替代（Substitution）</p>
+<p>替代偏向（，509</p>
+<p>替代效应（Substitution effect)，814Summers，Larry，700</p>
+<p>供给与需求（Supply and demand)</p>
+<p>区分供给与需求（disentangling)，692外汇供给与需求（for foreign-currency ex-change），684．一689</p>
+<p>可贷资金的供给与需求（of loanable funds），684一．689</p>
+<p>供给冲击[Supply shock(s)]，78020世纪70年代的供给冲击（of1970s），782抵消不利的供给冲击（</p>
+<p>accommodating adverse78卜一782</p>
+<p>对总供给的不利冲击（adverse shock to aggregatesupply），781</p>
+<p>与菲利普斯曲线（Phillips curve and），780一782</p>
+<p>供给冲击的作用（ro]e(f)，780一782供给学派经济学家（Supply siders（economists）），760</p>
+<p>瑞典（Sweden)</p>
+<p>购买力平价（purchasing-power parity），678地下经济（underground economy in），498一．499瑞士地下经济（Switzerland，underground economy(n)，498．一499</p>
+<p>有形物品，GDP包括（tangible</p>
+<p>goodsGDPcludes)，487</p>
+<p>关税[Tariff(s)〕，694</p>
+<p>减税(Tax cuts)</p>
+<p>乔治·w.布什时的减税（underW.George</p>
+<p>Bush)，798</p>
+<p>肯尼迪时的减税（under Kennedy），762乔治·H，W，布什时的减税（under George H，W．Bush)，760</p>
+<p>税收优惠，债券（&rsquo;l&rsquo;ax treatment，Bonds)，549税收(Taxes)</p>
+<p>税收变动（changes(n)，759一760通货膨胀（inflation），642一644</p>
+<p>税法争论（Tax laws debate），8]2一814技术知识（Technological knowledge），529，530530一531</p>
+<p>技术知识变动（changes(n)，722技术进步（technological progress）</p>
+<p>促进技术进步的人口增长（populat而grow山promoting(f)，542——544</p>
+<p>债券的期限（Term，bonds），549</p>
+<p>短期拍卖工具（Term auction facihty)，623泰国（Thailand)</p>
+<p>资本外逃（capital flight)，699</p>
+<p>地下经济（underground economy(n)，498一．499流动性偏好理论（Theory of liquidity preference），747一749</p>
+<p>政策前后一致性（Time inconsistency of policy），</p>
+<p>802．一803</p>
+<p>货币的时间价值，衡量（Time、&lsquo;alue of money，measuring)，570．一572</p>
+<p>贸易余额(Trade balance），660</p>
+<p>贸易赤字（Trade deficit），661</p>
+<p>衡量一国的收入（measurmg a nation&rsquo;s income），484</p>
+<p>美国的贸易赤字（of U.s.），668一670权衡取舍(Trade-offs)</p>
+<p>风险与收益之间的权衡取舍（between risk andreturn），575——576</p>
+<p>贸易政策(Trade policy），</p>
+<p>694694．一697关税（tariff)，694</p>
+<p>进口配额（import quota），694</p>
+<p>贸易盈余（Trade surplus)，660</p>
+<p>转移支付（Transfer payments)，490</p>
+<p>交通（Transportation），508</p>
+<p>营业额，效率工资与（Turno、，“，efficiency wagesand），602<span id="page-b393" class="econ-anchor" aria-hidden="true"></span>
+孪生赤字（Twin deficits)，694</p>
+<p>地下经济（tJnderground economy），498一．499失业（Unemployment），585一．586</p>
+<p>周期性失业（cyclical)，586，589</p>
+<p>补助（benefits)，597</p>
+<p>效率工资与（efficiency wages and），601一．603摩擦性失业（frictional)，593</p>
+<p>没有工作的时间（how long without work），592失业的确认（indentifying)，586一593寻找工作与（job search and)，593一595衡量一国的收入（measunng a nation，s income），484</p>
+<p>衡量（measuring(f)，586一巧89</p>
+<p>最低工资法与（minimum-wage laws and），</p>
+<p>596．一598</p>
+<p>自然失业率（natural rate(f)，586，588，774随着产量下降失业上升（rises as output falls)，</p>
+<p>711．一712</p>
+<p>通货膨胀与失业的短期权衡取舍（trade-off between inflation and），773一792结构性失业（structural)，593</p>
+<p>失业的工资（wages(f)，596一597</p>
+<p>为什么一些人总是失业（Why some people小ways)，592．一593</p>
+<p>失业保险（Unemployment insurance），595失业率（Unemployment rate），587</p>
+<p>衡量指标（measures），590一591</p>
+<p>自]960年以来的失业率（1960），588工会（Union），608</p>
+<p>集体谈判（collective bargaining and)，598——601工会经济学（economics(f)，599一6佣工会对经济是好还是坏（good or bad for“卜(y)，600一601</p>
+<p>卡特尔的一种类型（type of cartel)，599一600计价单位（Unit of account），611</p>
+<p>英国（United Kmgdom)</p>
+<p>发达经济（advanced econorny)，528</p>
+<p>经济增长（economic growth(f)，525</p>
+<p>地、下经济（underground econorny(n)，</p>
+<p>49一499美国（tJnited States）</p>
+<p>平均收入（average income in），523</p>
+<p>出口的属性改变（changing nature of exports），</p>
+<p>662．一663</p>
+<p>经济增长（economic growth(f)，525金融机构（financial institutions(n)，548一巧53GDP和生活质量（GDP and quality life(n)，498</p>
+<p>用于投资的GDP(GDP怖investment)，534政府债务，美国历史（government debt,history(f)，563一巧64</p>
+<p>通货膨胀率（inflation rate)，634</p>
+<p>利率（interest rates而），517</p>
+<p>货币（money in),613．一6]4，6巧</p>
+<p>自1900年以来的真实GDP增长（real GDPgrowth since]900），710</p>
+<p>真实GDP(real GDP(n)，495</p>
+<p>贸易赤字（trade deficit)，668一670</p>
+<p>地下经济（underground econorny in），49H一499美国商务部（U．S.l)epartment of Commerce），49]美国出口（U.&amp;exports），662一663</p>
+<p>效用（Utility)</p>
+<p>效用的概念（(f)，573</p>
+<p>效用函数（function），573</p>
+<p>变量（Variables）</p>
+<p>名义变量（inal)，639</p>
+<p>真实变量（real)，639</p>
+<p>Varian,H，5]1</p>
+<p>Vedder,Richard，596一597</p>
+<p>货币流通速度（velocity of money），</p>
+<p>640，640．一642</p>
+<p>委内瑞拉（venezuela)</p>
+<p>通货膨胀率（inflation rate)，634</p>
+<p>Vissing-Jorgenson,Annette,刀2一713</p>
+<p>保罗·沃尔克（Volcker，PauI），701，782一783，784，78s一786，787</p>
+<p>导致衰退的决定（decision蜘recession），803反通货膨胀（disinflation)，785一786</p>
+<p>工资一物价螺旋式上升（wage-price spiral)，737<span id="page-b394" class="econ-anchor" aria-hidden="true"></span>
+工资（Wages)</p>
+<p>一天5美元工资（$5艹day），603效率（efficiency)，601，601一603黏性工资理论（sticky-wage theory），724．一725效率工资理论（theory of efficiency)，601一603失业的工资（of unemployment），596一597瓦格纳法案（Wagner Act)，600</p>
+<p>财富（wealth)</p>
+<p>财富任意再分配（arbitrary redistributions of)</p>
+<p>651．一652</p>
+<p>财富效应(effect)，7巧，746</p>
+<p>Weil，David N，，846</p>
+<p>Wessel，David，734．一735</p>
+<p>Whitehouse，Mark，500</p>
+<p>为什么是黄金（Why gold），612一613WoIfers，Justin，500一巧01</p>
+<p>女性（Women)</p>
+<p>自1950年以来的女性劳动力参工率（laborforce participation rates since1950），590美国经济中的女性劳动力(labor force participa-tion in U．&amp;economy(f)，589．一590《欧兹国历险记》（Baum玎，／“伍，</p>
+<p>77，e（Baum）]，652——653</p>
+<p>工人（Worker)</p>
+<p>丧失信心的工人（discouraged)，591工人努力程度@ffort），603</p>
+<p>工人健康（health)，601一602</p>
+<p>人均人力资本（human capital per)，530自然资源（natural resources)，530人均物质资本（physical capital per)，530工人素质（quality)，602</p>
+<p>工人流动率（turnover)，602</p>
+<p>第二次世界大战，总需求曲线的移动（w詞d warII，shift in aggregate demand)，732——733</p>
+<p>零约束问题（Zero bound problem)，807零通货膨胀（Zero inflation），804一808利率降至零（zero lower bound），753津巴布韦（Zimbabwe)</p>
+<p>经济增长率（econornic growth rate(f)，524超速通货膨胀（hyperinflation in），644通货膨胀率（inflation rate），634</p>
+<p>地下经济（underground econorny(n)，498．一499</p>
+<span id="page-b395" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="附录">附录<a class="td-heading-self-link" href="#%e9%99%84%e5%bd%95" aria-label="链接到此标题"></a>
+</h2>
+<p>教学持服务</p>
+<p>圣智学习出拔集团(Cengage Learmng丿作为为终身教盲提供全方位信息服务的全珠知名教育出集团，为秉承其在全珠对教材户品的一贯教学支持服务，将为采用其教材图书的每老师提供教学辅助赉科。亻Learning煮代表处注的老师却可直接下戏所有在线提供的、全珠最为丰富的教学辅助资科，包括教师用书，PPT、刂题等</p>
+<p>鉴于部分源仪适用于老师教学使用，烦锖取的老师配合填写如下惰况说朋表。</p>
+<p>教学辅助资科索取钲朋学年(学期丿开设的名糸/院</p>
+<p>兹锟朋</p>
+<p>课程，采用如下教材作为囗生要教材一0．参考教材．</p>
+<p>书名、</p>
+<p>囗英文影印版囗中史翻作者、</p>
+<p>冂本科3/4年纵囗研丸生C]MBA CIEMBA囗在职培训学生型：囗本科1/2年圾</p>
+<p>亻壬课教师名</p>
+<p>职称/职务：</p>
+<p>电话、</p>
+<p>E-mail:</p>
+<p>通信地址：</p>
+<p>对本教材的建议：</p>
+<p>糹/院生任、</p>
+<p>年</p>
+<p>目关教源事联圣智学习出团代处。</p>
+<p>0京出版社</p>
+<p>C E N GAG El-earning</p>
+<p>经济与管理图书事业部</p>
+<p>Cengage Learning Beijing Office北煮市每淀区成府瘩205号100871</p>
+<p>圣智学习出团代表处联系人：徐冰张燕</p>
+<p>煮市区科学院南瘩2号科讥中心C南1201童电话：</p>
+<p>0102767312/62767348</p>
+<p>Tel:（8610）82862095/96/97Fax:（8610）82862089传真：</p>
+<p>010.62556201</p>
+<p>E-mail:asia.infochina@cengage.com电子邮件．</p>
+<p>·em@pup.cn em_pup@126.com</p>
+<p>Q Q：552063295</p>
+<p>WWW cengageasla.com新浪微博：@北京大学出版社经管图书</p>
+<details class="recall">
+  <summary>页边注 · PDF 395</summary>
+  <div><p>(签孛丿(糸/院办公宝章丿月</p>
+</div>
+</details>
+
+<span id="page-b396" class="econ-anchor" aria-hidden="true"></span>
+
+<h2 id="封底">封底<a class="td-heading-self-link" href="#%e5%b0%81%e5%ba%95" aria-label="链接到此标题"></a>
+</h2>
+<p>第7版全、</p>
+<p>曼昆度为中文版作序&rsquo;</p>
+<p>本书是世界Y最流行的经济学入门教材！其英文原版已被哈佛大学、耶鲁大学、斯坦福大学等美国600余所大学选用。迄今为止，已被翻译成20余种言，在全世界被广泛采用。本书的中译本自19年出版以来，也一直是国内选用最多、最受欢迎的经济学教材之一。在继续保持条理清晰、另于理解的写作风格基础上，第7版对全书36章内容作了精心修订，更新了大部分“新闻摘录”“参考资料”和“案例研究”等专栏内容，扩展了章后习题，并丰富了教辅资源。</p>
+<p>我尽力地把自己放在经济学初字者的位置上。我的目标就是强调学生应该而且也会发现字习经济学的兴趣所在。</p>
+<p>——曼昆</p>
+<p>这本书的最大特点是它的“字生导向&quot;·如作者自己指出的，他要写的是一本学生喜欢的经济学教科书。与其他同类教科书相比，本书强得逛多的是经济学原理的应用和政策分析，而不是正式的经济学模型。</p>
+<p>——张维迎</p>
+<p>曼昆的东西让你觉得，学经济学原来也是一种享受。</p>
+<p>梁小民</p>
+<p>上架建议：经济</p>
+<p>9787501256886&gt;</p>
+<details class="recall">
+  <summary>页边注 · PDF 396</summary>
+  <div><p>孬CE NGAGE，CENGAGELearning•</p>
+</div>
+</details>
+
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/economics/more-a/"
+    aria-label="上一页 - 微观分册 · 目录、篇页与附录" title="微观分册 · 目录、篇页与附录" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">微观分册 · 目录、篇页与附录</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/projects/"
+    aria-label="下一页 - 项目设计与复盘" title="项目设计与复盘" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">项目设计与复盘</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#封面">封面</a></li>
+    <li><a href="#书名">书名</a></li>
+    <li><a href="#版权">版权</a></li>
+    <li><a href="#前言">前言</a></li>
+    <li><a href="#目录">目录</a></li>
+    <li><a href="#第8篇-宏观经济学的数据">第8篇 宏观经济学的数据</a></li>
+    <li><a href="#第9篇-长期中的真实经济">第9篇 长期中的真实经济</a></li>
+    <li><a href="#第10篇-长期中的货币与物价">第10篇 长期中的货币与物价</a></li>
+    <li><a href="#第11篇-开放经济的宏观经济学">第11篇 开放经济的宏观经济学</a></li>
+    <li><a href="#第12篇-短期经济波动">第12篇 短期经济波动</a></li>
+    <li><a href="#第13篇-最后的思考">第13篇 最后的思考</a></li>
+    <li><a href="#术语表">术语表</a></li>
+    <li><a href="#索引">索引</a></li>
+    <li><a href="#附录">附录</a></li>
+    <li><a href="#封底">封底</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/economics/more-b/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/economics/more-b/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/economics/more-b/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/economics/more-b/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.ef315e78ef1928d435956b9851fbe0ae.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.13d9b4abe305da07c9fbaeca08a24691.json" data-td-body-bytes="3499876"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="economics" tabindex="-1" data-td-search-scope>
+          <span>经济学原理</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+  </body>
+</html>
