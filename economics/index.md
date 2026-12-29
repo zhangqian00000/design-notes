@@ -2,7 +2,7 @@
 曼昆 著　·　梁小民、梁砾 译　·　第 7 版　·　扫描本识别整理，个别数字和公式可能有误
 {.case-original}
 
-[微观经济学](#micro)　[宏观经济学](#macro)　[原书目录与索引](#supplement)
+[微观经济学](#micro)　[宏观经济学](#macro)
 
 ## 微观经济学 {#micro}
 
@@ -84,11 +84,6 @@
 
 - [第 36 章 · 宏观经济政策的六个争论问题](/design-notes/economics/ch36/)　[复习](/design-notes/economics/ch36/#review)
 
-## 原书目录与索引 {#supplement}
-
-- [微观分册 · 目录、篇页与附录](/design-notes/economics/more-a/)
-- [宏观分册 · 目录、篇页与附录](/design-notes/economics/more-b/)
-
 ---
 
 本节页面：
@@ -129,5 +124,3 @@
 - [第 34 章 · 货币政策和财政政策对总需求的影响](/design-notes/economics/ch34/)
 - [第 35 章 · 通货膨胀与失业之间的短期权衡取舍](/design-notes/economics/ch35/)
 - [第 36 章 · 宏观经济政策的六个争论问题](/design-notes/economics/ch36/)
-- [微观分册 · 目录、篇页与附录](/design-notes/economics/more-a/)
-- [宏观分册 · 目录、篇页与附录](/design-notes/economics/more-b/)
