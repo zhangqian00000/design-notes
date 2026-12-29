@@ -15,6 +15,15 @@
       <atom:link href="https://zhangqian00000.github.io/design-notes/cases/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
+        <title>第 2 章 · 粗略估算</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch2/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch2/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/back-of-the-envelope-estimation&#34;&gt;ByteByteGo · Back-of-the-envelope Estimation&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p id=&#34;estimation&#34;&gt;在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#ref-1&#34;&gt;[1]&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;要做好这样的估算，得先掌握一些关于可扩展性的基础知识。尤其要熟悉三样东西，分别是 &lt;strong&gt;2 的幂&lt;/strong&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch2/#ref-2&#34;&gt;[2]&lt;/a&gt;、&lt;strong&gt;常见操作的延迟&lt;/strong&gt; 和 &lt;strong&gt;可用性指标&lt;/strong&gt;。&lt;/p&gt;</description>
+      </item>
+    <item>
         <title>第 1 章 · 从零扩展到数百万用户</title>
         <link>https://zhangqian00000.github.io/design-notes/cases/ch1/</link>
         

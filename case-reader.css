@@ -30,3 +30,34 @@
 .case-canvas .td-image-zoom__image{max-width:100%;max-height:calc(85dvh - 5rem);width:auto;height:auto}
 .case-canvas.is-zoomed .td-image-zoom__image{max-width:none;max-height:none;width:var(--case-size);height:auto}
 
+
+/* Keep the figures in the estimation tables readable on narrow screens. */
+.td-content .case-table :is(td,th) {
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.td-content .case-table .td-tbl-label{margin-inline-end:.36em;white-space:nowrap}
+.td-content #tbl-2-1 :is(th,td:not(:nth-child(3))),
+.td-content #tbl-2-2 td:last-child,
+.td-content #tbl-2-3 td:first-child{white-space:nowrap}
+.td-content #tbl-2-3 td{word-break:keep-all}
+.td-content #tbl-2-2 td:first-child{min-width:9em;text-wrap:pretty}
+.td-content .case-table .td-table-scroll{container-type:inline-size;max-height:none;max-block-size:none}
+.td-content .case-table td strong{font-weight:500;color:inherit}
+@container (max-width: 575px){
+  .td-content .case-table table :is(th,td){
+    padding:.58rem .42rem;
+    font-size:.875rem;
+    line-height:1.55;
+    vertical-align:middle;
+  }
+  .td-content #tbl-2-3 table :is(th,td){padding-inline:.36rem;text-wrap:nowrap}
+  .td-content #tbl-2-1 td:nth-child(3){white-space:nowrap}
+}
+@container (max-width: 425px){
+  .td-content .case-table td strong{display:block}
+}
+@media(max-width:680px){
+  .td-content .case-table figcaption{font-size:.91rem;line-height:1.55}
+}
