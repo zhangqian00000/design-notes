@@ -1,6 +1,5 @@
 # 第 1 章 · 经济学十大原理
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 23–41 页　·　<a href="/design-notes/econ-text/ch01.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 23–41 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -455,9 +454,13 @@ Robert D.McTeer，Jr.
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch01/a038-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 1-1　经济学十大原理">
-    <img src="/design-notes/economics/ch01/a038-0.svg?v=5" width="840" height="777" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 1-1　经济学十大原理">
+
+
+<figure id="fig-a038-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch01/a038-0.svg?v=aa355035dd" target="_blank" rel="noopener" title="放大查看表 1-1　经济学十大原理">
+    
+    <img src="/design-notes/economics/ch01/a038-0.svg?v=aa355035dd" width="840" height="777" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 1-1　经济学十大原理">
+    
   </a>
   <figcaption>表 1-1　经济学十大原理</figcaption>
 </figure>

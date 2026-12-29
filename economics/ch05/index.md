@@ -1,6 +1,5 @@
 # 第 5 章 · 弹性及其应用
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 117–138 页　·　<a href="/design-notes/econ-text/ch05.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 117–138 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -137,9 +136,13 @@ B点：价格=6美元，数量=80
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a121-0.svg?v=5" target="_blank" rel="noopener" title="放大查看需求曲线的类型　·　PDF 121">
-    <img src="/design-notes/economics/ch05/a121-0.svg?v=5" width="1352" height="1798" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求曲线的类型　·　PDF 121">
+
+
+<figure id="fig-a121-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a121-0.svg?v=bedb67069c" target="_blank" rel="noopener" title="放大查看需求曲线的类型　·　PDF 121">
+    
+    <img src="/design-notes/economics/ch05/a121-0.svg?v=bedb67069c" width="1352" height="1798" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求曲线的类型　·　PDF 121">
+    
   </a>
   <figcaption>需求曲线的类型　·　PDF 121</figcaption>
 </figure>
@@ -164,11 +167,15 @@ B点：价格=6美元，数量=80
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a122-0.svg?v=5" target="_blank" rel="noopener" title="放大查看不同商品的需求价格弹性　·　PDF 122">
-    <img src="/design-notes/economics/ch05/a122-0.svg?v=5" width="643" height="470" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同商品的需求价格弹性　·　PDF 122">
+
+
+<figure id="fig-a122-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a122-0.svg?v=cbb6702f71" target="_blank" rel="noopener" title="放大查看不同物品的需求价格弹性　·　PDF 122">
+    
+    <img src="/design-notes/economics/ch05/a122-0.svg?v=cbb6702f71" width="486" height="480" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同物品的需求价格弹性　·　PDF 122">
+    
   </a>
-  <figcaption>不同商品的需求价格弹性　·　PDF 122</figcaption>
+  <figcaption>不同物品的需求价格弹性　·　PDF 122</figcaption>
 </figure>
 
 
@@ -200,9 +207,13 @@ B点：价格=6美元，数量=80
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a123-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总收益与需求价格弹性　·　PDF 123">
-    <img src="/design-notes/economics/ch05/a123-0.svg?v=5" width="1358" height="2510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总收益与需求价格弹性　·　PDF 123">
+
+
+<figure id="fig-a123-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a123-0.svg?v=ab32b927a1" target="_blank" rel="noopener" title="放大查看总收益与需求价格弹性　·　PDF 123">
+    
+    <img src="/design-notes/economics/ch05/a123-0.svg?v=ab32b927a1" width="1358" height="2510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总收益与需求价格弹性　·　PDF 123">
+    
   </a>
   <figcaption>总收益与需求价格弹性　·　PDF 123</figcaption>
 </figure>
@@ -233,9 +244,13 @@ B点：价格=6美元，数量=80
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a124-0.svg?v=5" target="_blank" rel="noopener" title="放大查看线性需求曲线上的弹性　·　PDF 124">
-    <img src="/design-notes/economics/ch05/a124-0.svg?v=5" width="1372" height="1761" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="线性需求曲线上的弹性　·　PDF 124">
+
+
+<figure id="fig-a124-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a124-0.svg?v=2d5b42a66b" target="_blank" rel="noopener" title="放大查看线性需求曲线上的弹性　·　PDF 124">
+    
+    <img src="/design-notes/economics/ch05/a124-0.svg?v=2d5b42a66b" width="1372" height="1761" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="线性需求曲线上的弹性　·　PDF 124">
+    
   </a>
   <figcaption>线性需求曲线上的弹性　·　PDF 124</figcaption>
 </figure>
@@ -368,9 +383,13 @@ B点：价格=6美元，数量=80
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a128-0.svg?v=5" target="_blank" rel="noopener" title="放大查看供给曲线的类型　·　PDF 128">
-    <img src="/design-notes/economics/ch05/a128-0.svg?v=5" width="1358" height="1852" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给曲线的类型　·　PDF 128">
+
+
+<figure id="fig-a128-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a128-0.svg?v=87b5c04d9f" target="_blank" rel="noopener" title="放大查看供给曲线的类型　·　PDF 128">
+    
+    <img src="/design-notes/economics/ch05/a128-0.svg?v=87b5c04d9f" width="1358" height="1852" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给曲线的类型　·　PDF 128">
+    
   </a>
   <figcaption>供给曲线的类型　·　PDF 128</figcaption>
 </figure>
@@ -389,9 +408,13 @@ B点：价格=6美元，数量=80
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a129-0.svg?v=5" target="_blank" rel="noopener" title="放大查看供给价格弹性的变化　·　PDF 129">
-    <img src="/design-notes/economics/ch05/a129-0.svg?v=5" width="1363" height="1203" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给价格弹性的变化　·　PDF 129">
+
+
+<figure id="fig-a129-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a129-0.svg?v=df2d8835ab" target="_blank" rel="noopener" title="放大查看供给价格弹性的变化　·　PDF 129">
+    
+    <img src="/design-notes/economics/ch05/a129-0.svg?v=df2d8835ab" width="1363" height="1203" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给价格弹性的变化　·　PDF 129">
+    
   </a>
   <figcaption>供给价格弹性的变化　·　PDF 129</figcaption>
 </figure>
@@ -431,9 +454,13 @@ B点：价格=6美元，数量=80
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a130-0.svg?v=5" target="_blank" rel="noopener" title="放大查看农业技术进步与农民收入　·　PDF 130">
-    <img src="/design-notes/economics/ch05/a130-0.svg?v=5" width="1333" height="1052" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="农业技术进步与农民收入　·　PDF 130">
+
+
+<figure id="fig-a130-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a130-0.svg?v=50dc293257" target="_blank" rel="noopener" title="放大查看农业技术进步与农民收入　·　PDF 130">
+    
+    <img src="/design-notes/economics/ch05/a130-0.svg?v=50dc293257" width="1333" height="1052" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="农业技术进步与农民收入　·　PDF 130">
+    
   </a>
   <figcaption>农业技术进步与农民收入　·　PDF 130</figcaption>
 </figure>
@@ -504,9 +531,13 @@ B点：价格=6美元，数量=80
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a133-0.svg?v=5" target="_blank" rel="noopener" title="放大查看石油市场的短期与长期变化　·　PDF 133">
-    <img src="/design-notes/economics/ch05/a133-0.svg?v=5" width="1352" height="836" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="石油市场的短期与长期变化　·　PDF 133">
+
+
+<figure id="fig-a133-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a133-0.svg?v=ccc6003fe7" target="_blank" rel="noopener" title="放大查看石油市场的短期与长期变化　·　PDF 133">
+    
+    <img src="/design-notes/economics/ch05/a133-0.svg?v=ccc6003fe7" width="1352" height="836" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="石油市场的短期与长期变化　·　PDF 133">
+    
   </a>
   <figcaption>石油市场的短期与长期变化　·　PDF 133</figcaption>
 </figure>
@@ -537,9 +568,13 @@ B点：价格=6美元，数量=80
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch05/a134-0.svg?v=5" target="_blank" rel="noopener" title="放大查看禁毒与毒品教育　·　PDF 134">
-    <img src="/design-notes/economics/ch05/a134-0.svg?v=5" width="1356" height="876" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="禁毒与毒品教育　·　PDF 134">
+
+
+<figure id="fig-a134-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch05/a134-0.svg?v=16a6ab9929" target="_blank" rel="noopener" title="放大查看禁毒与毒品教育　·　PDF 134">
+    
+    <img src="/design-notes/economics/ch05/a134-0.svg?v=16a6ab9929" width="1356" height="876" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="禁毒与毒品教育　·　PDF 134">
+    
   </a>
   <figcaption>禁毒与毒品教育　·　PDF 134</figcaption>
 </figure>

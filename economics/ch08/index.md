@@ -1,6 +1,5 @@
 # 第 8 章 · 应用：赋税的代价
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 187–204 页　·　<a href="/design-notes/econ-text/ch08.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 187–204 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -27,11 +26,15 @@
 图8.1显示了以上这些影响。为了简化我们的讨论，尽管供给曲线和需求曲线中必然有一条曲线移动，但图上并没有表示出任何一条曲线的移动。哪一条曲线移动取决于是向卖者征税（供给曲线移动），还是向买者征税（需求曲线移动）。在本章中，我们可以通过不纠缠于说明移动而使讨论一般化并简化图形。就我们的目的而言，关键的结论是，税收在买者支付的价格和卖者得到的价格之间打人了一个楔子。由于这种税收楔子，销售量低于没有税收时应该达到的水平。换句话说，对一种物品征税使这种物品的市场规模缩小。对于这些来自第6章的结论，读者应该
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch08/a188-0.svg?v=5" target="_blank" rel="noopener" title="放大查看税收对市场的影响　·　PDF 188">
-    <img src="/design-notes/economics/ch08/a188-0.svg?v=5" width="1361" height="1324" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="税收对市场的影响　·　PDF 188">
+
+
+<figure id="fig-a188-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch08/a188-0.svg?v=d767b04355" target="_blank" rel="noopener" title="放大查看图 8-1　税收效应　·　PDF 188">
+    
+    <img src="/design-notes/economics/ch08/a188-0.svg?v=d767b04355" width="872" height="606" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 8-1　税收效应　·　PDF 188">
+    
   </a>
-  <figcaption>税收对市场的影响　·　PDF 188</figcaption>
+  <figcaption>图 8-1　税收效应　·　PDF 188</figcaption>
 </figure>
 
 
@@ -57,11 +60,15 @@
 图8.2描述了用供给曲线和需求曲线之间矩形的面积表示的政府税收收入。这个矩形的高是税收规模T，而矩形的宽是销售的物品数量0。由于矩形的面积是高乘以宽，所以，这个矩形的面积是T×0，它等于税收
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch08/a189-0.svg?v=5" target="_blank" rel="noopener" title="放大查看税收收入　·　PDF 189">
-    <img src="/design-notes/economics/ch08/a189-0.svg?v=5" width="1446" height="1111" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="税收收入　·　PDF 189">
+
+
+<figure id="fig-a189-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch08/a189-0.svg?v=5efcaf6a7c" target="_blank" rel="noopener" title="放大查看图 8-2　税收收入　·　PDF 189">
+    
+    <img src="/design-notes/economics/ch08/a189-0.svg?v=5efcaf6a7c" width="872" height="606" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 8-2　税收收入　·　PDF 189">
+    
   </a>
-  <figcaption>税收收入　·　PDF 189</figcaption>
+  <figcaption>图 8-2　税收收入　·　PDF 189</figcaption>
 </figure>
 
 
@@ -82,11 +89,15 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch08/a190-0.svg?v=5" target="_blank" rel="noopener" title="放大查看征税前后的福利比较　·　PDF 190">
-    <img src="/design-notes/economics/ch08/a190-0.svg?v=5" width="1351" height="1452" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="征税前后的福利比较　·　PDF 190">
+
+
+<figure id="fig-a190-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch08/a190-0.svg?v=9403c7cfa2" target="_blank" rel="noopener" title="放大查看图 8-3　税收如何影响福利　·　PDF 190">
+    
+    <img src="/design-notes/economics/ch08/a190-0.svg?v=9403c7cfa2" width="872" height="935" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 8-3　税收如何影响福利　·　PDF 190">
+    
   </a>
-  <figcaption>征税前后的福利比较　·　PDF 190</figcaption>
+  <figcaption>图 8-3　税收如何影响福利　·　PDF 190</figcaption>
 </figure>
 
 
@@ -138,11 +149,15 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch08/a192-0.svg?v=5" target="_blank" rel="noopener" title="放大查看税收与未实现的交易　·　PDF 192">
-    <img src="/design-notes/economics/ch08/a192-0.svg?v=5" width="1354" height="1054" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="税收与未实现的交易　·　PDF 192">
+
+
+<figure id="fig-a192-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch08/a192-0.svg?v=72fc49db4a" target="_blank" rel="noopener" title="放大查看图 8-4　无谓损失的来源　·　PDF 192">
+    
+    <img src="/design-notes/economics/ch08/a192-0.svg?v=72fc49db4a" width="872" height="606" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 8-4　无谓损失的来源　·　PDF 192">
+    
   </a>
-  <figcaption>税收与未实现的交易　·　PDF 192</figcaption>
+  <figcaption>图 8-4　无谓损失的来源　·　PDF 192</figcaption>
 </figure>
 
 
@@ -171,11 +186,15 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch08/a193-0.svg?v=5" target="_blank" rel="noopener" title="放大查看供给和需求的弹性与无谓损失　·　PDF 193">
-    <img src="/design-notes/economics/ch08/a193-0.svg?v=5" width="1356" height="1422" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给和需求的弹性与无谓损失　·　PDF 193">
+
+
+<figure id="fig-a193-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch08/a193-0.svg?v=1dc3b8d3d0" target="_blank" rel="noopener" title="放大查看图 8-5　税收扭曲与弹性　·　PDF 193">
+    
+    <img src="/design-notes/economics/ch08/a193-0.svg?v=1dc3b8d3d0" width="940" height="840" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 8-5　税收扭曲与弹性　·　PDF 193">
+    
   </a>
-  <figcaption>供给和需求的弹性与无谓损失　·　PDF 193</figcaption>
+  <figcaption>图 8-5　税收扭曲与弹性　·　PDF 193</figcaption>
 </figure>
 
 
@@ -232,11 +251,15 @@
 图8.6表示在市场供给曲线和需求曲线保持不变的情况下，小额税、中额税和大额税的影响。无谓损失——当税收使市场规模缩小到最优水
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch08/a195-0.svg?v=5" target="_blank" rel="noopener" title="放大查看税收规模、无谓损失与税收收入　·　PDF 195">
-    <img src="/design-notes/economics/ch08/a195-0.svg?v=5" width="1446" height="1869" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="税收规模、无谓损失与税收收入　·　PDF 195">
+
+
+<figure id="fig-a195-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch08/a195-0.svg?v=064fe56f57" target="_blank" rel="noopener" title="放大查看图 8-6　无谓损失和税收收入如何随税收规模而变动　·　PDF 195">
+    
+    <img src="/design-notes/economics/ch08/a195-0.svg?v=064fe56f57" width="940" height="1140" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 8-6　无谓损失和税收收入如何随税收规模而变动　·　PDF 195">
+    
   </a>
-  <figcaption>税收规模、无谓损失与税收收入　·　PDF 195</figcaption>
+  <figcaption>图 8-6　无谓损失和税收收入如何随税收规模而变动　·　PDF 195</figcaption>
 </figure>
 
 

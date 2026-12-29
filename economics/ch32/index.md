@@ -1,6 +1,5 @@
 # 第 32 章 · 开放经济的宏观经济理论
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 232–252 页　·　<a href="/design-notes/econ-text/ch32.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 232–252 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -62,9 +61,13 @@ NCO
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch32/b234-0.svg?v=5" target="_blank" rel="noopener" title="放大查看可贷资金市场　·　PDF 234">
-    <img src="/design-notes/economics/ch32/b234-0.svg?v=5" width="1438" height="971" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="可贷资金市场　·　PDF 234">
+
+
+<figure id="fig-b234-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch32/b234-0.svg?v=af5ef3b4de" target="_blank" rel="noopener" title="放大查看可贷资金市场　·　PDF 234">
+    
+    <img src="/design-notes/economics/ch32/b234-0.svg?v=af5ef3b4de" width="1438" height="971" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="可贷资金市场　·　PDF 234">
+    
   </a>
   <figcaption>可贷资金市场　·　PDF 234</figcaption>
 </figure>
@@ -110,11 +113,15 @@ NCO
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch32/b236-0.svg?v=5" target="_blank" rel="noopener" title="放大查看外汇市场　·　PDF 236">
-    <img src="/design-notes/economics/ch32/b236-0.svg?v=5" width="1442" height="1061" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="外汇市场　·　PDF 236">
+
+
+<figure id="fig-b236-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch32/b236-0.svg?v=4a2297196f" target="_blank" rel="noopener" title="放大查看图 32-2　外汇市场　·　PDF 236">
+    
+    <img src="/design-notes/economics/ch32/b236-0.svg?v=4a2297196f" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 32-2　外汇市场　·　PDF 236">
+    
   </a>
-  <figcaption>外汇市场　·　PDF 236</figcaption>
+  <figcaption>图 32-2　外汇市场　·　PDF 236</figcaption>
 </figure>
 
 
@@ -175,9 +182,13 @@ NC0=NX
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch32/b238-0.svg?v=5" target="_blank" rel="noopener" title="放大查看资本净流出与实际利率　·　PDF 238">
-    <img src="/design-notes/economics/ch32/b238-0.svg?v=5" width="1442" height="1038" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="资本净流出与实际利率　·　PDF 238">
+
+
+<figure id="fig-b238-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch32/b238-0.svg?v=8facd21cc7" target="_blank" rel="noopener" title="放大查看资本净流出与实际利率　·　PDF 238">
+    
+    <img src="/design-notes/economics/ch32/b238-0.svg?v=8facd21cc7" width="1442" height="1038" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="资本净流出与实际利率　·　PDF 238">
+    
   </a>
   <figcaption>资本净流出与实际利率　·　PDF 238</figcaption>
 </figure>
@@ -198,9 +209,13 @@ NC0=NX
 图32一4（c）幅表示外汇市场（取自图32.2）。由于必须用外国通货购买外国资产，所以从（b）幅中得出的资本净流出量决定了用于兑换外国通货的美元的供给。真实汇率并不影响资本净流出，因此，供给曲线是垂直的。对美元的需求来自净出口。因为真实汇率下降增加了净出口，所以外汇需求曲线向右下方倾斜。均衡的真实汇率（0）使外汇市场上美元
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch32/b239-0.svg?v=5" target="_blank" rel="noopener" title="放大查看开放经济中的实际均衡　·　PDF 239">
-    <img src="/design-notes/economics/ch32/b239-0.svg?v=5" width="1453" height="1452" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="开放经济中的实际均衡　·　PDF 239">
+
+
+<figure id="fig-b239-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch32/b239-0.svg?v=26836673d1" target="_blank" rel="noopener" title="放大查看开放经济中的实际均衡　·　PDF 239">
+    
+    <img src="/design-notes/economics/ch32/b239-0.svg?v=26836673d1" width="1453" height="1452" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="开放经济中的实际均衡　·　PDF 239">
+    
   </a>
   <figcaption>开放经济中的实际均衡　·　PDF 239</figcaption>
 </figure>
@@ -251,9 +266,13 @@ NC0=NX
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch32/b241-0.svg?v=5" target="_blank" rel="noopener" title="放大查看政府预算赤字的影响　·　PDF 241">
-    <img src="/design-notes/economics/ch32/b241-0.svg?v=5" width="1469" height="1261" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="政府预算赤字的影响　·　PDF 241">
+
+
+<figure id="fig-b241-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch32/b241-0.svg?v=b25494c0e1" target="_blank" rel="noopener" title="放大查看政府预算赤字的影响　·　PDF 241">
+    
+    <img src="/design-notes/economics/ch32/b241-0.svg?v=b25494c0e1" width="1469" height="1261" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="政府预算赤字的影响　·　PDF 241">
+    
   </a>
   <figcaption>政府预算赤字的影响　·　PDF 241</figcaption>
 </figure>
@@ -306,9 +325,13 @@ NC0=NX
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch32/b243-0.svg?v=5" target="_blank" rel="noopener" title="放大查看进口配额的影响　·　PDF 243">
-    <img src="/design-notes/economics/ch32/b243-0.svg?v=5" width="1456" height="1344" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="进口配额的影响　·　PDF 243">
+
+
+<figure id="fig-b243-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch32/b243-0.svg?v=275345fc78" target="_blank" rel="noopener" title="放大查看进口配额的影响　·　PDF 243">
+    
+    <img src="/design-notes/economics/ch32/b243-0.svg?v=275345fc78" width="1456" height="1344" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="进口配额的影响　·　PDF 243">
+    
   </a>
   <figcaption>进口配额的影响　·　PDF 243</figcaption>
 </figure>
@@ -370,9 +393,13 @@ NX=℃0=S一/
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch32/b245-0.svg?v=5" target="_blank" rel="noopener" title="放大查看资本外逃的影响　·　PDF 245">
-    <img src="/design-notes/economics/ch32/b245-0.svg?v=5" width="1437" height="1286" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="资本外逃的影响　·　PDF 245">
+
+
+<figure id="fig-b245-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch32/b245-0.svg?v=35507bce91" target="_blank" rel="noopener" title="放大查看资本外逃的影响　·　PDF 245">
+    
+    <img src="/design-notes/economics/ch32/b245-0.svg?v=35507bce91" width="1437" height="1286" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="资本外逃的影响　·　PDF 245">
+    
   </a>
   <figcaption>资本外逃的影响　·　PDF 245</figcaption>
 </figure>

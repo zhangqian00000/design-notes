@@ -1,6 +1,5 @@
 # 第 9 章 · 应用：国际贸易
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 205–228 页　·　<a href="/design-notes/econ-text/ch09.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 205–228 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -38,9 +37,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch09/a206-0.svg?v=5" target="_blank" rel="noopener" title="放大查看没有国际贸易时的均衡　·　PDF 206">
-    <img src="/design-notes/economics/ch09/a206-0.svg?v=5" width="1355" height="1244" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="没有国际贸易时的均衡　·　PDF 206">
+
+
+<figure id="fig-a206-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch09/a206-0.svg?v=9028fbc1a4" target="_blank" rel="noopener" title="放大查看没有国际贸易时的均衡　·　PDF 206">
+    
+    <img src="/design-notes/economics/ch09/a206-0.svg?v=9028fbc1a4" width="1355" height="1244" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="没有国际贸易时的均衡　·　PDF 206">
+    
   </a>
   <figcaption>没有国际贸易时的均衡　·　PDF 206</figcaption>
 </figure>
@@ -104,9 +107,13 @@ lsoland国的行为对世界市场的影响微不足道。具体来说就是，l
 图9.2表示当贸易前国内均衡价格低于世界价格时lsoland国的纺织品市场。一旦允许自由贸易，国内价格上升到等于世界价格。没有一个纺
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch09/a208-0.svg?v=5" target="_blank" rel="noopener" title="放大查看出口国的贸易收益与损失　·　PDF 208">
-    <img src="/design-notes/economics/ch09/a208-0.svg?v=5" width="1356" height="1537" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="出口国的贸易收益与损失　·　PDF 208">
+
+
+<figure id="fig-a208-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch09/a208-0.svg?v=b736e713e1" target="_blank" rel="noopener" title="放大查看出口国的贸易收益与损失　·　PDF 208">
+    
+    <img src="/design-notes/economics/ch09/a208-0.svg?v=b736e713e1" width="1356" height="1537" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="出口国的贸易收益与损失　·　PDF 208">
+    
   </a>
   <figcaption>出口国的贸易收益与损失　·　PDF 208</figcaption>
 </figure>
@@ -162,9 +169,13 @@ lsoland国的行为对世界市场的影响微不足道。具体来说就是，l
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch09/a210-0.svg?v=5" target="_blank" rel="noopener" title="放大查看进口国的贸易收益与损失　·　PDF 210">
-    <img src="/design-notes/economics/ch09/a210-0.svg?v=5" width="1366" height="1819" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="进口国的贸易收益与损失　·　PDF 210">
+
+
+<figure id="fig-a210-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch09/a210-0.svg?v=c869cd645f" target="_blank" rel="noopener" title="放大查看进口国的贸易收益与损失　·　PDF 210">
+    
+    <img src="/design-notes/economics/ch09/a210-0.svg?v=c869cd645f" width="1366" height="1819" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="进口国的贸易收益与损失　·　PDF 210">
+    
   </a>
   <figcaption>进口国的贸易收益与损失　·　PDF 210</figcaption>
 </figure>
@@ -218,9 +229,13 @@ lsoland国的经济学家接下来考虑关税（tariff）——对进口物品�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch09/a212-0.svg?v=5" target="_blank" rel="noopener" title="放大查看关税的影响　·　PDF 212">
-    <img src="/design-notes/economics/ch09/a212-0.svg?v=5" width="1360" height="1755" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="关税的影响　·　PDF 212">
+
+
+<figure id="fig-a212-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch09/a212-0.svg?v=3f80c95699" target="_blank" rel="noopener" title="放大查看关税的影响　·　PDF 212">
+    
+    <img src="/design-notes/economics/ch09/a212-0.svg?v=3f80c95699" width="1360" height="1755" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="关税的影响　·　PDF 212">
+    
   </a>
   <figcaption>关税的影响　·　PDF 212</figcaption>
 </figure>

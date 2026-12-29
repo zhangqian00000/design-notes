@@ -1,6 +1,5 @@
 # 第 23 章 · 一国收入的衡量
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 19–44 页　·　<a href="/design-notes/econ-text/ch23.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 19–44 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -54,9 +53,13 @@ GDP衡量货币的流量。我们可以用两种方法中的一种来计算这�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch23/b021-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 23-1　循环流量图">
-    <img src="/design-notes/economics/ch23/b021-0.svg?v=5" width="980" height="686" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 23-1　循环流量图">
+
+
+<figure id="fig-b021-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b021-0.svg?v=e3f9ad714c" target="_blank" rel="noopener" title="放大查看图 23-1　循环流量图">
+    
+    <img src="/design-notes/economics/ch23/b021-0.svg?v=e3f9ad714c" width="980" height="686" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 23-1　循环流量图">
+    
   </a>
   <figcaption>图 23-1　循环流量图</figcaption>
 </figure>
@@ -261,9 +264,13 @@ Y = C + I + G + NX
 表23一1说明了2012年美国GDP的构成。这一年美国的GDP超过了巧万亿美元。把这个数字除以2012年美国的人口3，14亿，得出每个人的C,D以有时称为人均GDP)。2012年平均每个美国人的收入和支出是49923美元。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch23/b027-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 23-1　GDP 及其组成部分">
-    <img src="/design-notes/economics/ch23/b027-0.svg?v=5" width="838" height="398" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 23-1　GDP 及其组成部分">
+
+
+<figure id="fig-b027-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b027-0.svg?v=017b98cb11" target="_blank" rel="noopener" title="放大查看表 23-1　GDP 及其组成部分">
+    
+    <img src="/design-notes/economics/ch23/b027-0.svg?v=017b98cb11" width="838" height="398" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 23-1　GDP 及其组成部分">
+    
   </a>
   <figcaption>表 23-1　GDP 及其组成部分</figcaption>
 </figure>
@@ -352,9 +359,13 @@ BEA这次决策的目标非常清晰，就是更好地反映知识产权作为�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch23/b030-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 23-2　真实 GDP 与名义 GDP　·　PDF 30">
-    <img src="/design-notes/economics/ch23/b030-0.svg?v=5" width="1319" height="1734" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 23-2　真实 GDP 与名义 GDP　·　PDF 30">
+
+
+<figure id="fig-b030-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b030-0.svg?v=2c2abfa042" target="_blank" rel="noopener" title="放大查看表 23-2　真实 GDP 与名义 GDP　·　PDF 30">
+    
+    <img src="/design-notes/economics/ch23/b030-0.svg?v=2c2abfa042" width="1319" height="1734" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 23-2　真实 GDP 与名义 GDP　·　PDF 30">
+    
   </a>
   <figcaption>表 23-2　真实 GDP 与名义 GDP　·　PDF 30</figcaption>
 </figure>
@@ -452,9 +463,13 @@ GDP数据的第二个特点是其增长并不稳定。真实（I）P的上升有
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch23/b033-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 23-2　美国的真实 GDP　·　PDF 33">
-    <img src="/design-notes/economics/ch23/b033-0.svg?v=5" width="1361" height="1178" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 23-2　美国的真实 GDP　·　PDF 33">
+
+
+<figure id="fig-b033-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b033-0.svg?v=df0beb1924" target="_blank" rel="noopener" title="放大查看图 23-2　美国的真实 GDP　·　PDF 33">
+    
+    <img src="/design-notes/economics/ch23/b033-0.svg?v=df0beb1924" width="1361" height="1178" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 23-2　美国的真实 GDP　·　PDF 33">
+    
   </a>
   <figcaption>图 23-2　美国的真实 GDP　·　PDF 33</figcaption>
 </figure>
@@ -559,9 +574,13 @@ Doug Carnpbell
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch23/b036-0.svg?v=5" target="_blank" rel="noopener" title="放大查看地下经济的规模　·　PDF 36">
-    <img src="/design-notes/economics/ch23/b036-0.svg?v=5" width="1314" height="984" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="地下经济的规模　·　PDF 36">
+
+
+<figure id="fig-b036-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b036-0.svg?v=022e737f78" target="_blank" rel="noopener" title="放大查看地下经济的规模　·　PDF 36">
+    
+    <img src="/design-notes/economics/ch23/b036-0.svg?v=022e737f78" width="1314" height="984" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="地下经济的规模　·　PDF 36">
+    
   </a>
   <figcaption>地下经济的规模　·　PDF 36</figcaption>
 </figure>
@@ -594,9 +613,13 @@ GDP与生活质量的国际差异
 表23.3列示了按人均GDP排序的世界上12个人口最多的国家。该表还显示了这些国家人口的预期寿命、平均上学年数以及对水质的满意程度。这些数据表现出一种明显的格局。在美国、德国和日本这些富国，人们预期可以活到80岁左右，并上学\]2年，而且十个人中有九个对他们喝的水满意。在孟加拉国、尼日利亚和巴基斯坦这些穷国，人们一般比富国的人少活10一20年，而且上学不到六年；有三分之一到一半人不满意当地水的质量。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch23/b037-0.svg?v=5" target="_blank" rel="noopener" title="放大查看各国人均 GDP 与生活质量　·　PDF 37">
-    <img src="/design-notes/economics/ch23/b037-0.svg?v=5" width="1368" height="1074" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国人均 GDP 与生活质量　·　PDF 37">
+
+
+<figure id="fig-b037-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b037-0.svg?v=8cc4b1a48d" target="_blank" rel="noopener" title="放大查看各国人均 GDP 与生活质量　·　PDF 37">
+    
+    <img src="/design-notes/economics/ch23/b037-0.svg?v=8cc4b1a48d" width="1368" height="1074" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国人均 GDP 与生活质量　·　PDF 37">
+    
   </a>
   <figcaption>各国人均 GDP 与生活质量　·　PDF 37</figcaption>
 </figure>
@@ -677,9 +700,13 @@ KIenow先生提到，他们的计算困难重重，其中之一是许多国家�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch23/b039-0.svg?v=5" target="_blank" rel="noopener" title="放大查看经济福利的跨国比较　·　PDF 39">
-    <img src="/design-notes/economics/ch23/b039-0.svg?v=5" width="1368" height="1620" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="经济福利的跨国比较　·　PDF 39">
+
+
+<figure id="fig-b039-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch23/b039-0.svg?v=9abc4eb51d" target="_blank" rel="noopener" title="放大查看经济福利的跨国比较　·　PDF 39">
+    
+    <img src="/design-notes/economics/ch23/b039-0.svg?v=9abc4eb51d" width="1368" height="1620" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="经济福利的跨国比较　·　PDF 39">
+    
   </a>
   <figcaption>经济福利的跨国比较　·　PDF 39</figcaption>
 </figure>

@@ -1,6 +1,5 @@
 # 第 28 章 · 失业
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 130–154 页　·　<a href="/design-notes/econ-text/ch28.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 130–154 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -71,9 +70,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b132-0.svg?v=5" target="_blank" rel="noopener" title="放大查看成年人口的分类　·　PDF 132">
-    <img src="/design-notes/economics/ch28/b132-0.svg?v=5" width="1425" height="1643" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成年人口的分类　·　PDF 132">
+
+
+<figure id="fig-b132-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch28/b132-0.svg?v=747e178ce0" target="_blank" rel="noopener" title="放大查看成年人口的分类　·　PDF 132">
+    
+    <img src="/design-notes/economics/ch28/b132-0.svg?v=747e178ce0" width="1425" height="1643" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成年人口的分类　·　PDF 132">
+    
   </a>
   <figcaption>成年人口的分类　·　PDF 132</figcaption>
 </figure>
@@ -110,9 +113,13 @@
 表28.1说明了美国人口中各个群体的失业率与劳动力参工率的数据。有三种对比是最明显的。第一，最佳工作年龄（25一54岁）的女性的劳动力参工率低于男性，但一旦女性成为劳动力，女性的失业率与男性类似。第二，最佳工作年龄的黑人的劳动力参工率与白人类似，但黑人的失业率要高得多。第三，青少年的劳动力参工率比成年人低很多，而且失业率比成年人高得多。更一般地说，这些数据说明了经济内不同群体的劳
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b133-0.svg?v=5" target="_blank" rel="noopener" title="放大查看不同群体的劳动市场状况　·　PDF 133">
-    <img src="/design-notes/economics/ch28/b133-0.svg?v=5" width="1357" height="1097" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同群体的劳动市场状况　·　PDF 133">
+
+
+<figure id="fig-b133-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch28/b133-0.svg?v=2b832e4bff" target="_blank" rel="noopener" title="放大查看不同群体的劳动市场状况　·　PDF 133">
+    
+    <img src="/design-notes/economics/ch28/b133-0.svg?v=2b832e4bff" width="1357" height="1097" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同群体的劳动市场状况　·　PDF 133">
+    
   </a>
   <figcaption>不同群体的劳动市场状况　·　PDF 133</figcaption>
 </figure>
@@ -124,9 +131,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b133-1.svg?v=5" target="_blank" rel="noopener" title="放大查看失业率与自然失业率　·　PDF 133">
-    <img src="/design-notes/economics/ch28/b133-1.svg?v=5" width="1384" height="832" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="失业率与自然失业率　·　PDF 133">
+
+
+<figure id="fig-b133-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch28/b133-1.svg?v=0b91b19296" target="_blank" rel="noopener" title="放大查看失业率与自然失业率　·　PDF 133">
+    
+    <img src="/design-notes/economics/ch28/b133-1.svg?v=0b91b19296" width="1384" height="832" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="失业率与自然失业率　·　PDF 133">
+    
   </a>
   <figcaption>失业率与自然失业率　·　PDF 133</figcaption>
 </figure>
@@ -158,9 +169,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b134-0.svg?v=5" target="_blank" rel="noopener" title="放大查看男性与女性的劳动力参工率　·　PDF 134">
-    <img src="/design-notes/economics/ch28/b134-0.svg?v=5" width="1408" height="1038" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="男性与女性的劳动力参工率　·　PDF 134">
+
+
+<figure id="fig-b134-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch28/b134-0.svg?v=b2ae3b95ee" target="_blank" rel="noopener" title="放大查看男性与女性的劳动力参工率　·　PDF 134">
+    
+    <img src="/design-notes/economics/ch28/b134-0.svg?v=b2ae3b95ee" width="1408" height="1038" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="男性与女性的劳动力参工率　·　PDF 134">
+    
   </a>
   <figcaption>男性与女性的劳动力参工率　·　PDF 134</figcaption>
 </figure>
@@ -209,9 +224,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b136-0.svg?v=5" target="_blank" rel="noopener" title="放大查看失业持续时间　·　PDF 136">
-    <img src="/design-notes/economics/ch28/b136-0.svg?v=5" width="1436" height="1333" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="失业持续时间　·　PDF 136">
+
+
+<figure id="fig-b136-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch28/b136-0.svg?v=20732de673" target="_blank" rel="noopener" title="放大查看失业持续时间　·　PDF 136">
+    
+    <img src="/design-notes/economics/ch28/b136-0.svg?v=20732de673" width="1436" height="1333" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="失业持续时间　·　PDF 136">
+    
   </a>
   <figcaption>失业持续时间　·　PDF 136</figcaption>
 </figure>
@@ -444,9 +463,13 @@ Richard Vedder
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b144-0.svg?v=5" target="_blank" rel="noopener" title="放大查看高于均衡水平的工资与失业　·　PDF 144">
-    <img src="/design-notes/economics/ch28/b144-0.svg?v=5" width="1442" height="967" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="高于均衡水平的工资与失业　·　PDF 144">
+
+
+<figure id="fig-b144-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch28/b144-0.svg?v=6778391159" target="_blank" rel="noopener" title="放大查看高于均衡水平的工资与失业　·　PDF 144">
+    
+    <img src="/design-notes/economics/ch28/b144-0.svg?v=6778391159" width="1442" height="967" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="高于均衡水平的工资与失业　·　PDF 144">
+    
   </a>
   <figcaption>高于均衡水平的工资与失业　·　PDF 144</figcaption>
 </figure>

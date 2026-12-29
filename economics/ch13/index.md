@@ -1,6 +1,5 @@
 # 第 13 章 · 生产成本
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 297–317 页　·　<a href="/design-notes/econ-text/ch13.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 297–317 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -100,9 +99,13 @@ Caroline的目标是使其企业的利润尽可能地多。
 图13.1总结了这种差别。要注意的是，由于会计师忽略了隐性成本，所以，会计利润通常大于经济利润。从经济学家的角度看，要使企业有利可图，总收益必须弥补全部机会成本，包括显性成本与隐性成本。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a300-0.svg?v=5" target="_blank" rel="noopener" title="放大查看经济利润与会计利润　·　PDF 300">
-    <img src="/design-notes/economics/ch13/a300-0.svg?v=5" width="1366" height="985" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="经济利润与会计利润　·　PDF 300">
+
+
+<figure id="fig-a300-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a300-0.svg?v=6969d2c137" target="_blank" rel="noopener" title="放大查看经济利润与会计利润　·　PDF 300">
+    
+    <img src="/design-notes/economics/ch13/a300-0.svg?v=6969d2c137" width="1366" height="985" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="经济利润与会计利润　·　PDF 300">
+    
   </a>
   <figcaption>经济利润与会计利润　·　PDF 300</figcaption>
 </figure>
@@ -139,9 +142,13 @@ Caroline的目标是使其企业的利润尽可能地多。
 表13.1显示了Caroline的工厂每小时生产的糕点量如何取决于工人的数量。正如你在前两列中看到的，如果工厂中没有工人，Caroline生产不出糕点；当有1个工人时，她生产50块糕点；当有2个工人时，她生产90块糕点，等等。图13.2（）是根据这两列数字画出的图形。横轴是工人的数量，纵轴是所生产的糕点的数量。投入量（工人）与产量（糕点）之
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a301-0.svg?v=5" target="_blank" rel="noopener" title="放大查看生产函数与总成本　·　PDF 301">
-    <img src="/design-notes/economics/ch13/a301-0.svg?v=5" width="1371" height="1049" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与总成本　·　PDF 301">
+
+
+<figure id="fig-a301-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a301-0.svg?v=9a90b402ab" target="_blank" rel="noopener" title="放大查看生产函数与总成本　·　PDF 301">
+    
+    <img src="/design-notes/economics/ch13/a301-0.svg?v=9a90b402ab" width="1371" height="1049" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与总成本　·　PDF 301">
+    
   </a>
   <figcaption>生产函数与总成本　·　PDF 301</figcaption>
 </figure>
@@ -158,9 +165,13 @@ Caroline的目标是使其企业的利润尽可能地多。
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a302-0.svg?v=5" target="_blank" rel="noopener" title="放大查看生产函数与总成本曲线　·　PDF 302">
-    <img src="/design-notes/economics/ch13/a302-0.svg?v=5" width="1324" height="2209" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与总成本曲线　·　PDF 302">
+
+
+<figure id="fig-a302-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a302-0.svg?v=ca28850360" target="_blank" rel="noopener" title="放大查看生产函数与总成本曲线　·　PDF 302">
+    
+    <img src="/design-notes/economics/ch13/a302-0.svg?v=ca28850360" width="1324" height="2209" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与总成本曲线　·　PDF 302">
+    
   </a>
   <figcaption>生产函数与总成本曲线　·　PDF 302</figcaption>
 </figure>
@@ -210,9 +221,13 @@ Caroline的目标是使其企业的利润尽可能地多。
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a304-0.svg?v=5" target="_blank" rel="noopener" title="放大查看成本的各种衡量指标　·　PDF 304">
-    <img src="/design-notes/economics/ch13/a304-0.svg?v=5" width="1365" height="1098" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成本的各种衡量指标　·　PDF 304">
+
+
+<figure id="fig-a304-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a304-0.svg?v=ae6b4df82d" target="_blank" rel="noopener" title="放大查看成本的各种衡量指标　·　PDF 304">
+    
+    <img src="/design-notes/economics/ch13/a304-0.svg?v=ae6b4df82d" width="1365" height="1098" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成本的各种衡量指标　·　PDF 304">
+    
   </a>
   <figcaption>成本的各种衡量指标　·　PDF 304</figcaption>
 </figure>
@@ -223,9 +238,13 @@ Car01ine的总成本曲线的形状相似。具体而言就是，随着产量增
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a305-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总成本曲线　·　PDF 305">
-    <img src="/design-notes/economics/ch13/a305-0.svg?v=5" width="1446" height="1214" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总成本曲线　·　PDF 305">
+
+
+<figure id="fig-a305-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a305-0.svg?v=9a2d9497bc" target="_blank" rel="noopener" title="放大查看总成本曲线　·　PDF 305">
+    
+    <img src="/design-notes/economics/ch13/a305-0.svg?v=9a2d9497bc" width="1446" height="1214" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总成本曲线　·　PDF 305">
+    
   </a>
   <figcaption>总成本曲线　·　PDF 305</figcaption>
 </figure>
@@ -311,9 +330,13 @@ MC=ATC/AQ
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a307-0.svg?v=5" target="_blank" rel="noopener" title="放大查看平均成本与边际成本　·　PDF 307">
-    <img src="/design-notes/economics/ch13/a307-0.svg?v=5" width="1442" height="1082" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="平均成本与边际成本　·　PDF 307">
+
+
+<figure id="fig-a307-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a307-0.svg?v=0d855457a4" target="_blank" rel="noopener" title="放大查看平均成本与边际成本　·　PDF 307">
+    
+    <img src="/design-notes/economics/ch13/a307-0.svg?v=0d855457a4" width="1442" height="1082" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="平均成本与边际成本　·　PDF 307">
+    
   </a>
   <figcaption>平均成本与边际成本　·　PDF 307</figcaption>
 </figure>
@@ -368,9 +391,13 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 图13-5表示这种企业的成本曲线，包括平均总成本（ATC）、平均固定成本（AFC）、平均可变成本（℃）和边际成本（）曲线。在产量水平较低时，企业经历了边际产量递增，而边际成本曲线下降。最后，企业开始经历边际产量递减，而边际成本曲线开始上升。边际产量的先递增与后递减的结合也使平均可变成本曲线呈现为U形。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a309-0.svg?v=5" target="_blank" rel="noopener" title="放大查看典型的成本曲线　·　PDF 309">
-    <img src="/design-notes/economics/ch13/a309-0.svg?v=5" width="1446" height="1021" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="典型的成本曲线　·　PDF 309">
+
+
+<figure id="fig-a309-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a309-0.svg?v=da0f03a2df" target="_blank" rel="noopener" title="放大查看典型的成本曲线　·　PDF 309">
+    
+    <img src="/design-notes/economics/ch13/a309-0.svg?v=da0f03a2df" width="1446" height="1021" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="典型的成本曲线　·　PDF 309">
+    
   </a>
   <figcaption>典型的成本曲线　·　PDF 309</figcaption>
 </figure>
@@ -409,9 +436,13 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a310-0.svg?v=5" target="_blank" rel="noopener" title="放大查看短期和长期平均总成本　·　PDF 310">
-    <img src="/design-notes/economics/ch13/a310-0.svg?v=5" width="1417" height="913" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期和长期平均总成本　·　PDF 310">
+
+
+<figure id="fig-a310-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a310-0.svg?v=0ea02f2cf7" target="_blank" rel="noopener" title="放大查看短期和长期平均总成本　·　PDF 310">
+    
+    <img src="/design-notes/economics/ch13/a310-0.svg?v=0ea02f2cf7" width="1417" height="913" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期和长期平均总成本　·　PDF 310">
+    
   </a>
   <figcaption>短期和长期平均总成本　·　PDF 310</figcaption>
 </figure>
@@ -489,9 +520,13 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a313-0.svg?v=5" target="_blank" rel="noopener" title="放大查看成本概念汇总　·　PDF 313">
-    <img src="/design-notes/economics/ch13/a313-0.svg?v=5" width="1368" height="919" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成本概念汇总　·　PDF 313">
+
+
+<figure id="fig-a313-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch13/a313-0.svg?v=444e57a74c" target="_blank" rel="noopener" title="放大查看成本概念汇总　·　PDF 313">
+    
+    <img src="/design-notes/economics/ch13/a313-0.svg?v=444e57a74c" width="1368" height="919" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成本概念汇总　·　PDF 313">
+    
   </a>
   <figcaption>成本概念汇总　·　PDF 313</figcaption>
 </figure>

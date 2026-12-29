@@ -1,6 +1,5 @@
 # 第 27 章 · 金融学的基本工具
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 113–129 页　·　<a href="/design-notes/econ-text/ch27.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 113–129 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -145,9 +144,13 @@ N年以后例如，如果我们按5％的利率投资10年，那么100美元的�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch27/b117-0.svg?v=5" target="_blank" rel="noopener" title="放大查看财富与效用　·　PDF 117">
-    <img src="/design-notes/economics/ch27/b117-0.svg?v=5" width="1360" height="1223" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="财富与效用　·　PDF 117">
+
+
+<figure id="fig-b117-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch27/b117-0.svg?v=ef113f5bf9" target="_blank" rel="noopener" title="放大查看财富与效用　·　PDF 117">
+    
+    <img src="/design-notes/economics/ch27/b117-0.svg?v=ef113f5bf9" width="1360" height="1223" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="财富与效用　·　PDF 117">
+    
   </a>
   <figcaption>财富与效用　·　PDF 117</figcaption>
 </figure>
@@ -200,9 +203,13 @@ N年以后例如，如果我们按5％的利率投资10年，那么100美元的�
 图27.2表明了股票有价证券组合的风险如何取决于这种组合中股票的数量。这里的风险用统计学中的标准差衡量，你可能在数学或统计学课上听过这个词。标准差衡量变量的变动，即变量的波动可能有多大。有价证券组合收益的标准差越大，组合收益可能越易变化，而且该组合持有者不能得到其预期收益的风险越大。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch27/b119-0.svg?v=5" target="_blank" rel="noopener" title="放大查看多元化与风险　·　PDF 119">
-    <img src="/design-notes/economics/ch27/b119-0.svg?v=5" width="1344" height="1019" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="多元化与风险　·　PDF 119">
+
+
+<figure id="fig-b119-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch27/b119-0.svg?v=b15f8b2b95" target="_blank" rel="noopener" title="放大查看多元化与风险　·　PDF 119">
+    
+    <img src="/design-notes/economics/ch27/b119-0.svg?v=b15f8b2b95" width="1344" height="1019" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="多元化与风险　·　PDF 119">
+    
   </a>
   <figcaption>多元化与风险　·　PDF 119</figcaption>
 </figure>
@@ -248,9 +255,13 @@ PortfoIio？”Journal'而/and0'ta“亩i“，4“这22（September，1987）�
 图27.3说明了风险与收益的权衡取舍。该图中的每一点都代表有风险的股票与安全的资产之间的某一种有价证券组合配置。该图说明，
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch27/b120-0.svg?v=5" target="_blank" rel="noopener" title="放大查看风险与收益之间的权衡　·　PDF 120">
-    <img src="/design-notes/economics/ch27/b120-0.svg?v=5" width="1358" height="1102" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="风险与收益之间的权衡　·　PDF 120">
+
+
+<figure id="fig-b120-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch27/b120-0.svg?v=4b38f44416" target="_blank" rel="noopener" title="放大查看风险与收益之间的权衡　·　PDF 120">
+    
+    <img src="/design-notes/economics/ch27/b120-0.svg?v=4b38f44416" width="1358" height="1102" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="风险与收益之间的权衡　·　PDF 120">
+    
   </a>
   <figcaption>风险与收益之间的权衡　·　PDF 120</figcaption>
 </figure>

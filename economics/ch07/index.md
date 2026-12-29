@@ -1,6 +1,5 @@
 # 第 7 章 · 消费者、生产者与市场效率
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 163–186 页　·　<a href="/design-notes/econ-text/ch07.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 163–186 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -45,9 +44,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a164-0.svg?v=5" target="_blank" rel="noopener" title="放大查看四个买者的支付意愿　·　PDF 164">
-    <img src="/design-notes/economics/ch07/a164-0.svg?v=5" width="1353" height="605" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="四个买者的支付意愿　·　PDF 164">
+
+
+<figure id="fig-a164-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a164-0.svg?v=23b4e70722" target="_blank" rel="noopener" title="放大查看四个买者的支付意愿　·　PDF 164">
+    
+    <img src="/design-notes/economics/ch07/a164-0.svg?v=23b4e70722" width="1353" height="605" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="四个买者的支付意愿　·　PDF 164">
+    
   </a>
   <figcaption>四个买者的支付意愿　·　PDF 164</figcaption>
 </figure>
@@ -99,9 +102,13 @@ John从购买猫王的这张专辑中得到了什么利益呢？在某种意义�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a166-0.svg?v=5" target="_blank" rel="noopener" title="放大查看需求表与需求曲线　·　PDF 166">
-    <img src="/design-notes/economics/ch07/a166-0.svg?v=5" width="1362" height="1722" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求表与需求曲线　·　PDF 166">
+
+
+<figure id="fig-a166-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a166-0.svg?v=242a996837" target="_blank" rel="noopener" title="放大查看需求表与需求曲线　·　PDF 166">
+    
+    <img src="/design-notes/economics/ch07/a166-0.svg?v=242a996837" width="1362" height="1722" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求表与需求曲线　·　PDF 166">
+    
   </a>
   <figcaption>需求表与需求曲线　·　PDF 166</figcaption>
 </figure>
@@ -124,11 +131,15 @@ John从购买猫王的这张专辑中得到了什么利益呢？在某种意义�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a167-0.svg?v=5" target="_blank" rel="noopener" title="放大查看用需求曲线衡量消费者剩余　·　PDF 167">
-    <img src="/design-notes/economics/ch07/a167-0.svg?v=5" width="1446" height="2432" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="用需求曲线衡量消费者剩余　·　PDF 167">
+
+
+<figure id="fig-a167-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a167-0.svg?v=fea4ac5110" target="_blank" rel="noopener" title="放大查看图 7-2　用需求曲线衡量消费者剩余　·　PDF 167">
+    
+    <img src="/design-notes/economics/ch07/a167-0.svg?v=fea4ac5110" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 7-2　用需求曲线衡量消费者剩余　·　PDF 167">
+    
   </a>
-  <figcaption>用需求曲线衡量消费者剩余　·　PDF 167</figcaption>
+  <figcaption>图 7-2　用需求曲线衡量消费者剩余　·　PDF 167</figcaption>
 </figure>
 
 
@@ -164,11 +175,15 @@ John从购买猫王的这张专辑中得到了什么利益呢？在某种意义�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a169-0.svg?v=5" target="_blank" rel="noopener" title="放大查看价格变动与消费者剩余　·　PDF 169">
-    <img src="/design-notes/economics/ch07/a169-0.svg?v=5" width="1446" height="2389" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格变动与消费者剩余　·　PDF 169">
+
+
+<figure id="fig-a169-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a169-0.svg?v=8dbd0902d3" target="_blank" rel="noopener" title="放大查看图 7-3　价格如何影响消费者剩余　·　PDF 169">
+    
+    <img src="/design-notes/economics/ch07/a169-0.svg?v=8dbd0902d3" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 7-3　价格如何影响消费者剩余　·　PDF 169">
+    
   </a>
-  <figcaption>价格变动与消费者剩余　·　PDF 169</figcaption>
+  <figcaption>图 7-3　价格如何影响消费者剩余　·　PDF 169</figcaption>
 </figure>
 
 
@@ -211,11 +226,15 @@ John从购买猫王的这张专辑中得到了什么利益呢？在某种意义�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a171-0.svg?v=5" target="_blank" rel="noopener" title="放大查看四个可能的卖者的成本　·　PDF 171">
-    <img src="/design-notes/economics/ch07/a171-0.svg?v=5" width="1359" height="510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="四个可能的卖者的成本　·　PDF 171">
+
+
+<figure id="fig-a171-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a171-0.svg?v=32fbeef44c" target="_blank" rel="noopener" title="放大查看表 7-3　四个可能的卖者的成本　·　PDF 171">
+    
+    <img src="/design-notes/economics/ch07/a171-0.svg?v=32fbeef44c" width="486" height="309" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 7-3　四个可能的卖者的成本　·　PDF 171">
+    
   </a>
-  <figcaption>四个可能的卖者的成本　·　PDF 171</figcaption>
+  <figcaption>表 7-3　四个可能的卖者的成本　·　PDF 171</figcaption>
 </figure>
 
 
@@ -251,9 +270,13 @@ Grandma从这项工作中得到了什么利益呢？由于她愿意以500美元�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a172-0.svg?v=5" target="_blank" rel="noopener" title="放大查看供给表与供给曲线　·　PDF 172">
-    <img src="/design-notes/economics/ch07/a172-0.svg?v=5" width="1358" height="1453" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给表与供给曲线　·　PDF 172">
+
+
+<figure id="fig-a172-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a172-0.svg?v=5f5849f5eb" target="_blank" rel="noopener" title="放大查看供给表与供给曲线　·　PDF 172">
+    
+    <img src="/design-notes/economics/ch07/a172-0.svg?v=5f5849f5eb" width="1358" height="1453" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给表与供给曲线　·　PDF 172">
+    
   </a>
   <figcaption>供给表与供给曲线　·　PDF 172</figcaption>
 </figure>
@@ -278,11 +301,15 @@ M吗（边际卖者）提供其油漆服务的成本。在房子数量为3时，
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a173-0.svg?v=5" target="_blank" rel="noopener" title="放大查看用供给曲线衡量生产者剩余　·　PDF 173">
-    <img src="/design-notes/economics/ch07/a173-0.svg?v=5" width="1437" height="2208" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="用供给曲线衡量生产者剩余　·　PDF 173">
+
+
+<figure id="fig-a173-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a173-0.svg?v=ab5ced8868" target="_blank" rel="noopener" title="放大查看图 7-5　用供给曲线衡量生产者剩余　·　PDF 173">
+    
+    <img src="/design-notes/economics/ch07/a173-0.svg?v=ab5ced8868" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 7-5　用供给曲线衡量生产者剩余　·　PDF 173">
+    
   </a>
-  <figcaption>用供给曲线衡量生产者剩余　·　PDF 173</figcaption>
+  <figcaption>图 7-5　用供给曲线衡量生产者剩余　·　PDF 173</figcaption>
 </figure>
 
 
@@ -321,11 +348,15 @@ M吗（边际卖者）提供其油漆服务的成本。在房子数量为3时，
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a175-0.svg?v=5" target="_blank" rel="noopener" title="放大查看价格变动与生产者剩余　·　PDF 175">
-    <img src="/design-notes/economics/ch07/a175-0.svg?v=5" width="1351" height="2480" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格变动与生产者剩余　·　PDF 175">
+
+
+<figure id="fig-a175-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a175-0.svg?v=14c4937276" target="_blank" rel="noopener" title="放大查看图 7-6　价格如何影响生产者剩余　·　PDF 175">
+    
+    <img src="/design-notes/economics/ch07/a175-0.svg?v=14c4937276" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 7-6　价格如何影响生产者剩余　·　PDF 175">
+    
   </a>
-  <figcaption>价格变动与生产者剩余　·　PDF 175</figcaption>
+  <figcaption>图 7-6　价格如何影响生产者剩余　·　PDF 175</figcaption>
 </figure>
 
 
@@ -392,11 +423,15 @@ M吗（边际卖者）提供其油漆服务的成本。在房子数量为3时，
 图7刁表示当市场供求达到均衡时的消费者剩余与生产者剩余。回想一下，消费者剩余等于价格以上和需求曲线以下的面积，而生产者剩余等于价格以下和供给曲线以上的面积。因此，供给曲线和需求曲线到均
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a177-0.svg?v=5" target="_blank" rel="noopener" title="放大查看市场均衡时的消费者剩余和生产者剩余　·　PDF 177">
-    <img src="/design-notes/economics/ch07/a177-0.svg?v=5" width="1446" height="1204" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="市场均衡时的消费者剩余和生产者剩余　·　PDF 177">
+
+
+<figure id="fig-a177-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a177-0.svg?v=9517338e8e" target="_blank" rel="noopener" title="放大查看图 7-7　市场均衡时的消费者剩余与生产者剩余　·　PDF 177">
+    
+    <img src="/design-notes/economics/ch07/a177-0.svg?v=9517338e8e" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 7-7　市场均衡时的消费者剩余与生产者剩余　·　PDF 177">
+    
   </a>
-  <figcaption>市场均衡时的消费者剩余和生产者剩余　·　PDF 177</figcaption>
+  <figcaption>图 7-7　市场均衡时的消费者剩余与生产者剩余　·　PDF 177</figcaption>
 </figure>
 
 
@@ -433,9 +468,13 @@ M吗（边际卖者）提供其油漆服务的成本。在房子数量为3时，
 图7.8说明了为什么这是正确的。为了解释这个图，要记住，需求曲线反映了买者的评价，而供给曲线反映了卖者的成本。在低于均衡水平的任何一种产量，例如在，边际买者的评价大于边际卖者的成本。因此，
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch07/a178-0.svg?v=5" target="_blank" rel="noopener" title="放大查看均衡数量与效率　·　PDF 178">
-    <img src="/design-notes/economics/ch07/a178-0.svg?v=5" width="1337" height="1368" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="均衡数量与效率　·　PDF 178">
+
+
+<figure id="fig-a178-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch07/a178-0.svg?v=5a8501867e" target="_blank" rel="noopener" title="放大查看均衡数量与效率　·　PDF 178">
+    
+    <img src="/design-notes/economics/ch07/a178-0.svg?v=5a8501867e" width="1337" height="1368" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="均衡数量与效率　·　PDF 178">
+    
   </a>
   <figcaption>均衡数量与效率　·　PDF 178</figcaption>
 </figure>

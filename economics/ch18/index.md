@@ -1,6 +1,5 @@
 # 第 18 章 · 生产要素市场
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 417–438 页　·　<a href="/design-notes/econ-text/ch18.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 417–438 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -47,9 +46,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a418-0.svg?v=5" target="_blank" rel="noopener" title="放大查看产品市场与劳动市场　·　PDF 418">
-    <img src="/design-notes/economics/ch18/a418-0.svg?v=5" width="1417" height="704" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="产品市场与劳动市场　·　PDF 418">
+
+
+<figure id="fig-a418-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a418-0.svg?v=b3772927d8" target="_blank" rel="noopener" title="放大查看产品市场与劳动市场　·　PDF 418">
+    
+    <img src="/design-notes/economics/ch18/a418-0.svg?v=b3772927d8" width="1417" height="704" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="产品市场与劳动市场　·　PDF 418">
+    
   </a>
   <figcaption>产品市场与劳动市场　·　PDF 418</figcaption>
 </figure>
@@ -83,9 +86,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a419-0.svg?v=5" target="_blank" rel="noopener" title="放大查看企业的用工决策　·　PDF 419">
-    <img src="/design-notes/economics/ch18/a419-0.svg?v=5" width="1307" height="950" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="企业的用工决策　·　PDF 419">
+
+
+<figure id="fig-a419-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a419-0.svg?v=f31fd4bd62" target="_blank" rel="noopener" title="放大查看企业的用工决策　·　PDF 419">
+    
+    <img src="/design-notes/economics/ch18/a419-0.svg?v=f31fd4bd62" width="1307" height="950" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="企业的用工决策　·　PDF 419">
+    
   </a>
   <figcaption>企业的用工决策　·　PDF 419</figcaption>
 </figure>
@@ -105,9 +112,13 @@
 图18.2是根据表18一1提供的劳动与产量的数据绘制的。横轴是工
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a420-0.svg?v=5" target="_blank" rel="noopener" title="放大查看生产函数　·　PDF 420">
-    <img src="/design-notes/economics/ch18/a420-0.svg?v=5" width="1406" height="1000" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数　·　PDF 420">
+
+
+<figure id="fig-a420-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a420-0.svg?v=2209b39952" target="_blank" rel="noopener" title="放大查看生产函数　·　PDF 420">
+    
+    <img src="/design-notes/economics/ch18/a420-0.svg?v=2209b39952" width="1406" height="1000" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数　·　PDF 420">
+    
   </a>
   <figcaption>生产函数　·　PDF 420</figcaption>
 </figure>
@@ -148,9 +159,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a421-0.svg?v=5" target="_blank" rel="noopener" title="放大查看劳动的边际产量值　·　PDF 421">
-    <img src="/design-notes/economics/ch18/a421-0.svg?v=5" width="1446" height="1074" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动的边际产量值　·　PDF 421">
+
+
+<figure id="fig-a421-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a421-0.svg?v=3ccb6d53e0" target="_blank" rel="noopener" title="放大查看劳动的边际产量值　·　PDF 421">
+    
+    <img src="/design-notes/economics/ch18/a421-0.svg?v=3ccb6d53e0" width="1446" height="1074" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动的边际产量值　·　PDF 421">
+    
   </a>
   <figcaption>劳动的边际产量值　·　PDF 421</figcaption>
 </figure>
@@ -273,9 +288,13 @@ P=MC
 图18.4表示劳动市场均衡。工资和劳动量的自发调整使供求达到平衡。当市场处于这种均衡时，每个企业都已购买了其在均衡工资时有利可图的最大劳动量。这就是说，每个企业都遵循了利润最大化原则：它雇用劳动直到边际产量值等于工资时为止。因此，一旦劳动的购买量使供求达到均衡，工资必定等于劳动的边际产量值。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a425-0.svg?v=5" target="_blank" rel="noopener" title="放大查看劳动市场均衡　·　PDF 425">
-    <img src="/design-notes/economics/ch18/a425-0.svg?v=5" width="1436" height="970" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动市场均衡　·　PDF 425">
+
+
+<figure id="fig-a425-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a425-0.svg?v=15dfa53d18" target="_blank" rel="noopener" title="放大查看劳动市场均衡　·　PDF 425">
+    
+    <img src="/design-notes/economics/ch18/a425-0.svg?v=15dfa53d18" width="1436" height="970" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动市场均衡　·　PDF 425">
+    
   </a>
   <figcaption>劳动市场均衡　·　PDF 425</figcaption>
 </figure>
@@ -300,9 +319,13 @@ P=MC
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a426-0.svg?v=5" target="_blank" rel="noopener" title="放大查看劳动供给的移动　·　PDF 426">
-    <img src="/design-notes/economics/ch18/a426-0.svg?v=5" width="1354" height="1050" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动供给的移动　·　PDF 426">
+
+
+<figure id="fig-a426-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a426-0.svg?v=696d5b6a29" target="_blank" rel="noopener" title="放大查看劳动供给的移动　·　PDF 426">
+    
+    <img src="/design-notes/economics/ch18/a426-0.svg?v=696d5b6a29" width="1354" height="1050" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动供给的移动　·　PDF 426">
+    
   </a>
   <figcaption>劳动供给的移动　·　PDF 426</figcaption>
 </figure>
@@ -399,9 +422,13 @@ MIT的经济学家Joshua Angrist研究的以色列的一个事例说明了劳动
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a429-0.svg?v=5" target="_blank" rel="noopener" title="放大查看劳动需求的移动　·　PDF 429">
-    <img src="/design-notes/economics/ch18/a429-0.svg?v=5" width="1358" height="928" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动需求的移动　·　PDF 429">
+
+
+<figure id="fig-a429-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a429-0.svg?v=91d4645571" target="_blank" rel="noopener" title="放大查看劳动需求的移动　·　PDF 429">
+    
+    <img src="/design-notes/economics/ch18/a429-0.svg?v=91d4645571" width="1358" height="928" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="劳动需求的移动　·　PDF 429">
+    
   </a>
   <figcaption>劳动需求的移动　·　PDF 429</figcaption>
 </figure>
@@ -432,9 +459,13 @@ MIT的经济学家Joshua Angrist研究的以色列的一个事例说明了劳动
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch18/a430-0.svg?v=5" target="_blank" rel="noopener" title="放大查看生产率与工资　·　PDF 430">
-    <img src="/design-notes/economics/ch18/a430-0.svg?v=5" width="1413" height="788" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产率与工资　·　PDF 430">
+
+
+<figure id="fig-a430-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch18/a430-0.svg?v=30ebb7934f" target="_blank" rel="noopener" title="放大查看生产率与工资　·　PDF 430">
+    
+    <img src="/design-notes/economics/ch18/a430-0.svg?v=30ebb7934f" width="1413" height="788" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产率与工资　·　PDF 430">
+    
   </a>
   <figcaption>生产率与工资　·　PDF 430</figcaption>
 </figure>

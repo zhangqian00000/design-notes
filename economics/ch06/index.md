@@ -1,6 +1,5 @@
 # 第 6 章 · 供给、需求与政府政策
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 139–160 页　·　<a href="/design-notes/econ-text/ch06.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 139–160 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -39,9 +38,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a140-0.svg?v=5" target="_blank" rel="noopener" title="放大查看价格上限　·　PDF 140">
-    <img src="/design-notes/economics/ch06/a140-0.svg?v=5" width="1366" height="812" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格上限　·　PDF 140">
+
+
+<figure id="fig-a140-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a140-0.svg?v=d412ac6062" target="_blank" rel="noopener" title="放大查看价格上限　·　PDF 140">
+    
+    <img src="/design-notes/economics/ch06/a140-0.svg?v=d412ac6062" width="1366" height="812" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格上限　·　PDF 140">
+    
   </a>
   <figcaption>价格上限　·　PDF 140</figcaption>
 </figure>
@@ -82,11 +85,15 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a142-0.svg?v=5" target="_blank" rel="noopener" title="放大查看汽油市场的价格上限　·　PDF 142">
-    <img src="/design-notes/economics/ch06/a142-0.svg?v=5" width="1417" height="883" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="汽油市场的价格上限　·　PDF 142">
+
+
+<figure id="fig-a142-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a142-0.svg?v=34500a5f66" target="_blank" rel="noopener" title="放大查看图 6-2　有价格上限的汽油市场　·　PDF 142">
+    
+    <img src="/design-notes/economics/ch06/a142-0.svg?v=34500a5f66" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 6-2　有价格上限的汽油市场　·　PDF 142">
+    
   </a>
-  <figcaption>汽油市场的价格上限　·　PDF 142</figcaption>
+  <figcaption>图 6-2　有价格上限的汽油市场　·　PDF 142</figcaption>
 </figure>
 
 
@@ -116,11 +123,15 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a143-0.svg?v=5" target="_blank" rel="noopener" title="放大查看短期与长期的租金控制　·　PDF 143">
-    <img src="/design-notes/economics/ch06/a143-0.svg?v=5" width="1413" height="789" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期与长期的租金控制　·　PDF 143">
+
+
+<figure id="fig-a143-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a143-0.svg?v=ef91cae0a7" target="_blank" rel="noopener" title="放大查看图 6-3　短期与长期中的租金控制　·　PDF 143">
+    
+    <img src="/design-notes/economics/ch06/a143-0.svg?v=ef91cae0a7" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 6-3　短期与长期中的租金控制　·　PDF 143">
+    
   </a>
-  <figcaption>短期与长期的租金控制　·　PDF 143</figcaption>
+  <figcaption>图 6-3　短期与长期中的租金控制　·　PDF 143</figcaption>
 </figure>
 
 
@@ -152,9 +163,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a144-0.svg?v=5" target="_blank" rel="noopener" title="放大查看价格下限　·　PDF 144">
-    <img src="/design-notes/economics/ch06/a144-0.svg?v=5" width="1367" height="846" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格下限　·　PDF 144">
+
+
+<figure id="fig-a144-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a144-0.svg?v=c43107a4cd" target="_blank" rel="noopener" title="放大查看价格下限　·　PDF 144">
+    
+    <img src="/design-notes/economics/ch06/a144-0.svg?v=c43107a4cd" width="1367" height="846" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格下限　·　PDF 144">
+    
   </a>
   <figcaption>价格下限　·　PDF 144</figcaption>
 </figure>
@@ -182,11 +197,15 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a145-0.svg?v=5" target="_blank" rel="noopener" title="放大查看最低工资　·　PDF 145">
-    <img src="/design-notes/economics/ch06/a145-0.svg?v=5" width="1442" height="824" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="最低工资　·　PDF 145">
+
+
+<figure id="fig-a145-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a145-0.svg?v=fdedf04b21" target="_blank" rel="noopener" title="放大查看图 6-5　最低工资如何影响劳动市场　·　PDF 145">
+    
+    <img src="/design-notes/economics/ch06/a145-0.svg?v=fdedf04b21" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 6-5　最低工资如何影响劳动市场　·　PDF 145">
+    
   </a>
-  <figcaption>最低工资　·　PDF 145</figcaption>
+  <figcaption>图 6-5　最低工资如何影响劳动市场　·　PDF 145</figcaption>
 </figure>
 
 
@@ -361,11 +380,15 @@ R。driguez先生说，在中长期中这会是场灾难。
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a151-0.svg?v=5" target="_blank" rel="noopener" title="放大查看对卖者征税　·　PDF 151">
-    <img src="/design-notes/economics/ch06/a151-0.svg?v=5" width="1438" height="908" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="对卖者征税　·　PDF 151">
+
+
+<figure id="fig-a151-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a151-0.svg?v=aa757e767c" target="_blank" rel="noopener" title="放大查看图 6-6　向卖者征税　·　PDF 151">
+    
+    <img src="/design-notes/economics/ch06/a151-0.svg?v=aa757e767c" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 6-6　向卖者征税　·　PDF 151">
+    
   </a>
-  <figcaption>对卖者征税　·　PDF 151</figcaption>
+  <figcaption>图 6-6　向卖者征税　·　PDF 151</figcaption>
 </figure>
 
 
@@ -405,11 +428,15 @@ R。driguez先生说，在中长期中这会是场灾难。
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a152-0.svg?v=5" target="_blank" rel="noopener" title="放大查看对买者征税　·　PDF 152">
-    <img src="/design-notes/economics/ch06/a152-0.svg?v=5" width="1353" height="889" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="对买者征税　·　PDF 152">
+
+
+<figure id="fig-a152-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a152-0.svg?v=431db2cb80" target="_blank" rel="noopener" title="放大查看图 6-7　向买者征税　·　PDF 152">
+    
+    <img src="/design-notes/economics/ch06/a152-0.svg?v=431db2cb80" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 6-7　向买者征税　·　PDF 152">
+    
   </a>
-  <figcaption>对买者征税　·　PDF 152</figcaption>
+  <figcaption>图 6-7　向买者征税　·　PDF 152</figcaption>
 </figure>
 
 
@@ -450,11 +477,15 @@ R。driguez先生说，在中长期中这会是场灾难。
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a154-0.svg?v=5" target="_blank" rel="noopener" title="放大查看工薪税　·　PDF 154">
-    <img src="/design-notes/economics/ch06/a154-0.svg?v=5" width="1417" height="991" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="工薪税　·　PDF 154">
+
+
+<figure id="fig-a154-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a154-0.svg?v=fd6e818a24" target="_blank" rel="noopener" title="放大查看图 6-8　工薪税　·　PDF 154">
+    
+    <img src="/design-notes/economics/ch06/a154-0.svg?v=fd6e818a24" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 6-8　工薪税　·　PDF 154">
+    
   </a>
-  <figcaption>工薪税　·　PDF 154</figcaption>
+  <figcaption>图 6-8　工薪税　·　PDF 154</figcaption>
 </figure>
 
 
@@ -481,11 +512,15 @@ R。driguez先生说，在中长期中这会是场灾难。
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch06/a155-0.svg?v=5" target="_blank" rel="noopener" title="放大查看税收负担如何分摊　·　PDF 155">
-    <img src="/design-notes/economics/ch06/a155-0.svg?v=5" width="1433" height="1876" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="税收负担如何分摊　·　PDF 155">
+
+
+<figure id="fig-a155-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch06/a155-0.svg?v=c50d50af06" target="_blank" rel="noopener" title="放大查看图 6-9　税收负担如何分摊　·　PDF 155">
+    
+    <img src="/design-notes/economics/ch06/a155-0.svg?v=c50d50af06" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 6-9　税收负担如何分摊　·　PDF 155">
+    
   </a>
-  <figcaption>税收负担如何分摊　·　PDF 155</figcaption>
+  <figcaption>图 6-9　税收负担如何分摊　·　PDF 155</figcaption>
 </figure>
 
 

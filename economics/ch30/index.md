@@ -1,6 +1,5 @@
 # 第 30 章 · 货币增长与通货膨胀
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 183–206 页　·　<a href="/design-notes/econ-text/ch30.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 183–206 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -93,9 +92,13 @@
 图30.1说明了这些观点。该图的横轴表示货币量。左边纵轴表示货币价值1/尸，而右边纵轴表示物价水平PO需要注意的是，物价水平轴正好上下颠倒：较低的物价水平接近于这条轴的顶端，而较高的物价水平则接近于底部。这种颠倒的轴表示，当货币价值高时（用接近左边纵轴的顶端来表示），物价水平低（用接近右边纵轴的顶端来表示）。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b186-0.svg?v=5" target="_blank" rel="noopener" title="放大查看货币供求与均衡物价水平　·　PDF 186">
-    <img src="/design-notes/economics/ch30/b186-0.svg?v=5" width="1442" height="905" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供求与均衡物价水平　·　PDF 186">
+
+
+<figure id="fig-b186-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch30/b186-0.svg?v=0828a87212" target="_blank" rel="noopener" title="放大查看货币供求与均衡物价水平　·　PDF 186">
+    
+    <img src="/design-notes/economics/ch30/b186-0.svg?v=0828a87212" width="1442" height="905" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供求与均衡物价水平　·　PDF 186">
+    
   </a>
   <figcaption>货币供求与均衡物价水平　·　PDF 186</figcaption>
 </figure>
@@ -122,9 +125,13 @@
 图30一2显示了发生的变动。货币注人使供给曲线从MSI向右移动到，而且均衡点从点移动到召点。结果，货币价值（用左边纵轴表示）从1/2下降到1/4，而均衡物价水平（用右边纵轴表示）从2上升到4。换句话说，当货币供给增加使美元更多时，物价水平上升，这使每一美元
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b187-0.svg?v=5" target="_blank" rel="noopener" title="放大查看货币供给增加的影响　·　PDF 187">
-    <img src="/design-notes/economics/ch30/b187-0.svg?v=5" width="1353" height="1010" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给增加的影响　·　PDF 187">
+
+
+<figure id="fig-b187-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch30/b187-0.svg?v=b7cf4079ff" target="_blank" rel="noopener" title="放大查看货币供给增加的影响　·　PDF 187">
+    
+    <img src="/design-notes/economics/ch30/b187-0.svg?v=b7cf4079ff" width="1353" height="1010" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给增加的影响　·　PDF 187">
+    
   </a>
   <figcaption>货币供给增加的影响　·　PDF 187</figcaption>
 </figure>
@@ -253,9 +260,13 @@ V = (10 美元 × 100) / 50 美元 = 20
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b191-0.svg?v=5" target="_blank" rel="noopener" title="放大查看货币供给与名义 GDP　·　PDF 191">
-    <img src="/design-notes/economics/ch30/b191-0.svg?v=5" width="1449" height="1104" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给与名义 GDP　·　PDF 191">
+
+
+<figure id="fig-b191-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch30/b191-0.svg?v=fe4a7e968b" target="_blank" rel="noopener" title="放大查看货币供给与名义 GDP　·　PDF 191">
+    
+    <img src="/design-notes/economics/ch30/b191-0.svg?v=fe4a7e968b" width="1449" height="1104" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给与名义 GDP　·　PDF 191">
+    
   </a>
   <figcaption>货币供给与名义 GDP　·　PDF 191</figcaption>
 </figure>
@@ -309,9 +320,13 @@ V = (10 美元 × 100) / 50 美元 = 20
 图30.4是20世纪20年代分别发生在奥地利、匈牙利、德国和波兰的四次经典性超速通货膨胀的数据。其中，每幅图表示一个经济中的货币量与物价水平指数。货币供给曲线的斜率代表货币量增长的比率，而物价水平曲线的斜率代表通货膨胀率。这两条曲线的倾斜度越大，货币增长率
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b192-0.svg?v=5" target="_blank" rel="noopener" title="放大查看恶性通货膨胀的例子　·　PDF 192">
-    <img src="/design-notes/economics/ch30/b192-0.svg?v=5" width="1442" height="1114" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="恶性通货膨胀的例子　·　PDF 192">
+
+
+<figure id="fig-b192-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch30/b192-0.svg?v=84aaffcde4" target="_blank" rel="noopener" title="放大查看恶性通货膨胀的例子　·　PDF 192">
+    
+    <img src="/design-notes/economics/ch30/b192-0.svg?v=84aaffcde4" width="1442" height="1114" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="恶性通货膨胀的例子　·　PDF 192">
+    
   </a>
   <figcaption>恶性通货膨胀的例子　·　PDF 192</figcaption>
 </figure>
@@ -418,9 +433,13 @@ V = (10 美元 × 100) / 50 美元 = 20
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b195-0.svg?v=5" target="_blank" rel="noopener" title="放大查看名义利率与通货膨胀率　·　PDF 195">
-    <img src="/design-notes/economics/ch30/b195-0.svg?v=5" width="1468" height="1013" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="名义利率与通货膨胀率　·　PDF 195">
+
+
+<figure id="fig-b195-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch30/b195-0.svg?v=ab0cb77908" target="_blank" rel="noopener" title="放大查看名义利率与通货膨胀率　·　PDF 195">
+    
+    <img src="/design-notes/economics/ch30/b195-0.svg?v=ab0cb77908" width="1468" height="1013" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="名义利率与通货膨胀率　·　PDF 195">
+    
   </a>
   <figcaption>名义利率与通货膨胀率　·　PDF 195</figcaption>
 </figure>
@@ -535,9 +554,13 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b199-0.svg?v=5" target="_blank" rel="noopener" title="放大查看通货膨胀与税收负担　·　PDF 199">
-    <img src="/design-notes/economics/ch30/b199-0.svg?v=5" width="1429" height="784" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="通货膨胀与税收负担　·　PDF 199">
+
+
+<figure id="fig-b199-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch30/b199-0.svg?v=26510c4b14" target="_blank" rel="noopener" title="放大查看通货膨胀与税收负担　·　PDF 199">
+    
+    <img src="/design-notes/economics/ch30/b199-0.svg?v=26510c4b14" width="1429" height="784" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="通货膨胀与税收负担　·　PDF 199">
+    
   </a>
   <figcaption>通货膨胀与税收负担　·　PDF 199</figcaption>
 </figure>

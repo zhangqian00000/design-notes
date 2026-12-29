@@ -1,6 +1,5 @@
 # 第 16 章 · 垄断竞争
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 369–387 页　·　<a href="/design-notes/econ-text/ch16.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 369–387 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -63,9 +62,13 @@
 图16.1总结了市场结构的四种类型。对于任何市场来说所要提的第一个问题是该市场上有多少家企业。如果只有一家企业，该市场就是垄断的。如果只有几家企业，该市场就是寡头。如果有许多企业，我们就需要问另一个问题：企业出售的是相同产品还是有差别的产品？如果这些企业出售有差别的产品，该市场就是垄断竞争的；如果这些企业出售的
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch16/a371-0.svg?v=5" target="_blank" rel="noopener" title="放大查看四种市场结构　·　PDF 371">
-    <img src="/design-notes/economics/ch16/a371-0.svg?v=5" width="1446" height="1119" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="四种市场结构　·　PDF 371">
+
+
+<figure id="fig-a371-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch16/a371-0.svg?v=04ebf4a1d0" target="_blank" rel="noopener" title="放大查看四种市场结构　·　PDF 371">
+    
+    <img src="/design-notes/economics/ch16/a371-0.svg?v=04ebf4a1d0" width="1446" height="1119" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="四种市场结构　·　PDF 371">
+    
   </a>
   <figcaption>四种市场结构　·　PDF 371</figcaption>
 </figure>
@@ -104,9 +107,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch16/a373-0.svg?v=5" target="_blank" rel="noopener" title="放大查看短期中的垄断竞争　·　PDF 373">
-    <img src="/design-notes/economics/ch16/a373-0.svg?v=5" width="1442" height="801" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期中的垄断竞争　·　PDF 373">
+
+
+<figure id="fig-a373-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch16/a373-0.svg?v=a714cd1444" target="_blank" rel="noopener" title="放大查看短期中的垄断竞争　·　PDF 373">
+    
+    <img src="/design-notes/economics/ch16/a373-0.svg?v=a714cd1444" width="1442" height="801" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期中的垄断竞争　·　PDF 373">
+    
   </a>
   <figcaption>短期中的垄断竞争　·　PDF 373</figcaption>
 </figure>
@@ -136,9 +143,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch16/a374-0.svg?v=5" target="_blank" rel="noopener" title="放大查看垄断竞争的长期均衡　·　PDF 374">
-    <img src="/design-notes/economics/ch16/a374-0.svg?v=5" width="1336" height="979" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断竞争的长期均衡　·　PDF 374">
+
+
+<figure id="fig-a374-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch16/a374-0.svg?v=ba7a1c5550" target="_blank" rel="noopener" title="放大查看垄断竞争的长期均衡　·　PDF 374">
+    
+    <img src="/design-notes/economics/ch16/a374-0.svg?v=ba7a1c5550" width="1336" height="979" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断竞争的长期均衡　·　PDF 374">
+    
   </a>
   <figcaption>垄断竞争的长期均衡　·　PDF 374</figcaption>
 </figure>
@@ -178,9 +189,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch16/a375-0.svg?v=5" target="_blank" rel="noopener" title="放大查看垄断竞争和完全竞争　·　PDF 375">
-    <img src="/design-notes/economics/ch16/a375-0.svg?v=5" width="1446" height="772" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断竞争和完全竞争　·　PDF 375">
+
+
+<figure id="fig-a375-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch16/a375-0.svg?v=8df100133b" target="_blank" rel="noopener" title="放大查看垄断竞争和完全竞争　·　PDF 375">
+    
+    <img src="/design-notes/economics/ch16/a375-0.svg?v=8df100133b" width="1446" height="772" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断竞争和完全竞争　·　PDF 375">
+    
   </a>
   <figcaption>垄断竞争和完全竞争　·　PDF 375</figcaption>
 </figure>
@@ -453,9 +468,13 @@ I
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch16/a384-0.svg?v=5" target="_blank" rel="noopener" title="放大查看市场结构比较　·　PDF 384">
-    <img src="/design-notes/economics/ch16/a384-0.svg?v=5" width="1342" height="1311" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="市场结构比较　·　PDF 384">
+
+
+<figure id="fig-a384-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch16/a384-0.svg?v=845093270d" target="_blank" rel="noopener" title="放大查看市场结构比较　·　PDF 384">
+    
+    <img src="/design-notes/economics/ch16/a384-0.svg?v=845093270d" width="1342" height="1311" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="市场结构比较　·　PDF 384">
+    
   </a>
   <figcaption>市场结构比较　·　PDF 384</figcaption>
 </figure>

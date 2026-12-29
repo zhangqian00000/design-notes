@@ -1,6 +1,5 @@
 # 第 4 章 · 供给与需求的市场力量
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 91–116 页　·　<a href="/design-notes/econ-text/ch04.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 91–116 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -105,9 +104,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a094-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-1　Catherine 的需求表和需求曲线">
-    <img src="/design-notes/economics/ch04/a094-0.svg?v=5" width="1080" height="550" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-1　Catherine 的需求表和需求曲线">
+
+
+<figure id="fig-a094-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a094-0.svg?v=2ec8b84367" target="_blank" rel="noopener" title="放大查看图 4-1　Catherine 的需求表和需求曲线">
+    
+    <img src="/design-notes/economics/ch04/a094-0.svg?v=2ec8b84367" width="1080" height="550" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-1　Catherine 的需求表和需求曲线">
+    
   </a>
   <figcaption>图 4-1　Catherine 的需求表和需求曲线</figcaption>
 </figure>
@@ -132,9 +135,13 @@
 图4.2中的图形表示了对应于这些需求表的需求曲线。要注意的是，我们把个人需求曲线水平相加得出市场需求曲线。这就是说，为了得出任何一种价格水平下的总需求量，我们要把在个人需求曲线的横轴上标出的个人需求量相加。由于我们想要分析市场如何运行，所以我们最经常使用的将是市场需求曲线。市场需求曲线表示在所有影响消费者想购买的数量的其他因素保持不变时，一种物品的总需求量如何随该物品价格的变动而变动。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a095-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-2　市场需求是个人需求之和">
-    <img src="/design-notes/economics/ch04/a095-0.svg?v=5" width="1080" height="710" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-2　市场需求是个人需求之和">
+
+
+<figure id="fig-a095-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a095-0.svg?v=89ac543095" target="_blank" rel="noopener" title="放大查看图 4-2　市场需求是个人需求之和">
+    
+    <img src="/design-notes/economics/ch04/a095-0.svg?v=89ac543095" width="1080" height="710" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-2　市场需求是个人需求之和">
+    
   </a>
   <figcaption>图 4-2　市场需求是个人需求之和</figcaption>
 </figure>
@@ -158,9 +165,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a096-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-3　需求曲线的移动　·　PDF 96">
-    <img src="/design-notes/economics/ch04/a096-0.svg?v=5" width="1364" height="984" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-3　需求曲线的移动　·　PDF 96">
+
+
+<figure id="fig-a096-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a096-0.svg?v=e900f030aa" target="_blank" rel="noopener" title="放大查看图 4-3　需求曲线的移动　·　PDF 96">
+    
+    <img src="/design-notes/economics/ch04/a096-0.svg?v=e900f030aa" width="842" height="514" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-3　需求曲线的移动　·　PDF 96">
+    
   </a>
   <figcaption>图 4-3　需求曲线的移动　·　PDF 96</figcaption>
 </figure>
@@ -205,9 +216,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a097-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 4-1　影响买者的变量　·　PDF 97">
-    <img src="/design-notes/economics/ch04/a097-0.svg?v=5" width="1431" height="643" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-1　影响买者的变量　·　PDF 97">
+
+
+<figure id="fig-a097-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a097-0.svg?v=1aabdd0872" target="_blank" rel="noopener" title="放大查看表 4-1　影响买者的变量　·　PDF 97">
+    
+    <img src="/design-notes/economics/ch04/a097-0.svg?v=1aabdd0872" width="640" height="423" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-1　影响买者的变量　·　PDF 97">
+    
   </a>
   <figcaption>表 4-1　影响买者的变量　·　PDF 97</figcaption>
 </figure>
@@ -235,9 +250,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a098-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-4　需求曲线的移动与沿着需求曲线的变动　·　PDF 98">
-    <img src="/design-notes/economics/ch04/a098-0.svg?v=5" width="1351" height="2112" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-4　需求曲线的移动与沿着需求曲线的变动　·　PDF 98">
+
+
+<figure id="fig-a098-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a098-0.svg?v=84d2dcafe7" target="_blank" rel="noopener" title="放大查看图 4-4　需求曲线的移动与沿着需求曲线的变动　·　PDF 98">
+    
+    <img src="/design-notes/economics/ch04/a098-0.svg?v=84d2dcafe7" width="808" height="916" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-4　需求曲线的移动与沿着需求曲线的变动　·　PDF 98">
+    
   </a>
   <figcaption>图 4-4　需求曲线的移动与沿着需求曲线的变动　·　PDF 98</figcaption>
 </figure>
@@ -289,9 +308,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a100-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-5　Ben 的供给表与供给曲线　·　PDF 100">
-    <img src="/design-notes/economics/ch04/a100-0.svg?v=5" width="1362" height="1853" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-5　Ben 的供给表与供给曲线　·　PDF 100">
+
+
+<figure id="fig-a100-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a100-0.svg?v=bc615b638b" target="_blank" rel="noopener" title="放大查看图 4-5　Ben 的供给表与供给曲线　·　PDF 100">
+    
+    <img src="/design-notes/economics/ch04/a100-0.svg?v=bc615b638b" width="790" height="526" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-5　Ben 的供给表与供给曲线　·　PDF 100">
+    
   </a>
   <figcaption>图 4-5　Ben 的供给表与供给曲线　·　PDF 100</figcaption>
 </figure>
@@ -315,9 +338,15 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a101-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-6　市场供给是个人供给之和　·　PDF 101">
-    <img src="/design-notes/economics/ch04/a101-0.svg?v=5" width="1365" height="1226" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-6　市场供给是个人供给之和　·　PDF 101">
+
+
+<figure id="fig-a101-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a101-0.svg?v=b79a69306b" target="_blank" rel="noopener" title="放大查看图 4-6　市场供给是个人供给之和　·　PDF 101">
+    <picture>
+      <source media="(max-width: 575px)" srcset="/design-notes/economics/ch04/a101-0-phone.svg?v=c2ecc2bab4" width="540" height="1870">
+    
+    <img src="/design-notes/economics/ch04/a101-0.svg?v=b79a69306b" width="1040" height="810" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-6　市场供给是个人供给之和　·　PDF 101">
+    </picture>
   </a>
   <figcaption>图 4-6　市场供给是个人供给之和　·　PDF 101</figcaption>
 </figure>
@@ -344,9 +373,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a102-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-7　供给曲线的移动　·　PDF 102">
-    <img src="/design-notes/economics/ch04/a102-0.svg?v=5" width="1360" height="1020" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-7　供给曲线的移动　·　PDF 102">
+
+
+<figure id="fig-a102-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a102-0.svg?v=a220e565c2" target="_blank" rel="noopener" title="放大查看图 4-7　供给曲线的移动　·　PDF 102">
+    
+    <img src="/design-notes/economics/ch04/a102-0.svg?v=a220e565c2" width="842" height="514" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-7　供给曲线的移动　·　PDF 102">
+    
   </a>
   <figcaption>图 4-7　供给曲线的移动　·　PDF 102</figcaption>
 </figure>
@@ -381,9 +414,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a103-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 4-2　影响卖者的变量　·　PDF 103">
-    <img src="/design-notes/economics/ch04/a103-0.svg?v=5" width="1364" height="611" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-2　影响卖者的变量　·　PDF 103">
+
+
+<figure id="fig-a103-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a103-0.svg?v=4e230d569c" target="_blank" rel="noopener" title="放大查看表 4-2　影响卖者的变量　·　PDF 103">
+    
+    <img src="/design-notes/economics/ch04/a103-0.svg?v=4e230d569c" width="640" height="366" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-2　影响卖者的变量　·　PDF 103">
+    
   </a>
   <figcaption>表 4-2　影响卖者的变量　·　PDF 103</figcaption>
 </figure>
@@ -418,9 +455,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a104-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-8　供给与需求的均衡">
-    <img src="/design-notes/economics/ch04/a104-0.svg?v=5" width="1000" height="580" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-8　供给与需求的均衡">
+
+
+<figure id="fig-a104-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a104-0.svg?v=6c7928a830" target="_blank" rel="noopener" title="放大查看图 4-8　供给与需求的均衡">
+    
+    <img src="/design-notes/economics/ch04/a104-0.svg?v=6c7928a830" width="1000" height="580" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-8　供给与需求的均衡">
+    
   </a>
   <figcaption>图 4-8　供给与需求的均衡</figcaption>
 </figure>
@@ -454,9 +495,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a105-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-9　非均衡的市场　·　PDF 105">
-    <img src="/design-notes/economics/ch04/a105-0.svg?v=5" width="1433" height="1981" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-9　非均衡的市场　·　PDF 105">
+
+
+<figure id="fig-a105-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a105-0.svg?v=a145184583" target="_blank" rel="noopener" title="放大查看图 4-9　非均衡的市场　·　PDF 105">
+    
+    <img src="/design-notes/economics/ch04/a105-0.svg?v=a145184583" width="830" height="1024" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-9　非均衡的市场　·　PDF 105">
+    
   </a>
   <figcaption>图 4-9　非均衡的市场　·　PDF 105</figcaption>
 </figure>
@@ -485,9 +530,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a106-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 4-3　分析均衡变动的三个步骤　·　PDF 106">
-    <img src="/design-notes/economics/ch04/a106-0.svg?v=5" width="1368" height="419" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-3　分析均衡变动的三个步骤　·　PDF 106">
+
+
+<figure id="fig-a106-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a106-0.svg?v=88746e541c" target="_blank" rel="noopener" title="放大查看表 4-3　分析均衡变动的三个步骤　·　PDF 106">
+    
+    <img src="/design-notes/economics/ch04/a106-0.svg?v=88746e541c" width="640" height="284" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-3　分析均衡变动的三个步骤　·　PDF 106">
+    
   </a>
   <figcaption>表 4-3　分析均衡变动的三个步骤　·　PDF 106</figcaption>
 </figure>
@@ -512,9 +561,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a107-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-10　需求增加如何影响均衡　·　PDF 107">
-    <img src="/design-notes/economics/ch04/a107-0.svg?v=5" width="1434" height="1032" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-10　需求增加如何影响均衡　·　PDF 107">
+
+
+<figure id="fig-a107-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a107-0.svg?v=33f4596286" target="_blank" rel="noopener" title="放大查看图 4-10　需求增加如何影响均衡　·　PDF 107">
+    
+    <img src="/design-notes/economics/ch04/a107-0.svg?v=33f4596286" width="830" height="518" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-10　需求增加如何影响均衡　·　PDF 107">
+    
   </a>
   <figcaption>图 4-10　需求增加如何影响均衡　·　PDF 107</figcaption>
 </figure>
@@ -550,9 +603,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a108-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-11　供给减少如何影响均衡　·　PDF 108">
-    <img src="/design-notes/economics/ch04/a108-0.svg?v=5" width="1334" height="1018" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-11　供给减少如何影响均衡　·　PDF 108">
+
+
+<figure id="fig-a108-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a108-0.svg?v=88cbc4a241" target="_blank" rel="noopener" title="放大查看图 4-11　供给减少如何影响均衡　·　PDF 108">
+    
+    <img src="/design-notes/economics/ch04/a108-0.svg?v=88cbc4a241" width="830" height="518" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-11　供给减少如何影响均衡　·　PDF 108">
+    
   </a>
   <figcaption>图 4-11　供给减少如何影响均衡　·　PDF 108</figcaption>
 </figure>
@@ -584,9 +641,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a109-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 4-12　供给和需求的移动　·　PDF 109">
-    <img src="/design-notes/economics/ch04/a109-0.svg?v=5" width="1424" height="2191" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-12　供给和需求的移动　·　PDF 109">
+
+
+<figure id="fig-a109-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a109-0.svg?v=25667ef719" target="_blank" rel="noopener" title="放大查看图 4-12　供给和需求的移动　·　PDF 109">
+    
+    <img src="/design-notes/economics/ch04/a109-0.svg?v=25667ef719" width="830" height="1024" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 4-12　供给和需求的移动　·　PDF 109">
+    
   </a>
   <figcaption>图 4-12　供给和需求的移动　·　PDF 109</figcaption>
 </figure>
@@ -606,11 +667,15 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch04/a110-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 4-4　供给、需求变动与均衡价格和数量　·　PDF 110">
-    <img src="/design-notes/economics/ch04/a110-0.svg?v=5" width="1357" height="559" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-4　供给、需求变动与均衡价格和数量　·　PDF 110">
+
+
+<figure id="fig-a110-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch04/a110-0.svg?v=beda84df88" target="_blank" rel="noopener" title="放大查看表 4-4　当供给或需求移动时，价格和数量会发生什么变动　·　PDF 110">
+    
+    <img src="/design-notes/economics/ch04/a110-0.svg?v=beda84df88" width="640" height="348" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 4-4　当供给或需求移动时，价格和数量会发生什么变动　·　PDF 110">
+    
   </a>
-  <figcaption>表 4-4　供给、需求变动与均衡价格和数量　·　PDF 110</figcaption>
+  <figcaption>表 4-4　当供给或需求移动时，价格和数量会发生什么变动　·　PDF 110</figcaption>
 </figure>
 
 

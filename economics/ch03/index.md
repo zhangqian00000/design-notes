@@ -1,6 +1,5 @@
 # 第 3 章 · 相互依存性与贸易的好处
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 72–88 页　·　<a href="/design-notes/econ-text/ch03.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 72–88 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -49,9 +48,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch03/a074-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 3-1　生产可能性边界　·　PDF 74">
-    <img src="/design-notes/economics/ch03/a074-0.svg?v=5" width="1392" height="2033" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 3-1　生产可能性边界　·　PDF 74">
+
+
+<figure id="fig-a074-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch03/a074-0.svg?v=98e44ff12d" target="_blank" rel="noopener" title="放大查看图 3-1　生产可能性边界　·　PDF 74">
+    
+    <img src="/design-notes/economics/ch03/a074-0.svg?v=98e44ff12d" width="1392" height="2033" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 3-1　生产可能性边界　·　PDF 74">
+    
   </a>
   <figcaption>图 3-1　生产可能性边界　·　PDF 74</figcaption>
 </figure>
@@ -99,9 +102,13 @@ Rose：噢，可它对我也是有好处的！如果我每天用6小时养牛，
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch03/a076-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 3-2　贸易如何扩大了消费机会的集合　·　PDF 76">
-    <img src="/design-notes/economics/ch03/a076-0.svg?v=5" width="1369" height="2398" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 3-2　贸易如何扩大了消费机会的集合　·　PDF 76">
+
+
+<figure id="fig-a076-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch03/a076-0.svg?v=f4983a7400" target="_blank" rel="noopener" title="放大查看图 3-2　贸易如何扩大了消费机会的集合　·　PDF 76">
+    
+    <img src="/design-notes/economics/ch03/a076-0.svg?v=f4983a7400" width="1369" height="2398" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 3-2　贸易如何扩大了消费机会的集合　·　PDF 76">
+    
   </a>
   <figcaption>图 3-2　贸易如何扩大了消费机会的集合　·　PDF 76</figcaption>
 </figure>
@@ -172,9 +179,13 @@ Rose对贸易所带来的好处的解释虽然正确，但也引出了一个疑�
 表3.1表示两个生产者生产牛肉和土豆的机会成本。需要注意的是，牛肉的机会成本是土豆的机会成本的倒数。由于1盎司土豆要花费Rose1/2盎司的牛肉，所以，1盎司牛肉要花费Rose2盎司的土豆。同样，由于1盎司土豆要花费Frank1/4盎司牛肉，所以，1盎司牛肉要花费Frank4盎司土豆。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch03/a078-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 3-1　牛肉和土豆的机会成本">
-    <img src="/design-notes/economics/ch03/a078-0.svg?v=5" width="728" height="195" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 3-1　牛肉和土豆的机会成本">
+
+
+<figure id="fig-a078-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch03/a078-0.svg?v=6b7998af73" target="_blank" rel="noopener" title="放大查看表 3-1　牛肉和土豆的机会成本">
+    
+    <img src="/design-notes/economics/ch03/a078-0.svg?v=6b7998af73" width="728" height="195" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 3-1　牛肉和土豆的机会成本">
+    
   </a>
   <figcaption>表 3-1　牛肉和土豆的机会成本</figcaption>
 </figure>

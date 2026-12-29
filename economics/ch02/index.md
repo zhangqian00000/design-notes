@@ -1,6 +1,5 @@
 # 第 2 章 · 像经济学家一样思考
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 42–71 页　·　<a href="/design-notes/econ-text/ch02.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 42–71 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -99,9 +98,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a046-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2-1　循环流量图">
-    <img src="/design-notes/economics/ch02/a046-0.svg?v=5" width="980" height="686" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2-1　循环流量图">
+
+
+<figure id="fig-a046-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a046-0.svg?v=5231a615d6" target="_blank" rel="noopener" title="放大查看图 2-1　循环流量图">
+    
+    <img src="/design-notes/economics/ch02/a046-0.svg?v=5231a615d6" width="980" height="686" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2-1　循环流量图">
+    
   </a>
   <figcaption>图 2-1　循环流量图</figcaption>
 </figure>
@@ -142,9 +145,13 @@
 图2.2表示这个经济的生产可能性边界。如果这个经济把全部资源都用于汽车行业，该经济将生产10辆汽车而不生产电脑。如果它把全部资源都用于电脑行业，该经济将生产3000台电脑而不生产汽车。生产可能性边界的两个端点代表这两种极端的可能性。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a047-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2-2　生产可能性边界">
-    <img src="/design-notes/economics/ch02/a047-0.svg?v=5" width="890" height="665" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2-2　生产可能性边界">
+
+
+<figure id="fig-a047-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a047-0.svg?v=8baf3c4d4f" target="_blank" rel="noopener" title="放大查看图 2-2　生产可能性边界">
+    
+    <img src="/design-notes/economics/ch02/a047-0.svg?v=8baf3c4d4f" width="890" height="665" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2-2　生产可能性边界">
+    
   </a>
   <figcaption>图 2-2　生产可能性边界</figcaption>
 </figure>
@@ -187,9 +194,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a049-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2-3　生产可能性边界的移动">
-    <img src="/design-notes/economics/ch02/a049-0.svg?v=5" width="890" height="665" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2-3　生产可能性边界的移动">
+
+
+<figure id="fig-a049-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a049-0.svg?v=5caf3b52e2" target="_blank" rel="noopener" title="放大查看图 2-3　生产可能性边界的移动">
+    
+    <img src="/design-notes/economics/ch02/a049-0.svg?v=5caf3b52e2" width="890" height="665" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2-3　生产可能性边界的移动">
+    
   </a>
   <figcaption>图 2-3　生产可能性边界的移动</figcaption>
 </figure>
@@ -391,9 +402,13 @@ Norm：政府应该提高最低工资。
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a056-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 2-1　大多数经济学家同意的主张">
-    <img src="/design-notes/economics/ch02/a056-0.svg?v=5" width="948" height="1413" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 2-1　大多数经济学家同意的主张">
+
+
+<figure id="fig-a056-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a056-0.svg?v=20fa10a120" target="_blank" rel="noopener" title="放大查看表 2-1　大多数经济学家同意的主张">
+    
+    <img src="/design-notes/economics/ch02/a056-0.svg?v=20fa10a120" width="948" height="1413" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 2-1　大多数经济学家同意的主张">
+    
   </a>
   <figcaption>表 2-1　大多数经济学家同意的主张</figcaption>
 </figure>
@@ -534,9 +549,13 @@ Newell认为，要解决这个问题，有谁能比处理过德国和希腊当�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a063-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2A-1　图形的类型　·　PDF 63">
-    <img src="/design-notes/economics/ch02/a063-0.svg?v=5" width="1263" height="2504" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-1　图形的类型　·　PDF 63">
+
+
+<figure id="fig-a063-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a063-0.svg?v=fc71a15bf1" target="_blank" rel="noopener" title="放大查看图 2A-1　图形的类型　·　PDF 63">
+    
+    <img src="/design-notes/economics/ch02/a063-0.svg?v=fc71a15bf1" width="1263" height="2504" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-1　图形的类型　·　PDF 63">
+    
   </a>
   <figcaption>图 2A-1　图形的类型　·　PDF 63</figcaption>
 </figure>
@@ -561,9 +580,13 @@ Newell认为，要解决这个问题，有谁能比处理过德国和希腊当�
 图2A·2标出了Albert E.、Alfred E.和他们同班同学的平均绩点与对应的学习时间。这种类型的图称为散点图，因为它描述了不连续的各点。在看这个图时，我们马上会注意到，越是向右的点（表示学习时间更多），位置越高（表示平均绩点越高）。由于学习时间与平均绩点一般是同方向变动的，因此我们说，这两个变量有一种正相关关系。与此相比，如果画出参加聚会的时间与学习成绩之间关系的图形，我们很可能发现，参加聚会时间多与成绩低相关。由于这些变量一般是反方向变动的，我们把这种情况称为负相关关系。在这两种情况下，坐标系都使我们可以轻而易举地看出两个变量之间的相关性。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a064-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2A-2　运用坐标系">
-    <img src="/design-notes/economics/ch02/a064-0.svg?v=5" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-2　运用坐标系">
+
+
+<figure id="fig-a064-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a064-0.svg?v=1259337a51" target="_blank" rel="noopener" title="放大查看图 2A-2　运用坐标系">
+    
+    <img src="/design-notes/economics/ch02/a064-0.svg?v=1259337a51" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-2　运用坐标系">
+    
   </a>
   <figcaption>图 2A-2　运用坐标系</figcaption>
 </figure>
@@ -589,9 +612,13 @@ Newell认为，要解决这个问题，有谁能比处理过德国和希腊当�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a065-0.svg?v=5" target="_blank" rel="noopener" title="放大查看表 2A-1　Emma 购买的小说数量">
-    <img src="/design-notes/economics/ch02/a065-0.svg?v=5" width="882" height="512" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 2A-1　Emma 购买的小说数量">
+
+
+<figure id="fig-a065-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a065-0.svg?v=7a03bf2d67" target="_blank" rel="noopener" title="放大查看表 2A-1　Emma 购买的小说数量">
+    
+    <img src="/design-notes/economics/ch02/a065-0.svg?v=7a03bf2d67" width="882" height="512" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 2A-1　Emma 购买的小说数量">
+    
   </a>
   <figcaption>表 2A-1　Emma 购买的小说数量</figcaption>
 </figure>
@@ -611,9 +638,13 @@ Newell认为，要解决这个问题，有谁能比处理过德国和希腊当�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a066-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2A-3　需求曲线">
-    <img src="/design-notes/economics/ch02/a066-0.svg?v=5" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-3　需求曲线">
+
+
+<figure id="fig-a066-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a066-0.svg?v=a9c4ca9502" target="_blank" rel="noopener" title="放大查看图 2A-3　需求曲线">
+    
+    <img src="/design-notes/economics/ch02/a066-0.svg?v=a9c4ca9502" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-3　需求曲线">
+    
   </a>
   <figcaption>图 2A-3　需求曲线</figcaption>
 </figure>
@@ -636,9 +667,13 @@ Newell认为，要解决这个问题，有谁能比处理过德国和希腊当�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a067-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2A-4　需求曲线的移动">
-    <img src="/design-notes/economics/ch02/a067-0.svg?v=5" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-4　需求曲线的移动">
+
+
+<figure id="fig-a067-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a067-0.svg?v=d57a2b8f45" target="_blank" rel="noopener" title="放大查看图 2A-4　需求曲线的移动">
+    
+    <img src="/design-notes/economics/ch02/a067-0.svg?v=d57a2b8f45" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-4　需求曲线的移动">
+    
   </a>
   <figcaption>图 2A-4　需求曲线的移动</figcaption>
 </figure>
@@ -663,9 +698,13 @@ Newell认为，要解决这个问题，有谁能比处理过德国和希腊当�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a068-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2A-5　计算一条直线的斜率">
-    <img src="/design-notes/economics/ch02/a068-0.svg?v=5" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-5　计算一条直线的斜率">
+
+
+<figure id="fig-a068-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a068-0.svg?v=72b9a8d762" target="_blank" rel="noopener" title="放大查看图 2A-5　计算一条直线的斜率">
+    
+    <img src="/design-notes/economics/ch02/a068-0.svg?v=72b9a8d762" width="880" height="622" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-5　计算一条直线的斜率">
+    
   </a>
   <figcaption>图 2A-5　计算一条直线的斜率</figcaption>
 </figure>
@@ -714,9 +753,13 @@ Emma需求曲线的斜率告诉我们，她的购买量会对价格变动做出�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a070-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2A-6　有一个被忽略的变量的图形">
-    <img src="/design-notes/economics/ch02/a070-0.svg?v=5" width="820" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-6　有一个被忽略的变量的图形">
+
+
+<figure id="fig-a070-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a070-0.svg?v=3632131684" target="_blank" rel="noopener" title="放大查看图 2A-6　有一个被忽略的变量的图形">
+    
+    <img src="/design-notes/economics/ch02/a070-0.svg?v=3632131684" width="820" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-6　有一个被忽略的变量的图形">
+    
   </a>
   <figcaption>图 2A-6　有一个被忽略的变量的图形</figcaption>
 </figure>
@@ -732,9 +775,13 @@ Emma需求曲线的斜率告诉我们，她的购买量会对价格变动做出�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a070-1.svg?v=5" target="_blank" rel="noopener" title="放大查看相关性与因果关系　·　PDF 70">
-    <img src="/design-notes/economics/ch02/a070-1.svg?v=5" width="1363" height="687" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="相关性与因果关系　·　PDF 70">
+
+
+<figure id="fig-a070-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a070-1.svg?v=0298348ffa" target="_blank" rel="noopener" title="放大查看相关性与因果关系　·　PDF 70">
+    
+    <img src="/design-notes/economics/ch02/a070-1.svg?v=0298348ffa" width="1363" height="687" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="相关性与因果关系　·　PDF 70">
+    
   </a>
   <figcaption>相关性与因果关系　·　PDF 70</figcaption>
 </figure>
@@ -754,9 +801,13 @@ Emma需求曲线的斜率告诉我们，她的购买量会对价格变动做出�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch02/a071-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 2A-7　表示反向因果关系的图形">
-    <img src="/design-notes/economics/ch02/a071-0.svg?v=5" width="820" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-7　表示反向因果关系的图形">
+
+
+<figure id="fig-a071-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch02/a071-0.svg?v=2242bccafa" target="_blank" rel="noopener" title="放大查看图 2A-7　表示反向因果关系的图形">
+    
+    <img src="/design-notes/economics/ch02/a071-0.svg?v=2242bccafa" width="820" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 2A-7　表示反向因果关系的图形">
+    
   </a>
   <figcaption>图 2A-7　表示反向因果关系的图形</figcaption>
 </figure>

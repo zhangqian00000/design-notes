@@ -1,6 +1,5 @@
 # 第 19 章 · 收入与歧视
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 439–457 页　·　<a href="/design-notes/econ-text/ch19.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 439–457 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -75,9 +74,13 @@
 表19.1提供了大学毕业生的平均收入与高中毕业后再也没有接受任何教育的人的平均收入的数据。这些数据说明，教育的货币报酬在增加。1975年，一个有大学学位的男性的平均收入比没有大学学位的男性的平均收入高42％；到2011年，这个数字上升到75％。对于女性来说，
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch19/a441-0.svg?v=5" target="_blank" rel="noopener" title="放大查看教育与收入　·　PDF 441">
-    <img src="/design-notes/economics/ch19/a441-0.svg?v=5" width="1446" height="943" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="教育与收入　·　PDF 441">
+
+
+<figure id="fig-a441-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch19/a441-0.svg?v=dbadc3be4f" target="_blank" rel="noopener" title="放大查看教育与收入　·　PDF 441">
+    
+    <img src="/design-notes/economics/ch19/a441-0.svg?v=dbadc3be4f" width="1446" height="943" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="教育与收入　·　PDF 441">
+    
   </a>
   <figcaption>教育与收入　·　PDF 441</figcaption>
 </figure>
@@ -287,9 +290,13 @@ Hamermesh和Biddle发现，漂亮值钱。那些被认为更有魅力的人的�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch19/a448-0.svg?v=5" target="_blank" rel="noopener" title="放大查看不同群体的收入差异　·　PDF 448">
-    <img src="/design-notes/economics/ch19/a448-0.svg?v=5" width="1366" height="691" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同群体的收入差异　·　PDF 448">
+
+
+<figure id="fig-a448-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch19/a448-0.svg?v=2a976bc65b" target="_blank" rel="noopener" title="放大查看不同群体的收入差异　·　PDF 448">
+    
+    <img src="/design-notes/economics/ch19/a448-0.svg?v=2a976bc65b" width="1366" height="691" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同群体的收入差异　·　PDF 448">
+    
   </a>
   <figcaption>不同群体的收入差异　·　PDF 448</figcaption>
 </figure>

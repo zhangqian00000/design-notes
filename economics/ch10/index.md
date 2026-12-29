@@ -1,6 +1,5 @@
 # 第 10 章 · 外部性
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 231–252 页　·　<a href="/design-notes/econ-text/ch10.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 231–252 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -69,11 +68,15 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch10/a233-0.svg?v=5" target="_blank" rel="noopener" title="放大查看市场均衡　·　PDF 233">
-    <img src="/design-notes/economics/ch10/a233-0.svg?v=5" width="1446" height="997" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="市场均衡　·　PDF 233">
+
+
+<figure id="fig-a233-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch10/a233-0.svg?v=01fc8df833" target="_blank" rel="noopener" title="放大查看图 10-1　铝市场　·　PDF 233">
+    
+    <img src="/design-notes/economics/ch10/a233-0.svg?v=01fc8df833" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 10-1　铝市场　·　PDF 233">
+    
   </a>
-  <figcaption>市场均衡　·　PDF 233</figcaption>
+  <figcaption>图 10-1　铝市场　·　PDF 233</figcaption>
 </figure>
 
 
@@ -109,11 +112,15 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch10/a234-0.svg?v=5" target="_blank" rel="noopener" title="放大查看负外部性与社会成本　·　PDF 234">
-    <img src="/design-notes/economics/ch10/a234-0.svg?v=5" width="1345" height="1061" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="负外部性与社会成本　·　PDF 234">
+
+
+<figure id="fig-a234-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch10/a234-0.svg?v=0d96043962" target="_blank" rel="noopener" title="放大查看图 10-2　污染和社会最优　·　PDF 234">
+    
+    <img src="/design-notes/economics/ch10/a234-0.svg?v=0d96043962" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 10-2　污染和社会最优　·　PDF 234">
+    
   </a>
-  <figcaption>负外部性与社会成本　·　PDF 234</figcaption>
+  <figcaption>图 10-2　污染和社会最优　·　PDF 234</figcaption>
 </figure>
 
 
@@ -149,11 +156,15 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch10/a235-0.svg?v=5" target="_blank" rel="noopener" title="放大查看正外部性与社会价值　·　PDF 235">
-    <img src="/design-notes/economics/ch10/a235-0.svg?v=5" width="1446" height="918" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="正外部性与社会价值　·　PDF 235">
+
+
+<figure id="fig-a235-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch10/a235-0.svg?v=cda49c7803" target="_blank" rel="noopener" title="放大查看图 10-3　教育与社会最优　·　PDF 235">
+    
+    <img src="/design-notes/economics/ch10/a235-0.svg?v=cda49c7803" width="680" height="544" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 10-3　教育与社会最优　·　PDF 235">
+    
   </a>
-  <figcaption>正外部性与社会价值　·　PDF 235</figcaption>
+  <figcaption>图 10-3　教育与社会最优　·　PDF 235</figcaption>
 </figure>
 
 
@@ -392,11 +403,15 @@ GI灬er先生是哈佛大学经济学教授。
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch10/a243-0.svg?v=5" target="_blank" rel="noopener" title="放大查看矫正税与污染许可证　·　PDF 243">
-    <img src="/design-notes/economics/ch10/a243-0.svg?v=5" width="1446" height="802" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="矫正税与污染许可证　·　PDF 243">
+
+
+<figure id="fig-a243-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch10/a243-0.svg?v=40db67be99" target="_blank" rel="noopener" title="放大查看图 10-4　矫正税和污染许可证的相等性　·　PDF 243">
+    
+    <img src="/design-notes/economics/ch10/a243-0.svg?v=40db67be99" width="680" height="1088" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 10-4　矫正税和污染许可证的相等性　·　PDF 243">
+    
   </a>
-  <figcaption>矫正税与污染许可证　·　PDF 243</figcaption>
+  <figcaption>图 10-4　矫正税和污染许可证的相等性　·　PDF 243</figcaption>
 </figure>
 
 

@@ -1,6 +1,5 @@
 # 第 31 章 · 开放经济的宏观经济学：基本概念
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 209–231 页　·　<a href="/design-notes/econ-text/ch31.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 209–231 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -94,9 +93,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch31/b211-0.svg?v=5" target="_blank" rel="noopener" title="放大查看美国的进出口　·　PDF 211">
-    <img src="/design-notes/economics/ch31/b211-0.svg?v=5" width="1453" height="1075" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="美国的进出口　·　PDF 211">
+
+
+<figure id="fig-b211-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch31/b211-0.svg?v=5fcc024c2f" target="_blank" rel="noopener" title="放大查看美国的进出口　·　PDF 211">
+    
+    <img src="/design-notes/economics/ch31/b211-0.svg?v=5fcc024c2f" width="1453" height="1075" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="美国的进出口　·　PDF 211">
+    
   </a>
   <figcaption>美国的进出口　·　PDF 211</figcaption>
 </figure>
@@ -324,9 +327,13 @@ S=7+NX
 表3凵总结了迄今为止本章提出的许多思想。它描述了一个开放经济的三种可能：有贸易赤字的国家、贸易平衡的国家以及有贸易盈余的
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch31/b217-0.svg?v=5" target="_blank" rel="noopener" title="放大查看储蓄、投资与国际流动　·　PDF 217">
-    <img src="/design-notes/economics/ch31/b217-0.svg?v=5" width="1442" height="608" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="储蓄、投资与国际流动　·　PDF 217">
+
+
+<figure id="fig-b217-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch31/b217-0.svg?v=51f35f2898" target="_blank" rel="noopener" title="放大查看储蓄、投资与国际流动　·　PDF 217">
+    
+    <img src="/design-notes/economics/ch31/b217-0.svg?v=51f35f2898" width="1442" height="608" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="储蓄、投资与国际流动　·　PDF 217">
+    
   </a>
   <figcaption>储蓄、投资与国际流动　·　PDF 217</figcaption>
 </figure>
@@ -382,9 +389,13 @@ S=7+NX
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch31/b219-0.svg?v=5" target="_blank" rel="noopener" title="放大查看国民储蓄、国内投资与资本净流出　·　PDF 219">
-    <img src="/design-notes/economics/ch31/b219-0.svg?v=5" width="1469" height="1951" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="国民储蓄、国内投资与资本净流出　·　PDF 219">
+
+
+<figure id="fig-b219-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch31/b219-0.svg?v=1719972519" target="_blank" rel="noopener" title="放大查看国民储蓄、国内投资与资本净流出　·　PDF 219">
+    
+    <img src="/design-notes/economics/ch31/b219-0.svg?v=1719972519" width="1469" height="1951" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="国民储蓄、国内投资与资本净流出　·　PDF 219">
+    
   </a>
   <figcaption>国民储蓄、国内投资与资本净流出　·　PDF 219</figcaption>
 </figure>
@@ -618,9 +629,13 @@ e=P·/P
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch31/b226-0.svg?v=5" target="_blank" rel="noopener" title="放大查看物价水平与名义汇率　·　PDF 226">
-    <img src="/design-notes/economics/ch31/b226-0.svg?v=5" width="1442" height="1196" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="物价水平与名义汇率　·　PDF 226">
+
+
+<figure id="fig-b226-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch31/b226-0.svg?v=86d8823dae" target="_blank" rel="noopener" title="放大查看物价水平与名义汇率　·　PDF 226">
+    
+    <img src="/design-notes/economics/ch31/b226-0.svg?v=86d8823dae" width="1442" height="1196" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="物价水平与名义汇率　·　PDF 226">
+    
   </a>
   <figcaption>物价水平与名义汇率　·　PDF 226</figcaption>
 </figure>
@@ -674,9 +689,13 @@ Robert HaII，ed．，/可7“五0“（Chicago：University of Chieago Press，
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch31/b228-0.svg?v=5" target="_blank" rel="noopener" title="放大查看各国物价与汇率　·　PDF 228">
-    <img src="/design-notes/economics/ch31/b228-0.svg?v=5" width="1442" height="600" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国物价与汇率　·　PDF 228">
+
+
+<figure id="fig-b228-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch31/b228-0.svg?v=3d9a4184ac" target="_blank" rel="noopener" title="放大查看各国物价与汇率　·　PDF 228">
+    
+    <img src="/design-notes/economics/ch31/b228-0.svg?v=3d9a4184ac" width="1442" height="600" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国物价与汇率　·　PDF 228">
+    
   </a>
   <figcaption>各国物价与汇率　·　PDF 228</figcaption>
 </figure>

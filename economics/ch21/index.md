@@ -1,6 +1,5 @@
 # 第 21 章 · 消费者选择理论
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 483–508 页　·　<a href="/design-notes/econ-text/ch21.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 483–508 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -45,9 +44,13 @@
 图21q中的表格说明了消费者可以购买的比萨饼和百事可乐的多种组合。该表的第一行数据表示，如果消费者把全部收入用于买比萨饼，他一个月可以吃100个比萨饼，但此时就不能买百事可乐；第二行数据表示另一种可能的消费组合：90个比萨饼和50升百事可乐；以此类推。表
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a484-0.svg?v=5" target="_blank" rel="noopener" title="放大查看消费者的预算约束线　·　PDF 484">
-    <img src="/design-notes/economics/ch21/a484-0.svg?v=5" width="1364" height="1634" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费者的预算约束线　·　PDF 484">
+
+
+<figure id="fig-a484-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a484-0.svg?v=bc1a0a5881" target="_blank" rel="noopener" title="放大查看消费者的预算约束线　·　PDF 484">
+    
+    <img src="/design-notes/economics/ch21/a484-0.svg?v=bc1a0a5881" width="1364" height="1634" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费者的预算约束线　·　PDF 484">
+    
   </a>
   <figcaption>消费者的预算约束线　·　PDF 484</figcaption>
 </figure>
@@ -102,9 +105,13 @@
 圈2新消费者偏好
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a486-0.svg?v=5" target="_blank" rel="noopener" title="放大查看无差异曲线　·　PDF 486">
-    <img src="/design-notes/economics/ch21/a486-0.svg?v=5" width="1341" height="928" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="无差异曲线　·　PDF 486">
+
+
+<figure id="fig-a486-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a486-0.svg?v=b3c9165eb5" target="_blank" rel="noopener" title="放大查看无差异曲线　·　PDF 486">
+    
+    <img src="/design-notes/economics/ch21/a486-0.svg?v=b3c9165eb5" width="1341" height="928" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="无差异曲线　·　PDF 486">
+    
   </a>
   <figcaption>无差异曲线　·　PDF 486</figcaption>
 </figure>
@@ -146,9 +153,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a488-0.svg?v=5" target="_blank" rel="noopener" title="放大查看无差异曲线的性质　·　PDF 488">
-    <img src="/design-notes/economics/ch21/a488-0.svg?v=5" width="1417" height="2067" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="无差异曲线的性质　·　PDF 488">
+
+
+<figure id="fig-a488-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a488-0.svg?v=25e0df21d1" target="_blank" rel="noopener" title="放大查看无差异曲线的性质　·　PDF 488">
+    
+    <img src="/design-notes/economics/ch21/a488-0.svg?v=25e0df21d1" width="1417" height="2067" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="无差异曲线的性质　·　PDF 488">
+    
   </a>
   <figcaption>无差异曲线的性质　·　PDF 488</figcaption>
 </figure>
@@ -180,9 +191,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a489-0.svg?v=5" target="_blank" rel="noopener" title="放大查看完全替代品与完全互补品　·　PDF 489">
-    <img src="/design-notes/economics/ch21/a489-0.svg?v=5" width="1338" height="745" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="完全替代品与完全互补品　·　PDF 489">
+
+
+<figure id="fig-a489-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a489-0.svg?v=febcdcb885" target="_blank" rel="noopener" title="放大查看完全替代品与完全互补品　·　PDF 489">
+    
+    <img src="/design-notes/economics/ch21/a489-0.svg?v=febcdcb885" width="1338" height="745" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="完全替代品与完全互补品　·　PDF 489">
+    
   </a>
   <figcaption>完全替代品与完全互补品　·　PDF 489</figcaption>
 </figure>
@@ -225,9 +240,13 @@
 图21.6表示消费者的预算约束线和其许多无差异曲线中的三条。消费者可以达到的最高无差异曲线（图中的/2）是正好与预算约束线相切的那条无差异曲线，相切的点被称为最优点。消费者也许更偏爱A点，但他负担不起那一点，因为这一点在他的预算约束线之外。消费者可以负担得起B点，但这一点在较低的无差异曲线上，因此，给消费者带来的满足程度较低。最优点代表消费者可以得到的比萨饼和百事可乐的最优组合。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a490-0.svg?v=5" target="_blank" rel="noopener" title="放大查看消费者的最优选择　·　PDF 490">
-    <img src="/design-notes/economics/ch21/a490-0.svg?v=5" width="1405" height="1085" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费者的最优选择　·　PDF 490">
+
+
+<figure id="fig-a490-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a490-0.svg?v=b2eea759e3" target="_blank" rel="noopener" title="放大查看消费者的最优选择　·　PDF 490">
+    
+    <img src="/design-notes/economics/ch21/a490-0.svg?v=b2eea759e3" width="1405" height="1085" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费者的最优选择　·　PDF 490">
+    
   </a>
   <figcaption>消费者的最优选择　·　PDF 490</figcaption>
 </figure>
@@ -293,9 +312,13 @@ MUx/Px=MUY/PY
 乍河力收入增加
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a492-0.svg?v=5" target="_blank" rel="noopener" title="放大查看收入增加与消费选择　·　PDF 492">
-    <img src="/design-notes/economics/ch21/a492-0.svg?v=5" width="1375" height="1061" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入增加与消费选择　·　PDF 492">
+
+
+<figure id="fig-a492-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a492-0.svg?v=9e45405fe6" target="_blank" rel="noopener" title="放大查看收入增加与消费选择　·　PDF 492">
+    
+    <img src="/design-notes/economics/ch21/a492-0.svg?v=9e45405fe6" width="1375" height="1061" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入增加与消费选择　·　PDF 492">
+    
   </a>
   <figcaption>收入增加与消费选择　·　PDF 492</figcaption>
 </figure>
@@ -328,9 +351,13 @@ MUx/Px=MUY/PY
 新预算约束线
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a493-0.svg?v=5" target="_blank" rel="noopener" title="放大查看低档物品　·　PDF 493">
-    <img src="/design-notes/economics/ch21/a493-0.svg?v=5" width="1367" height="1021" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="低档物品　·　PDF 493">
+
+
+<figure id="fig-a493-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a493-0.svg?v=f69bfb889c" target="_blank" rel="noopener" title="放大查看低档物品　·　PDF 493">
+    
+    <img src="/design-notes/economics/ch21/a493-0.svg?v=f69bfb889c" width="1367" height="1021" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="低档物品　·　PDF 493">
+    
   </a>
   <figcaption>低档物品　·　PDF 493</figcaption>
 </figure>
@@ -359,9 +386,13 @@ MUx/Px=MUY/PY
 图21.9更具体地描述了价格下降如何影响预算约束线。如果消费者把全部1000美元的收入用于购买比萨饼，那么，百事可乐的价格是不会影响消费者的购买决策的。因此，图中的，4点仍然不变。但如果消费者把他1000美元的全部收入用于购买百事可乐，那么他现在可以买1000升，而不是500升。因此，预算约束线的端点从B点移动到刀点。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a494-0.svg?v=5" target="_blank" rel="noopener" title="放大查看价格变动与消费选择　·　PDF 494">
-    <img src="/design-notes/economics/ch21/a494-0.svg?v=5" width="1369" height="1172" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格变动与消费选择　·　PDF 494">
+
+
+<figure id="fig-a494-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a494-0.svg?v=24a248e07e" target="_blank" rel="noopener" title="放大查看价格变动与消费选择　·　PDF 494">
+    
+    <img src="/design-notes/economics/ch21/a494-0.svg?v=24a248e07e" width="1369" height="1172" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格变动与消费选择　·　PDF 494">
+    
   </a>
   <figcaption>价格变动与消费选择　·　PDF 494</figcaption>
 </figure>
@@ -404,9 +435,13 @@ MUx/Px=MUY/PY
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a495-0.svg?v=5" target="_blank" rel="noopener" title="放大查看收入效应与替代效应　·　PDF 495">
-    <img src="/design-notes/economics/ch21/a495-0.svg?v=5" width="1313" height="768" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入效应与替代效应　·　PDF 495">
+
+
+<figure id="fig-a495-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a495-0.svg?v=ca87142008" target="_blank" rel="noopener" title="放大查看收入效应与替代效应　·　PDF 495">
+    
+    <img src="/design-notes/economics/ch21/a495-0.svg?v=ca87142008" width="1313" height="768" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入效应与替代效应　·　PDF 495">
+    
   </a>
   <figcaption>收入效应与替代效应　·　PDF 495</figcaption>
 </figure>
@@ -424,9 +459,13 @@ MUx/Px=MUY/PY
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a496-0.svg?v=5" target="_blank" rel="noopener" title="放大查看收入效应与替代效应的分解　·　PDF 496">
-    <img src="/design-notes/economics/ch21/a496-0.svg?v=5" width="1369" height="1180" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入效应与替代效应的分解　·　PDF 496">
+
+
+<figure id="fig-a496-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a496-0.svg?v=97d05337a1" target="_blank" rel="noopener" title="放大查看收入效应与替代效应的分解　·　PDF 496">
+    
+    <img src="/design-notes/economics/ch21/a496-0.svg?v=97d05337a1" width="1369" height="1180" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入效应与替代效应的分解　·　PDF 496">
+    
   </a>
   <figcaption>收入效应与替代效应的分解　·　PDF 496</figcaption>
 </figure>
@@ -454,9 +493,13 @@ MUx/Px=MUY/PY
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a497-0.svg?v=5" target="_blank" rel="noopener" title="放大查看从消费选择推导需求曲线　·　PDF 497">
-    <img src="/design-notes/economics/ch21/a497-0.svg?v=5" width="1353" height="759" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="从消费选择推导需求曲线　·　PDF 497">
+
+
+<figure id="fig-a497-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a497-0.svg?v=cbcb3117c5" target="_blank" rel="noopener" title="放大查看从消费选择推导需求曲线　·　PDF 497">
+    
+    <img src="/design-notes/economics/ch21/a497-0.svg?v=cbcb3117c5" width="1353" height="759" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="从消费选择推导需求曲线　·　PDF 497">
+    
   </a>
   <figcaption>从消费选择推导需求曲线　·　PDF 497</figcaption>
 </figure>
@@ -490,9 +533,13 @@ MUx/Px=MUY/PY
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a498-0.svg?v=5" target="_blank" rel="noopener" title="放大查看吉芬物品　·　PDF 498">
-    <img src="/design-notes/economics/ch21/a498-0.svg?v=5" width="1417" height="1075" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="吉芬物品　·　PDF 498">
+
+
+<figure id="fig-a498-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a498-0.svg?v=c755e6a561" target="_blank" rel="noopener" title="放大查看吉芬物品　·　PDF 498">
+    
+    <img src="/design-notes/economics/ch21/a498-0.svg?v=c755e6a561" width="1417" height="1075" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="吉芬物品　·　PDF 498">
+    
   </a>
   <figcaption>吉芬物品　·　PDF 498</figcaption>
 </figure>
@@ -542,9 +589,13 @@ Robert Jensen和Nolan MilIer最近的研究提出了类似但更为具体的存�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a499-0.svg?v=5" target="_blank" rel="noopener" title="放大查看消费与闲暇之间的选择　·　PDF 499">
-    <img src="/design-notes/economics/ch21/a499-0.svg?v=5" width="1363" height="1038" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费与闲暇之间的选择　·　PDF 499">
+
+
+<figure id="fig-a499-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a499-0.svg?v=7ea1e2b439" target="_blank" rel="noopener" title="放大查看消费与闲暇之间的选择　·　PDF 499">
+    
+    <img src="/design-notes/economics/ch21/a499-0.svg?v=7ea1e2b439" width="1363" height="1038" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费与闲暇之间的选择　·　PDF 499">
+    
   </a>
   <figcaption>消费与闲暇之间的选择　·　PDF 499</figcaption>
 </figure>
@@ -570,9 +621,13 @@ Robert Jensen和Nolan MilIer最近的研究提出了类似但更为具体的存�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a500-0.svg?v=5" target="_blank" rel="noopener" title="放大查看工资变化与劳动供给　·　PDF 500">
-    <img src="/design-notes/economics/ch21/a500-0.svg?v=5" width="1370" height="1444" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="工资变化与劳动供给　·　PDF 500">
+
+
+<figure id="fig-a500-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a500-0.svg?v=3493cfe79e" target="_blank" rel="noopener" title="放大查看工资变化与劳动供给　·　PDF 500">
+    
+    <img src="/design-notes/economics/ch21/a500-0.svg?v=3493cfe79e" width="1370" height="1444" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="工资变化与劳动供给　·　PDF 500">
+    
   </a>
   <figcaption>工资变化与劳动供给　·　PDF 500</figcaption>
 </figure>
@@ -652,9 +707,13 @@ Ca補e对闲暇与消费的决策决定了她的劳动供给，因为她享受�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a503-0.svg?v=5" target="_blank" rel="noopener" title="放大查看跨期消费选择　·　PDF 503">
-    <img src="/design-notes/economics/ch21/a503-0.svg?v=5" width="1430" height="915" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="跨期消费选择　·　PDF 503">
+
+
+<figure id="fig-a503-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a503-0.svg?v=db40dce6ba" target="_blank" rel="noopener" title="放大查看跨期消费选择　·　PDF 503">
+    
+    <img src="/design-notes/economics/ch21/a503-0.svg?v=db40dce6ba" width="1430" height="915" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="跨期消费选择　·　PDF 503">
+    
   </a>
   <figcaption>跨期消费选择　·　PDF 503</figcaption>
 </figure>
@@ -664,9 +723,13 @@ Ca補e对闲暇与消费的决策决定了她的劳动供给，因为她享受�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a503-1.svg?v=5" target="_blank" rel="noopener" title="放大查看利率变动与储蓄　·　PDF 503">
-    <img src="/design-notes/economics/ch21/a503-1.svg?v=5" width="1369" height="878" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="利率变动与储蓄　·　PDF 503">
+
+
+<figure id="fig-a503-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch21/a503-1.svg?v=8abcbe0255" target="_blank" rel="noopener" title="放大查看利率变动与储蓄　·　PDF 503">
+    
+    <img src="/design-notes/economics/ch21/a503-1.svg?v=8abcbe0255" width="1369" height="878" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="利率变动与储蓄　·　PDF 503">
+    
   </a>
   <figcaption>利率变动与储蓄　·　PDF 503</figcaption>
 </figure>

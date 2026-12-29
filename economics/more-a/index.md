@@ -1,6 +1,5 @@
 # 微观分册 · 目录、篇页与附录
-曼昆 著　·　梁小民、梁砾 译　·　<a href="/design-notes/econ-text/more-a.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+曼昆 著　·　梁小民、梁砾 译
 
 <span id="page-a001" class="econ-anchor" aria-hidden="true"></span>
 

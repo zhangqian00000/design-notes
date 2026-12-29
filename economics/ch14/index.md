@@ -1,6 +1,5 @@
 # 第 14 章 · 竞争市场上的企业
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 318–338 页　·　<a href="/design-notes/econ-text/ch14.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 318–338 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -68,9 +67,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 表14.1表示Vaca家庭牛奶场的收益。前两列表示牛奶场的产量和出售其产品的价格。第三列是牛奶场的总收益。该表假设牛奶的价格是每加仑6美元，因此，总收益就是6美元乘以加仑量。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a320-0.svg?v=5" target="_blank" rel="noopener" title="放大查看竞争企业的总收益、平均收益和边际收益　·　PDF 320">
-    <img src="/design-notes/economics/ch14/a320-0.svg?v=5" width="1361" height="1072" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的总收益、平均收益和边际收益　·　PDF 320">
+
+
+<figure id="fig-a320-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a320-0.svg?v=ce4a5331cb" target="_blank" rel="noopener" title="放大查看竞争企业的总收益、平均收益和边际收益　·　PDF 320">
+    
+    <img src="/design-notes/economics/ch14/a320-0.svg?v=ce4a5331cb" width="1361" height="1072" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的总收益、平均收益和边际收益　·　PDF 320">
+    
   </a>
   <figcaption>竞争企业的总收益、平均收益和边际收益　·　PDF 320</figcaption>
 </figure>
@@ -114,9 +117,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a321-0.svg?v=5" target="_blank" rel="noopener" title="放大查看利润最大化的例子　·　PDF 321">
-    <img src="/design-notes/economics/ch14/a321-0.svg?v=5" width="1357" height="918" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="利润最大化的例子　·　PDF 321">
+
+
+<figure id="fig-a321-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a321-0.svg?v=d04744cbb9" target="_blank" rel="noopener" title="放大查看利润最大化的例子　·　PDF 321">
+    
+    <img src="/design-notes/economics/ch14/a321-0.svg?v=d04744cbb9" width="1357" height="918" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="利润最大化的例子　·　PDF 321">
+    
   </a>
   <figcaption>利润最大化的例子　·　PDF 321</figcaption>
 </figure>
@@ -145,9 +152,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a323-0.svg?v=5" target="_blank" rel="noopener" title="放大查看竞争企业的利润最大化　·　PDF 323">
-    <img src="/design-notes/economics/ch14/a323-0.svg?v=5" width="1446" height="1090" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的利润最大化　·　PDF 323">
+
+
+<figure id="fig-a323-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a323-0.svg?v=9313787b61" target="_blank" rel="noopener" title="放大查看竞争企业的利润最大化　·　PDF 323">
+    
+    <img src="/design-notes/economics/ch14/a323-0.svg?v=9313787b61" width="1446" height="1090" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的利润最大化　·　PDF 323">
+    
   </a>
   <figcaption>竞争企业的利润最大化　·　PDF 323</figcaption>
 </figure>
@@ -177,9 +188,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a324-0.svg?v=5" target="_blank" rel="noopener" title="放大查看竞争企业的供给曲线　·　PDF 324">
-    <img src="/design-notes/economics/ch14/a324-0.svg?v=5" width="1352" height="1055" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的供给曲线　·　PDF 324">
+
+
+<figure id="fig-a324-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a324-0.svg?v=bb71e986e9" target="_blank" rel="noopener" title="放大查看竞争企业的供给曲线　·　PDF 324">
+    
+    <img src="/design-notes/economics/ch14/a324-0.svg?v=bb71e986e9" width="1352" height="1055" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的供给曲线　·　PDF 324">
+    
   </a>
   <figcaption>竞争企业的供给曲线　·　PDF 324</figcaption>
 </figure>
@@ -229,9 +244,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a325-0.svg?v=5" target="_blank" rel="noopener" title="放大查看短期停止营业的决策　·　PDF 325">
-    <img src="/design-notes/economics/ch14/a325-0.svg?v=5" width="1446" height="984" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期停止营业的决策　·　PDF 325">
+
+
+<figure id="fig-a325-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a325-0.svg?v=c70b2ecc4f" target="_blank" rel="noopener" title="放大查看短期停止营业的决策　·　PDF 325">
+    
+    <img src="/design-notes/economics/ch14/a325-0.svg?v=c70b2ecc4f" width="1446" height="984" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期停止营业的决策　·　PDF 325">
+    
   </a>
   <figcaption>短期停止营业的决策　·　PDF 325</figcaption>
 </figure>
@@ -333,9 +352,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a328-0.svg?v=5" target="_blank" rel="noopener" title="放大查看长期退出市场的决策　·　PDF 328">
-    <img src="/design-notes/economics/ch14/a328-0.svg?v=5" width="1362" height="945" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期退出市场的决策　·　PDF 328">
+
+
+<figure id="fig-a328-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a328-0.svg?v=68131b6838" target="_blank" rel="noopener" title="放大查看长期退出市场的决策　·　PDF 328">
+    
+    <img src="/design-notes/economics/ch14/a328-0.svg?v=68131b6838" width="1362" height="945" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期退出市场的决策　·　PDF 328">
+    
   </a>
   <figcaption>长期退出市场的决策　·　PDF 328</figcaption>
 </figure>
@@ -349,9 +372,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 图14-5（a）表示有正利润的企业。正如我们已经讨论过的，企业通过生产价格等于边际成本时的产量使利润最大化。现在看图中用阴影表示的矩形。矩形的高是P一70即价格与平均总成本之间的差额。矩形的宽是0，即产量。因此矩形的面积是（尸一℃）×Q，即企业的利润。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a328-1.svg?v=5" target="_blank" rel="noopener" title="放大查看竞争企业的利润与亏损　·　PDF 328">
-    <img src="/design-notes/economics/ch14/a328-1.svg?v=5" width="1362" height="715" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的利润与亏损　·　PDF 328">
+
+
+<figure id="fig-a328-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a328-1.svg?v=280447c1f0" target="_blank" rel="noopener" title="放大查看竞争企业的利润与亏损　·　PDF 328">
+    
+    <img src="/design-notes/economics/ch14/a328-1.svg?v=280447c1f0" width="1362" height="715" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的利润与亏损　·　PDF 328">
+    
   </a>
   <figcaption>竞争企业的利润与亏损　·　PDF 328</figcaption>
 </figure>
@@ -382,9 +409,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a329-0.svg?v=5" target="_blank" rel="noopener" title="放大查看短期市场供给　·　PDF 329">
-    <img src="/design-notes/economics/ch14/a329-0.svg?v=5" width="1437" height="762" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期市场供给　·　PDF 329">
+
+
+<figure id="fig-a329-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a329-0.svg?v=13759760d2" target="_blank" rel="noopener" title="放大查看短期市场供给　·　PDF 329">
+    
+    <img src="/design-notes/economics/ch14/a329-0.svg?v=13759760d2" width="1437" height="762" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期市场供给　·　PDF 329">
+    
   </a>
   <figcaption>短期市场供给　·　PDF 329</figcaption>
 </figure>
@@ -426,9 +457,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a331-0.svg?v=5" target="_blank" rel="noopener" title="放大查看长期市场供给　·　PDF 331">
-    <img src="/design-notes/economics/ch14/a331-0.svg?v=5" width="1446" height="780" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期市场供给　·　PDF 331">
+
+
+<figure id="fig-a331-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a331-0.svg?v=a27b1cc368" target="_blank" rel="noopener" title="放大查看长期市场供给　·　PDF 331">
+    
+    <img src="/design-notes/economics/ch14/a331-0.svg?v=a27b1cc368" width="1446" height="780" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期市场供给　·　PDF 331">
+    
   </a>
   <figcaption>长期市场供给　·　PDF 331</figcaption>
 </figure>
@@ -468,9 +503,13 @@ vaca牛奶场生产的牛奶量为0，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a332-0.svg?v=5" target="_blank" rel="noopener" title="放大查看需求增加的短期和长期影响　·　PDF 332">
-    <img src="/design-notes/economics/ch14/a332-0.svg?v=5" width="1367" height="1764" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求增加的短期和长期影响　·　PDF 332">
+
+
+<figure id="fig-a332-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch14/a332-0.svg?v=82520ac352" target="_blank" rel="noopener" title="放大查看需求增加的短期和长期影响　·　PDF 332">
+    
+    <img src="/design-notes/economics/ch14/a332-0.svg?v=82520ac352" width="1367" height="1764" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求增加的短期和长期影响　·　PDF 332">
+    
   </a>
   <figcaption>需求增加的短期和长期影响　·　PDF 332</figcaption>
 </figure>

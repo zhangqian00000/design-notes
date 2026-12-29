@@ -1,6 +1,5 @@
 # 第 12 章 · 税制的设计
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 271–294 页　·　<a href="/design-notes/econ-text/ch12.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 271–294 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -31,9 +30,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a272-0.svg?v=5" target="_blank" rel="noopener" title="放大查看政府收入占 GDP 的比例　·　PDF 272">
-    <img src="/design-notes/economics/ch12/a272-0.svg?v=5" width="1350" height="1098" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="政府收入占 GDP 的比例　·　PDF 272">
+
+
+<figure id="fig-a272-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a272-0.svg?v=eb6a3ebee9" target="_blank" rel="noopener" title="放大查看政府收入占 GDP 的比例　·　PDF 272">
+    
+    <img src="/design-notes/economics/ch12/a272-0.svg?v=eb6a3ebee9" width="1350" height="1098" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="政府收入占 GDP 的比例　·　PDF 272">
+    
   </a>
   <figcaption>政府收入占 GDP 的比例　·　PDF 272</figcaption>
 </figure>
@@ -58,9 +61,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a273-0.svg?v=5" target="_blank" rel="noopener" title="放大查看各国政府收入比较　·　PDF 273">
-    <img src="/design-notes/economics/ch12/a273-0.svg?v=5" width="1338" height="650" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国政府收入比较　·　PDF 273">
+
+
+<figure id="fig-a273-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a273-0.svg?v=47a1bfe5c6" target="_blank" rel="noopener" title="放大查看各国政府收入比较　·　PDF 273">
+    
+    <img src="/design-notes/economics/ch12/a273-0.svg?v=47a1bfe5c6" width="1338" height="650" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国政府收入比较　·　PDF 273">
+    
   </a>
   <figcaption>各国政府收入比较　·　PDF 273</figcaption>
 </figure>
@@ -75,9 +82,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a273-1.svg?v=5" target="_blank" rel="noopener" title="放大查看联邦政府的收入　·　PDF 273">
-    <img src="/design-notes/economics/ch12/a273-1.svg?v=5" width="1340" height="607" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="联邦政府的收入　·　PDF 273">
+
+
+<figure id="fig-a273-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a273-1.svg?v=e365435153" target="_blank" rel="noopener" title="放大查看联邦政府的收入　·　PDF 273">
+    
+    <img src="/design-notes/economics/ch12/a273-1.svg?v=e365435153" width="1340" height="607" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="联邦政府的收入　·　PDF 273">
+    
   </a>
   <figcaption>联邦政府的收入　·　PDF 273</figcaption>
 </figure>
@@ -93,9 +104,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a274-0.svg?v=5" target="_blank" rel="noopener" title="放大查看联邦个人所得税税率　·　PDF 274">
-    <img src="/design-notes/economics/ch12/a274-0.svg?v=5" width="1352" height="631" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="联邦个人所得税税率　·　PDF 274">
+
+
+<figure id="fig-a274-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a274-0.svg?v=cb29c4bfa3" target="_blank" rel="noopener" title="放大查看联邦个人所得税税率　·　PDF 274">
+    
+    <img src="/design-notes/economics/ch12/a274-0.svg?v=cb29c4bfa3" width="1352" height="631" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="联邦个人所得税税率　·　PDF 274">
+    
   </a>
   <figcaption>联邦个人所得税税率　·　PDF 274</figcaption>
 </figure>
@@ -127,9 +142,13 @@
 表1差4中最大的一类支出是收入保障，它主要是各种转移支付。转移支付是指政府未用于交换物品和服务而进行的支付。例如，包括对老年人和残疾人的社会保障支付，给失去工作的工人的失业保险支付，以及给穷人的福利支付。在2011年，这一项占联邦政府支出的三分之一左右。联邦政府把部分钱给予州和地方政府，这些机构根据联邦指导管理这些项目。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a275-0.svg?v=5" target="_blank" rel="noopener" title="放大查看联邦政府的支出　·　PDF 275">
-    <img src="/design-notes/economics/ch12/a275-0.svg?v=5" width="1344" height="791" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="联邦政府的支出　·　PDF 275">
+
+
+<figure id="fig-a275-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a275-0.svg?v=4ba50393b9" target="_blank" rel="noopener" title="放大查看联邦政府的支出　·　PDF 275">
+    
+    <img src="/design-notes/economics/ch12/a275-0.svg?v=4ba50393b9" width="1344" height="791" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="联邦政府的支出　·　PDF 275">
+    
   </a>
   <figcaption>联邦政府的支出　·　PDF 275</figcaption>
 </figure>
@@ -170,9 +189,13 @@
 图12.2（a）表明预期寿命延长和出生率降低的共同作用引起的人口变动。在1950年，老年人口约为工作年龄人口的14％，现在老年人口约为工作年龄人口的21％，而且在今后50年中，这个数字将会上升到40％左右。将这些数字取一下倒数，这就意味着，1950年，每个老年人对应7个工作年龄人口，而在2050年每个老年人将只对应2.5个工作年龄人口。因此，用来支撑每个老年人得到的政府福利的纳税工人的数量将会减少。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a276-0.svg?v=5" target="_blank" rel="noopener" title="放大查看人口结构和政府支出　·　PDF 276">
-    <img src="/design-notes/economics/ch12/a276-0.svg?v=5" width="1412" height="877" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="人口结构和政府支出　·　PDF 276">
+
+
+<figure id="fig-a276-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a276-0.svg?v=dae848447f" target="_blank" rel="noopener" title="放大查看人口结构和政府支出　·　PDF 276">
+    
+    <img src="/design-notes/economics/ch12/a276-0.svg?v=dae848447f" width="1412" height="877" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="人口结构和政府支出　·　PDF 276">
+    
   </a>
   <figcaption>人口结构和政府支出　·　PDF 276</figcaption>
 </figure>
@@ -216,9 +239,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a278-0.svg?v=5" target="_blank" rel="noopener" title="放大查看州与地方政府的收入　·　PDF 278">
-    <img src="/design-notes/economics/ch12/a278-0.svg?v=5" width="1370" height="787" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="州与地方政府的收入　·　PDF 278">
+
+
+<figure id="fig-a278-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a278-0.svg?v=0ebabf987a" target="_blank" rel="noopener" title="放大查看州与地方政府的收入　·　PDF 278">
+    
+    <img src="/design-notes/economics/ch12/a278-0.svg?v=0ebabf987a" width="1370" height="787" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="州与地方政府的收入　·　PDF 278">
+    
   </a>
   <figcaption>州与地方政府的收入　·　PDF 278</figcaption>
 </figure>
@@ -237,9 +264,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a278-1.svg?v=5" target="_blank" rel="noopener" title="放大查看州与地方政府的支出　·　PDF 278">
-    <img src="/design-notes/economics/ch12/a278-1.svg?v=5" width="1362" height="760" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="州与地方政府的支出　·　PDF 278">
+
+
+<figure id="fig-a278-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a278-1.svg?v=6ad6ec1ab8" target="_blank" rel="noopener" title="放大查看州与地方政府的支出　·　PDF 278">
+    
+    <img src="/design-notes/economics/ch12/a278-1.svg?v=6ad6ec1ab8" width="1362" height="760" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="州与地方政府的支出　·　PDF 278">
+    
   </a>
   <figcaption>州与地方政府的支出　·　PDF 278</figcaption>
 </figure>
@@ -431,9 +462,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a284-0.svg?v=5" target="_blank" rel="noopener" title="放大查看三种税制　·　PDF 284">
-    <img src="/design-notes/economics/ch12/a284-0.svg?v=5" width="1375" height="716" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="三种税制　·　PDF 284">
+
+
+<figure id="fig-a284-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a284-0.svg?v=d87ce1bdc8" target="_blank" rel="noopener" title="放大查看三种税制　·　PDF 284">
+    
+    <img src="/design-notes/economics/ch12/a284-0.svg?v=d87ce1bdc8" width="1375" height="716" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="三种税制　·　PDF 284">
+    
   </a>
   <figcaption>三种税制　·　PDF 284</figcaption>
 </figure>
@@ -468,9 +503,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch12/a285-0.svg?v=5" target="_blank" rel="noopener" title="放大查看各收入群体的税收负担　·　PDF 285">
-    <img src="/design-notes/economics/ch12/a285-0.svg?v=5" width="1393" height="790" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各收入群体的税收负担　·　PDF 285">
+
+
+<figure id="fig-a285-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch12/a285-0.svg?v=c7e8bcd1f5" target="_blank" rel="noopener" title="放大查看各收入群体的税收负担　·　PDF 285">
+    
+    <img src="/design-notes/economics/ch12/a285-0.svg?v=c7e8bcd1f5" width="1393" height="790" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各收入群体的税收负担　·　PDF 285">
+    
   </a>
   <figcaption>各收入群体的税收负担　·　PDF 285</figcaption>
 </figure>

@@ -1,6 +1,5 @@
 # 第 24 章 · 生活费用的衡量
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 45–62 页　·　<a href="/design-notes/econ-text/ch24.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 45–62 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -67,9 +66,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch24/b047-0.svg?v=5" target="_blank" rel="noopener" title="放大查看消费物价指数的计算　·　PDF 47">
-    <img src="/design-notes/economics/ch24/b047-0.svg?v=5" width="1425" height="1406" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费物价指数的计算　·　PDF 47">
+
+
+<figure id="fig-b047-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch24/b047-0.svg?v=cc00f7d18c" target="_blank" rel="noopener" title="放大查看消费物价指数的计算　·　PDF 47">
+    
+    <img src="/design-notes/economics/ch24/b047-0.svg?v=cc00f7d18c" width="1425" height="1406" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费物价指数的计算　·　PDF 47">
+    
   </a>
   <figcaption>消费物价指数的计算　·　PDF 47</figcaption>
 </figure>
@@ -112,9 +115,13 @@ CPI的篮子中有些什么
 图24.1说明了消费者在主要物品与服务项目上的支出类别。首先，最大的项目是住房，它占普通消费者预算的41％。这个项目包括住所费用（32％）、燃料和其他公共服务（5％）以及家具和维修（4％）。其次是交通，占17％，包括用于汽车、汽油、公共汽车和地铁等的支出。冉次是食物和饮料，占巧％，包括在家消费的食物（8％）和在外面消费的食物（6％）以及含酒精的饮料（1％）。然后是医疗、休闲活动、教育和通信，大约各占7％，其中教育和通信包括学费（3％）、电话服务（2％）、个人电脑和互联网之类信息技术（1％）以及教学类书籍和教科书等的供给（0.3％）。包
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch24/b048-0.svg?v=5" target="_blank" rel="noopener" title="放大查看一个典型消费者的购物篮　·　PDF 48">
-    <img src="/design-notes/economics/ch24/b048-0.svg?v=5" width="1127" height="981" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="一个典型消费者的购物篮　·　PDF 48">
+
+
+<figure id="fig-b048-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch24/b048-0.svg?v=6d124b3e32" target="_blank" rel="noopener" title="放大查看一个典型消费者的购物篮　·　PDF 48">
+    
+    <img src="/design-notes/economics/ch24/b048-0.svg?v=6d124b3e32" width="1127" height="981" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="一个典型消费者的购物篮　·　PDF 48">
+    
   </a>
   <figcaption>一个典型消费者的购物篮　·　PDF 48</figcaption>
 </figure>
@@ -258,9 +265,13 @@ GDP平减指数和消费物价指数之间第二个更微妙的差别涉及如�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch24/b053-0.svg?v=5" target="_blank" rel="noopener" title="放大查看两种通货膨胀指标　·　PDF 53">
-    <img src="/design-notes/economics/ch24/b053-0.svg?v=5" width="1339" height="1132" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="两种通货膨胀指标　·　PDF 53">
+
+
+<figure id="fig-b053-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch24/b053-0.svg?v=4938b0bb5d" target="_blank" rel="noopener" title="放大查看两种通货膨胀指标　·　PDF 53">
+    
+    <img src="/design-notes/economics/ch24/b053-0.svg?v=4938b0bb5d" width="1339" height="1132" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="两种通货膨胀指标　·　PDF 53">
+    
   </a>
   <figcaption>两种通货膨胀指标　·　PDF 53</figcaption>
 </figure>
@@ -441,9 +452,13 @@ nominal interest rate），根据通货膨胀校正的利率称为真实利率�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch24/b058-0.svg?v=5" target="_blank" rel="noopener" title="放大查看名义利率与真实利率　·　PDF 58">
-    <img src="/design-notes/economics/ch24/b058-0.svg?v=5" width="1408" height="1049" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="名义利率与真实利率　·　PDF 58">
+
+
+<figure id="fig-b058-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch24/b058-0.svg?v=52ded01c55" target="_blank" rel="noopener" title="放大查看名义利率与真实利率　·　PDF 58">
+    
+    <img src="/design-notes/economics/ch24/b058-0.svg?v=52ded01c55" width="1408" height="1049" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="名义利率与真实利率　·　PDF 58">
+    
   </a>
   <figcaption>名义利率与真实利率　·　PDF 58</figcaption>
 </figure>

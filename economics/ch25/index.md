@@ -1,6 +1,5 @@
 # 第 25 章 · 生产与增长
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 65–89 页　·　<a href="/design-notes/econ-text/ch25.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 65–89 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -31,9 +30,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch25/b066-0.svg?v=5" target="_blank" rel="noopener" title="放大查看各国经济增长比较　·　PDF 66">
-    <img src="/design-notes/economics/ch25/b066-0.svg?v=5" width="1362" height="1197" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国经济增长比较　·　PDF 66">
+
+
+<figure id="fig-b066-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch25/b066-0.svg?v=70d01a3f1e" target="_blank" rel="noopener" title="放大查看各国经济增长比较　·　PDF 66">
+    
+    <img src="/design-notes/economics/ch25/b066-0.svg?v=70d01a3f1e" width="1362" height="1197" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国经济增长比较　·　PDF 66">
+    
   </a>
   <figcaption>各国经济增长比较　·　PDF 66</figcaption>
 </figure>
@@ -276,9 +279,13 @@ Y/L=AF(1，K/L，/L，N/L）
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch25/b075-0.svg?v=5" target="_blank" rel="noopener" title="放大查看生产函数与收益递减　·　PDF 75">
-    <img src="/design-notes/economics/ch25/b075-0.svg?v=5" width="1359" height="1181" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与收益递减　·　PDF 75">
+
+
+<figure id="fig-b075-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch25/b075-0.svg?v=226da8472e" target="_blank" rel="noopener" title="放大查看生产函数与收益递减　·　PDF 75">
+    
+    <img src="/design-notes/economics/ch25/b075-0.svg?v=226da8472e" width="1359" height="1181" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与收益递减　·　PDF 75">
+    
   </a>
   <figcaption>生产函数与收益递减　·　PDF 75</figcaption>
 </figure>

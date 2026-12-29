@@ -1,6 +1,5 @@
 # 第 26 章 · 储蓄、投资和金融体系
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 90–112 页　·　<a href="/design-notes/econ-text/ch26.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 90–112 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -382,9 +381,13 @@ Y = C + I + G + NX
 图26.1说明了使可贷资金供求平衡的利率。在供求均衡时，利率为
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch26/b101-0.svg?v=5" target="_blank" rel="noopener" title="放大查看可贷资金市场　·　PDF 101">
-    <img src="/design-notes/economics/ch26/b101-0.svg?v=5" width="1445" height="1086" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="可贷资金市场　·　PDF 101">
+
+
+<figure id="fig-b101-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch26/b101-0.svg?v=ac6d2845df" target="_blank" rel="noopener" title="放大查看可贷资金市场　·　PDF 101">
+    
+    <img src="/design-notes/economics/ch26/b101-0.svg?v=ac6d2845df" width="1445" height="1086" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="可贷资金市场　·　PDF 101">
+    
   </a>
   <figcaption>可贷资金市场　·　PDF 101</figcaption>
 </figure>
@@ -440,9 +443,13 @@ Y = C + I + G + NX
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch26/b103-0.svg?v=5" target="_blank" rel="noopener" title="放大查看储蓄激励　·　PDF 103">
-    <img src="/design-notes/economics/ch26/b103-0.svg?v=5" width="1440" height="1022" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="储蓄激励　·　PDF 103">
+
+
+<figure id="fig-b103-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch26/b103-0.svg?v=2f0ee7a98b" target="_blank" rel="noopener" title="放大查看储蓄激励　·　PDF 103">
+    
+    <img src="/design-notes/economics/ch26/b103-0.svg?v=2f0ee7a98b" width="1440" height="1022" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="储蓄激励　·　PDF 103">
+    
   </a>
   <figcaption>储蓄激励　·　PDF 103</figcaption>
 </figure>
@@ -470,9 +477,13 @@ Y = C + I + G + NX
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch26/b104-0.svg?v=5" target="_blank" rel="noopener" title="放大查看投资激励　·　PDF 104">
-    <img src="/design-notes/economics/ch26/b104-0.svg?v=5" width="1356" height="985" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="投资激励　·　PDF 104">
+
+
+<figure id="fig-b104-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch26/b104-0.svg?v=95dd8830d2" target="_blank" rel="noopener" title="放大查看投资激励　·　PDF 104">
+    
+    <img src="/design-notes/economics/ch26/b104-0.svg?v=95dd8830d2" width="1356" height="985" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="投资激励　·　PDF 104">
+    
   </a>
   <figcaption>投资激励　·　PDF 104</figcaption>
 </figure>
@@ -506,9 +517,13 @@ Y = C + I + G + NX
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch26/b105-0.svg?v=5" target="_blank" rel="noopener" title="放大查看政府预算赤字　·　PDF 105">
-    <img src="/design-notes/economics/ch26/b105-0.svg?v=5" width="1358" height="967" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="政府预算赤字　·　PDF 105">
+
+
+<figure id="fig-b105-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch26/b105-0.svg?v=8a42667ec8" target="_blank" rel="noopener" title="放大查看政府预算赤字　·　PDF 105">
+    
+    <img src="/design-notes/economics/ch26/b105-0.svg?v=8a42667ec8" width="1358" height="967" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="政府预算赤字　·　PDF 105">
+    
   </a>
   <figcaption>政府预算赤字　·　PDF 105</figcaption>
 </figure>
@@ -561,9 +576,13 @@ Y = C + I + G + NX
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch26/b107-0.svg?v=5" target="_blank" rel="noopener" title="放大查看美国政府债务占 GDP 的比例　·　PDF 107">
-    <img src="/design-notes/economics/ch26/b107-0.svg?v=5" width="1411" height="1087" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="美国政府债务占 GDP 的比例　·　PDF 107">
+
+
+<figure id="fig-b107-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch26/b107-0.svg?v=a0af3a4ac1" target="_blank" rel="noopener" title="放大查看美国政府债务占 GDP 的比例　·　PDF 107">
+    
+    <img src="/design-notes/economics/ch26/b107-0.svg?v=a0af3a4ac1" width="1411" height="1087" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="美国政府债务占 GDP 的比例　·　PDF 107">
+    
   </a>
   <figcaption>美国政府债务占 GDP 的比例　·　PDF 107</figcaption>
 </figure>

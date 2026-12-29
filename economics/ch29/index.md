@@ -1,6 +1,5 @@
 # 第 29 章 · 货币制度
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 157–182 页　·　<a href="/design-notes/econ-text/ch29.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 157–182 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -214,9 +213,13 @@ commodi—tY money）。内在价值这个词是指，即使不作为货币，�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch29/b162-0.svg?v=5" target="_blank" rel="noopener" title="放大查看货币供给的衡量　·　PDF 162">
-    <img src="/design-notes/economics/ch29/b162-0.svg?v=5" width="1420" height="1073" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给的衡量　·　PDF 162">
+
+
+<figure id="fig-b162-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch29/b162-0.svg?v=32967a22dc" target="_blank" rel="noopener" title="放大查看货币供给的衡量　·　PDF 162">
+    
+    <img src="/design-notes/economics/ch29/b162-0.svg?v=32967a22dc" width="1420" height="1073" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给的衡量　·　PDF 162">
+    
   </a>
   <figcaption>货币供给的衡量　·　PDF 162</figcaption>
 </figure>
@@ -352,9 +355,13 @@ commodi—tY money）。内在价值这个词是指，即使不作为货币，�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch29/b166-0.svg?v=5" target="_blank" rel="noopener" title="放大查看第一国民银行的资产负债表　·　PDF 166">
-    <img src="/design-notes/economics/ch29/b166-0.svg?v=5" width="1805" height="366" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="第一国民银行的资产负债表　·　PDF 166">
+
+
+<figure id="fig-b166-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch29/b166-0.svg?v=1a5e414654" target="_blank" rel="noopener" title="放大查看第一国民银行的资产负债表　·　PDF 166">
+    
+    <img src="/design-notes/economics/ch29/b166-0.svg?v=1a5e414654" width="1805" height="366" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="第一国民银行的资产负债表　·　PDF 166">
+    
   </a>
   <figcaption>第一国民银行的资产负债表　·　PDF 166</figcaption>
 </figure>
@@ -385,9 +392,13 @@ commodi—tY money）。内在价值这个词是指，即使不作为货币，�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch29/b167-0.svg?v=5" target="_blank" rel="noopener" title="放大查看部分准备金银行制度　·　PDF 167">
-    <img src="/design-notes/economics/ch29/b167-0.svg?v=5" width="1227" height="406" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="部分准备金银行制度　·　PDF 167">
+
+
+<figure id="fig-b167-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch29/b167-0.svg?v=1a91f264c6" target="_blank" rel="noopener" title="放大查看部分准备金银行制度　·　PDF 167">
+    
+    <img src="/design-notes/economics/ch29/b167-0.svg?v=1a91f264c6" width="1227" height="406" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="部分准备金银行制度　·　PDF 167">
+    
   </a>
   <figcaption>部分准备金银行制度　·　PDF 167</figcaption>
 </figure>
@@ -416,9 +427,13 @@ commodi—tY money）。内在价值这个词是指，即使不作为货币，�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch29/b168-0.svg?v=5" target="_blank" rel="noopener" title="放大查看第二国民银行的资产负债表　·　PDF 168">
-    <img src="/design-notes/economics/ch29/b168-0.svg?v=5" width="1353" height="424" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="第二国民银行的资产负债表　·　PDF 168">
+
+
+<figure id="fig-b168-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch29/b168-0.svg?v=910f4ff44b" target="_blank" rel="noopener" title="放大查看第二国民银行的资产负债表　·　PDF 168">
+    
+    <img src="/design-notes/economics/ch29/b168-0.svg?v=910f4ff44b" width="1353" height="424" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="第二国民银行的资产负债表　·　PDF 168">
+    
   </a>
   <figcaption>第二国民银行的资产负债表　·　PDF 168</figcaption>
 </figure>
@@ -428,9 +443,13 @@ commodi—tY money）。内在价值这个词是指，即使不作为货币，�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch29/b168-1.svg?v=5" target="_blank" rel="noopener" title="放大查看第三国民银行的资产负债表　·　PDF 168">
-    <img src="/design-notes/economics/ch29/b168-1.svg?v=5" width="1329" height="331" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="第三国民银行的资产负债表　·　PDF 168">
+
+
+<figure id="fig-b168-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch29/b168-1.svg?v=f6f917ca1e" target="_blank" rel="noopener" title="放大查看第三国民银行的资产负债表　·　PDF 168">
+    
+    <img src="/design-notes/economics/ch29/b168-1.svg?v=f6f917ca1e" width="1329" height="331" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="第三国民银行的资产负债表　·　PDF 168">
+    
   </a>
   <figcaption>第三国民银行的资产负债表　·　PDF 168</figcaption>
 </figure>
@@ -494,9 +513,13 @@ commodi—tY money）。内在价值这个词是指，即使不作为货币，�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch29/b170-0.svg?v=5" target="_blank" rel="noopener" title="放大查看银行资本与杠杆　·　PDF 170">
-    <img src="/design-notes/economics/ch29/b170-0.svg?v=5" width="1348" height="380" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="银行资本与杠杆　·　PDF 170">
+
+
+<figure id="fig-b170-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch29/b170-0.svg?v=9f88c301bd" target="_blank" rel="noopener" title="放大查看银行资本与杠杆　·　PDF 170">
+    
+    <img src="/design-notes/economics/ch29/b170-0.svg?v=9f88c301bd" width="1348" height="380" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="银行资本与杠杆　·　PDF 170">
+    
   </a>
   <figcaption>银行资本与杠杆　·　PDF 170</figcaption>
 </figure>

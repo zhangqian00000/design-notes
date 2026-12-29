@@ -1,6 +1,5 @@
 # 第 15 章 · 垄断
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 339–368 页　·　<a href="/design-notes/econ-text/ch15.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 339–368 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -89,9 +88,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a342-0.svg?v=5" target="_blank" rel="noopener" title="放大查看自然垄断与平均总成本　·　PDF 342">
-    <img src="/design-notes/economics/ch15/a342-0.svg?v=5" width="1417" height="1178" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="自然垄断与平均总成本　·　PDF 342">
+
+
+<figure id="fig-a342-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a342-0.svg?v=bdf0a14dcf" target="_blank" rel="noopener" title="放大查看自然垄断与平均总成本　·　PDF 342">
+    
+    <img src="/design-notes/economics/ch15/a342-0.svg?v=bdf0a14dcf" width="1417" height="1178" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="自然垄断与平均总成本　·　PDF 342">
+    
   </a>
   <figcaption>自然垄断与平均总成本　·　PDF 342</figcaption>
 </figure>
@@ -134,9 +137,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a343-0.svg?v=5" target="_blank" rel="noopener" title="放大查看竞争企业和垄断企业面临的需求曲线　·　PDF 343">
-    <img src="/design-notes/economics/ch15/a343-0.svg?v=5" width="1368" height="730" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业和垄断企业面临的需求曲线　·　PDF 343">
+
+
+<figure id="fig-a343-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a343-0.svg?v=c822f196f9" target="_blank" rel="noopener" title="放大查看竞争企业和垄断企业面临的需求曲线　·　PDF 343">
+    
+    <img src="/design-notes/economics/ch15/a343-0.svg?v=c822f196f9" width="1368" height="730" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业和垄断企业面临的需求曲线　·　PDF 343">
+    
   </a>
   <figcaption>竞争企业和垄断企业面临的需求曲线　·　PDF 343</figcaption>
 </figure>
@@ -167,9 +174,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a344-0.svg?v=5" target="_blank" rel="noopener" title="放大查看垄断企业的收益　·　PDF 344">
-    <img src="/design-notes/economics/ch15/a344-0.svg?v=5" width="1317" height="1325" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断企业的收益　·　PDF 344">
+
+
+<figure id="fig-a344-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a344-0.svg?v=9ebf3a7859" target="_blank" rel="noopener" title="放大查看垄断企业的收益　·　PDF 344">
+    
+    <img src="/design-notes/economics/ch15/a344-0.svg?v=9ebf3a7859" width="1317" height="1325" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断企业的收益　·　PDF 344">
+    
   </a>
   <figcaption>垄断企业的收益　·　PDF 344</figcaption>
 </figure>
@@ -207,9 +218,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a346-0.svg?v=5" target="_blank" rel="noopener" title="放大查看需求和边际收益　·　PDF 346">
-    <img src="/design-notes/economics/ch15/a346-0.svg?v=5" width="1377" height="902" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求和边际收益　·　PDF 346">
+
+
+<figure id="fig-a346-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a346-0.svg?v=046316d032" target="_blank" rel="noopener" title="放大查看需求和边际收益　·　PDF 346">
+    
+    <img src="/design-notes/economics/ch15/a346-0.svg?v=046316d032" width="1377" height="902" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求和边际收益　·　PDF 346">
+    
   </a>
   <figcaption>需求和边际收益　·　PDF 346</figcaption>
 </figure>
@@ -243,9 +258,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a347-0.svg?v=5" target="_blank" rel="noopener" title="放大查看垄断企业的利润最大化　·　PDF 347">
-    <img src="/design-notes/economics/ch15/a347-0.svg?v=5" width="1414" height="1130" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断企业的利润最大化　·　PDF 347">
+
+
+<figure id="fig-a347-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a347-0.svg?v=e55a35bf24" target="_blank" rel="noopener" title="放大查看垄断企业的利润最大化　·　PDF 347">
+    
+    <img src="/design-notes/economics/ch15/a347-0.svg?v=e55a35bf24" width="1414" height="1130" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断企业的利润最大化　·　PDF 347">
+    
   </a>
   <figcaption>垄断企业的利润最大化　·　PDF 347</figcaption>
 </figure>
@@ -317,9 +336,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a349-0.svg?v=5" target="_blank" rel="noopener" title="放大查看垄断企业的利润　·　PDF 349">
-    <img src="/design-notes/economics/ch15/a349-0.svg?v=5" width="1361" height="1012" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断企业的利润　·　PDF 349">
+
+
+<figure id="fig-a349-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a349-0.svg?v=26c0710835" target="_blank" rel="noopener" title="放大查看垄断企业的利润　·　PDF 349">
+    
+    <img src="/design-notes/economics/ch15/a349-0.svg?v=26c0710835" width="1361" height="1012" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断企业的利润　·　PDF 349">
+    
   </a>
   <figcaption>垄断企业的利润　·　PDF 349</figcaption>
 </figure>
@@ -350,9 +373,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a350-0.svg?v=5" target="_blank" rel="noopener" title="放大查看专利与药品价格　·　PDF 350">
-    <img src="/design-notes/economics/ch15/a350-0.svg?v=5" width="1361" height="1051" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="专利与药品价格　·　PDF 350">
+
+
+<figure id="fig-a350-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a350-0.svg?v=d935d0a887" target="_blank" rel="noopener" title="放大查看专利与药品价格　·　PDF 350">
+    
+    <img src="/design-notes/economics/ch15/a350-0.svg?v=d935d0a887" width="1361" height="1051" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="专利与药品价格　·　PDF 350">
+    
   </a>
   <figcaption>专利与药品价格　·　PDF 350</figcaption>
 </figure>
@@ -391,9 +418,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a351-0.svg?v=5" target="_blank" rel="noopener" title="放大查看有效率的产量　·　PDF 351">
-    <img src="/design-notes/economics/ch15/a351-0.svg?v=5" width="1362" height="1110" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="有效率的产量　·　PDF 351">
+
+
+<figure id="fig-a351-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a351-0.svg?v=26270b81b7" target="_blank" rel="noopener" title="放大查看有效率的产量　·　PDF 351">
+    
+    <img src="/design-notes/economics/ch15/a351-0.svg?v=26270b81b7" width="1362" height="1110" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="有效率的产量　·　PDF 351">
+    
   </a>
   <figcaption>有效率的产量　·　PDF 351</figcaption>
 </figure>
@@ -421,9 +452,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a352-0.svg?v=5" target="_blank" rel="noopener" title="放大查看垄断造成的无谓损失　·　PDF 352">
-    <img src="/design-notes/economics/ch15/a352-0.svg?v=5" width="1356" height="1073" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断造成的无谓损失　·　PDF 352">
+
+
+<figure id="fig-a352-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a352-0.svg?v=f237048428" target="_blank" rel="noopener" title="放大查看垄断造成的无谓损失　·　PDF 352">
+    
+    <img src="/design-notes/economics/ch15/a352-0.svg?v=f237048428" width="1356" height="1073" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="垄断造成的无谓损失　·　PDF 352">
+    
   </a>
   <figcaption>垄断造成的无谓损失　·　PDF 352</figcaption>
 </figure>
@@ -532,9 +567,13 @@ Readalot出版公司的故事是虚构的，但它正确地描述了许多出版
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a356-0.svg?v=5" target="_blank" rel="noopener" title="放大查看价格歧视与经济福利　·　PDF 356">
-    <img src="/design-notes/economics/ch15/a356-0.svg?v=5" width="1417" height="824" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格歧视与经济福利　·　PDF 356">
+
+
+<figure id="fig-a356-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a356-0.svg?v=bc5a6b353c" target="_blank" rel="noopener" title="放大查看价格歧视与经济福利　·　PDF 356">
+    
+    <img src="/design-notes/economics/ch15/a356-0.svg?v=bc5a6b353c" width="1417" height="824" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格歧视与经济福利　·　PDF 356">
+    
   </a>
   <figcaption>价格歧视与经济福利　·　PDF 356</figcaption>
 </figure>
@@ -646,9 +685,13 @@ Evan Soltas
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a360-0.svg?v=5" target="_blank" rel="noopener" title="放大查看边际成本定价与自然垄断　·　PDF 360">
-    <img src="/design-notes/economics/ch15/a360-0.svg?v=5" width="1417" height="886" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="边际成本定价与自然垄断　·　PDF 360">
+
+
+<figure id="fig-a360-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a360-0.svg?v=523bda7dce" target="_blank" rel="noopener" title="放大查看边际成本定价与自然垄断　·　PDF 360">
+    
+    <img src="/design-notes/economics/ch15/a360-0.svg?v=523bda7dce" width="1417" height="886" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="边际成本定价与自然垄断　·　PDF 360">
+    
   </a>
   <figcaption>边际成本定价与自然垄断　·　PDF 360</figcaption>
 </figure>
@@ -696,9 +739,13 @@ Evan Soltas
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch15/a362-0.svg?v=5" target="_blank" rel="noopener" title="放大查看竞争与垄断的比较　·　PDF 362">
-    <img src="/design-notes/economics/ch15/a362-0.svg?v=5" width="1314" height="1004" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争与垄断的比较　·　PDF 362">
+
+
+<figure id="fig-a362-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch15/a362-0.svg?v=94e2d0b4fc" target="_blank" rel="noopener" title="放大查看竞争与垄断的比较　·　PDF 362">
+    
+    <img src="/design-notes/economics/ch15/a362-0.svg?v=94e2d0b4fc" width="1314" height="1004" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争与垄断的比较　·　PDF 362">
+    
   </a>
   <figcaption>竞争与垄断的比较　·　PDF 362</figcaption>
 </figure>

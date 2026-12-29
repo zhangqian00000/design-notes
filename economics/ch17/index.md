@@ -1,6 +1,5 @@
 # 第 17 章 · 寡头
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 388–414 页　·　<a href="/design-notes/econ-text/ch17.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 388–414 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -61,9 +60,13 @@
 表17.1表示镇上水的需求表。第一列表示总需求量，而第二列表示价格。如果两个水井的所有者总计出售10加仑水，1加仑水就是110美元。
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch17/a389-0.svg?v=5" target="_blank" rel="noopener" title="放大查看水的需求表　·　PDF 389">
-    <img src="/design-notes/economics/ch17/a389-0.svg?v=5" width="1350" height="988" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="水的需求表　·　PDF 389">
+
+
+<figure id="fig-a389-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a389-0.svg?v=984ca497b5" target="_blank" rel="noopener" title="放大查看水的需求表　·　PDF 389">
+    
+    <img src="/design-notes/economics/ch17/a389-0.svg?v=984ca497b5" width="1350" height="988" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="水的需求表　·　PDF 389">
+    
   </a>
   <figcaption>水的需求表　·　PDF 389</figcaption>
 </figure>
@@ -255,9 +258,13 @@ Jack和Jill各生产40加仑的结果看起来像是达到了某种均衡。实�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch17/a395-0.svg?v=5" target="_blank" rel="noopener" title="放大查看囚徒困境　·　PDF 395">
-    <img src="/design-notes/economics/ch17/a395-0.svg?v=5" width="1366" height="818" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="囚徒困境　·　PDF 395">
+
+
+<figure id="fig-a395-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a395-0.svg?v=32a5682c37" target="_blank" rel="noopener" title="放大查看囚徒困境　·　PDF 395">
+    
+    <img src="/design-notes/economics/ch17/a395-0.svg?v=32a5682c37" width="1366" height="818" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="囚徒困境　·　PDF 395">
+    
   </a>
   <figcaption>囚徒困境　·　PDF 395</figcaption>
 </figure>
@@ -306,9 +313,13 @@ Jack和Jill各生产40加仑的结果看起来像是达到了某种均衡。实�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch17/a397-0.svg?v=5" target="_blank" rel="noopener" title="放大查看寡头博弈　·　PDF 397">
-    <img src="/design-notes/economics/ch17/a397-0.svg?v=5" width="1363" height="826" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="寡头博弈　·　PDF 397">
+
+
+<figure id="fig-a397-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a397-0.svg?v=e337b7ce24" target="_blank" rel="noopener" title="放大查看寡头博弈　·　PDF 397">
+    
+    <img src="/design-notes/economics/ch17/a397-0.svg?v=e337b7ce24" width="1363" height="826" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="寡头博弈　·　PDF 397">
+    
   </a>
   <figcaption>寡头博弈　·　PDF 397</figcaption>
 </figure>
@@ -373,9 +384,13 @@ OPEC想维持石油的高价格，但是，卡特尔的每个成员都受到增�
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch17/a399-0.svg?v=5" target="_blank" rel="noopener" title="放大查看军备竞赛　·　PDF 399">
-    <img src="/design-notes/economics/ch17/a399-0.svg?v=5" width="1446" height="825" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="军备竞赛　·　PDF 399">
+
+
+<figure id="fig-a399-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a399-0.svg?v=59832fdcab" target="_blank" rel="noopener" title="放大查看军备竞赛　·　PDF 399">
+    
+    <img src="/design-notes/economics/ch17/a399-0.svg?v=59832fdcab" width="1446" height="825" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="军备竞赛　·　PDF 399">
+    
   </a>
   <figcaption>军备竞赛　·　PDF 399</figcaption>
 </figure>
@@ -393,9 +408,13 @@ OPEC想维持石油的高价格，但是，卡特尔的每个成员都受到增�
 图17.4表示了这个博弈。钻两口井是每个公司的占优策略。这两
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch17/a399-1.svg?v=5" target="_blank" rel="noopener" title="放大查看公共资源博弈　·　PDF 399">
-    <img src="/design-notes/economics/ch17/a399-1.svg?v=5" width="1446" height="897" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="公共资源博弈　·　PDF 399">
+
+
+<figure id="fig-a399-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch17/a399-1.svg?v=ec04bfde42" target="_blank" rel="noopener" title="放大查看公共资源博弈　·　PDF 399">
+    
+    <img src="/design-notes/economics/ch17/a399-1.svg?v=ec04bfde42" width="1446" height="897" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="公共资源博弈　·　PDF 399">
+    
   </a>
   <figcaption>公共资源博弈　·　PDF 399</figcaption>
 </figure>

@@ -1,6 +1,5 @@
 # 第 34 章 · 货币政策和财政政策对总需求的影响
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 293–318 页　·　<a href="/design-notes/econ-text/ch34.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 293–318 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -98,9 +97,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch34/b296-0.svg?v=5" target="_blank" rel="noopener" title="放大查看货币市场的均衡　·　PDF 296">
-    <img src="/design-notes/economics/ch34/b296-0.svg?v=5" width="1442" height="1157" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币市场的均衡　·　PDF 296">
+
+
+<figure id="fig-b296-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch34/b296-0.svg?v=64bba364e3" target="_blank" rel="noopener" title="放大查看货币市场的均衡　·　PDF 296">
+    
+    <img src="/design-notes/economics/ch34/b296-0.svg?v=64bba364e3" width="1442" height="1157" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币市场的均衡　·　PDF 296">
+    
   </a>
   <figcaption>货币市场的均衡　·　PDF 296</figcaption>
 </figure>
@@ -187,9 +190,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch34/b298-0.svg?v=5" target="_blank" rel="noopener" title="放大查看物价水平、货币市场与总需求　·　PDF 298">
-    <img src="/design-notes/economics/ch34/b298-0.svg?v=5" width="1442" height="847" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="物价水平、货币市场与总需求　·　PDF 298">
+
+
+<figure id="fig-b298-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch34/b298-0.svg?v=1a32bf2c7e" target="_blank" rel="noopener" title="放大查看物价水平、货币市场与总需求　·　PDF 298">
+    
+    <img src="/design-notes/economics/ch34/b298-0.svg?v=1a32bf2c7e" width="1442" height="847" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="物价水平、货币市场与总需求　·　PDF 298">
+    
   </a>
   <figcaption>物价水平、货币市场与总需求　·　PDF 298</figcaption>
 </figure>
@@ -224,9 +231,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch34/b299-0.svg?v=5" target="_blank" rel="noopener" title="放大查看货币供给增加与总需求　·　PDF 299">
-    <img src="/design-notes/economics/ch34/b299-0.svg?v=5" width="1445" height="692" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给增加与总需求　·　PDF 299">
+
+
+<figure id="fig-b299-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch34/b299-0.svg?v=369aa2fdf3" target="_blank" rel="noopener" title="放大查看货币供给增加与总需求　·　PDF 299">
+    
+    <img src="/design-notes/economics/ch34/b299-0.svg?v=369aa2fdf3" width="1445" height="692" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给增加与总需求　·　PDF 299">
+    
   </a>
   <figcaption>货币供给增加与总需求　·　PDF 299</figcaption>
 </figure>
@@ -346,9 +357,13 @@
 图34一4说明了乘数效应。政府购买增加200亿美元最初使总需求曲线从A向右移动到．4D2，正好为200亿美元。但当消费者的反应是增
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch34/b304-0.svg?v=5" target="_blank" rel="noopener" title="放大查看乘数效应　·　PDF 304">
-    <img src="/design-notes/economics/ch34/b304-0.svg?v=5" width="1442" height="1212" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="乘数效应　·　PDF 304">
+
+
+<figure id="fig-b304-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch34/b304-0.svg?v=1f48114a5e" target="_blank" rel="noopener" title="放大查看乘数效应　·　PDF 304">
+    
+    <img src="/design-notes/economics/ch34/b304-0.svg?v=1f48114a5e" width="1442" height="1212" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="乘数效应　·　PDF 304">
+    
   </a>
   <figcaption>乘数效应　·　PDF 304</figcaption>
 </figure>
@@ -374,9 +389,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch34/b305-0.svg?v=5" target="_blank" rel="noopener" title="放大查看乘数效应的计算　·　PDF 305">
-    <img src="/design-notes/economics/ch34/b305-0.svg?v=5" width="1196" height="493" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="乘数效应的计算　·　PDF 305">
+
+
+<figure id="fig-b305-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch34/b305-0.svg?v=9f5b0180b2" target="_blank" rel="noopener" title="放大查看乘数效应的计算　·　PDF 305">
+    
+    <img src="/design-notes/economics/ch34/b305-0.svg?v=9f5b0180b2" width="1196" height="493" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="乘数效应的计算　·　PDF 305">
+    
   </a>
   <figcaption>乘数效应的计算　·　PDF 305</figcaption>
 </figure>
@@ -454,9 +473,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch34/b306-0.svg?v=5" target="_blank" rel="noopener" title="放大查看挤出效应　·　PDF 306">
-    <img src="/design-notes/economics/ch34/b306-0.svg?v=5" width="1442" height="691" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="挤出效应　·　PDF 306">
+
+
+<figure id="fig-b306-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch34/b306-0.svg?v=f1c9a40648" target="_blank" rel="noopener" title="放大查看挤出效应　·　PDF 306">
+    
+    <img src="/design-notes/economics/ch34/b306-0.svg?v=f1c9a40648" width="1442" height="691" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="挤出效应　·　PDF 306">
+    
   </a>
   <figcaption>挤出效应　·　PDF 306</figcaption>
 </figure>

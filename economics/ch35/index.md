@@ -1,6 +1,5 @@
 # 第 35 章 · 通货膨胀与失业之间的短期权衡取舍
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 319–342 页　·　<a href="/design-notes/econ-text/ch35.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 319–342 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -36,9 +35,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b320-0.svg?v=5" target="_blank" rel="noopener" title="放大查看图 35-1　菲利普斯曲线">
-    <img src="/design-notes/economics/ch35/b320-0.svg?v=5" width="1000" height="580" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 35-1　菲利普斯曲线">
+
+
+<figure id="fig-b320-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b320-0.svg?v=934cf3c332" target="_blank" rel="noopener" title="放大查看图 35-1　菲利普斯曲线">
+    
+    <img src="/design-notes/economics/ch35/b320-0.svg?v=934cf3c332" width="1000" height="580" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 35-1　菲利普斯曲线">
+    
   </a>
   <figcaption>图 35-1　菲利普斯曲线</figcaption>
 </figure>
@@ -67,9 +70,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b321-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总需求变动与菲利普斯曲线　·　PDF 321">
-    <img src="/design-notes/economics/ch35/b321-0.svg?v=5" width="1448" height="797" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求变动与菲利普斯曲线　·　PDF 321">
+
+
+<figure id="fig-b321-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b321-0.svg?v=62c4197621" target="_blank" rel="noopener" title="放大查看总需求变动与菲利普斯曲线　·　PDF 321">
+    
+    <img src="/design-notes/economics/ch35/b321-0.svg?v=62c4197621" width="1448" height="797" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求变动与菲利普斯曲线　·　PDF 321">
+    
   </a>
   <figcaption>总需求变动与菲利普斯曲线　·　PDF 321</figcaption>
 </figure>
@@ -117,9 +124,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b323-0.svg?v=5" target="_blank" rel="noopener" title="放大查看长期菲利普斯曲线　·　PDF 323">
-    <img src="/design-notes/economics/ch35/b323-0.svg?v=5" width="1455" height="907" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期菲利普斯曲线　·　PDF 323">
+
+
+<figure id="fig-b323-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b323-0.svg?v=df857e332e" target="_blank" rel="noopener" title="放大查看长期菲利普斯曲线　·　PDF 323">
+    
+    <img src="/design-notes/economics/ch35/b323-0.svg?v=df857e332e" width="1455" height="907" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期菲利普斯曲线　·　PDF 323">
+    
   </a>
   <figcaption>长期菲利普斯曲线　·　PDF 323</figcaption>
 </figure>
@@ -139,9 +150,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b324-0.svg?v=5" target="_blank" rel="noopener" title="放大查看长期中的货币政策　·　PDF 324">
-    <img src="/design-notes/economics/ch35/b324-0.svg?v=5" width="1424" height="859" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期中的货币政策　·　PDF 324">
+
+
+<figure id="fig-b324-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b324-0.svg?v=bfb2917344" target="_blank" rel="noopener" title="放大查看长期中的货币政策　·　PDF 324">
+    
+    <img src="/design-notes/economics/ch35/b324-0.svg?v=bfb2917344" width="1424" height="859" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期中的货币政策　·　PDF 324">
+    
   </a>
   <figcaption>长期中的货币政策　·　PDF 324</figcaption>
 </figure>
@@ -200,9 +215,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b327-0.svg?v=5" target="_blank" rel="noopener" title="放大查看预期通货膨胀与短期菲利普斯曲线　·　PDF 327">
-    <img src="/design-notes/economics/ch35/b327-0.svg?v=5" width="1421" height="984" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="预期通货膨胀与短期菲利普斯曲线　·　PDF 327">
+
+
+<figure id="fig-b327-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b327-0.svg?v=1e4c6802d3" target="_blank" rel="noopener" title="放大查看预期通货膨胀与短期菲利普斯曲线　·　PDF 327">
+    
+    <img src="/design-notes/economics/ch35/b327-0.svg?v=1e4c6802d3" width="1421" height="984" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="预期通货膨胀与短期菲利普斯曲线　·　PDF 327">
+    
   </a>
   <figcaption>预期通货膨胀与短期菲利普斯曲线　·　PDF 327</figcaption>
 </figure>
@@ -231,9 +250,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b328-0.svg?v=5" target="_blank" rel="noopener" title="放大查看20 世纪 60 年代的菲利普斯曲线　·　PDF 328">
-    <img src="/design-notes/economics/ch35/b328-0.svg?v=5" width="1442" height="1184" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="20 世纪 60 年代的菲利普斯曲线　·　PDF 328">
+
+
+<figure id="fig-b328-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b328-0.svg?v=b0b78fecf0" target="_blank" rel="noopener" title="放大查看20 世纪 60 年代的菲利普斯曲线　·　PDF 328">
+    
+    <img src="/design-notes/economics/ch35/b328-0.svg?v=b0b78fecf0" width="1442" height="1184" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="20 世纪 60 年代的菲利普斯曲线　·　PDF 328">
+    
   </a>
   <figcaption>20 世纪 60 年代的菲利普斯曲线　·　PDF 328</figcaption>
 </figure>
@@ -255,9 +278,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b329-0.svg?v=5" target="_blank" rel="noopener" title="放大查看通货膨胀与失业的变化　·　PDF 329">
-    <img src="/design-notes/economics/ch35/b329-0.svg?v=5" width="1434" height="1159" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="通货膨胀与失业的变化　·　PDF 329">
+
+
+<figure id="fig-b329-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b329-0.svg?v=e2d0d09252" target="_blank" rel="noopener" title="放大查看通货膨胀与失业的变化　·　PDF 329">
+    
+    <img src="/design-notes/economics/ch35/b329-0.svg?v=e2d0d09252" width="1434" height="1159" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="通货膨胀与失业的变化　·　PDF 329">
+    
   </a>
   <figcaption>通货膨胀与失业的变化　·　PDF 329</figcaption>
 </figure>
@@ -284,9 +311,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b330-0.svg?v=5" target="_blank" rel="noopener" title="放大查看供给冲击与菲利普斯曲线　·　PDF 330">
-    <img src="/design-notes/economics/ch35/b330-0.svg?v=5" width="1440" height="852" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给冲击与菲利普斯曲线　·　PDF 330">
+
+
+<figure id="fig-b330-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b330-0.svg?v=dfb397de02" target="_blank" rel="noopener" title="放大查看供给冲击与菲利普斯曲线　·　PDF 330">
+    
+    <img src="/design-notes/economics/ch35/b330-0.svg?v=dfb397de02" width="1440" height="852" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="供给冲击与菲利普斯曲线　·　PDF 330">
+    
   </a>
   <figcaption>供给冲击与菲利普斯曲线　·　PDF 330</figcaption>
 </figure>
@@ -313,9 +344,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b331-0.svg?v=5" target="_blank" rel="noopener" title="放大查看石油冲击时期的通胀与失业　·　PDF 331">
-    <img src="/design-notes/economics/ch35/b331-0.svg?v=5" width="1358" height="1094" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="石油冲击时期的通胀与失业　·　PDF 331">
+
+
+<figure id="fig-b331-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b331-0.svg?v=17c5c8047f" target="_blank" rel="noopener" title="放大查看石油冲击时期的通胀与失业　·　PDF 331">
+    
+    <img src="/design-notes/economics/ch35/b331-0.svg?v=17c5c8047f" width="1358" height="1094" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="石油冲击时期的通胀与失业　·　PDF 331">
+    
   </a>
   <figcaption>石油冲击时期的通胀与失业　·　PDF 331</figcaption>
 </figure>
@@ -363,9 +398,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b333-0.svg?v=5" target="_blank" rel="noopener" title="放大查看反通货膨胀政策　·　PDF 333">
-    <img src="/design-notes/economics/ch35/b333-0.svg?v=5" width="1435" height="1046" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="反通货膨胀政策　·　PDF 333">
+
+
+<figure id="fig-b333-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b333-0.svg?v=3fc2ec1eb5" target="_blank" rel="noopener" title="放大查看反通货膨胀政策　·　PDF 333">
+    
+    <img src="/design-notes/economics/ch35/b333-0.svg?v=3fc2ec1eb5" width="1435" height="1046" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="反通货膨胀政策　·　PDF 333">
+    
   </a>
   <figcaption>反通货膨胀政策　·　PDF 333</figcaption>
 </figure>
@@ -421,9 +460,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b335-0.svg?v=5" target="_blank" rel="noopener" title="放大查看反通货膨胀时期的经济数据　·　PDF 335">
-    <img src="/design-notes/economics/ch35/b335-0.svg?v=5" width="1461" height="1264" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="反通货膨胀时期的经济数据　·　PDF 335">
+
+
+<figure id="fig-b335-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b335-0.svg?v=95e83e349b" target="_blank" rel="noopener" title="放大查看反通货膨胀时期的经济数据　·　PDF 335">
+    
+    <img src="/design-notes/economics/ch35/b335-0.svg?v=95e83e349b" width="1461" height="1264" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="反通货膨胀时期的经济数据　·　PDF 335">
+    
   </a>
   <figcaption>反通货膨胀时期的经济数据　·　PDF 335</figcaption>
 </figure>
@@ -457,9 +500,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b336-0.svg?v=5" target="_blank" rel="noopener" title="放大查看通货膨胀与失业的历史轨迹　·　PDF 336">
-    <img src="/design-notes/economics/ch35/b336-0.svg?v=5" width="1442" height="1259" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="通货膨胀与失业的历史轨迹　·　PDF 336">
+
+
+<figure id="fig-b336-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b336-0.svg?v=1aedea3f27" target="_blank" rel="noopener" title="放大查看通货膨胀与失业的历史轨迹　·　PDF 336">
+    
+    <img src="/design-notes/economics/ch35/b336-0.svg?v=1aedea3f27" width="1442" height="1259" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="通货膨胀与失业的历史轨迹　·　PDF 336">
+    
   </a>
   <figcaption>通货膨胀与失业的历史轨迹　·　PDF 336</figcaption>
 </figure>
@@ -504,9 +551,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch35/b338-0.svg?v=5" target="_blank" rel="noopener" title="放大查看金融危机时期的通货膨胀与失业　·　PDF 338">
-    <img src="/design-notes/economics/ch35/b338-0.svg?v=5" width="1410" height="1202" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="金融危机时期的通货膨胀与失业　·　PDF 338">
+
+
+<figure id="fig-b338-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch35/b338-0.svg?v=c1ca23e90a" target="_blank" rel="noopener" title="放大查看金融危机时期的通货膨胀与失业　·　PDF 338">
+    
+    <img src="/design-notes/economics/ch35/b338-0.svg?v=c1ca23e90a" width="1410" height="1202" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="金融危机时期的通货膨胀与失业　·　PDF 338">
+    
   </a>
   <figcaption>金融危机时期的通货膨胀与失业　·　PDF 338</figcaption>
 </figure>

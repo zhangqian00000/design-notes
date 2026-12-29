@@ -31,7 +31,7 @@
 .td-content .econ-note header span {font-weight:400;font-size:.8rem;opacity:.88}
 .td-content .econ-note p {font-size:inherit;line-height:1.85;margin:.35rem 0 0;color:inherit;text-indent:0;overflow-wrap:anywhere}
 .td-content .econ-note strong {color:var(--note-accent)}
-.td-content .econ-figure {margin:1.7rem 0 1.5rem;break-inside:avoid}
+.td-content .econ-figure {margin:1.7rem 0 1.5rem;break-inside:avoid;scroll-margin-top:5rem}
 .td-content .econ-figure > a {display:block;cursor:zoom-in}
 .td-content .econ-figure img {display:block;border-radius:4px;margin:auto}
 .td-content .econ-figure figcaption {text-align:center;font-size:.92rem;color:#46617a;line-height:1.65;margin:.75rem 0 0}

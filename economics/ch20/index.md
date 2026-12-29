@@ -1,6 +1,5 @@
 # 第 20 章 · 收入不平等与贫困
-[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 458–480 页　·　<a href="/design-notes/econ-text/ch20.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　微观经济学分册　第 7 版　·　PDF 第 458–480 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -48,9 +47,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch20/a459-0.svg?v=5" target="_blank" rel="noopener" title="放大查看家庭收入分布　·　PDF 459">
-    <img src="/design-notes/economics/ch20/a459-0.svg?v=5" width="1313" height="750" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="家庭收入分布　·　PDF 459">
+
+
+<figure id="fig-a459-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a459-0.svg?v=d9348a82f6" target="_blank" rel="noopener" title="放大查看家庭收入分布　·　PDF 459">
+    
+    <img src="/design-notes/economics/ch20/a459-0.svg?v=d9348a82f6" width="1313" height="750" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="家庭收入分布　·　PDF 459">
+    
   </a>
   <figcaption>家庭收入分布　·　PDF 459</figcaption>
 </figure>
@@ -72,9 +75,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch20/a460-0.svg?v=5" target="_blank" rel="noopener" title="放大查看不同收入群体的收入份额　·　PDF 460">
-    <img src="/design-notes/economics/ch20/a460-0.svg?v=5" width="1323" height="836" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同收入群体的收入份额　·　PDF 460">
+
+
+<figure id="fig-a460-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a460-0.svg?v=0bb7aeec27" target="_blank" rel="noopener" title="放大查看不同收入群体的收入份额　·　PDF 460">
+    
+    <img src="/design-notes/economics/ch20/a460-0.svg?v=0bb7aeec27" width="1323" height="836" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同收入群体的收入份额　·　PDF 460">
+    
   </a>
   <figcaption>不同收入群体的收入份额　·　PDF 460</figcaption>
 </figure>
@@ -108,9 +115,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch20/a461-0.svg?v=5" target="_blank" rel="noopener" title="放大查看各国收入不平等程度比较　·　PDF 461">
-    <img src="/design-notes/economics/ch20/a461-0.svg?v=5" width="1367" height="1058" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国收入不平等程度比较　·　PDF 461">
+
+
+<figure id="fig-a461-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a461-0.svg?v=483d29d67e" target="_blank" rel="noopener" title="放大查看各国收入不平等程度比较　·　PDF 461">
+    
+    <img src="/design-notes/economics/ch20/a461-0.svg?v=483d29d67e" width="1367" height="1058" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="各国收入不平等程度比较　·　PDF 461">
+    
   </a>
   <figcaption>各国收入不平等程度比较　·　PDF 461</figcaption>
 </figure>
@@ -145,9 +156,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch20/a462-0.svg?v=5" target="_blank" rel="noopener" title="放大查看贫困率　·　PDF 462">
-    <img src="/design-notes/economics/ch20/a462-0.svg?v=5" width="1352" height="919" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="贫困率　·　PDF 462">
+
+
+<figure id="fig-a462-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a462-0.svg?v=0392f01f1c" target="_blank" rel="noopener" title="放大查看贫困率　·　PDF 462">
+    
+    <img src="/design-notes/economics/ch20/a462-0.svg?v=0392f01f1c" width="1352" height="919" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="贫困率　·　PDF 462">
+    
   </a>
   <figcaption>贫困率　·　PDF 462</figcaption>
 </figure>
@@ -160,9 +175,13 @@
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch20/a462-1.svg?v=5" target="_blank" rel="noopener" title="放大查看不同群体的贫困率　·　PDF 462">
-    <img src="/design-notes/economics/ch20/a462-1.svg?v=5" width="1299" height="772" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同群体的贫困率　·　PDF 462">
+
+
+<figure id="fig-a462-1" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch20/a462-1.svg?v=afce4e1f92" target="_blank" rel="noopener" title="放大查看不同群体的贫困率　·　PDF 462">
+    
+    <img src="/design-notes/economics/ch20/a462-1.svg?v=afce4e1f92" width="1299" height="772" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同群体的贫困率　·　PDF 462">
+    
   </a>
   <figcaption>不同群体的贫困率　·　PDF 462</figcaption>
 </figure>

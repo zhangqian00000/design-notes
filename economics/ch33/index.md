@@ -1,6 +1,5 @@
 # 第 33 章 · 总需求与总供给
-[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 255–292 页　·　<a href="/design-notes/econ-text/ch33.txt" target="_blank" rel="noopener">逐页文字稿</a>
-
+[经济学原理](/design-notes/economics/)　·　宏观经济学分册　第 7 版　·　PDF 第 255–292 页
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
@@ -69,9 +68,13 @@
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b257-0.svg?v=5" target="_blank" rel="noopener" title="放大查看短期经济波动　·　PDF 257">
-    <img src="/design-notes/economics/ch33/b257-0.svg?v=5" width="1433" height="2519" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期经济波动　·　PDF 257">
+
+
+<figure id="fig-b257-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b257-0.svg?v=32663fd6d7" target="_blank" rel="noopener" title="放大查看短期经济波动　·　PDF 257">
+    
+    <img src="/design-notes/economics/ch33/b257-0.svg?v=32663fd6d7" width="1433" height="2519" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期经济波动　·　PDF 257">
+    
   </a>
   <figcaption>短期经济波动　·　PDF 257</figcaption>
 </figure>
@@ -232,9 +235,13 @@ curve）表示在每一种物价水平时，企业生产并销售的物品与服
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b262-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总需求与总供给　·　PDF 262">
-    <img src="/design-notes/economics/ch33/b262-0.svg?v=5" width="1442" height="1010" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求与总供给　·　PDF 262">
+
+
+<figure id="fig-b262-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b262-0.svg?v=e913ea19bd" target="_blank" rel="noopener" title="放大查看总需求与总供给　·　PDF 262">
+    
+    <img src="/design-notes/economics/ch33/b262-0.svg?v=e913ea19bd" width="1442" height="1010" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求与总供给　·　PDF 262">
+    
   </a>
   <figcaption>总需求与总供给　·　PDF 262</figcaption>
 </figure>
@@ -267,9 +274,13 @@ curve）表示在每一种物价水平时，企业生产并销售的物品与服
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b263-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总需求曲线　·　PDF 263">
-    <img src="/design-notes/economics/ch33/b263-0.svg?v=5" width="1457" height="1077" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求曲线　·　PDF 263">
+
+
+<figure id="fig-b263-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b263-0.svg?v=cd71bc56d5" target="_blank" rel="noopener" title="放大查看总需求曲线　·　PDF 263">
+    
+    <img src="/design-notes/economics/ch33/b263-0.svg?v=cd71bc56d5" width="1457" height="1077" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求曲线　·　PDF 263">
+    
   </a>
   <figcaption>总需求曲线　·　PDF 263</figcaption>
 </figure>
@@ -430,9 +441,13 @@ l.消费变动引起的移动：在物价水平既定时，使消费者支出增
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b269-0.svg?v=5" target="_blank" rel="noopener" title="放大查看长期总供给曲线　·　PDF 269">
-    <img src="/design-notes/economics/ch33/b269-0.svg?v=5" width="1447" height="924" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期总供给曲线　·　PDF 269">
+
+
+<figure id="fig-b269-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b269-0.svg?v=037aee5c41" target="_blank" rel="noopener" title="放大查看长期总供给曲线　·　PDF 269">
+    
+    <img src="/design-notes/economics/ch33/b269-0.svg?v=037aee5c41" width="1447" height="924" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期总供给曲线　·　PDF 269">
+    
   </a>
   <figcaption>长期总供给曲线　·　PDF 269</figcaption>
 </figure>
@@ -488,9 +503,13 @@ l.消费变动引起的移动：在物价水平既定时，使消费者支出增
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b271-0.svg?v=5" target="_blank" rel="noopener" title="放大查看长期增长与通货膨胀　·　PDF 271">
-    <img src="/design-notes/economics/ch33/b271-0.svg?v=5" width="1470" height="1238" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期增长与通货膨胀　·　PDF 271">
+
+
+<figure id="fig-b271-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b271-0.svg?v=3c38caaacc" target="_blank" rel="noopener" title="放大查看长期增长与通货膨胀　·　PDF 271">
+    
+    <img src="/design-notes/economics/ch33/b271-0.svg?v=3c38caaacc" width="1470" height="1238" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期增长与通货膨胀　·　PDF 271">
+    
   </a>
   <figcaption>长期增长与通货膨胀　·　PDF 271</figcaption>
 </figure>
@@ -521,9 +540,13 @@ l.消费变动引起的移动：在物价水平既定时，使消费者支出增
 
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b272-0.svg?v=5" target="_blank" rel="noopener" title="放大查看短期总供给曲线　·　PDF 272">
-    <img src="/design-notes/economics/ch33/b272-0.svg?v=5" width="1442" height="899" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期总供给曲线　·　PDF 272">
+
+
+<figure id="fig-b272-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b272-0.svg?v=94113f4e4a" target="_blank" rel="noopener" title="放大查看短期总供给曲线　·　PDF 272">
+    
+    <img src="/design-notes/economics/ch33/b272-0.svg?v=94113f4e4a" width="1442" height="899" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期总供给曲线　·　PDF 272">
+    
   </a>
   <figcaption>短期总供给曲线　·　PDF 272</figcaption>
 </figure>
@@ -645,9 +668,13 @@ l.黏性工资理论：未预期到的低物价水平增加了真实工资，这
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b277-0.svg?v=5" target="_blank" rel="noopener" title="放大查看长期均衡　·　PDF 277">
-    <img src="/design-notes/economics/ch33/b277-0.svg?v=5" width="1445" height="926" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期均衡　·　PDF 277">
+
+
+<figure id="fig-b277-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b277-0.svg?v=e8a1210f64" target="_blank" rel="noopener" title="放大查看长期均衡　·　PDF 277">
+    
+    <img src="/design-notes/economics/ch33/b277-0.svg?v=e8a1210f64" width="1445" height="926" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期均衡　·　PDF 277">
+    
   </a>
   <figcaption>长期均衡　·　PDF 277</figcaption>
 </figure>
@@ -688,9 +715,13 @@ l.黏性工资理论：未预期到的低物价水平增加了真实工资，这
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b278-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总需求减少的影响　·　PDF 278">
-    <img src="/design-notes/economics/ch33/b278-0.svg?v=5" width="1442" height="1118" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求减少的影响　·　PDF 278">
+
+
+<figure id="fig-b278-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b278-0.svg?v=7246230620" target="_blank" rel="noopener" title="放大查看总需求减少的影响　·　PDF 278">
+    
+    <img src="/design-notes/economics/ch33/b278-0.svg?v=7246230620" width="1442" height="1118" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总需求减少的影响　·　PDF 278">
+    
   </a>
   <figcaption>总需求减少的影响　·　PDF 278</figcaption>
 </figure>
@@ -759,9 +790,13 @@ l.黏性工资理论：未预期到的低物价水平增加了真实工资，这
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b280-0.svg?v=5" target="_blank" rel="noopener" title="放大查看经济波动的历史数据　·　PDF 280">
-    <img src="/design-notes/economics/ch33/b280-0.svg?v=5" width="1442" height="850" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="经济波动的历史数据　·　PDF 280">
+
+
+<figure id="fig-b280-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b280-0.svg?v=e643a2584a" target="_blank" rel="noopener" title="放大查看经济波动的历史数据　·　PDF 280">
+    
+    <img src="/design-notes/economics/ch33/b280-0.svg?v=e643a2584a" width="1442" height="850" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="经济波动的历史数据　·　PDF 280">
+    
   </a>
   <figcaption>经济波动的历史数据　·　PDF 280</figcaption>
 </figure>
@@ -957,9 +992,13 @@ Blanchard先生今年64岁，很适合做这样的陈述。2008年9月，就在�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b286-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总供给减少的影响　·　PDF 286">
-    <img src="/design-notes/economics/ch33/b286-0.svg?v=5" width="1442" height="1134" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总供给减少的影响　·　PDF 286">
+
+
+<figure id="fig-b286-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b286-0.svg?v=04a9c45f35" target="_blank" rel="noopener" title="放大查看总供给减少的影响　·　PDF 286">
+    
+    <img src="/design-notes/economics/ch33/b286-0.svg?v=04a9c45f35" width="1442" height="1134" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总供给减少的影响　·　PDF 286">
+    
   </a>
   <figcaption>总供给减少的影响　·　PDF 286</figcaption>
 </figure>
@@ -996,9 +1035,13 @@ Blanchard先生今年64岁，很适合做这样的陈述。2008年9月，就在�
 {.econ-body}
 
 
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch33/b287-0.svg?v=5" target="_blank" rel="noopener" title="放大查看总供给变化与需求政策　·　PDF 287">
-    <img src="/design-notes/economics/ch33/b287-0.svg?v=5" width="1435" height="1130" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总供给变化与需求政策　·　PDF 287">
+
+
+<figure id="fig-b287-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch33/b287-0.svg?v=8075e23ae1" target="_blank" rel="noopener" title="放大查看总供给变化与需求政策　·　PDF 287">
+    
+    <img src="/design-notes/economics/ch33/b287-0.svg?v=8075e23ae1" width="1435" height="1130" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总供给变化与需求政策　·　PDF 287">
+    
   </a>
   <figcaption>总供给变化与需求政策　·　PDF 287</figcaption>
 </figure>
