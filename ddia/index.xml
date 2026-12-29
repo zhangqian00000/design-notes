@@ -68,6 +68,15 @@
         <guid>https://zhangqian00000.github.io/design-notes/ddia/reliability/</guid>
         <description>&lt;p&gt;一个客服接口的 100 次请求里，94 次耗时 100 ms，6 次耗时 5 s。平均耗时只有 394 ms，但按最近秩算法排序后，第 95 个请求已经落在 5 s 那一组。少数慢请求足以影响体验。&lt;/p&gt;</description>
       </item>
+    <item>
+        <title>第 1 章 · 数据系统架构中的权衡</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/</guid>
+        <description>&lt;p&gt;&lt;a href=&#34;https://ddia.vonng.com/ch1/&#34;&gt;DDIA 第二版 · 第 1 章中文原文&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/#main-idea&#34;&gt;跳到章节主旨&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/#mixups&#34;&gt;直接看易混点&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;阅读说明&lt;/strong&gt;　下文按整理时的中文 Markdown 底稿定位，在线版可按同名小节查找。L1 是章标题，空行也计数，屏幕自动折行不计。每条后面的「核心、支撑、背景」是复习优先级。两幅原图按正文与图注归纳；【补充】只解释原文未展开的入门词。&lt;/p&gt;</description>
+      </item>
     
   </channel>
 </rss>

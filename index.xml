@@ -158,6 +158,15 @@
         <guid>https://zhangqian00000.github.io/design-notes/projects/oncall/</guid>
         <description>&lt;p&gt;&lt;strong&gt;方案设计&lt;/strong&gt; · Paperless-ngx 已提供文档管理、OCR、权限和检索接口。这里讨论的新增部分是告警分析、按权限获取证据、生成建议与人工确认后的复盘写回。&lt;/p&gt;&#xA;&lt;h2 id=&#34;按职责划分服务&#34;&gt;按职责划分服务&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart TD&#xA; A[告警或咨询] --&amp;gt; B[FastAPI 值班入口]&#xA; B --&amp;gt; C[LangGraph 排查流程]&#xA; C --&amp;gt; D[Paperless REST API]&#xA; C --&amp;gt; E[MCP 只读工具]&#xA; D --&amp;gt; F[附出处的诊断草稿]&#xA; E --&amp;gt; F&#xA; F --&amp;gt; G{人工确认}&#xA; G --&amp;gt;|通过| H[归档复盘]&#xA; G --&amp;gt;|缺少证据| C&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Django 和 DRF 继续维护文档权限。FastAPI 接收请求并流式返回排查进度。用当前用户授权读取文档，向量召回后重新检查访问范围，再交给模型。若不能独立部署，也可先在 Django 中实现同样的业务边界。&lt;/p&gt;</description>
       </item>
+    <item>
+        <title>第 1 章 · 数据系统架构中的权衡</title>
+        <link>https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/</guid>
+        <description>&lt;p&gt;&lt;a href=&#34;https://ddia.vonng.com/ch1/&#34;&gt;DDIA 第二版 · 第 1 章中文原文&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/#main-idea&#34;&gt;跳到章节主旨&lt;/a&gt;　·　&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/#mixups&#34;&gt;直接看易混点&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;阅读说明&lt;/strong&gt;　下文按整理时的中文 Markdown 底稿定位，在线版可按同名小节查找。L1 是章标题，空行也计数，屏幕自动折行不计。每条后面的「核心、支撑、背景」是复习优先级。两幅原图按正文与图注归纳；【补充】只解释原文未展开的入门词。&lt;/p&gt;</description>
+      </item>
     
   </channel>
 </rss>
