@@ -105,6 +105,15 @@
         <description>&lt;p&gt;&lt;strong&gt;方案设计&lt;/strong&gt; · Paperless-ngx 已提供文档管理、OCR、权限和检索接口。这里讨论的新增部分是告警分析、按权限获取证据、生成建议与人工确认后的复盘写回。&lt;/p&gt;&#xA;&lt;h2 id=&#34;按职责划分服务&#34;&gt;按职责划分服务&#xA;&lt;/h2&gt;&#xA;&lt;pre class=&#34;td-mermaid-source&#34;&gt;&lt;code class=&#34;language-mermaid&#34;&gt;flowchart TD&#xA; A[告警或咨询] --&amp;gt; B[FastAPI 值班入口]&#xA; B --&amp;gt; C[LangGraph 排查流程]&#xA; C --&amp;gt; D[Paperless REST API]&#xA; C --&amp;gt; E[MCP 只读工具]&#xA; D --&amp;gt; F[附出处的诊断草稿]&#xA; E --&amp;gt; F&#xA; F --&amp;gt; G{人工确认}&#xA; G --&amp;gt;|通过| H[归档复盘]&#xA; G --&amp;gt;|缺少证据| C&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Django 和 DRF 继续维护文档权限。FastAPI 接收请求并流式返回排查进度。用当前用户授权读取文档，向量召回后重新检查访问范围，再交给模型。若不能独立部署，也可先在 Django 中实现同样的业务边界。&lt;/p&gt;</description>
       </item>
     <item>
+        <title>第 3 章 · 系统设计面试框架</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch3/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch3/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews&#34;&gt;ByteByteGo · A Framework For System Design Interviews&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p id=&#34;purpose&#34;&gt;你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——&lt;strong&gt;系统设计面试&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;系统设计面试常常让人望而生畏。面试官可能只问一句：“要你来设计知名产品 X，你会怎么做？”题意含糊，范围又大得离谱。你心里犯嘀咕，完全可以理解。毕竟，一款风靡一时的产品，动辄要几百甚至上千名工程师才能做出来，谁能在一个小时内把它设计出来？&lt;/p&gt;</description>
+      </item>
+    <item>
         <title>第 2 章 · 定义非功能性需求</title>
         <link>https://zhangqian00000.github.io/design-notes/ddia/requirements/</link>
         

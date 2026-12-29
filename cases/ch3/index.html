@@ -1,0 +1,1452 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/cases/ch3/index.md">
+
+<link rel="prev" href="/design-notes/cases/ch2/">
+<link rel="next" href="/design-notes/projects/"><meta name="robots" content="index, follow">
+
+
+<title>第 3 章 · 系统设计面试框架 | 设计笔记</title>
+<meta name="description" content="ByteByteGo · A Framework For System Design Interviews
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——系统设计面试。
+系统设计面试常常让人望而生畏。面试官可能只问一句：“要你来设计知名产品 X，你会怎么做？”题意含糊，范围又大得离谱。你心里犯嘀咕，完全可以理解。毕竟，一款风靡一时的产品，动辄要几百甚至上千名工程师才能做出来，谁能在一个小时内把它设计出来？">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch3/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch3/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch3/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 3 章 · 系统设计面试框架">
+	<meta property="og:description" content="ByteByteGo · A Framework For System Design Interviews
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——系统设计面试。
+系统设计面试常常让人望而生畏。面试官可能只问一句：“要你来设计知名产品 X，你会怎么做？”题意含糊，范围又大得离谱。你心里犯嘀咕，完全可以理解。毕竟，一款风靡一时的产品，动辄要几百甚至上千名工程师才能做出来，谁能在一个小时内把它设计出来？">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cases">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · A Framework For System Design Interviews\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——系统设计面试。\n系统设计面试常常让人望而生畏。面试官可能只问一句：“要你来设计知名产品 X，你会怎么做？”题意含糊，范围又大得离谱。你心里犯嘀咕，完全可以理解。毕竟，一款风靡一时的产品，动辄要几百甚至上千名工程师才能做出来，谁能在一个小时内把它设计出来？","headline":"第 3 章 · 系统设计面试框架","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch3/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch3/","name":"第 3 章 · 系统设计面试框架","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 3 章 · 系统设计面试框架">
+	<meta name="twitter:description" content="ByteByteGo · A Framework For System Design Interviews
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——系统设计面试。
+系统设计面试常常让人望而生畏。面试官可能只问一句：“要你来设计知名产品 X，你会怎么做？”题意含糊，范围又大得离谱。你心里犯嘀咕，完全可以理解。毕竟，一款风靡一时的产品，动辄要几百甚至上千名工程师才能做出来，谁能在一个小时内把它设计出来？">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+<link rel="stylesheet" href="/design-notes/case-reader.css">
+<script defer src="/design-notes/case-reader.js"></script>
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 架构权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareliability-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/reliability/" title="可靠性与尾延迟"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareliability"><span>可靠性与尾延迟</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/" title="索引与存储引擎"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>索引与存储引擎</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/" title="复制与读写一致性"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>复制与读写一致性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/" title="分区与热点"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>分区与热点</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/" title="事务与幂等"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>事务与幂等</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/" title="流处理与事件时间"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>流处理与事件时间</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-notescases-children"
+        aria-label="收起章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/cases/ch3/" aria-current="page" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link active"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 3 章 · 系统设计面试框架</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/cases/ch3/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/cases/ch3/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/cases/ch3/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 3 章 · 系统设计面试框架</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews">ByteByteGo · A Framework For System Design Interviews</a></p>
+<p class="study-links"><a href="/design-notes/cases/ch3/#review">术语速查</a> <a href="/design-notes/cases/ch3/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch3/#study-points">知识点清单</a> <a href="/design-notes/cases/ch3/#relations">逻辑关系</a> <a href="/design-notes/cases/ch3/#mixups">易混淆点</a> <a href="/design-notes/cases/ch3/#takeaway">一句话总结</a></p>
+<p id="purpose">你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——<strong>系统设计面试</strong>。</p>
+<p>系统设计面试常常让人望而生畏。面试官可能只问一句：“要你来设计知名产品 X，你会怎么做？”题意含糊，范围又大得离谱。你心里犯嘀咕，完全可以理解。毕竟，一款风靡一时的产品，动辄要几百甚至上千名工程师才能做出来，谁能在一个小时内把它设计出来？</p>
+<p>好消息是，没人指望你做到这一点。现实中的系统设计极其复杂。谷歌搜索用起来再简单不过，可要让它这么好用，背后需要的技术多得惊人。既然没人指望你在一小时内设计出这样一个系统，为什么还要安排这场面试呢？</p>
+<p>系统设计面试模拟的是工作中解决问题的情形。两个同事面对一个还没说清楚的问题，一起想办法，找出一个能达到目标的方案。问题是开放的，没有完美答案。比起最后交出的设计，你在设计过程中做了哪些工作更为重要。你可以借此展示自己的设计能力，说明为什么这样取舍，也可以让对方看到你如何建设性地回应反馈。</p>
+<p id="assessment">换个角度想想。面试官走进会议室来见你时，她在想什么？她最想做的是准确判断你的能力。她最不愿看到的情形，恐怕就是面试进行得不顺利，能作为判断依据的表现太少，最后没法给出明确的评价。那么，面试官究竟想看什么？</p>
+<p>许多人以为，系统设计面试考的全是技术设计能力。其实，面试组织得好，还能看出一个人能否与人协作、能否在压力下工作，以及能否把含糊的问题一步步弄清楚。<strong>能提出好问题</strong> 也很重要，许多面试官会特意留意这一点。</p>
+<p>好的面试官还会留心一些危险信号。许多工程师都有 <strong>过度设计</strong> 的毛病。他们一心追求设计上的纯粹，忽略了其中的取舍，往往也没意识到过度设计带来的成本会不断累积。许多公司为此付出了高昂的代价。你当然不希望在面试中表现出这种倾向。思路狭窄、固执己见等也会让面试官有所顾虑。</p>
+<p>这一章会介绍一些实用技巧，再给出一套简单有效的框架，帮你应对系统设计面试题。</p>
+<h2 id="framework">系统设计面试的四个步骤<a class="td-heading-self-link" href="#framework" aria-label="链接到此标题"></a>
+</h2>
+<p>每场系统设计面试都不一样。好的系统设计题是开放式的，没有一套解法能包打天下。不过，有些步骤和要点，每场面试都值得走一遍。</p>
+<h3 id="scope">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#scope" aria-label="链接到此标题"></a>
+</h3>
+<blockquote>
+<p>“老虎为什么会吼？”</p>
+<p>教室后排立刻有人举起了手。</p>
+<p>“吉米，你来说？”老师问。</p>
+<p>“因为它<strong>饿了</strong>！”</p>
+<p>“很好，吉米。”</p>
+</blockquote>
+<p>吉米从小就总是班上第一个抢答的孩子。每当老师提问，班里总有那么一个孩子，不管知不知道答案，都想先试一试。吉米就是这样的孩子。</p>
+<p>吉米是个尖子生，什么题都能很快答上来，他也以此为荣。考试时，他通常第一个答完卷。只要有学科竞赛，老师头一个想到的就是他。</p>
+<p><strong>别学吉米。</strong></p>
+<p>在系统设计面试里，不假思索地抢答不会加分。需求还没弄清楚就急着给答案，反倒会让面试官大为警惕。这里用不着像参加知识竞赛那样抢答，题目也没有唯一正确的答案。</p>
+<p>先别急着给出方案。慢下来，仔细想想，<strong>通过提问弄清需求和假设</strong>。这一步非常重要。</p>
+<p>工程师喜欢解难题，常常恨不得一步跳到最终设计。结果很可能忙了半天，才发现自己从一开始就弄错了要解决的问题。提出恰当的问题，作出合理的假设，收集构建系统所需的全部信息，是工程师最重要的本领之一。尽管开口问吧。</p>
+<p>你提问时，面试官可能直接告诉你答案，也可能让你自己作出假设。遇到后一种情况，把假设写在白板或纸上，后面可能还要用到。</p>
+<p>该问些什么？从能帮你确定具体需求的问题问起。</p>
+<ul>
+<li>我们到底要做哪些功能？</li>
+<li>这个产品有多少用户？</li>
+<li>公司预计业务会增长得多快？3 个月、6 个月和 1 年后，规模分别会有多大？</li>
+<li>公司用的是什么技术栈？有哪些现成服务可以复用，让设计更简单？</li>
+</ul>
+<h4 id="feed-questions">示例一　先问清楚用户怎样看好友动态<a class="td-heading-self-link" href="#feed-questions" aria-label="链接到此标题"></a>
+</h4>
+<p>假设题目是“设计一个动态流系统（News Feed）”。为了问清需求，你和面试官之间可能会有这样一段对话。</p>
+<p><strong>候选人</strong>　要做移动应用、Web 应用，还是两者都做？<br>
+<strong>面试官</strong>　两者都做。</p>
+<p><strong>候选人</strong>　这个产品最重要的功能有哪些？<br>
+<strong>面试官</strong>　用户能发帖，也能看到好友发布的动态。</p>
+<p><strong>候选人</strong>　动态流按时间倒序排列，还是另有排序规则？比如，给每条帖子分配不同的权重，让亲密好友的帖子排在群组帖子前面。<br>
+<strong>面试官</strong>　为简单起见，就按时间倒序排吧。</p>
+<p><strong>候选人</strong>　一个用户最多可以有多少位好友？<br>
+<strong>面试官</strong>　5,000 位。</p>
+<p><strong>候选人</strong>　访问量有多大？<br>
+<strong>面试官</strong>　每天有 1,000 万活跃用户（DAU）。</p>
+<p><strong>候选人</strong>　动态里可以有图片和视频吗？还是只能发文字？<br>
+<strong>面试官</strong>　可以包含媒体文件，图片和视频都支持。</p>
+<p>这些只是你可以问面试官的几个例子。关键在于理解需求，把含糊的地方问清楚。</p>
+<h3 id="high-level">第二步　给出总体设计，与面试官达成共识<a class="td-heading-self-link" href="#high-level" aria-label="链接到此标题"></a>
+</h3>
+<p>这一步的目标是拿出一份总体设计，并与面试官就方案达成一致。设计的过程中，最好能和面试官一起讨论。</p>
+<ul>
+<li><strong>先勾勒一个初步方案，听听对方的意见。</strong> 把面试官当作队友，一起完成设计。很多优秀的面试官都乐于讨论，也愿意参与进来。</li>
+<li><strong>在白板或纸上画出关键组件的方框图。</strong> 图里可以有客户端（移动端或 Web 端）、API、Web 服务器、数据存储、缓存、内容分发网络（CDN）、消息队列等。</li>
+<li><strong>粗略估算一下，看看方案能否支撑要求的规模。</strong> 把思考过程说出来。动手算之前，先和面试官确认一下是否有必要做这番估算。</li>
+</ul>
+<p>如果可以，挑几个具体用例，沿着图走一遍。这样既能帮你理清总体设计，也很可能让你发现一些先前没想到的边界情况。</p>
+<p>这时要不要列出 API 端点，画出数据库模式？得看题目。像“设计谷歌搜索引擎”这样的大题，这个阶段就谈这些细节有点太早。要是设计一款多人扑克游戏的后端，讨论这些就很合适。和面试官商量一下。</p>
+<h4 id="feed-overview">示例二　画出发帖和构建动态流的两条流程<a class="td-heading-self-link" href="#feed-overview" aria-label="链接到此标题"></a>
+</h4>
+<p>还是用“设计一个动态流系统”来看看怎样着手做总体设计。读到这里，你暂时不必弄懂整个系统究竟怎样运作。具体细节会在《设计动态流系统》一章中讲解。</p>
+<p>从整体上看，设计可以分成两条流程。</p>
+<ul>
+<li><strong>发布动态（Feed publishing）。</strong> 用户发帖时，系统将相关数据写入缓存或数据库，并把这条帖子加入好友的动态流。</li>
+<li><strong>构建动态流（News feed building）。</strong> 系统汇集好友发布的帖子，按时间倒序排列，组成用户看到的动态流。</li>
+</ul>
+<p><a class="td-book-xref td-book-xref--fig" href="#fig-3-1" data-td-book-kind="fig" data-td-book-num="3-1">图 3-1</a>和<a class="td-book-xref td-book-xref--fig" href="#fig-3-2" data-td-book-kind="fig" data-td-book-num="3-2">图 3-2</a>分别展示了这两条流程的总体设计。</p>
+<figure id="fig-3-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-1"><img class="td-book-figure__image" src="/design-notes/cases/ch3/fig-3-1.svg" alt="发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。" width="1708" height="1792" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 3-1</span> <span class="td-fig-caption">发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。</span></figcaption>
+</figure>
+<figure id="fig-3-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-2"><img class="td-book-figure__image" src="/design-notes/cases/ch3/fig-3-2.svg" alt="构建动态流的总体设计。动态流服务从动态流缓存读取数据。" width="1448" height="1388" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 3-2</span> <span class="td-fig-caption">构建动态流的总体设计。动态流服务从动态流缓存读取数据。</span></figcaption>
+</figure>
+<h3 id="deep-dive">第三步　深入设计关键组件<a class="td-heading-self-link" href="#deep-dive" aria-label="链接到此标题"></a>
+</h3>
+<p>走到这一步，你和面试官应该已经做到了以下几点。</p>
+<ul>
+<li>就系统的总体目标和功能范围达成了一致。</li>
+<li>画出了整个系统的设计草图。</li>
+<li>你已经听取了面试官对总体设计的意见。</li>
+<li>根据这些反馈，你对接下来要深入讨论哪些地方已经有了初步想法。</li>
+</ul>
+<p>接下来，和面试官一起找出架构中的关键组件，决定先讨论哪些。值得再强调一次，每场面试都不一样。有时，面试官会暗示你，她更想把重点放在总体设计上。面试资深工程师时，讨论也可能围绕系统的性能特点展开，尤其是瓶颈在哪里、需要多少资源。</p>
+<p>大多数时候，面试官会希望你深入讲讲某几个组件的设计。例如，设计短网址服务时，值得细谈的是怎样设计一个哈希函数，把长网址转换成短网址。设计聊天系统时，如何降低延迟、如何支持用户的在线和离线状态，都是值得探讨的话题。</p>
+<p><strong>一定要管好时间。</strong> 人很容易一头扎进琐碎的细节里，而那些细节并不能体现你的能力。你得让面试官有机会看到你的本事，尽量别在无关紧要的细节上打转。比如，在系统设计面试时，花很长时间讲解 Facebook 给动态流排序用的 EdgeRank 算法，就不太合适。这样做会占去宝贵的时间，也很难说明你能设计一个可扩展的系统。</p>
+<h4 id="feed-detail">示例三　沿着发帖和读取动态流的路径深入讨论<a class="td-heading-self-link" href="#feed-detail" aria-label="链接到此标题"></a>
+</h4>
+<p>到这里，我们已经讨论过动态流系统的总体设计，面试官也认可了方案。接下来，深入研究其中两个最重要的用例。</p>
+<ol>
+<li>发布动态。</li>
+<li>读取动态流。</li>
+</ol>
+<p><a class="td-book-xref td-book-xref--fig" href="#fig-3-3" data-td-book-kind="fig" data-td-book-num="3-3">图 3-3</a>和<a class="td-book-xref td-book-xref--fig" href="#fig-3-4" data-td-book-kind="fig" data-td-book-num="3-4">图 3-4</a>分别给出了这两个用例的详细设计。《设计动态流系统》一章会逐一解释其中的细节。</p>
+<figure id="fig-3-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-3"><img class="td-book-figure__image" src="/design-notes/cases/ch3/fig-3-3.svg" alt="发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。" width="2112" height="2120" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 3-3</span> <span class="td-fig-caption">发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。</span></figcaption>
+</figure>
+<figure id="fig-3-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-4"><img class="td-book-figure__image" src="/design-notes/cases/ch3/fig-3-4.svg" alt="读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。" width="1844" height="1572" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 3-4</span> <span class="td-fig-caption">读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。</span></figcaption>
+</figure>
+<h3 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
+</h3>
+<p>最后，面试官可能会再追问几个问题，也可能让你自由发挥，谈谈还想补充些什么。可以从下面几个方向入手。</p>
+<ul>
+<li><strong>找出瓶颈，讨论改进办法。</strong> 面试官可能想听听你认为系统的瓶颈在哪里、可以怎样改进。千万别说设计已经完美无缺，没什么可改的。总有地方值得改进。你可以借此展示自己的批判性思维，给面试官留下好印象。</li>
+<li><strong>简要回顾方案。</strong> 如果你提出过几种方案，这一点尤其有用。聊了这么长时间，帮面试官回忆一下前面的讨论很有必要。</li>
+<li><strong>讨论出错的情形。</strong> 服务器发生故障、网络连接中断等情况都值得谈一谈。</li>
+<li><strong>谈谈运维。</strong> 怎样监控系统指标、查看错误日志？怎样把系统发布上线？</li>
+<li><strong>考虑下一轮增长。</strong> 假如当前的设计能支撑 100 万用户，要支撑 1,000 万用户，需要做哪些改动？</li>
+<li><strong>提出其他改进。</strong> 如果时间再多一些，你还会完善哪些地方？</li>
+</ul>
+<p>最后，我们把面试中值得做的事和应该避免的做法归纳一下。</p>
+<h4 id="dos">建议这样做<a class="td-heading-self-link" href="#dos" aria-label="链接到此标题"></a>
+</h4>
+<ol>
+<li>有疑问就请对方澄清。别想当然地认定自己的假设一定成立。</li>
+<li>弄懂题目的需求。</li>
+<li>这类问题没有唯一正确的答案，也没有放之四海而皆准的最佳方案。刚起步的创业公司和拥有数百万用户的成熟企业，面临的问题不同，需要的方案也不同。务必弄清需求。</li>
+<li>让面试官知道你在想什么，和对方保持交流。</li>
+<li>条件允许时，提出几种不同的办法。</li>
+<li>和面试官就总体方案达成一致后，再深入讨论各个组件。先设计最关键的组件。</li>
+<li>把想法说给面试官听，和对方来回推敲。好的面试官会像队友一样和你合作。</li>
+<li>别放弃。</li>
+</ol>
+<h4 id="donts">尽量避免这些做法<a class="td-heading-self-link" href="#donts" aria-label="链接到此标题"></a>
+</h4>
+<ol>
+<li>对常见的面试题毫无准备。</li>
+<li>还没澄清需求和假设，就急着给方案。</li>
+<li>一开始就对着某个组件大谈细节。应该先给出总体设计，再逐步深入。</li>
+<li>卡住了也不肯开口。遇到困难时，尽管向面试官要一点提示。</li>
+<li>一声不吭地自己想。再强调一次，要和面试官交流。</li>
+<li>以为讲完设计面试就结束了。面试官说结束，面试才算结束。尽早听取反馈，之后也要经常征求意见。</li>
+</ol>
+<h3 id="timing">每一步该花多长时间？<a class="td-heading-self-link" href="#timing" aria-label="链接到此标题"></a>
+</h3>
+<p>系统设计题通常涉及面很广，45 分钟甚至 1 小时都不够把整个设计讲完。管理好时间至关重要。那么，每一步该花多久？</p>
+<p>以 <strong>45 分钟</strong> 的面试为例，可以大致这样分配时间。请记住，这只是一个粗略的参考，实际分配还要看题目的范围和面试官的要求。</p>
+<ol>
+<li><strong>理解问题，确定设计范围</strong>　3～10 分钟。</li>
+<li><strong>就总体设计达成共识</strong>　10～15 分钟。</li>
+<li><strong>深入设计关键组件</strong>　10～25 分钟。</li>
+<li><strong>收尾</strong>　3～5 分钟。</li>
+</ol>
+<h2 id="review">一、术语、人物与事件<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<p>共 63 组词条。展开主题可以查阅术语，标有【补充】的条目解释原文没有展开的基础概念。</p>
+<details class="recall">
+  <summary>面试里的人与事 · 9 组</summary>
+  <div><ul>
+<li><strong>现场面试（On-site interview）</strong>　候选人到公司参加面试。开篇中，招聘协调员提前把当天的安排发给了候选人。</li>
+<li><strong>系统设计面试</strong>　候选人和面试官围绕一个尚不明确的问题，一起找出满足目标的系统方案。</li>
+<li><strong>开放式问题</strong>　同一道题可以有多种合理答案，怎样选择要看具体需求。</li>
+<li><strong>判断依据（Signals）</strong>　面试官能从你的表现中观察到的能力。例如，主动询问排序规则，能说明你在检查需求是否明确。</li>
+<li><strong>危险信号（Red flags）</strong>　让面试官心生顾虑的表现，例如拒绝听取意见，或没问清楚就开始设计。</li>
+<li><strong>过度设计（Over-engineering）</strong>　为追求设计上的纯粹，加入超出当前需要的复杂性，忽视随之累积的成本。</li>
+<li><strong>权衡（Trade-off）</strong>　【补充】选择一种做法时，说明它带来的好处和需要付出的代价。</li>
+<li><strong>吉米与老虎的故事</strong>　吉米是课堂上总抢着答题的尖子生。作者借他的故事提醒读者，答得快并不能证明你已经理解了问题。</li>
+<li><strong>谷歌搜索</strong>　本章用它说明，用户眼中很简单的产品，背后可能有极其复杂的技术。</li>
+</ul>
+</div>
+</details>
+
+<details class="recall">
+  <summary>需求与设计范围 · 12 组</summary>
+  <div><ul>
+<li><strong>需求（Requirements）</strong>　系统要为哪些人做哪些事，还要满足哪些条件。例如，既能发帖，又能看到好友的动态。</li>
+<li><strong>设计范围（Scope）</strong>　这次讨论要解决哪些问题、深入到什么程度。把排序限定为按时间倒序，就缩小了这道题的范围。</li>
+<li><strong>假设（Assumption）</strong>　信息不足时，先约定一个条件，让推理能继续。自己作出的假设要写下来，方便之后核对。</li>
+<li><strong>规模（Scale）</strong>　系统面对多少用户、多少请求或多少数据。本章既问当前规模，也问未来的增长预期。</li>
+<li><strong>技术栈（Technology stack）</strong>　【补充】团队搭建系统时使用的语言、框架、数据库等技术的组合。</li>
+<li><strong>复用服务</strong>　让已有服务承担一部分工作，减少本次设计要解决的问题。</li>
+<li><strong>动态流（News Feed）</strong>　用户打开应用时能看到的一串动态。本章的动态来自好友发布的帖子。</li>
+<li><strong>时间倒序</strong>　按发布时间从新到旧排列，最新的帖子在最前面。</li>
+<li><strong>权重（Weight）</strong>　用来表示帖子相对重要性的数值。面试对话举例说，可以让亲密好友的帖子比群组帖子更重要。</li>
+<li><strong>日活跃用户数（DAU）</strong>　一天内使用产品的活跃用户人数。示例中的日活是 1,000 万。</li>
+<li><strong>访问量（Traffic volume）</strong>　【补充】用来描述系统承受的访问规模，问这个问题时需要弄清计量单位。人数和请求数是两种不同的量。</li>
+<li><strong>媒体文件（Media files）</strong>　动态里附带的图片、视频等文件。</li>
+</ul>
+</div>
+</details>
+
+<details class="recall">
+  <summary>从总体设计到用例 · 13 组</summary>
+  <div><ul>
+<li><strong>总体设计（High-level design）</strong>　先说明系统由哪些主要部分组成，彼此如何配合，再选择值得细谈的部分。</li>
+<li><strong>达成共识（Get buy-in）</strong>　在继续深入之前，和面试官确认对方认可总体方案和讨论方向。</li>
+<li><strong>方框图（Box diagram）</strong>　用方框代表组件，用连线或箭头画出它们的联系。</li>
+<li><strong>客户端（Client）</strong>　【补充】用户用来发起请求、查看结果的程序。图里的浏览器和移动应用都是客户端。</li>
+<li><strong>API 与 API 端点</strong>　【补充】API 约定程序怎样互相调用。端点是其中一个具体的访问入口，例如图中的 <code>/v1/me/feed</code>。</li>
+<li><strong>数据存储（Data store）</strong>　【补充】用于保存和读取数据的系统，是比某一种具体数据库更宽泛的称呼。</li>
+<li><strong>数据库模式（Database schema）</strong>　【补充】规定数据怎样组织的结构定义。例如，帖子有哪些字段，怎样关联作者。</li>
+<li><strong>缓存（Cache）</strong>　【补充】把常用数据暂存在便于快速访问的地方，供后续请求读取。</li>
+<li><strong>内容分发网络（CDN）</strong>　【补充】把图片、视频等内容分布到不同地点的节点上，让用户能从较近的节点获取内容。</li>
+<li><strong>消息队列（Message queue）</strong>　【补充】先收下待处理的消息，再交给后台程序处理。图中用它连接扇出服务与工作进程。</li>
+<li><strong>粗略估算</strong>　利用假设和常见数据，快速判断方案能否支撑目标规模。<a href="/design-notes/cases/ch2/#qps">第 2 章的发推量估算</a>就是一例。</li>
+<li><strong>用例（Use case）</strong>　用户为了完成一件事，怎样与系统交互。发一条帖子和读取动态流是两个用例。</li>
+<li><strong>边界情况（Edge case）</strong>　【补充】容易在常规流程中漏掉的特殊情形，例如刚注册的用户还没有任何好友。</li>
+</ul>
+</div>
+</details>
+
+<details class="recall">
+  <summary>读懂四幅动态流架构图 · 15 组</summary>
+  <div><ul>
+<li><strong>域名系统（DNS）</strong>　【补充】帮助客户端把域名解析成可以访问的网络地址。</li>
+<li><strong>负载均衡器（Load balancer）</strong>　【补充】把到来的请求分配给多台服务器。</li>
+<li><strong>Web 服务器（Web servers）</strong>　【补充】接收客户端请求，再交给相应的后端服务处理。详细图还在这一层画出了身份验证和限流。</li>
+<li><strong>身份验证（Authentication）</strong>　【补充】确认发起请求的是谁。图中 <code>auth_token</code> 表示用于验证身份的令牌。</li>
+<li><strong>限流（Rate limiting）</strong>　【补充】限制一段时间内允许通过的请求数量。</li>
+<li><strong>帖子服务（Post Service）</strong>　负责处理用户发布的帖子。图中它连接帖子缓存，缓存再连接帖子数据库。</li>
+<li><strong>帖子缓存与帖子数据库（Post Cache / Post DB）</strong>　【补充】前者用于快速取用帖子数据，后者用于保存帖子记录。</li>
+<li><strong>扇出（Fanout）</strong>　【补充】一次操作引出面向多个接收者的工作。在本例中，一个人发帖，会影响多位好友的动态流。</li>
+<li><strong>扇出服务（Fanout Service）</strong>　找出发帖人的好友，获取相关用户数据，把分发任务送入消息队列。</li>
+<li><strong>图数据库（Graph DB）</strong>　【补充】适合用点和连接来表示对象及其关系的数据库。图中用它查询好友编号。</li>
+<li><strong>用户缓存与用户数据库（User Cache / User DB）</strong>　图中用于获取用户资料的两个组件，发帖和读动态时都可能用到。</li>
+<li><strong>扇出工作进程（Fanout Workers）</strong>　从消息队列取出任务并更新动态流缓存的后台程序。</li>
+<li><strong>通知服务（Notification Service）</strong>　发帖流程中负责通知的组件。本章没有展开通知怎样发送。</li>
+<li><strong>动态流缓存（News Feed Cache）</strong>　保存供读取的动态流数据。发帖流程会更新它，读取流程会访问它。</li>
+<li><strong>动态流服务（News Feed Service）</strong>　处理查看动态流的请求。详细图显示它还要获取用户资料和帖子内容。</li>
+</ul>
+</div>
+</details>
+
+<details class="recall">
+  <summary>深入设计、故障与运维 · 14 组</summary>
+  <div><ul>
+<li><strong>深入设计（Design deep dive）</strong>　总体方案确定后，选出最关键的部分，具体讨论它怎么工作、有什么限制。</li>
+<li><strong>系统瓶颈（Bottleneck）</strong>　【补充】限制整个系统处理能力的环节。面试收尾时可以说明怎样识别和改善它。</li>
+<li><strong>资源估算</strong>　【补充】根据目标规模推算需要多少计算、存储等资源。</li>
+<li><strong>短网址服务（URL shortener）</strong>　【补充】把一条长网址转换成较短的网址，方便使用和分享。</li>
+<li><strong>哈希函数（Hash function）</strong>　【补充】按规则把输入映射成一个值。作者用长网址到短网址的转换来说明可以深入讨论的设计问题。</li>
+<li><strong>延迟（Latency）</strong>　【补充】完成一次操作需要等待多久。在聊天系统里，可以关注消息从发出到送达需要多长时间。</li>
+<li><strong>在线与离线状态</strong>　聊天系统用来表示用户当前是否在线的信息。</li>
+<li><strong>EdgeRank</strong>　作者举出的 Facebook 动态排序算法。过多讨论它的细节，可能挤占展示系统扩展能力的时间。</li>
+<li><strong>可扩展性（Scalability）</strong>　【补充】负载增长后，系统仍能通过扩充资源或调整设计来满足需求的能力。</li>
+<li><strong>服务器故障与网络中断</strong>　本章建议在收尾时讨论的两类异常，一类是机器或服务出了问题，另一类是通信出了问题。</li>
+<li><strong>运维（Operations）</strong>　系统上线和运行期间的工作，包括发布、监控指标和查看错误日志。</li>
+<li><strong>监控指标与错误日志</strong>　【补充】指标用数值反映系统状况，错误日志记录具体出错的情况。</li>
+<li><strong>发布上线（Rollout）</strong>　【补充】把系统或新版本部署到实际运行环境，让用户可以使用。</li>
+<li><strong>收尾（Wrap-up）</strong>　回顾方案、回答追问，并讨论瓶颈、故障、运维和下一阶段的改进。</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>系统设计面试考察你怎样和别人一起把模糊的问题说清楚，再做出有依据的选择。先确认需求和范围，画出总体方案，与面试官核对方向。接着挑最关键的用例深入讨论，例如一个人发帖后，好友怎样在自己的动态流里看到它。最后回顾取舍，讨论故障、运维和增长后的改进方向。</p>
+<h3 id="practice">【补充】用 45 分钟练一次动态流设计<a class="td-heading-self-link" href="#practice" aria-label="链接到此标题"></a>
+</h3>
+<p>下面是一种练习安排，四段用时都落在原文给出的范围内。每段结束时，试着不看笔记回答右栏的问题。</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">用时</th>
+      <th scope="col" style="text-align: left">练习阶段与自测问题</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">7 分钟</td>
+      <td style="text-align: left"><a href="/design-notes/cases/ch3/#feed-questions">澄清需求</a>　用户能做什么？好友动态按什么顺序展示？</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">13 分钟</td>
+      <td style="text-align: left"><a href="/design-notes/cases/ch3/#feed-overview">总体设计</a>　用户发帖和好友看帖分别经过哪些组件？</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">20 分钟</td>
+      <td style="text-align: left"><a href="/design-notes/cases/ch3/#feed-detail">深入设计</a>　一个人发帖，哪些好友的动态流会更新？谁负责更新？</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">5 分钟</td>
+      <td style="text-align: left"><a href="/design-notes/cases/ch3/#wrap-up">回顾与改进</a>　如果后台处理任务的速度跟不上发帖速度，好友会看到什么？</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>最后一个问题可以顺着两张图回答。看<a href="/design-notes/cases/ch3/#fig-3-3">图 3-3</a>，扇出工作进程要先处理队列中的任务，才能更新动态流缓存。再看<a href="/design-notes/cases/ch3/#fig-3-4">图 3-4</a>，好友打开页面时，动态流服务会读这份缓存。如果更新任务还在排队，好友这次刷新就可能暂时看不到新帖。</p>
+<p>【补充】这时可以向面试官继续确认一个条件——<strong>从发帖到好友看见新帖，允许有多长的延迟？</strong></p>
+<h2 id="study-points">三、按原文顺序梳理的 118 个知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<p>「核心」标出面试中的关键判断，「支撑」解释具体做法和图中步骤，「背景」保留故事、例子和题设。每组都可以跳回对应的译文或架构图。</p>
+<h3 id="study-purpose">面试想了解什么<a class="td-heading-self-link" href="#study-purpose" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#purpose">回看译文 · 从现场面试说起</a></p>
+<ol>
+<li><em>背景</em> <strong>题目的样子</strong>　面试官可能只给一个产品名，让你设计与之类似的系统。</li>
+<li><em>支撑</em> <strong>时间和工程量</strong>　几百上千名工程师共同完成的产品，很难在一小时里把设计细节全部讲完。</li>
+<li><em>背景</em> <strong>谷歌搜索</strong>　用户感受到的简单，背后可能有庞大的技术系统在支撑。</li>
+<li><em>核心</em> <strong>模拟真实协作</strong>　面试模拟两位同事一起弄清模糊问题、找到可行方案的过程。</li>
+<li><em>核心</em> <strong>答案是开放的</strong>　满足目标的方案可能有多个，面试没有完美的标准答案。</li>
+<li><em>核心</em> <strong>过程比成品重要</strong>　设计过程能让面试官看到你怎样思考、论证选择和回应反馈。</li>
+</ol>
+<h3 id="study-assessment">面试官怎样判断你的能力<a class="td-heading-self-link" href="#study-assessment" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#assessment">回看译文 · 面试官的视角</a></p>
+<ol start="7">
+<li><em>核心</em> <strong>评价依据</strong>　面试官需要观察到足够多的具体表现，才能作出明确判断。</li>
+<li><em>支撑</em> <strong>技术设计</strong>　候选人要展示自己怎样设计系统，并为设计选择给出理由。</li>
+<li><em>支撑</em> <strong>协作能力</strong>　面对开放问题时，双方能否一起推进设计也是考察内容。</li>
+<li><em>支撑</em> <strong>抗压能力</strong>　面试官会观察候选人在压力下怎样工作。</li>
+<li><em>支撑</em> <strong>处理模糊问题</strong>　题意不清时，候选人需要主动把问题弄清楚。</li>
+<li><em>核心</em> <strong>提问能力</strong>　许多面试官会特意观察候选人能否提出有用的问题。</li>
+<li><em>核心</em> <strong>过度设计</strong>　过分追求形式上的纯粹，容易忽视方案的实际代价。</li>
+<li><em>支撑</em> <strong>累积成本</strong>　过度设计的代价会不断叠加，最终可能让公司付出高昂成本。</li>
+<li><em>支撑</em> <strong>态度上的风险</strong>　思路狭窄、固执己见都会妨碍共同解决问题。</li>
+</ol>
+<h3 id="study-framework">先弄清楚究竟要做什么<a class="td-heading-self-link" href="#study-framework" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#framework">回看译文 · 四步流程与第一步</a></p>
+<ol start="16">
+<li><em>核心</em> <strong>框架的适用范围</strong>　各场面试的题目和解法不同，仍有一些共同的讨论步骤。</li>
+<li><em>背景</em> <strong>吉米抢答</strong>　吉米在课堂上抢着回答老虎为什么吼，说明他习惯了追求答题速度。</li>
+<li><em>核心</em> <strong>速度不加分</strong>　需求尚不明确就给出设计，会让面试官怀疑你的判断。</li>
+<li><em>支撑</em> <strong>过早设计的代价</strong>　即使工程实现很出色，也可能解决了错误的问题。</li>
+<li><em>核心</em> <strong>先提问</strong>　先收集设计所需的信息，再作出合理假设。</li>
+<li><em>支撑</em> <strong>面试官给出答案</strong>　将对方明确给出的条件作为后续设计依据。</li>
+<li><em>支撑</em> <strong>面试官让你设定条件</strong>　把自己的假设写在白板或纸上，以便后面回看。</li>
+<li><em>核心</em> <strong>功能范围</strong>　先问清这次究竟要做哪些功能。</li>
+<li><em>支撑</em> <strong>当前规模</strong>　确认产品目前有多少用户。</li>
+<li><em>支撑</em> <strong>增长预期</strong>　分别询问 3 个月、6 个月和 1 年后的预期规模。</li>
+<li><em>支撑</em> <strong>技术背景</strong>　了解公司现有的技术栈。</li>
+<li><em>支撑</em> <strong>复用机会</strong>　询问哪些已有服务能用来简化方案。</li>
+</ol>
+<h3 id="study-feed-questions">动态流的六轮问答<a class="td-heading-self-link" href="#study-feed-questions" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#feed-questions">回看译文 · 动态流需求对话</a></p>
+<ol start="28">
+<li><em>支撑</em> <strong>客户端范围</strong>　移动端和 Web 端都要支持。</li>
+<li><em>核心</em> <strong>核心功能</strong>　用户能发帖，也能查看好友动态。</li>
+<li><em>支撑</em> <strong>排序备选方案</strong>　可以给不同帖子分配不同权重，例如优先展示亲密好友的帖子。</li>
+<li><em>核心</em> <strong>确定排序方式</strong>　本次为简化设计，选择按发布时间从新到旧排列。</li>
+<li><em>背景</em> <strong>好友数上限</strong>　一位用户最多有 5,000 位好友。</li>
+<li><em>背景</em> <strong>活跃用户规模</strong>　面试官给出的规模是 1,000 万日活跃用户。</li>
+<li><em>支撑</em> <strong>内容范围</strong>　除文字外，动态也可以包含图片和视频。</li>
+<li><em>核心</em> <strong>示例的意义</strong>　每轮提问都应帮助确定需求，消除会影响设计的歧义。</li>
+</ol>
+<h3 id="study-high-level">把总体方案交给双方讨论<a class="td-heading-self-link" href="#study-high-level" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#high-level">回看译文 · 第二步的讨论方法</a></p>
+<ol start="36">
+<li><em>核心</em> <strong>第二步的目标</strong>　提出总体设计，确认面试官认可方案。</li>
+<li><em>支撑</em> <strong>初稿的作用</strong>　先给出一版可以讨论的草图，再请对方反馈。</li>
+<li><em>核心</em> <strong>与面试官合作</strong>　把对方当作队友，邀请对方一起推敲设计。</li>
+<li><em>支撑</em> <strong>画图的方法</strong>　在白板或纸上用方框画出关键组件。</li>
+<li><em>支撑</em> <strong>请求入口</strong>　可以画出移动端、Web 端、API 和 Web 服务器。</li>
+<li><em>支撑</em> <strong>数据与分发组件</strong>　按题目需要加入数据存储、缓存、CDN 和消息队列。</li>
+<li><em>核心</em> <strong>估算的目的</strong>　用粗略估算检验总体设计能否支撑要求的规模。</li>
+<li><em>支撑</em> <strong>先确认再计算</strong>　开始估算前，和面试官确认是否需要展开这部分。</li>
+<li><em>支撑</em> <strong>说出思路</strong>　让面试官听到推算过程，方便一起检查思路。</li>
+<li><em>支撑</em> <strong>走具体用例</strong>　按实际使用场景走一遍，能帮助梳理总体设计。</li>
+<li><em>支撑</em> <strong>发现遗漏</strong>　用例推演可能暴露之前没有想到的边界情况。</li>
+<li><em>核心</em> <strong>确定讨论粒度</strong>　总体设计阶段要不要讲 API 端点和数据库模式，取决于题目范围和面试官的意见。</li>
+<li><em>背景</em> <strong>搜索引擎</strong>　设计谷歌搜索这样的大系统时，开头就谈端点与数据库模式可能过细。</li>
+<li><em>背景</em> <strong>多人扑克游戏</strong>　设计多人扑克游戏后端时，端点和数据库模式可以是合适的话题。</li>
+</ol>
+<h3 id="study-feed-overview">看懂两张总体设计图<a class="td-heading-self-link" href="#study-feed-overview" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#feed-overview">回看译文 · 发布与构建的总体设计</a></p>
+<ol start="50">
+<li><em>核心</em> <strong>拆分流程</strong>　把动态流系统拆成发布动态和构建动态流两条流程。</li>
+<li><em>支撑</em> <strong>保存帖子</strong>　用户发帖时，系统将相关数据写入缓存或数据库。</li>
+<li><em>支撑</em> <strong>更新好友动态</strong>　发布的帖子还会进入好友的动态流。</li>
+<li><em>核心</em> <strong>构建动态流</strong>　汇集好友的帖子并按时间倒序排列。</li>
+<li><em>支撑</em> <strong>共同入口</strong>　两图中，浏览器和移动应用发出的请求都经过负载均衡器到达 Web 服务器。</li>
+<li><em>支撑</em> <strong>发布侧的分工</strong>　帖子服务、扇出服务和通知服务分别承担发帖后的不同工作。</li>
+<li><em>支撑</em> <strong>两种缓存</strong>　帖子服务连接帖子缓存，扇出服务连接动态流缓存。</li>
+<li><em>支撑</em> <strong>读取侧的路径</strong>　Web 服务器将读取请求交给动态流服务，后者访问动态流缓存。</li>
+<li><em>背景</em> <strong>细节留待后文</strong>　专门讨论动态流系统的章节会详细解释这些设计。</li>
+</ol>
+<h3 id="study-deep-dive">哪些细节值得展开<a class="td-heading-self-link" href="#study-deep-dive" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#deep-dive">回看译文 · 第三步的前提与选题</a></p>
+<ol start="59">
+<li><em>核心</em> <strong>明确目标与范围</strong>　进入细节前，双方应对系统要做什么形成共识。</li>
+<li><em>支撑</em> <strong>整体草图</strong>　关键组件和总体设计应当已经画出。</li>
+<li><em>支撑</em> <strong>获取反馈</strong>　候选人应当已经听到面试官对总体方案的看法。</li>
+<li><em>支撑</em> <strong>确定深入方向</strong>　根据刚才的反馈，初步判断接下来重点谈什么。</li>
+<li><em>核心</em> <strong>共同排优先级</strong>　和面试官一起选择值得深入的组件，确定讨论顺序。</li>
+<li><em>支撑</em> <strong>偏重总体设计</strong>　有些面试官更希望候选人把总体设计讲清楚。</li>
+<li><em>支撑</em> <strong>资深岗位</strong>　面试可能更关注性能特点、瓶颈和资源估算。</li>
+<li><em>支撑</em> <strong>组件细节</strong>　多数情况下，面试官会希望进一步讨论几个具体组件。</li>
+<li><em>背景</em> <strong>短网址服务</strong>　可以讨论如何设计把长网址映射成短网址的哈希函数。</li>
+<li><em>背景</em> <strong>聊天时延</strong>　设计聊天系统时可以深入讨论怎样降低消息延迟。</li>
+<li><em>背景</em> <strong>用户状态</strong>　聊天系统也可以深入讨论怎样支持在线与离线状态。</li>
+<li><em>核心</em> <strong>时间取舍</strong>　优先选择能让面试官看出设计能力的细节。</li>
+<li><em>背景</em> <strong>EdgeRank 例子</strong>　详述动态排序算法会消耗时间，却未必能体现设计可扩展系统的能力。</li>
+</ol>
+<h3 id="study-fig-3-3">沿编号读懂发布路径<a class="td-heading-self-link" href="#study-fig-3-3" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#fig-3-3">回看译文 · 图 3-3 发布动态</a></p>
+<ol start="72">
+<li><em>核心</em> <strong>深入讨论的起点</strong>　总体设计获得认可后，沿发布和读取两个关键用例深入。</li>
+<li><em>支撑</em> <strong>Web 层的职责</strong>　详细设计在 Web 服务器一层画出了身份验证和限流。</li>
+<li><em>支撑</em> <strong>帖子数据</strong>　图中的帖子服务依次连接帖子缓存和帖子数据库。</li>
+<li><em>支撑</em> <strong>通知分支</strong>　通知服务与帖子服务、扇出服务并列，后续细节在本图中省略。</li>
+<li><em>支撑</em> <strong>第 1 步，找出好友</strong>　扇出服务从图数据库取得好友编号。</li>
+<li><em>支撑</em> <strong>第 2 步，获取资料</strong>　扇出服务访问用户缓存，图中缓存还连接用户数据库。</li>
+<li><em>支撑</em> <strong>第 3 步，交付任务</strong>　扇出服务把待处理的任务送入消息队列。</li>
+<li><em>支撑</em> <strong>第 4 步，处理队列</strong>　扇出工作进程从消息队列中取出任务。</li>
+<li><em>核心</em> <strong>第 5 步，更新动态流</strong>　扇出工作进程更新动态流缓存，供后续读取。</li>
+</ol>
+<h3 id="study-fig-3-4">沿编号读懂读取路径<a class="td-heading-self-link" href="#study-fig-3-4" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#fig-3-4">回看译文 · 图 3-4 读取动态流</a></p>
+<ol start="81">
+<li><em>支撑</em> <strong>第 1 步，发起请求</strong>　客户端发出读取动态流的请求，到达负载均衡器。</li>
+<li><em>支撑</em> <strong>第 2 步，分配请求</strong>　负载均衡器把请求交给 Web 服务器。</li>
+<li><em>支撑</em> <strong>第 3 步，调用服务</strong>　Web 服务器向动态流服务请求数据。</li>
+<li><em>核心</em> <strong>第 4 步，取动态流</strong>　动态流服务先访问动态流缓存。</li>
+<li><em>支撑</em> <strong>第 5 步，取用户资料</strong>　动态流服务访问用户缓存，后者连接用户数据库。</li>
+<li><em>支撑</em> <strong>第 5 步，取帖子内容</strong>　同一步的另一条分支访问帖子缓存，后者连接帖子数据库。</li>
+<li><em>支撑</em> <strong>第 6 步，返回结果</strong>　图中返回客户端的箭头从 Web 服务器出发。</li>
+<li><em>支撑</em> <strong>内容分发</strong>　除动态流请求外，图中还画出了客户端到 CDN 的单独连接。</li>
+</ol>
+<h3 id="study-wrap-up">怎样收尾并回答追问<a class="td-heading-self-link" href="#study-wrap-up" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#wrap-up">回看译文 · 第四步的讨论方向</a></p>
+<ol start="89">
+<li><em>核心</em> <strong>收尾方式</strong>　面试官可能提出追问，也可能让候选人自行选择补充话题。</li>
+<li><em>核心</em> <strong>找瓶颈</strong>　主动指出系统可能受限的环节，说明改进方向。</li>
+<li><em>支撑</em> <strong>批判性思维</strong>　坦诚讨论设计仍有哪些不足，能体现审视自己方案的能力。</li>
+<li><em>支撑</em> <strong>回顾设计</strong>　提出过多个方案时，结束前的简短回顾尤其有帮助。</li>
+<li><em>支撑</em> <strong>服务器故障</strong>　可以讨论服务器出故障时系统会怎样。</li>
+<li><em>支撑</em> <strong>网络中断</strong>　也可以讨论网络连接丢失时会怎样。</li>
+<li><em>支撑</em> <strong>指标与日志</strong>　考虑如何监控系统指标和错误日志。</li>
+<li><em>支撑</em> <strong>上线过程</strong>　准备说明如何把系统投入运行。</li>
+<li><em>核心</em> <strong>下一阶段的规模</strong>　思考用户数从 100 万增至 1,000 万时，设计需要有哪些变化。</li>
+<li><em>支撑</em> <strong>后续完善</strong>　指出如果有更多时间，还会改进什么。</li>
+</ol>
+<h3 id="study-dos">作者建议养成的习惯<a class="td-heading-self-link" href="#study-dos" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#dos">回看译文 · 八条建议</a></p>
+<ol start="99">
+<li><em>核心</em> <strong>核实假设</strong>　主动请对方澄清疑问，别把假设直接当成事实。</li>
+<li><em>支撑</em> <strong>理解需求</strong>　动手设计之前，先弄明白题目真正要求什么。</li>
+<li><em>核心</em> <strong>根据条件选择方案</strong>　初创公司和成熟企业面临的问题不同，最佳方案也会因需求而变。</li>
+<li><em>支撑</em> <strong>保持交流</strong>　让面试官知道你正在考虑什么。</li>
+<li><em>支撑</em> <strong>提供选择</strong>　有条件时可以给出多种方案。</li>
+<li><em>核心</em> <strong>先抓关键组件</strong>　双方认可总体设计后，从最关键的组件开始深入。</li>
+<li><em>支撑</em> <strong>一起推敲</strong>　借助面试官的反馈检验自己的想法。</li>
+<li><em>支撑</em> <strong>坚持推进</strong>　遇到困难也不要放弃。</li>
+</ol>
+<h3 id="study-donts">六个容易踩的坑<a class="td-heading-self-link" href="#study-donts" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#donts">回看译文 · 应避免的做法</a></p>
+<ol start="107">
+<li><em>支撑</em> <strong>准备不足</strong>　面试前需要练习典型题目。</li>
+<li><em>核心</em> <strong>直接作答</strong>　需求和假设尚未澄清时，不要直接给出设计。</li>
+<li><em>核心</em> <strong>过早钻研局部</strong>　先介绍整体，避免一开场就把时间耗在单个组件上。</li>
+<li><em>支撑</em> <strong>卡住不求助</strong>　想不下去时，可以主动请面试官给一点提示。</li>
+<li><em>支撑</em> <strong>长时间沉默</strong>　思考时仍要沟通，让对方了解推理过程。</li>
+<li><em>核心</em> <strong>过早结束讨论</strong>　给出方案后继续征求反馈，直到面试官明确结束面试。</li>
+</ol>
+<h3 id="study-timing">45 分钟如何分配<a class="td-heading-self-link" href="#study-timing" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch3/#timing">回看译文 · 作者的时间建议</a></p>
+<ol start="113">
+<li><em>核心</em> <strong>给讨论留出余地</strong>　哪怕有一小时，也很难讲完所有设计细节。</li>
+<li><em>支撑</em> <strong>第一步</strong>　理解问题、确定范围，约用 3～10 分钟。</li>
+<li><em>支撑</em> <strong>第二步</strong>　给出总体设计并达成共识，约用 10～15 分钟。</li>
+<li><em>支撑</em> <strong>第三步</strong>　深入设计关键组件，约用 10～25 分钟。</li>
+<li><em>支撑</em> <strong>第四步</strong>　收尾，约用 3～5 分钟。</li>
+<li><em>核心</em> <strong>灵活分配</strong>　这些区间只是参考，具体用时由题目范围和面试官的要求决定。</li>
+</ol>
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="从模糊的题目到双方认可的方案">从模糊的题目到双方认可的方案<a class="td-heading-self-link" href="#%e4%bb%8e%e6%a8%a1%e7%b3%8a%e7%9a%84%e9%a2%98%e7%9b%ae%e5%88%b0%e5%8f%8c%e6%96%b9%e8%ae%a4%e5%8f%af%e7%9a%84%e6%96%b9%e6%a1%88" aria-label="链接到此标题"></a>
+</h3>
+<ul>
+<li>真实系统复杂、面试时间有限 <code>--因果--&gt;</code> 必须先界定要解决的问题</li>
+<li>需求含糊 <code>--因果--&gt;</code> 主动提问 <code>--递进--&gt;</code> 确认需求并写下假设</li>
+<li>一味追求设计上的纯粹 <code>--因果--&gt;</code> 忽视取舍 <code>--因果--&gt;</code> 额外成本不断累积</li>
+<li>当前用户数 <code>--并列--&gt;</code> 未来增长预期 <code>--并列--&gt;</code> 可复用的技术和服务</li>
+<li>画出关键组件 <code>--递进--&gt;</code> 用具体用例检查方案 <code>--递进--&gt;</code> 发现未考虑的边界情况</li>
+<li>设计搜索引擎时先讨论系统全貌 <code>--对比--&gt;</code> 设计多人扑克游戏后端时可以较早讨论接口和数据结构</li>
+</ul>
+<h3 id="同一条帖子两个用户视角">同一条帖子，两个用户视角<a class="td-heading-self-link" href="#%e5%90%8c%e4%b8%80%e6%9d%a1%e5%b8%96%e5%ad%90%e4%b8%a4%e4%b8%aa%e7%94%a8%e6%88%b7%e8%a7%86%e8%a7%92" aria-label="链接到此标题"></a>
+</h3>
+<ul>
+<li>按时间倒序展示最新帖子 <code>--对比--&gt;</code> 按权重决定哪些帖子排在前面</li>
+<li>用户发布动态 <code>--并列--&gt;</code> 好友读取动态流</li>
+<li>帖子服务保存帖子 <code>--并列--&gt;</code> 扇出服务分发动态 <code>--并列--&gt;</code> 通知服务处理通知</li>
+<li>查询好友编号 <code>--递进--&gt;</code> 获取好友资料 <code>--递进--&gt;</code> 任务进入消息队列</li>
+<li>工作进程处理任务 <code>--递进--&gt;</code> 更新动态流缓存 <code>--递进--&gt;</code> 动态流服务读取缓存</li>
+<li>读取用户资料 <code>--并列--&gt;</code> 读取帖子内容</li>
+<li>发帖时更新动态流缓存 <code>--对比--&gt;</code> 看帖时读取动态流缓存</li>
+</ul>
+<h3 id="把时间花在能解释设计选择的地方">把时间花在能解释设计选择的地方<a class="td-heading-self-link" href="#%e6%8a%8a%e6%97%b6%e9%97%b4%e8%8a%b1%e5%9c%a8%e8%83%bd%e8%a7%a3%e9%87%8a%e8%ae%be%e8%ae%a1%e9%80%89%e6%8b%a9%e7%9a%84%e5%9c%b0%e6%96%b9" aria-label="链接到此标题"></a>
+</h3>
+<ul>
+<li>得到总体方案的反馈 <code>--递进--&gt;</code> 选出重点组件 <code>--递进--&gt;</code> 沿关键用例深入</li>
+<li>花大量时间讲 EdgeRank 内部细节 <code>--因果--&gt;</code> 留给系统可扩展性讨论的时间减少</li>
+<li>服务器故障 <code>--并列--&gt;</code> 网络中断 <code>--并列--&gt;</code> 运行监控与发布</li>
+<li>回顾现有设计 <code>--递进--&gt;</code> 找出瓶颈 <code>--递进--&gt;</code> 讨论用户增长十倍后的改进</li>
+</ul>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><strong>题目没有标准答案，怎么判断方案好坏？</strong> 看它是否解决了约定的问题，以及你能否解释为什么选择它、为此付出什么代价。</li>
+<li><strong>先问问题会显得不会做吗？</strong> 恰当的提问本身就是考察内容。比如问清排序规则，就能决定是否需要讨论帖子权重。</li>
+<li><strong>面试官让自己定条件，还要写下来吗？</strong> 要。先说清楚哪些是自己作出的假设，再写下来，后面估算和讨论时才能据此核对。</li>
+<li><strong>好友最多 5,000 位，能当成每人都有 5,000 位好友吗？</strong> 【补充】这是上限。若要估算一次发帖平均会影响多少人，还要知道好友数量的分布或平均值。</li>
+<li><strong>1,000 万日活就是每秒 1,000 万次请求吗？</strong> 【补充】日活统计每天有多少人使用产品，QPS 统计每秒有多少次请求。想估算平均读取 QPS，需要先问每人每天读几次，再用日活人数乘以人均读取次数，除以 86,400 秒。</li>
+<li><strong>好友的帖子排在最前面，是因为关系亲近吗？</strong> 本题选定时间倒序，最新发布的帖子排在前面。亲密程度只是候选人举例说明的另一种排序依据。</li>
+<li><strong>动态流和通知是一回事吗？</strong> 动态流是用户打开页面看到的帖子列表。图中另有通知服务，并未把它当作动态流服务。</li>
+<li><strong>构建动态流与读取动态流有什么区别？</strong> “构建”强调怎样汇集、排列帖子，“读取”强调用户发起请求后怎样取到结果。两者在本章描述的是看帖流程的不同侧面。</li>
+<li><strong>帖子缓存和动态流缓存存的是同一份东西吗？</strong> 帖子缓存提供帖子数据，动态流缓存提供某个用户的动态流数据。原图没有规定动态流缓存的具体字段，不能只凭这张图断定它存的是全文还是编号。</li>
+<li><strong>扇出服务和扇出工作进程分别干什么？</strong> <a href="/design-notes/cases/ch3/#fig-3-3">图 3-3</a> 中，前者取得好友数据并把任务送进队列，后者从队列取任务，更新动态流缓存。</li>
+<li><strong>为什么读取流程图里有两个第 5 步？</strong> <a href="/design-notes/cases/ch3/#fig-3-4">图 3-4</a> 把取用户资料和取帖子内容归在同一步。图中没有规定两次读取必须同时执行。</li>
+<li><strong>发布图和读取图里的第 1 步为什么对不上？</strong> 发布详图从扇出服务查询好友编号开始编号，读取详图从客户端请求开始编号。两张图各有一套步骤。</li>
+<li><strong>总体设计阶段一定不能讲 API 和数据库吗？</strong> 要看题目大小。可以先问面试官，希望在这一步把接口和数据结构讲到什么程度。</li>
+<li><strong>深入设计就是把知道的算法全部讲出来吗？</strong> 深入讨论要服务于当前问题。作者举 EdgeRank 的例子，是在提醒你把时间留给能体现系统设计能力的细节。</li>
+<li><strong>讨论 100 万到 1,000 万用户的扩展，与前面的 1,000 万日活冲突吗？</strong> 前者是收尾环节另举的增长例子，后者是动态流题目给定的日活规模。</li>
+<li><strong>给出总体方案后，面试就结束了吗？</strong> 后面还要听反馈、深入关键组件、回答追问，最后回顾设计和改进方向。</li>
+<li><strong>四个时间区间为什么加起来不等于 45 分钟？</strong> 这些是各步骤可参考的范围。把四个上限相加会得到 55 分钟，实际安排要在总时长内取舍。</li>
+</ol>
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p>先问清需求，再画出全局，选关键路径深入，最后回顾取舍与改进。</p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch2/"
+    aria-label="上一页 - 第 2 章 · 粗略估算" title="第 2 章 · 粗略估算" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 2 章 · 粗略估算</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/projects/"
+    aria-label="下一页 - 项目设计与复盘" title="项目设计与复盘" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">项目设计与复盘</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#framework">系统设计面试的四个步骤</a>
+      <ul>
+        <li><a href="#scope">第一步　理解问题，确定设计范围</a></li>
+        <li><a href="#high-level">第二步　给出总体设计，与面试官达成共识</a></li>
+        <li><a href="#deep-dive">第三步　深入设计关键组件</a></li>
+        <li><a href="#wrap-up">第四步　收尾</a></li>
+        <li><a href="#timing">每一步该花多长时间？</a></li>
+      </ul>
+    </li>
+    <li><a href="#review">一、术语、人物与事件</a></li>
+    <li><a href="#main-idea">二、章节主旨</a>
+      <ul>
+        <li><a href="#practice">【补充】用 45 分钟练一次动态流设计</a></li>
+      </ul>
+    </li>
+    <li><a href="#study-points">三、按原文顺序梳理的 118 个知识点</a>
+      <ul>
+        <li><a href="#study-purpose">面试想了解什么</a></li>
+        <li><a href="#study-assessment">面试官怎样判断你的能力</a></li>
+        <li><a href="#study-framework">先弄清楚究竟要做什么</a></li>
+        <li><a href="#study-feed-questions">动态流的六轮问答</a></li>
+        <li><a href="#study-high-level">把总体方案交给双方讨论</a></li>
+        <li><a href="#study-feed-overview">看懂两张总体设计图</a></li>
+        <li><a href="#study-deep-dive">哪些细节值得展开</a></li>
+        <li><a href="#study-fig-3-3">沿编号读懂发布路径</a></li>
+        <li><a href="#study-fig-3-4">沿编号读懂读取路径</a></li>
+        <li><a href="#study-wrap-up">怎样收尾并回答追问</a></li>
+        <li><a href="#study-dos">作者建议养成的习惯</a></li>
+        <li><a href="#study-donts">六个容易踩的坑</a></li>
+        <li><a href="#study-timing">45 分钟如何分配</a></li>
+      </ul>
+    </li>
+    <li><a href="#relations">四、逻辑关系</a>
+      <ul>
+        <li><a href="#从模糊的题目到双方认可的方案">从模糊的题目到双方认可的方案</a></li>
+        <li><a href="#同一条帖子两个用户视角">同一条帖子，两个用户视角</a></li>
+        <li><a href="#把时间花在能解释设计选择的地方">把时间花在能解释设计选择的地方</a></li>
+      </ul>
+    </li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/cases/ch3/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/cases/ch3/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/cases/ch3/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/cases/ch3/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.5bb233a724e3eeb770feb5d934f02ed8.json"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="cases" tabindex="-1" data-td-search-scope>
+          <span>ByteByteGo · 架构案例</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
+        aria-label="图片预览"
+        data-td-open-label="打开图片预览">
+  <div class="td-image-zoom__surface">
+    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
+    </button>
+    <figure class="td-image-zoom__figure">
+      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
+      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
+    </figure>
+  </div>
+</dialog>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
+  </body>
+</html>

@@ -61,3 +61,18 @@
 @media(max-width:680px){
   .td-content .case-table figcaption{font-size:.91rem;line-height:1.55}
 }
+
+/* Keep durations and diagram references together in the mock interview. */
+.td-content #practice + p + .td-table-scroll tr > :first-child {
+  white-space:nowrap;
+  width:1%;
+  font-variant-numeric:tabular-nums;
+}
+.td-content a[href*="#fig-"]{white-space:nowrap}
+@media(max-width:680px){
+  .td-content #practice + p + .td-table-scroll tr > :is(th,td) {
+    padding:.65rem .55rem;
+    font-size:.92rem;
+    line-height:1.65;
+  }
+}
