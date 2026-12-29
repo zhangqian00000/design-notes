@@ -10,12 +10,16 @@
 
 
 走进商店时，你会见到成千上万种可以买的物品。然而，由于财力是有限的，你不能买想买的一切。因此，你会考虑各种可供销售的物品的价格，并在你既有的财力下购买最适合你需要和意愿的一组商品。
+{.econ-body}
 
 在本章中，我们将提出描述消费者如何做出购买决策的理论。到现在为止，我们一直用需求曲线来概括消费者决策。正如前面所说的，一种物品的需求曲线反映消费者对该物品的支付意愿。当一种物品价格上升时，消费者愿意购买的数量将减少，因此其需求量减少。现在我们深人考察需求曲线背后的决策。本章中所提出的消费者选择理论对需求提供了更全面的解释，正如第14章的竞争企业理论对供给提供了更全面的解释一样。
+{.econ-body}
 
 第1章讨论的经济学十大原理之一是人们面临权衡取舍。消费者选择理论考察了人们在作为消费者时面临的权衡取舍。当消费者多购买某种物品时，他只能少购买其他物品。当他把更多时间用于休闲并用更少的时间工作时，他的收入就减少，并只能减少消费。当他把收入更多地用于现在并减少储蓄时，他就必须接受未来的低消费水平。消费者选择理论考察的是面临这些权衡取舍的消费者如何做出选择，以及他们如何对他们环境的变化做出反应。
+{.econ-body}
 
 在提出消费者选择的基本理论之后，我们把它应用于几个家庭决策问题。特别是，我们要问：
+{.econ-body}
 
 ·所有需求曲线都向右下方倾斜吗？
 
@@ -24,71 +28,74 @@
 ·利率如何影响家庭储蓄？
 
 乍一看，这些问题似乎是毫不相关的。但正如下文将要说明的，这三个问题都可以用消费者选择理论来解决。
+{.econ-body}
 
 ## 21.1 预算约束：消费者能买得起什么
 
-什么
-
 大多数人都想提高他们所消费的物品的数量或质量——度更长时间<span id="page-a484" class="econ-anchor" aria-hidden="true"></span>
 的假、开更豪华的车，或者在更好的餐馆吃饭。人们消费的之所以比他们想要的少是因为他们受到收入的约束，或者说限制。我们从考察收入和支出之间的这种联系来开始对消费者选择的研究。
-
-<details class="recall">
-  <summary>页边注 · PDF 483</summary>
-  <div><p>#35436</p>
-</div>
-</details>
-
+{.econ-body}
 
 为了使问题简化，我们考察一个只购买两种物品——比萨饼与百事可乐——的消费者面临的决策。当然，人们实际上购买成千上万不同种类的物品。但假设只有两种物品极大地简化了问题，而又不改变关于消费者选择的基本观点。
+{.econ-body}
 
 首先考虑消费者的收入如何约束用于比萨饼和百事可乐的支出量。假设消费者每月收入为1000美元，而且全部用于消费比萨饼和百事可乐。一个比萨饼的价格是10美元，而一升百事可乐的价格是2美元。
+{.econ-body}
 
 图21q中的表格说明了消费者可以购买的比萨饼和百事可乐的多种组合。该表的第一行数据表示，如果消费者把全部收入用于买比萨饼，他一个月可以吃100个比萨饼，但此时就不能买百事可乐；第二行数据表示另一种可能的消费组合：90个比萨饼和50升百事可乐；以此类推。表
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a484-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 484 页">
-    <img src="/design-notes/economics/ch21/a484-0.svg" width="1120" height="1182" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 484 页">
+  <a href="/design-notes/economics/ch21/a484-0.svg?v=5" target="_blank" rel="noopener" title="放大查看消费者的预算约束线　·　PDF 484">
+    <img src="/design-notes/economics/ch21/a484-0.svg?v=5" width="1364" height="1634" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费者的预算约束线　·　PDF 484">
   </a>
-  <figcaption>图表 · PDF 第 484 页</figcaption>
+  <figcaption>消费者的预算约束线　·　PDF 484</figcaption>
 </figure>
 
 
-<details class="recall">
-  <summary>页边注 · PDF 484</summary>
-  <div><p>预算约束线表示消费者在某种既定收入时能买得起的物品的各种组合。这里指消费者购买比萨饼和百事可乐的组合。其中的表和图说明如果消费者的收入为1美元，比萨饼的价格是10美元而百事可乐的价格是2美元时，他能买得起的东西。</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 484 页</span></header>
+  <p>预算约束线表示消费者在某种既定收入时能买得起的物品的各种组合。这里指消费者购买比萨饼和百事可乐的组合。其中的表和图说明如果消费者的收入为1美元，比萨饼的价格是10美元而百事可乐的价格是2美元时，他能买得起的东西。</p>
+
+</aside>
 
 
 <span id="page-a485" class="econ-anchor" aria-hidden="true"></span>
 
 
-图2凵中的图形说明了消费者可以选择的消费组合。纵轴代表百事可乐的升数，横轴代表比萨饼的个数。该图上标出了三个点：在点，消费者不买百事可乐而消费100个比萨饼；在点，消费者不买比萨饼而消费500升百事可乐；在C点，消费者买50个比萨饼和250升百事可乐。C点正好是线段AB的中点，在这一点上消费者在比萨饼和百事可乐上的支出相同（500美元）。这只是消费者可以选择的比萨饼和百事可乐的许多组合中的三种。线段君上所有各点都是可能的选择。这条线称为预算约束线(budget constraint），它表示消费者支付得起的消费组合。在本例中，它表示消费者面临的比萨饼和百事可乐之间的权衡取舍。
+图2凵中的图形说明了消费者可以选择的消费组合。纵轴代表百事可乐的升数，横轴代表比萨饼的个数。该图上标出了三个点：在点，消费者不买百事可乐而消费100个比萨饼；在点，消费者不买比萨饼而消费500升百事可乐；在C点，消费者买50个比萨饼和250升百事可乐。C点正好是线段AB的中点，在这一点上消费者在比萨饼和百事可乐上的支出相同（500美元）。这只是消费者可以选择的比萨饼和百事可乐的许多组合中的三种。线段君上所有各点都是可能的选择。这条线称为预算约束线（budget constraint），它表示消费者支付得起的消费组合。在本例中，它表示消费者面临的比萨饼和百事可乐之间的权衡取舍。
 
 预算约束线的斜率衡量的是消费者用一种物品换另一种物品的比率。回想一下，可以用纵轴距离变动除以横轴距离变动〈向上量比向前量）来计算两点之间的斜率。从点到B点，纵轴距离是500升百事可乐，横轴距离是100个比萨饼。因此，斜率是每个比萨饼5升百事可乐（实际上，由于预算约束线向右下方倾斜，斜率是一个负数。但为了达到分析的目的，我们可以略去负号）。
+{.econ-body}
 
-要注意的是，预算约束线的斜率等于两种物品的相对价格物品与另一种物品的价格之比。1个比萨饼的价格是1升百事可乐价格的5倍，因此，1个比萨饼的机会成本是5升百事可乐。预算约束线的斜率为5，反映了市场提供给消费者的权衡取舍：1个比萨饼换5升百事可乐。
+要注意的是，预算约束线的斜率等于两种物品的相对价格
+{.econ-body}
 
-即问即答如果百事可乐的价格为5美元，比萨饼的价格为10美元，画出收入为1000美元的预算约束线。这条预算约束线的斜率是多少？
+物品与另一种物品的价格之比。1个比萨饼的价格是1升百事可乐价格的5倍，因此，1个比萨饼的机会成本是5升百事可乐。预算约束线的斜率为5，反映了市场提供给消费者的权衡取舍：1个比萨饼换5升百事可乐。
+{.econ-body}
 
 ## 21.2 偏好：消费者想要什么
 
 本章的目的是说明消费者如何做出选择。预算约束是分析该问题的一个方面，它表明消费者在收入与物品价格既定时所能买得起的物品组合。但是，消费者的选择不仅取决于他的预算约束，而且还取决于他对这两种物品的偏好。因此，消费者的偏好是我们分析的另一个方面。
+{.econ-body}
 
 ### 21.2.1 用无差异曲线代表偏好
 
 消费者的偏好使其在比萨饼与百事可乐的不同组合中做出选择。如果提供给消费者的是两个不同的组合，他将选择最适合他爱好的组合。如果两种组合同等程度地适合他的爱好，我们说，消费者在这两种组合之间是无差异的。
+{.econ-body}
 
-第21章<span id="page-a486" class="econ-anchor" aria-hidden="true"></span>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 485 页</span></header>
+  <p><strong>预算约束线</strong>　“7对消费者可以支付得起的消费组合的限制。</p>
+
+</aside>
+
+
+<span id="page-a486" class="econ-anchor" aria-hidden="true"></span>
+
+
 正如用图形表示消费者的预算约束一样，我们也可以用图形来表示他的偏好。我们用无差异曲线来实现这一目的。无差异曲线（indifferencecurve）表示给消费者带来相同满足程度的消费组合。在本例中，无差异曲线表示使消费者同样满足的比萨饼和百事可乐的组合。
-
-<details class="recall">
-  <summary>页边注 · PDF 485</summary>
-  <div><p>预算约束线：“7对消费者可以支付得起的消费组合的限制。</p>
-</div>
-</details>
-
+{.econ-body}
 
 图21.2表示消费者的许多无差异曲线中的两条。消费者在，4和C的组合中是无差异的，因为它们都在同一条曲线上。毫不奇怪，如果消费者消费的比萨饼减少了，比如说从、4点减少到B点，百事可乐的消费必然增加，以使他同样满足；如果比萨饼的消费再减少，比如从点减少到C点，百事可乐的消费量还会增加。
 
@@ -96,34 +103,36 @@
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a486-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 486 页">
-    <img src="/design-notes/economics/ch21/a486-0.svg" width="1191" height="692" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 486 页">
+  <a href="/design-notes/economics/ch21/a486-0.svg?v=5" target="_blank" rel="noopener" title="放大查看无差异曲线　·　PDF 486">
+    <img src="/design-notes/economics/ch21/a486-0.svg?v=5" width="1341" height="928" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="无差异曲线　·　PDF 486">
   </a>
-  <figcaption>图表 · PDF 第 486 页</figcaption>
+  <figcaption>无差异曲线　·　PDF 486</figcaption>
 </figure>
 
 
-tion，MRS)。在本例中，边际替代率衡量了为了补偿一单位比萨饼消费的减少，消费者要得到多少单位百事可乐。要注意的是，由于无差异曲线并不是一条直线，因此，在一条既定的无差异曲线上，所有各点的边际替代率并不相同。消费者愿意用一种物品交换另一种物品的比率取决于他已经消费的物品量。这就是说，消费者愿意用比萨饼换取百事可乐的量取决于他的饥饿或干渴程度，而这种程度又取决于他消费了多少比萨饼和百事可乐。
+另一种物品的比率，这个比率称为边际替代率（marginal rate of substitu-tion，MRS)。在本例中，边际替代率衡量了为了补偿一单位比萨饼消费的减少，消费者要得到多少单位百事可乐。要注意的是，由于无差异曲线并不是一条直线，因此，在一条既定的无差异曲线上，所有各点的边际替代率并不相同。消费者愿意用一种物品交换另一种物品的比率取决于他已经消费的物品量。这就是说，消费者愿意用比萨饼换取百事可乐的量取决于他的饥饿或干渴程度，而这种程度又取决于他消费了多少比萨饼和百事可乐。
+{.econ-body}
 
 在任何一条既定的无差异曲线的所有点上，消费者的满足程度相同，但他对某些无差异曲线较为偏好。因为他对较多消费的偏好大于较少消费，所以，对较高无差异曲线的偏好大于较低的无差异曲线。在图21.2中，消费者对无差异曲线/2上任何一点的偏好都大于无差异曲线/1上任何一点。
+{.econ-body}
 
 消费者的无差异曲线束给出了消费者偏好的完整排序。这就是说，我们可以用无差异曲线来给任意两种物品的组合排序。例如，无差异曲<span id="page-a487" class="econ-anchor" aria-hidden="true"></span>
 线告诉我们，消费者对D点的偏好大于A点，因为刀点所在的无差异曲线高于点所在的无差异曲线（然而，这个结论可能是显而易见的，因为D点向消费者提供了更多的百事可乐和更多的比萨饼）。无差异曲线还告诉我们，消费者对点的偏好大于C点，因为点在更高的无差异曲线上。尽管D点时的百事可乐比C点少，但其额外的比萨饼足以使消费者更偏好它。通过找出更高无差异曲线上的一点，我们可以用无差异曲线束来给出任何比萨饼和百事可乐组合的排序。
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 486</summary>
-  <div><p>无差异曲线：一条表示给消费者带来相同满足程度的消费组合的曲线。</p>
-<p>可以用无差异曲线表示消费者偏好，它代表使消费者同样满足的比萨饼与百事可乐的组合。</p>
-<p>由于消费者偏好更多的某种物品，因此，他对较高无差异曲线（/2）上各点的偏好大于较低无差异曲线）上的各点。</p>
-<p>边际替代率（S）表示消费者愿意用百事可乐换取比萨饼的比率。它衡量消费者为了交换一个比萨饼必须给出的百事可乐的数量。</p>
-<p>边际替代率：消费者愿意以一种物品交换另一种物品的比率。</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 486 页</span></header>
+  <p><strong>无差异曲线</strong>　一条表示给消费者带来相同满足程度的消费组合的曲线。</p>
+<p>可以用无差异曲线表示消费者偏好，它代表使消费者同样满足的比萨饼与百事可乐的组合。由于消费者偏好更多的某种物品，因此，他对较高无差异曲线（/2）上各点的偏好大于较低无差异曲线）上的各点。边际替代率（S）表示消费者愿意用百事可乐换取比萨饼的比率。它衡量消费者为了交换一个比萨饼必须给出的百事可乐的数量。</p>
+<p><strong>边际替代率</strong>　消费者愿意以一种物品交换另一种物品的比率。</p>
+
+</aside>
 
 
 ### 21.2.2 无差异曲线的四个特征
 
 由于无差异曲线代表消费者偏好，因此，它们具有某些反映这些偏好的特征。下面我们考虑可以描述大多数无差异曲线的四个特征：
+{.econ-body}
 
 ·特征1：消费者对较高无差异曲线的偏好大于较低无差异曲线。消费者通常偏好消费更多而不是更少的商品。这种对更大数量的偏好反映在无差异曲线上。正如图21.2所示，较高的无差异曲线所代表的物品量多于较低的无差异曲线。因此，消费者偏好较高的无差异曲线。
 
@@ -133,77 +142,71 @@ tion，MRS)。在本例中，边际替代率衡量了为了补偿一单位比萨
 
 ·特征4：无差异曲线凸向原点。无差异曲线的斜率是边际替代率——消费者愿意用一种物品替代另一种物品的比率。边际替代率通常取决于消费者目前消费的每一种物品的量。特别是，由于人们更愿意放弃他们已经拥有的数量较多的物品，而不愿意放弃他们不多的物品，因此，无差异曲线凸向原点。例如，考虑图24中的例子。在点时，由于消费者有大量百事可乐而只有少量比萨饼，他非常饿但并不太渴。为了使消费者放弃1个比萨饼，就要给他6升百事可乐：边际替代率是每个比萨饼6升百事可乐。与此相反，在B点时，消费者有少量百事可乐和大量比萨饼，因此他很渴但不太饿。在这一点时，他愿意放弃1个比萨饼来得到1升百事可乐：边际替代率是每个比萨饼1升百事可乐。因此，无差异曲线凸向原点，反映了消费者更愿意放弃他已大量拥有的那一种物品。
 
-第21章
-
-<details class="recall">
-  <summary>页边注 · PDF 487</summary>
-  <div><p>440</p>
-</div>
-</details>
-
-
 <span id="page-a488" class="econ-anchor" aria-hidden="true"></span>
 
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a488-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 488 页">
-    <img src="/design-notes/economics/ch21/a488-0.svg" width="1192" height="1449" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 488 页">
+  <a href="/design-notes/economics/ch21/a488-0.svg?v=5" target="_blank" rel="noopener" title="放大查看无差异曲线的性质　·　PDF 488">
+    <img src="/design-notes/economics/ch21/a488-0.svg?v=5" width="1417" height="2067" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="无差异曲线的性质　·　PDF 488">
   </a>
-  <figcaption>图表 · PDF 第 488 页</figcaption>
+  <figcaption>无差异曲线的性质　·　PDF 488</figcaption>
 </figure>
 
 
 ### 21.2.3 无差异曲线的两个极端例子
 
 无差异曲线的形状告诉我们消费者用一种物品交换另一种物品的意愿。当物品很容易相互替代时，无差异曲线呈现出较小的凸性；当物品难以替代时，无差异曲线呈现出很大的凸性。为了说明这两种情况存在的原因，我们考虑两种极端的情况。
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 488</summary>
-  <div><p>程度。</p>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 488 页</span></header>
+  <p>程度。</p>
 <p>无差异曲线通常是凸向原点的。这种形状意味着，边际替代率（MRS）取决于消费者正消费的两种物品量。在点时，消费者有大量百事可乐和少量比萨饼，因此，让他放弃1个比萨饼，他就要求有大量额外的百事可乐：边际替代率是每个比萨饼6升百事可乐。在B点时，消费者有大量比萨饼和少量百事可乐，因此，让他放弃1个比萨饼，他只要求少量額外的百事可乐：边际替代率是每个比萨饼升百事可乐。</p>
-</div>
-</details>
+
+</aside>
 
 
 <span id="page-a489" class="econ-anchor" aria-hidden="true"></span>
 
 
 完全替代品假设某人向你提供5美分硬币和10美分硬币的组合。你如何对这些不同的组合排序呢？
+{.econ-body}
 
 很可能的情况是，你只关心每种组合的总货币价值。如果是这样的话，无论一组组合中5美分的硬币和10美分的硬币是多少，你总愿意用2个5美分的硬币换一个10美分的硬币。你在5美分硬币和10美分硬币之间的边际替代率是一个不变的数——2。
+{.econ-body}
 
 我们可以用图21巧（）中的无差异曲线表示你对5美分硬币和10美分硬币的偏好。由于边际替代率是不变的，无差异曲线都是直线。在这种无差异曲线为直线的极端情况下，我们说这两种物品是完全替代品（perfect substitutes）。
+{.econ-body}
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a489-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 489 页">
-    <img src="/design-notes/economics/ch21/a489-0.svg" width="1179" height="579" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 489 页">
+  <a href="/design-notes/economics/ch21/a489-0.svg?v=5" target="_blank" rel="noopener" title="放大查看完全替代品与完全互补品　·　PDF 489">
+    <img src="/design-notes/economics/ch21/a489-0.svg?v=5" width="1338" height="745" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="完全替代品与完全互补品　·　PDF 489">
   </a>
-  <figcaption>图表 · PDF 第 489 页</figcaption>
+  <figcaption>完全替代品与完全互补品　·　PDF 489</figcaption>
 </figure>
 
 
 完全互补品假设某人向你提供了一些鞋的组合。一些鞋适合于你的左脚，另一些鞋适合于你的右脚。你如何对这些不同的组合排序呢？
+{.econ-body}
 
 在这种情况下，你只关心鞋的对数。换句话说，你将根据从这些鞋中配成的对数来判断某个组合。5只左脚鞋和7只右脚鞋的组合只有5双。如果不同时给左脚鞋，多给一只右脚鞋没有价值。
+{.econ-body}
 
 我们可以用图21巧（b）的无差异曲线来代表你对右脚鞋和左脚鞋的偏好。在这种情况下，5只左脚鞋和5只右脚鞋与5只左脚鞋和7只右脚鞋的组合是等同的，它也与7只左脚鞋和5只右脚鞋的组合等同。因此，无差异曲线是直角形。在这种无差异曲线为直角形的情况下，我们说这两种物品是完全互补品（perfect complements）。
+{.econ-body}
 
 当然，在现实世界中，大多数物品既不是完全替代品（像5美分硬币和10美分硬币）也不是完全互补品（像右脚鞋与左脚鞋）。更典型的情况是，无差异曲线凸向原点，但不会成为直角形的形状。
+{.econ-body}
 
-即问即答画出比萨饼和百事可乐的一些无差异曲线。解释这些无差异曲线的四个特征。
-
-第21章
-
-<details class="recall">
-  <summary>页边注 · PDF 489</summary>
-  <div><p>4亻7</p>
-<p>完全替代品：无差异曲线为直线的两种物品。</p>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 489 页</span></header>
+  <p><strong>完全替代品</strong>　无差异曲线为直线的两种物品。</p>
 <p>当两种物品很容易替代时，比如5美分硬币和10美分硬币，无差异曲线是一条直线，如（a）幅所示。当两种物品非常互补时，例如左脚的鞋和右脚的鞋，无差异曲线是直角形，如（b）幅所示。</p>
-<p>完全互补品：无差异曲线为直角形的两种物品。</p>
-</div>
-</details>
+<p><strong>完全互补品</strong>　无差异曲线为直角形的两种物品。</p>
+
+</aside>
 
 
 <span id="page-a490" class="econ-anchor" aria-hidden="true"></span>
@@ -212,96 +215,109 @@ tion，MRS)。在本例中，边际替代率衡量了为了补偿一单位比萨
 ## 21.3 最优化：消费者选择什么
 
 本章的目的是说明消费者如何做出选择。我们已经说明了这种分析所需的两个方面：消费者预算约束（他能支付得起的数量）与消费者的偏好（他想为之支出的东西）。现在我们把这两个方面结合起来，考察消费者关于购买什么的决策。
+{.econ-body}
 
 ### 21.3.1 消费者的最优选择
 
 再来考虑比萨饼与百事可乐的例子。消费者想达到比萨饼和百事可乐最好的可能组合——也就是说，在他的最高可能无差异曲线上的组合。但消费者还必须达到或低于他的预算约束线，预算约束线衡量他可以得到的总资源。
+{.econ-body}
 
 图21.6表示消费者的预算约束线和其许多无差异曲线中的三条。消费者可以达到的最高无差异曲线（图中的/2）是正好与预算约束线相切的那条无差异曲线，相切的点被称为最优点。消费者也许更偏爱A点，但他负担不起那一点，因为这一点在他的预算约束线之外。消费者可以负担得起B点，但这一点在较低的无差异曲线上，因此，给消费者带来的满足程度较低。最优点代表消费者可以得到的比萨饼和百事可乐的最优组合。
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a490-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 490 页">
-    <img src="/design-notes/economics/ch21/a490-0.svg" width="1182" height="757" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 490 页">
+  <a href="/design-notes/economics/ch21/a490-0.svg?v=5" target="_blank" rel="noopener" title="放大查看消费者的最优选择　·　PDF 490">
+    <img src="/design-notes/economics/ch21/a490-0.svg?v=5" width="1405" height="1085" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费者的最优选择　·　PDF 490">
   </a>
-  <figcaption>图表 · PDF 第 490 页</figcaption>
+  <figcaption>消费者的最优选择　·　PDF 490</figcaption>
 </figure>
 
 
-<details class="recall">
-  <summary>页边注 · PDF 490</summary>
-  <div><p>消费者选择预算约束线上位于最高无差异曲线上的一点。在这个被称为最优点的点上，边际替代率等于两种物品的相对价格。图中消费者可以达到的最高无差异曲线是0消费者更偏好A点点在无差异曲线/3上，但消费者负担不起这种比萨饼和百事可乐的组合。与此相比点是消费者能负担得起的，但由于它在较低的无差异曲线上，消费者不偏好这一点。</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 490 页</span></header>
+  <p>消费者选择预算约束线上位于最高无差异曲线上的一点。在这个被称为最优点的点上，边际替代率等于两种物品的相对价格。图中消费者可以达到的最高无差异曲线是0消费者更偏好A点点在无差异曲线/3上，但消费者负担不起这种比萨饼和百事可乐的组合。与此相比点是消费者能负担得起的，但由于它在较低的无差异曲线上，消费者不偏好这一点。</p>
+
+</aside>
 
 
 <span id="page-a491" class="econ-anchor" aria-hidden="true"></span>
 
 
 要注意的是，在最优点时，无差异曲线的斜率等于预算约束线的斜率，此时我们说，无差异曲线与预算约束线相切。无差异曲线的斜率是比萨饼和百事可乐之间的边际替代率，而预算约束线的斜率是比萨饼和百事可乐的相对价格。因此，消费者选择的两种物品组合要使边际替代率等于相对价格。
+{.econ-body}
 
 在第7章中，我们说明了市场价格如何反映消费者对物品的边际评价。这种对消费者选择的分析以另一种方法说明了同样的结论。消费者在做出自己的消费选择时，把两种物品的相对价格作为既定的，然后选择使他的边际替代率等于这种相对价格的最优点。相对价格是市场愿意用一种物品交换另一种物品的比率，而边际替代率是消费者愿意用一种物品交换另一种物品的比率。在消费者最优点，消费者对两种物品的评价（用边际替代率表示）等于市场的评价（用相对价格表示）。所以，作为这种消费者最优选择的结果，不同物品的市场价格反映了消费者对这些物品的评价。
-
-参考资料
+{.econ-body}
 
 **参考资料 效用：描述偏好和最优化的另一种方法**
 
 我们常用无差异曲线来表示消费者的偏好。另一种表示偏好的常用方法是用效用的概念。效用是对消费者从一组物品中得到的满足程度和幸福程度的抽象衡量。经济学家说，如果第一种物品组合提供的效用大于第二种，那么消费者对第一种组合的偏好就大于第二种。
+{.econ-body}
 
 无差异曲线和效用是密切相关的。由于消费者偏好于更高无差异曲线上的各点，因此，更高无差异曲线上物品的组合提供了更高的效用。由于消费者在同一条无差异曲线所有各点上的满足程度都相同，因此，所有这些组合都提供了同样的效用。你可以把一条无差异曲线作为一条“等效用"曲线。
+{.econ-body}
 
 任何一种物品的边际效用是消费者从多消费一单位该物品中得到的效用的增加。一般假设大多数物品表现出边际效用递减：消费者已经拥有的某种物品越多，额外一单位该物品所提供的边际效用就越低。
+{.econ-body}
 
 两种物品之间的边际替代率取决于它们的边际效用。例如，如果×物品的边际效用是Y物品边际效用的两倍，那么，一个人需要两个单位的Y物品来补偿失去的一单位×物品，则边际替代率等于2。也就是说，边际替代率（从而无差异曲线的斜率）等于一种物品的边际效用除以另一种物品的边际效用。
+{.econ-body}
 
 效用分析提供了描述消费者最优化的另一种方法。回想一下，在消费者最优点，边际替代率等于两种物品价格的比率，即
+{.econ-body}
 
 MRS=Px/PY
 
 由于边际替代率等于边际效用的比率，因此我们可以把这个最优化的条件写为
+{.econ-body}
 
 =Px/PY
 
 MUx/MUY
 
-第2\]章<span id="page-a492" class="econ-anchor" aria-hidden="true"></span>
+<span id="page-a492" class="econ-anchor" aria-hidden="true"></span>
+
+
 整理得
 
 MUx/Px=MUY/PY
 
 对该等式有一个简单的解释：在最优点，用于×物品支出的每美元的边际效用等于用于Y物品支出的每美元的边际效用。（为什么？如果该等式不成立，消费者就可以通过减少对每美元边际效用较少的物品的支出，增加对每美元边际效用较多的物品的支出，来增加效用。）当经济学家讨论消费者选择理论时，他们可能会用不同的词语来表达。一个经济学家可能会说，消费者的目标是效用最大化；另一个经济学家可能会说，消费者的目标是最后达到最高可能的无差异曲线。第一个经济学家的结论是，在消费者最优点，用于所有物品的每美元的边际效用都是相等的；而第二个经济学家的结论是，无差异曲线与预算约束线相切。在本质上，这是表述同一件事情的两种方法。
+{.econ-body}
 
 ### 21.3.2 收入变动如何影响消费者的选择
 
 我们已经说明了消费者如何做出消费决策，现在来考察消费决策如何对收入变动做出反应。具体来说，假设收入增加了。在收入更高时，消费者可以买得起更多的两种物品。因此，收入增加使预算约束线向外移动，如图21刁所示。由于两种物品的相对价格并没有变，新预算约束线的斜率与原来的预算约束线一样。这就是说，收入增加引起预算约束线平行移动。
+{.econ-body}
 
 乍河力收入增加
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a492-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 492 页">
-    <img src="/design-notes/economics/ch21/a492-0.svg" width="1167" height="726" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 492 页">
+  <a href="/design-notes/economics/ch21/a492-0.svg?v=5" target="_blank" rel="noopener" title="放大查看收入增加与消费选择　·　PDF 492">
+    <img src="/design-notes/economics/ch21/a492-0.svg?v=5" width="1375" height="1061" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入增加与消费选择　·　PDF 492">
   </a>
-  <figcaption>图表 · PDF 第 492 页</figcaption>
+  <figcaption>收入增加与消费选择　·　PDF 492</figcaption>
 </figure>
 
 
-<details class="recall">
-  <summary>页边注 · PDF 492</summary>
-  <div><p>当消费者收入增加时，预算约束线向外移动。</p>
-<p>如果两种物品是正常物品，消费者对收入增加的反应是购买更多的这两种物品。在这里，消费者会购买更多的比萨饼和更多的百事可乐。</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 492 页</span></header>
+  <p>当消费者收入增加时，预算约束线向外移动。如果两种物品是正常物品，消费者对收入增加的反应是购买更多的这两种物品。在这里，消费者会购买更多的比萨饼和更多的百事可乐。</p>
+
+</aside>
 
 
 <span id="page-a493" class="econ-anchor" aria-hidden="true"></span>
 
 
 预算约束的扩大允许消费者选择更好的比萨饼和百事可乐的组合。换句话说，消费者现在可以达到更高的无差异曲线。在预算约束线的移动和用无差异曲线代表的消费者偏好为既定时，消费者的最优点从“原来的最优点”移动到“新最优点"。
+{.econ-body}
 
 要注意的是，在图21习中，消费者选择消费更多的百事可乐和更多的比萨饼。虽然这个模型的逻辑并不要求两种物品的消费都随收入的增加而增加，但这种情况是最常见的。回忆一下第4章，如果当消费者收入增加时，他想更多地购买一种物品，经济学家就称这种物品是正常物品（normal good）。图21一7中的无差异曲线所依据的假设是，比萨饼和百事可乐都是正常物品。
+{.econ-body}
 
-图21.8表示收入增加引起消费者多买比萨饼而少买百事可乐的例子。如果消费者在收入增加时减少某种物品的购买量，经济学家就称这种物品是低档物品(inferior good)。图21.8就是依据比萨饼是正常物品而百事可乐是低档物品的假设而绘出的。
+图21.8表示收入增加引起消费者多买比萨饼而少买百事可乐的例子。如果消费者在收入增加时减少某种物品的购买量，经济学家就称这种物品是低档物品（inferior good）。图21.8就是依据比萨饼是正常物品而百事可乐是低档物品的假设而绘出的。
 
 云．@低档物品
 
@@ -313,117 +329,125 @@ MUx/Px=MUY/PY
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a493-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 493 页">
-    <img src="/design-notes/economics/ch21/a493-0.svg" width="1236" height="816" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 493 页">
+  <a href="/design-notes/economics/ch21/a493-0.svg?v=5" target="_blank" rel="noopener" title="放大查看低档物品　·　PDF 493">
+    <img src="/design-notes/economics/ch21/a493-0.svg?v=5" width="1367" height="1021" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="低档物品　·　PDF 493">
   </a>
-  <figcaption>图表 · PDF 第 493 页</figcaption>
+  <figcaption>低档物品　·　PDF 493</figcaption>
 </figure>
 
 
 ### 21.3.3 价格变动如何影响消费者的选择
 
 现在我们用消费者选择模型来考察一种物品价格变动如何改变消费者的选择。具体来说，假设百事可乐的价格由每升2美元下降到1美元。
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 493</summary>
-  <div><p>正常物品：收入增加引起需求量增加的物品。</p>
-<p>低档物品：收入增加引起需求量减少的物品。</p>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 493 页</span></header>
+  <p><strong>正常物品</strong>　收入增加引起需求量增加的物品。</p>
+<p><strong>低档物品</strong>　收入增加引起需求量减少的物品。</p>
 <p>如果消费者收入增加时对一种物品的购买量减少，这种物品就是低档物品。在这里，百事可乐是低档物品：当消费者收入增加和预算约束线向外移动时，消费者购买的比萨饼多了，但购买的百事可乐少了。</p>
-<p>#45</p>
-</div>
-</details>
+
+</aside>
 
 
 <span id="page-a494" class="econ-anchor" aria-hidden="true"></span>
 
 
 毫不奇怪，较低的价格增加了消费者的购买机会。换句话说，任何一种物品价格的下降都会使预算约束线向外移动。
+{.econ-body}
 
 图21.9更具体地描述了价格下降如何影响预算约束线。如果消费者把全部1佣0美元的收入用于购买比萨饼，那么，百事可乐的价格是不会影响消费者的购买决策的。因此，图中的，4点仍然不变。但如果消费者把他1佣0美元的全部收入用于购买百事可乐，那么他现在可以买1000升，而不是500升。因此，预算约束线的端点从B点移动到刀点。
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a494-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 494 页">
-    <img src="/design-notes/economics/ch21/a494-0.svg" width="1192" height="916" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 494 页">
+  <a href="/design-notes/economics/ch21/a494-0.svg?v=5" target="_blank" rel="noopener" title="放大查看价格变动与消费选择　·　PDF 494">
+    <img src="/design-notes/economics/ch21/a494-0.svg?v=5" width="1369" height="1172" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="价格变动与消费选择　·　PDF 494">
   </a>
-  <figcaption>图表 · PDF 第 494 页</figcaption>
+  <figcaption>价格变动与消费选择　·　PDF 494</figcaption>
 </figure>
 
 
-格。由于百事可乐的价格从2美元下降到1美元，而比萨饼的价格仍然是10美元，消费者要用10升而不是5升百事可乐换1个比萨饼。因此，新预算约束线更为陡峭。
+的斜率（这不同于价格不变但消费者收入变动时所出现的情况）。正如我们已经讨论过的，预算约束线的斜率反映了百事可乐与比萨饼的相对价格。由于百事可乐的价格从2美元下降到1美元，而比萨饼的价格仍然是10美元，消费者要用10升而不是5升百事可乐换1个比萨饼。因此，新预算约束线更为陡峭。
+{.econ-body}
 
 预算约束线的这种变动如何改变两种物品的消费量取决于消费者的偏好。就图21.9中的无差异曲线而言，消费者将购买更多的百事可乐和更少的比萨饼。
+{.econ-body}
 
 ### 21.3.4 收入效应与替代效应
 
-一种物品价格变动对消费的影响可以分解为两种效应：收入效应（income effect)和替代效应（substitution effect)。为了说明这两种效应，考<span id="page-a495" class="econ-anchor" aria-hidden="true"></span>
+一种物品价格变动对消费的影响可以分解为两种效应：收入效应（income effect）和替代效应（substitution effect）。为了说明这两种效应，考<span id="page-a495" class="econ-anchor" aria-hidden="true"></span>
 虑当消费者得知百事可乐价格下降时会做出什么反应。他可能会以以下方式推理：
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 494</summary>
-  <div><p>当百事可乐价格下降时，消费者的预算约束线向外移动，而且斜率发生了变化。消费者从原来的最优点移动到新最优点，这改变了他对比萨饼和百事可乐的购买量。在本例中，消费者对百事可乐的消费量增加了，而对比萨饼的消费量减少了。</p>
-<p>收入效应：当价格的某种变动使消费者移动到更高或更低无差异曲线时所引起的消费变动。</p>
-<p>替代效应：446当价格的某种变动使消费者沿着一条既定的无差异曲线变动到有新边际替代率的一点时所引起的消费变动。</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 494 页</span></header>
+  <p>当百事可乐价格下降时，消费者的预算约束线向外移动，而且斜率发生了变化。消费者从原来的最优点移动到新最优点，这改变了他对比萨饼和百事可乐的购买量。在本例中，消费者对百事可乐的消费量增加了，而对比萨饼的消费量减少了。</p>
+<p><strong>收入效应</strong>　当价格的某种变动使消费者移动到更高或更低无差异曲线时所引起的消费变动。</p>
+<p><strong>替代效应</strong>　446当价格的某种变动使消费者沿着一条既定的无差异曲线变动到有新边际替代率的一点时所引起的消费变动。</p>
+
+</aside>
 
 
 “好消息！现在百事可乐便宜了，我的收入的购买力增加了。其实就是我比以前更富了。因为我变富了，所以我可以买更多的比萨饼和更多的百事可乐。”（这是收入效应。）
+{.econ-body}
 
 。“现在百事可乐的价格下降了，我放弃一个比萨饼可以得到更多百事可乐。因为现在比萨饼相对来说更贵了，所以我要少买比萨饼多买百事可乐。"（这是替代效应。）
+{.econ-body}
 
 你觉得哪一种说法更有说服力？
+{.econ-body}
 
 事实上，这两种说法都有道理。百事可乐价格下降使消费者状况变好。如果比萨饼和百事可乐都是正常物品，消费者将要把他提高的购买力分配到用于消费这两种物品。这种收入效应倾向于使消费者购买更多比萨饼和更多百事可乐。但同时，百事可乐的消费相对于比萨饼的消费变得便宜了。这种替代效应使消费者选择更少比萨饼和更多百事可乐。
+{.econ-body}
 
 现在考虑这两种效应同时发挥作用的结果。消费者肯定会购买更多百事可乐，因为收入效应和替代效应都增加了对百事可乐的购买。但消费者是否会多购买比萨饼是难以确定的，因为收入效应与替代效应在相
+{.econ-body}
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a495-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 495 页">
-    <img src="/design-notes/economics/ch21/a495-0.svg" width="1229" height="549" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 495 页">
+  <a href="/design-notes/economics/ch21/a495-0.svg?v=5" target="_blank" rel="noopener" title="放大查看收入效应与替代效应　·　PDF 495">
+    <img src="/design-notes/economics/ch21/a495-0.svg?v=5" width="1313" height="768" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入效应与替代效应　·　PDF 495">
   </a>
-  <figcaption>图表 · PDF 第 495 页</figcaption>
+  <figcaption>收入效应与替代效应　·　PDF 495</figcaption>
 </figure>
 
 
 我们可以用无差异曲线解释收入效应与替代效应。收入效应是向更高无差异曲线移动所引起的消费变动；替代效应是沿着无差异曲线变动到有不同边际替代率的一点所引起的消费变动。
+{.econ-body}
 
 图2凵0用图形表示如何把消费者决策的变动分解为收入效应和替代效应。当百事可乐的价格下降时．；消费者从原来的最优点点移动到新最优点C点。我们可以认为这种变动是分两步发生的。首先，消费者沿着最初的无差异曲线/1从A点变动到点。在这两点时消费者获得同样的满足，但在B点，边际替代率反映了新的相对价格（过B点的虚线与新的预算约束线平行，反映了新的相对价格）。其次，消费者移动到更高的无差异曲线/2，从B点变动到C点。尽管B点和点在不同的无差异曲线上，但它们有相同的边际替代率。这就是说，B点上无差异曲线/1的
 
-第21章<span id="page-a496" class="econ-anchor" aria-hidden="true"></span>
+<span id="page-a496" class="econ-anchor" aria-hidden="true"></span>
+
+
 斜率等于C点上无差异曲线/2的斜率。
-
-<details class="recall">
-  <summary>页边注 · PDF 495</summary>
-  <div><p>4#7</p>
-</div>
-</details>
-
+{.econ-body}
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a496-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 496 页">
-    <img src="/design-notes/economics/ch21/a496-0.svg" width="1191" height="836" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 496 页">
+  <a href="/design-notes/economics/ch21/a496-0.svg?v=5" target="_blank" rel="noopener" title="放大查看收入效应与替代效应的分解　·　PDF 496">
+    <img src="/design-notes/economics/ch21/a496-0.svg?v=5" width="1369" height="1180" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="收入效应与替代效应的分解　·　PDF 496">
   </a>
-  <figcaption>图表 · PDF 第 496 页</figcaption>
+  <figcaption>收入效应与替代效应的分解　·　PDF 496</figcaption>
 </figure>
 
 
 虽然消费者实际上绝不会选择B点，但这个假设的点在阐释决定消费者选择的两种效应时是有用的。要注意的是，从点变动到B点仅仅代表边际替代率的变动而消费者的福利没有任何变动。同样，从B点到C点的变动仅仅代表福利的变动而边际替代率没有任何变动。因此，从A点到召点的变动表示替代效应，而从召点到C点的变动表示收入效应。
+{.econ-body}
 
 ### 21.3.5 需求曲线的推导
 
 我们刚刚说明了一种物品价格的变动如何改变了消费者的预算约束线，从而也改变了他选择购买的两种物品量。物品的需求曲线反映了这些消费决策。你应该记得，需求曲线表示一种物品在每一价格水平下的需求量。我们可以把消费者的需求曲线作为由他的预算约束线和无差异曲线引起的最优决策的总结。
+{.econ-body}
 
 例如，图21.11考虑百事可乐的需求。（a）幅表示，当1升百事可乐的价格从2美元下降到1美元时，消费者的预算约束线向外移动。由于收入效应与替代效应，消费者购买的百事可乐从250升增加到750升。（b）幅表示由这种消费者决策引起的需求曲线。用这种方法，消费者选择理论为消费者需求曲线提供了一个理论基础。
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 496</summary>
-  <div><p>价格变动的效应可以分解为替代效应和收入效应。替代效应——船着一条无差异曲线变动到有不同边际替代率的一点上——在图中表示为沿着无差异曲线不从A点移动到B点。收入效应——移动到更高的无差异曲线上——．在图中表示为从无差异曲线不上的B点变动到无差异曲线/2上的c点。</p>
-<p>4#9</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 496 页</span></header>
+  <p>价格变动的效应可以分解为替代效应和收入效应。替代效应——船着一条无差异曲线变动到有不同边际替代率的一点上——在图中表示为沿着无差异曲线不从A点移动到B点。收入效应——移动到更高的无差异曲线上——．在图中表示为从无差异曲线不上的B点变动到无差异曲线/2上的c点。</p>
+
+</aside>
 
 
 <span id="page-a497" class="econ-anchor" aria-hidden="true"></span>
@@ -431,461 +455,291 @@ MUx/Px=MUY/PY
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a497-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 497 页">
-    <img src="/design-notes/economics/ch21/a497-0.svg" width="1187" height="611" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 497 页">
+  <a href="/design-notes/economics/ch21/a497-0.svg?v=5" target="_blank" rel="noopener" title="放大查看从消费选择推导需求曲线　·　PDF 497">
+    <img src="/design-notes/economics/ch21/a497-0.svg?v=5" width="1353" height="759" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="从消费选择推导需求曲线　·　PDF 497">
   </a>
-  <figcaption>图表 · PDF 第 497 页</figcaption>
+  <figcaption>从消费选择推导需求曲线　·　PDF 497</figcaption>
 </figure>
 
 
 了解到需求曲线自然产生于消费者选择理论或许是很容易的，但需求曲线的推导本身并没有证明这一理论。仅仅确定人们对价格变动的反应并不需要建立一个严格的分析框架，但是，正如我们将在下一节中说明的，消费者选择理论对研究人们在生活中做出的各种决策是有用的。
-
-即问即答画出百事可乐和比萨饼的预算约束线和无差异曲线。说明当比萨饼价榕上升时，预算约束线与消费者最优点会发生什么变动。用图形把这种变动分解为收入效应与替代效应。
+{.econ-body}
 
 ## 21.4 三种应用
 
 我们已经提出了消费者选择的基本理论，现在可以用它来说明三个关于经济如何运行的问题。乍一看，这三个问题似乎是不相关的。但是，由于每个问题都涉及家庭决策，因此，我们可以用刚刚提出的消费者行为模型来解决这些问题。
+{.econ-body}
 
 ### 21.4.1 所有的需求曲线都向右下方倾斜吗
 
 一般来说，当一种物品价格上升时；．人们对其的购买量减少。这种正常行为被称为需求定理，它反映在需求曲线向右下方倾斜上。
+{.econ-body}
 
 但是，就经济理论而言，需求曲线有时也会向右上方倾斜。换句话说，消费者有时会违背需求定理，并在一种物品价格上升时购买更多。为了说明这种情况如何发生，考虑图21.12。在这个例子中，消费者购买两肉和土豆。最初，消费者预算约束线是从点到B点的直线，种物品
+{.econ-body}
 
 此时最优点是C点。当土豆价格上升时，预算约束线向内移动，现在是从<span id="page-a498" class="econ-anchor" aria-hidden="true"></span>
 ，4点到D点的一条直线，此时最优点是点。要注意的是，土豆价格上升
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 497</summary>
-  <div><p>（a)幅表示当百事可乐的价格从2美元下降为1美元时，消费者的最优点从A点移动到B点，百事可乐的消费量也从250升增加到750升。</p>
-<p>（b)幅的需求曲线反映了价格和需求量之间的关系。</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 497 页</span></header>
+  <p>（a）幅表示当百事可乐的价格从2美元下降为1美元时，消费者的最优点从A点移动到B点，百事可乐的消费量也从250升增加到750升。（b）幅的需求曲线反映了价格和需求量之间的关系。</p>
+
+</aside>
 
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a498-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 498 页">
-    <img src="/design-notes/economics/ch21/a498-0.svg" width="1187" height="753" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 498 页">
+  <a href="/design-notes/economics/ch21/a498-0.svg?v=5" target="_blank" rel="noopener" title="放大查看吉芬物品　·　PDF 498">
+    <img src="/design-notes/economics/ch21/a498-0.svg?v=5" width="1417" height="1075" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="吉芬物品　·　PDF 498">
   </a>
-  <figcaption>图表 · PDF 第 498 页</figcaption>
+  <figcaption>吉芬物品　·　PDF 498</figcaption>
 </figure>
 
 
 为什么消费者以一种看似反常的方式做出反应呢？在这个例子中，土豆是一种非常低档的物品。当土豆价格上升时，消费者变穷了。收入效应使消费者想少买肉而多买土豆。同时，由于土豆相对于肉来说变贵了，替代效应使消费者想多买肉而少买土豆。但是，在这种特定情况下，收入效应如此之大，以至于超过了替代效应。结果，消费者对土豆高价格的反应是少买肉，多买土豆。
+{.econ-body}
 
-经济学家用吉芬物品（Giffen good）这个术语来描述这种违背需求定理的物品，这个术语是以最早注意到这种可能性的经济学家罗伯特，吉芬（Robert Giffen)的名字命名的。在这个例子中，土豆是一种吉芬物品，即收人效应大于替代效应的物品。因此，吉芬物品的需求曲线向右上方倾斜。
-
-案例研究
+经济学家用吉芬物品（Giffen good）这个术语来描述这种违背需求定理的物品，这个术语是以最早注意到这种可能性的经济学家罗伯特，吉芬（Robert Giffen）的名字命名的。在这个例子中，土豆是一种吉芬物品，即收人效应大于替代效应的物品。因此，吉芬物品的需求曲线向右上方倾斜。
+{.econ-body}
 
 **案例研究 寻找吉芬物品**
 
 有谁见过任何真实的吉芬物品吗？一些历史学家指出，在19世纪爱兰土豆灾荒时期，土豆实际上是吉芬物品。土豆是当时对人们如此重刁丶
+{.econ-body}
 
 要的食物，以至于其价格上升会产生很强的收入效应。人们对自己生活水平下降的反应是削减奢侈品
+{.econ-body}
 
 肉，从而更多地购买土豆这种主食。
+{.econ-body}
 
 因此，可以认为土豆价格上升实际上引起了土豆需求量增加。
+{.econ-body}
 
-Robert Jensen和Nolan MilIer最近的研究提出了类似但更为具体的存在吉芬物品的证据。这两位经济学家在中国湖南省进行了5个月的实地考察。他们随机地送给所选家庭购物券以补贴这些家庭对当地主要食
-
-478&lt;经济学象理（第7版）
-
-<details class="recall">
-  <summary>页边注 · PDF 498</summary>
-  <div><p>在这个例子中，当土豆价格上升时，消费者最优点从c点变动到E点。在这种情况下，消费者对土豆价格上升的反应是少买肉而多买土豆。</p>
-<p>吉芬物品：价格上升引起需求量增加的物品。</p>
-<p>#50</p>
-</div>
-</details>
-
-
-<span id="page-a499" class="econ-anchor" aria-hidden="true"></span>
-
-
+Robert Jensen和Nolan MilIer最近的研究提出了类似但更为具体的存在吉芬物品的证据。这两位经济学家在中国湖南省进行了5个月的实地考察。他们随机地送给所选家庭购物券以补贴这些家庭对当地主要食<span id="page-a499" class="econ-anchor" aria-hidden="true"></span>
 物大米的购买，并利用调查来衡量大米消费量对价格变动的反应。他们发现了有力的证据，贫穷的家庭表现出吉芬行为。补贴带来的大米价格下降引起这些家庭减少它们的大米消费，取消补贴则起了相反的作用。Jensen和Miller写道：“就我们所知，这是吉芬行为的第一个严格的经验证据。”
+{.econ-body}
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 498 页</span></header>
+  <p>在这个例子中，当土豆价格上升时，消费者最优点从c点变动到E点。在这种情况下，消费者对土豆价格上升的反应是少买肉而多买土豆。</p>
+<p><strong>吉芬物品</strong>　价格上升引起需求量增加的物品。</p>
+
+</aside>
+
 
 因此，消费者选择理论使需求曲线可以向上方倾斜，而且，有时这种奇怪的现象的确会发生。因此，我们在第4章中首次说明的需求定理并不完全可靠。但是，可以确定的是，吉芬物品是极为罕见的。
+{.econ-body}
 
 ### 21.4.2 工资如何影响劳动供给
 
 到现在为止，我们用消费者选择理论分析了人们如何在两种物品间分配自己的收入。我们可以用同样的理论分析人们如何分配时间。人们将一部分时间用于享受闲暇，一部分时间用于工作以便购买消费品。这种时间分配的本质是闲暇与消费之间的权衡取舍。
+{.econ-body}
 
 考虑自由职业软件设计者Carrie面临的决策。Carrie每周除了睡觉之外有100小时。她把一些时间用于享受闲暇——骑自行车、看电视、学习经济学，其余时间用于开发电脑软件。她开发软件每个小时赚50美元，她把这些钱用于消费——食物、衣服、音乐下载。因此，她的工资（50美元）反映了她面临的闲暇和消费之间的权衡取舍。对于她放弃的每小时闲暇，她都多工作1小时，并得到了50美元的消费。
+{.econ-body}
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a499-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 499 页">
-    <img src="/design-notes/economics/ch21/a499-0.svg" width="1188" height="755" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 499 页">
+  <a href="/design-notes/economics/ch21/a499-0.svg?v=5" target="_blank" rel="noopener" title="放大查看消费与闲暇之间的选择　·　PDF 499">
+    <img src="/design-notes/economics/ch21/a499-0.svg?v=5" width="1363" height="1038" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="消费与闲暇之间的选择　·　PDF 499">
   </a>
-  <figcaption>图表 · PDF 第 499 页</figcaption>
+  <figcaption>消费与闲暇之间的选择　·　PDF 499</figcaption>
 </figure>
 
 
-<details class="recall">
-  <summary>页边注 · PDF 499</summary>
-  <div><p>亻57该图表示Carrie决定工作多少时间时的预算约束线、她消费与闲暇的无差异曲线，以及她的最优点，</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 499 页</span></header>
+  <p>该图表示Carrie决定工作多少时间时的预算约束线、她消费与闲暇的无差异曲线，以及她的</p>
+<p><strong>最优点</strong>　</p>
+
+</aside>
 
 
 <span id="page-a500" class="econ-anchor" aria-hidden="true"></span>
 
 
 闲暇，她就没有消费；如果她把100小时全部用于工作，她每周可以得到5000美元的消费，但没有闲暇时间；如果她一周正常工作40小时，那么她将享受60小时闲暇，并且每周消费2000美元。
+{.econ-body}
 
-图2凵3用无差异曲线代表Carrie对消费和闲暇的偏好。在这里，消费和闲暇是carrie要做出选择的两种“物品”。由于Carrie总喜欢更多闲暇和更多消费，因此，她对较高无差异曲线上各点的偏好大于较低无差异曲线上的各点。在每小时工资为50美元时，图21q3中“最优点”代表carrie选择的消费与闲暇的组合一、佗是同时位于预算约束线和最高可能的无差异曲线/2上的那一点。
+图2凵3用无差异曲线代表Carrie对消费和闲暇的偏好。在这里，消费和闲暇是carrie要做出选择的两种“物品”。由于Carrie总喜欢更多闲暇和更多消费，因此，她对较高无差异曲线上各点的偏好大于较低无差异曲线上的各点。在每小时工资为50美元时，图21q3中“最优点”代表carrie选择的消费与闲暇的组合一、它是同时位于预算约束线和最高可能的无差异曲线/2上的那一点。
 
 现在考虑当carrie的工资从每小时50美元增加到60美元时会发生什么变动。图21.14表示两种可能的结果。在每种情况下，左图所示的预算约束线都从向外移动至召。在这个过程中，预算约束线变得陡峭了，这反映了相对价格的变动：在工资较高时，所放弃的每小时闲暇得到了更多消费。
+{.econ-body}
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a500-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 500 页">
-    <img src="/design-notes/economics/ch21/a500-0.svg" width="1191" height="988" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 500 页">
+  <a href="/design-notes/economics/ch21/a500-0.svg?v=5" target="_blank" rel="noopener" title="放大查看工资变化与劳动供给　·　PDF 500">
+    <img src="/design-notes/economics/ch21/a500-0.svg?v=5" width="1370" height="1444" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="工资变化与劳动供给　·　PDF 500">
   </a>
-  <figcaption>图表 · PDF 第 500 页</figcaption>
+  <figcaption>工资变化与劳动供给　·　PDF 500</figcaption>
 </figure>
 
 
 对更高工资的反应。在这两幅图中，消费都增加了。但在这两种情况下，闲暇对工资变动的反应不同。在（）幅中，对更高工资的反应是享受更少闲暇；在（b）幅中，Carrie对更高工资的反应是享受更多闲暇。
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 500</summary>
-  <div><p>该图表示一个人会如何对工资增加做出反应。</p>
-<p>左图表示消费者最初的预算约束线BCI和新预算约束线B‰以及消费者对消费和闲暇的最优选择。右图表示所引起的劳动供给曲线。由于工作小时数等于可以得到的总小时数减闲暇小时数，因此，闲暇的任何一种变动都意味着劳动供给量的反方向变动。</p>
-<p>在（a）幅中，当工资上升时，消费增加而闲暇减少，导致向右上方倾斜的劳动供给曲线。在（b）幅中，当工资增加时，消费和闲暇都增加了，导致向右下方倾斜的劳动供给曲线。</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 500 页</span></header>
+  <p>该图表示一个人会如何对工资增加做出反应。左图表示消费者最初的预算约束线BCI和新预算约束线B‰以及消费者对消费和闲暇的最优选择。右图表示所引起的劳动供给曲线。由于工作小时数等于可以得到的总小时数减闲暇小时数，因此，闲暇的任何一种变动都意味着劳动供给量的反方向变动。在（a）幅中，当工资上升时，消费增加而闲暇减少，导致向右上方倾斜的劳动供给曲线。在（b）幅中，当工资增加时，消费和闲暇都增加了，导致向右下方倾斜的劳动供给曲线。</p>
+
+</aside>
 
 
 <span id="page-a501" class="econ-anchor" aria-hidden="true"></span>
 
 
 Ca補e对闲暇与消费的决策决定了她的劳动供给，因为她享受的闲暇越多，用于工作的时间就越少。图2凵4中每幅中的右图都表示Carrie决策所暗含的劳动供给曲线。在（a）幅中，Ca“ie更高的工资使她享受更少闲暇和更多工作，因此，她的劳动供给曲线向右上方倾斜；在（b）幅中，更高的工资使Carrie享受更多闲暇和更少工作，因此劳动供给曲线“向后"倾斜。
+{.econ-body}
 
 乍一看，向后倾斜的劳动供给曲线很令人费解：为什么人们对更高工资的反应是减少工作？要回答这个问题，我们先来考虑高工资的收入效应与替代效应。
+{.econ-body}
 
 首先来考虑替代效应。当Carrie工资增加时，相对于消费而言，闲暇变得更昂贵了，而这就鼓励Carrie用消费替代闲暇。换句话说，替代效应使Carrie因为更高的工资而更勤奋地工作，这就倾向于使劳动供给曲线向右上方倾斜。
+{.econ-body}
 
 现在考虑收入效应。当Carrie工资增加时，她移动到更高的无差异曲线上。现在她的状况变得比以前好了。只要消费和闲暇都是正常物品，她就倾向于用这种福利增加来享受更高消费和更多闲暇。换句话说，收入效应导致她减少工作，这就倾向于使劳动供给曲线向右下方倾斜。
+{.econ-body}
 
 最后，工资增加会导致Carrie工作更多还是更少，经济理论并没有给出明确的预期。如果对Carrie来说，替代效应大于收入效应，她就增加工作；如果收入效应大于替代效应，她就减少工作。因此，劳动供给曲线既可能向右上方倾斜，也可能向右下方倾斜。
-
-案例研究
+{.econ-body}
 
 **案例研究 劳动供给的收入效应：历史趋势、彩票赢家及卡内基的猜测**
 
-及卡内基的猜测
-
 向右下方倾斜的劳动供给曲线的想法乍看起来似乎仅仅是一个理论上的新奇想法，但实际上并非如此。证据表明，从长期来看，劳动供给曲线实际上是向右下方倾斜的。一百多年前，许多人每周工作6天，现在人们一般是每周工作5天。在每周工作时间减少的同时，一般工人的工资（根据通货膨胀调整后）则一直在增加。
+{.econ-body}
 
-：五了。"经济学家是这样解释这种历史模式的：长期中技术进步提高了工人的生产率，从而增加了劳动需求。劳动需求的增加提高了均衡工资。賄：图片来源：Mirrorpix/．Alamy.着工资增加，工人的报酬也增加了。但大多数工人对此的反应不是工作更多，而是以更多闲暇的方式分享自．己的更多的财富。换句话说，更高工资的收入效应大于替代效应。
+经济学家是这样解释这种历史模式的：长期中技术进步提高了工人的生产率，从而增加了劳动需求。劳动需求的增加提高了均衡工资。賄着工资增加，工人的报酬也增加了。但大多数工人对此的反应不是工作更多，而是以更多闲暇的方式分享自．己的更多的财富。换句话说，更高工资的收入效应大于替代效应。
+{.econ-body}
 
-劳动供给的收入效应的进一步证据来自一种非常不同的数据：彩票的赢家。巨额彩票奖金赢家的收入极大增加，因此，预算约束线大大向外移动。但是，由于赢家的工资并没有变，他们预算约束线的斜率仍然没有变，因此就没有替代效应。通过考察彩票贏家的行为，我们可以把劳动供给的收入效应分离出来。
+劳动供给的收入效应的进一步证据来自一种非常不同的数据：彩票的赢家。巨额彩票奖金赢家的收入极大增加，因此，预算约束线大大向外移动。但是，由于赢家的工资并没有变，他们预算约束线的斜率仍然没有变，因此就没有替代效应。通过考察彩票赢家的行为，我们可以把劳动供给的收入效应分离出来。
+{.econ-body}
 
-第2\]章<span id="page-a502" class="econ-anchor" aria-hidden="true"></span>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 501 页</span></header>
+  <p><strong>“我再也不用朝九晚</strong>　五了。&quot;：</p>
+
+</aside>
+
+
+<span id="page-a502" class="econ-anchor" aria-hidden="true"></span>
+
+
 对彩票赢家研究的结果是惊人的。那些赢得5万美元以上奖金的人们中有几乎25％在一年内辞职，还有9％减少了他们工作的小时数。那些赢得100万美元以上奖金的人们中有几乎40％不再工作。赢得这种巨额奖金对劳动供给的收入效应是显著的。
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 501</summary>
-  <div><p>#53“我再也不用朝九晚</p>
-</div>
-</details>
-
-
-发表在1993年《经济学季刊》（Quarterly Journal0Economics)上的一项研究也得出了类似的结论，该研究说明了获得遗产对人们劳动供给的影响。这项研究发现，一个继承遗产超过15万美元的人不再工作的可能性是继承遗产少于2.5万美元的人的4倍。19世纪的工业家安德鲁·卡内基(Andrew Carnegie）也许对此并不会感到吃惊。卡内基警告人们：“给儿子留下巨额财产的父母会使他们儿子的才能和热情大大丧失，而且使他的生活不如没有遗产时那样有用和有价值。"这就是说，卡内基认为劳动供给的收入效应是相当大的，从而给孩子留下巨额遗产的父母们会后悔。卡内基在有生之年和死后，把他巨额财产的大部分都捐给了慈善机构。
+发表在1993年《经济学季刊》（Quarterly Journal0Economics）上的一项研究也得出了类似的结论，该研究说明了获得遗产对人们劳动供给的影响。这项研究发现，一个继承遗产超过15万美元的人不再工作的可能性是继承遗产少于2.5万美元的人的4倍。19世纪的工业家安德鲁·卡内基（Andrew Carnegie）也许对此并不会感到吃惊。卡内基警告人们：“给儿子留下巨额财产的父母会使他们儿子的才能和热情大大丧失，而且使他的生活不如没有遗产时那样有用和有价值。"这就是说，卡内基认为劳动供给的收入效应是相当大的，从而给孩子留下巨额遗产的父母们会后悔。卡内基在有生之年和死后，把他巨额财产的大部分都捐给了慈善机构。
+{.econ-body}
 
 ### 21.4.3 利率如何影响家庭储蓄
 
 每个人所面临的一个重要决策是把多少收入用于今天的消费，把多少收入用于以备未来之需的储蓄。我们可以用消费者选择理论来分析人们如何做出这种决策，以及他们的储蓄量如何取决于储蓄将会赚到的利率。
+{.econ-body}
 
 考虑为退休计划的工人Saul面临的决策。为了使问题简化，我们把Saul的一生分为两个时期。在第一个时期，saul年轻并且工作；在第二个时期，他年老并且退休。saul年轻时，赚了10万美元收入。他把这笔收人分为现期消费和储蓄。当他年老时，将消费他所储蓄的钱，及其储蓄所赚到的利息。
+{.econ-body}
 
 假设利率是10％。那么Saul年轻时每储蓄1美元，年老时就可以消费1.1美元。我们可以把“年轻时的消费"和“年老时的消费"作为两种物品，而Saul必须在两者之间做出选择。利率决定了这两种物品的相对价格。
+{.econ-body}
 
 图21·巧表示saul的预算约束线。如果他不储蓄，则他年轻时消费10万美元而年老时没有消费；如果把所有收入都储蓄起来，那么他年轻时没有消费，而年老时有ll万美元的消费。预算约束线表示这两种以及所有中间的可能性。
 
 图2凵5用无差异曲线代表Saul对两个时期中消费的偏好。由于Saul偏好在两个时期都多消费，因此他对较高无差异曲线上各点的偏好大于较低无差异曲线上的各点。在这种既定的偏好之下，Saul选择生命中两个时期消费的最优组合，这是既在最高可能无差异曲线上又在预算约束线上的一点。在这个最优点，Saul年轻时消费5万美元，年老时消费5巧万美元。
-
-<details class="recall">
-  <summary>页边注 · PDF 502</summary>
-  <div><p>5##55</p>
-</div>
-</details>
-
 
 <span id="page-a503" class="econ-anchor" aria-hidden="true"></span>
 
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a503-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 503 页">
-    <img src="/design-notes/economics/ch21/a503-0.svg" width="1177" height="756" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 503 页">
+  <a href="/design-notes/economics/ch21/a503-0.svg?v=5" target="_blank" rel="noopener" title="放大查看跨期消费选择　·　PDF 503">
+    <img src="/design-notes/economics/ch21/a503-0.svg?v=5" width="1430" height="915" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="跨期消费选择　·　PDF 503">
   </a>
-  <figcaption>图表 · PDF 第 503 页</figcaption>
+  <figcaption>跨期消费选择　·　PDF 503</figcaption>
 </figure>
 
 
-示两种可能的结果。在这两种情况下，预算约束线都向外移动，并且变得更陡蛸了。在新的高利率时，Saul在年轻时所放弃的每1美元消费将使
+现在考虑当利率从10％上升为20％时会发生什么变动。图2凵6表示两种可能的结果。在这两种情况下，预算约束线都向外移动，并且变得更陡蛸了。在新的高利率时，Saul在年轻时所放弃的每1美元消费将使
+{.econ-body}
 
 
 <figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a503-1.svg" target="_blank" rel="noopener" title="图表 · PDF 第 503 页">
-    <img src="/design-notes/economics/ch21/a503-1.svg" width="1188" height="631" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 503 页">
+  <a href="/design-notes/economics/ch21/a503-1.svg?v=5" target="_blank" rel="noopener" title="放大查看利率变动与储蓄　·　PDF 503">
+    <img src="/design-notes/economics/ch21/a503-1.svg?v=5" width="1369" height="878" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="利率变动与储蓄　·　PDF 503">
   </a>
-  <figcaption>图表 · PDF 第 503 页</figcaption>
+  <figcaption>利率变动与储蓄　·　PDF 503</figcaption>
 </figure>
 
 
-两幅图表示saul的不同偏好下的结果。在这两种情况下，年老时的消费都增加了，但年轻时的消费对利率变动的反应是不同的。在（a)幅中，对高利率的反应是减少年轻时的消费；在（b）幅中，saul对高利率的反应是增加年轻时的消费。
+两幅图表示saul的不同偏好下的结果。在这两种情况下，年老时的消费都增加了，但年轻时的消费对利率变动的反应是不同的。在（a）幅中，对高利率的反应是减少年轻时的消费；在（b）幅中，saul对高利率的反应是增加年轻时的消费。
+{.econ-body}
 
-saul的储蓄是他年轻时的收入减去他年轻时的消费。在（a)幅中，当利率上升时，年轻时的消费减少，因此，储蓄必然增加；在（）幅中，年轻时的消费增加，因此，储蓄必然减少。
+saul的储蓄是他年轻时的收入减去他年轻时的消费。在（a）幅中，当利率上升时，年轻时的消费减少，因此，储蓄必然增加；在（）幅中，年轻时的消费增加，因此，储蓄必然减少。
+{.econ-body}
 
 （b）幅中所反映的情况乍一看有点奇怪：Saul对储蓄收益增加的反应<span id="page-a504" class="econ-anchor" aria-hidden="true"></span>
 是减少储蓄。但这种行为实际上并不奇怪。我们可以通过利率上升的收人效应与替代效应来说明这一点。
+{.econ-body}
 
-<details class="recall">
-  <summary>页边注 · PDF 503</summary>
-  <div><p>巧6</p>
-</div>
-</details>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 503 页</span></header>
+  <p>该图表示一个正决定在他生命的两个时期里消费多少的人的预算约束线、代表其偏好的无差异曲线和最优点。</p>
+<p>在这两幅图中，利率上升都使预算约束线向外移动。在（a）幅中，年轻时消费减少，而年老时消费增加，结果是年轻时储蓄增加。在（b）幅中，两个时期消费都增加，结果是年轻时储蓄减少。</p>
+
+</aside>
 
 
 首先来考虑替代效应。当利率上升时，相对于年轻时的消费而言，年老时消费的成本变低了。因此，替代效应使Saul年老时消费得更多，而年轻时消费得更少。换句话说，替代效应使saul储蓄得更多。
+{.econ-body}
 
 然后来考虑收入效应。当利率上升时，saul移动到更高的无差异曲线上。他现在的状况比过去改善了。只要两个时期消费的都是正常物品，他就倾向于用这种福利增加来在两个时期中享受更多消费。换句话说，收入效应使他储蓄减少。
+{.econ-body}
 
 结果既取决于收入效应又取决于替代效应。如果利率上升的替代效应大于收入效应，则储蓄增加；如果收入效应大于替代效应，则储蓄减少。因此，消费者选择理论说明了，利率上升既可能鼓励储蓄，也可能抑制储蓄。
+{.econ-body}
 
 虽然从经济理论的角度看这种不确定的结果是令人感兴趣的，但从经济政策的角度看，这种结果令人失望。事实证明，税收政策的一个重要问题部分取决于储蓄对利率的反应。一些经济学家主张减少对利息和其他资本收入的税收，认为这种政策变化会提高储蓄者可以赚到的税后利率，从而鼓励人们多储蓄。另一些经济学家则认为，由于收入效应与替代效应的相互抵消，这种税收变化可能不会增加储蓄，甚至反而会减少储蓄。遗憾的是，对利率如何影响储蓄在研究领域还没有一致的看法。因此，经济学家对旨在鼓励储蓄的税收政策变动实际上是否会达到预期效果仍然存在争论。
-
-即问即答解释工资增加可能如何减少一个人想要工作的量。
+{.econ-body}
 
 ## 21.5 结论：人们真的这样想吗
 
 消费者选择理论描述了人们如何做出决策。正如我们所说明的，它有广泛的适用性。它可以解释一个人如何在比萨饼与百事可乐之间、工作与闲暇之间、消费与储蓄之间等进行选择。
+{.econ-body}
 
 但是，现在你也许会对消费者选择理论有一些怀疑，毕竟你也是一个消费者。你每次走进商店时都要决定买什么。而且你也知道，你并不是通过画出预算约束线和无差异曲线来做出这种决策。这种对你自己做出决策的了解是否提供了与该理论相反的证据？
+{.econ-body}
 
 回答是否定的。消费者选择理论并不想对人们如何做出决策提供一种精确的描述，它只是一个模型。而且，正如我们最早在第2章中所讨论的，模型不一定是完全符合现实的。
+{.econ-body}
 
 看待消费者选择理论的最好方法是把它作为消费者如何做出决策的<span id="page-a505" class="econ-anchor" aria-hidden="true"></span>
 一个比喻。没有一个消费者（除非一位职业经济学家）是明确地借助这种理论中设想的最优化来做出决策的。但消费者知道他们的选择要受到自己财力的约束。而且，在这些约束为既定时，他们会尽其所能达到最高满足程度。消费者选择理论试图用清晰的经济学分析方法来描述这种隐含的心理过程。
+{.econ-body}
 
 正如布丁好不好，吃了才知道，理论的检验在于其运用。在本章最后一节，我们把消费者选择理论运用于与经济有关的三个实际问题。如果你选修高级经济学课程，你将看到，这种理论为更多的分析提供了一个框架。
+{.econ-body}
 
 ## 内容提要
 
-0消费者预算约束线表示在其收入与物品价格为既定时，他可以购买的不同物品的可能组合。预算约束线的斜率等于这些物品的相对价格。
+消费者预算约束线表示在其收入与物品价格为既定时，他可以购买的不同物品的可能组合。预算约束线的斜率等于这些物品的相对价格。
+{.econ-body}
 
-0消费者的无差异曲线代表其偏好。无差异曲线表示能使消费者同样满足的各种物品组合。消费者对较高无差异曲线上各点的偏好大于对较低无差异曲线上的各点。无差异曲线上任何一点的斜率是消费者的边际替代率——消费者愿意用一种物品交换另一种物品的比率。
+消费者的无差异曲线代表其偏好。无差异曲线表示能使消费者同样满足的各种物品组合。消费者对较高无差异曲线上各点的偏好大于对较低无差异曲线上的各点。无差异曲线上任何一点的斜率是消费者的边际替代率——消费者愿意用一种物品交换另一种物品的比率。
+{.econ-body}
 
-0消费者通过选择既在预算约束线上又在最高无差异曲线上的一点来实现最优化。在这一点上，无差异曲线的斜率（物品之间的边际替代率）等于预算约束线的斜率（物品的相对价格），而且，消费者对两种物品的评价（由边际替代
+消费者通过选择既在预算约束线上又在最高无差异曲线上的一点来实现最优化。在这一点上，无差异曲线的斜率（物品之间的边际替代率）等于预算约束线的斜率（物品的相对价格），而且，消费者对两种物品的评价（由边际替代产衡量）等于市场的评价（由相对价格衡量）。
+{.econ-body}
+
+当一种物品价格下降时，对消费者选择的影响可以分解为收入效应和替代效应。收入效应是由于价格降低使消费者状况变好而引起的消费变动。替代效应是由于价格变动鼓励更多地消费变得相对便宜的物品而引起的消费变动。收入效应反映在从较低无差异曲线向较高无差异曲线的移动上，而替代效应表现为沿着一条无差异曲线向有不同斜率的点的变动上。
+{.econ-body}
+
+消费者选择理论适用于许多情况。它可以解释为什么需求曲线有可能向右上方倾斜，为什么工资提高既可能增加也可能减少劳动供给量，以及为什么高利率既可能增加也可能减少储蓄。
+{.econ-body}
 
 ## 关键概念
 
-预算约束线
-
-完全互补品无差异曲线
-
-正常物品边际替代率
-
-低档物品完全替代品
-
-收入效应
-
-产衡量）等于市场的评价（由相对价格衡量）。
-
-0当一种物品价格下降时，对消费者选择的影响可以分解为收入效应和替代效应。收入效应是由于价格降低使消费者状况变好而引起的消费变动。替代效应是由于价格变动鼓励更多地消费变得相对便宜的物品而引起的消费变动。收入效应反映在从较低无差异曲线向较高无差异曲线的移动上，而替代效应表现为沿着一条无差异曲线向有不同斜率的点的变动上。
-
-0消费者选择理论适用于许多情况。它可以解释为什么需求曲线有可能向右上方倾斜，为什么工资提高既可能增加也可能减少劳动供给量，以及为什么高利率既可能增加也可能减少储蓄。
-
-替代效应
-
-口芬物品
-
-第21章
-
-<span id="page-a506" class="econ-anchor" aria-hidden="true"></span>
-
-
-## 复习题
-
-1.某消费者收入为30開美元。1杯红酒3美元，1磅奶酪6美元。画出该消费者的预算约束线，红酒为纵坐标。这条预算约束线的斜率是多少？
-
-2．画出消费者对红酒和奶酪的无差异曲线。描述并解释这些无差异曲线的四个特征。
-
-选出红酒与奶酪无差异曲线上的一点，说明边际替代率。边际替代率告诉我们什么？
-
-4．说明消费者红酒与奶酪的预算约束线及无差异曲线。说明最优消费选择。如果1杯红酒的价格是3美元，而1磅奶酪的价格是6美元，在最优点，边际替代率
-
-## 快速多选
-
-1、Emilio购买价格为10美元的比萨饼和价格为2美元的苏打水。他的收入为1佣美元。如果以下哪一个事件出现，他的预算约束线就会平行向外移动？
-
-a.比萨饼的价格下降到5美元，苏打水的价格下降到1美元，而他的收入减少为50美元。
-
-b.比萨饼的价格上升到20美元，苏打水的价格上升到4美元，而他的收入仍保持不变。
-
-c。比萨饼的价格下降到8美元，苏打水的价格下降到1美元，而他的收入增加到120美元。
-
-d.比萨饼的价格上升为20美元苏打水的价格上升至4美元，而他的收入增加到400美元。
-
-2，在无差异曲线上的任何一点，该曲线的斜率衡量消费者的
-
-a.收入
-
-是多少？
-
-5．某个消费红酒和奶酪的人得到晋升，因此，其收入从3000美元增加到4000美元。如果红酒和奶酪都是正常物品，会、发生什么变动？如果奶酪是低档物品，会发生什么变动？
-
-6．奶酪的价格由1磅6美元上升为1磅10美元，而红酒的价格仍然是1杯3美元。
-
-对一个收入为3000美元不变的消费者来说，红酒和奶酪的消费会发生什么变动？把这种变动分解为收入效应和替代效应。
-
-7．奶酪价格上升有可能使消费者购买更多奶酪吗？解释原因。
-
-b.用一种物品换另一种物品的意愿c·对两种物品是替代品还是互补品的认知
-
-d.需求弹性
-
-3．Matthew和susan是衬衫和帽子市场上的两个追求最优化的消费者，他们用100美元买一件衬衫，用50美元买一顶帽子。Mauhew买了4件衬衫和6顶帽子，而Susan买了6件衬衫和12顶帽子。
-
-从这些信息，我们推断，Matthew的边际替代率是每件衬衫
-
-顶帽子，而Susan是每件衬衫
-
-顶帽子。
-
-b.2，2d.4，2
-
-4．Charlie只购买牛奶和早餐麦片。牛奶是正常物品，而早餐麦片是低档物品。当牛奶价格上升时，Charlie购买的a.两种物品都更少
-
-b.牛奶更多，早餐麦片更少<span id="page-a507" class="econ-anchor" aria-hidden="true"></span>
-c.牛奶更少，早餐麦片更多
-
-士牛奶更少，但对早餐麦片的影响并不清楚
-
-5．如果通心粉价格上升而消费者购买更多通心粉，我们就可以推断出：
-
-a.通心粉是正常物品，而且收入效应大于替代效应。
-
-b.通心粉是正常物品，而且替代效应大于收入效应。
-
-c．通心粉是低档物品，而且收入效应大
-
-## 问题与应用
-
-1.Jennifer把她的收入用于消费咖啡和牛角面包（这两种物品都是正常物品）。巴西早来的寒流使美国咖啡的价格大幅度上升。
-
-a.说明寒流对Jennifer预算约束线的影响。
-
-假定牛角面包的替代效应大于收入效应，说明寒流对Jennifer最优消费组合的影响。
-
-c.假定牛角面包的收入效应大于替代效应，说明寒流对Jennifer最优消费组合的影响。
-
-2．比较下列两对物品．
-
-·可口可乐与百事可乐
-
-·滑雪板和滑雪板上的固定装置a.在哪一种情况下两种物品是互补品？
-
-在哪一种情况下它们是替代品？
-
-b.在哪种情况下你预期无差异曲线完全是一条直线？而在哪种情况下你预期无差异曲线有很强的凸性？一c，在哪种情况下，消费者对两种物品相对价格的变动反应更大？
-
-3，你只消费苏打水和比萨饼。有一天，苏打水的价格上升了，比萨饼的价格下降了，而且，你与价格变动以前的满足程度相同。
-
-于替代效应。
-
-d.通心粉是低档物品，而且替代效应大于收入效应。
-
-6，在哪种情况下，劳动供给曲线向上方倾斜？
-
-a.闲暇是正常物品。
-
-b.消费是正常物品。
-
-c·对闲暇的收入效应大于替代效应。
-
-d.对闲暇的替代效应大于收入效应。
-
-a.用图形说明这种情况。
-
-溪你对这两种物品的消费量会如何变动？你的反应如何取决于收入效应和替代效应？
-
-c·你能买得起价格变动前你消费的苏打水和比萨饼的组合吗？
-
-4．Mario只消费奶酪和饼干。
-
-a.对Mario来说，奶酪和饼干可能都是低档物品吗？解释原因。
-
-b.假设奶酪对Mario而言是正常物品，而饼干是低档物品。如果奶酪的价格下降，Mario的饼干消费量会发生什么变动？他的奶酪消费量会发生什么变动？解释原因。
-
-5．Jim只买牛奶和点心。
-
-a.在第一年中，Jim赚了100美元，牛奶为每夸脱2美元，点心为每打4美元。画出Jim的预算约束线。
-
-b.现在假设在第二年所有价格都上升了10％，而Jim的薪水也增加了10％。画出Jim的新预算约束线。
-
-与第一年的最优组合相比，Jim第二年牛奶和点心的最优组合会如何变动？
-
-6、说明下面每一种说法正确还是错误。解释你的答案。
-
-第21章<span id="page-a508" class="econ-anchor" aria-hidden="true"></span>
-a.“所有的吉芬物品都是低档物品。"b、“所有的低档物品都是吉芬物品。
-
-7．某个大学生有两种吃饭的选择：到食堂吃每份6美元的饭，或者吃每份1.5美元的方便面。他每周的食物预算是60美元。
-
-a．画出表示到食堂吃饭和吃方便面的预算约束线。假设二者的支出量相等，画出一条表示最优选择的无差异曲线。用点来标明最优点。
-
-b.假设方便面的价格现在上升到2美元。用你a中的图说明这种价格变动的结果。假设现在我们的学生只能把30％的收入用于到食堂吃饭。
-
-用点标明新的最优点。
-
-c·由于这种价格变动，方便面的消费量会发生什么变动？这种结果说明了收入效应与替代效应的什么关系？
-
-解释原因。
-
-d.用A点和B点画一条方便面的需求曲线。这类物品被称为什么物品？
-
-8．考虑你关于工作多少小时的决策。
-
-a.画出假设你的收入不纳税时的预算约束线。在同一个图上，画出假设纳
-
-
-<figure class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch21/a508-0.svg" target="_blank" rel="noopener" title="图表 · PDF 第 508 页">
-    <img src="/design-notes/economics/ch21/a508-0.svg" width="1183" height="511" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图表 · PDF 第 508 页">
-  </a>
-  <figcaption>图表 · PDF 第 508 页</figcaption>
-</figure>
-
-
-10，画出某人决定如何分配工作和闲暇的无差异曲线。假设工资增加了，这个人的消费可能会减少吗？这是否合理？讨论之。
-
-（提示：考虑收入效应和替代效应。）11.考虑一对夫妇关于要多少孩子的决策。
-
-假定这对夫妇一生中有20万个小时可
-
-以用于工作或抚养孩子。工资为每小时10美元。抚养一个孩子需要2万个小时。
-
-a.画出表示一生中消费量和孩子数量之间的权衡取舍关系的预算约束线（不考虑孩子只能以整数进入家庭这一事实）。标明无差异曲线和最优选择。
-
-b.假设工资增加到每小时12美元。
-
-说明预算约束线如何移动。用收入效应和替代效应讨论这种变动对孩子数量和一生中消费量的影响。
-
-c·我们观察到，随着社会变得越来越富裕以及工资的增加，人们要的孩子数量通常也少了。该事实与这个模型一致吗？解释原因。
-
-1差经济学家乔治·斯蒂格勒（George Sti-gler)曾经写道，根据消费者理论，“当消费者收入增加时，如果他们不减少某种商品的购买量，那么当这种商品价格上升时，他们肯定要少买这种商品”。
-
-用收入效应和替代效应的概念解释这句话。
-
-每个苹果的价格是1美元，每个梨的价格是2美元。这些消费者中哪一个的水果选择是最优的（如果有的话）？
-
-对那些没有实现最优选择的人，他们应该如何改变自己的支出？
+预算约束线　·　无差异曲线　·　边际替代率　·　完全替代品　·　完全互补品　·　正常物品　·　低档物品　·　收入效应　·　替代效应　·　吉芬物品
 
 ## 一、术语、人物与概念 {#review}
 
