@@ -684,7 +684,7 @@ Klenow先生提到，他们的计算困难重重，其中之一是许多国家�
 </figure>
 
 
-资料来源：Peter Klenow and Charles Jones，Stanford University.Reprinted withpermission of7，辰Wal/&amp;“山»urn，Copyright © 2011 Dow Jones &amp; Company, Inc. All Rights Reserved Worldwide.
+资料来源：Peter Klenow and Charles Jones, Stanford University. Reprinted with permission of The Wall Street Journal, Copyright © 2011 Dow Jones &amp; Company, Inc. All Rights Reserved Worldwide.
 
 有许多民意调查对不同国家评价自身表现都有很重要的作用，比如美国的消费者信心指数、荷兰的生活状态指数，这些研究都考虑了人与人之间的关系以及社区参与度等因素。
 {.econ-body}

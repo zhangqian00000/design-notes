@@ -215,7 +215,7 @@ N 年以后　(1 + r)ᴺ × 100 美元
 </figure>
 
 
-Portfolio？”Journal'而/and0'ta“亩i“，4“这22（September，1987）：353——364，
+资料来源：Adapted from Meir Statman, “How Many Stocks Make a Diversified Portfolio?” Journal of Financial and Quantitative Analysis 22 (September, 1987), 353–364.
 
 该图表明，股票有价证券组合的风险随着股票数量的增加而大大降低。对于有价证券组合来说，如果只有一种股票，标准差是49％；从1种股票增加到10种股票，风险消除了约50％；从10种股票增加到20种股票，风险又降低了13％。随着股票数量的继续增加，风险继续下降，但在有价证券组合中包含20或30种股票以后风险的下降幅度就很小了。
 {.econ-body}

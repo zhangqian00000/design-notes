@@ -637,7 +637,9 @@ e = P＊/P
 </figure>
 
 
-Robert HaII，ed．，/可7“五0“（Chicago：University of Chicago Press，1983），pp.4一93．该图所表明的模式出现在每一次超速通货膨胀期间。毫无疑问，货币、物价与名义汇率之间存在一种基本联系。前一章所讨论的货币数量论解释了货币供给如何影响物价水平，本章所讨论的购买力平价理论解释了物价水平如何影响名义汇率。
+资料来源：Adapted from Thomas J. Sargent, “The End of Four Big Inflations”, in Robert Hall, ed., Inflation (Chicago, University of Chicago Press, 1983), pp. 41–93.
+
+该图所表明的模式出现在每一次超速通货膨胀期间。毫无疑问，货币、物价与名义汇率之间存在一种基本联系。前一章所讨论的货币数量论解释了货币供给如何影响物价水平，本章所讨论的购买力平价理论解释了物价水平如何影响名义汇率。
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
