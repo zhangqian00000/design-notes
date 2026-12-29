@@ -1,0 +1,28 @@
+.td-content ol > li > em:first-child:has(+ strong) {
+  display:inline-block;
+  padding:.12em .46em;
+  margin-inline-end:.12rem;
+  border:1px solid color-mix(in srgb, currentColor 20%, transparent);
+  color:var(--bs-secondary-color);
+  font-size:.78em;
+  font-weight:500;
+  font-style:normal;
+  line-height:1.35;
+  vertical-align:.1em;
+  border-radius:.32rem;
+  white-space:nowrap;
+}
+.td-content p.study-links{font-size:.91rem;line-height:1.85;display:flex;flex-wrap:wrap;gap:.25rem 1.12rem;margin:1rem 0 1.7rem}
+.td-content p.study-links a{white-space:nowrap;font-weight:550}
+.td-content p.study-source{font-size:.875rem;line-height:1.65;margin-block:.15rem .75rem}
+.td-content .study-source a{font-weight:500}
+.td-content #review{border-top:1px solid var(--bs-border-color);padding-top:1.7rem;margin-top:2.7rem}
+.td-content :is(#review, #main-idea, #study-points, #relations, #mixups, #takeaway){scroll-margin-top:.5rem}
+@media(max-width:600px){
+ .td-content p.study-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem .5rem}
+}
+/* Reserve the diagram's full aspect ratio before lazy loading, so deep links stay put. */
+.td-content .case-diagram .td-image-zoom__trigger,
+.td-content .case-diagram img.td-book-figure__image{width:100%;inline-size:100%;height:auto}
+html:has(.td-content .study-links){scroll-behavior:auto}
+

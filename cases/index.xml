@@ -21,7 +21,7 @@
         
         
         <guid>https://zhangqian00000.github.io/design-notes/cases/ch1/</guid>
-        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users&#34;&gt;ByteByteGo · Scale From Zero To Millions Of Users&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;设计一个能服务数百万用户的系统并不容易。一路上，你得不断打磨设计，反复改进。本章先搭建一个只服务一位用户的系统，再一步步把它扩展到能服务数百万用户。读完这一章，你将掌握几种实用的技巧，帮助你应对系统设计面试题。&lt;/p&gt;</description>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users&#34;&gt;ByteByteGo · Scale From Zero To Millions Of Users&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;设计一个能服务数百万用户的系统并不容易。一路上，你得不断打磨设计，反复改进。本章先搭建一个只服务一位用户的系统，再一步步把它扩展到能服务数百万用户。读完这一章，你将掌握几种实用的技巧，帮助你应对系统设计面试题。&lt;/p&gt;</description>
       </item>
     
   </channel>
