@@ -138,7 +138,7 @@
 </ul>
 <p>谷歌的一位软件工程师做了一个工具，把迪恩博士列出的延迟数据画了出来。这个工具还考虑了各项操作的耗时如何随年份变化。<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>展示的是 2020 年的情况 <a href="/design-notes/cases/ch2/#ref-3">[3]</a>。</p>
 <figure id="fig-2-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="2-1">
-  <img src="/design-notes/cases/ch2/fig-2-1.svg" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 2-1</span> <span class="td-fig-caption">常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。</span></figcaption>
+  <img src="/design-notes/cases/ch2/fig-2-1.svg" style="aspect-ratio:auto 1440 / 1240" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 2-1</span> <span class="td-fig-caption">常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。</span></figcaption>
 </figure><p>把<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>里的延迟数字放进一次真实请求中，就能看出它们怎样影响设计。假设要从磁盘读出一份数据，再把它发给另一个地区的用户，可以沿途问三个问题。</p>
 <ol>
 <li><strong>数据从哪里读？</strong> 访问内存比访问磁盘快得多，频繁的磁盘寻道尤其耗时。能复用内存中的数据，就少做一次磁盘访问。</li>

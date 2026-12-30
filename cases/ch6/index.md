@@ -80,7 +80,7 @@
 </ul>
 <p><a href="/design-notes/cases/ch6/#fig-6-1">图 6-1</a> 展示了三者的关系。<strong>出现网络分区时</strong>，一端刚完成的写入可能还没到另一端。另一端如果必须立即回答，就可能给出旧值。若它要保证读到最新值，就可能只能拒绝或等待。CAP 定理指出，此时无法同时保证上述一致性和可用性。</p>
 <figure id="fig-6-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-1">
-  <img src="/design-notes/cases/ch6/fig-6-1.svg" alt="CAP 的三个维度及其两两组合" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-1</span> <span class="td-fig-caption">CAP 的三个维度及其两两组合</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-1.svg" style="aspect-ratio:auto 620 / 455" alt="CAP 的三个维度及其两两组合" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-1</span> <span class="td-fig-caption">CAP 的三个维度及其两两组合</span></figcaption>
 </figure><p>因此，讨论键值存储的取舍时，通常会见到以下三种组合。</p>
 <ul>
 <li><strong>CP</strong> 保留一致性和分区容忍性。无法确认最新状态的节点可能暂时停止服务。</li>
@@ -92,12 +92,12 @@
 </h4>
 <p>在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。</p>
 <figure id="fig-6-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-2">
-  <img src="/design-notes/cases/ch6/fig-6-2.svg" alt="三个节点之间的通信正常" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-2</span> <span class="td-fig-caption">三个节点之间的通信正常</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-2.svg" style="aspect-ratio:auto 592 / 368" alt="三个节点之间的通信正常" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-2</span> <span class="td-fig-caption">三个节点之间的通信正常</span></figcaption>
 </figure><h4 id="如果副本之间失去联系">如果副本之间失去联系<a class="td-heading-self-link" href="#%e5%a6%82%e6%9e%9c%e5%89%af%e6%9c%ac%e4%b9%8b%e9%97%b4%e5%a4%b1%e5%8e%bb%e8%81%94%e7%b3%bb" aria-label="链接到此标题"></a>
 </h4>
 <p>在<a href="/design-notes/cases/ch6/#fig-6-3">图 6-3</a> 中，n3 与 n1、n2 失去了联系。此时写入 n1 或 n2 的新值无法传到 n3。反过来，如果更新刚写到 n3 就发生了分区，n1 和 n2 看到的也可能是旧值。</p>
 <figure id="fig-6-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-3">
-  <img src="/design-notes/cases/ch6/fig-6-3.svg" alt="n3 失联，两侧无法同步更新" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-3</span> <span class="td-fig-caption">n3 失联，两侧无法同步更新</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-3.svg" style="aspect-ratio:auto 592 / 368" alt="n3 失联，两侧无法同步更新" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-3</span> <span class="td-fig-caption">n3 失联，两侧无法同步更新</span></figcaption>
 </figure><p><strong>优先保证一致性（CP）。</strong> 在图中这个要求三份副本同步的例子里，n1 和 n2 无法联系 n3 时只能暂停写入，以免各自保存不同的版本。比如查银行账户余额，如果系统无法确认手里的是最新记录，可以暂时返回错误，直到能够确认数据一致。</p>
 <p><strong>优先保证可用性（AP）。</strong> 分区期间仍然接受读取，代价是可能返回旧数据。n1 和 n2 也可以继续接受写入。等通信恢复，再把这段时间的更新同步到 n3。</p>
 <p>选择适合你用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。</p>
@@ -127,7 +127,7 @@
 </li>
 </ul>
 <figure id="fig-6-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-4">
-  <img src="/design-notes/cases/ch6/fig-6-4.svg" alt="沿哈希环从 key0 顺时针找到 s1" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-4</span> <span class="td-fig-caption">沿哈希环从 key0 顺时针找到 s1</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-4.svg" style="aspect-ratio:auto 560 / 494" alt="沿哈希环从 key0 顺时针找到 s1" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-4</span> <span class="td-fig-caption">沿哈希环从 key0 顺时针找到 s1</span></figcaption>
 </figure><p>使用一致性哈希来分区数据具有以下优势：</p>
 <p>自动扩展：服务器可根据负载自动添加或移除。</p>
 <p>异构性：服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。</p>
@@ -135,7 +135,7 @@
 </h3>
 <p>为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将键映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在<a href="/design-notes/cases/ch6/#fig-6-5">图 6-5</a>（N = 3）中，key0 在 s1、s2 和 s3 处被复制。</p>
 <figure id="fig-6-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-5">
-  <img src="/design-notes/cases/ch6/fig-6-5.svg" alt="三份副本分别放在 s1、s2 和 s3" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-5</span> <span class="td-fig-caption">三份副本分别放在 s1、s2 和 s3</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-5.svg" style="aspect-ratio:auto 560 / 494" alt="三份副本分别放在 s1、s2 和 s3" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-5</span> <span class="td-fig-caption">三份副本分别放在 s1、s2 和 s3</span></figcaption>
 </figure><p>对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。</p>
 <p>同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。</p>
 <h3 id="part-9">读写需要等多少个副本确认？<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
@@ -148,7 +148,7 @@
 </ul>
 <p>达到规定的最少响应数，称为达到法定人数（quorum）。先看<a href="/design-notes/cases/ch6/#fig-6-6">图 6-6</a> 中 N = 3 的例子。</p>
 <figure id="fig-6-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-6">
-  <img src="/design-notes/cases/ch6/fig-6-6.svg" alt="协调节点向三个副本发送写入，ACK 表示确认" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-6</span> <span class="td-fig-caption">协调节点向三个副本发送写入，ACK 表示确认</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-6.svg" style="aspect-ratio:auto 912 / 514" alt="协调节点向三个副本发送写入，ACK 表示确认" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-6</span> <span class="td-fig-caption">协调节点向三个副本发送写入，ACK 表示确认</span></figcaption>
 </figure><p>三份副本分别在 s0、s1 和 s2 上。设置 <strong>W = 1</strong> 时，只要 s1 确认写入，协调器就可以告诉客户端写入成功，无须等到 s0 和 s2 都回复。这里的 1 指必须等到的确认数，系统仍然会向其他副本复制数据。</p>
 <p>如果接下来的读取只问 s0，而 s0 还没收到新值，就可能读到旧数据。把 W 和 R 都调成 2 会怎样？假设 s0、s1 已经确认写入，读取时即使选了 s1、s2，也会通过 s1 遇到刚写入的版本。</p>
 <p>在固定的 N 个副本中，<strong>W + R &gt; N</strong> 保证读集合与已确认的写集合至少有一个交点。这解释了为什么常用 N = 3、W = R = 2。要把正确版本返回给客户端，还需要能比较版本，并妥善处理并发写入。若 W + R ≤ N，两个集合就可能完全错开。</p>
@@ -203,16 +203,16 @@
 <p>复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：</p>
 <p>如<a href="/design-notes/cases/ch6/#fig-6-7">图 6-7</a> 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。</p>
 <figure id="fig-6-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-7">
-  <img src="/design-notes/cases/ch6/fig-6-7.svg" alt="两次读取看到相同的初始值 john" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-7</span> <span class="td-fig-caption">两次读取看到相同的初始值 john</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-7.svg" style="aspect-ratio:auto 820 / 306" alt="两次读取看到相同的初始值 john" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-7</span> <span class="td-fig-caption">两次读取看到相同的初始值 john</span></figcaption>
 </figure><p>接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如<a href="/design-notes/cases/ch6/#fig-6-8">图 6-8</a> 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。</p>
 <figure id="fig-6-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-8">
-  <img src="/design-notes/cases/ch6/fig-6-8.svg" alt="两次并发写入从同一个版本分叉" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-8</span> <span class="td-fig-caption">两次并发写入从同一个版本分叉</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-8.svg" style="aspect-ratio:auto 820 / 306" alt="两次并发写入从同一个版本分叉" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-8</span> <span class="td-fig-caption">两次并发写入从同一个版本分叉</span></figcaption>
 </figure><p>在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看向量时钟是如何工作的。</p>
 <p>向量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。</p>
 <p>可以把数据项 D 的向量时钟写成 <code>D[(S1, v1), (S2, v2), …, (Sn, vn)]</code>。每一对里，S 是服务器编号，v 是该服务器的版本计数。Si 处理一次写入时，如果已有它的记录，就把 vi 加 1。如果它第一次参与写入，就增加一条 <code>(Si, 1)</code>。</p>
 <p>上述抽象逻辑通过<a href="/design-notes/cases/ch6/#fig-6-9">图 6-9</a>所示的具体例子加以解释。</p>
 <figure id="fig-6-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-9">
-  <img src="/design-notes/cases/ch6/fig-6-9.svg" alt="从 D1 到 D5 的版本演化，D3 和 D4 分别继承 D2" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-9</span> <span class="td-fig-caption">从 D1 到 D5 的版本演化，D3 和 D4 分别继承 D2</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-9.svg" style="aspect-ratio:auto 705 / 512" alt="从 D1 到 D5 的版本演化，D3 和 D4 分别继承 D2" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-9</span> <span class="td-fig-caption">从 D1 到 D5 的版本演化，D3 和 D4 分别继承 D2</span></figcaption>
 </figure><p><strong>先看共同的起点。</strong> 客户端第一次写入 D1，由 Sx 处理，得到 <code>D1[(Sx, 1)]</code>。另一个客户端读到 D1，修改后仍由 Sx 写回，版本便成为 <code>D2[(Sx, 2)]</code>。D2 是在 D1 上修改的，可以覆盖 D1。</p>
 <p><strong>接着看分支怎样出现。</strong> 两个客户端都读到了 D2，随后各自修改。Sy 处理了第一份修改，得到 <code>D3[(Sx, 2), (Sy, 1)]</code>。Sz 处理了另一份，得到 <code>D4[(Sx, 2), (Sz, 1)]</code>。两份修改来自同一个起点，谁也没有见过对方的更新。</p>
 <p><strong>最后合并两个分支。</strong> 下一个客户端同时读到 D3 和 D4，发现冲突，便按照业务规则合并内容，再交给 Sx 写回。新版本 <code>D5[(Sx, 3), (Sy, 1), (Sz, 1)]</code> 同时包含了两条分支的历史。</p>
@@ -228,7 +228,7 @@
 <p>在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做令牌，至少需要两个独立的信息来源。</p>
 <p>如<a href="/design-notes/cases/ch6/#fig-6-10">图 6-10</a>所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。</p>
 <figure id="fig-6-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-10">
-  <img src="/design-notes/cases/ch6/fig-6-10.svg" alt="四个节点两两交换状态" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-10</span> <span class="td-fig-caption">四个节点两两交换状态</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-10.svg" style="aspect-ratio:auto 560 / 494" alt="四个节点两两交换状态" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-10</span> <span class="td-fig-caption">四个节点两两交换状态</span></figcaption>
 </figure><p>更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：</p>
 <ul>
 <li>
@@ -248,7 +248,7 @@
 </li>
 </ul>
 <figure id="fig-6-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-11">
-  <img src="/design-notes/cases/ch6/fig-6-11.svg" alt="s0 的成员表中，s2 的心跳计数长期停在 9908" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-11</span> <span class="td-fig-caption">s0 的成员表中，s2 的心跳计数长期停在 9908</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-11.svg" style="aspect-ratio:auto 920 / 408" alt="s0 的成员表中，s2 的心跳计数长期停在 9908" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-11</span> <span class="td-fig-caption">s0 的成员表中，s2 的心跳计数长期停在 9908</span></figcaption>
 </figure><p>沿着<a href="/design-notes/cases/ch6/#fig-6-11">图 6-11</a> 左侧的成员列表看，s0 发现成员编号为 2 的节点 s2 已经很久没有增加心跳计数。s0 会把包含这条记录的心跳信息发给随机选出的一组节点。其他节点也观察到 s2 长时间没有更新后，便把它标记为疑似故障，并把这个判断继续传播给其他节点。</p>
 <h3 id="part-14">处理临时故障<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h3>
@@ -256,7 +256,7 @@
 <p>为了提高可用性，可以采用<strong>宽松法定人数</strong>（sloppy quorum）<a href="/design-notes/cases/ch6/#ref-4">[4]</a>。沿哈希环跳过离线节点，写入时选前 W 台健康服务器，读取时选前 R 台。这样实际参与读写的机器可能发生变化，前面固定副本集合的相交条件也就需要重新考虑。</p>
 <p><a href="/design-notes/cases/ch6/#fig-6-12">图 6-12</a> 中的 s2 暂时不可用，s3 先替它处理请求，并记下这些数据最终要交给谁。等 s2 恢复上线，s3 再把代收的更新交还给它。这个过程称为<strong>提示移交</strong>（hinted handoff）。</p>
 <figure id="fig-6-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-12">
-  <img src="/design-notes/cases/ch6/fig-6-12.svg" alt="s2 不可用时由 s3 暂存写入，待恢复后移交" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-12</span> <span class="td-fig-caption">s2 不可用时由 s3 暂存写入，待恢复后移交</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-12.svg" style="aspect-ratio:auto 912 / 514" alt="s2 不可用时由 s3 暂存写入，待恢复后移交" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-12</span> <span class="td-fig-caption">s2 不可用时由 s3 暂存写入，待恢复后移交</span></figcaption>
 </figure><h3 id="part-15">处理永久性故障<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
 </h3>
 <p>提示移交用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。</p>
@@ -264,16 +264,16 @@
 <p>假设键空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。</p>
 <p>步骤 1：将键空间划分为桶（我们示例中为 4 个桶），如<a href="/design-notes/cases/ch6/#fig-6-13">图 6-13</a> 所示。使用桶作为根级节点，以维持树的有限深度。</p>
 <figure id="fig-6-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-13">
-  <img src="/design-notes/cases/ch6/fig-6-13.svg" alt="两台服务器在第三个桶内的键 8 处存在差异" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-13</span> <span class="td-fig-caption">两台服务器在第三个桶内的键 8 处存在差异</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-13.svg" style="aspect-ratio:auto 1080 / 242" alt="两台服务器在第三个桶内的键 8 处存在差异" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-13</span> <span class="td-fig-caption">两台服务器在第三个桶内的键 8 处存在差异</span></figcaption>
 </figure><p>步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见<a href="/design-notes/cases/ch6/#fig-6-14">图 6-14</a>）。</p>
 <figure id="fig-6-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-14">
-  <img src="/design-notes/cases/ch6/fig-6-14.svg" alt="两侧逐键计算哈希值" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-14</span> <span class="td-fig-caption">两侧逐键计算哈希值</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-14.svg" style="aspect-ratio:auto 1080 / 242" alt="两侧逐键计算哈希值" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-14</span> <span class="td-fig-caption">两侧逐键计算哈希值</span></figcaption>
 </figure><p>步骤 3：每个桶创建一个哈希节点（见<a href="/design-notes/cases/ch6/#fig-6-15">图 6-15</a>）。</p>
 <figure id="fig-6-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-15">
-  <img src="/design-notes/cases/ch6/fig-6-15.svg" alt="第三个桶的哈希值分别为 8601 和 7975" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-15</span> <span class="td-fig-caption">第三个桶的哈希值分别为 8601 和 7975</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-15.svg" style="aspect-ratio:auto 1080 / 318" alt="第三个桶的哈希值分别为 8601 和 7975" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-15</span> <span class="td-fig-caption">第三个桶的哈希值分别为 8601 和 7975</span></figcaption>
 </figure><p>步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见<a href="/design-notes/cases/ch6/#fig-6-16">图 6-16</a>）。</p>
 <figure id="fig-6-16" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-16">
-  <img src="/design-notes/cases/ch6/fig-6-16.svg" alt="根哈希不同，沿右侧子树定位到第三个桶" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-16</span> <span class="td-fig-caption">根哈希不同，沿右侧子树定位到第三个桶</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-16.svg" style="aspect-ratio:auto 1080 / 458" alt="根哈希不同，沿右侧子树定位到第三个桶" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-16</span> <span class="td-fig-caption">根哈希不同，沿右侧子树定位到第三个桶</span></figcaption>
 </figure><p>要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。你可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。</p>
 <p>使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个键有一百万个桶，因此每个桶只包含 1000 个键。</p>
 <h3 id="part-16">整个数据中心发生故障怎么办？<a class="td-heading-self-link" href="#part-16" aria-label="链接到此标题"></a>
@@ -283,34 +283,34 @@
 </h2>
 <p>既然我们已经讨论了设计键值存储时的不同技术考量，现在可以将注意力转向<a href="/design-notes/cases/ch6/#fig-6-17">图 6-17</a>所示的架构图。</p>
 <figure id="fig-6-17" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-17">
-  <img src="/design-notes/cases/ch6/fig-6-17.svg" alt="客户端经 n6 读写，n6 协调 n0、n1 和 n2" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-17</span> <span class="td-fig-caption">客户端经 n6 读写，n6 协调 n0、n1 和 n2</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-17.svg" style="aspect-ratio:auto 802 / 494" alt="客户端经 n6 读写，n6 协调 n0、n1 和 n2" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-17</span> <span class="td-fig-caption">客户端经 n6 读写，n6 协调 n0、n1 和 n2</span></figcaption>
 </figure><p><strong>沿写入方向看。</strong> 假设 n6 接到写入，目标副本在 n0、n1 和 n2。取 W = 2 时，任意两台确认就足够让 n6 应答。</p>
 <figure id="fig-6-17a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-17a">
-  <img src="/design-notes/cases/ch6/fig-6-17a.svg" alt="写入时，n6 向副本转发数据并收集确认。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-17a</span> <span class="td-fig-caption">写入时，n6 向副本转发数据并收集确认。</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-17a.svg" style="aspect-ratio:auto 540 / 180" alt="写入时，n6 向副本转发数据并收集确认。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-17a</span> <span class="td-fig-caption">写入时，n6 向副本转发数据并收集确认。</span></figcaption>
 </figure><p><strong>沿响应方向看。</strong> 同样取 R = 2。读请求发出后，n6 收集副本的结果，比较版本再回答客户端。如果分支之间有冲突，就要用前面讨论过的办法解决。</p>
 <figure id="fig-6-17b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-17b">
-  <img src="/design-notes/cases/ch6/fig-6-17b.svg" alt="读取时，n6 汇总收到的版本，再向客户端返回结果。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-17b</span> <span class="td-fig-caption">读取时，n6 汇总收到的版本，再向客户端返回结果。</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-17b.svg" style="aspect-ratio:auto 540 / 180" alt="读取时，n6 汇总收到的版本，再向客户端返回结果。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-17b</span> <span class="td-fig-caption">读取时，n6 汇总收到的版本，再向客户端返回结果。</span></figcaption>
 </figure><p>对客户端而言，系统只暴露 <code>get(key)</code> 和 <code>put(key, value)</code> 两个简单的接口。接到请求的节点可以担任协调器，替客户端联系真正存放数据的那些节点。</p>
 <p>协调器沿一致性哈希环确定键的归属，把同一个键复制到多个节点。各节点承担相同的职责，因而没有一台固定的协调器成为单点故障，添加和移除节点也可以自动完成。</p>
 <p>这种去中心化设计把许多工作交给了每一个节点。<a href="/design-notes/cases/ch6/#fig-6-18">图 6-18</a> 将视角从整个集群拉近到一台机器，接下来就从这里分别跟踪一次写入和一次读取。</p>
 <figure id="fig-6-18" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-18">
-  <img src="/design-notes/cases/ch6/fig-6-18.svg" alt="每个节点都承担接口、复制、存储和故障处理等职责" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-18</span> <span class="td-fig-caption">每个节点都承担接口、复制、存储和故障处理等职责</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-18.svg" style="aspect-ratio:auto 528 / 328" alt="每个节点都承担接口、复制、存储和故障处理等职责" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-18</span> <span class="td-fig-caption">每个节点都承担接口、复制、存储和故障处理等职责</span></figcaption>
 </figure><h3 id="part-18">写入路径<a class="td-heading-self-link" href="#part-18" aria-label="链接到此标题"></a>
 </h3>
 <p><a href="/design-notes/cases/ch6/#fig-6-19">图 6-19</a> 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra <a href="/design-notes/cases/ch6/#ref-8">[8]</a> 的架构。</p>
 <figure id="fig-6-19" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-19">
-  <img src="/design-notes/cases/ch6/fig-6-19.svg" alt="先追加提交日志，再更新内存，达到阈值后刷盘" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-19</span> <span class="td-fig-caption">先追加提交日志，再更新内存，达到阈值后刷盘</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-19.svg" style="aspect-ratio:auto 732 / 304" alt="先追加提交日志，再更新内存，达到阈值后刷盘" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-19</span> <span class="td-fig-caption">先追加提交日志，再更新内存，达到阈值后刷盘</span></figcaption>
 </figure><p>写请求到达节点后，先追加到磁盘上的<strong>提交日志</strong>中，随后更新内存中的数据。这样，即使内存里的内容还没来得及写成数据文件，节点也有一份持久化记录可以用来恢复。</p>
 <p>内存写满或达到预设阈值时，节点把这批数据按键排序，写成磁盘文件 <strong>SSTable</strong>（排序字符串表）。每个文件都包含一组有序的键值对，具体结构见参考资料 <a href="/design-notes/cases/ch6/#ref-9">[9]</a>。</p>
 <h3 id="part-19">读取路径<a class="td-heading-self-link" href="#part-19" aria-label="链接到此标题"></a>
 </h3>
 <p>当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如<a href="/design-notes/cases/ch6/#fig-6-20">图 6-20</a>所示返回给客户端。</p>
 <figure id="fig-6-20" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-20">
-  <img src="/design-notes/cases/ch6/fig-6-20.svg" alt="内存命中，直接返回结果" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-20</span> <span class="td-fig-caption">内存命中，直接返回结果</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-20.svg" style="aspect-ratio:auto 684 / 382" alt="内存命中，直接返回结果" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-20</span> <span class="td-fig-caption">内存命中，直接返回结果</span></figcaption>
 </figure><p>如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含键。布隆过滤器<a href="/design-notes/cases/ch6/#ref-10">[10]</a>常用于解决这个问题。</p>
 <p>当数据不在内存中时，读取路径如<a href="/design-notes/cases/ch6/#fig-6-21">图 6-21</a>所示。</p>
 <figure id="fig-6-21" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-21">
-  <img src="/design-notes/cases/ch6/fig-6-21.svg" alt="内存未命中，借助布隆过滤器筛选候选 SSTable" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-21</span> <span class="td-fig-caption">内存未命中，借助布隆过滤器筛选候选 SSTable</span></figcaption>
+  <img src="/design-notes/cases/ch6/fig-6-21.svg" style="aspect-ratio:auto 693 / 296" alt="内存未命中，借助布隆过滤器筛选候选 SSTable" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 6-21</span> <span class="td-fig-caption">内存未命中，借助布隆过滤器筛选候选 SSTable</span></figcaption>
 </figure><p>先在内存中查找目标键。命中时可以直接返回，只有没找到时才需要考虑磁盘上的文件。</p>
 <p>此时，<strong>布隆过滤器</strong>先帮我们排除一定不含这个键的 SSTable。对于它认为“可能存在”的文件，系统仍要实际读取并核实。把各候选文件的查询结果汇总后，节点才将最终的值返回给客户端。</p>
 <h2 id="references">摘要<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>

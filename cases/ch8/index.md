@@ -66,10 +66,10 @@
 </h3>
 <p><a href="/design-notes/cases/ch8/#fig-8-1">图 8-1</a> 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。</p>
 <figure id="fig-8-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-1">
-  <img src="/design-notes/cases/ch8/fig-8-1.svg" alt="响应中的状态码和 Location 字段指明跳转方式与目标" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-1</span> <span class="td-fig-caption">响应中的状态码和 Location 字段指明跳转方式与目标</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-1.svg" style="aspect-ratio:auto 698 / 307" alt="响应中的状态码和 Location 字段指明跳转方式与目标" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-1</span> <span class="td-fig-caption">响应中的状态码和 Location 字段指明跳转方式与目标</span></figcaption>
 </figure><p>客户端与服务器之间的详细通信如<a href="/design-notes/cases/ch8/#fig-8-2">图 8-2</a> 所示。</p>
 <figure id="fig-8-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-2">
-  <img src="/design-notes/cases/ch8/fig-8-2.svg" alt="浏览器先访问短网址服务，再请求目标站点" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-2</span> <span class="td-fig-caption">浏览器先访问短网址服务，再请求目标站点</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-2.svg" style="aspect-ratio:auto 756 / 316" alt="浏览器先访问短网址服务，再请求目标站点" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-2</span> <span class="td-fig-caption">浏览器先访问短网址服务，再请求目标站点</span></figcaption>
 </figure><p>第一次点击时，浏览器都能拿到目标网址。要看清 <strong>301 和 302</strong> 的区别，可以想想第二次点击同一条短链接时，浏览器还会不会来找短网址服务。</p>
 <p><strong>301 表示永久重定向。</strong> 浏览器可以缓存这个响应。如果缓存仍然有效，下一次就能直接访问原网址所在的服务器。对希望减少重复请求、降低服务端负载的场景，这很有用。</p>
 <p><strong>302 表示临时重定向。</strong> 在没有额外缓存设置时，浏览器通常会再次请求短网址服务，再根据响应跳转。因此如果需要分析点击次数和点击来源，302 往往更合适。</p>
@@ -78,7 +78,7 @@
 </h3>
 <p>假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 <em>hashValue</em>，如<a href="/design-notes/cases/ch8/#fig-8-3">图 8-3</a> 所示。</p>
 <figure id="fig-8-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-3">
-  <img src="/design-notes/cases/ch8/fig-8-3.svg" alt="将长网址映射为短码，再拼接短域名" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-3</span> <span class="td-fig-caption">将长网址映射为短码，再拼接短域名</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-3.svg" style="aspect-ratio:auto 594 / 112" alt="将长网址映射为短码，再拼接短域名" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-3</span> <span class="td-fig-caption">将长网址映射为短码，再拼接短域名</span></figcaption>
 </figure><p>哈希函数必须满足以下要求：</p>
 <ul>
 <li>
@@ -96,7 +96,7 @@
 </h3>
 <p>在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。<a href="/design-notes/cases/ch8/#fig-8-4">图 8-4</a> 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。</p>
 <figure id="fig-8-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-4">
-  <img src="/design-notes/cases/ch8/fig-8-4.svg" alt="url 表以 id 为主键，另外两列保存短码和原地址" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-4</span> <span class="td-fig-caption">url 表以 id 为主键，另外两列保存短码和原地址</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-4.svg" style="aspect-ratio:auto 392 / 224" alt="url 表以 id 为主键，另外两列保存短码和原地址" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-4</span> <span class="td-fig-caption">url 表以 id 为主键，另外两列保存短码和原地址</span></figcaption>
 </figure><h3 id="怎样把长网址映射成短码">怎样把长网址映射成短码？<a class="td-heading-self-link" href="#%e6%80%8e%e6%a0%b7%e6%8a%8a%e9%95%bf%e7%bd%91%e5%9d%80%e6%98%a0%e5%b0%84%e6%88%90%e7%9f%ad%e7%a0%81" aria-label="链接到此标题"></a>
 </h3>
 <p>哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。</p>
@@ -183,7 +183,7 @@
 <p>如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？</p>
 <p>可以先截取哈希值的前 7 个字符。但两个不同的长网址可能拥有相同的前 7 位，这就发生了碰撞。如果候选短码已经被其他网址使用，可以在输入后追加约定的字符串，重新计算哈希值并再次检查，直到找到尚未使用的短码。<a href="/design-notes/cases/ch8/#fig-8-5">图 8-5</a> 展示了这段重试流程。</p>
 <figure id="fig-8-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-5">
-  <img src="/design-notes/cases/ch8/fig-8-5.svg" alt="发现候选短码已占用时，修改输入并重新计算" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-5</span> <span class="td-fig-caption">发现候选短码已占用时，修改输入并重新计算</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-5.svg" style="aspect-ratio:auto 762 / 468" alt="发现候选短码已占用时，修改输入并重新计算" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-5</span> <span class="td-fig-caption">发现候选短码已占用时，修改输入并重新计算</span></figcaption>
 </figure><p>每生成一个短码都去数据库查询是否重复，成本会很高。可以用<strong>布隆过滤器</strong> <a href="/design-notes/cases/ch8/#ref-2">[2]</a> 做一次快速判断。这种节省空间的概率型数据结构能回答“确定不存在”或“可能存在”。后一种情况仍需要回到数据库核实。</p>
 <h4 id="part-11">把唯一 ID 转换成 Base62 短码<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
 </h4>
@@ -191,7 +191,7 @@
 <p>用十进制的 11,157 试一次。11,157 除以 62，商 179，余 59，对应 <code>X</code>。179 再除以 62，商 2，余 55，对应 <code>T</code>。最后的 2 小于 62，直接写成 <code>2</code>。</p>
 <p>为什么要倒过来读？第一次得到的是最低位，最后才得到最高位。沿着<a href="/design-notes/cases/ch8/#fig-8-6">图 8-6</a> 从下往上读，就是 <code>2TX</code>。反过来算，2 × 62² + 55 × 62 + 59 也恰好等于 11,157。</p>
 <figure id="fig-8-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-6">
-  <img src="/design-notes/cases/ch8/fig-8-6.svg" alt="连续除以 62，把余数从下往上读成 2TX" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-6</span> <span class="td-fig-caption">连续除以 62，把余数从下往上读成 2TX</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-6.svg" style="aspect-ratio:auto 594 / 336" alt="连续除以 62，把余数从下往上读成 2TX" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-6</span> <span class="td-fig-caption">连续除以 62，把余数从下往上读成 2TX</span></figcaption>
 </figure><p>把短码接在域名之后，就得到 <code>https://tinyurl.com/2TX</code>。</p>
 <h3 id="part-12">两种方法的比较<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h3>
@@ -230,7 +230,7 @@
 </h3>
 <p>作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（<a href="/design-notes/cases/ch8/#fig-8-7">图 8-7</a>）以展示这一流动过程。</p>
 <figure id="fig-8-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-7">
-  <img src="/design-notes/cases/ch8/fig-8-7.svg" alt="先检查长网址是否已存在，只有新网址需要申请 ID" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-7</span> <span class="td-fig-caption">先检查长网址是否已存在，只有新网址需要申请 ID</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-7.svg" style="aspect-ratio:auto 594 / 448" alt="先检查长网址是否已存在，只有新网址需要申请 ID" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-7</span> <span class="td-fig-caption">先检查长网址是否已存在，只有新网址需要申请 ID</span></figcaption>
 </figure><p>收到 <code>longURL</code> 后，系统先在数据库里查找这条长网址。如果它之前已经转换过，就取出对应的 <code>shortURL</code> 直接返回。对于第一次出现的长网址，先向唯一 ID 生成器申请一个新主键，再把主键转换成 Base62 短码。</p>
 <p>以 <code>https://en.wikipedia.org/wiki/Systems_design</code> 为例。假设生成器返回的 ID 是 <code>2009215674938</code>，按上面的字符表转换后，短码为 <code>zn9edcu</code>。把它和域名拼起来就得到了短网址。最后，把 ID、短网址和原始长网址写入同一条记录，表 4 展示了这条映射。</p>
 <div class="td-table-scroll td-table-scroll--static">
@@ -258,7 +258,7 @@
 </h3>
 <p><a href="/design-notes/cases/ch8/#fig-8-8">图 8-8</a> 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。</p>
 <figure id="fig-8-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-8">
-  <img src="/design-notes/cases/ch8/fig-8-8.svg" alt="负载均衡器转发请求，Web 服务器先查缓存，再查数据库" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-8</span> <span class="td-fig-caption">负载均衡器转发请求，Web 服务器先查缓存，再查数据库</span></figcaption>
+  <img src="/design-notes/cases/ch8/fig-8-8.svg" style="aspect-ratio:auto 726 / 308" alt="负载均衡器转发请求，Web 服务器先查缓存，再查数据库" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-8</span> <span class="td-fig-caption">负载均衡器转发请求，Web 服务器先查缓存，再查数据库</span></figcaption>
 </figure><p>用户点击短链接后，请求先到负载均衡器，再被转交给一台 Web 服务器。服务器用短码查缓存。如果已经有映射，就可以直接拿到原网址，省去一次数据库查询。</p>
 <p>如果缓存里没有，服务器会继续查数据库。只有数据库里也找不到时，才需要考虑用户输入的短链接是否无效。查到映射以后，服务器把长网址放进重定向响应，浏览器再向目标站点请求原网页。</p>
 <h2 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>

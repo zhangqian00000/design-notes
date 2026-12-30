@@ -76,9 +76,9 @@
 <p><strong>发布动态。</strong> 用户发帖后，服务把帖子写进缓存和数据库。为了让好友看见这次更新，系统还要把帖子加入相应好友的动态流，见<a href="/design-notes/cases/ch3/#fig-3-1">图 3-1</a>。</p>
 <p><strong>构建动态流。</strong> 当好友打开首页时，系统汇集来自不同朋友的帖子，按发布时间从新到旧排列，再把结果返回给客户端，见<a href="/design-notes/cases/ch3/#fig-3-2">图 3-2</a>。</p>
 <figure id="fig-3-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-1">
-  <img src="/design-notes/cases/ch3/fig-3-1.svg" alt="发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-1</span> <span class="td-fig-caption">发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。</span></figcaption>
+  <img src="/design-notes/cases/ch3/fig-3-1.svg" style="aspect-ratio:auto 854 / 896" alt="发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-1</span> <span class="td-fig-caption">发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。</span></figcaption>
 </figure><figure id="fig-3-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-2">
-  <img src="/design-notes/cases/ch3/fig-3-2.svg" alt="构建动态流的总体设计。动态流服务从动态流缓存读取数据。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-2</span> <span class="td-fig-caption">构建动态流的总体设计。动态流服务从动态流缓存读取数据。</span></figcaption>
+  <img src="/design-notes/cases/ch3/fig-3-2.svg" style="aspect-ratio:auto 724 / 694" alt="构建动态流的总体设计。动态流服务从动态流缓存读取数据。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-2</span> <span class="td-fig-caption">构建动态流的总体设计。动态流服务从动态流缓存读取数据。</span></figcaption>
 </figure><h3 id="deep-dive">第三步　深入设计关键组件<a class="td-heading-self-link" href="#deep-dive" aria-label="链接到此标题"></a>
 </h3>
 <p>到了这一步，双方应该已经确认了系统目标和功能范围，画出了总体架构，并讨论过面试官对方案的反馈。利用这些反馈，你也应该初步判断出哪些组件值得深入讨论。接下来要和面试官一起决定，有限的时间先花在哪里。</p>
@@ -89,10 +89,10 @@
 </h4>
 <p>面试官认可了总体方案后，可以沿着同一条帖子的生命周期继续追问。先看<a href="/design-notes/cases/ch3/#fig-3-3">图 3-3</a>，用户只发了一次帖，系统怎样将这次更新分发给许多位好友？再看<a href="/design-notes/cases/ch3/#fig-3-4">图 3-4</a>，好友刷新首页时，系统怎样找回帖子和作者的详细信息？第 11 章会逐一展开这两个场景。</p>
 <figure id="fig-3-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-3">
-  <img src="/design-notes/cases/ch3/fig-3-3.svg" alt="发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-3</span> <span class="td-fig-caption">发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。</span></figcaption>
+  <img src="/design-notes/cases/ch3/fig-3-3.svg" style="aspect-ratio:auto 1056 / 1060" alt="发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-3</span> <span class="td-fig-caption">发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。</span></figcaption>
 </figure><p>这里的<strong>扇出服务</strong>负责把“一次发帖”变成“给多位好友更新动态流”的任务。它先查出哪些好友可以看到帖子，再把待分发的信息交给消息队列。后台工作进程取走任务，更新每位接收者的动态流缓存。这样，发帖的人就不必等到所有好友的缓存都更新完。</p>
 <figure id="fig-3-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-4">
-  <img src="/design-notes/cases/ch3/fig-3-4.svg" alt="读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-4</span> <span class="td-fig-caption">读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。</span></figcaption>
+  <img src="/design-notes/cases/ch3/fig-3-4.svg" style="aspect-ratio:auto 922 / 786" alt="读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-4</span> <span class="td-fig-caption">读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。</span></figcaption>
 </figure><h3 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
 </h3>
 <p>进入最后几分钟，面试官可能会继续追问，也可能把时间留给你补充。可以先带她回顾一次刚才的设计。如果比较过几个方案，就顺便说明最终选了哪一个，以及为什么这样取舍。经过长时间的讨论，双方都容易漏掉先前说过的条件。</p>

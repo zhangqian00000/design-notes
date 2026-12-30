@@ -11,7 +11,7 @@
 <p>通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。</p>
 <p>通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。<a href="/design-notes/cases/ch10/#fig-10-1">图 10-1</a> 展示了每种通知的示例。</p>
 <figure id="fig-10-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-1">
-  <img src="/design-notes/cases/ch10/fig-10-1.svg" alt="锁屏推送、短信对话与邮件收件箱中的通知" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-1</span> <span class="td-fig-caption">锁屏推送、短信对话与邮件收件箱中的通知</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-1.svg" style="aspect-ratio:auto 856 / 443" alt="锁屏推送、短信对话与邮件收件箱中的通知" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-1</span> <span class="td-fig-caption">锁屏推送、短信对话与邮件收件箱中的通知</span></figcaption>
 </figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。</p>
@@ -46,7 +46,7 @@
 <h3 id="part-4">推送需要哪些信息？<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
 </h3>
 <figure id="fig-10-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-2">
-  <img src="/design-notes/cases/ch10/fig-10-2.svg" alt="提供方向 APNs 提交通知，APNs 把它送到 iOS 设备" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-2</span> <span class="td-fig-caption">提供方向 APNs 提交通知，APNs 把它送到 iOS 设备</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-2.svg" style="aspect-ratio:auto 666 / 148" alt="提供方向 APNs 提交通知，APNs 把它送到 iOS 设备" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-2</span> <span class="td-fig-caption">提供方向 APNs 提交通知，APNs 把它送到 iOS 设备</span></figcaption>
 </figure><p>一条 iOS 推送会经过通知提供方、Apple 推送通知服务（APNs）和用户的设备。提供方先构造请求，再把它交给 APNs。请求中最关键的是两部分。</p>
 <p><strong>设备令牌</strong>指明这条通知要发往哪个应用实例。<strong>载荷</strong>则是一份 JSON 字典，说明设备收到后应该显示什么。下面的例子里，<code>alert</code> 描述提示内容，<code>badge</code> 指定应用图标上的角标数。</p>
 <div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-0" data-td-code data-td-code-auto-id
@@ -67,28 +67,28 @@
 </h3>
 <p>Android 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。</p>
 <figure id="fig-10-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-3">
-  <img src="/design-notes/cases/ch10/fig-10-3.svg" alt="由 FCM 向 Android 设备投递消息" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-3</span> <span class="td-fig-caption">由 FCM 向 Android 设备投递消息</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-3.svg" style="aspect-ratio:auto 666 / 148" alt="由 FCM 向 Android 设备投递消息" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-3</span> <span class="td-fig-caption">由 FCM 向 Android 设备投递消息</span></figcaption>
 </figure><h4 id="短信">短信<a class="td-heading-self-link" href="#%e7%9f%ad%e4%bf%a1" aria-label="链接到此标题"></a>
 </h4>
 <p>对于短信，第三方短信服务如 Twilio <a href="/design-notes/cases/ch10/#ref-1">[1]</a>、Nexmo <a href="/design-notes/cases/ch10/#ref-2">[2]</a> 以及许多其他服务被广泛使用。其中大多数是商家服务。</p>
 <figure id="fig-10-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-4">
-  <img src="/design-notes/cases/ch10/fig-10-4.svg" alt="短信提供商把消息发送到对应手机" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-4</span> <span class="td-fig-caption">短信提供商把消息发送到对应手机</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-4.svg" style="aspect-ratio:auto 666 / 148" alt="短信提供商把消息发送到对应手机" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-4</span> <span class="td-fig-caption">短信提供商把消息发送到对应手机</span></figcaption>
 </figure><h4 id="电子邮件">电子邮件<a class="td-heading-self-link" href="#%e7%94%b5%e5%ad%90%e9%82%ae%e4%bb%b6" aria-label="链接到此标题"></a>
 </h4>
 <p>虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid <a href="/design-notes/cases/ch10/#ref-3">[3]</a> 和 Mailchimp <a href="/design-notes/cases/ch10/#ref-4">[4]</a> 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。</p>
 <figure id="fig-10-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-5">
-  <img src="/design-notes/cases/ch10/fig-10-5.svg" alt="邮件服务把通知投递到用户邮箱" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-5</span> <span class="td-fig-caption">邮件服务把通知投递到用户邮箱</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-5.svg" style="aspect-ratio:auto 666 / 148" alt="邮件服务把通知投递到用户邮箱" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-5</span> <span class="td-fig-caption">邮件服务把通知投递到用户邮箱</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch10/#fig-10-6">图 10-6</a> 显示了包含所有第三方服务后的设计。</p>
 <figure id="fig-10-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-6">
-  <img src="/design-notes/cases/ch10/fig-10-6.svg" alt="两类移动推送、短信与邮件对应的外部服务" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-6</span> <span class="td-fig-caption">两类移动推送、短信与邮件对应的外部服务</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-6.svg" style="aspect-ratio:auto 494 / 448" alt="两类移动推送、短信与邮件对应的外部服务" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-6</span> <span class="td-fig-caption">两类移动推送、短信与邮件对应的外部服务</span></figcaption>
 </figure><h3 id="part-6">怎样收集联系方式和设备令牌？<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
 <p>要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如<a href="/design-notes/cases/ch10/#fig-10-7">图 10-7</a> 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。</p>
 <figure id="fig-10-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-7">
-  <img src="/design-notes/cases/ch10/fig-10-7.svg" alt="从安装或注册事件到联系方式入库" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-7</span> <span class="td-fig-caption">从安装或注册事件到联系方式入库</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-7.svg" style="aspect-ratio:auto 776 / 146" alt="从安装或注册事件到联系方式入库" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-7</span> <span class="td-fig-caption">从安装或注册事件到联系方式入库</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch10/#fig-10-8">图 10-8</a> 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。</p>
 <figure id="fig-10-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-8">
-  <img src="/design-notes/cases/ch10/fig-10-8.svg" alt="user 与 device 通过 user\_id 建立一对多关系" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-8</span> <span class="td-fig-caption">user 与 device 通过 user_id 建立一对多关系</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-8.svg" style="aspect-ratio:auto 753 / 320" alt="user 与 device 通过 user\_id 建立一对多关系" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-8</span> <span class="td-fig-caption">user 与 device 通过 user_id 建立一对多关系</span></figcaption>
 </figure><h3 id="part-7">初版设计怎样接收和发送通知？<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
 </h3>
 <p>先看最简单的收发流程。假设所有业务共用一台通知服务器，顺着一条账单提醒走一遍，就能看出哪些环节会互相影响。</p>
@@ -96,7 +96,7 @@
 </h4>
 <p><a href="/design-notes/cases/ch10/#fig-10-9">图 10-9</a>展示了该设计，下面对每个系统组件进行了说明。</p>
 <figure id="fig-10-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-9">
-  <img src="/design-notes/cases/ch10/fig-10-9.svg" alt="多个上游服务通过单个通知服务器接入第三方渠道" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-9</span> <span class="td-fig-caption">多个上游服务通过单个通知服务器接入第三方渠道</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-9.svg" style="aspect-ratio:auto 836 / 512" alt="多个上游服务通过单个通知服务器接入第三方渠道" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-9</span> <span class="td-fig-caption">多个上游服务通过单个通知服务器接入第三方渠道</span></figcaption>
 </figure><p>服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。</p>
 <p>通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。</p>
 <p>第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。</p>
@@ -113,7 +113,7 @@
 <p>接着在接收端与发送端之间加入<strong>消息队列</strong>。通知服务器负责接收任务，后台进程负责调用服务商。即使某个渠道暂时变慢，其他渠道也能按自己的速度继续发送。</p>
 <p><a href="/design-notes/cases/ch10/#fig-10-10">图 10-10</a>展示了改进后的高级设计。</p>
 <figure id="fig-10-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-10">
-  <img src="/design-notes/cases/ch10/fig-10-10.svg" alt="独立缓存与数据库，各投递渠道拥有各自的队列和工作进程" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-10</span> <span class="td-fig-caption">独立缓存与数据库，各投递渠道拥有各自的队列和工作进程</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-10.svg" style="aspect-ratio:auto 993 / 548" alt="独立缓存与数据库，各投递渠道拥有各自的队列和工作进程" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-10</span> <span class="td-fig-caption">独立缓存与数据库，各投递渠道拥有各自的队列和工作进程</span></figcaption>
 </figure><p>按照上面的图，最好的方法是从左到右：</p>
 <p>服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。</p>
 <p><strong>通知服务器</strong>提供发送 API。为防止滥发，只有内部服务或通过身份验证的客户端可以调用。接到请求后，它先校验电子邮箱、电话号码等基本信息，再从数据库或缓存中取出生成通知所需的数据，最后把准备好的事件送入队列，交给后台并行处理。</p>
@@ -161,7 +161,7 @@
 </h4>
 <p>通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如<a href="/design-notes/cases/ch10/#fig-10-11">图 10-11</a>所示。</p>
 <figure id="fig-10-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-11">
-  <img src="/design-notes/cases/ch10/fig-10-11.svg" alt="工作进程在调用 APNs 的同时保留通知日志" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-11</span> <span class="td-fig-caption">工作进程在调用 APNs 的同时保留通知日志</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-11.svg" style="aspect-ratio:auto 594 / 224" alt="工作进程在调用 APNs 的同时保留通知日志" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-11</span> <span class="td-fig-caption">工作进程在调用 APNs 的同时保留通知日志</span></figcaption>
 </figure><h4 id="能保证收件人只收到一次吗">能保证收件人只收到一次吗？<a class="td-heading-self-link" href="#%e8%83%bd%e4%bf%9d%e8%af%81%e6%94%b6%e4%bb%b6%e4%ba%ba%e5%8f%aa%e6%94%b6%e5%88%b0%e4%b8%80%e6%ac%a1%e5%90%97" aria-label="链接到此标题"></a>
 </h4>
 <p>大多数通知只会发送一次，但分布式系统中可能出现重复投递。比如，服务商已经接受了请求，确认响应却在途中丢失，发送端重试时就可能再发一次。</p>
@@ -203,23 +203,23 @@
 </h3>
 <p>一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作进程足够快地处理。为避免通知递送延迟，需要更多工作进程。<a href="/design-notes/cases/ch10/#fig-10-12">图 10-12</a>（出自<a href="/design-notes/cases/ch10/#ref-7">[7]</a>）展示了待处理队列消息的示例。</p>
 <figure id="fig-10-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-12">
-  <img src="/design-notes/cases/ch10/fig-10-12.svg" alt="待处理消息数随时间变化，按原图趋势重绘" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-12</span> <span class="td-fig-caption">待处理消息数随时间变化，按原图趋势重绘</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-12.svg" style="aspect-ratio:auto 808 / 323" alt="待处理消息数随时间变化，按原图趋势重绘" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-12</span> <span class="td-fig-caption">待处理消息数随时间变化，按原图趋势重绘</span></figcaption>
 </figure><h4 id="从发送到点击怎样跟踪通知效果">从发送到点击，怎样跟踪通知效果？<a class="td-heading-self-link" href="#%e4%bb%8e%e5%8f%91%e9%80%81%e5%88%b0%e7%82%b9%e5%87%bb%e6%80%8e%e6%a0%b7%e8%b7%9f%e8%b8%aa%e9%80%9a%e7%9f%a5%e6%95%88%e6%9e%9c" aria-label="链接到此标题"></a>
 </h4>
 <p>通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。<a href="/design-notes/cases/ch10/#fig-10-13">图 10-13</a> 展示了可能用于分析目的跟踪的事件示例。</p>
 <figure id="fig-10-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-13">
-  <img src="/design-notes/cases/ch10/fig-10-13.svg" alt="从待发送到送达，再到点击、退订或出错的事件路径" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-13</span> <span class="td-fig-caption">从待发送到送达，再到点击、退订或出错的事件路径</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-13.svg" style="aspect-ratio:auto 840 / 360" alt="从待发送到送达，再到点击、退订或出错的事件路径" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-13</span> <span class="td-fig-caption">从待发送到送达，再到点击、退订或出错的事件路径</span></figcaption>
 </figure><h3 id="part-14">更新设计<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h3>
 <p>综合来看，<a href="/design-notes/cases/ch10/#fig-10-14">图 10-14</a>展示了更新后的通知系统设计。</p>
 <figure id="fig-10-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-14">
-  <img src="/design-notes/cases/ch10/fig-10-14.svg" alt="以 iOS 推送为例，加入鉴权、限流、失败重试、模板、日志和分析" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-14</span> <span class="td-fig-caption">以 iOS 推送为例，加入鉴权、限流、失败重试、模板、日志和分析</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-14.svg" style="aspect-ratio:auto 1014 / 624" alt="以 iOS 推送为例，加入鉴权、限流、失败重试、模板、日志和分析" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-14</span> <span class="td-fig-caption">以 iOS 推送为例，加入鉴权、限流、失败重试、模板、日志和分析</span></figcaption>
 </figure><p><strong>从业务服务看到队列。</strong> 例如账单到期时，业务服务提出发送需求。通知入口先检查调用者的身份、限额和收件人的设置，再把模板填好。</p>
 <figure id="fig-10-14a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-14a">
-  <img src="/design-notes/cases/ch10/fig-10-14a.svg" alt="接收通知时先鉴权、检查偏好和准备内容，再交给对应渠道。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-14a</span> <span class="td-fig-caption">接收通知时先鉴权、检查偏好和准备内容，再交给对应渠道。</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-14a.svg" style="aspect-ratio:auto 540 / 180" alt="接收通知时先鉴权、检查偏好和准备内容，再交给对应渠道。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-14a</span> <span class="td-fig-caption">接收通知时先鉴权、检查偏好和准备内容，再交给对应渠道。</span></figcaption>
 </figure><p><strong>从队列看到设备。</strong> 工作进程向 APNs 提交请求。若遇到可恢复的错误，就按重试策略重新排队。服务商接收了请求，也还要区分设备是否收到、用户是否打开。</p>
 <figure id="fig-10-14b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-14b">
-  <img src="/design-notes/cases/ch10/fig-10-14b.svg" alt="发送通知时，成功送达和可以重试的失败走向不同。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-14b</span> <span class="td-fig-caption">发送通知时，成功送达和可以重试的失败走向不同。</span></figcaption>
+  <img src="/design-notes/cases/ch10/fig-10-14b.svg" style="aspect-ratio:auto 540 / 232" alt="发送通知时，成功送达和可以重试的失败走向不同。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-14b</span> <span class="td-fig-caption">发送通知时，成功送达和可以重试的失败走向不同。</span></figcaption>
 </figure><p>再读这张图，可以把新增组件放回它们真正起作用的时刻。<strong>接到请求时</strong>，通知服务器先做身份验证和限流。<strong>准备发送时</strong>，用模板统一生成内容，减少重复工作。</p>
 <p><strong>发送失败时</strong>，系统把任务重新放回队列，由工作进程按预设次数重试。贯穿整个过程的监控和事件跟踪，一方面帮助判断系统是否健康，另一方面也为后续改进提供依据。</p>
 <h2 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>

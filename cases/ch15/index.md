@@ -10,9 +10,9 @@
 <p>近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务已经十分普及。这一章的面试题是设计一套像 Google Drive 这样的云盘系统。</p>
 <p>先回想一下你平时怎样使用云盘。你可以把文档、照片、视频和其他文件存到云端，随后在电脑、手机或平板上打开它们，还能把文件分享给朋友、家人和同事 <a href="/design-notes/cases/ch15/#ref-1">[1]</a>。<a href="/design-notes/cases/ch15/#fig-15-1">图 15-1</a> 和<a href="/design-notes/cases/ch15/#fig-15-2">图 15-2</a> 分别展示了 Google Drive 的网页端和移动端。虽然两块屏幕上的布局不同，用户却希望看到同一批文件，以及每个文件的最新版本。</p>
 <figure id="fig-15-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-1">
-  <img src="/design-notes/cases/ch15/fig-15-1.svg" alt="网页端的文件列表、所有者和修改时间" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-1</span> <span class="td-fig-caption">网页端的文件列表、所有者和修改时间</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-1.svg" style="aspect-ratio:auto 638 / 320" alt="网页端的文件列表、所有者和修改时间" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-1</span> <span class="td-fig-caption">网页端的文件列表、所有者和修改时间</span></figcaption>
 </figure><figure id="fig-15-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-2">
-  <img src="/design-notes/cases/ch15/fig-15-2.svg" alt="移动端的文件与文件夹列表" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-2</span> <span class="td-fig-caption">移动端的文件与文件夹列表</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-2.svg" style="aspect-ratio:auto 364 / 464" alt="移动端的文件与文件夹列表" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-2</span> <span class="td-fig-caption">移动端的文件与文件夹列表</span></figcaption>
 </figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>如果把 Google Drive 的所有功能都纳入讨论，一个小时的面试很快就会耗在细节上。动手画图之前，我们先向面试官确认几个问题。</p>
@@ -87,7 +87,7 @@
 <p>花上几个小时，我们就可以在同一台机器上搭好 Apache Web 服务器和 MySQL 数据库，再建立一个名为 <code>drive/</code> 的目录，作为所有上传文件的根目录。接下来要解决的第一个问题是，如果两个用户都上传了一份同名文件，服务器怎样分清它们？</p>
 <p>我们在 <code>drive/</code> 下给每个用户建立一个独立的目录，称为<strong>命名空间</strong>。用户上传的所有文件都放在自己的命名空间里，服务器保留原来的文件名。这样，只要把命名空间和文件相对于该目录的路径拼起来，就能唯一定位一个文件或文件夹。<a href="/design-notes/cases/ch15/#fig-15-3">图 15-3</a> 左侧是根目录，右侧则展示了展开后的用户目录。</p>
 <figure id="fig-15-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-3">
-  <img src="/design-notes/cases/ch15/fig-15-3.svg" alt="展开 drive 根目录，三个用户的文件分别放入各自目录" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-3</span> <span class="td-fig-caption">展开 drive 根目录，三个用户的文件分别放入各自目录</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-3.svg" style="aspect-ratio:auto 849 / 294" alt="展开 drive 根目录，三个用户的文件分别放入各自目录" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-3</span> <span class="td-fig-caption">展开 drive 根目录，三个用户的文件分别放入各自目录</span></figcaption>
 </figure><h3 id="part-6">三个主要 API<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
 <p>目录结构确定以后，再站在客户端的角度想一想。用户需要把一份文件传上去，之后能按路径把它取回来，还可能想知道它以前改过哪些地方。对应到后端，就是上传文件、下载文件和查询修订历史这三个接口。</p>
@@ -138,30 +138,30 @@
 </h3>
 <p>随着上传的文件越来越多，某天你终于收到了一条磁盘空间不足的告警。打开监控一看，<a href="/design-notes/cases/ch15/#fig-15-4">图 15-4</a> 中那块 1 TB 的分区只剩下 <strong>10 MB</strong> 可用了。</p>
 <figure id="fig-15-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-4">
-  <img src="/design-notes/cases/ch15/fig-15-4.svg" alt="总容量 1 TB 的分区只剩 10 MB" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-4</span> <span class="td-fig-caption">总容量 1 TB 的分区只剩 10 MB</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-4.svg" style="aspect-ratio:auto 618 / 163" alt="总容量 1 TB 的分区只剩 10 MB" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-4</span> <span class="td-fig-caption">总容量 1 TB 的分区只剩 10 MB</span></figcaption>
 </figure><p>用户已经无法正常上传文件，眼下最紧迫的任务是把容量扩展出去。一个直接的办法是按用户 ID 分片，把不同用户的数据分散到多台存储服务器上。比如<a href="/design-notes/cases/ch15/#fig-15-5">图 15-5</a> 中有四台服务器，就可以用 <code>user_id</code> 除以 4 的余数，决定一个用户的文件放在哪台机器上。</p>
 <figure id="fig-15-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-5">
-  <img src="/design-notes/cases/ch15/fig-15-5.svg" alt="对 user\_id 取模，将用户分到四台服务器" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-5</span> <span class="td-fig-caption">对 user_id 取模，将用户分到四台服务器</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-5.svg" style="aspect-ratio:auto 796 / 235" alt="对 user\_id 取模，将用户分到四台服务器" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-5</span> <span class="td-fig-caption">对 user_id 取模，将用户分到四台服务器</span></figcaption>
 </figure><p>你熬了一夜，完成数据库分片，又盯着监控看了一阵，上传终于恢复正常。这时还有一个问题让你睡不着觉。假如其中一台存储服务器坏了，恰好放在那台机器上的文件还能找回来吗？分片解决了容量问题，却没有给同一份文件多留一份副本。</p>
 <p>你向身边做后端的朋友 Frank 请教。他提到 Netflix、Airbnb 等公司都使用 Amazon S3。按照 AWS 的介绍，Amazon Simple Storage Service（Amazon S3）是一项对象存储服务，提供业界领先的可扩展性、数据可用性、安全性和性能 <a href="/design-notes/cases/ch15/#ref-3">[3]</a>。你决定先研究一下它怎样保存副本，再判断它是否适合这套云盘。</p>
 <p>研究之后，你决定用 S3 保存文件。S3 用<strong>存储桶</strong>容纳对象，可以先把它想象成文件系统中用来收纳文件的文件夹。AWS 把设有数据中心的不同地理范围称为<strong>区域</strong>。如<a href="/design-notes/cases/ch15/#fig-15-6">图 15-6</a> 所示，既可以在同一区域内复制对象，也可以跨区域复制。把冗余副本放在不同区域，可以在某一区域不可用时从别处取回数据，降低丢失文件的风险。</p>
 <figure id="fig-15-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-6">
-  <img src="/design-notes/cases/ch15/fig-15-6.svg" alt="同区域复制与跨区域复制的区别" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-6</span> <span class="td-fig-caption">同区域复制与跨区域复制的区别</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-6.svg" style="aspect-ratio:auto 628 / 220" alt="同区域复制与跨区域复制的区别" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-6</span> <span class="td-fig-caption">同区域复制与跨区域复制的区别</span></figcaption>
 </figure><p>把文件交给 S3 之后，你终于能安心睡个好觉了。为了避免类似的故障再次影响所有用户，还要沿着请求经过的路径，看看哪些工作仍然集中在同一台机器上。</p>
 <p><strong>先分散入口流量。</strong> 在 Web 服务器前加入负载均衡器，让它把请求分配给可用的服务器。如果其中一台宕机，负载均衡器就把流量转给其他机器。有了这个入口，我们也可以随着流量变化增加或移除 Web 服务器。</p>
 <p><strong>再把数据库和文件存储独立出来。</strong> 把元数据数据库从原来的服务器迁出，并为它配置复制和分片，既能降低单点故障的风险，也方便继续扩容。文件内容则由 S3 保存，分别复制到两个地理区域，以提高可用性和持久性。</p>
 <p>经过这几次改动，Web 服务、元数据数据库和文件存储终于可以分开扩展。<a href="/design-notes/cases/ch15/#fig-15-7">图 15-7</a> 展示了这时的设计。</p>
 <figure id="fig-15-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-7">
-  <img src="/design-notes/cases/ch15/fig-15-7.svg" alt="入口均衡流量，API 层分别访问元数据库和文件存储" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-7</span> <span class="td-fig-caption">入口均衡流量，API 层分别访问元数据库和文件存储</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-7.svg" style="aspect-ratio:auto 636 / 252" alt="入口均衡流量，API 层分别访问元数据库和文件存储" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-7</span> <span class="td-fig-caption">入口均衡流量，API 层分别访问元数据库和文件存储</span></figcaption>
 </figure><h3 id="part-8">两个人同时修改同一个文件怎么办？<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
 </h3>
 <p>文件能可靠保存以后，还要处理多个设备之间的<strong>同步冲突</strong>。假设两个人分别打开了同一份文件，各自在本地修改，然后几乎同时保存。如果服务器直接用后到的内容覆盖先到的版本，其中一个人的修改就可能消失。文件夹也可能遇到类似的问题。</p>
 <p>本章采用的规则是，服务器先处理的版本先成功，随后处理的版本会被标记为发生冲突。<a href="/design-notes/cases/ch15/#fig-15-8">图 15-8</a> 中，用户 1 和用户 2 都提交了更新，服务器先处理了用户 1 的请求，因此用户 1 的修改正常保存，用户 2 则收到冲突提示。</p>
 <figure id="fig-15-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-8">
-  <img src="/design-notes/cases/ch15/fig-15-8.svg" alt="服务器先处理了用户 1 的版本，用户 2 的修改出现冲突" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-8</span> <span class="td-fig-caption">服务器先处理了用户 1 的版本，用户 2 的修改出现冲突</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-8.svg" style="aspect-ratio:auto 684 / 382" alt="服务器先处理了用户 1 的版本，用户 2 的修改出现冲突" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-8</span> <span class="td-fig-caption">服务器先处理了用户 1 的版本，用户 2 的修改出现冲突</span></figcaption>
 </figure><p>接下来，系统把两个副本都展示给用户 2。一份是用户 2 尚未合并的本地副本，另一份是服务器上已经保存的最新版本。就像<a href="/design-notes/cases/ch15/#fig-15-9">图 15-9</a> 展示的那样，用户 2 可以比较后合并两份内容，也可以选择保留其中一版，用它覆盖另一版。</p>
 <figure id="fig-15-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-9">
-  <img src="/design-notes/cases/ch15/fig-15-9.svg" alt="保留服务器版本和用户 2 的冲突副本" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-9</span> <span class="td-fig-caption">保留服务器版本和用户 2 的冲突副本</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-9.svg" style="aspect-ratio:auto 789 / 176" alt="保留服务器版本和用户 2 的冲突副本" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-9</span> <span class="td-fig-caption">保留服务器版本和用户 2 的冲突副本</span></figcaption>
 </figure><p>如果两个人需要一边输入一边看到对方的修改，保持文档同步就更复杂了。对这类实时协作问题感兴趣，可以继续阅读差分同步的文章和演讲 <a href="/design-notes/cases/ch15/#ref-4">[4]</a> <a href="/design-notes/cases/ch15/#ref-5">[5]</a>。接下来，我们仍然讨论文件保存后如何同步到其他设备。</p>
 <h3 id="part-9">整体架构：手机上传一份菜谱，电脑怎样收到它？<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
 </h3>
@@ -171,21 +171,21 @@
 </h4>
 <p>用户可以从浏览器或移动应用访问云盘。以手机上的这次上传为例，客户端先要告诉系统文件叫什么、应该放在哪个目录下。这个请求经过<strong>负载均衡器</strong>，由它从一组 API 服务器中选出一台来处理。这样一来，许多用户同时访问云盘时，请求就能分散到多台服务器上。</p>
 <figure id="fig-15-10a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-10a">
-  <img src="/design-notes/cases/ch15/fig-15-10a.svg" alt="手机的登记请求经过负载均衡器到达 API 服务器，后者将文件记录写入元数据数据库，也可以从缓存读取常用信息。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-10a</span> <span class="td-fig-caption">登记文件信息。目录里可以先有一条记录，上传状态仍是“待处理”。</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-10a.svg" style="aspect-ratio:auto 540 / 332" alt="手机的登记请求经过负载均衡器到达 API 服务器，后者将文件记录写入元数据数据库，也可以从缓存读取常用信息。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-10a</span> <span class="td-fig-caption">登记文件信息。目录里可以先有一条记录，上传状态仍是“待处理”。</span></figcaption>
 </figure><p><strong>API 服务器</strong>负责验证身份、管理用户资料、更新文件信息等工作。它会在元数据数据库中登记这份菜谱，把上传状态设为“待处理”。这里说的<strong>元数据</strong>，指的是用来描述文件的信息。例如，文件名和路径告诉我们去哪儿找这份菜谱，版本号用来区分不同的修订，对应的数据块和排列顺序则决定了怎样拼回这一版文件。</p>
 <p>因此，电脑只要查到目录记录，就能显示文件名，无须先把菜谱全文下载回来。为了让经常访问的目录打开得更快，系统还会把一部分常用信息放进<strong>元数据缓存</strong>。数据库保存用户、文件、版本和数据块的记录，菜谱里写了哪些食材、各放多少，则要看另一条路径。</p>
 <h4 id="drive-content">文件内容最终存在哪里？<a class="td-heading-self-link" href="#drive-content" aria-label="链接到此标题"></a>
 </h4>
 <p>登记文件信息的同时，手机把文件内容发给<strong>分块服务器</strong>。分块服务器把文件切成较小的数据块，逐块压缩、加密，再把它们作为独立对象写入云存储。这样，即使用户上传的是一个很大的视频，API 服务器也无须接收和转发整段视频。</p>
 <figure id="fig-15-10b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-10b">
-  <img src="/design-notes/cases/ch15/fig-15-10b.svg" alt="手机向分块服务器发送文件，数据块写入 S3。上传完成后，回调经负载均衡器到达 API 服务器，长期不访问的历史数据可另行归档。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-10b</span> <span class="td-fig-caption">保存文件内容。实线表示本次上传和完成回调，虚线表示日后可能发生的归档。</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-10b.svg" style="aspect-ratio:auto 540 / 332" alt="手机向分块服务器发送文件，数据块写入 S3。上传完成后，回调经负载均衡器到达 API 服务器，长期不访问的历史数据可另行归档。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-10b</span> <span class="td-fig-caption">保存文件内容。实线表示本次上传和完成回调，虚线表示日后可能发生的归档。</span></figcaption>
 </figure><p>这里有两个容易混淆的概念。<strong>分块</strong>说的是应用怎样拆分和重建文件，<strong>对象存储</strong>说的是拆开以后怎么保存。以本章采用的 Amazon S3 为例，云盘把每一块单独存成一个对象，并在元数据库里记录块的哈希值和顺序。哈希值可以用来识别块的内容，顺序则告诉客户端哪一块排在前面。缺了顺序，即便取回了所有块，也不一定能还原出原文件。</p>
 <p>块要切多大呢？本章参考 Dropbox 的做法，把单块大小的上限设为 <strong>4 MB</strong> <a href="/design-notes/cases/ch15/#ref-6">[6]</a>。一份很短的菜谱可能只占一块，大文件则可能对应成百上千个块。至于几个月甚至几年都没人访问的历史版本，还可以把相关数据转入成本更低的<strong>冷存储</strong>。归档是后续的存储策略，用户不必等它完成才能打开新文件。</p>
 <h4 id="drive-notification">电脑怎么知道上传已经结束？<a class="td-heading-self-link" href="#drive-notification" aria-label="链接到此标题"></a>
 </h4>
 <p>文件内容写入云存储后，云存储会向 API 服务器发回一条完成消息。这个由存储端主动发起的请求就叫<strong>完成回调</strong>。API 服务器据此把上传状态改为“已上传”。可是，电脑屏幕上还显示着先前的状态，它怎么知道该刷新了？</p>
 <figure id="fig-15-10c" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-10c">
-  <img src="/design-notes/cases/ch15/fig-15-10c.svg" alt="API 服务器发布变更事件。电脑在线时通过长轮询收到响应，离线时由离线备份队列暂存变更记录。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-10c</span> <span class="td-fig-caption">跨设备通知。在线设备收到变更提醒，离线设备重新连接后补取更新。</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-10c.svg" style="aspect-ratio:auto 540 / 370" alt="API 服务器发布变更事件。电脑在线时通过长轮询收到响应，离线时由离线备份队列暂存变更记录。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-10c</span> <span class="td-fig-caption">跨设备通知。在线设备收到变更提醒，离线设备重新连接后补取更新。</span></figcaption>
 </figure><p><strong>通知服务</strong>采用发布与订阅的方式。有人添加、编辑或删除文件时，系统发布一条变更事件，通知服务把消息送到需要知道这件事的设备。在线的电脑会预先发出一个请求，等有变化时服务器再作答，这种做法叫<strong>长轮询</strong>。如果电脑恰好关机，离线备份队列会暂存变更信息，等它重新上线后再同步。</p>
 <p>回到开头那份菜谱。电脑第一次收到的是“有个文件正在上传”，第二次收到的才是“这个版本已经传完了”。这两条通知都很短，里面不需要装下整份菜谱。电脑接下来要先查明该下载哪个版本，再去取回组成这个版本的数据块。</p>
 <h2 id="part-10">第三步　深入设计<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
@@ -196,11 +196,11 @@
 <p>一份很小的菜谱，整份重传也花不了多少时间。可要是换成一份经常修改的大文件，每改一处就把整个文件重新上传，带宽很快就会被占满。分块服务器可以从两个方面减少传输量。<strong>增量同步</strong>决定哪些块需要传，<strong>压缩</strong>则决定每个块实际要传多少字节。</p>
 <p>第一次上传文件时，还没有旧版本可供复用。分块服务器会按<a href="/design-notes/cases/ch15/#fig-15-11">图 15-11</a> 的顺序处理收到的文件。</p>
 <figure id="fig-15-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-11">
-  <img src="/design-notes/cases/ch15/fig-15-11.svg" alt="分块、压缩、加密和上传的顺序" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-11</span> <span class="td-fig-caption">分块、压缩、加密和上传的顺序</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-11.svg" style="aspect-ratio:auto 792 / 336" alt="分块、压缩、加密和上传的顺序" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-11</span> <span class="td-fig-caption">分块、压缩、加密和上传的顺序</span></figcaption>
 </figure><p>分块服务器先把文件切成较小的数据块，再根据内容类型选择压缩算法。比如，文本可以使用 gzip 或 bzip2，图片和视频则需要选用适合它们的算法。压缩完成后，服务器对每一块分别加密，最后把加密后的块上传到云存储。这样，云端保存的每个块都经过了加密处理。</p>
 <p>第二次上传时，情况就不同了。系统可以用同步算法找出与旧版本相比发生变化的块，只传这些块。这种做法叫<strong>增量同步（delta sync）</strong>，也常称为差量同步，相关算法可以参看 rsync 和 librsync 的资料 <a href="/design-notes/cases/ch15/#ref-7">[7]</a> <a href="/design-notes/cases/ch15/#ref-8">[8]</a>。</p>
 <figure id="fig-15-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-12">
-  <img src="/design-notes/cases/ch15/fig-15-12.svg" alt="十个块中只有第 2 和第 5 块发生改变" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-12</span> <span class="td-fig-caption">十个块中只有第 2 和第 5 块发生改变</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-12.svg" style="aspect-ratio:auto 714 / 376" alt="十个块中只有第 2 和第 5 块发生改变" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-12</span> <span class="td-fig-caption">十个块中只有第 2 和第 5 块发生改变</span></figcaption>
 </figure><p>以<a href="/design-notes/cases/ch15/#fig-15-12">图 15-12</a> 为例，文件一共分成十块。用户这次编辑只改动了第 2 块和第 5 块，所以分块服务器只需向云存储上传这两块，其余八块可以沿用旧版本的内容。新版本仍然包含完整的十块，只是此次经过网络传输的块少了。压缩再进一步缩小这两块的体积，两项优化就能同时节省带宽。</p>
 <h3 id="part-12">怎样让不同设备查到同一个版本？<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h3>
@@ -212,7 +212,7 @@
 </h3>
 <p>只看一个文件名，很难回答“是谁在什么设备上改了它”或者“上一个版本由哪些块组成”。<a href="/design-notes/cases/ch15/#fig-15-13">图 15-13</a> 给出了一份简化的数据库设计，只画出与这些问题有关的主要表和字段。读图时，可以先找到中间的文件表，再沿着连线向两边看。</p>
 <figure id="fig-15-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-13">
-  <img src="/design-notes/cases/ch15/fig-15-13.svg" alt="用户、设备、工作区、文件、版本与块之间的关系" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-13</span> <span class="td-fig-caption">用户、设备、工作区、文件、版本与块之间的关系</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-13.svg" style="aspect-ratio:auto 908 / 581" alt="用户、设备、工作区、文件、版本与块之间的关系" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-13</span> <span class="td-fig-caption">用户、设备、工作区、文件、版本与块之间的关系</span></figcaption>
 </figure><p><strong>先确定文件属于谁。</strong> 用户表 <code>user</code> 保存用户名、电子邮件、头像等基本信息。一个用户可以登录多台设备，设备表 <code>device</code> 会把这些设备分别关联到用户。移动端收发推送通知还会用到 <code>push_id</code>，这个字段在简图中省略了。</p>
 <p><strong>再确定文件放在哪儿。</strong> 前面单机版用命名空间表示用户的根目录。到了这张图里，可以从工作区表 <code>workspace</code> 找到所属用户，再结合文件表 <code>file</code> 中的 <code>workspace_id</code> 和相对路径定位文件。文件表还保存当前文件的名称、最近修改时间以及最新版本号等信息。</p>
 <p><strong>最后确定要读取哪一版。</strong> 文件表指向最新版本，文件版本表 <code>file_version</code> 则保留历次修订。每次修订都会留下独立记录，已写入的历史行保持只读，以免后来的一次保存改坏早先的记录。版本表中的 <code>device_id</code> 还能说明这次修改来自哪台设备。</p>
@@ -221,7 +221,7 @@
 </h3>
 <p>现在把三张分图放在一起，看看手机上传 <code>best_soup.txt</code> 时，电脑上发生了什么。在<a href="/design-notes/cases/ch15/#fig-15-14">图 15-14</a> 中，左边两列分别是手机和电脑，右边几列是参与这次上传的服务。每条横向箭头表示一次消息传递，沿箭头看，就能知道谁在向谁发请求。</p>
 <figure id="fig-15-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-14">
-  <img src="/design-notes/cases/ch15/fig-15-14.svg" alt="上传元数据和实际文件并行进行，完成回调推动状态更新" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-14</span> <span class="td-fig-caption">上传元数据和实际文件并行进行，完成回调推动状态更新</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-14.svg" style="aspect-ratio:auto 1232 / 778" alt="上传元数据和实际文件并行进行，完成回调推动状态更新" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-14</span> <span class="td-fig-caption">上传元数据和实际文件并行进行，完成回调推动状态更新</span></figcaption>
 </figure><p>读这张图时，最容易误会的是两组箭头的先后关系。为了画得清楚，图中把它们分成了上下两组。实际上，<strong>手机在开始上传时就并行发出了两个请求</strong>。上半部分的 ①–④ 负责登记文件，下半部分的 A–F 负责传送内容并确认完成。手机不需要等电脑收到第一条通知才开始传文件。</p>
 <h4 id="先让其他设备知道有这样一份文件">①–④　先让其他设备知道有这样一份文件<a class="td-heading-self-link" href="#%e5%85%88%e8%ae%a9%e5%85%b6%e4%bb%96%e8%ae%be%e5%a4%87%e7%9f%a5%e9%81%93%e6%9c%89%e8%bf%99%e6%a0%b7%e4%b8%80%e4%bb%bd%e6%96%87%e4%bb%b6" aria-label="链接到此标题"></a>
 </h4>
@@ -239,7 +239,7 @@
 </h3>
 <p>手机新增或修改文件后，电脑需要先知道有了新版本。如果电脑一直在线，通知服务会及时告诉它有文件发生了变化。如果电脑当时离线，系统会先把变更信息暂存起来，等电脑重新上线后再由它主动拉取。无论电脑之前是否在线，接下来都要回答同一个问题。<strong>这次该下载哪些块，又该按什么顺序把它们拼起来？</strong></p>
 <figure id="fig-15-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="15-15">
-  <img src="/design-notes/cases/ch15/fig-15-15.svg" alt="客户端 2 获取变更清单后下载新块并重建文件" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-15</span> <span class="td-fig-caption">客户端 2 获取变更清单后下载新块并重建文件</span></figcaption>
+  <img src="/design-notes/cases/ch15/fig-15-15.svg" style="aspect-ratio:auto 1098 / 712" alt="客户端 2 获取变更清单后下载新块并重建文件" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 15-15</span> <span class="td-fig-caption">客户端 2 获取变更清单后下载新块并重建文件</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch15/#fig-15-15">图 15-15</a> 从电脑收到通知的那一刻开始，只保留了下载所需的主要组件。顺着图中的九条消息，可以把整个过程分成三个阶段。</p>
 <p><strong>①　得知变更。</strong> 通知服务告诉客户端 2，另一台设备已经更新了文件。这里接着上一张图的 F 来读就很清楚了，手机的上传刚刚结束，电脑的下载才要开始。</p>
 <p><strong>②–⑤　查出这次修改了什么。</strong> 电脑向 API 服务器请求最新的变更信息（②）。API 服务器去元数据数据库查询（③），数据库把相关版本记录返回给 API 服务器（④），再由 API 服务器把元数据送回电脑（⑤）。有了这些信息，电脑才知道目标版本由哪些块组成、它们的排列顺序，以及本地还缺哪些块。</p>

@@ -11,10 +11,10 @@
 </h2>
 <p>千里之行，始于足下。构建复杂系统也是如此。我们先从最简单的方案入手，把所有东西都放到一台服务器上运行。如<a href="/design-notes/cases/ch1/#fig-1-1">图 1-1</a>所示，Web 应用、数据库、缓存等都在这台机器上。</p>
 <figure id="fig-1-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-1">
-  <img src="/design-notes/cases/ch1/fig-1-1.svg" alt="单台服务器运行 Web 应用、数据库和缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-1</span> <span class="td-fig-caption">单台服务器运行 Web 应用、数据库和缓存。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-1.svg" style="aspect-ratio:auto 840 / 485" alt="单台服务器运行 Web 应用、数据库和缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-1</span> <span class="td-fig-caption">单台服务器运行 Web 应用、数据库和缓存。</span></figcaption>
 </figure><p>要理解这种部署方式，可以从两个问题入手。一次请求要经过哪些环节？访问服务器的流量来自哪里？先来看请求的路径（<a href="/design-notes/cases/ch1/#fig-1-2">图 1-2</a>）。</p>
 <figure id="fig-1-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-2">
-  <img src="/design-notes/cases/ch1/fig-1-2.svg" alt="从域名解析到 Web 服务器返回页面的四个步骤。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-2</span> <span class="td-fig-caption">从域名解析到 Web 服务器返回页面的四个步骤。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-2.svg" style="aspect-ratio:auto 840 / 485" alt="从域名解析到 Web 服务器返回页面的四个步骤。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-2</span> <span class="td-fig-caption">从域名解析到 Web 服务器返回页面的四个步骤。</span></figcaption>
 </figure><ol>
 <li>用户通过域名访问网站，例如 <code>api.mysite.com</code>。域名系统（DNS）服务通常由第三方有偿提供，运行在服务商的服务器上。</li>
 <li>DNS 把查询到的网际协议地址（IP 地址）返回给浏览器或移动应用。在这个例子中，返回的地址是 <code>15.125.23.214</code>。</li>
@@ -49,7 +49,7 @@
 </h2>
 <p>随着用户越来越多，一台服务器就不够用了。我们需要把工作分给多台服务器，一台处理来自 Web 和移动应用的流量，另一台运行数据库（<a href="/design-notes/cases/ch1/#fig-1-3">图 1-3</a>）。把处理请求的服务器（Web 层）和数据库服务器（数据层）分开，两层就能各自扩展。</p>
 <figure id="fig-1-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-3">
-  <img src="/design-notes/cases/ch1/fig-1-3.svg" alt="Web 层处理客户端请求，数据层负责存取数据。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-3</span> <span class="td-fig-caption">Web 层处理客户端请求，数据层负责存取数据。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-3.svg" style="aspect-ratio:auto 840 / 485" alt="Web 层处理客户端请求，数据层负责存取数据。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-3</span> <span class="td-fig-caption">Web 层处理客户端请求，数据层负责存取数据。</span></figcaption>
 </figure><h3 id="which-database">该用哪种数据库？<a class="td-heading-self-link" href="#which-database" aria-label="链接到此标题"></a>
 </h3>
 <p>你可以选择传统的关系型数据库，也可以选择非关系型数据库。我们来看看两者的区别。</p>
@@ -76,7 +76,7 @@
 </h2>
 <p><strong>负载均衡器（load balancer）</strong> 把收到的流量均匀分配给一组预先指定的 Web 服务器。<a href="/design-notes/cases/ch1/#fig-1-4">图 1-4</a>展示了它的工作方式。</p>
 <figure id="fig-1-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-4">
-  <img src="/design-notes/cases/ch1/fig-1-4.svg" alt="用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-4</span> <span class="td-fig-caption">用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-4.svg" style="aspect-ratio:auto 840 / 621" alt="用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-4</span> <span class="td-fig-caption">用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。</span></figcaption>
 </figure><p>如<a href="/design-notes/cases/ch1/#fig-1-4">图 1-4</a>所示，用户直接连接负载均衡器的公网 IP 地址。采用这种部署方式后，客户端就无法直接访问 Web 服务器了。为提高安全性，服务器之间使用私有 IP 地址通信。只有同一网络内的服务器才能通过私有 IP 地址彼此访问，互联网上的客户端无法直接访问这些地址。负载均衡器正是通过私有 IP 地址与 Web 服务器通信的。</p>
 <p>在<a href="/design-notes/cases/ch1/#fig-1-4">图 1-4</a>中，我们增加了负载均衡器和第二台 Web 服务器。这样，Web 层就能在发生故障时切换服务器，可用性也随之提高。具体来看两种情况。</p>
 <ul>
@@ -92,7 +92,7 @@
 </blockquote>
 <p>在这种分工下，主库通常只负责写入。从库复制主库的数据，只处理读请求。插入、删除、更新等所有会修改数据的命令都必须发给主库。大多数应用的读操作远多于写操作，因此系统里的从库通常也比主库多。<a href="/design-notes/cases/ch1/#fig-1-5">图 1-5</a>展示了一主多从的配置。</p>
 <figure id="fig-1-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-5">
-  <img src="/design-notes/cases/ch1/fig-1-5.svg" alt="Web 服务器把写请求发给主库，读请求分散到三个从库。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-5</span> <span class="td-fig-caption">Web 服务器把写请求发给主库，读请求分散到三个从库。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-5.svg" style="aspect-ratio:auto 840 / 705" alt="Web 服务器把写请求发给主库，读请求分散到三个从库。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-5</span> <span class="td-fig-caption">Web 服务器把写请求发给主库，读请求分散到三个从库。</span></figcaption>
 </figure><p>数据库复制有以下几个好处。</p>
 <ul>
 <li><strong>性能更好。</strong> 主从架构把所有写入和更新交给主节点，把读取分散到多个从节点。这样就能并行处理更多查询，提高性能。</li>
@@ -106,7 +106,7 @@
 </ul>
 <p>加上负载均衡器和数据库复制后，系统就变成了<a href="/design-notes/cases/ch1/#fig-1-6">图 1-6</a>中的样子。</p>
 <figure id="fig-1-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-6">
-  <img src="/design-notes/cases/ch1/fig-1-6.svg" alt="两台 Web 服务器分担请求，主库负责写入，从库负责读取。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-6</span> <span class="td-fig-caption">两台 Web 服务器分担请求，主库负责写入，从库负责读取。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-6.svg" style="aspect-ratio:auto 840 / 842" alt="两台 Web 服务器分担请求，主库负责写入，从库负责读取。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-6</span> <span class="td-fig-caption">两台 Web 服务器分担请求，主库负责写入，从库负责读取。</span></figcaption>
 </figure><p>我们来顺着这张图走一遍。</p>
 <ul>
 <li>用户从 DNS 得到负载均衡器的 IP 地址。</li>
@@ -123,7 +123,7 @@
 </h3>
 <p>缓存层临时存放数据，速度比数据库快得多。单独设置一层缓存既能提高系统性能，减轻数据库的负担，也便于独立扩展缓存层。<a href="/design-notes/cases/ch1/#fig-1-7">图 1-7</a>给出了一种部署缓存服务器的方式。</p>
 <figure id="fig-1-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-7">
-  <img src="/design-notes/cases/ch1/fig-1-7.svg" alt="缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-7</span> <span class="td-fig-caption">缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-7.svg" style="aspect-ratio:auto 1000 / 250" alt="缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-7</span> <span class="td-fig-caption">缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。</span></figcaption>
 </figure><p>收到请求后，Web 服务器先检查缓存里有没有现成的响应。如果有，就直接把数据发回客户端。如果没有，就查询数据库，把结果存入缓存，再返回给客户端。本章把这种策略称为 <em>读穿式缓存（read-through cache）</em>。根据数据类型、大小和访问模式，还可以选用其他缓存策略。文献 <a href="/design-notes/cases/ch1/#ref-6">[6]</a> 介绍了不同策略的工作原理。</p>
 <blockquote>
 <p><strong>译注</strong>　区分这两种策略，关键看谁在缓存未命中时查库、回填。按本章引用的<a href="/design-notes/cases/ch1/#ref-6">文献 6</a>，应用自己做这两步称为旁路缓存（Cache-Aside），由缓存组件代办才称为读穿式缓存（Read-Through）。上文沿用作者的称呼。</p>
@@ -148,7 +148,7 @@
 <li><strong>减轻故障的影响。</strong> 只用一台缓存服务器，可能会引入单点故障（SPOF）。维基百科把它定义为“系统中一旦发生故障就会导致整个系统停止工作的部分” <a href="/design-notes/cases/ch1/#ref-8">[8]</a>。因此，建议在不同的数据中心部署多台缓存服务器，避免出现单点故障。还可以在估算所需内存后，按一定比例多配置一些内存，为用量增长留出余地。</li>
 </ul>
 <figure id="fig-1-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-8">
-  <img src="/design-notes/cases/ch1/fig-1-8.svg" alt="三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-8</span> <span class="td-fig-caption">三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-8.svg" style="aspect-ratio:auto 710 / 435" alt="三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-8</span> <span class="td-fig-caption">三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。</span></figcaption>
 </figure><ul>
 <li><strong>淘汰策略。</strong> 缓存满了以后，每次添加新条目都可能需要移除已有的条目，这叫作缓存淘汰。最常用的策略是 LRU（最近最少使用），即优先淘汰最久没有被访问的条目。根据使用场景，也可以采用 LFU（最不经常使用）或 FIFO（先进先出）等策略。</li>
 </ul>
@@ -158,10 +158,10 @@
 <p>动态内容缓存是个相对较新的概念，超出了本课程的讨论范围。它可以根据请求路径、查询字符串、Cookie 和请求头来缓存 HTML 页面。想进一步了解这一点，可以读一读文献 <a href="/design-notes/cases/ch1/#ref-9">[9]</a>。本课程重点讨论如何用 CDN 缓存静态内容。</p>
 <p>用户访问网站时，离用户最近的 CDN 服务器会提供静态内容。直观地看，用户离 CDN 服务器越远，网站加载得就越慢。例如，假如 CDN 服务器在旧金山，洛杉矶的用户就会比欧洲用户更快拿到内容。<a href="/design-notes/cases/ch1/#fig-1-9">图 1-9</a>展示了 CDN 如何缩短加载时间。</p>
 <figure id="fig-1-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-9">
-  <img src="/design-notes/cases/ch1/fig-1-9.svg" alt="在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-9</span> <span class="td-fig-caption">在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-9.svg" style="aspect-ratio:auto 798 / 360" alt="在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-9</span> <span class="td-fig-caption">在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch1/#fig-1-10">图 1-10</a>展示了 CDN 处理请求的完整流程。</p>
 <figure id="fig-1-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-10">
-  <img src="/design-notes/cases/ch1/fig-1-10.svg" alt="用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-10</span> <span class="td-fig-caption">用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-10.svg" style="aspect-ratio:auto 1020 / 380" alt="用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-10</span> <span class="td-fig-caption">用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。</span></figcaption>
 </figure><ol>
 <li>用户 A 通过图片的 URL 请求 <code>image.png</code>。URL 中的域名由 CDN 服务商提供。下面两个例子分别展示了 Amazon 和 Akamai 的 CDN 图片地址。
 <ul>
@@ -190,7 +190,7 @@
 </ul>
 <p>加入 CDN 和缓存后，系统如<a href="/design-notes/cases/ch1/#fig-1-11">图 1-11</a>所示。</p>
 <figure id="fig-1-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-11">
-  <img src="/design-notes/cases/ch1/fig-1-11.svg" alt="CDN 分发静态资源，缓存分担数据库的读取压力。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-11</span> <span class="td-fig-caption">CDN 分发静态资源，缓存分担数据库的读取压力。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-11.svg" style="aspect-ratio:auto 840 / 839" alt="CDN 分发静态资源，缓存分担数据库的读取压力。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-11</span> <span class="td-fig-caption">CDN 分发静态资源，缓存分担数据库的读取压力。</span></figcaption>
 </figure><ol>
 <li>客户端直接从 CDN 获取 JavaScript、CSS、图片等静态资源，Web 服务器不再负责提供这些文件，系统性能因而提高。</li>
 <li>缓存数据减轻了数据库的负载。</li>
@@ -203,28 +203,28 @@
 <p>有状态服务器和无状态服务器有一个关键区别。有状态服务器处理完一次请求后，会记住客户端的数据（状态），供下次请求使用。无状态服务器自身不保留这些状态信息。</p>
 <p><a href="/design-notes/cases/ch1/#fig-1-12">图 1-12</a>给出了一个有状态架构的例子。</p>
 <figure id="fig-1-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-12">
-  <img src="/design-notes/cases/ch1/fig-1-12.svg" alt="每位用户的会话数据和头像都保存在指定的服务器上。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-12</span> <span class="td-fig-caption">每位用户的会话数据和头像都保存在指定的服务器上。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-12.svg" style="aspect-ratio:auto 930 / 532" alt="每位用户的会话数据和头像都保存在指定的服务器上。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-12</span> <span class="td-fig-caption">每位用户的会话数据和头像都保存在指定的服务器上。</span></figcaption>
 </figure><p>在<a href="/design-notes/cases/ch1/#fig-1-12">图 1-12</a>中，用户 A 的会话数据和头像保存在服务器 1 上。要验证用户 A 的身份，就必须把他的 HTTP 请求转发给服务器 1。如果请求发往别的服务器，例如服务器 2，身份验证就会失败，因为服务器 2 上没有用户 A 的会话数据。同理，用户 B 的所有 HTTP 请求都得发给服务器 2，用户 C 的所有请求都得发给服务器 3。</p>
 <p>问题在于，同一客户端的每个请求都得送到同一台服务器。大多数负载均衡器都可以通过 <em>粘性会话（sticky session）</em> 做到这一点 <a href="/design-notes/cases/ch1/#ref-10">[10]</a>，但维护这种对应关系会带来额外开销。增减服务器也会困难得多，处理服务器故障同样棘手。</p>
 <h3 id="stateless">无状态架构<a class="td-heading-self-link" href="#stateless" aria-label="链接到此标题"></a>
 </h3>
 <p><a href="/design-notes/cases/ch1/#fig-1-13">图 1-13</a>展示了无状态架构。</p>
 <figure id="fig-1-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-13">
-  <img src="/design-notes/cases/ch1/fig-1-13.svg" alt="任意一台 Web 服务器都能从共享存储中取回用户状态。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-13</span> <span class="td-fig-caption">任意一台 Web 服务器都能从共享存储中取回用户状态。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-13.svg" style="aspect-ratio:auto 810 / 680" alt="任意一台 Web 服务器都能从共享存储中取回用户状态。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-13</span> <span class="td-fig-caption">任意一台 Web 服务器都能从共享存储中取回用户状态。</span></figcaption>
 </figure><p>在这种架构中，用户的 HTTP 请求可以发给任意一台 Web 服务器。接到请求的服务器会从共享存储中读取状态数据。这样，状态数据就保存在共享存储里，Web 服务器自身无须保存状态。无状态系统更简单、更健壮，也更容易扩展。</p>
 <p>把 Web 层改为无状态后，系统如<a href="/design-notes/cases/ch1/#fig-1-14">图 1-14</a>所示。</p>
 <figure id="fig-1-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-14">
-  <img src="/design-notes/cases/ch1/fig-1-14.svg" alt="会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-14</span> <span class="td-fig-caption">会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-14.svg" style="aspect-ratio:auto 912 / 775" alt="会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-14</span> <span class="td-fig-caption">会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。</span></figcaption>
 </figure><p>在<a href="/design-notes/cases/ch1/#fig-1-14">图 1-14</a>中，我们把会话数据从 Web 层移到持久化存储中。可供多台服务器共享的存储包括关系型数据库、Memcached、Redis 和 NoSQL 数据库等。这里选用 NoSQL，因为它易于扩展。所谓 <strong>自动伸缩（autoscaling）</strong>，就是根据流量负载自动增加或减少 Web 服务器。把状态移出 Web 服务器后，就很容易实现 Web 层的自动伸缩。</p>
 <p>网站发展迅速，吸引了世界各地的大批用户。要提高可用性，让不同地区的用户都能获得更好的体验，支持多个数据中心就至关重要了。</p>
 <h2 id="data-centers">数据中心<a class="td-heading-self-link" href="#data-centers" aria-label="链接到此标题"></a>
 </h2>
 <p><a href="/design-notes/cases/ch1/#fig-1-15">图 1-15</a>展示了一种双数据中心部署方案。正常运行时，系统通过 GeoDNS 将用户引向最近的数据中心，这种做法也叫按地理位置路由。美国东部（US-East）的数据中心承担 x% 的流量，美国西部（US-West）的数据中心承担其余的 (100 − x)%。GeoDNS 是一种 DNS 服务，能根据用户所在的位置把域名解析为相应的 IP 地址。</p>
 <figure id="fig-1-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-15">
-  <img src="/design-notes/cases/ch1/fig-1-15.svg" alt="正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-15</span> <span class="td-fig-caption">正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-15.svg" style="aspect-ratio:auto 960 / 906" alt="正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-15</span> <span class="td-fig-caption">正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。</span></figcaption>
 </figure><p>如果某个数据中心发生严重故障，我们就把全部流量引向运行正常的数据中心。在<a href="/design-notes/cases/ch1/#fig-1-16">图 1-16</a>中，数据中心 2（美国西部）已下线，100% 的流量都转到了数据中心 1（美国东部）。</p>
 <figure id="fig-1-16" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-16">
-  <img src="/design-notes/cases/ch1/fig-1-16.svg" alt="美国西部的数据中心下线后，美国东部的数据中心接管全部流量。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-16</span> <span class="td-fig-caption">美国西部的数据中心下线后，美国东部的数据中心接管全部流量。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-16.svg" style="aspect-ratio:auto 960 / 906" alt="美国西部的数据中心下线后，美国东部的数据中心接管全部流量。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-16</span> <span class="td-fig-caption">美国西部的数据中心下线后，美国东部的数据中心接管全部流量。</span></figcaption>
 </figure><p>要让多个数据中心协同工作，必须解决几个技术问题。</p>
 <ul>
 <li><strong>流量重定向。</strong> 我们需要有效的工具，把流量引到正确的数据中心。GeoDNS 可以根据用户所在的位置，把流量引向最近的数据中心。</li>
@@ -236,11 +236,11 @@
 </h2>
 <p><strong>消息队列（message queue）</strong> 是一种支持异步通信的组件。本章描述的队列具有持久性，在内存中缓冲消息，并负责分发异步请求。消息队列的基本架构很简单。发送消息的服务称为 <em>生产者（producer）</em> 或 <em>发布者（publisher）</em>，负责创建消息并将其发布到队列中。其他服务或服务器称为 <em>消费者（consumer）</em> 或 <em>订阅者（subscriber）</em>，它们连接队列，执行消息指定的操作。这个模型如<a href="/design-notes/cases/ch1/#fig-1-17">图 1-17</a>所示。</p>
 <figure id="fig-1-17" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-17">
-  <img src="/design-notes/cases/ch1/fig-1-17.svg" alt="生产者向队列发布消息，消费者订阅并消费消息。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-17</span> <span class="td-fig-caption">生产者向队列发布消息，消费者订阅并消费消息。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-17.svg" style="aspect-ratio:auto 942 / 202" alt="生产者向队列发布消息，消费者订阅并消费消息。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-17</span> <span class="td-fig-caption">生产者向队列发布消息，消费者订阅并消费消息。</span></figcaption>
 </figure><p>正是这种解耦能力，让消息队列成为构建可扩展、可靠应用的首选架构之一。即使消费者暂时无法处理消息，生产者依然可以把消息发到队列中。即使生产者暂时不可用，消费者也能继续从队列读取消息。</p>
 <p>举个例子，你的应用允许用户裁剪、锐化或模糊照片。这些操作都需要时间。在<a href="/design-notes/cases/ch1/#fig-1-18">图 1-18</a>中，Web 服务器把照片处理任务发布到消息队列，负责处理照片的工作进程（worker）从队列中取出任务，异步完成各项操作。生产者和消费者可以独立扩展。队列里积压的任务多了，就增加工作进程，缩短处理时间。如果队列大部分时间都是空的，就可以减少工作进程。</p>
 <figure id="fig-1-18" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-18">
-  <img src="/design-notes/cases/ch1/fig-1-18.svg" alt="Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-18</span> <span class="td-fig-caption">Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-18.svg" style="aspect-ratio:auto 935 / 260" alt="Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-18</span> <span class="td-fig-caption">Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。</span></figcaption>
 </figure><h2 id="operations">日志、指标与自动化<a class="td-heading-self-link" href="#operations" aria-label="链接到此标题"></a>
 </h2>
 <p>如果你维护的是一个只用几台服务器的小网站，记录日志、收集指标和引入自动化都是好习惯，但并非必需。如今网站已经要支撑大规模业务，在这些工具上的投入就必不可少了。</p>
@@ -260,7 +260,7 @@
 <li>系统引入了日志、监控、指标和自动化工具。</li>
 </ol>
 <figure id="fig-1-19" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-19">
-  <img src="/design-notes/cases/ch1/fig-1-19.svg" alt="在一个数据中心内加入消息队列、工作进程和运维工具。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-19</span> <span class="td-fig-caption">在一个数据中心内加入消息队列、工作进程和运维工具。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-19.svg" style="aspect-ratio:auto 916 / 1078" alt="在一个数据中心内加入消息队列、工作进程和运维工具。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-19</span> <span class="td-fig-caption">在一个数据中心内加入消息队列、工作进程和运维工具。</span></figcaption>
 </figure><p>数据与日俱增，数据库的负担也越来越重。是时候扩展数据层了。</p>
 <h2 id="database-scaling">扩展数据库<a class="td-heading-self-link" href="#database-scaling" aria-label="链接到此标题"></a>
 </h2>
@@ -280,14 +280,14 @@
 </h3>
 <p>本节讨论的数据库横向扩展方式是 <strong>分片（sharding）</strong>，即通过增加数据库服务器来扩展系统。<a href="/design-notes/cases/ch1/#fig-1-20">图 1-20</a>对比了纵向扩展和横向扩展。</p>
 <figure id="fig-1-20" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-20">
-  <img src="/design-notes/cases/ch1/fig-1-20.svg" alt="纵向扩展提高单台机器的配置，横向扩展增加机器的数量。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-20</span> <span class="td-fig-caption">纵向扩展提高单台机器的配置，横向扩展增加机器的数量。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-20.svg" style="aspect-ratio:auto 853 / 550" alt="纵向扩展提高单台机器的配置，横向扩展增加机器的数量。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-20</span> <span class="td-fig-caption">纵向扩展提高单台机器的配置，横向扩展增加机器的数量。</span></figcaption>
 </figure><p>通过分片，可以把一个大数据库拆成更小、更便于管理的部分，每一部分称为一个 <em>分片（shard）</em>。各分片使用相同的数据库模式（schema），但每个分片只保存分配给自己的那部分数据。</p>
 <p><a href="/design-notes/cases/ch1/#fig-1-21">图 1-21</a>给出了数据库分片的例子。系统根据用户 ID 把用户数据分配到不同的数据库服务器上。每次访问数据时，都用哈希函数找到相应的分片。在这个例子中，我们用 <code>user_id % 4</code> 作为哈希函数。余数为 0，就到分片 0 存取数据。余数为 1，就用分片 1。其他分片依此类推。</p>
 <figure id="fig-1-21" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-21">
-  <img src="/design-notes/cases/ch1/fig-1-21.svg" alt="用户 ID 除以 4 的余数决定数据落在哪个分片上。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-21</span> <span class="td-fig-caption">用户 ID 除以 4 的余数决定数据落在哪个分片上。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-21.svg" style="aspect-ratio:auto 764 / 407" alt="用户 ID 除以 4 的余数决定数据落在哪个分片上。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-21</span> <span class="td-fig-caption">用户 ID 除以 4 的余数决定数据落在哪个分片上。</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch1/#fig-1-22">图 1-22</a>展示了分片后各个数据库中的用户表。</p>
 <figure id="fig-1-22" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-22">
-  <img src="/design-notes/cases/ch1/fig-1-22.svg" alt="四个分片中的 Users 表结构相同，各自存放不同的用户记录。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-22</span> <span class="td-fig-caption">四个分片中的 Users 表结构相同，各自存放不同的用户记录。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-22.svg" style="aspect-ratio:auto 798 / 818" alt="四个分片中的 Users 表结构相同，各自存放不同的用户记录。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-22</span> <span class="td-fig-caption">四个分片中的 Users 表结构相同，各自存放不同的用户记录。</span></figcaption>
 </figure><p>实施分片策略时，最重要的是选好 <strong>分片键（sharding key）</strong>。分片键也叫分区键（partition key），由一列或多列组成，决定数据如何分布。在<a href="/design-notes/cases/ch1/#fig-1-22">图 1-22</a>中，分片键是 <code>user_id</code>。借助分片键，系统可以把查询路由到正确的数据库，从而高效地读取和修改数据。选择分片键时，最重要的标准之一就是看它能否把数据均匀地分散开来。</p>
 <p>分片是扩展数据库的好办法，却远非万全之策。它也会让系统变得更复杂，带来新的挑战。</p>
 <p><strong>重新分片（resharding）。</strong> 有两种情况需要重新分片。第一，数据增长过快，单个分片已经装不下更多数据。第二，数据分布不均匀，某些分片比其他分片更早耗尽容量。一旦分片容量耗尽，就需要调整分片函数，并在分片之间搬迁数据。一致性哈希（consistent hashing）是解决这个问题的常用技术。</p>
@@ -295,13 +295,13 @@
 <p><strong>连接与反规范化（denormalization）。</strong> 数据库分片后，数据分散在多台服务器上，跨分片执行连接操作就很困难。一种常见的变通办法是对数据库做反规范化处理，让查询在一张表里就能完成。</p>
 <p>在<a href="/design-notes/cases/ch1/#fig-1-23">图 1-23</a>中，我们对数据库做了分片，以应对快速增长的数据访问量。同时，把一部分不依赖关系模型的功能迁移到 NoSQL 存储，减轻数据库的负载。文献 <a href="/design-notes/cases/ch1/#ref-14">[14]</a> 介绍了许多使用 NoSQL 的场景。</p>
 <figure id="fig-1-23" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-23">
-  <img src="/design-notes/cases/ch1/fig-1-23.svg" alt="数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23</span> <span class="td-fig-caption">数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-23.svg" style="aspect-ratio:auto 916 / 1078" alt="数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23</span> <span class="td-fig-caption">数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。</span></figcaption>
 </figure><p><strong>从浏览器看。</strong> 用户打开首页时，页面里的图片和登录后的个人信息往往一起出现。前者可以就近从 CDN 获取，后者要经负载均衡器交给 Web 服务器。</p>
 <figure id="fig-1-23a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-23a">
-  <img src="/design-notes/cases/ch1/fig-1-23a.svg" alt="打开同一个页面，静态文件和动态请求走不同的路径。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23a</span> <span class="td-fig-caption">打开同一个页面，静态文件和动态请求走不同的路径。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-23a.svg" style="aspect-ratio:auto 540 / 232" alt="打开同一个页面，静态文件和动态请求走不同的路径。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23a</span> <span class="td-fig-caption">打开同一个页面，静态文件和动态请求走不同的路径。</span></figcaption>
 </figure><p><strong>从数据层看。</strong> 假设 Web 服务器要查当前用户的资料。缓存命中时就可以返回，未命中时再用用户 ID 定位分片。图中还有一条通往 NoSQL 的路径，适合前面提到的不依赖关系模型的功能。</p>
 <figure id="fig-1-23b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-23b">
-  <img src="/design-notes/cases/ch1/fig-1-23b.svg" alt="一次动态查询先查缓存，未命中时再按键定位分片。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23b</span> <span class="td-fig-caption">一次动态查询先查缓存，未命中时再按键定位分片。</span></figcaption>
+  <img src="/design-notes/cases/ch1/fig-1-23b.svg" style="aspect-ratio:auto 540 / 180" alt="一次动态查询先查缓存，未命中时再按键定位分片。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23b</span> <span class="td-fig-caption">一次动态查询先查缓存，未命中时再按键定位分片。</span></figcaption>
 </figure><h2 id="millions-and-beyond">从数百万用户到更大规模<a class="td-heading-self-link" href="#millions-and-beyond" aria-label="链接到此标题"></a>
 </h2>
 <p>扩展系统是一个不断迭代的过程。反复运用本章介绍的方法，我们就能走得很远。要在数百万用户的基础上继续扩展，还需要更细致的调优和新的策略。例如，你可能需要进一步优化系统，把它拆成更小、彼此解耦的服务。本章介绍的技术能为应对这些新挑战打下良好的基础。最后，我们来回顾一下，怎样把系统一步步扩展到能服务数百万用户。</p>

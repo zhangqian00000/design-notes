@@ -449,7 +449,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
-<link rel="stylesheet" href="/design-notes/case-reader.css">
+<link rel="stylesheet" href="/design-notes/case-reader.css?v=ac9f9b8824">
 <script defer src="/design-notes/case-reader.js"></script>
 
 
@@ -1318,7 +1318,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p>在谷歌搜索或到亚马逊购物时，往往还没把词打完，搜索框下方已经出现了几条建议。这种功能叫作自动补全，也叫输入提示、边输入边搜索或增量搜索。<a href="/design-notes/cases/ch13/#fig-13-1">图 13-1</a> 展示了在 Google 搜索框中输入 <code>dinner</code> 时出现的候选列表。</p>
 <p>许多产品都需要这项功能。面试中，除了“设计搜索自动补全系统”，你还可能遇到“怎样找出排名前 k 的结果”或“怎样返回最热门的搜索词”等问法。</p>
 <figure id="fig-13-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-1">
-  <img src="/design-notes/cases/ch13/fig-13-1.svg" alt="输入 dinner 时搜索框显示的候选列表" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-1</span> <span class="td-fig-caption">输入 dinner 时搜索框显示的候选列表</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-1.svg" style="aspect-ratio:auto 502 / 512" alt="输入 dinner 时搜索框显示的候选列表" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-1</span> <span class="td-fig-caption">输入 dinner 时搜索框显示的候选列表</span></figcaption>
 </figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>以用户在搜索框里刚输入的几个字母为例。什么样的历史搜索词有资格出现在下拉列表里？如果匹配的词太多，又该把哪几个放在前面？</p>
@@ -1390,7 +1390,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 </h3>
 <p>让我们用一个简化的例子来了解数据收集服务是如何运作的。假设我们有一个频率表，用于存储查询字符串及其频率，如<a href="/design-notes/cases/ch13/#fig-13-2">图 13-2</a> 所示。一开始，频率表是空的。之后，用户依次输入“twitch”、“twitter”、“twitter”和“twillo”等查询。<a href="/design-notes/cases/ch13/#fig-13-2">图 13-2</a> 显示了频率表的更新方式。</p>
 <figure id="fig-13-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-2">
-  <img src="/design-notes/cases/ch13/fig-13-2.svg" alt="四次搜索后，twitter 出现两次，另外两个词各一次" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-2</span> <span class="td-fig-caption">四次搜索后，twitter 出现两次，另外两个词各一次</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-2.svg" style="aspect-ratio:auto 751 / 224" alt="四次搜索后，twitter 出现两次，另外两个词各一次" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-2</span> <span class="td-fig-caption">四次搜索后，twitter 出现两次，另外两个词各一次</span></figcaption>
 </figure><h3 id="part-6">查询服务<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
 <p>假设我们有一个频率表，如表1所示。它有两个字段。</p>
@@ -1450,10 +1450,10 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p id="tbl-13-1" class="guide-table-caption"><strong>表 13-1</strong>　搜索词与频次</p>
 <p>当用户在搜索框中输入“tw”时，会显示以下搜索前 5 条查询（见<a href="/design-notes/cases/ch13/#fig-13-3">图 13-3</a>），前提是频率表基于表 1。</p>
 <figure id="fig-13-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-3">
-  <img src="/design-notes/cases/ch13/fig-13-3.svg" alt="前缀 tw 对应的五条热门建议" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-3</span> <span class="td-fig-caption">前缀 tw 对应的五条热门建议</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-3.svg" style="aspect-ratio:auto 502 / 307" alt="前缀 tw 对应的五条热门建议" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-3</span> <span class="td-fig-caption">前缀 tw 对应的五条热门建议</span></figcaption>
 </figure><p>要获取前 5 个最常被搜索的查询，请执行以下 SQL 查询：</p>
 <figure id="fig-13-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-4">
-  <img src="/design-notes/cases/ch13/fig-13-4.svg" alt="通过前缀匹配、频次降序和 LIMIT 5 得到建议" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-4</span> <span class="td-fig-caption">通过前缀匹配、频次降序和 LIMIT 5 得到建议</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-4.svg" style="aspect-ratio:auto 624 / 235" alt="通过前缀匹配、频次降序和 LIMIT 5 得到建议" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-4</span> <span class="td-fig-caption">通过前缀匹配、频次降序和 LIMIT 5 得到建议</span></figcaption>
 </figure><p>当数据集较小时，这是一种可接受的解决方案。当数据库规模较大时，访问数据库就成为瓶颈。我们将深入探讨优化方法。</p>
 <h2 id="part-7">第三步　深入设计<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
 </h2>
@@ -1466,7 +1466,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p>根节点代表空字符串。每向下走一条边，就读到下一个字符。从根到某个节点沿途读到的字符合在一起，可能是完整单词，也可能只是一个前缀。按照本题的小写英文限制，每个节点最多有 26 个子节点。为了节省空间，图中省略了没有使用的分支。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-5">图 13-5</a> 显示了一个带有搜索词“tree”、“try”、“true”、“toy”、“wish”、“win”的 trie。搜索查询会用更粗的边框突出显示。</p>
 <figure id="fig-13-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-5">
-  <img src="/design-notes/cases/ch13/fig-13-5.svg" alt="共享前缀的词沿同一条路径向下延伸" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-5</span> <span class="td-fig-caption">共享前缀的词沿同一条路径向下延伸</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-5.svg" style="aspect-ratio:auto 876 / 529" alt="共享前缀的词沿同一条路径向下延伸" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-5</span> <span class="td-fig-caption">共享前缀的词沿同一条路径向下延伸</span></figcaption>
 </figure><p>基本的 trie 数据结构将字符存储在节点中。为了支持按频率排序，需要在节点中包含频率信息。假设我们有以下频率表。</p>
 <div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
@@ -1508,7 +1508,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p id="tbl-13-2" class="guide-table-caption"><strong>表 13-2</strong>　前缀树中的搜索词频次</p>
 <p>在向节点添加频率信息后，更新后的 trie 数据结构如<a href="/design-notes/cases/ch13/#fig-13-6">图 13-6</a> 所示。</p>
 <figure id="fig-13-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-6">
-  <img src="/design-notes/cases/ch13/fig-13-6.svg" alt="在完整词的节点上标注搜索次数" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-6</span> <span class="td-fig-caption">在完整词的节点上标注搜索次数</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-6.svg" style="aspect-ratio:auto 876 / 529" alt="在完整词的节点上标注搜索次数" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-6</span> <span class="td-fig-caption">在完整词的节点上标注搜索次数</span></figcaption>
 </figure><h3 id="part-9">怎样找出一个前缀下最热门的 k 项？<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
 </h3>
 <p>先约定几个记号。p 是用户已输入的前缀长度，n 是整棵树的节点总数，c 是定位前缀后还要遍历的子树节点数。只有标记为完整搜索词的节点才有资格参与排名。</p>
@@ -1519,7 +1519,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <li><strong>按频次取前两项。</strong> 候选词从高到低排序，取出 <code>true</code> 和 <code>try</code>。把候选数按 c 估算，排序耗时至多为 O(c log c)。</li>
 </ol>
 <figure id="fig-13-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-7">
-  <img src="/design-notes/cases/ch13/fig-13-7.svg" alt="沿 t、tr 定位，遍历子树后按频次选出前两项" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-7</span> <span class="td-fig-caption">沿 t、tr 定位，遍历子树后按频次选出前两项</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-7.svg" style="aspect-ratio:auto 876 / 601" alt="沿 t、tr 定位，遍历子树后按频次选出前两项" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-7</span> <span class="td-fig-caption">沿 t、tr 定位，遍历子树后按频次选出前两项</span></figcaption>
 </figure><p>该算法的时间复杂度为上述每一步所花费时间的总和：O（p） + O（c） + O（clogc）</p>
 <p>如果只输入一个很常见的字母，下面的子树可能非常大。为了避免每敲一次键都重新遍历和排序，可以分别减少查找前缀和挑选候选词的工作量。</p>
 <h3 id="part-10">如何缩短查找和排名的时间？<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
@@ -1533,7 +1533,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p>这样做需要给每个节点留出额外的存储空间。考虑到自动补全对响应速度非常敏感，用空间换取查询时间是值得的。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-8">图 13-8</a> 显示了更新后的 trie 数据结构。每个节点上存储了前 5 个查询。例如，前缀为“be”的节点存储以下内容：[best： 35， bet： 29， bee： 20， be： 15， beer： 10]。</p>
 <figure id="fig-13-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-8">
-  <img src="/design-notes/cases/ch13/fig-13-8.svg" alt="为每个前缀保存一份候选榜单，读取时不再遍历全部后代" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-8</span> <span class="td-fig-caption">为每个前缀保存一份候选榜单，读取时不再遍历全部后代</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-8.svg" style="aspect-ratio:auto 952 / 562" alt="为每个前缀保存一份候选榜单，读取时不再遍历全部后代" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-8</span> <span class="td-fig-caption">为每个前缀保存一份候选榜单，读取时不再遍历全部后代</span></figcaption>
 </figure><p>再看一次查询的耗时。前缀长度最多取 50，寻找节点时最多走 50 步。找到节点后，只需读出已经缓存好的 5 条建议。<strong>在前缀长度和 k 都有固定上限的条件下</strong>，这两步相对于词库规模都可以看成 O(1)。如果放开这些限制，仍要计入读取前缀和输出结果的时间。</p>
 <h3 id="part-11">怎样在后台收集数据并构建前缀树？<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
 </h3>
@@ -1541,13 +1541,13 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p>更新多快取决于使用场景。Twitter 这类实时应用要尽快反映突发热点，许多谷歌搜索词的热门建议却可能好几天都差不多。不论选择哪种更新频率，构建前缀树的数据通常来自分析服务或日志服务。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-9">图 13-9</a>显示了重新设计的数据收集服务。每个组成部分都会逐一审视。</p>
 <figure id="fig-13-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-9">
-  <img src="/design-notes/cases/ch13/fig-13-9.svg" alt="追加日志经过聚合和异步建树，生成持久快照并加载到缓存" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9</span> <span class="td-fig-caption">追加日志经过聚合和异步建树，生成持久快照并加载到缓存</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-9.svg" style="aspect-ratio:auto 744 / 423" alt="追加日志经过聚合和异步建树，生成持久快照并加载到缓存" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9</span> <span class="td-fig-caption">追加日志经过聚合和异步建树，生成持久快照并加载到缓存</span></figcaption>
 </figure><p><strong>从搜索记录到频次表。</strong> 假设许多人搜索同一个词，原始日志会留下多条记录。聚合后，这个词在一个统计周期内只需要一个计数。</p>
 <figure id="fig-13-9a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-9a">
-  <img src="/design-notes/cases/ch13/fig-13-9a.svg" alt="后台先合并重复搜索，得到每个词在统计周期内的频次。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9a</span> <span class="td-fig-caption">后台先合并重复搜索，得到每个词在统计周期内的频次。</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-9a.svg" style="aspect-ratio:auto 540 / 180" alt="后台先合并重复搜索，得到每个词在统计周期内的频次。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9a</span> <span class="td-fig-caption">后台先合并重复搜索，得到每个词在统计周期内的频次。</span></figcaption>
 </figure><p><strong>从频次表到在线建议。</strong> 后台进程用这些频次算出各前缀的热门词，保存整棵树的快照。查询服务从内存读取，就不用在用户每次按键时重算一遍。</p>
 <figure id="fig-13-9b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-9b">
-  <img src="/design-notes/cases/ch13/fig-13-9b.svg" alt="离线构建新树，在线查询复用已加载的快照。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9b</span> <span class="td-fig-caption">离线构建新树，在线查询复用已加载的快照。</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-9b.svg" style="aspect-ratio:auto 540 / 180" alt="离线构建新树，在线查询复用已加载的快照。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9b</span> <span class="td-fig-caption">离线构建新树，在线查询复用已加载的快照。</span></figcaption>
 </figure><p>分析日志。 它存储关于搜索查询的原始数据。日志仅为追加，不进行索引。表 3 展示了日志文件的一个示例。</p>
 <div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
@@ -1643,13 +1643,13 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p><strong>键值存储</strong>提供了另一种表示方式。把每个前缀当作哈希表的键，把对应节点上的数据当作值，就可以逐条存放前缀树的内容。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-10">图 13-10</a> 显示了 trie 表与哈希表之间的映射。</p>
 <figure id="fig-13-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-10">
-  <img src="/design-notes/cases/ch13/fig-13-10.svg" alt="前缀 b、be、bee 等分别对应自己的键值记录" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-10</span> <span class="td-fig-caption">前缀 b、be、bee 等分别对应自己的键值记录</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-10.svg" style="aspect-ratio:auto 720 / 368" alt="前缀 b、be、bee 等分别对应自己的键值记录" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-10</span> <span class="td-fig-caption">前缀 b、be、bee 等分别对应自己的键值记录</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch13/#fig-13-10">图 13-10</a> 左边每个前缀树节点，都能在右边找到一个对应的键值对。关于键值存储怎样读写数据，可以回顾第 6 章。</p>
 <h2 id="part-12">查询服务<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h2>
 <p>在高层设计中，查询服务直接调用数据库以获取前 5 个结果。<a href="/design-notes/cases/ch13/#fig-13-11">图 13-11</a>显示了改进的设计，因为之前的设计效率低下。</p>
 <figure id="fig-13-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-11">
-  <img src="/design-notes/cases/ch13/fig-13-11.svg" alt="请求经负载均衡器和 API 服务器到达缓存，未命中时回源" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-11</span> <span class="td-fig-caption">请求经负载均衡器和 API 服务器到达缓存，未命中时回源</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-11.svg" style="aspect-ratio:auto 729 / 286" alt="请求经负载均衡器和 API 服务器到达缓存，未命中时回源" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-11</span> <span class="td-fig-caption">请求经负载均衡器和 API 服务器到达缓存，未命中时回源</span></figcaption>
 </figure><p>用户输入前缀后，客户端先把查询发给负载均衡器，由它选出一台 API 服务器。API 服务器从前缀树缓存中读取匹配的数据，生成建议列表并返回给客户端。</p>
 <p>如果缓存节点离线或内存不足，所需数据可能已经不在缓存中。服务器就从持久化存储读取这部分数据并回填缓存。这样，下一个输入相同前缀的人便能直接从缓存得到结果。</p>
 <p>查询服务需要极其快速的速度。我们提出以下优化方案：</p>
@@ -1662,7 +1662,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 </li>
 </ul>
 <figure id="fig-13-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-12">
-  <img src="/design-notes/cases/ch13/fig-13-12.svg" alt="private 限制共享缓存，max\-age 为 3600 秒" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-12</span> <span class="td-fig-caption">private 限制共享缓存，max-age 为 3600 秒</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-12.svg" style="aspect-ratio:auto 618 / 272" alt="private 限制共享缓存，max\-age 为 3600 秒" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-12</span> <span class="td-fig-caption">private 限制共享缓存，max-age 为 3600 秒</span></figcaption>
 </figure><ul>
 <li>数据采样：对于大型系统来说，记录每一个搜索查询都需要大量处理能力和存储空间。数据抽样很重要。例如，系统记录的只有每 N 个请求中只有 1 个。</li>
 </ul>
@@ -1678,12 +1678,12 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p><strong>局部更新。</strong> 树比较小时，也可以直接修改单个节点。但更新一个完整单词的频次后，还要沿路径向上检查每个祖先节点，一直到根，因为这些节点也可能缓存了这个词。</p>
 <p>例如<a href="/design-notes/cases/ch13/#fig-13-13">图 13-13</a> 中，<code>beer</code> 的搜索次数从 10 增加到 30。如果只改最末端的节点，输入 <code>be</code> 的用户看到的排名仍然是旧的。因此，沿途各节点保存的热门列表也要相应调整。这就是局部更新可能很慢的原因。</p>
 <figure id="fig-13-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-13">
-  <img src="/design-notes/cases/ch13/fig-13-13.svg" alt="beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-13</span> <span class="td-fig-caption">beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-13.svg" style="aspect-ratio:auto 834 / 368" alt="beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-13</span> <span class="td-fig-caption">beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化</span></figcaption>
 </figure><h4 id="删除不合适的建议">删除不合适的建议<a class="td-heading-self-link" href="#%e5%88%a0%e9%99%a4%e4%b8%8d%e5%90%88%e9%80%82%e7%9a%84%e5%bb%ba%e8%ae%ae" aria-label="链接到此标题"></a>
 </h4>
 <p>我们必须删除充满仇恨、暴力、性露骨或危险的自动补全建议。我们在 Trie 缓存前添加一层过滤层（见<a href="/design-notes/cases/ch13/#fig-13-14">图 13-14</a>），以过滤不需要的建议。拥有过滤层让我们能够根据不同的过滤规则灵活地去除结果。不需要的建议会以异步方式从数据库中物理移除，以便使用正确的数据集在下一次更新周期中构建 trie。</p>
 <figure id="fig-13-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-14">
-  <img src="/design-notes/cases/ch13/fig-13-14.svg" alt="过滤层在候选送达 API 服务器之前检查内容" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-14</span> <span class="td-fig-caption">过滤层在候选送达 API 服务器之前检查内容</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-14.svg" style="aspect-ratio:auto 648 / 145" alt="过滤层在候选送达 API 服务器之前检查内容" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-14</span> <span class="td-fig-caption">过滤层在候选送达 API 服务器之前检查内容</span></figcaption>
 </figure><h2 id="part-14">扩展存储空间<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h2>
 <p>既然我们已经开发出一套系统，可以向用户提供自动补全查询，那么当 Trie 变得过大无法容纳在一台服务器时，是时候解决可扩展性问题了。</p>
@@ -1700,7 +1700,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p>乍一看，这种做法似乎合理，但你会发现以字母“c”开头的词远多于“x”。这造成了不均匀的分布。</p>
 <p>为缓解数据失衡问题，我们分析了历史数据分布模式，并应用更智能的分片逻辑，如<a href="/design-notes/cases/ch13/#fig-13-15">图 13-15</a> 所示。分片映射管理器维护一个查找数据库，用于识别行应存储的位置。例如，如果对“s”和“u”、“v”、“w”、“x”、“y”和“z”的历史查询数量相近，我们可以维护两个分片：一个用于“s”，一个用于“u”到“z”。</p>
 <figure id="fig-13-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-15">
-  <img src="/design-notes/cases/ch13/fig-13-15.svg" alt="先查分片映射，再到对应数据库获取前缀数据" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-15</span> <span class="td-fig-caption">先查分片映射，再到对应数据库获取前缀数据</span></figcaption>
+  <img src="/design-notes/cases/ch13/fig-13-15.svg" style="aspect-ratio:auto 606 / 300" alt="先查分片映射，再到对应数据库获取前缀数据" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-15</span> <span class="td-fig-caption">先查分片映射，再到对应数据库获取前缀数据</span></figcaption>
 </figure><h2 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
 </h2>
 <p>在你完成深度分析后，面试官可能会问你一些后续问题。</p>

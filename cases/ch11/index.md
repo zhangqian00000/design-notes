@@ -11,7 +11,7 @@
 <p>打开 Facebook 首页时，中间不断更新的那列内容就是动态流（News Feed）。按照 Facebook 帮助页的说明 <a href="/design-notes/cases/ch11/#ref-1">[1]</a>，里面既有状态更新、照片、视频和链接，也有应用活动，以及你关注的人、主页和群组的点赞动态。</p>
 <p>设计动态流是很常见的系统设计面试题。题目可能要求你设计 Facebook 的新闻动态、Instagram 的动态页，或者 Twitter 的时间线。下面先看用户打开首页时究竟想看到什么。</p>
 <figure id="fig-11-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-1">
-  <img src="/design-notes/cases/ch11/fig-11-1.svg" alt="移动端信息流中的文字、图片和视频帖子" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-1</span> <span class="td-fig-caption">移动端信息流中的文字、图片和视频帖子</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-1.svg" style="aspect-ratio:auto 316 / 443" alt="移动端信息流中的文字、图片和视频帖子" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-1</span> <span class="td-fig-caption">移动端信息流中的文字、图片和视频帖子</span></figcaption>
 </figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>“动态流”可能指按时间排列的好友更新，也可能指挑选出来的热门内容。先请面试官描述一次典型的使用过程，弄清用户发什么、读什么，再决定后台要做多少工作。</p>
@@ -76,7 +76,7 @@
 </h3>
 <p><a href="/design-notes/cases/ch11/#fig-11-2">图 11-2</a>展示了发布动态流程的宏观设计。</p>
 <figure id="fig-11-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-2">
-  <img src="/design-notes/cases/ch11/fig-11-2.svg" alt="Web 服务器将发帖请求交给帖子、扇出与通知服务" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-2</span> <span class="td-fig-caption">Web 服务器将发帖请求交给帖子、扇出与通知服务</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-2.svg" style="aspect-ratio:auto 594 / 672" alt="Web 服务器将发帖请求交给帖子、扇出与通知服务" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-2</span> <span class="td-fig-caption">Web 服务器将发帖请求交给帖子、扇出与通知服务</span></figcaption>
 </figure><ul>
 <li>
 <p>用户：用户可以在浏览器或移动应用上查看动态流。用户通过 API 发布了内容为“Hello”的帖子：</p>
@@ -92,7 +92,7 @@
 </h3>
 <p>在本节中，我们将讨论动态流在幕后是如何构建的。<a href="/design-notes/cases/ch11/#fig-11-3">图 11-3</a>展示了高层设计：</p>
 <figure id="fig-11-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-3">
-  <img src="/design-notes/cases/ch11/fig-11-3.svg" alt="获取信息流时，动态服务先读取缓存中的帖子 ID" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-3</span> <span class="td-fig-caption">获取信息流时，动态服务先读取缓存中的帖子 ID</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-3.svg" style="aspect-ratio:auto 456 / 480" alt="获取信息流时，动态服务先读取缓存中的帖子 ID" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-3</span> <span class="td-fig-caption">获取信息流时，动态服务先读取缓存中的帖子 ID</span></figcaption>
 </figure><p>用户打开首页，客户端就会请求 <code>/v1/me/feed</code>。负载均衡器先选一台 Web 服务器，Web 服务器再把请求交给动态流服务。</p>
 <p>动态流服务从缓存里取出这个用户应该看到的帖子 ID。这些 ID 像一份按时间排好的目录，告诉系统接下来要加载哪些内容。至于头像、正文和图片怎样补齐，后面会沿读取路径展开。</p>
 <h2 id="part-7">第三步　深入设计<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
@@ -102,7 +102,7 @@
 </h3>
 <p><a href="/design-notes/cases/ch11/#fig-11-4">图 11-4</a> 展示了发帖时的详细设计。图中许多组件已经介绍过，下面重点看 Web 服务器和扇出服务（Fanout Service）。</p>
 <figure id="fig-11-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-4">
-  <img src="/design-notes/cases/ch11/fig-11-4.svg" alt="在发布入口验证身份、限制频率，再分发给可见的好友" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-4</span> <span class="td-fig-caption">在发布入口验证身份、限制频率，再分发给可见的好友</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-4.svg" style="aspect-ratio:auto 820 / 749" alt="在发布入口验证身份、限制频率，再分发给可见的好友" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-4</span> <span class="td-fig-caption">在发布入口验证身份、限制频率，再分发给可见的好友</span></figcaption>
 </figure><h4 id="为什么要先检查发帖者">为什么要先检查发帖者？<a class="td-heading-self-link" href="#%e4%b8%ba%e4%bb%80%e4%b9%88%e8%a6%81%e5%85%88%e6%a3%80%e6%9f%a5%e5%8f%91%e5%b8%96%e8%80%85" aria-label="链接到此标题"></a>
 </h4>
 <p>除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。</p>
@@ -124,13 +124,13 @@
 </h4>
 <p><a href="/design-notes/cases/ch11/#fig-11-5">图 11-5</a> 展示了推送模型的完整分工。接下来把好友名单和动态流缓存分开看，弄清为什么两者之间要加一条消息队列。</p>
 <figure id="fig-11-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-5">
-  <img src="/design-notes/cases/ch11/fig-11-5.svg" alt="从图数据库获取好友，再通过队列异步更新动态缓存" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-5</span> <span class="td-fig-caption">从图数据库获取好友，再通过队列异步更新动态缓存</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-5.svg" style="aspect-ratio:auto 696 / 544" alt="从图数据库获取好友，再通过队列异步更新动态缓存" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-5</span> <span class="td-fig-caption">从图数据库获取好友，再通过队列异步更新动态缓存</span></figcaption>
 </figure><p><strong>第一段，选人。</strong> 小林发帖后，好友关系决定初始名单，屏蔽和可见范围决定最后谁能收到。</p>
 <figure id="fig-11-5a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-5a">
-  <img src="/design-notes/cases/ch11/fig-11-5a.svg" alt="扇出服务先确定可见范围，再生成分发任务。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-5a</span> <span class="td-fig-caption">扇出服务先确定可见范围，再生成分发任务。</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-5a.svg" style="aspect-ratio:auto 540 / 232" alt="扇出服务先确定可见范围，再生成分发任务。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-5a</span> <span class="td-fig-caption">扇出服务先确定可见范围，再生成分发任务。</span></figcaption>
 </figure><p><strong>第二段，分发。</strong> 例如小周和小陈都能看到小林的照片。工作进程会更新两份首页列表，但不必给每个人再存一次照片。</p>
 <figure id="fig-11-5b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-5b">
-  <img src="/design-notes/cases/ch11/fig-11-5b.svg" alt="分发任务由后台执行，给每位接收者更新一份帖子索引。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-5b</span> <span class="td-fig-caption">分发任务由后台执行，给每位接收者更新一份帖子索引。</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-5b.svg" style="aspect-ratio:auto 540 / 180" alt="分发任务由后台执行，给每位接收者更新一份帖子索引。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-5b</span> <span class="td-fig-caption">分发任务由后台执行，给每位接收者更新一份帖子索引。</span></figcaption>
 </figure><p><strong>先找出哪些好友可以看。</strong> 扇出服务从图数据库取出好友 ID。图数据库擅长表示好友关系，也适合做好友推荐，详见参考资料 <a href="/design-notes/cases/ch11/#ref-2">[2]</a>。再从用户缓存取出资料和设置，筛掉不该收到帖子的人。比如，小周把小林设为静音，或小林只向指定好友分享、对部分人隐藏了这条动态，都会影响最终名单。</p>
 <p><strong>再把分发任务交给后台。</strong> 服务把筛选后的好友列表和新帖子的 ID 一同放入消息队列。工作进程取走任务，为每位接收者把新记录追加到动态流缓存。<a href="/design-notes/cases/ch11/#fig-11-6">图 11-6</a> 用 <code>post_id</code> 和 <code>user_id</code> 展示了这些对应关系。</p>
 <p><strong>为什么表里只有 ID？</strong> 如果每个好友的缓存都复制一份完整的作者资料和帖子正文，内存很快就会用完。这里只保留标识符，还可以配置每个用户最多保留多少条。多数人只看最近的更新，很少向下翻几千条，所以即使设了上限，缓存未命中的情况也相对少。</p>
@@ -184,7 +184,7 @@
 </h3>
 <p><a href="/design-notes/cases/ch11/#fig-11-7">图 11-7</a> 展示了动态流检索的详细设计。</p>
 <figure id="fig-11-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-7">
-  <img src="/design-notes/cases/ch11/fig-11-7.svg?v=e35ff0df77" alt="读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-7</span> <span class="td-fig-caption">读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-7.svg?v=e35ff0df77" style="aspect-ratio:auto 804 / 595" alt="读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-7</span> <span class="td-fig-caption">读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供</span></figcaption>
 </figure><p>如<a href="/design-notes/cases/ch11/#fig-11-7">图 11-7</a> 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取动态流。</p>
 <p><strong>第 1–3 步，把请求送到动态流服务。</strong> 小周刷新首页，客户端请求 <code>/v1/me/feed</code>。负载均衡器选出一台 Web 服务器，再由它调用动态流服务。</p>
 <p><strong>第 4–5 步，让每条记录都有可显示的内容。</strong> 服务先从小周的动态流缓存中取出按顺序排列的帖子 ID，再去用户缓存和帖子缓存找用户名、头像、正文和配图等信息。把只有 ID 的记录补成完整对象，这个过程也叫数据填充（hydration）。</p>
@@ -193,7 +193,7 @@
 </h3>
 <p>缓存对动态流系统来说极其重要。我们将缓存层分为5个图层，如<a href="/design-notes/cases/ch11/#fig-11-8">图 11-8</a>所示。</p>
 <figure id="fig-11-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-8">
-  <img src="/design-notes/cases/ch11/fig-11-8.svg" alt="信息流、内容、社交图谱、行为和计数分别缓存" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-8</span> <span class="td-fig-caption">信息流、内容、社交图谱、行为和计数分别缓存</span></figcaption>
+  <img src="/design-notes/cases/ch11/fig-11-8.svg" style="aspect-ratio:auto 740 / 422" alt="信息流、内容、社交图谱、行为和计数分别缓存" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-8</span> <span class="td-fig-caption">信息流、内容、社交图谱、行为和计数分别缓存</span></figcaption>
 </figure><div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>

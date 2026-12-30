@@ -533,7 +533,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
-<link rel="stylesheet" href="/design-notes/case-reader.css">
+<link rel="stylesheet" href="/design-notes/case-reader.css?v=ac9f9b8824">
 <script defer src="/design-notes/case-reader.js"></script>
 
 
@@ -1401,7 +1401,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 </h3>
 <p>在本章中，你被要求设计 YouTube。这个问题的答案也可以应用到其他面试问题上，比如设计像 Netflix 和 Hulu 这样的视频分享平台。<a href="/design-notes/cases/ch14/#fig-14-1">图 14-1</a> 显示了 YouTube 主页。</p>
 <figure id="fig-14-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-1">
-  <img src="/design-notes/cases/ch14/fig-14-1.svg" alt="视频首页中的搜索、推荐和播放入口示意" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-1</span> <span class="td-fig-caption">视频首页中的搜索、推荐和播放入口示意</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-1.svg" style="aspect-ratio:auto 860 / 402" alt="视频首页中的搜索、推荐和播放入口示意" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-1</span> <span class="td-fig-caption">视频首页中的搜索、推荐和播放入口示意</span></figcaption>
 </figure><p>YouTube 看起来很简单：内容创作者上传视频，观众点击播放。真的有那么简单吗？其实没有。在这种简单之下，隐藏着许多复杂的技术。让我们来看看 2020 年 YouTube 的一些令人印象深刻的统计数据、人口统计和趣闻 <a href="/design-notes/cases/ch14/#ref-1">[1]</a> <a href="/design-notes/cases/ch14/#ref-2">[2]</a>。</p>
 <p>从用户和创作者的规模来看，YouTube 当时有 <strong>20 亿月活跃用户</strong>和 <strong>5,000 万名创作者</strong>，每天的视频观看量达到 <strong>50 亿次</strong>。在美国，73% 的成年人使用 YouTube。平台还提供 80 种语言版本。</p>
 <p>再看流量和收入。YouTube 占当时全球移动互联网流量的 37%。仅 2019 年全年，广告收入就达到 151 亿美元，比 2018 年增长 36%。</p>
@@ -1451,7 +1451,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 <p>一天播放约 2,500 万次，传输量约 750 万 GB。只计算播放流量，费用就达到 <strong>500 万 × 5 × 0.3 GB × 0.02 美元/GB = 150,000 美元/天</strong>。这里用的是例题的价格假设，实际账单还取决于地区和用量。</p>
 <p>从粗略的成本估算来看，我们知道从 CDN 提供视频费用很高。尽管云服务提供商愿意大幅降低大客户的 CDN 成本，但成本仍然相当可观。我们将深入探讨降低加元成本的方法。</p>
 <figure id="fig-14-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-2">
-  <img src="/design-notes/cases/ch14/fig-14-2.svg" alt="原文中的 CloudFront 月流量分档，每格为当时的美元每 GB 价格" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-2</span> <span class="td-fig-caption">原文中的 CloudFront 月流量分档，每格为当时的美元每 GB 价格</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-2.svg" style="aspect-ratio:auto 990 / 456" alt="原文中的 CloudFront 月流量分档，每格为当时的美元每 GB 价格" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-2</span> <span class="td-fig-caption">原文中的 CloudFront 月流量分档，每格为当时的美元每 GB 价格</span></figcaption>
 </figure><h2 id="part-4">第二步　提出总体设计并达成共识<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
 </h2>
 <p>正如之前所讨论的，面试官建议利用现有的云服务，而不是从零开始构建一切。CDN 和 blob 存储是我们将利用的云服务。有些读者可能会问，为什么不自己动手建造一切呢？原因如下：</p>
@@ -1465,14 +1465,14 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 </ul>
 <p>在高层面上，系统由三个组成部分组成（见<a href="/design-notes/cases/ch14/#fig-14-3">图 14-3</a>）。</p>
 <figure id="fig-14-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-3">
-  <img src="/design-notes/cases/ch14/fig-14-3.svg" alt="客户端向 CDN 请求视频，其他业务请求交给 API 层" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-3</span> <span class="td-fig-caption">客户端向 CDN 请求视频，其他业务请求交给 API 层</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-3.svg" style="aspect-ratio:auto 696 / 282" alt="客户端向 CDN 请求视频，其他业务请求交给 API 层" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-3</span> <span class="td-fig-caption">客户端向 CDN 请求视频，其他业务请求交给 API 层</span></figcaption>
 </figure><p>用户可以从电脑、手机或智能电视打开 YouTube。浏览推荐、注册账号、申请上传地址，以及更新数据库和缓存里的视频资料，这些请求都由 API 服务器处理。等到用户按下播放键，大量的视频数据则从 CDN 直接流向设备。</p>
 <p>结合前面确定的需求，我们依次看两条流程。先跟着创作者上传一段视频，看看系统怎样把它处理成可播放的版本。然后换到观众一侧，看看视频怎样通过网络连续播放。</p>
 <h3 id="part-5">视频上传流程<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
 </h3>
 <p><a href="/design-notes/cases/ch14/#fig-14-4">图 14-4</a> 展示了视频上传的高级设计。</p>
 <figure id="fig-14-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-4">
-  <img src="/design-notes/cases/ch14/fig-14-4.svg" alt="原片、转码产物与元数据分别存储，通过完成事件联系起来" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-4</span> <span class="td-fig-caption">原片、转码产物与元数据分别存储，通过完成事件联系起来</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-4.svg" style="aspect-ratio:auto 804 / 556" alt="原片、转码产物与元数据分别存储，通过完成事件联系起来" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-4</span> <span class="td-fig-caption">原片、转码产物与元数据分别存储，通过完成事件联系起来</span></figcaption>
 </figure><p>它由以下组成部分组成：</p>
 <ul>
 <li>
@@ -1513,13 +1513,13 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 <h3 id="part-6">路径 A　视频文件怎样变成可播放的内容？<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
 <figure id="fig-14-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-5">
-  <img src="/design-notes/cases/ch14/fig-14-5.svg" alt="转码结束后，一路分发文件，另一路处理完成事件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-5</span> <span class="td-fig-caption">转码结束后，一路分发文件，另一路处理完成事件</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-5.svg" style="aspect-ratio:auto 804 / 556" alt="转码结束后，一路分发文件，另一路处理完成事件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-5</span> <span class="td-fig-caption">转码结束后，一路分发文件，另一路处理完成事件</span></figcaption>
 </figure><p><strong>跟着视频文件看。</strong> 从转码服务器出来的是多个画质版本。观众切换清晰度时，实际取回的是相应版本的视频片段。</p>
 <figure id="fig-14-5a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-5a">
-  <img src="/design-notes/cases/ch14/fig-14-5a.svg" alt="文件路径，转码结果通过存储和 CDN 到达播放设备。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-5a</span> <span class="td-fig-caption">文件路径，转码结果通过存储和 CDN 到达播放设备。</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-5a.svg" style="aspect-ratio:auto 540 / 180" alt="文件路径，转码结果通过存储和 CDN 到达播放设备。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-5a</span> <span class="td-fig-caption">文件路径，转码结果通过存储和 CDN 到达播放设备。</span></figcaption>
 </figure><p><strong>跟着完成事件看。</strong> 事件只需要告诉后台哪项转码已经结束。工作进程据此更新播放状态，这条路径不需要再次搬运大文件。</p>
 <figure id="fig-14-5b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-5b">
-  <img src="/design-notes/cases/ch14/fig-14-5b.svg" alt="完成事件路径，工作进程将可播放状态同步到数据库和缓存。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-5b</span> <span class="td-fig-caption">完成事件路径，工作进程将可播放状态同步到数据库和缓存。</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-5b.svg" style="aspect-ratio:auto 540 / 180" alt="完成事件路径，工作进程将可播放状态同步到数据库和缓存。" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-5b</span> <span class="td-fig-caption">完成事件路径，工作进程将可播放状态同步到数据库和缓存。</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch14/#fig-14-5">图 14-5</a> 的起点是原始存储。视频上传到这里以后，转码服务器取回原文件，开始生成适配不同设备的版本。转码完成时，流程分成两条可以并行推进的分支。</p>
 <p><strong>一条分支搬运视频。</strong> 转码后的文件先进入专门的存储，再分发到 CDN。观众点击播放时，设备就可以从离自己较近的节点读取视频。</p>
 <p><strong>另一条分支更新状态。</strong> 转码服务把完成事件放进完成队列。完成处理程序由一组工作进程组成，它们不断从队列领取事件，把最新状态写入元数据库并同步更新缓存。</p>
@@ -1528,7 +1528,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 </h3>
 <p>在文件上传到原始存储时，客户端并行发送请求以更新视频元数据，如<a href="/design-notes/cases/ch14/#fig-14-6">图 14-6</a> 所示。请求包含视频元数据，包括文件名、大小、格式等。API 服务器会更新元数据缓存和数据库。</p>
 <figure id="fig-14-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-6">
-  <img src="/design-notes/cases/ch14/fig-14-6.svg" alt="用户提交元数据，API 层更新缓存和数据库" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-6</span> <span class="td-fig-caption">用户提交元数据，API 层更新缓存和数据库</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-6.svg" style="aspect-ratio:auto 672 / 228" alt="用户提交元数据，API 层更新缓存和数据库" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-6</span> <span class="td-fig-caption">用户提交元数据，API 层更新缓存和数据库</span></figcaption>
 </figure><h3 id="part-8">视频流式播放<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
 </h3>
 <p>每当你在 YouTube 上观看视频时，它通常会立即开始流媒体播放，你不必等到整个视频下载完毕。下载意味着整个视频被复制到你的设备，而流媒体则意味着你的设备持续接收来自远程源视频的视频流。当你观看流媒体视频时，客户端会一次加载少量数据，这样你可以立即且持续地观看视频。</p>
@@ -1541,7 +1541,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 <p>你不需要完全理解甚至记住那些流式协议名称，因为它们是低层次细节，需要特定的领域知识。这里重要的是要明白，不同的流媒体协议支持不同的视频编码和播放播放器。当我们设计视频流媒体服务时，必须选择合适的流媒体协议来支持我们的使用场景。想了解更多关于流式协议的信息，这里有一篇非常优秀的文章<a href="/design-notes/cases/ch14/#ref-7">[7]</a>。</p>
 <p>视频直接从 CDN 进行流媒体传输。离你最近的边缘服务器将传输视频。因此，延迟非常低。<a href="/design-notes/cases/ch14/#fig-14-7">图 14-7</a> 展示了视频流媒体的高水平设计。</p>
 <figure id="fig-14-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-7">
-  <img src="/design-notes/cases/ch14/fig-14-7.svg" alt="手机、电脑或电视向附近的 CDN 节点请求媒体流" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-7</span> <span class="td-fig-caption">手机、电脑或电视向附近的 CDN 节点请求媒体流</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-7.svg" style="aspect-ratio:auto 488 / 316" alt="手机、电脑或电视向附近的 CDN 节点请求媒体流" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-7</span> <span class="td-fig-caption">手机、电脑或电视向附近的 CDN 节点请求媒体流</span></figcaption>
 </figure><h2 id="part-9">第三步　深入设计<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
 </h2>
 <p>在高层设计中，整个系统被分为两部分：视频上传流程和视频流流程。在本节中，我们将通过重要优化对这两种流程进行优化，并介绍错误处理机制。</p>
@@ -1577,7 +1577,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 <p>转码视频计算量高且耗时。此外，不同的内容创作者可能有不同的视频处理需求。例如，有些内容创作者要求在视频顶部加水印，有些则自行提供缩略图，有些上传高清视频，而另一些则不要求。</p>
 <p>为了支持不同的视频处理流水线并保持高度并行性，重要的是增加一定程度的抽象，并让客户端程序员自行定义要执行哪些任务。例如，Facebook 的流媒体视频引擎采用了有向无环图（DAG）编程模型，该模型将任务分阶段定义，以便它们可以顺序或并行执行 <a href="/design-notes/cases/ch14/#ref-8">[8]</a>。在我们的设计中，我们采用类似的 DAG 模型以实现灵活性和并行性。<a href="/design-notes/cases/ch14/#fig-14-8">图 14-8</a> 表示用于视频转码的 DAG。</p>
 <figure id="fig-14-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-8">
-  <img src="/design-notes/cases/ch14/fig-14-8.svg" alt="将原片拆为视频、音频与元数据，处理后再合成" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-8</span> <span class="td-fig-caption">将原片拆为视频、音频与元数据，处理后再合成</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-8.svg" style="aspect-ratio:auto 856 / 678" alt="将原片拆为视频、音频与元数据，处理后再合成" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-8</span> <span class="td-fig-caption">将原片拆为视频、音频与元数据，处理后再合成</span></figcaption>
 </figure><p>在<a href="/design-notes/cases/ch14/#fig-14-8">图 14-8</a> 中，原始视频被分为视频、音频和元数据。以下是一些可以应用于视频文件的任务：</p>
 <ul>
 <li>
@@ -1594,38 +1594,38 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 </li>
 </ul>
 <figure id="fig-14-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-9">
-  <img src="/design-notes/cases/ch14/fig-14-9.svg" alt="同一原片可生成从 360p 到 4K 的多个输出版本" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-9</span> <span class="td-fig-caption">同一原片可生成从 360p 到 4K 的多个输出版本</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-9.svg" style="aspect-ratio:auto 636 / 475" alt="同一原片可生成从 360p 到 4K 的多个输出版本" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-9</span> <span class="td-fig-caption">同一原片可生成从 360p 到 4K 的多个输出版本</span></figcaption>
 </figure><h3 id="part-12">视频转码架构<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h3>
 <p>利用云服务的拟议视频转码架构如<a href="/design-notes/cases/ch14/#fig-14-10">图 14-10</a> 所示。</p>
 <figure id="fig-14-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-10">
-  <img src="/design-notes/cases/ch14/fig-14-10.svg" alt="云端转码流程中的六个主要组件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-10</span> <span class="td-fig-caption">云端转码流程中的六个主要组件</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-10.svg" style="aspect-ratio:auto 925 / 258" alt="云端转码流程中的六个主要组件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-10</span> <span class="td-fig-caption">云端转码流程中的六个主要组件</span></figcaption>
 </figure><p>该架构包含六个主要组件：预处理器、DAG 调度器、资源管理器、工作进程、临时存储以及作为输出的编码视频。让我们仔细看看每个组成部分。</p>
 <h3 id="part-13">预处理器<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
 </h3>
 <figure id="fig-14-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-11">
-  <img src="/design-notes/cases/ch14/fig-14-11.svg" alt="预处理器位于整个转码流程的起点" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-11</span> <span class="td-fig-caption">预处理器位于整个转码流程的起点</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-11.svg" style="aspect-ratio:auto 925 / 258" alt="预处理器位于整个转码流程的起点" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-11</span> <span class="td-fig-caption">预处理器位于整个转码流程的起点</span></figcaption>
 </figure><p>预处理器先处理视频分段，再根据配置生成任务依赖图，同时还要缓存分段并保存可供重试的数据。</p>
 <p><strong>按画面组分段。</strong> 一组按特定顺序排列的视频帧称为画面组（GOP）。切分时要让片段边界与 GOP 对齐，这样，通常只有几秒钟的片段就能作为独立单元处理。部分旧版移动设备或浏览器无法自行分段，预处理器就要在服务端替它们完成这一步。</p>
 <p><strong>生成任务依赖图。</strong> 预处理器读取客户端开发者编写的配置文件，生成 DAG。<a href="/design-notes/cases/ch14/#fig-14-12">图 14-12</a> 把它简化成两个节点和一条边，用来说明一项任务怎样依赖另一项任务。</p>
 <figure id="fig-14-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-12">
-  <img src="/design-notes/cases/ch14/fig-14-12.svg" alt="下载任务完成后，转码任务才能取得输入" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-12</span> <span class="td-fig-caption">下载任务完成后，转码任务才能取得输入</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-12.svg" style="aspect-ratio:auto 492 / 124" alt="下载任务完成后，转码任务才能取得输入" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-12</span> <span class="td-fig-caption">下载任务完成后，转码任务才能取得输入</span></figcaption>
 </figure><p>此 DAG 表示由以下两个配置文件生成（见<a href="/design-notes/cases/ch14/#fig-14-13">图 14-13</a>）：</p>
 <figure id="fig-14-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-13">
-  <img src="/design-notes/cases/ch14/fig-14-13.svg" alt="两个任务的配置及输入输出关系，依据文献 \[9\] 重绘" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-13</span> <span class="td-fig-caption">两个任务的配置及输入输出关系，依据文献 <a href="#ref-9">[9]</a> 重绘</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-13.svg" style="aspect-ratio:auto 860 / 354" alt="两个任务的配置及输入输出关系，依据文献 \[9\] 重绘" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-13</span> <span class="td-fig-caption">两个任务的配置及输入输出关系，依据文献 <a href="#ref-9">[9]</a> 重绘</span></figcaption>
 </figure><p><strong>缓存分段并保留重试数据。</strong> 预处理器缓存分段后的视频，同时把 GOP 和元数据写入临时存储。这样，即使一次编码失败，系统也能利用已保存的输入重新执行，无须从头上传整段视频。</p>
 <h3 id="part-14">调度器<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h3>
 <figure id="fig-14-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-14">
-  <img src="/design-notes/cases/ch14/fig-14-14.svg" alt="DAG 调度器读取任务依赖，准备可执行阶段" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-14</span> <span class="td-fig-caption">DAG 调度器读取任务依赖，准备可执行阶段</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-14.svg" style="aspect-ratio:auto 925 / 258" alt="DAG 调度器读取任务依赖，准备可执行阶段" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-14</span> <span class="td-fig-caption">DAG 调度器读取任务依赖，准备可执行阶段</span></figcaption>
 </figure><p>DAG 调度器将 DAG 图拆分为任务阶段，并将其放入资源管理器中的任务队列中。<a href="/design-notes/cases/ch14/#fig-14-15">图 14-15</a> 展示了 DAG 调度器工作原理的示例。</p>
 <figure id="fig-14-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-15">
-  <img src="/design-notes/cases/ch14/fig-14-15.svg" alt="视频和音频分支各自展开，视频编码与缩略图可以并行" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-15</span> <span class="td-fig-caption">视频和音频分支各自展开，视频编码与缩略图可以并行</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-15.svg" style="aspect-ratio:auto 684 / 468" alt="视频和音频分支各自展开，视频编码与缩略图可以并行" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-15</span> <span class="td-fig-caption">视频和音频分支各自展开，视频编码与缩略图可以并行</span></figcaption>
 </figure><p>沿<a href="/design-notes/cases/ch14/#fig-14-15">图 14-15</a> 从左向右看，第一阶段先分离出视频、音频和元数据三路内容。到了第二阶段，视频分支又拆成视频编码和生成缩略图两项任务，音频分支则可以同时进行音频编码。只要各自依赖的输入已经准备好，这些任务就能并行执行。</p>
 <h3 id="part-15">资源管理器<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
 </h3>
 <figure id="fig-14-16" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-16">
-  <img src="/design-notes/cases/ch14/fig-14-16.svg" alt="资源管理器为就绪任务匹配合适的工作进程" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-16</span> <span class="td-fig-caption">资源管理器为就绪任务匹配合适的工作进程</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-16.svg" style="aspect-ratio:auto 925 / 258" alt="资源管理器为就绪任务匹配合适的工作进程" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-16</span> <span class="td-fig-caption">资源管理器为就绪任务匹配合适的工作进程</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch14/#fig-14-17">图 14-17</a> 里的资源管理器要同时回答三个问题。还有什么工作没做？谁有能力接手？哪些任务正在运行？为此，它维护三个队列和一个任务调度器。</p>
 <ul>
 <li><strong>任务队列</strong>按优先级保存待执行的任务。</li>
@@ -1634,25 +1634,25 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 </ul>
 <p>任务调度器根据前两个队列选出合适的任务和进程，安排执行后，再用第三个队列跟踪进展。</p>
 <figure id="fig-14-17" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-17">
-  <img src="/design-notes/cases/ch14/fig-14-17.svg" alt="调度器从两个优先队列选取任务与执行者，并维护运行记录" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-17</span> <span class="td-fig-caption">调度器从两个优先队列选取任务与执行者，并维护运行记录</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-17.svg" style="aspect-ratio:auto 738 / 330" alt="调度器从两个优先队列选取任务与执行者，并维护运行记录" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-17</span> <span class="td-fig-caption">调度器从两个优先队列选取任务与执行者，并维护运行记录</span></figcaption>
 </figure><p>调度器先从任务队列挑出优先级最高的任务，再到工作进程队列中寻找最适合执行它的空闲进程。选定之后，调度器通知这个进程开始工作。</p>
 <p>任务一旦启动，调度器就把任务与执行它的进程配成一对，记录在运行队列里。这样，资源管理器随时能查到“哪台机器正在处理哪一段视频”。等任务完成，再把这条运行记录移除。</p>
 <h3 id="part-16">谁来执行具体的处理任务？<a class="td-heading-self-link" href="#part-16" aria-label="链接到此标题"></a>
 </h3>
 <figure id="fig-14-18" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-18">
-  <img src="/design-notes/cases/ch14/fig-14-18.svg" alt="工作进程实际执行 DAG 定义的任务" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-18</span> <span class="td-fig-caption">工作进程实际执行 DAG 定义的任务</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-18.svg" style="aspect-ratio:auto 925 / 258" alt="工作进程实际执行 DAG 定义的任务" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-18</span> <span class="td-fig-caption">工作进程实际执行 DAG 定义的任务</span></figcaption>
 </figure><p>工作进程运行 DAG 中定义的任务。不同的工作进程可能执行不同的任务，如<a href="/design-notes/cases/ch14/#fig-14-19">图 14-19</a> 所示。</p>
 <figure id="fig-14-19" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-19">
-  <img src="/design-notes/cases/ch14/fig-14-19.svg" alt="水印、编码、缩略图和合成各有专门的处理进程" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-19</span> <span class="td-fig-caption">水印、编码、缩略图和合成各有专门的处理进程</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-19.svg" style="aspect-ratio:auto 522 / 198" alt="水印、编码、缩略图和合成各有专门的处理进程" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-19</span> <span class="td-fig-caption">水印、编码、缩略图和合成各有专门的处理进程</span></figcaption>
 </figure><h3 id="part-17">中间结果和最终视频放在哪里？<a class="td-heading-self-link" href="#part-17" aria-label="链接到此标题"></a>
 </h3>
 <figure id="fig-14-20" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-20">
-  <img src="/design-notes/cases/ch14/fig-14-20.svg" alt="预处理器和工作进程共享中间结果" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-20</span> <span class="td-fig-caption">预处理器和工作进程共享中间结果</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-20.svg" style="aspect-ratio:auto 925 / 258" alt="预处理器和工作进程共享中间结果" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-20</span> <span class="td-fig-caption">预处理器和工作进程共享中间结果</span></figcaption>
 </figure><p>这里使用多个存储系统。存储系统的选择取决于数据类型、数据大小、访问频率、数据寿命等因素。例如，元数据经常被工作进程访问，且数据大小通常较小。因此，将元数据缓存在内存中是个好主意。对于视频或音频数据，我们会将它们存放在 blob 存储中。在相应的视频处理完成后，临时存储中的数据会被释放出来。</p>
 <h4 id="输出编码后的视频">输出编码后的视频<a class="td-heading-self-link" href="#%e8%be%93%e5%87%ba%e7%bc%96%e7%a0%81%e5%90%8e%e7%9a%84%e8%a7%86%e9%a2%91" aria-label="链接到此标题"></a>
 </h4>
 <figure id="fig-14-21" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-21">
-  <img src="/design-notes/cases/ch14/fig-14-21.svg" alt="编码完成后生成可供分发的视频文件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-21</span> <span class="td-fig-caption">编码完成后生成可供分发的视频文件</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-21.svg" style="aspect-ratio:auto 925 / 258" alt="编码完成后生成可供分发的视频文件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-21</span> <span class="td-fig-caption">编码完成后生成可供分发的视频文件</span></figcaption>
 </figure><p>编码视频是编码流程的最终输出。这里有一个输出示例：funny_720p.mp4。</p>
 <h2 id="part-18">系统优化<a class="td-heading-self-link" href="#part-18" aria-label="链接到此标题"></a>
 </h2>
@@ -1661,30 +1661,30 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 </h3>
 <p>把整个视频作为一个整体上传效率很低。我们可以按共和党阵营将视频拆分成更小的部分，如<a href="/design-notes/cases/ch14/#fig-14-22">图 14-22</a> 所示。</p>
 <figure id="fig-14-22" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-22">
-  <img src="/design-notes/cases/ch14/fig-14-22.svg" alt="沿 GOP 边界将原片拆成多个片段" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-22</span> <span class="td-fig-caption">沿 GOP 边界将原片拆成多个片段</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-22.svg" style="aspect-ratio:auto 699 / 112" alt="沿 GOP 边界将原片拆成多个片段" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-22</span> <span class="td-fig-caption">沿 GOP 边界将原片拆成多个片段</span></figcaption>
 </figure><p>这使得上一次上传失败时可以快速恢复上传。客户端可以实现由 GOP 分割视频文件的工作，以提升上传速度，如<a href="/design-notes/cases/ch14/#fig-14-23">图 14-23</a> 所示。</p>
 <figure id="fig-14-23" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-23">
-  <img src="/design-notes/cases/ch14/fig-14-23.svg" alt="客户端同时把多个图像组传给原始存储" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-23</span> <span class="td-fig-caption">客户端同时把多个图像组传给原始存储</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-23.svg" style="aspect-ratio:auto 720 / 330" alt="客户端同时把多个图像组传给原始存储" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-23</span> <span class="td-fig-caption">客户端同时把多个图像组传给原始存储</span></figcaption>
 </figure><h3 id="part-20">让上传中心靠近用户<a class="td-heading-self-link" href="#part-20" aria-label="链接到此标题"></a>
 </h3>
 <p>提升上传速度的另一种方法是在全球各地设立多个上传中心（见<a href="/design-notes/cases/ch14/#fig-14-24">图 14-24</a>）。美国用户可以向北美上传中心上传视频，中国用户则可以向亚洲上传中心上传视频。为此，我们使用 CDN 作为上传中心。</p>
 <figure id="fig-14-24" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-24">
-  <img src="/design-notes/cases/ch14/fig-14-24.svg" alt="北美、南美、欧洲和亚洲各自提供就近上传入口" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-24</span> <span class="td-fig-caption">北美、南美、欧洲和亚洲各自提供就近上传入口</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-24.svg" style="aspect-ratio:auto 828 / 226" alt="北美、南美、欧洲和亚洲各自提供就近上传入口" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-24</span> <span class="td-fig-caption">北美、南美、欧洲和亚洲各自提供就近上传入口</span></figcaption>
 </figure><h3 id="part-21">让不同处理阶段同时工作<a class="td-heading-self-link" href="#part-21" aria-label="链接到此标题"></a>
 </h3>
 <p>实现低延迟需要大量努力。另一种优化是构建松耦合系统并实现高并行性。</p>
 <p>我们的设计需要一些修改以实现高并行度。让我们聚焦一下视频从原始存储传输到 CDN 的流程。流量如<a href="/design-notes/cases/ch14/#fig-14-25">图 14-25</a> 所示，显示输出依赖于前一步的输入。这种依赖使得并行处理变得困难。</p>
 <figure id="fig-14-25" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-25">
-  <img src="/design-notes/cases/ch14/fig-14-25.svg" alt="下载、编码、上传三个模块直接相连" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-25</span> <span class="td-fig-caption">下载、编码、上传三个模块直接相连</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-25.svg" style="aspect-ratio:auto 594 / 224" alt="下载、编码、上传三个模块直接相连" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-25</span> <span class="td-fig-caption">下载、编码、上传三个模块直接相连</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch14/#fig-14-26">图 14-26</a> 在处理阶段之间加入了消息队列。以前，编码模块要同步等待下载模块交出结果。现在，每下载好一个片段，下载模块就可以把就绪事件放入队列，编码进程则从中领取已经准备好的任务。</p>
 <p>同一个片段仍然要先下载才能编码。并行发生在不同片段之间，例如第二段还在下载时，第一段已经可以开始编码。只要队列里有足够多的就绪任务，多个编码进程也能同时工作。</p>
 <figure id="fig-14-26" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-26">
-  <img src="/design-notes/cases/ch14/fig-14-26.svg" alt="队列连接各处理模块，让不同片段在不同阶段同时推进" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-26</span> <span class="td-fig-caption">队列连接各处理模块，让不同片段在不同阶段同时推进</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-26.svg" style="aspect-ratio:auto 885 / 234" alt="队列连接各处理模块，让不同片段在不同阶段同时推进" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-26</span> <span class="td-fig-caption">队列连接各处理模块，让不同片段在不同阶段同时推进</span></figcaption>
 </figure><h3 id="part-22">用预签名 URL 控制上传权限<a class="td-heading-self-link" href="#part-22" aria-label="链接到此标题"></a>
 </h3>
 <p>安全性是任何产品最重要的方面之一。为确保只有授权用户将视频上传到正确的位置，我们引入了预签名的 URL，如<a href="/design-notes/cases/ch14/#fig-14-27">图 14-27</a> 所示。</p>
 <figure id="fig-14-27" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-27">
-  <img src="/design-notes/cases/ch14/fig-14-27.svg" alt="先向 API 申请指定位置的上传地址，再向对象存储发送文件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-27</span> <span class="td-fig-caption">先向 API 申请指定位置的上传地址，再向对象存储发送文件</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-27.svg" style="aspect-ratio:auto 732 / 316" alt="先向 API 申请指定位置的上传地址，再向对象存储发送文件" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-27</span> <span class="td-fig-caption">先向 API 申请指定位置的上传地址，再向对象存储发送文件</span></figcaption>
 </figure><p>客户端先向 API 服务器发送 HTTP 请求，申请上传指定对象的权限。服务器把授权写进一个有时效的地址，作为响应返回给客户端。客户端拿到地址以后，就可以直接把视频上传到指定的存储位置。</p>
 <p>Amazon S3 把这样的地址叫作<strong>预签名 URL</strong>。其他云厂商也提供类似能力，例如 Microsoft Azure Blob 存储使用的名称是共享访问签名 <a href="/design-notes/cases/ch14/#ref-10">[10]</a>。</p>
 <h3 id="part-23">如何保护创作者的视频内容？<a class="td-heading-self-link" href="#part-23" aria-label="链接到此标题"></a>
@@ -1707,7 +1707,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 <p>以往研究表明，YouTube 视频流遵循长尾分布<a href="/design-notes/cases/ch14/#ref-11">[11]</a><a href="/design-notes/cases/ch14/#ref-12">[12]</a>。这意味着少数热门视频被频繁访问，但许多视频几乎没有观众。基于这一观察，我们实施了一些优化：</p>
 <p><a href="/design-notes/cases/ch14/#fig-14-28">图 14-28</a> 给出了一种按热度分配存储和流量的办法。最热门的视频由 CDN 就近分发，其他访问量较小的视频则直接从大容量视频存储服务器提供。</p>
 <figure id="fig-14-28" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="14-28">
-  <img src="/design-notes/cases/ch14/fig-14-28.svg" alt="热门视频从 CDN 分发，长尾内容从视频服务器读取" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-28</span> <span class="td-fig-caption">热门视频从 CDN 分发，长尾内容从视频服务器读取</span></figcaption>
+  <img src="/design-notes/cases/ch14/fig-14-28.svg" style="aspect-ratio:auto 598 / 300" alt="热门视频从 CDN 分发，长尾内容从视频服务器读取" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 14-28</span> <span class="td-fig-caption">热门视频从 CDN 分发，长尾内容从视频服务器读取</span></figcaption>
 </figure><p>对于较不热门的内容，我们可能不需要存储许多编码版本的视频。短视频可以按需编码。</p>
 <p>有些视频仅在某些地区受欢迎。无需将这些视频分发到其他地区。</p>
 <p>像 Netflix 一样搭建自己的 CDN，并与互联网服务提供商（ISP）合作。构建你的 CDN 是一个庞大的项目;不过，这对大型流媒体公司来说可能有道理。ISP 可以是 Comcast、AT&amp;T、Verizon 或其他互联网服务提供商。ISP 遍布全球，且与用户距离很近。通过与 ISP 合作，你可以提升观看体验并降低带宽费用。</p>

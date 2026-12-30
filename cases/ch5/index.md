@@ -70,7 +70,7 @@
 <p id="tbl-5-1" class="guide-table-caption"><strong>表 5-1</strong>　四台服务器时的键分布</p>
 <p>表 1 给出了每个键的哈希值。现在有 4 台服务器，所以只要计算 <code>hash(key) % 4</code>，就能知道客户端应该去哪里读取缓存。例如，<code>hash(key0) % 4 = 1</code>，客户端就到服务器 1 查找 <code>key0</code>。<a href="/design-notes/cases/ch5/#fig-5-1">图 5-1</a> 展示了表中所有键的去向。</p>
 <figure id="fig-5-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-1">
-  <img src="/design-notes/cases/ch5/fig-5-1.svg" alt="索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-1</span> <span class="td-fig-caption">索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-1.svg" style="aspect-ratio:auto 798 / 350" alt="索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-1</span> <span class="td-fig-caption">索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。</span></figcaption>
 </figure><h3 id="pool-change">为什么一台机器下线，其他机器上的键也要搬家？<a class="td-heading-self-link" href="#pool-change" aria-label="链接到此标题"></a>
 </h3>
 <p>服务器数量固定、数据分布均匀时，取模的效果很好。现在让服务器 1 下线，池中还剩 3 台机器。键没有变，哈希函数也没有变，变化的只是除数。再算一遍 <code>hash(key) % 3</code>，许多键的余数都会跟着改变。表 2 列出了重新计算的结果。</p>
@@ -131,7 +131,7 @@
 <p id="tbl-5-2" class="guide-table-caption"><strong>表 5-2</strong>　服务器下线后重新取模</p>
 <p><a href="/design-notes/cases/ch5/#fig-5-2">图 5-2</a> 显示了基于表 2 的新键分布情况。</p>
 <figure id="fig-5-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-2">
-  <img src="/design-notes/cases/ch5/fig-5-2.svg" alt="服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-2</span> <span class="td-fig-caption">服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-2.svg" style="aspect-ratio:auto 798 / 469" alt="服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-2</span> <span class="td-fig-caption">服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch5/#fig-5-2">图 5-2</a> 里，原本在服务器 1 上的键当然需要重新分配。麻烦在于，原本存放在其他机器上的大多数键也改了去向。数据还留在旧位置，客户端却已经按新的余数去另一台机器查找，于是短时间内就会出现大量缓存未命中。怎样才能只迁移真正受影响的那部分键？</p>
 <h2 id="consistent-hashing">一致性哈希怎样减少迁移量？<a class="td-heading-self-link" href="#consistent-hashing" aria-label="链接到此标题"></a>
 </h2>
@@ -140,37 +140,37 @@
 </h3>
 <p>现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， &hellip;， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。<a href="/design-notes/cases/ch5/#fig-5-3">图 5-3</a> 显示了哈希空间。</p>
 <figure id="fig-5-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-3">
-  <img src="/design-notes/cases/ch5/fig-5-3.svg" alt="从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-3</span> <span class="td-fig-caption">从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-3.svg" style="aspect-ratio:auto 768 / 201" alt="从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-3</span> <span class="td-fig-caption">从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。</span></figcaption>
 </figure><p>把这段范围的首尾接起来，从最大哈希值往前走一步就回到最小值，这样就得到<a href="/design-notes/cases/ch5/#fig-5-4">图 5-4</a> 中的哈希环。</p>
 <figure id="fig-5-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-4">
-  <img src="/design-notes/cases/ch5/fig-5-4.svg" alt="哈希空间首尾相接。从最大值再往前走，就回到最小值。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-4</span> <span class="td-fig-caption">哈希空间首尾相接。从最大值再往前走，就回到最小值。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-4.svg" style="aspect-ratio:auto 612 / 530" alt="哈希空间首尾相接。从最大值再往前走，就回到最小值。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-4</span> <span class="td-fig-caption">哈希空间首尾相接。从最大值再往前走，就回到最小值。</span></figcaption>
 </figure><h3 id="servers">先把服务器放到环上<a class="td-heading-self-link" href="#servers" aria-label="链接到此标题"></a>
 </h3>
 <p>使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。<a href="/design-notes/cases/ch5/#fig-5-5">图 5-5</a> 显示哈希环上映射了 4 台服务器。</p>
 <figure id="fig-5-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-5">
-  <img src="/design-notes/cases/ch5/fig-5-5.svg" alt="用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-5</span> <span class="td-fig-caption">用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-5.svg" style="aspect-ratio:auto 830 / 558" alt="用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-5</span> <span class="td-fig-caption">用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。</span></figcaption>
 </figure><h3 id="keys">再把缓存键放到同一个环上<a class="td-heading-self-link" href="#keys" aria-label="链接到此标题"></a>
 </h3>
 <p>值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有取模运算。如<a href="/design-notes/cases/ch5/#fig-5-6">图 5-6</a> 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上</p>
 <figure id="fig-5-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-6">
-  <img src="/design-notes/cases/ch5/fig-5-6.svg" alt="空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-6</span> <span class="td-fig-caption">空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-6.svg" style="aspect-ratio:auto 830 / 558" alt="空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-6</span> <span class="td-fig-caption">空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。</span></figcaption>
 </figure><h3 id="lookup">从键出发怎样找到服务器？<a class="td-heading-self-link" href="#lookup" aria-label="链接到此标题"></a>
 </h3>
 <p>在<a href="/design-notes/cases/ch5/#fig-5-7">图 5-7</a> 中找到 <code>key0</code>，从这里沿顺时针方向走，遇到的第一台服务器是服务器 0，所以这个键归它管理。对其他键重复同样的操作，<code>key1</code>、<code>key2</code>、<code>key3</code> 依次归服务器 1、2、3。记住“顺时针遇到的第一台”这条规则，就能判断增减机器时哪些键会受影响。</p>
 <figure id="fig-5-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-7">
-  <img src="/design-notes/cases/ch5/fig-5-7.svg" alt="从每个键出发，沿箭头找到顺时针遇到的第一台服务器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-7</span> <span class="td-fig-caption">从每个键出发，沿箭头找到顺时针遇到的第一台服务器。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-7.svg" style="aspect-ratio:auto 830 / 558" alt="从每个键出发，沿箭头找到顺时针遇到的第一台服务器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-7</span> <span class="td-fig-caption">从每个键出发，沿箭头找到顺时针遇到的第一台服务器。</span></figcaption>
 </figure><h3 id="add-server">增加一台服务器后，谁接手哪些键？<a class="td-heading-self-link" href="#add-server" aria-label="链接到此标题"></a>
 </h3>
 <p>按照上述逻辑，添加新服务器只需重新分配部分键即可。</p>
 <p>先沿<a href="/design-notes/cases/ch5/#fig-5-8">图 5-8</a> 看看 <code>key0</code> 的去向。加入服务器 4 之前，从它出发最先遇到服务器 0。现在服务器 4 排在两者之间，所以只有 <code>key0</code> 改由服务器 4 管理。<code>key1</code>、<code>key2</code> 和 <code>key3</code> 顺时针遇到的第一台机器都没变，因而可以留在原处。</p>
 <p><span id="remove-server"></span></p>
 <figure id="fig-5-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-8">
-  <img src="/design-notes/cases/ch5/fig-5-8.svg" alt="新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-8</span> <span class="td-fig-caption">新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-8.svg" style="aspect-ratio:auto 830 / 558" alt="新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-8</span> <span class="td-fig-caption">新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。</span></figcaption>
 </figure><h3 id="affected-remove">移除服务器<a class="td-heading-self-link" href="#affected-remove" aria-label="链接到此标题"></a>
 </h3>
 <p>当服务器被移除时，只有极少数键需要通过一致性哈希进行重新分发。在<a href="/design-notes/cases/ch5/#fig-5-9">图 5-9</a> 中，当移除服务器 1 时，只需将键 1 重新映射到服务器 2。其余的键不受影响。</p>
 <figure id="fig-5-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-9">
-  <img src="/design-notes/cases/ch5/fig-5-9.svg" alt="s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-9</span> <span class="td-fig-caption">s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-9.svg" style="aspect-ratio:auto 830 / 558" alt="s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-9</span> <span class="td-fig-caption">s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。</span></figcaption>
 </figure><h2 id="problems">基本方法中的两个问题<a class="td-heading-self-link" href="#problems" aria-label="链接到此标题"></a>
 </h2>
 <p>一致性哈希算法由 Karger 等人在麻省理工学院（MIT）<a href="/design-notes/cases/ch5/#ref-1">[1]</a> 提出。基本步骤如下：</p>
@@ -186,20 +186,20 @@
 </h3>
 <p>第一个问题出在分区大小上。两个相邻服务器之间的哈希空间叫作一个分区。机器随时可能加入或退出，很难让所有分区一直等大。比如<a href="/design-notes/cases/ch5/#fig-5-10">图 5-10</a> 中移除 s1 后，s2 接管了原来属于 s1 的区间。双向箭头标出的这段范围就变成了 s0 或 s3 各自负责范围的两倍。</p>
 <figure id="fig-5-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-10">
-  <img src="/design-notes/cases/ch5/fig-5-10.svg" alt="s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-10</span> <span class="td-fig-caption">s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-10.svg" style="aspect-ratio:auto 830 / 558" alt="s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-10</span> <span class="td-fig-caption">s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。</span></figcaption>
 </figure><p>第二个问题是键未必均匀落在各个分区里。按<a href="/design-notes/cases/ch5/#fig-5-11">图 5-11</a> 中服务器和键的位置做一次顺时针查找，就会发现大多数键都归服务器 2，服务器 1 和服务器 3 却一个键也分不到。</p>
 <figure id="fig-5-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-11">
-  <img src="/design-notes/cases/ch5/fig-5-11.svg" alt="圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-11</span> <span class="td-fig-caption">圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-11.svg" style="aspect-ratio:auto 830 / 558" alt="圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-11</span> <span class="td-fig-caption">圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。</span></figcaption>
 </figure><p>一种称为虚拟节点或副本的技术用于解决这些问题。</p>
 <h2 id="virtual-nodes">虚拟节点<a class="td-heading-self-link" href="#virtual-nodes" aria-label="链接到此标题"></a>
 </h2>
 <p>一个<strong>虚拟节点</strong>代表一台真实服务器在环上的一个位置。同一台机器可以出现在多个位置，从而负责散落在环上不同地方的分区。</p>
 <p><a href="/design-notes/cases/ch5/#fig-5-12">图 5-12</a> 用 <code>s0_0</code>、<code>s0_1</code>、<code>s0_2</code> 代表服务器 0，用 <code>s1_0</code>、<code>s1_1</code>、<code>s1_2</code> 代表服务器 1。沿着标记为 s0 或 s1 的弧线，就能看出每个分区归哪台机器管理。这里为便于说明，每台只放 3 个虚拟节点，实际系统通常会放得多得多。</p>
 <figure id="fig-5-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-12">
-  <img src="/design-notes/cases/ch5/fig-5-12.svg" alt="两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-12</span> <span class="td-fig-caption">两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-12.svg" style="aspect-ratio:auto 830 / 558" alt="两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-12</span> <span class="td-fig-caption">两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。</span></figcaption>
 </figure><p>为了查找键存储在哪一台服务器上，我们从键所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在<a href="/design-notes/cases/ch5/#fig-5-13">图 5-13</a> 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。</p>
 <figure id="fig-5-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-13">
-  <img src="/design-notes/cases/ch5/fig-5-13.svg" alt="从 k0 先查到虚拟节点 s1\_1，再由它找到实际存储数据的服务器 1。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-13</span> <span class="td-fig-caption">从 k0 先查到虚拟节点 s1_1，再由它找到实际存储数据的服务器 1。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-13.svg" style="aspect-ratio:auto 830 / 558" alt="从 k0 先查到虚拟节点 s1\_1，再由它找到实际存储数据的服务器 1。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-13</span> <span class="td-fig-caption">从 k0 先查到虚拟节点 s1_1，再由它找到实际存储数据的服务器 1。</span></figcaption>
 </figure><p>怎样判断分配是否更均衡？可以比较各台机器承担的键数与平均值相差多远，用<strong>标准差</strong>衡量这种差异。标准差越小，说明负载越接近。</p>
 <p>一项实验 <a href="/design-notes/cases/ch5/#ref-2">[2]</a> 显示，每台机器使用 100 个虚拟节点时，标准差约为平均值的 10%，增加到 200 个时约为 5%。继续增加节点还能缩小差异，但也要花更多空间保存这些节点的信息，因此需要根据实际需求取舍。</p>
 <h3 id="affected-keys">逆时针找受影响的区间，顺时针找接手的机器<a class="td-heading-self-link" href="#affected-keys" aria-label="链接到此标题"></a>
@@ -207,10 +207,10 @@
 <p>当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配键？</p>
 <p>在<a href="/design-notes/cases/ch5/#fig-5-14">图 5-14</a> 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的键需要重新分配到 s4。</p>
 <figure id="fig-5-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-14">
-  <img src="/design-notes/cases/ch5/fig-5-14.svg" alt="从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-14</span> <span class="td-fig-caption">从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-14.svg" style="aspect-ratio:auto 830 / 558" alt="从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-14</span> <span class="td-fig-caption">从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。</span></figcaption>
 </figure><p>当服务器（s1）被移除时，如<a href="/design-notes/cases/ch5/#fig-5-15">图 5-15</a> 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。</p>
 <figure id="fig-5-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-15">
-  <img src="/design-notes/cases/ch5/fig-5-15.svg" alt="从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-15</span> <span class="td-fig-caption">从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。</span></figcaption>
+  <img src="/design-notes/cases/ch5/fig-5-15.svg" style="aspect-ratio:auto 830 / 558" alt="从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-15</span> <span class="td-fig-caption">从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。</span></figcaption>
 </figure><h2 id="wrap-up">总结<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
 </h2>
 <p>在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：</p>
