@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="740" viewBox="0 0 540 370" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="name description">
+<title id="name">让另一台设备知道文件有变化</title><desc id="description">客户端在线时发起长轮询，通知服务在有变更时返回。客户端离线时，离线备份队列暂存变更，供重新连接后补取。</desc>
+<defs>
+<marker id="245d98" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#245d98"/></marker>
+<marker id="087362" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#087362"/></marker>
+<marker id="694493" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#694493"/></marker>
+<marker id="995916" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#995916"/></marker>
+<marker id="465f76" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#465f76"/></marker>
+</defs>
+<rect x="1" y="1" width="538" height="368" rx="14" fill="#ffffff" stroke="#dee8f0" stroke-width="1.25"/>
+<circle cx="139" cy="52" r="32" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.35"/>
+<g transform="translate(139 52) scale(1) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><rect x="0" y="2" width="32" height="12" rx="3"/><rect x="0" y="19" width="32" height="12" rx="3"/><path d="M6 8h1m5 0h1m7 0h6M6 25h1m5 0h1m7 0h6"/></g>
+<circle cx="401" cy="52" r="32" fill="#f3effc" stroke="#cdbbe6" stroke-width="1.35"/>
+<g transform="translate(401 52) scale(1) translate(-16 -16)" stroke="#694493" stroke-width="2.35"><path d="M3 24h26l-3-5v-6a10 10 0 0 0-20 0v6zM12 28a4.5 4.5 0 0 0 8 0M16 3V0"/></g>
+<text x="139" y="107" dy=".35em" fill="#192f45" font-size="20" font-weight="650">API 服务器</text>
+<text x="401" y="107" dy=".35em" fill="#192f45" font-size="20" font-weight="650">通知服务</text>
+<path d="M177 52H361" stroke="#694493" stroke-width="2" marker-end="url(#694493)"/>
+<text x="269" y="31" dy=".35em" fill="#694493" font-size="17" font-weight="400">发布变更事件</text>
+<path d="M401 126V143H109" stroke="#694493" stroke-width="2"/>
+<path d="M109 143V237" stroke="#694493" stroke-width="2" marker-end="url(#694493)"/>
+<path d="M169 237V145" stroke="#694493" stroke-width="2" marker-end="url(#694493)"/>
+<text x="65" y="191" dy=".35em" fill="#694493" font-size="17" font-weight="400">有变更</text>
+<text x="65" y="215" dy=".35em" fill="#694493" font-size="17" font-weight="400">时响应</text>
+<text x="215" y="191" dy=".35em" fill="#694493" font-size="17" font-weight="400">发起</text>
+<text x="215" y="215" dy=".35em" fill="#694493" font-size="17" font-weight="400">长轮询</text>
+<path d="M401 143V237" stroke="#465f76" stroke-width="2" marker-end="url(#465f76)" stroke-dasharray="6 5"/>
+<text x="454" y="191" dy=".35em" fill="#465f76" font-size="17" font-weight="400">暂存</text>
+<text x="454" y="215" dy=".35em" fill="#465f76" font-size="17" font-weight="400">变更记录</text>
+<rect x="19" y="241" width="240" height="110" rx="12" fill="#f3effc" stroke="#cdbbe6" stroke-width="1.25"/>
+<g transform="translate(93.0 269) scale(0.76) translate(-16 -16)" stroke="#694493" stroke-width="2.35"><rect x="2" y="4" width="28" height="19" rx="2"/><path d="M-1 28h34M11 14l4 4 7-8"/></g>
+<text x="156" y="269" dy=".35em" fill="#694493" font-size="20" font-weight="650">电脑在线</text>
+<text x="139" y="304" dy=".35em" fill="#192f45" font-size="18" font-weight="400">收到变更通知</text>
+<text x="139" y="329" dy=".35em" fill="#465f76" font-size="17" font-weight="400">再向 API 查询最新版本</text>
+<rect x="281" y="241" width="240" height="110" rx="12" fill="#f2f6fa" stroke="#c8d6e0" stroke-width="1.25"/>
+<g transform="translate(335.0 269) scale(0.76) translate(-16 -16)" stroke="#465f76" stroke-width="2.35"><path d="M1 5h30M1 27h30"/><rect x="0" y="10" width="8" height="12" rx="1"/><rect x="12" y="10" width="8" height="12" rx="1"/><rect x="24" y="10" width="8" height="12" rx="1"/></g>
+<text x="418" y="269" dy=".35em" fill="#465f76" font-size="20" font-weight="650">离线备份队列</text>
+<text x="401" y="304" dy=".35em" fill="#192f45" font-size="18" font-weight="400">电脑离线时保留记录</text>
+<text x="401" y="329" dy=".35em" fill="#465f76" font-size="17" font-weight="400">重新上线后补取变更</text>
+</svg>

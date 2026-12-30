@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="664" viewBox="0 0 540 332" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="name description">
+<title id="name">登记文件信息</title><desc id="description">手机将登记请求交给负载均衡器，由 API 服务器处理。文件记录写入元数据数据库，常用信息可从缓存读取。</desc>
+<defs>
+<marker id="245d98" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#245d98"/></marker>
+<marker id="087362" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#087362"/></marker>
+<marker id="694493" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#694493"/></marker>
+<marker id="995916" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#995916"/></marker>
+<marker id="465f76" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#465f76"/></marker>
+</defs>
+<rect x="1" y="1" width="538" height="330" rx="14" fill="#ffffff" stroke="#dee8f0" stroke-width="1.25"/>
+<circle cx="76" cy="52" r="32" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.35"/>
+<g transform="translate(76 52) scale(1) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><rect x="4" y="0" width="24" height="34" rx="4"/><path d="M12 4h8M13 30h6M10 15l6-6 6 6M16 10v12"/></g>
+<text x="76" y="107" dy=".35em" fill="#192f45" font-size="20" font-weight="650">手机端</text>
+<circle cx="270" cy="52" r="32" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.35"/>
+<g transform="translate(270 52) scale(1) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><rect x="11" y="0" width="10" height="8" rx="2"/><path d="M16 8v7M4 23v-8h24v8M16 15v8"/><rect x="0" y="23" width="8" height="8" rx="2"/><rect x="12" y="23" width="8" height="8" rx="2"/><rect x="24" y="23" width="8" height="8" rx="2"/></g>
+<text x="270" y="107" dy=".35em" fill="#192f45" font-size="20" font-weight="650">负载均衡器</text>
+<circle cx="464" cy="52" r="32" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.35"/>
+<g transform="translate(464 52) scale(1) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><rect x="0" y="2" width="32" height="12" rx="3"/><rect x="0" y="19" width="32" height="12" rx="3"/><path d="M6 8h1m5 0h1m7 0h6M6 25h1m5 0h1m7 0h6"/></g>
+<text x="464" y="107" dy=".35em" fill="#192f45" font-size="20" font-weight="650">API 服务器</text>
+<path d="M114 52h116" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="173" y="32" dy=".35em" fill="#245d98" font-size="17" font-weight="400">登记文件</text>
+<path d="M308 52h116" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="367" y="32" dy=".35em" fill="#245d98" font-size="17" font-weight="400">分发请求</text>
+<path d="M464 126V143H139" stroke="#245d98" stroke-width="2"/>
+<path d="M139 143V202" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="194" y="173" dy=".35em" fill="#245d98" font-size="17" font-weight="400">写入记录</text>
+<path d="M401 143V202" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="456" y="173" dy=".35em" fill="#245d98" font-size="17" font-weight="400">查询缓存</text>
+<rect x="19" y="205" width="240" height="110" rx="12" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.25"/>
+<g transform="translate(73.0 233) scale(0.76) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><ellipse cx="16" cy="6" rx="14" ry="5"/><path d="M2 6v20a14 5 0 0 0 28 0V6M2 16a14 5 0 0 0 28 0"/></g>
+<text x="156" y="233" dy=".35em" fill="#245d98" font-size="20" font-weight="650">元数据数据库</text>
+<text x="139" y="268" dy=".35em" fill="#192f45" font-size="18" font-weight="400">文件名、路径和版本</text>
+<text x="139" y="293" dy=".35em" fill="#465f76" font-size="17" font-weight="400">上传状态为「待处理」</text>
+<rect x="281" y="205" width="240" height="110" rx="12" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.25"/>
+<g transform="translate(345.0 233) scale(0.76) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><path d="M1 9l15-8 15 8-15 8zM1 16l15 8 15-8M1 23l15 8 15-8"/></g>
+<text x="418" y="233" dy=".35em" fill="#245d98" font-size="20" font-weight="650">元数据缓存</text>
+<text x="401" y="268" dy=".35em" fill="#192f45" font-size="18" font-weight="400">暂存常用的文件信息</text>
+<text x="401" y="293" dy=".35em" fill="#465f76" font-size="17" font-weight="400">加快目录查询</text>
+</svg>
