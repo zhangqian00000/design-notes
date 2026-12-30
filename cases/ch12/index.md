@@ -1,4 +1,3 @@
-# 
 # 第 12 章 · 设计聊天系统
 [ByteByteGo · Design A Chat System](https://bytebytego.com/courses/system-design-interview/design-a-chat-system)
 {.case-original}

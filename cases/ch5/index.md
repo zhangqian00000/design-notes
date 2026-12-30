@@ -1,4 +1,3 @@
-# 
 # 第 5 章 · 设计一致性哈希
 [ByteByteGo · Design Consistent Hashing](https://bytebytego.com/courses/system-design-interview/design-consistent-hashing)
 {.case-original}

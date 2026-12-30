@@ -52,12 +52,12 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/cases/ch10/index.md">
 
-<link rel="prev" href="/design-notes/cases/ch1/">
+<link rel="prev" href="/design-notes/cases/ch9/">
 <link rel="next" href="/design-notes/cases/ch11/"><meta name="robots" content="index, follow">
 
 
-<title>设计笔记</title>
-<meta name="description" content="第 10 章 · 设计通知系统 ByteByteGo · Design A Notification System
+<title>第 10 章 · 设计通知系统 | 设计笔记</title>
+<meta name="description" content="ByteByteGo · Design A Notification System
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。
 通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。
@@ -195,8 +195,8 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch10/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch10/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="设计笔记">
-	<meta property="og:description" content="第 10 章 · 设计通知系统 ByteByteGo · Design A Notification System
+	<meta property="og:title" content="第 10 章 · 设计通知系统">
+	<meta property="og:description" content="ByteByteGo · Design A Notification System
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。
 通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。
@@ -333,11 +333,11 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 10 章 · 设计通知系统 ByteByteGo · Design A Notification System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。\n通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。\n第一步　理解问题，确定设计范围 构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。\n候选人 ：系统支持哪些类型的通知？\n面试官：推送通知、短信和电子邮件。\n候选人： 这是一个实时系统吗？\n面试官： 假设这是一个软实时系统。我们希望用户能尽快收到通知。然而，如果系统负载较大，轻微延迟是可以接受的。\n候选人： 支持哪些设备？\n面试官：iOS 设备、安卓设备以及笔记本电脑/台式机。\n候选人： 什么会触发通知？\n面试官： 通知可以由客户端应用程序触发。它们也可以在服务器端进行调度。\n候选人： 用户能否选择退出？\n面试官： 是的，选择退出的用户将不再收到通知。\n候选人： 每天会发送多少条通知？\n面试官：1000 万次移动推送通知、100 万条短信和 500 万封电子邮件。\n第二步　提出总体设计并达成共识。\n本节展示了支持多种通知类型的高层设计：iOS 推送通知、Android 推送通知、短信和电子邮件。其结构如下：\n不同类型的通知\n联系信息收集流程\n通知发送/接收流程\n不同类型的通知\n我们首先从高层次来看每种通知类型是如何工作的。\n推送通知\n发送 iOS 推送通知主要需要三个组件：\n提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：\n设备令牌：这是一个用于发送推送通知的唯一标识符。\n负载：这是一个包含通知负载的 JSON 字典。这里有一个例子：\n{ }, } } 这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。\niOS 设备：它是终端客户端，负责接收推送通知。\nAndroid 推送通知\nAndroid 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。\nSMS message 短信消息\n对于短信，第三方短信服务如 Twilio [1]、Nexmo [2] 以及许多其他服务被广泛使用。其中大多数是商家服务。\nEmail 电子邮件\n虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid [3] 和 Mailchimp [4] 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。\n图 6 显示了包含所有第三方服务后的设计。\n联系信息收集流程\n要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。\n图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。\n通知发送/接收流程\n我们首先会展示初步设计;然后，提出一些优化方案。\nHigh-level design 高层次设计\n图9展示了该设计，下面对每个系统组件进行了说明。\n服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。\n通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。\n第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。\n短信、电子邮件 ：用户会在设备上接收通知。\n在这一设计中发现了三个问题：\n单点故障（SPOF）：单一通知服务器指的是 SPOF。\n难以扩展：通知系统在一台服务器上处理所有与推送通知相关的事务。独立扩展数据库、缓存和不同的通知处理组件具有挑战性。\n性能瓶颈：处理和发送通知可能占用大量资源。例如，构建 HTML 页面并等待第三方服务的回复可能需要时间。在一个系统中处理所有内容可能导致系统过载，尤其是在高峰时段。\n高级设计（改进版）\n在列举初始设计中的挑战后，我们会按照以下列出的改进改进：\n将数据库和缓存移出通知服务器。\n添加更多通知服务器并设置自动水平缩放。\n引入消息队列以解耦系统组件。\n图10展示了改进后的高级设计。\n按照上面的图，最好的方法是从左到右：\n服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。\n通知服务器 ：它们提供以下功能：\n为服务发送通知提供 API。这些 API 仅限内部访问或由经过验证的客户端访问，以防止垃圾邮件。\n进行基本验证以验证电子邮件、电话号码等。\n查询数据库或缓存以获取呈现通知所需的数据。\n将通知数据放入消息队列以便并行处理。\n以下是发送电子邮件的 API 示例：\n后\nRequest body 请求代理\n{ { } }, { } } 缓存 ：用户信息、设备信息、通知模板都会被缓存。\n它存储关于用户、通知、设置等的数据。\n消息队列 ：它们消除组件之间的依赖关系。消息队列在需要发送大量通知时充当缓冲区。每种通知类型都分配了独立的消息队列，因此某一第三方服务的故障不会影响其他通知类型。\n工作者 ：工作者是一组服务器，它们会从消息队列中提取通知事件并将其发送到相应的第三方服务。\n第三方服务 ：在最初的设计中已经说明过。\n短信、电子邮件 ：这些在最初的设计中已经说明过了。\n接下来，让我们来看看每个组件如何协同工作以发送通知：\n服务调用通知服务器提供的 API 发送通知。\n通知服务器从缓存或数据库获取用户信息、设备令牌和通知设置等元数据。\n通知事件被发送到相应的处理队列。例如，iOS 推送通知事件会发送到 iOS PN 队列。\n工作人员从消息队列中拉取通知事件。\n工作人员向第三方服务机构发送通知。\n第三方服务向用户设备发送通知。\n第三步　深入设计 在高层设计中，我们讨论了不同类型的通知、联系人信息收集流程以及通知发送/接收流程。我们将深入探讨以下内容：\nReliability. 可靠性。\n附加组件和注意事项：通知模板、通知设置、速率限制、重试机制、推送通知的安全性、监控排队通知以及事件跟踪。\nUpdated design. 更新了设计。\nReliability 可靠性\n在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。\n如何防止数据丢失？\n通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。\n收件人会只收到一次通知吗？\n简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：\n当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料[5]。\n附加组件和考虑因素\n我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。\nNotification template 通知模板\n大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。\nBODY: CTA: 使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。\nNotification setting 通知设置\n用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：\n频道 varchar # 推送通知、电子邮件或短信\nopt_in 布尔 # 选择加入以接收通知\n在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。\nRate limiting 速率限制\n为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。\nRetry mechanism 重试机制\n当第三方服务未能发送通知时，该通知将被添加到消息队列中以便重试。如果问题持续存在，系统将向开发人员发送警报。\n推送通知安全\n对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API [6]。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料[6]。\n监控排队通知\n一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自[7]）展示了待处理队列消息的示例。\nEvents tracking 事件跟踪\n通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。\nUpdated design 更新设计 综合来看，图14展示了更新后的通知系统设计。\n在这一设计中，与之前的设计相比，增加了许多新的组件。\n通知服务器配备了两个关键功能：身份验证和速率限制。\n我们还增加了重试机制，用于处理通知失败。如果系统未能发送通知，它们会被重新放入消息队列，工作人员将按预先设定的次数重试。\n此外，通知模板还提供了一致且高效的通知创建流程。\n最后，还增加了监控和跟踪系统，用于系统健康检查和未来改进。\n第四步　收尾\n通知不可或缺，因为它们能及时更新我们的重要信息。这可能是关于你在 Netflix 上最喜欢的电影的推送通知，一封关于新产品折扣的邮件，或者一封关于你在线购物付款确认的消息。\n在本章中，我们介绍了支持多种通知格式的可扩展通知系统的设计：推送通知、短信和电子邮件。我们采用了消息队列来解耦系统组件。\n除了高层设计，我们还深入挖掘了更多组件和优化。\n可靠性：我们提出了一种稳健的重试机制以降低失败率。\n安全性：使用 AppKey/appSecret 配对确保只有经过验证的客户端才能发送通知。\n跟踪与监控：这些功能可在通知流程的任何阶段实施，以捕捉重要统计数据。\n尊重用户设置：用户可以选择不接收通知。我们的系统会先检查用户设置，然后才发送通知。\n速率限制：用户会喜欢对收到通知数量设置频率上限。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 短信：https://www.twilio.com/sms\n短信：https://www.nexmo.com/products/sms\n您不能进行一次精确交付：\n推送通知安全：\n监控的关键指标：","headline":"设计笔记","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch10/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Notification System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。\n通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。\n第一步　理解问题，确定设计范围 构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。\n候选人 ：系统支持哪些类型的通知？\n面试官：推送通知、短信和电子邮件。\n候选人： 这是一个实时系统吗？\n面试官： 假设这是一个软实时系统。我们希望用户能尽快收到通知。然而，如果系统负载较大，轻微延迟是可以接受的。\n候选人： 支持哪些设备？\n面试官：iOS 设备、安卓设备以及笔记本电脑/台式机。\n候选人： 什么会触发通知？\n面试官： 通知可以由客户端应用程序触发。它们也可以在服务器端进行调度。\n候选人： 用户能否选择退出？\n面试官： 是的，选择退出的用户将不再收到通知。\n候选人： 每天会发送多少条通知？\n面试官：1000 万次移动推送通知、100 万条短信和 500 万封电子邮件。\n第二步　提出总体设计并达成共识。\n本节展示了支持多种通知类型的高层设计：iOS 推送通知、Android 推送通知、短信和电子邮件。其结构如下：\n不同类型的通知\n联系信息收集流程\n通知发送/接收流程\n不同类型的通知\n我们首先从高层次来看每种通知类型是如何工作的。\n推送通知\n发送 iOS 推送通知主要需要三个组件：\n提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：\n设备令牌：这是一个用于发送推送通知的唯一标识符。\n负载：这是一个包含通知负载的 JSON 字典。这里有一个例子：\n{ }, } } 这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。\niOS 设备：它是终端客户端，负责接收推送通知。\nAndroid 推送通知\nAndroid 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。\nSMS message 短信消息\n对于短信，第三方短信服务如 Twilio [1]、Nexmo [2] 以及许多其他服务被广泛使用。其中大多数是商家服务。\nEmail 电子邮件\n虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid [3] 和 Mailchimp [4] 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。\n图 6 显示了包含所有第三方服务后的设计。\n联系信息收集流程\n要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。\n图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。\n通知发送/接收流程\n我们首先会展示初步设计;然后，提出一些优化方案。\nHigh-level design 高层次设计\n图9展示了该设计，下面对每个系统组件进行了说明。\n服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。\n通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。\n第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。\n短信、电子邮件 ：用户会在设备上接收通知。\n在这一设计中发现了三个问题：\n单点故障（SPOF）：单一通知服务器指的是 SPOF。\n难以扩展：通知系统在一台服务器上处理所有与推送通知相关的事务。独立扩展数据库、缓存和不同的通知处理组件具有挑战性。\n性能瓶颈：处理和发送通知可能占用大量资源。例如，构建 HTML 页面并等待第三方服务的回复可能需要时间。在一个系统中处理所有内容可能导致系统过载，尤其是在高峰时段。\n高级设计（改进版）\n在列举初始设计中的挑战后，我们会按照以下列出的改进改进：\n将数据库和缓存移出通知服务器。\n添加更多通知服务器并设置自动水平缩放。\n引入消息队列以解耦系统组件。\n图10展示了改进后的高级设计。\n按照上面的图，最好的方法是从左到右：\n服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。\n通知服务器 ：它们提供以下功能：\n为服务发送通知提供 API。这些 API 仅限内部访问或由经过验证的客户端访问，以防止垃圾邮件。\n进行基本验证以验证电子邮件、电话号码等。\n查询数据库或缓存以获取呈现通知所需的数据。\n将通知数据放入消息队列以便并行处理。\n以下是发送电子邮件的 API 示例：\n后\nRequest body 请求代理\n{ { } }, { } } 缓存 ：用户信息、设备信息、通知模板都会被缓存。\n它存储关于用户、通知、设置等的数据。\n消息队列 ：它们消除组件之间的依赖关系。消息队列在需要发送大量通知时充当缓冲区。每种通知类型都分配了独立的消息队列，因此某一第三方服务的故障不会影响其他通知类型。\n工作者 ：工作者是一组服务器，它们会从消息队列中提取通知事件并将其发送到相应的第三方服务。\n第三方服务 ：在最初的设计中已经说明过。\n短信、电子邮件 ：这些在最初的设计中已经说明过了。\n接下来，让我们来看看每个组件如何协同工作以发送通知：\n服务调用通知服务器提供的 API 发送通知。\n通知服务器从缓存或数据库获取用户信息、设备令牌和通知设置等元数据。\n通知事件被发送到相应的处理队列。例如，iOS 推送通知事件会发送到 iOS PN 队列。\n工作人员从消息队列中拉取通知事件。\n工作人员向第三方服务机构发送通知。\n第三方服务向用户设备发送通知。\n第三步　深入设计 在高层设计中，我们讨论了不同类型的通知、联系人信息收集流程以及通知发送/接收流程。我们将深入探讨以下内容：\nReliability. 可靠性。\n附加组件和注意事项：通知模板、通知设置、速率限制、重试机制、推送通知的安全性、监控排队通知以及事件跟踪。\nUpdated design. 更新了设计。\nReliability 可靠性\n在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。\n如何防止数据丢失？\n通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。\n收件人会只收到一次通知吗？\n简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：\n当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料[5]。\n附加组件和考虑因素\n我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。\nNotification template 通知模板\n大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。\nBODY: CTA: 使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。\nNotification setting 通知设置\n用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：\n频道 varchar # 推送通知、电子邮件或短信\nopt_in 布尔 # 选择加入以接收通知\n在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。\nRate limiting 速率限制\n为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。\nRetry mechanism 重试机制\n当第三方服务未能发送通知时，该通知将被添加到消息队列中以便重试。如果问题持续存在，系统将向开发人员发送警报。\n推送通知安全\n对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API [6]。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料[6]。\n监控排队通知\n一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自[7]）展示了待处理队列消息的示例。\nEvents tracking 事件跟踪\n通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。\nUpdated design 更新设计 综合来看，图14展示了更新后的通知系统设计。\n在这一设计中，与之前的设计相比，增加了许多新的组件。\n通知服务器配备了两个关键功能：身份验证和速率限制。\n我们还增加了重试机制，用于处理通知失败。如果系统未能发送通知，它们会被重新放入消息队列，工作人员将按预先设定的次数重试。\n此外，通知模板还提供了一致且高效的通知创建流程。\n最后，还增加了监控和跟踪系统，用于系统健康检查和未来改进。\n第四步　收尾\n通知不可或缺，因为它们能及时更新我们的重要信息。这可能是关于你在 Netflix 上最喜欢的电影的推送通知，一封关于新产品折扣的邮件，或者一封关于你在线购物付款确认的消息。\n在本章中，我们介绍了支持多种通知格式的可扩展通知系统的设计：推送通知、短信和电子邮件。我们采用了消息队列来解耦系统组件。\n除了高层设计，我们还深入挖掘了更多组件和优化。\n可靠性：我们提出了一种稳健的重试机制以降低失败率。\n安全性：使用 AppKey/appSecret 配对确保只有经过验证的客户端才能发送通知。\n跟踪与监控：这些功能可在通知流程的任何阶段实施，以捕捉重要统计数据。\n尊重用户设置：用户可以选择不接收通知。我们的系统会先检查用户设置，然后才发送通知。\n速率限制：用户会喜欢对收到通知数量设置频率上限。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 短信：https://www.twilio.com/sms\n短信：https://www.nexmo.com/products/sms\n您不能进行一次精确交付：\n推送通知安全：\n监控的关键指标：","headline":"第 10 章 · 设计通知系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch10/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch10/","name":"第 10 章 · 设计通知系统","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="设计笔记">
-	<meta name="twitter:description" content="第 10 章 · 设计通知系统 ByteByteGo · Design A Notification System
+	<meta name="twitter:title" content="第 10 章 · 设计通知系统">
+	<meta name="twitter:description" content="ByteByteGo · Design A Notification System
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。
 通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。
@@ -510,6 +510,8 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
 <script defer src="/design-notes/case-reader.js"></script>
 
 
+<link rel="stylesheet" href="/design-notes/review.css">
+
 
 
 
@@ -526,7 +528,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4bd5ecc1e1"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4cdb32b4ea"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -667,7 +669,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=4bd5ecc1e1" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=4cdb32b4ea" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -680,7 +682,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=4bd5ecc1e1" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=4cdb32b4ea" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -688,7 +690,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=4bd5ecc1e1" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=4cdb32b4ea" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -696,7 +698,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=4bd5ecc1e1" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=4cdb32b4ea" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -704,7 +706,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=4bd5ecc1e1" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=4cdb32b4ea" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -712,7 +714,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=4bd5ecc1e1" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=4cdb32b4ea" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -720,7 +722,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=4bd5ecc1e1" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=4cdb32b4ea" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -728,7 +730,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=4bd5ecc1e1" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=4cdb32b4ea" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -736,7 +738,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=4bd5ecc1e1" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=4cdb32b4ea" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -744,7 +746,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=4bd5ecc1e1" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=4cdb32b4ea" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -752,7 +754,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=4bd5ecc1e1" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=4cdb32b4ea" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -760,7 +762,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=4bd5ecc1e1" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=4cdb32b4ea" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -768,7 +770,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=4bd5ecc1e1" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=4cdb32b4ea" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -776,7 +778,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=4bd5ecc1e1" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=4cdb32b4ea" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -784,7 +786,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=4bd5ecc1e1" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=4cdb32b4ea" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -806,6 +808,14 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
     </div><div id="m-design-notescases-children" class="td-shell-tree__children td-is-open">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch2-li">
     <div class="td-shell-tree__row">
       <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
@@ -822,115 +832,107 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch1-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch1/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch1"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-design-notescasesch10-li">
-    <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/cases/ch10/" aria-current="page" title=""
-        class="td-shell-tree__link active"
-        id="m-design-notescasesch10"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch11-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch11/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch11"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch12-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch12/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch12"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch13-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch13/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch13"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch14-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch14/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch14"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch15-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch15/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch15"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch16-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch16/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch16"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch4-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch4/" title=""
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
         class="td-shell-tree__link"
-        id="m-design-notescasesch4"><span></span></a>
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch5-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch5/" title=""
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
         class="td-shell-tree__link"
-        id="m-design-notescasesch5"><span></span></a>
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch6-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch6/" title=""
+      <a href="/design-notes/cases/ch6/" title="第 6 章 · 设计键值存储"
         class="td-shell-tree__link"
-        id="m-design-notescasesch6"><span></span></a>
+        id="m-design-notescasesch6"><span>第 6 章 · 设计键值存储</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch7-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch7/" title=""
+      <a href="/design-notes/cases/ch7/" title="第 7 章 · 设计分布式唯一 ID 生成器"
         class="td-shell-tree__link"
-        id="m-design-notescasesch7"><span></span></a>
+        id="m-design-notescasesch7"><span>第 7 章 · 设计分布式唯一 ID 生成器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch8-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch8/" title=""
+      <a href="/design-notes/cases/ch8/" title="第 8 章 · 设计短网址系统"
         class="td-shell-tree__link"
-        id="m-design-notescasesch8"><span></span></a>
+        id="m-design-notescasesch8"><span>第 8 章 · 设计短网址系统</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch9-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch9/" title=""
+      <a href="/design-notes/cases/ch9/" title="第 9 章 · 设计网络爬虫"
         class="td-shell-tree__link"
-        id="m-design-notescasesch9"><span></span></a>
+        id="m-design-notescasesch9"><span>第 9 章 · 设计网络爬虫</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-notescasesch10-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/cases/ch10/" aria-current="page" title="第 10 章 · 设计通知系统"
+        class="td-shell-tree__link active"
+        id="m-design-notescasesch10"><span>第 10 章 · 设计通知系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch11/" title="第 11 章 · 设计新闻动态系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch11"><span>第 11 章 · 设计新闻动态系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch12/" title="第 12 章 · 设计聊天系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch12"><span>第 12 章 · 设计聊天系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch13/" title="第 13 章 · 设计搜索自动补全系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch13"><span>第 13 章 · 设计搜索自动补全系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch14/" title="第 14 章 · 设计 YouTube"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch14"><span>第 14 章 · 设计 YouTube</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch15/" title="第 15 章 · 设计 Google Drive"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch15"><span>第 15 章 · 设计 Google Drive</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
       
     </div>
   </li></ul>
@@ -1323,7 +1325,7 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
       <li class="breadcrumb-item">
         <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        </li>
+        第 10 章 · 设计通知系统</li>
   </ol>
 </nav>
 
@@ -1357,16 +1359,14 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1></h1>
+  <h1>第 10 章 · 设计通知系统</h1>
 </div>
 
 	
 	<header class="td-article-meta">
 		
 </header>
-	<h1 id="第-10-章--设计通知系统">第 10 章 · 设计通知系统<a class="td-heading-self-link" href="#%e7%ac%ac-10-%e7%ab%a0--%e8%ae%be%e8%ae%a1%e9%80%9a%e7%9f%a5%e7%b3%bb%e7%bb%9f" aria-label="链接到此标题"></a>
-</h1>
-<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-notification-system">ByteByteGo · Design A Notification System</a></p>
+	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-notification-system">ByteByteGo · Design A Notification System</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch10/#review">术语速查</a> <a href="/design-notes/cases/ch10/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch10/#study-points">知识点清单</a> <a href="/design-notes/cases/ch10/#relations">逻辑关系</a> <a href="/design-notes/cases/ch10/#mixups">易混淆点</a> <a href="/design-notes/cases/ch10/#takeaway">一句话总结</a></p>
 <div class="case-article">
 <p>通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。</p>
@@ -1930,13 +1930,13 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
   
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
-  <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch1/"
-    aria-label="上一页 - " title="" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto"></span>
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch9/"
+    aria-label="上一页 - 第 9 章 · 设计网络爬虫" title="第 9 章 · 设计网络爬虫" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 9 章 · 设计网络爬虫</span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/ch11/"
-    aria-label="下一页 - " title="" data-td-pager-next>
-    <span class="td-pager__title" dir="auto"></span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - 第 11 章 · 设计新闻动态系统" title="第 11 章 · 设计新闻动态系统" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 11 章 · 设计新闻动态系统</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -2213,8 +2213,8 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.ffcb3ec79d89ddf1f2bfb7fe9c7b89da.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.343357f0468dff2101cd54e521467e47.json" data-td-body-bytes="3450623"
+     data-td-index-src="/design-notes/offline-search-index.zh.d5e1c44550903cb67949f94738ca0f5f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.40d38ed244376bd431867a4e6feb0e19.json" data-td-body-bytes="3450110"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
@@ -2311,6 +2311,18 @@ Updated design 更新设计 综合来看，图14展示了更新后的通知系�
     </div>
   </div>
 </div>
-<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
+        aria-label="图片预览"
+        data-td-open-label="打开图片预览">
+  <div class="td-image-zoom__surface">
+    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
+    </button>
+    <figure class="td-image-zoom__figure">
+      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
+      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
+    </figure>
+  </div>
+</dialog>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
   </body>
 </html>

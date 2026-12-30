@@ -1,4 +1,3 @@
-# 
 # 第 4 章 · 设计限流器
 [ByteByteGo · Design A Rate Limiter](https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter)
 {.case-original}

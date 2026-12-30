@@ -1,4 +1,3 @@
-# 
 # 第 10 章 · 设计通知系统
 [ByteByteGo · Design A Notification System](https://bytebytego.com/courses/system-design-interview/design-a-notification-system)
 {.case-original}

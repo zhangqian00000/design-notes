@@ -1,4 +1,3 @@
-# 
 # 第 13 章 · 设计搜索自动补全系统
 [ByteByteGo · Design A Search Autocomplete System](https://bytebytego.com/courses/system-design-interview/design-a-search-autocomplete-system)
 {.case-original}

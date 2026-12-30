@@ -1,4 +1,3 @@
-# 
 # 第 11 章 · 设计新闻动态系统
 [ByteByteGo · Design A News Feed System](https://bytebytego.com/courses/system-design-interview/design-a-news-feed-system)
 {.case-original}

@@ -1,4 +1,3 @@
-# 
 # 第 14 章 · 设计 YouTube
 [ByteByteGo · Design YouTube](https://bytebytego.com/courses/system-design-interview/design-youtube)
 {.case-original}

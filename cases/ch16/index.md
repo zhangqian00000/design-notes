@@ -1,4 +1,3 @@
-# 
 # 第 16 章 · 设计附近地点搜索服务
 [ByteByteGo · Proximity Service](https://bytebytego.com/courses/system-design-interview/proximity-service)
 {.case-original}

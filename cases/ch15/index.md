@@ -1,4 +1,3 @@
-# 
 # 第 15 章 · 设计 Google Drive
 [ByteByteGo · Design Google Drive](https://bytebytego.com/courses/system-design-interview/design-google-drive)
 {.case-original}

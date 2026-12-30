@@ -56,8 +56,8 @@
 <link rel="next" href="/design-notes/cases/ch7/"><meta name="robots" content="index, follow">
 
 
-<title>设计笔记</title>
-<meta name="description" content="第 6 章 · 设计键值存储 ByteByteGo · Design A Key-value Store
+<title>第 6 章 · 设计键值存储 | 设计笔记</title>
+<meta name="description" content="ByteByteGo · Design A Key-value Store
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。
 在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：
@@ -223,8 +223,8 @@ Reference materials 参考材料
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch6/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch6/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="设计笔记">
-	<meta property="og:description" content="第 6 章 · 设计键值存储 ByteByteGo · Design A Key-value Store
+	<meta property="og:title" content="第 6 章 · 设计键值存储">
+	<meta property="og:description" content="ByteByteGo · Design A Key-value Store
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。
 在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：
@@ -389,11 +389,11 @@ Reference materials 参考材料
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 6 章 · 设计键值存储 ByteByteGo · Design A Key-value Store\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。\n在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：\n纯文本键：“last_logged_in_at”\n哈希密钥：253DDEC4\n键值对中的值可以是字符串、列表、对象等。在键值存储中，该值通常被视为不透明对象，例如 Amazon dynamo [1]、Memcached [2]、Redis [3] 等。\n以下是键值存储中的一个数据片段：\n键 值 145 john 147 bob 160 julia 表1\n在本章中，您将被要求设计一个支持以下操作的键值存储：\n插入与“key”相关的“value”\n获取与“key”相关的“值”\n理解问题并确定设计范围 没有完美的设计。每种设计都在读、写和内存使用方面实现了特定的平衡。另一个必须在一致性和可用性之间做出权衡。在本章中，我们将设计一个包含以下特征的键值存储：\n键值对的大小很小：小于 10 KB。\n存储大数据的能力。\n高可用性：即使在故障发生时，系统也能迅速响应。\n高可扩展性：系统可扩展以支持大型数据集。\n自动扩展：服务器的添加/删除应根据流量自动进行。\nTunable consistency. 可调一致性。\nLow latency. 低延迟。\n单服务器键值存储\n开发一个位于单台服务器上的键值存储非常简单。一种直观的方法是将键值对存储在哈希表中，这样所有内容都能保存在内存中。尽管内存访问很快，但由于空间限制，要将所有内容塞进内存中可能几乎不可能。可以进行两种优化，以便在单台服务器中容纳更多数据：\nData compression 数据压缩\n只将常用数据存储在内存中，其余存储在磁盘上\n即便经过这些优化，单个服务器也能很快达到其容量。支持大数据需要分布式键值存储。\n分布式键值存储 分布式键值存储也称为分布式哈希表，它将键值对分配到多个服务器之间。在设计分布式系统时，理解 CAP（一致性、可用性和分区容忍性）定理非常重要。\n定理\nCAP 定理指出，分布式系统不可能同时提供这三种保证中的超过两项：一致性、可用性和分区容忍度。让我们先确定几个定义。\n一致性 ：一致性意味着所有客户端无论连接到哪个节点，都能同时看到相同的数据。\n可用性： 可用性意味着任何请求数据的客户端即使部分节点宕机，也会收到响应。\n分区容忍： 分区表示两个节点之间的通信中断。分区容忍意味着系统在存在网络分区的情况下仍能继续运行。\nCAP 定理指出，必须牺牲其中一个性质，以支持这三个性质中的两个，如图 1 所示。\n如今，键值存储是根据它们支持的两个 CAP 特性进行分类的：\n（一致性与分区容忍）系统 ：CP 键值存储支持一致性和分区容忍，同时牺牲可用性。\n（可用性与分区容忍）系统 ：AP 键值存储支持可用性和分区容忍，同时牺牲一致性。\n（一致性与可用性）系统 ：CA 键值存储在牺牲分区容差的同时，支持一致性和可用性。由于网络故障不可避免，分布式系统必须容忍网络分区。因此，CA 系统无法在现实应用中存在。\n你上面看到的内容主要是定义部分。为了更容易理解，让我们看看一些具体例子。在分布式系统中，数据通常会被复制多次。假设数据复制到三个副本节点上，n1、n2 和 n3，如图 2 所示。\nIdeal situation 理想位置\n在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。\n现实世界的分布式系统\n在分布式系统中，分区无法避免，一旦出现分区，我们必须在一致性和可用性之间做出选择。在图 3 中，n3 下沉，无法与 n1 和 n2 通信。如果客户端将数据写入 n1 或 n2，则数据无法传播到 n3。如果数据写入 n3，但尚未传播到 n1 和 n2，n1 和 n2 的数据就会过时。\n如果我们选择一致性而非可用性（CP 系统），必须阻止对 n1 和 n2 的所有写入操作，以避免这三个服务器之间的数据不一致，从而导致系统无法使用。银行系统通常有非常高且一致的要求。例如，银行系统显示最新的余额信息至关重要。如果由于网络分区导致不一致，银行系统会在不一致问题解决前返回错误。\n然而，如果我们选择可用性而非一致性（AP 系统），系统会持续接受读取，尽管它可能返回过时的数据。对于写入，n1 和 n2 会继续接受写入，当网络分区解析完成时，数据会同步到 n3。\n选择适合您用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。\nSystem components 系统组件 在本节中，我们将讨论构建键值存储所使用的核心组件和技术：\nData partition 数据分区\nData replication 数据复制\nConsistency 一致性\n不一致解决\nHandling failures 处理故障\n系统架构示意图\nWrite path 写入路径\nRead path 读取路径\n以下内容主要基于三种流行的键值存储系统：Dynamo [4]、Cassandra [5]和 BigTable [6]。\nData partition 数据分区 对于大型应用来说，无法将完整数据集装入单一服务器。实现这一点最简单的方法是将数据拆分成更小的分区，并存储在多个服务器中。在数据划分过程中存在两个挑战：\n将数据均匀分布到多台服务器之间。\n在添加或移除节点时，尽量减少数据流动。\n前一章讨论的一致性哈希是解决这些问题的一种极佳方法。让我们重新探讨一下一致性哈希在高层次上是如何工作的。\n首先，服务器被放置在哈希环上。在图 4 中，八台服务器（由 s0、s1、…、s7 表示）放置在哈希环上。\n接着，将密钥哈希到同一个环上，并在顺时针方向移动时存储在遇到的第一个服务器上。例如，key0 是用这个逻辑存储在 s1 中的。\n使用一致哈希来分区数据具有以下优势：\n自动扩展： 服务器可根据负载自动添加或移除。\n异构性： 服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。\nData replication 数据复制 为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将密钥映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在图 5（N = 3）中，key0 在 s1、s2 和 s3 处被复制。\n对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。\n同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。\nConsistency 一致性\n由于数据在多个节点上复制，因此必须在多个副本之间同步。法定人数共识可以保证读写操作的一致性。让我们先定义几个定义。\n副本数量\n写入法定人数为 W。要将写入操作视为成功，写入操作必须从 W 个副本获得确认。\n规模为 R 的读法定人数。要将读取操作视为成功，必须等待至少 R 个副本的响应。\n考虑图 6 中 N=3 的示例。\n并不意味着数据写入在同一台服务器上。例如，在图 6 中的配置中，数据在 s0、s1 和 s2 处被复制。W = 1 表示协调者必须至少收到一次确认，写入操作才被视为成功。例如，如果我们从 s1 收到确认，就不必再等待来自 s0 和 s2 的确认。协调者充当客户端与节点之间的代理角色。\n和 N 的配置是延迟与一致性之间的典型权衡。如果 W = 1 或 R = 1，则操作会很快返回，因为协调者只需等待任一副本的响应。如果 W 或 R \u003e 1，系统能提供更好的一致性;然而，查询速度会变慢，因为协调者必须等待最慢副本的响应。\n如果 W + R \u003e N，则强一致性是有保证的，因为必须至少存在一个重叠节点，并且拥有最新数据以确保一致性。\n如何配置 N、W 和 R 以适应我们的使用场景？以下是一些可能的设置：\n如果 R = 1 且 W = N，系统就优化为快速读取。\n如果 W = 1 且 R = N，系统就为快速写入进行了优化。\n如果 W + R \u003e N，则保证强一致性（通常为 N = 3，W = R = 2）。\n如果 W + R \u003c= N，则不保证强一致性。\n根据需求，我们可以调整 W、R、N 的数值，以达到所需的一致性水平。\nConsistency models 一致性模型 一致性模型是设计关键值存储时需要考虑的另一个重要因素。一致性模型定义了数据一致性的程度，存在广泛的相容性模型：\n强一致性：任何读取操作都会返回与最新写入数据项结果相对应的值。客户永远不会看到过时的数据。\n一致性较弱：后续读取操作可能看不到最新值。\n最终一致性：这是一种弱一致性的具体形式。只要有足够时间，所有更新都会被传播，所有副本都是一致的。\n强一致性通常通过强制副本在所有副本都同意当前写入前不接受新的读写来实现。这种方法对于高可用系统来说并不理想，因为它可能会阻断新的操作。Dynamo 和 Cassandra 采用了最终一致性模式，这是我们推荐的键值存储一致性模型。通过并发写入，最终一致性允许不一致的值进入系统，迫使客户端读取这些值进行对应。下一节将解释与版本控制相关的对账工作原理。\n不一致解决：版本控制\n复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：\n如图 7 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。\n接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如图 8 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。\n在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看矢量时钟是如何工作的。\n矢量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。\n假设向量时钟由 D（[S1， v1]， [S2， v2]， …， [Sn， vn]） 表示，其中 D 是一个数据项，v1 是一个版本计数器，而 s1 是一个服务器编号，依此类推。如果数据项 D 写入服务器 Si，系统必须执行以下任务之一。\n如果存在 [Si， vi] 则增量 vi。\n否则，请创建新条目 [Si， 1]。\n上述抽象逻辑通过图9所示的具体例子加以解释。\n客户端向系统写入数据项 D1，写入由服务器 Sx 处理，Sx 现在拥有向量时钟 D1[（Sx， 1）]。\n另一个客户端读取最新的 D1，将其更新为 D2，然后写回。D2 是从 D1 衍生出来的，所以它会覆盖 D1。假设写入由同一服务器 Sx 处理，该服务器现在拥有向量时钟 D2（[Sx， 2]））。\n另一个客户端读取最新的 D2，更新为 D3，然后再写回。假设写入由服务器 Sy 处理，其向量时钟为 D3（[Sx， 2]， [Sy， 1]））。\n另一个客户端读取最新的 D2，更新为 D4，然后写回它。假设写入由服务器 Sz 处理，该服务器现在有 D4（[Sx， 2]， [Sz， 1]））。\n当另一个客户端读取 D3 和 D4 时，发现冲突，这是由于数据项 D2 同时被 Sy 和 Sz 修改引起的。冲突由客户端解决，更新后的数据会发送到服务器。假设写入由 Sx 处理，现在 Sx 具有 D5（[Sx， 3]， [Sy， 1]， [Sz， 1]）。 我们稍后会解释如何发现冲突。\n利用向量时钟，如果 Y 的向量时钟中每个参与者的版本计数器大于或等于版本 X 的计数器，那么就很容易判断版本 X 是版本 Y 的祖先（即无冲突）。 例如，向量时钟 D（[s0， 1]， [s1， 1]）] 是 D（[s0， 1]， [s1， 2]） 的祖先。因此，没有任何冲突记录。\n同样，如果 Y 的向量时钟中存在任何一个计数器小于 X 中对应计数器的计数器，那么你就可以判断，版本 X 是 Y 的兄弟节点（即存在冲突）。例如，以下两个向量时钟表示存在冲突：D（[s0， 1]， [s1， 2]） 和 D（[s0， 2]， [s1， 1]）。\n尽管矢量时钟可以解决冲突，但仍有两个显著缺点。首先，向量时钟会给客户端带来复杂性，因为它需要实现冲突解决逻辑。\n其次，向量时钟中的 [服务器：版本] 对可能会快速增长。为解决这个问题，我们设定长度阈值，如果超过限制，则移除最早的对。这可能导致调和效率低下，因为无法准确确定后代关系。然而，根据 Dynamo 纸张[4]的数据，亚马逊在生产阶段尚未遇到过这一问题;因此，这对大多数公司来说可能是可接受的解决方案。\nHandling failures 处理故障 像任何大型大规模系统一样，故障不仅不可避免，而且很常见。处理失败情景非常重要。在本节中，我们首先介绍检测故障的技术。然后，我们会讨论共同的失败解决策略。\nFailure detection 故障检测 在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做令牌，至少需要两个独立的信息来源。\n如图10所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。\n更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：\n每个节点维护一个节点成员列表，其中包含成员 ID 和心跳计数器。\n每个节点都会定期递增其心跳计数器。\n每个节点定期向一组随机节点发送心跳，这些节点再传播到另一组节点。\n一旦节点收到心跳信号，成员列表就会更新为最新信息。\n如果心跳未超过预先定义的时间增加，则该成员被视为离线。\n如图11所示：\n节点 s0 维护一个节点成员列表，如左侧所示。\n节点 s0 注意到节点 s2（成员 ID = 2）的心跳计数器长时间未增加。\n节点 s0 会将包含 s2 信息的心跳发送给一组随机节点。一旦其他节点确认 s2 的心跳计数器长时间未更新，s2 就会被令牌，并将该信息传播给其他节点。\n处理临时故障 在通过八卦协议检测到故障后，系统需要部署特定机制以确保可用性。在严格的法定人数方法中，读写操作可以被阻止，如法定人数共识部分所示。\n一种称为“马虎法定人数”[4]的技术用于提高可用性。系统不强制执行法定人数要求，而是选择前 W 个健康服务器进行写入，选择第一个 R 个健康服务器进行哈希环的读取。离线服务器被忽略。\n如果因网络或服务器故障导致服务器不可用，另一台服务器将临时处理请求。当服务器宕机时，更改会被推回以实现数据一致性。这一过程称为提示切换。由于图 12 中 s2 不可用，读写工作暂时由 s3 处理。当 s2 重新上线时，s3 会把数据交还给 s2。\n处理永久性故障 提示切换用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。\n引用自维基百科[7]：“哈希树或默克尔树是一种树，其中每个非叶节点都以其子节点的标签或值（叶节点的例）的哈希值令牌。哈希树允许高效且安全地验证大型数据结构的内容。”\n假设密钥空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。\n步骤 1：将密钥空间划分为桶（我们示例中为 4 个桶），如图 13 所示。使用桶作为根级节点，以维持树的有限深度。\n步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见图 14）。\n步骤 3：每个桶创建一个哈希节点（见图 15）。\n步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见图 16）。\n要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。您可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。\n使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个密钥有一百万个桶，因此每个桶只包含 1000 个密钥。\n处理数据中心宕机\n数据中心宕机可能因停电、网络中断、自然灾害等原因而发生。为了构建一个能够应对数据中心宕机的系统，跨多个数据中心复制数据至关重要。即使某个数据中心完全离线，用户仍可通过其他数据中心访问数据。\n系统架构示意图 既然我们已经讨论了设计关键值存储时的不同技术考量，现在可以将注意力转向图17所示的架构图。\n架构的主要特点如下：\n客户端通过简单的 API 与键值存储通信：get（key） 和 put（key， value）。\n协调器是一个节点，充当客户端与键值存储之间的代理。\n节点通过一致哈希分布在环上。\n系统完全去中心化，因此新增和移动节点可以实现自动化。\n数据在多个节点上复制。\n没有单一故障点，因为每个节点都有相同的职责。\n由于设计去中心化，每个节点执行许多任务，如图18所示。\nWrite path 写入路径 图 19 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra [8] 的架构。\n写入请求被持久化在提交日志文件上。\n数据被保存在内存缓存中。\n当内存缓存满或达到预定义阈值时，数据会被刷新到磁盘上的可 SST 级[9]。注意：排序字符串表（SSTable）是包含\u003c键、值\u003e对的排序列表。对于有兴趣进一步了解 SSTable 的读者，请参阅参考资料[9]。\nRead path 读取路径 当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如图20所示返回给客户端。\n如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含密钥。布隆滤波器[10]常用于解决这个问题。\n当数据不在内存中时，读取路径如图21所示。\n系统首先检查数据是否在内存中。如果没有，就进入第二步。\n如果数据不在内存中，系统会检查光晕过滤器。\n用于确定哪些 SSTable 可能包含密钥。\n返回数据集的结果。\n数据集的结果返回给客户端。\nSummary 摘要 本章涵盖许多概念和技巧。为了让你回忆一下，下表总结了分布式键值存储所采用的功能及其相应技术。\n目标或问题 采用的技术 海量数据 用一致性哈希分散负载 读高可用 复制与多数据中心部署 写高可用 版本控制与向量时钟 数据分区 一致性哈希 渐进扩容 一致性哈希 机器配置不同 一致性哈希与虚拟节点 可调一致性 法定数量机制 临时故障 宽松法定数量和提示移交 永久故障 Merkle 树 机房故障 跨数据中心复制 表2\nReference materials 参考材料\n亚马逊高可用性的关键值存储：\n卡珊德拉：https://cassandra.apache.org/\n结构化数据分布式存储系统：\n树：https://en.wikipedia.org/wiki/Merkle_tree\n建筑：https://cassandra.apache.org/doc/latest/architecture/\n布隆过滤器 https://en.wikipedia.org/wiki/Bloom_filter","headline":"设计笔记","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch6/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Key-value Store\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。\n在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：\n纯文本键：“last_logged_in_at”\n哈希密钥：253DDEC4\n键值对中的值可以是字符串、列表、对象等。在键值存储中，该值通常被视为不透明对象，例如 Amazon dynamo [1]、Memcached [2]、Redis [3] 等。\n以下是键值存储中的一个数据片段：\n键 值 145 john 147 bob 160 julia 表1\n在本章中，您将被要求设计一个支持以下操作的键值存储：\n插入与“key”相关的“value”\n获取与“key”相关的“值”\n理解问题并确定设计范围 没有完美的设计。每种设计都在读、写和内存使用方面实现了特定的平衡。另一个必须在一致性和可用性之间做出权衡。在本章中，我们将设计一个包含以下特征的键值存储：\n键值对的大小很小：小于 10 KB。\n存储大数据的能力。\n高可用性：即使在故障发生时，系统也能迅速响应。\n高可扩展性：系统可扩展以支持大型数据集。\n自动扩展：服务器的添加/删除应根据流量自动进行。\nTunable consistency. 可调一致性。\nLow latency. 低延迟。\n单服务器键值存储\n开发一个位于单台服务器上的键值存储非常简单。一种直观的方法是将键值对存储在哈希表中，这样所有内容都能保存在内存中。尽管内存访问很快，但由于空间限制，要将所有内容塞进内存中可能几乎不可能。可以进行两种优化，以便在单台服务器中容纳更多数据：\nData compression 数据压缩\n只将常用数据存储在内存中，其余存储在磁盘上\n即便经过这些优化，单个服务器也能很快达到其容量。支持大数据需要分布式键值存储。\n分布式键值存储 分布式键值存储也称为分布式哈希表，它将键值对分配到多个服务器之间。在设计分布式系统时，理解 CAP（一致性、可用性和分区容忍性）定理非常重要。\n定理\nCAP 定理指出，分布式系统不可能同时提供这三种保证中的超过两项：一致性、可用性和分区容忍度。让我们先确定几个定义。\n一致性 ：一致性意味着所有客户端无论连接到哪个节点，都能同时看到相同的数据。\n可用性： 可用性意味着任何请求数据的客户端即使部分节点宕机，也会收到响应。\n分区容忍： 分区表示两个节点之间的通信中断。分区容忍意味着系统在存在网络分区的情况下仍能继续运行。\nCAP 定理指出，必须牺牲其中一个性质，以支持这三个性质中的两个，如图 1 所示。\n如今，键值存储是根据它们支持的两个 CAP 特性进行分类的：\n（一致性与分区容忍）系统 ：CP 键值存储支持一致性和分区容忍，同时牺牲可用性。\n（可用性与分区容忍）系统 ：AP 键值存储支持可用性和分区容忍，同时牺牲一致性。\n（一致性与可用性）系统 ：CA 键值存储在牺牲分区容差的同时，支持一致性和可用性。由于网络故障不可避免，分布式系统必须容忍网络分区。因此，CA 系统无法在现实应用中存在。\n你上面看到的内容主要是定义部分。为了更容易理解，让我们看看一些具体例子。在分布式系统中，数据通常会被复制多次。假设数据复制到三个副本节点上，n1、n2 和 n3，如图 2 所示。\nIdeal situation 理想位置\n在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。\n现实世界的分布式系统\n在分布式系统中，分区无法避免，一旦出现分区，我们必须在一致性和可用性之间做出选择。在图 3 中，n3 下沉，无法与 n1 和 n2 通信。如果客户端将数据写入 n1 或 n2，则数据无法传播到 n3。如果数据写入 n3，但尚未传播到 n1 和 n2，n1 和 n2 的数据就会过时。\n如果我们选择一致性而非可用性（CP 系统），必须阻止对 n1 和 n2 的所有写入操作，以避免这三个服务器之间的数据不一致，从而导致系统无法使用。银行系统通常有非常高且一致的要求。例如，银行系统显示最新的余额信息至关重要。如果由于网络分区导致不一致，银行系统会在不一致问题解决前返回错误。\n然而，如果我们选择可用性而非一致性（AP 系统），系统会持续接受读取，尽管它可能返回过时的数据。对于写入，n1 和 n2 会继续接受写入，当网络分区解析完成时，数据会同步到 n3。\n选择适合您用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。\nSystem components 系统组件 在本节中，我们将讨论构建键值存储所使用的核心组件和技术：\nData partition 数据分区\nData replication 数据复制\nConsistency 一致性\n不一致解决\nHandling failures 处理故障\n系统架构示意图\nWrite path 写入路径\nRead path 读取路径\n以下内容主要基于三种流行的键值存储系统：Dynamo [4]、Cassandra [5]和 BigTable [6]。\nData partition 数据分区 对于大型应用来说，无法将完整数据集装入单一服务器。实现这一点最简单的方法是将数据拆分成更小的分区，并存储在多个服务器中。在数据划分过程中存在两个挑战：\n将数据均匀分布到多台服务器之间。\n在添加或移除节点时，尽量减少数据流动。\n前一章讨论的一致性哈希是解决这些问题的一种极佳方法。让我们重新探讨一下一致性哈希在高层次上是如何工作的。\n首先，服务器被放置在哈希环上。在图 4 中，八台服务器（由 s0、s1、…、s7 表示）放置在哈希环上。\n接着，将密钥哈希到同一个环上，并在顺时针方向移动时存储在遇到的第一个服务器上。例如，key0 是用这个逻辑存储在 s1 中的。\n使用一致哈希来分区数据具有以下优势：\n自动扩展： 服务器可根据负载自动添加或移除。\n异构性： 服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。\nData replication 数据复制 为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将密钥映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在图 5（N = 3）中，key0 在 s1、s2 和 s3 处被复制。\n对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。\n同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。\nConsistency 一致性\n由于数据在多个节点上复制，因此必须在多个副本之间同步。法定人数共识可以保证读写操作的一致性。让我们先定义几个定义。\n副本数量\n写入法定人数为 W。要将写入操作视为成功，写入操作必须从 W 个副本获得确认。\n规模为 R 的读法定人数。要将读取操作视为成功，必须等待至少 R 个副本的响应。\n考虑图 6 中 N=3 的示例。\n并不意味着数据写入在同一台服务器上。例如，在图 6 中的配置中，数据在 s0、s1 和 s2 处被复制。W = 1 表示协调者必须至少收到一次确认，写入操作才被视为成功。例如，如果我们从 s1 收到确认，就不必再等待来自 s0 和 s2 的确认。协调者充当客户端与节点之间的代理角色。\n和 N 的配置是延迟与一致性之间的典型权衡。如果 W = 1 或 R = 1，则操作会很快返回，因为协调者只需等待任一副本的响应。如果 W 或 R \u003e 1，系统能提供更好的一致性;然而，查询速度会变慢，因为协调者必须等待最慢副本的响应。\n如果 W + R \u003e N，则强一致性是有保证的，因为必须至少存在一个重叠节点，并且拥有最新数据以确保一致性。\n如何配置 N、W 和 R 以适应我们的使用场景？以下是一些可能的设置：\n如果 R = 1 且 W = N，系统就优化为快速读取。\n如果 W = 1 且 R = N，系统就为快速写入进行了优化。\n如果 W + R \u003e N，则保证强一致性（通常为 N = 3，W = R = 2）。\n如果 W + R \u003c= N，则不保证强一致性。\n根据需求，我们可以调整 W、R、N 的数值，以达到所需的一致性水平。\nConsistency models 一致性模型 一致性模型是设计关键值存储时需要考虑的另一个重要因素。一致性模型定义了数据一致性的程度，存在广泛的相容性模型：\n强一致性：任何读取操作都会返回与最新写入数据项结果相对应的值。客户永远不会看到过时的数据。\n一致性较弱：后续读取操作可能看不到最新值。\n最终一致性：这是一种弱一致性的具体形式。只要有足够时间，所有更新都会被传播，所有副本都是一致的。\n强一致性通常通过强制副本在所有副本都同意当前写入前不接受新的读写来实现。这种方法对于高可用系统来说并不理想，因为它可能会阻断新的操作。Dynamo 和 Cassandra 采用了最终一致性模式，这是我们推荐的键值存储一致性模型。通过并发写入，最终一致性允许不一致的值进入系统，迫使客户端读取这些值进行对应。下一节将解释与版本控制相关的对账工作原理。\n不一致解决：版本控制\n复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：\n如图 7 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。\n接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如图 8 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。\n在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看矢量时钟是如何工作的。\n矢量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。\n假设向量时钟由 D（[S1， v1]， [S2， v2]， …， [Sn， vn]） 表示，其中 D 是一个数据项，v1 是一个版本计数器，而 s1 是一个服务器编号，依此类推。如果数据项 D 写入服务器 Si，系统必须执行以下任务之一。\n如果存在 [Si， vi] 则增量 vi。\n否则，请创建新条目 [Si， 1]。\n上述抽象逻辑通过图9所示的具体例子加以解释。\n客户端向系统写入数据项 D1，写入由服务器 Sx 处理，Sx 现在拥有向量时钟 D1[（Sx， 1）]。\n另一个客户端读取最新的 D1，将其更新为 D2，然后写回。D2 是从 D1 衍生出来的，所以它会覆盖 D1。假设写入由同一服务器 Sx 处理，该服务器现在拥有向量时钟 D2（[Sx， 2]））。\n另一个客户端读取最新的 D2，更新为 D3，然后再写回。假设写入由服务器 Sy 处理，其向量时钟为 D3（[Sx， 2]， [Sy， 1]））。\n另一个客户端读取最新的 D2，更新为 D4，然后写回它。假设写入由服务器 Sz 处理，该服务器现在有 D4（[Sx， 2]， [Sz， 1]））。\n当另一个客户端读取 D3 和 D4 时，发现冲突，这是由于数据项 D2 同时被 Sy 和 Sz 修改引起的。冲突由客户端解决，更新后的数据会发送到服务器。假设写入由 Sx 处理，现在 Sx 具有 D5（[Sx， 3]， [Sy， 1]， [Sz， 1]）。 我们稍后会解释如何发现冲突。\n利用向量时钟，如果 Y 的向量时钟中每个参与者的版本计数器大于或等于版本 X 的计数器，那么就很容易判断版本 X 是版本 Y 的祖先（即无冲突）。 例如，向量时钟 D（[s0， 1]， [s1， 1]）] 是 D（[s0， 1]， [s1， 2]） 的祖先。因此，没有任何冲突记录。\n同样，如果 Y 的向量时钟中存在任何一个计数器小于 X 中对应计数器的计数器，那么你就可以判断，版本 X 是 Y 的兄弟节点（即存在冲突）。例如，以下两个向量时钟表示存在冲突：D（[s0， 1]， [s1， 2]） 和 D（[s0， 2]， [s1， 1]）。\n尽管矢量时钟可以解决冲突，但仍有两个显著缺点。首先，向量时钟会给客户端带来复杂性，因为它需要实现冲突解决逻辑。\n其次，向量时钟中的 [服务器：版本] 对可能会快速增长。为解决这个问题，我们设定长度阈值，如果超过限制，则移除最早的对。这可能导致调和效率低下，因为无法准确确定后代关系。然而，根据 Dynamo 纸张[4]的数据，亚马逊在生产阶段尚未遇到过这一问题;因此，这对大多数公司来说可能是可接受的解决方案。\nHandling failures 处理故障 像任何大型大规模系统一样，故障不仅不可避免，而且很常见。处理失败情景非常重要。在本节中，我们首先介绍检测故障的技术。然后，我们会讨论共同的失败解决策略。\nFailure detection 故障检测 在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做令牌，至少需要两个独立的信息来源。\n如图10所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。\n更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：\n每个节点维护一个节点成员列表，其中包含成员 ID 和心跳计数器。\n每个节点都会定期递增其心跳计数器。\n每个节点定期向一组随机节点发送心跳，这些节点再传播到另一组节点。\n一旦节点收到心跳信号，成员列表就会更新为最新信息。\n如果心跳未超过预先定义的时间增加，则该成员被视为离线。\n如图11所示：\n节点 s0 维护一个节点成员列表，如左侧所示。\n节点 s0 注意到节点 s2（成员 ID = 2）的心跳计数器长时间未增加。\n节点 s0 会将包含 s2 信息的心跳发送给一组随机节点。一旦其他节点确认 s2 的心跳计数器长时间未更新，s2 就会被令牌，并将该信息传播给其他节点。\n处理临时故障 在通过八卦协议检测到故障后，系统需要部署特定机制以确保可用性。在严格的法定人数方法中，读写操作可以被阻止，如法定人数共识部分所示。\n一种称为“马虎法定人数”[4]的技术用于提高可用性。系统不强制执行法定人数要求，而是选择前 W 个健康服务器进行写入，选择第一个 R 个健康服务器进行哈希环的读取。离线服务器被忽略。\n如果因网络或服务器故障导致服务器不可用，另一台服务器将临时处理请求。当服务器宕机时，更改会被推回以实现数据一致性。这一过程称为提示切换。由于图 12 中 s2 不可用，读写工作暂时由 s3 处理。当 s2 重新上线时，s3 会把数据交还给 s2。\n处理永久性故障 提示切换用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。\n引用自维基百科[7]：“哈希树或默克尔树是一种树，其中每个非叶节点都以其子节点的标签或值（叶节点的例）的哈希值令牌。哈希树允许高效且安全地验证大型数据结构的内容。”\n假设密钥空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。\n步骤 1：将密钥空间划分为桶（我们示例中为 4 个桶），如图 13 所示。使用桶作为根级节点，以维持树的有限深度。\n步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见图 14）。\n步骤 3：每个桶创建一个哈希节点（见图 15）。\n步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见图 16）。\n要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。您可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。\n使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个密钥有一百万个桶，因此每个桶只包含 1000 个密钥。\n处理数据中心宕机\n数据中心宕机可能因停电、网络中断、自然灾害等原因而发生。为了构建一个能够应对数据中心宕机的系统，跨多个数据中心复制数据至关重要。即使某个数据中心完全离线，用户仍可通过其他数据中心访问数据。\n系统架构示意图 既然我们已经讨论了设计关键值存储时的不同技术考量，现在可以将注意力转向图17所示的架构图。\n架构的主要特点如下：\n客户端通过简单的 API 与键值存储通信：get（key） 和 put（key， value）。\n协调器是一个节点，充当客户端与键值存储之间的代理。\n节点通过一致哈希分布在环上。\n系统完全去中心化，因此新增和移动节点可以实现自动化。\n数据在多个节点上复制。\n没有单一故障点，因为每个节点都有相同的职责。\n由于设计去中心化，每个节点执行许多任务，如图18所示。\nWrite path 写入路径 图 19 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra [8] 的架构。\n写入请求被持久化在提交日志文件上。\n数据被保存在内存缓存中。\n当内存缓存满或达到预定义阈值时，数据会被刷新到磁盘上的可 SST 级[9]。注意：排序字符串表（SSTable）是包含\u003c键、值\u003e对的排序列表。对于有兴趣进一步了解 SSTable 的读者，请参阅参考资料[9]。\nRead path 读取路径 当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如图20所示返回给客户端。\n如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含密钥。布隆滤波器[10]常用于解决这个问题。\n当数据不在内存中时，读取路径如图21所示。\n系统首先检查数据是否在内存中。如果没有，就进入第二步。\n如果数据不在内存中，系统会检查光晕过滤器。\n用于确定哪些 SSTable 可能包含密钥。\n返回数据集的结果。\n数据集的结果返回给客户端。\nSummary 摘要 本章涵盖许多概念和技巧。为了让你回忆一下，下表总结了分布式键值存储所采用的功能及其相应技术。\n目标或问题 采用的技术 海量数据 用一致性哈希分散负载 读高可用 复制与多数据中心部署 写高可用 版本控制与向量时钟 数据分区 一致性哈希 渐进扩容 一致性哈希 机器配置不同 一致性哈希与虚拟节点 可调一致性 法定数量机制 临时故障 宽松法定数量和提示移交 永久故障 Merkle 树 机房故障 跨数据中心复制 表2\nReference materials 参考材料\n亚马逊高可用性的关键值存储：\n卡珊德拉：https://cassandra.apache.org/\n结构化数据分布式存储系统：\n树：https://en.wikipedia.org/wiki/Merkle_tree\n建筑：https://cassandra.apache.org/doc/latest/architecture/\n布隆过滤器 https://en.wikipedia.org/wiki/Bloom_filter","headline":"第 6 章 · 设计键值存储","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch6/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch6/","name":"第 6 章 · 设计键值存储","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="设计笔记">
-	<meta name="twitter:description" content="第 6 章 · 设计键值存储 ByteByteGo · Design A Key-value Store
+	<meta name="twitter:title" content="第 6 章 · 设计键值存储">
+	<meta name="twitter:description" content="ByteByteGo · Design A Key-value Store
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。
 在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：
@@ -594,6 +594,8 @@ Reference materials 参考材料
 <script defer src="/design-notes/case-reader.js"></script>
 
 
+<link rel="stylesheet" href="/design-notes/review.css">
+
 
 
 
@@ -610,7 +612,7 @@ Reference materials 参考材料
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4bd5ecc1e1"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4cdb32b4ea"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -751,7 +753,7 @@ Reference materials 参考材料
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=4bd5ecc1e1" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=4cdb32b4ea" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -764,7 +766,7 @@ Reference materials 参考材料
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=4bd5ecc1e1" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=4cdb32b4ea" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -772,7 +774,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=4bd5ecc1e1" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=4cdb32b4ea" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -780,7 +782,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=4bd5ecc1e1" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=4cdb32b4ea" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -788,7 +790,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=4bd5ecc1e1" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=4cdb32b4ea" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -796,7 +798,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=4bd5ecc1e1" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=4cdb32b4ea" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -804,7 +806,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=4bd5ecc1e1" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=4cdb32b4ea" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -812,7 +814,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=4bd5ecc1e1" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=4cdb32b4ea" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -820,7 +822,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=4bd5ecc1e1" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=4cdb32b4ea" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -828,7 +830,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=4bd5ecc1e1" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=4cdb32b4ea" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -836,7 +838,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=4bd5ecc1e1" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=4cdb32b4ea" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -844,7 +846,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=4bd5ecc1e1" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=4cdb32b4ea" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -852,7 +854,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=4bd5ecc1e1" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=4cdb32b4ea" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -860,7 +862,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=4bd5ecc1e1" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=4cdb32b4ea" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -868,7 +870,7 @@ Reference materials 参考材料
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=4bd5ecc1e1" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=4cdb32b4ea" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -890,6 +892,14 @@ Reference materials 参考材料
     </div><div id="m-design-notescases-children" class="td-shell-tree__children td-is-open">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch2-li">
     <div class="td-shell-tree__row">
       <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
@@ -906,115 +916,107 @@ Reference materials 参考材料
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch1-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch1/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch1"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch10-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch10/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch10"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch11-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch11/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch11"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch12-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch12/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch12"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch13-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch13/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch13"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch14-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch14/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch14"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch15-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch15/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch15"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch16-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch16/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch16"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch4-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch4/" title=""
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
         class="td-shell-tree__link"
-        id="m-design-notescasesch4"><span></span></a>
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch5-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch5/" title=""
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
         class="td-shell-tree__link"
-        id="m-design-notescasesch5"><span></span></a>
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
       id="m-design-notescasesch6-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/cases/ch6/" aria-current="page" title=""
+      <a href="/design-notes/cases/ch6/" aria-current="page" title="第 6 章 · 设计键值存储"
         class="td-shell-tree__link active"
-        id="m-design-notescasesch6"><span></span></a>
+        id="m-design-notescasesch6"><span>第 6 章 · 设计键值存储</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch7-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch7/" title=""
+      <a href="/design-notes/cases/ch7/" title="第 7 章 · 设计分布式唯一 ID 生成器"
         class="td-shell-tree__link"
-        id="m-design-notescasesch7"><span></span></a>
+        id="m-design-notescasesch7"><span>第 7 章 · 设计分布式唯一 ID 生成器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch8-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch8/" title=""
+      <a href="/design-notes/cases/ch8/" title="第 8 章 · 设计短网址系统"
         class="td-shell-tree__link"
-        id="m-design-notescasesch8"><span></span></a>
+        id="m-design-notescasesch8"><span>第 8 章 · 设计短网址系统</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch9-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch9/" title=""
+      <a href="/design-notes/cases/ch9/" title="第 9 章 · 设计网络爬虫"
         class="td-shell-tree__link"
-        id="m-design-notescasesch9"><span></span></a>
+        id="m-design-notescasesch9"><span>第 9 章 · 设计网络爬虫</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch10/" title="第 10 章 · 设计通知系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch10"><span>第 10 章 · 设计通知系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch11/" title="第 11 章 · 设计新闻动态系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch11"><span>第 11 章 · 设计新闻动态系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch12/" title="第 12 章 · 设计聊天系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch12"><span>第 12 章 · 设计聊天系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch13/" title="第 13 章 · 设计搜索自动补全系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch13"><span>第 13 章 · 设计搜索自动补全系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch14/" title="第 14 章 · 设计 YouTube"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch14"><span>第 14 章 · 设计 YouTube</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch15/" title="第 15 章 · 设计 Google Drive"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch15"><span>第 15 章 · 设计 Google Drive</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
       
     </div>
   </li></ul>
@@ -1407,7 +1409,7 @@ Reference materials 参考材料
       <li class="breadcrumb-item">
         <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        </li>
+        第 6 章 · 设计键值存储</li>
   </ol>
 </nav>
 
@@ -1441,16 +1443,14 @@ Reference materials 参考材料
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1></h1>
+  <h1>第 6 章 · 设计键值存储</h1>
 </div>
 
 	
 	<header class="td-article-meta">
 		
 </header>
-	<h1 id="第-6-章--设计键值存储">第 6 章 · 设计键值存储<a class="td-heading-self-link" href="#%e7%ac%ac-6-%e7%ab%a0--%e8%ae%be%e8%ae%a1%e9%94%ae%e5%80%bc%e5%ad%98%e5%82%a8" aria-label="链接到此标题"></a>
-</h1>
-<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-key-value-store">ByteByteGo · Design A Key-value Store</a></p>
+	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-key-value-store">ByteByteGo · Design A Key-value Store</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch6/#review">术语速查</a> <a href="/design-notes/cases/ch6/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch6/#study-points">知识点清单</a> <a href="/design-notes/cases/ch6/#relations">逻辑关系</a> <a href="/design-notes/cases/ch6/#mixups">易混淆点</a> <a href="/design-notes/cases/ch6/#takeaway">一句话总结</a></p>
 <div class="case-article">
 <p>键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。</p>
@@ -2044,12 +2044,12 @@ Reference materials 参考材料
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
   <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch5/"
-    aria-label="上一页 - " title="" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto"></span>
+    aria-label="上一页 - 第 5 章 · 设计一致性哈希" title="第 5 章 · 设计一致性哈希" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 5 章 · 设计一致性哈希</span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/ch7/"
-    aria-label="下一页 - " title="" data-td-pager-next>
-    <span class="td-pager__title" dir="auto"></span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - 第 7 章 · 设计分布式唯一 ID 生成器" title="第 7 章 · 设计分布式唯一 ID 生成器" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 7 章 · 设计分布式唯一 ID 生成器</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -2347,8 +2347,8 @@ Reference materials 参考材料
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.ffcb3ec79d89ddf1f2bfb7fe9c7b89da.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.343357f0468dff2101cd54e521467e47.json" data-td-body-bytes="3450623"
+     data-td-index-src="/design-notes/offline-search-index.zh.d5e1c44550903cb67949f94738ca0f5f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.40d38ed244376bd431867a4e6feb0e19.json" data-td-body-bytes="3450110"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
@@ -2445,6 +2445,18 @@ Reference materials 参考材料
     </div>
   </div>
 </div>
-<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
+        aria-label="图片预览"
+        data-td-open-label="打开图片预览">
+  <div class="td-image-zoom__surface">
+    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
+    </button>
+    <figure class="td-image-zoom__figure">
+      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
+      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
+    </figure>
+  </div>
+</dialog>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
   </body>
 </html>

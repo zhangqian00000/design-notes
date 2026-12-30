@@ -1,4 +1,3 @@
-# 
 # 第 8 章 · 设计短网址系统
 [ByteByteGo · Design A URL Shortener](https://bytebytego.com/courses/system-design-interview/design-a-url-shortener)
 {.case-original}

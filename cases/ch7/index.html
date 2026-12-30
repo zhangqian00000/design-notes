@@ -56,8 +56,8 @@
 <link rel="next" href="/design-notes/cases/ch8/"><meta name="robots" content="index, follow">
 
 
-<title>设计笔记</title>
-<meta name="description" content="第 7 章 · 设计分布式唯一 ID 生成器 ByteByteGo · Design A Unique ID Generator In Distributed Systems
+<title>第 7 章 · 设计分布式唯一 ID 生成器 | 设计笔记</title>
+<meta name="description" content="ByteByteGo · Design A Unique ID Generator In Distributed Systems
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。
 以下是一些唯一 ID 的示例：
@@ -137,8 +137,8 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch7/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch7/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="设计笔记">
-	<meta property="og:description" content="第 7 章 · 设计分布式唯一 ID 生成器 ByteByteGo · Design A Unique ID Generator In Distributed Systems
+	<meta property="og:title" content="第 7 章 · 设计分布式唯一 ID 生成器">
+	<meta property="og:description" content="ByteByteGo · Design A Unique ID Generator In Distributed Systems
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。
 以下是一些唯一 ID 的示例：
@@ -217,11 +217,11 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 7 章 · 设计分布式唯一 ID 生成器 ByteByteGo · Design A Unique ID Generator In Distributed Systems\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。\n以下是一些唯一 ID 的示例：\n第一步　理解问题，确定设计范围 提出澄清性问题是应对任何系统设计面试问题的第一步。以下是候选人与面试官互动的一个示例：\n候选人 ：唯一身份识别的特征有哪些？\n面试官 ：ID 必须唯一且可排序。\n候选人 ：每新增一条记录，ID 会增加 1 吗？\n面试官 ：ID 会随时间递增，但不一定只是递增 1。晚上创建的 ID 比当天早上创建的 ID 要大。\n候选人 ：ID 只包含数值吗？\n面试官 ：是的，没错。\n候选人 ：ID 长度要求是什么？\n面试官 ：ID 应该能容纳在 64 位格式中。\n候选人 ：系统的规模如何？\n面试官 ：系统应能每秒生成 10,000 个 ID。\n上面是你可以向面试官提问的一些示例问题。理解这些要求并澄清歧义非常重要。对于这道面试问题，要求如下：\nID 必须是唯一的。\nID 仅为数值。\nID 可以支持 64 位。\n身份证按日期排序。\n能够每秒生成超过 10,000 个独立 ID。\n第二步　提出总体设计并达成共识。\n在分布式系统中，可以使用多种选项生成唯一的 ID。我们考虑的选项包括：\n多主复制\n通用唯一标识符（UUID）\nTicket server 工单服务器\n推特的“雪花式”做法\n让我们来看看它们各自的运作方式，以及每种选项的优缺点。\n多主复制 如图2所示，第一种方法是多主复制。\n这种方法利用了数据库的 auto_increment 功能。我们不是将下一个 ID 增加 1，而是增加 k，其中 k 是正在使用的数据库服务器数量。如图 2 所示，下一个要生成的 ID 等于同一服务器上一个 ID 加 2。这解决了一些可扩展性问题，因为 ID 可以随数据库服务器数量扩展。然而，这种策略存在一些主要缺点：\n多个数据中心难以扩展\nID 不会随着时间推移在多个服务器上增加。\n添加或移除服务器时，扩展性不佳。\nUUID 是获取唯一 ID 的另一种简单方式。UUID 是一个 128 位的数字，用于识别计算机系统中的信息。UUID 被串通的可能性非常低。引用维基百科的话：“在每秒产生 10 亿个 UUID 持续约 100 年后，产生单一重复的概率会达到 50%”[1]。\n这里有一个 UUID 的示例：09c93e62-50b4-468d-bf8a-c07e1040bfb2。UUID 可以在服务器之间无需协调的情况下独立生成。图 3 展示了 UUID 的设计。\n在这种设计中，每个 Web 服务器都包含一个 ID 生成器，而 Web 服务器负责独立生成 ID。\n优点：\n生成 UUID 很简单。无需服务器间的协调，因此不会出现同步问题。\n该系统易于扩展，因为每个 Web 服务器都负责生成它们消耗的 ID。ID 生成器可以轻松地与 Web 服务器同步扩展。\n缺点：\nID 长度为 128 位，但我们要求是 64 位。\n身份证不会随着时间增加。\nID 可以是非数字的。\nTicket Server 工单服务器\n工单服务器是生成唯一 ID 的另一种有趣方式。Flicker 开发了用于生成分布式主键的工单服务器[2]。值得一提的是该系统的运作方式。\n其理念是在单一数据库服务器（工单服务器）中使用集中式 auto_increment 功能。想了解更多相关内容，请参阅 fllicker 的工程博客文章 [2]。\n优点：\nNumeric IDs. 数字 ID。\n它易于实施，适用于中小型应用。\n缺点：\n单点故障。单一工单服务器意味着如果工单服务器宕机，所有依赖它的系统都会遇到问题。为了避免单点故障，我们可以设置多个工单服务器。然而，这将带来诸如数据同步等新挑战。 推特的“雪花式”做法\n上述方法为我们提供了一些关于不同 ID 生成系统如何工作的概念。然而，没有一个符合我们的具体要求;因此，我们需要另一种方法。Twitter 独特的 ID 生成系统“snowflake”[3] 令人鼓舞，能够满足我们的需求。\n分而治之，是我们的好朋友。我们不是直接生成一个 ID，而是将 ID 划分为不同的部分。图 5 显示了 64 位 ID 的布局。\n每个部分将在下面进行说明。\n符号位：1位。它永远都是 0。这保留给未来用途。它有可能用于区分带符号和无符号数字。\n时间戳：41 位。从纪元或自定义纪元起的毫秒。我们使用的是 Twitter 雪花默认的纪元 1288834974657，相当于 2010 年 11 月 4 日 01：42：54 UTC。\n数据中心 ID：5 位，这意味着 2 ^ 5 = 32 个数据中心。\n机器 ID：5 位，这意味着每个数据中心有 2 ^ 5 = 32 台机器。\n序列号：12 位。对于该机器/进程生成的每一个 ID，序列号都会增加 1。该数字每毫秒被重置为 0。\n第三步　深入设计 在高层设计中，我们讨论了在分布式系统中设计唯一 ID 生成器的多种方案。我们最终采用了基于 Twitter 雪花 ID 生成器的方法。让我们深入探讨设计。为了让我们回忆一下，下面重新列出了设计图。\n数据中心 ID 和机器 ID 在启动时选择，通常在系统运行后固定。数据中心 ID 和机器 ID 的任何更改都需要仔细审查，因为这些值的意外更改可能导致 ID 冲突。时间戳和序列号在 ID 生成器运行时生成。\nTimestamp 时间戳 最重要的 41 位组成了时间戳部分。随着时间戳的增长，ID 可以按时间排序。图 7 展示了二进制表示如何转换为 UTC 的示例。你也可以用类似的方法将 UTC 转换回二进制表示。\n可用41位表示的最大时间戳为\n毫秒（ms），这样我们得到： ~ 69 年 = 2199023255551 毫秒 / 1000 / 365 天 / 24 小时 / 3600 秒 。这意味着 ID 生成器可以使用 69 年，而将自定义的纪元时间设在接近今天日期，可以延迟溢出时间。经过 69 年，我们将需要一个新的纪元时间，或者采用其他技术来迁移身份证。\nSequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种组合。除非在同一服务器上每毫秒生成多个 ID，否则该字段为 0。理论上，一台机器每毫秒最多可支持 4096 个新 ID。\n第四步　收尾\n在本章中，我们讨论了设计唯一 ID 生成器的不同方法：多主复制、UUID、工单服务器，以及类似 Twitter 的“雪花”式唯一 ID 生成器。我们选择 snowflake，因为它支持我们所有的使用场景，并且在分布式环境中具有可扩展性。\n如果面试结束时有额外时间，以下是一些额外的谈话要点：\n时钟同步。在我们的设计中，我们假设 ID 生成服务器的时钟相同。当服务器运行在多个核心上时，这一假设可能不成立。在多机场景中同样存在同样的挑战。时钟同步的解决方案不在本课程范围内;然而，重要的是要理解问题的存在。网络时间协议是解决这一问题的最流行的方案。对感兴趣的读者，请参阅参考资料[4]。\n节长调校。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。\n高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 通用唯一标识符：\n工单服务器：分布式唯一主键，价格低廉：\n宣布《Snowflake》：\n网络时间协议：","headline":"设计笔记","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch7/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Unique ID Generator In Distributed Systems\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。\n以下是一些唯一 ID 的示例：\n第一步　理解问题，确定设计范围 提出澄清性问题是应对任何系统设计面试问题的第一步。以下是候选人与面试官互动的一个示例：\n候选人 ：唯一身份识别的特征有哪些？\n面试官 ：ID 必须唯一且可排序。\n候选人 ：每新增一条记录，ID 会增加 1 吗？\n面试官 ：ID 会随时间递增，但不一定只是递增 1。晚上创建的 ID 比当天早上创建的 ID 要大。\n候选人 ：ID 只包含数值吗？\n面试官 ：是的，没错。\n候选人 ：ID 长度要求是什么？\n面试官 ：ID 应该能容纳在 64 位格式中。\n候选人 ：系统的规模如何？\n面试官 ：系统应能每秒生成 10,000 个 ID。\n上面是你可以向面试官提问的一些示例问题。理解这些要求并澄清歧义非常重要。对于这道面试问题，要求如下：\nID 必须是唯一的。\nID 仅为数值。\nID 可以支持 64 位。\n身份证按日期排序。\n能够每秒生成超过 10,000 个独立 ID。\n第二步　提出总体设计并达成共识。\n在分布式系统中，可以使用多种选项生成唯一的 ID。我们考虑的选项包括：\n多主复制\n通用唯一标识符（UUID）\nTicket server 工单服务器\n推特的“雪花式”做法\n让我们来看看它们各自的运作方式，以及每种选项的优缺点。\n多主复制 如图2所示，第一种方法是多主复制。\n这种方法利用了数据库的 auto_increment 功能。我们不是将下一个 ID 增加 1，而是增加 k，其中 k 是正在使用的数据库服务器数量。如图 2 所示，下一个要生成的 ID 等于同一服务器上一个 ID 加 2。这解决了一些可扩展性问题，因为 ID 可以随数据库服务器数量扩展。然而，这种策略存在一些主要缺点：\n多个数据中心难以扩展\nID 不会随着时间推移在多个服务器上增加。\n添加或移除服务器时，扩展性不佳。\nUUID 是获取唯一 ID 的另一种简单方式。UUID 是一个 128 位的数字，用于识别计算机系统中的信息。UUID 被串通的可能性非常低。引用维基百科的话：“在每秒产生 10 亿个 UUID 持续约 100 年后，产生单一重复的概率会达到 50%”[1]。\n这里有一个 UUID 的示例：09c93e62-50b4-468d-bf8a-c07e1040bfb2。UUID 可以在服务器之间无需协调的情况下独立生成。图 3 展示了 UUID 的设计。\n在这种设计中，每个 Web 服务器都包含一个 ID 生成器，而 Web 服务器负责独立生成 ID。\n优点：\n生成 UUID 很简单。无需服务器间的协调，因此不会出现同步问题。\n该系统易于扩展，因为每个 Web 服务器都负责生成它们消耗的 ID。ID 生成器可以轻松地与 Web 服务器同步扩展。\n缺点：\nID 长度为 128 位，但我们要求是 64 位。\n身份证不会随着时间增加。\nID 可以是非数字的。\nTicket Server 工单服务器\n工单服务器是生成唯一 ID 的另一种有趣方式。Flicker 开发了用于生成分布式主键的工单服务器[2]。值得一提的是该系统的运作方式。\n其理念是在单一数据库服务器（工单服务器）中使用集中式 auto_increment 功能。想了解更多相关内容，请参阅 fllicker 的工程博客文章 [2]。\n优点：\nNumeric IDs. 数字 ID。\n它易于实施，适用于中小型应用。\n缺点：\n单点故障。单一工单服务器意味着如果工单服务器宕机，所有依赖它的系统都会遇到问题。为了避免单点故障，我们可以设置多个工单服务器。然而，这将带来诸如数据同步等新挑战。 推特的“雪花式”做法\n上述方法为我们提供了一些关于不同 ID 生成系统如何工作的概念。然而，没有一个符合我们的具体要求;因此，我们需要另一种方法。Twitter 独特的 ID 生成系统“snowflake”[3] 令人鼓舞，能够满足我们的需求。\n分而治之，是我们的好朋友。我们不是直接生成一个 ID，而是将 ID 划分为不同的部分。图 5 显示了 64 位 ID 的布局。\n每个部分将在下面进行说明。\n符号位：1位。它永远都是 0。这保留给未来用途。它有可能用于区分带符号和无符号数字。\n时间戳：41 位。从纪元或自定义纪元起的毫秒。我们使用的是 Twitter 雪花默认的纪元 1288834974657，相当于 2010 年 11 月 4 日 01：42：54 UTC。\n数据中心 ID：5 位，这意味着 2 ^ 5 = 32 个数据中心。\n机器 ID：5 位，这意味着每个数据中心有 2 ^ 5 = 32 台机器。\n序列号：12 位。对于该机器/进程生成的每一个 ID，序列号都会增加 1。该数字每毫秒被重置为 0。\n第三步　深入设计 在高层设计中，我们讨论了在分布式系统中设计唯一 ID 生成器的多种方案。我们最终采用了基于 Twitter 雪花 ID 生成器的方法。让我们深入探讨设计。为了让我们回忆一下，下面重新列出了设计图。\n数据中心 ID 和机器 ID 在启动时选择，通常在系统运行后固定。数据中心 ID 和机器 ID 的任何更改都需要仔细审查，因为这些值的意外更改可能导致 ID 冲突。时间戳和序列号在 ID 生成器运行时生成。\nTimestamp 时间戳 最重要的 41 位组成了时间戳部分。随着时间戳的增长，ID 可以按时间排序。图 7 展示了二进制表示如何转换为 UTC 的示例。你也可以用类似的方法将 UTC 转换回二进制表示。\n可用41位表示的最大时间戳为\n毫秒（ms），这样我们得到： ~ 69 年 = 2199023255551 毫秒 / 1000 / 365 天 / 24 小时 / 3600 秒 。这意味着 ID 生成器可以使用 69 年，而将自定义的纪元时间设在接近今天日期，可以延迟溢出时间。经过 69 年，我们将需要一个新的纪元时间，或者采用其他技术来迁移身份证。\nSequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种组合。除非在同一服务器上每毫秒生成多个 ID，否则该字段为 0。理论上，一台机器每毫秒最多可支持 4096 个新 ID。\n第四步　收尾\n在本章中，我们讨论了设计唯一 ID 生成器的不同方法：多主复制、UUID、工单服务器，以及类似 Twitter 的“雪花”式唯一 ID 生成器。我们选择 snowflake，因为它支持我们所有的使用场景，并且在分布式环境中具有可扩展性。\n如果面试结束时有额外时间，以下是一些额外的谈话要点：\n时钟同步。在我们的设计中，我们假设 ID 生成服务器的时钟相同。当服务器运行在多个核心上时，这一假设可能不成立。在多机场景中同样存在同样的挑战。时钟同步的解决方案不在本课程范围内;然而，重要的是要理解问题的存在。网络时间协议是解决这一问题的最流行的方案。对感兴趣的读者，请参阅参考资料[4]。\n节长调校。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。\n高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 通用唯一标识符：\n工单服务器：分布式唯一主键，价格低廉：\n宣布《Snowflake》：\n网络时间协议：","headline":"第 7 章 · 设计分布式唯一 ID 生成器","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch7/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch7/","name":"第 7 章 · 设计分布式唯一 ID 生成器","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="设计笔记">
-	<meta name="twitter:description" content="第 7 章 · 设计分布式唯一 ID 生成器 ByteByteGo · Design A Unique ID Generator In Distributed Systems
+	<meta name="twitter:title" content="第 7 章 · 设计分布式唯一 ID 生成器">
+	<meta name="twitter:description" content="ByteByteGo · Design A Unique ID Generator In Distributed Systems
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。
 以下是一些唯一 ID 的示例：
@@ -336,6 +336,8 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
 <script defer src="/design-notes/case-reader.js"></script>
 
 
+<link rel="stylesheet" href="/design-notes/review.css">
+
 
 
 
@@ -352,7 +354,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4bd5ecc1e1"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4cdb32b4ea"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -493,7 +495,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=4bd5ecc1e1" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=4cdb32b4ea" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -506,7 +508,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=4bd5ecc1e1" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=4cdb32b4ea" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -514,7 +516,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=4bd5ecc1e1" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=4cdb32b4ea" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -522,7 +524,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=4bd5ecc1e1" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=4cdb32b4ea" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -530,7 +532,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=4bd5ecc1e1" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=4cdb32b4ea" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -538,7 +540,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=4bd5ecc1e1" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=4cdb32b4ea" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -546,7 +548,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=4bd5ecc1e1" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=4cdb32b4ea" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -554,7 +556,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=4bd5ecc1e1" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=4cdb32b4ea" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -562,7 +564,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=4bd5ecc1e1" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=4cdb32b4ea" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -570,7 +572,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=4bd5ecc1e1" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=4cdb32b4ea" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -578,7 +580,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=4bd5ecc1e1" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=4cdb32b4ea" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -586,7 +588,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=4bd5ecc1e1" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=4cdb32b4ea" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -594,7 +596,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=4bd5ecc1e1" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=4cdb32b4ea" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -602,7 +604,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=4bd5ecc1e1" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=4cdb32b4ea" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -610,7 +612,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=4bd5ecc1e1" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=4cdb32b4ea" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -632,6 +634,14 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
     </div><div id="m-design-notescases-children" class="td-shell-tree__children td-is-open">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch2-li">
     <div class="td-shell-tree__row">
       <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
@@ -648,115 +658,107 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch1-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch1/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch1"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch10-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch10/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch10"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch11-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch11/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch11"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch12-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch12/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch12"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch13-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch13/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch13"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch14-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch14/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch14"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch15-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch15/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch15"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch16-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch16/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch16"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch4-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch4/" title=""
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
         class="td-shell-tree__link"
-        id="m-design-notescasesch4"><span></span></a>
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch5-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch5/" title=""
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
         class="td-shell-tree__link"
-        id="m-design-notescasesch5"><span></span></a>
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch6-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch6/" title=""
+      <a href="/design-notes/cases/ch6/" title="第 6 章 · 设计键值存储"
         class="td-shell-tree__link"
-        id="m-design-notescasesch6"><span></span></a>
+        id="m-design-notescasesch6"><span>第 6 章 · 设计键值存储</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
       id="m-design-notescasesch7-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/cases/ch7/" aria-current="page" title=""
+      <a href="/design-notes/cases/ch7/" aria-current="page" title="第 7 章 · 设计分布式唯一 ID 生成器"
         class="td-shell-tree__link active"
-        id="m-design-notescasesch7"><span></span></a>
+        id="m-design-notescasesch7"><span>第 7 章 · 设计分布式唯一 ID 生成器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch8-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch8/" title=""
+      <a href="/design-notes/cases/ch8/" title="第 8 章 · 设计短网址系统"
         class="td-shell-tree__link"
-        id="m-design-notescasesch8"><span></span></a>
+        id="m-design-notescasesch8"><span>第 8 章 · 设计短网址系统</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch9-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch9/" title=""
+      <a href="/design-notes/cases/ch9/" title="第 9 章 · 设计网络爬虫"
         class="td-shell-tree__link"
-        id="m-design-notescasesch9"><span></span></a>
+        id="m-design-notescasesch9"><span>第 9 章 · 设计网络爬虫</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch10/" title="第 10 章 · 设计通知系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch10"><span>第 10 章 · 设计通知系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch11/" title="第 11 章 · 设计新闻动态系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch11"><span>第 11 章 · 设计新闻动态系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch12/" title="第 12 章 · 设计聊天系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch12"><span>第 12 章 · 设计聊天系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch13/" title="第 13 章 · 设计搜索自动补全系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch13"><span>第 13 章 · 设计搜索自动补全系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch14/" title="第 14 章 · 设计 YouTube"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch14"><span>第 14 章 · 设计 YouTube</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch15/" title="第 15 章 · 设计 Google Drive"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch15"><span>第 15 章 · 设计 Google Drive</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
       
     </div>
   </li></ul>
@@ -1149,7 +1151,7 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
       <li class="breadcrumb-item">
         <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        </li>
+        第 7 章 · 设计分布式唯一 ID 生成器</li>
   </ol>
 </nav>
 
@@ -1183,16 +1185,14 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1></h1>
+  <h1>第 7 章 · 设计分布式唯一 ID 生成器</h1>
 </div>
 
 	
 	<header class="td-article-meta">
 		
 </header>
-	<h1 id="第-7-章--设计分布式唯一-id-生成器">第 7 章 · 设计分布式唯一 ID 生成器<a class="td-heading-self-link" href="#%e7%ac%ac-7-%e7%ab%a0--%e8%ae%be%e8%ae%a1%e5%88%86%e5%b8%83%e5%bc%8f%e5%94%af%e4%b8%80-id-%e7%94%9f%e6%88%90%e5%99%a8" aria-label="链接到此标题"></a>
-</h1>
-<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-unique-id-generator-in-distributed-systems">ByteByteGo · Design A Unique ID Generator In Distributed Systems</a></p>
+	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-unique-id-generator-in-distributed-systems">ByteByteGo · Design A Unique ID Generator In Distributed Systems</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch7/#review">术语速查</a> <a href="/design-notes/cases/ch7/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch7/#study-points">知识点清单</a> <a href="/design-notes/cases/ch7/#relations">逻辑关系</a> <a href="/design-notes/cases/ch7/#mixups">易混淆点</a> <a href="/design-notes/cases/ch7/#takeaway">一句话总结</a></p>
 <div class="case-article">
 <p>在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。</p>
@@ -1505,12 +1505,12 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
   <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch6/"
-    aria-label="上一页 - " title="" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto"></span>
+    aria-label="上一页 - 第 6 章 · 设计键值存储" title="第 6 章 · 设计键值存储" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 6 章 · 设计键值存储</span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/ch8/"
-    aria-label="下一页 - " title="" data-td-pager-next>
-    <span class="td-pager__title" dir="auto"></span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - 第 8 章 · 设计短网址系统" title="第 8 章 · 设计短网址系统" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 8 章 · 设计短网址系统</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -1790,8 +1790,8 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.ffcb3ec79d89ddf1f2bfb7fe9c7b89da.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.343357f0468dff2101cd54e521467e47.json" data-td-body-bytes="3450623"
+     data-td-index-src="/design-notes/offline-search-index.zh.d5e1c44550903cb67949f94738ca0f5f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.40d38ed244376bd431867a4e6feb0e19.json" data-td-body-bytes="3450110"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
@@ -1888,6 +1888,18 @@ Sequence number 序列号 序列号为 12 位，这意味着 2 ^ 12 = 4096 种�
     </div>
   </div>
 </div>
-<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
+        aria-label="图片预览"
+        data-td-open-label="打开图片预览">
+  <div class="td-image-zoom__surface">
+    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
+    </button>
+    <figure class="td-image-zoom__figure">
+      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
+      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
+    </figure>
+  </div>
+</dialog>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
   </body>
 </html>

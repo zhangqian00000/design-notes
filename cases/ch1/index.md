@@ -1,4 +1,3 @@
-# 
 # 第 1 章 · 从零扩展到数百万用户
 [ByteByteGo · Scale From Zero To Millions Of Users](https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users)
 {.case-original}

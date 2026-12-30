@@ -1,4 +1,3 @@
-# 
 # 第 6 章 · 设计键值存储
 [ByteByteGo · Design A Key-value Store](https://bytebytego.com/courses/system-design-interview/design-a-key-value-store)
 {.case-original}

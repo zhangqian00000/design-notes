@@ -56,8 +56,8 @@
 <link rel="next" href="/design-notes/cases/ch16/"><meta name="robots" content="index, follow">
 
 
-<title>设计笔记</title>
-<meta name="description" content="第 15 章 · 设计 Google Drive ByteByteGo · Design Google Drive
+<title>第 15 章 · 设计 Google Drive | 设计笔记</title>
+<meta name="description" content="ByteByteGo · Design Google Drive
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。
 在进入设计之前，让我们先花点时间了解一下 Google Drive。Google 云端硬盘是一款文件存储与同步服务，帮助您将文档、照片、视频及其他文件存储到云端。你可以在任何电脑、智能手机和平板电脑上访问你的文件。您可以轻松与朋友、家人和同事共享这些文件[1]。图 1 和图 15-2 分别展示了 Google Drive 在浏览器和移动应用上的样子。
@@ -250,8 +250,8 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch15/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch15/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="设计笔记">
-	<meta property="og:description" content="第 15 章 · 设计 Google Drive ByteByteGo · Design Google Drive
+	<meta property="og:title" content="第 15 章 · 设计 Google Drive">
+	<meta property="og:description" content="ByteByteGo · Design Google Drive
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。
 在进入设计之前，让我们先花点时间了解一下 Google Drive。Google 云端硬盘是一款文件存储与同步服务，帮助您将文档、照片、视频及其他文件存储到云端。你可以在任何电脑、智能手机和平板电脑上访问你的文件。您可以轻松与朋友、家人和同事共享这些文件[1]。图 1 和图 15-2 分别展示了 Google Drive 在浏览器和移动应用上的样子。
@@ -443,11 +443,11 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 15 章 · 设计 Google Drive ByteByteGo · Design Google Drive\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。\n在进入设计之前，让我们先花点时间了解一下 Google Drive。Google 云端硬盘是一款文件存储与同步服务，帮助您将文档、照片、视频及其他文件存储到云端。你可以在任何电脑、智能手机和平板电脑上访问你的文件。您可以轻松与朋友、家人和同事共享这些文件[1]。图 1 和图 15-2 分别展示了 Google Drive 在浏览器和移动应用上的样子。\n第一步　理解问题，确定设计范围 设计 Google Drive 是一个大型项目，因此提出问题以缩小范围非常重要。\n候选人 ：最重要的特征是什么？\n面试官：上传和下载文件、文件同步和通知。\n候选人 ：这是移动应用、网页应用，还是两者兼有？\n面试官 ：两者都有。\n候选人 ：支持的文件格式有哪些？\n面试官 ：任何文件类型。\n候选人 ：文件需要加密吗？\n面试官 ：是的，存储中的文件必须加密。\n候选人 ：有文件大小限制吗？\n面试官 ：是的，文件必须是 10 GB 或更小。\n候选人 ：这款产品有多少用户？\n面试官 ：1000 万日。\n本章重点介绍以下特征：\n添加文件。添加文件最简单的方式是将文件拖放到 Google 云端硬盘。\nDownload files. 下载文件。\n跨多设备同步文件。当文件添加到一个设备时，它会自动同步到其他设备。\n参见文件修订。\n与您的朋友、家人和同事共享文件\n当文件被编辑、删除或与您共享时发送通知。\n本章未讨论的功能包括：\nGoogle 文档编辑与协作。Google 文档允许多人同时编辑同一份文档。这超出了我们的设计范围。 除了澄清需求外，理解非功能性需求也很重要：\n可靠性。可靠性对存储系统极为重要。数据丢失是不可接受的。\n快速同步。如果文件同步耗时过长，用户会变得不耐烦并放弃该产品。\n带宽使用。如果某个产品占用大量不必要的网络带宽，用户会感到不满意，尤其是当他们使用移动数据套餐时。\n可扩展性。系统应能应对大量流量。\n高可用性。当部分服务器离线、运行速度变慢或出现突发网络错误时，用户仍应能使用该系统。\n粗略估算 假设该应用有 5000 万注册用户和 1000 万 DAU。\n用户可获得 10GB 免费空间。\n假设用户每天上传 2 个文件。平均文件大小为 500 KB。\n读写比例为1：1。\n总分配空间：5000 万 * 10 GB = 500 Petabyte\n上传 API 的 QPS：1000 万 * 2 次上传 / 24 小时 / 3600 秒 = ~ 240\n峰值 QPS = QPS * 2 = 480\n第二步　提出总体设计并达成共识。\n我们不会从一开始展示高层设计图，而是采用稍有不同的方法。我们先从一个简单的方法开始：在单一服务器上构建所有内容。然后，逐步扩展以支持数百万用户。通过完成这个练习，它会让你重新回忆课程中涉及的一些重要主题。\n让我们先从如下列出的单台服务器配置开始：\n用于上传和下载文件的 Web 服务器。\n一个数据库，用于跟踪元数据，比如用户数据、登录信息、文件信息等。\n用于存储文件的存储系统。我们为存储文件分配了 1TB 的存储空间。\n我们花了几个小时搭建一个 Apache Web 服务器、一个 MySql 数据库，以及一个名为 drive/ 的目录作为根目录，用来存储上传的文件。在驱动器/ 目录下，有一个目录列表，称为命名空间。每个命名空间包含该用户的所有上传文件。服务器上的文件名与原始文件名保持不变。每个文件或文件夹可以通过连接命名空间和相对路径来唯一标识。\n图 3 展示了左侧 /drive 目录的样子，右侧则是展开视图的示例。\n这些 API 是什么样的？我们主要需要三个 API：上传文件、下载文件和获取文件修订。\n将文件上传到 Google 云端硬盘\n支持两种上传类型：\n简单上传。当文件大小较小时，请使用此上传类型。\n可续上传。当文件大小较大且网络中断的可能性较高时，请使用此上传类型。\n以下是可恢复上传 API 的一个示例：\nhttps://api.example.com/files/upload?uploadType=resumable 参数：\nuploadType=resumable 数据：要上传的本地文件。 可恢复上传通过以下三个步骤实现 [2]：\n发送初始请求以获取可恢复的 URL。\n上传数据并监控上传状态。\n如果上传受到干扰，请继续上传。\n从 Google Drive 下载文件\n示例 API：https://api.example.com/files/download\n参数：\n下载文件路径。 示例参数：\n{ } 获取文件修订\n示例 API：https://api.example.com/files/list_revisions\n参数：\n您想要获取修订历史的文件路径。\n返回的最大修订次数。\n示例参数：\n{ } 所有 API 都需要用户认证并使用 HTTPS。安全套接字层（SSL）保护客户端与后端服务器之间的数据传输。\n远离单一服务器\n随着更多文件上传，最终你会收到“空间满满”的警报，如图4所示。\n只剩 10 MB 的存储空间了！这是紧急情况，因为用户已经无法上传文件了。我首先想到的解决方案是对数据进行分片，这样数据就存储在多个存储服务器上。图 5 展示了基于 user_id 的分片示例。\n你熬夜设置数据库分片并密切监控。一切又恢复了顺畅的状态。您已扑灭了火灾，但仍担心存储服务器故障可能导致的数据丢失。你打听一下，你的后端专家朋友 Frank 告诉你，很多领先公司，比如 Netflix 和 Airbnb，都用 Amazon S3 做存储。“Amazon 简单存储服务（Amazon S3）是一款对象存储服务，提供业界领先的可扩展性、数据可用性、安全性和性能”[3]。你决定做些调查，看看这是否适合你。\n经过大量阅读，你对 S3 存储系统有了较好的理解，并决定将文件存储在 S3 中。Amazon S3 支持同区域复制和跨区域复制。区域是指亚马逊云服务（AWS）设有数据中心的地理区域。如图 6 所示，数据可以在同一区域（左侧）和横区域（右侧）上复制。冗余文件存储在多个区域，以防止数据丢失并确保可用性。桶就像文件系统中的一个文件夹。\n在将文件放入 S3 后，你终于可以安心睡个好觉，不用担心数据丢失。为了防止类似问题在未来再次发生，你决定进一步研究可以改进的领域。以下是你能找到的一些领域：\n负载均衡器：添加负载均衡器以分配网络流量。负载均衡器确保流量分布均匀，如果 Web 服务器宕机，它会重新分配流量。\nWeb 服务器：添加负载均衡器后，可以根据流量负载轻松新增或移除更多 Web 服务器。\n元数据数据库：将数据库移出服务器以避免单点故障。与此同时，建立数据复制和分片功能，以满足可用性和可扩展性要求。\n文件存储：Amazon S3 用于文件存储。为确保可用性和耐久性，文件会在两个不同的地理区域复制。\n应用上述改进后，您已成功将 Web 服务器、元数据数据库和文件存储从单一服务器中解耦。更新后的设计如图 7 所示。\nSync conflicts 同步冲突 对于像 Google Drive 这样的大型存储系统，同步冲突时不时会发生。当两个用户同时修改同一个文件或文件夹时，会发生冲突。我们如何解决这场冲突？我们的策略是：第一个被处理的版本获胜，之后处理的版本获得冲突。图 8 展示了同步冲突的一个示例。\n在图 8 中，用户 1 和用户 2 尝试同时更新同一个文件，但我们的系统首先处理的是用户 1 的文件。用户 1 的更新操作顺利完成，但用户 2 遇到同步冲突。我们该如何解决用户2的冲突？我们的系统会同时呈现同一文件的两个副本：用户 2 的本地副本和服务器上的最新版本（见图 9）。用户 2 可以选择合并两个文件，或用另一个版本覆盖其中一个版本。\n当多个用户同时编辑同一文档时，保持文档同步是很困难的。感兴趣的读者应参考参考资料[4][5]。\nHigh-level design 高层次设计\n图10展示了所提议的高级设计。让我们来审视系统的每个组成部分。\n用户 ：用户通过浏览器或移动应用使用该应用。\n块服务器： 块服务器会把块上传到云存储。块存储，也称为块级存储，是一种在云端环境中存储数据文件的技术。一个文件可以被拆分成多个区块，每个区块都有独特的哈希值，存储在我们的元数据数据库中。每个块被当作独立对象，存储在我们的存储系统（S3）中。要重建文件，块会按特定顺序连接。至于块大小，我们以 Dropbox 为参考：它将块的最大大小设置为 4MB [6]。\n云存储： 文件被拆分成更小的块，存储在云存储中。\n冷藏： 冷存储是一种计算机系统，用于存储非活动数据，这意味着文件在很长时间内不会被访问。\n负载均衡器 ：负载均衡器在 API 服务器之间均匀分配请求。\nAPI 服务器： 它们几乎负责除上传流程之外的所有事情。API 服务器用于用户身份验证、管理用户资料、更新文件元数据等。\n元数据数据库： 它存储用户、文件、块、版本等元数据。请注意，文件存储在云端，元数据数据库仅包含元数据。\n元数据缓存 ：部分元数据被缓存以实现快速检索。\n通知服务 ：这是一种发布/订阅系统，允许在特定事件发生时将数据从通知服务传输到客户端。在我们的具体案例中，通知服务会在文件在其他地方添加/编辑/移除时通知相关客户，以便他们提取最新更改。\n离线备份队列 ：如果客户端处于离线状态且无法提取最新文件更改，离线备份队列会存储这些信息，以便在客户端在线时同步更改。\n我们已经从高层次讨论过 Google Drive 的设计。其中一些组件较为复杂，值得仔细考察;我们将在深入分析中详细讨论这些问题。\n第三步　深入设计 在本节中，我们将详细探讨以下内容：分块服务器、元数据数据库、上传流程、下载流程、通知服务、节省存储空间以及故障处理。\nBlock servers 分块服务器 对于经常更新的大文件，每次更新发送整个文件会消耗大量带宽。为最小化传输的网络流量，提出了两种优化方案：\n三角洲同步。当文件被修改时，只有修改过的块会被同步，而不是使用同步算法[7] [8]对整个文件进行同步。\n压缩。对块施加压缩可以显著减少数据大小。因此，块会根据文件类型使用压缩算法进行压缩。例如，gzip 和 bzip2 用于压缩文本文件。压缩图片和视频需要不同的压缩算法。\n在我们的系统中，区块服务器负责上传文件的繁重工作。块服务器通过将客户端传递的文件拆分成块，压缩每个块并加密来处理文件。与其上传整个文件到存储系统，只传输修改过的块。\n图 11 显示了添加新文件时块服务器的工作方式。\n文件被拆分成更小的块。\n每个块都采用压缩算法进行压缩。\n为确保安全性，每个区块在发送到云存储前都会进行加密。\n区块会上传到云存储。\n图 12 展示了差异同步，也就是说只有修改过的块才会被传输到云存储。标注出来的“区块 2”和“区块 5”代表已更改的区块。使用 delta sync 时，只有这两个块会上传到云存储。\n分块服务器通过提供差异同步和压缩功能，让我们节省网络流量。\n高一致性要求 我们的系统天生要求高度一致性。不同客户端同时以不同方式显示文件是不可接受的。系统需要为元数据缓存层和数据库层提供强一致性。\n内存缓存默认采用最终一致性模型，这意味着不同的副本可能拥有不同的数据。为了实现强有力的一致性，我们必须确保以下几点：\n缓存副本和主缓存中的数据是一致的。\n在数据库写入时使缓存失效，以确保缓存和数据库保持相同的值。\n在关系型数据库中实现强一致性很容易，因为它保留了 ACID（原子性、一致性、隔离、耐久性）属性[9]。然而，NoSQL 数据库默认不支持 ACID 属性。ACID 属性必须通过程序化方式集成到同步逻辑中。在我们的设计中，我们选择关系型数据库，因为 ACID 本身就已得到支持。\nMetadata database 元数据数据库\n图 13 展示了数据库架构的设计。请注意，这是一个高度简化的版本，因为它只包含最重要的表格和有趣的字段。\n用户 ：用户表包含用户的基本信息，如用户名、电子邮件、头像等。\n设备 ：设备表存储设备信息。Push_id 用于发送和接收移动推送通知。请注意，一个用户可以拥有多个设备。\n命名空间 ：命名空间是用户的根目录。\n文件： 文件表存储与最新文件相关的所有内容。\n它存储文件的版本历史。现有行为只读，以保持文件修订历史的完整性。\n块 ：它存储与文件块相关的一切。任何版本的文件都可以通过按正确顺序连接所有块来重建。\nUpload flow 上传流程 让我们来讨论一下当客户端上传文件时会发生什么。为了更好地理解流动，我们绘制了如图14所示的序列图。\n在图 14 中，有两个请求是同时发送的：添加文件元数据并将文件上传到云存储。这两个请求都来自客户端 1。\n添加文件元数据\n客户端 1 发送请求，要求添加新文件的元数据。\n将新文件元数据存储在元数据数据库中，并将文件上传状态更改为“待处理”。\n通知通知服务正在添加新文件。\n通知服务通知相关客户端（客户端2）文件正在上传。\n将文件上传到云存储\n客户端 1 将文件内容上传到块服务器。\n块服务器将文件分块成块，对这些块进行压缩、加密，然后上传到云存储。\n文件上传后，云存储会触发上传完成回调。请求会发送到 API 服务器。\n元数据数据库中的文件状态更改为“已上传”。\n通知通知服务文件状态已更改为“已上传”。\n通知服务通知相关客户端（客户端2）文件已完全上传。\n当文件被编辑时，流程是类似的，因此我们不会重复。\nDownload flow 下载流程 当文件在其他地方被添加或编辑时，下载流程会被触发。客户端如何知道文件是被其他客户端添加或编辑的？客户可以通过两种方式了解：\n如果客户端 A 在线，而文件被另一客户端更改，通知服务会通知客户端 A 某处发生了更改，因此需要提取最新数据。\n如果客户端 A 离线且文件被其他客户端更改，数据将被保存到缓存中。当离线客户端重新上线时，它会拉取最新的更改。\n一旦客户端知道文件已被更改，它首先通过 API 服务器请求元数据，然后下载模块来构建文件。图 15 显示了详细的流动情况。注意，由于空间限制，图中仅显示最重要的组件。\n通知服务通知客户端2文件在其他地方被更改。\n一旦客户端 2 知道有新更新可用，就会发送请求以获取元数据。\n服务器调用 metadata DB 以获取更改的元数据。\n元数据返回给 API 服务器。\n客户端2获取元数据。\n客户端收到元数据后，会向块服务器发送请求以下载块。\n先从云存储下载块，服务器先下载块。\n云存储将区块返回给区块服务器。\n客户端2下载所有新块以重建文件。\nNotification service 通知服务 为保持文件一致性，本地执行的文件任何变异都需要通知其他客户端以减少冲突。通知服务就是为实现这一目的而设计的。在高层面，通知服务允许在事件发生时将数据传输给客户端。以下是几个选项：\n长轮询。Dropbox 使用长轮询 [10]。\n在客户端和服务器之间提供持久连接。沟通是双向的。\n尽管两种方式都有效，我们选择长调，原因如下：\n通知服务的通信并非双向的。服务器会将文件更改的信息发送给客户端，但反过来则不会。\nWebSocket 适用于实时双向通信，例如聊天应用。对于 Google Drive，通知发送频率较低且没有数据突发。\n在长轮询中，每个客户端都建立与通知服务的长轮询连接。如果检测到文件有更改，客户端将关闭长轮询连接。关闭连接意味着客户端必须连接到元数据服务器以下载最新更改。收到响应或达到连接超时后，客户端会立即发送新的请求以保持连接开启。\n节省存储空间 为了支持文件版本历史并确保可靠性，同一文件的多个版本会存储在多个数据中心。通过频繁备份所有文件修订，存储空间可以迅速被填满。为降低存储成本，提出了三种技术：\n去重数据块。在账户层面消除冗余的块，是节省空间的简单方法。如果两个块的哈希值相同，则它们是相同的。\n采用智能数据备份策略。可以应用两种优化策略：\n设置限制：我们可以为存储的版本数量设置上限。如果达到限制，将以新版本替换最旧版本。\n只保留有价值的版本：有些文件可能会经常被编辑。例如，为一份经过大量修改的文档保存所有编辑版本，可能意味着该文件在短时间内被保存超过1000次。为了避免不必要的副本，我们可以限制保存版本的数量。我们更重视最新版本。多做实验有助于确定保存的最佳版本数量。\n将很少使用的数据迁移到冷存储。冷数据是指几个月甚至几年都没有激活的数据。像亚马逊 S3 冰川[11]这样的冷存储比 S3 便宜得多。\nFailure Handling 故障处理 大规模系统中可能发生故障，我们必须采用设计策略来应对这些故障。你的面试官可能会对你如何处理以下系统故障感兴趣：\n负载均衡器故障：如果负载均衡器发生故障，次级服务器会激活并接收流量。负载均衡器通常通过心跳（heartbeat）来相互监控，心跳是负载均衡器之间定期发送的信号。如果负载均衡器一段时间内未发送心跳信号，则视为失败。\n分块服务器失败：如果块服务器发生故障，其他服务器会接收未完成或待处理的作业。\n云存储故障：S3 存储桶在不同区域被复制多次。如果某一区域文件不可用，可以从不同区域获取文件。\nAPI 服务器故障：这是一个无状态服务。如果某个 API 服务器发生故障，流量会被负载均衡器重定向到其他 API 服务器。\n元数据缓存失败：元数据缓存服务器会被复制多次。如果一个节点宕机，你仍然可以访问其他节点获取数据。我们将启动一个新的缓存服务器来替换故障的缓存服务器。\n元数据数据库故障。\n主节点倒下：如果主节点倒下，提升其中一个奴隶作为新主，并启用一个新的从属节点。\n从属服务器：如果某个从服务器宕机，你可以使用另一个从服务器进行读取操作，并引入另一台数据库服务器来替换故障的服务器。\n通知服务失败：每个在线用户都与通知服务器保持长时间轮询连接。因此，每个通知服务器都连接着许多用户。根据 2012 年 Dropbox 演讲[6]，每台机器开启的连接超过 100 万个。如果服务器宕机，所有长轮询连接都会丢失，因此客户端必须重新连接到另一台服务器。即使一台服务器可以保持许多连接开放，它也无法一次性重新连接所有丢失的连接。重新联系所有失去的客户是一个相对缓慢的过程。\n离线备份队列失败：队列会被复制多次。如果某个队列失败，该队列的使用者可能需要重新订阅备份队列。\n第四步　收尾\n在本章中，我们提出了一个支持 Google Drive 的系统设计。强烈的稳定性、低网络带宽和快速同步的结合使设计变得有趣。我们的设计包含两个流程：管理文件元数据和文件同步。通知服务是该系统的另一个重要组成部分。它通过长时间轮询来让客户端及时掌握文件变更情况。\n就像任何系统设计面试问题一样，没有完美的解决方案。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。了解设计和技术选择的权衡非常重要。如果还剩几分钟，你们可以讨论不同的设计选择。\n例如，我们可以直接从客户端上传文件到云存储，而无需通过块服务器。这种方法的优点是可以加快文件上传速度，因为文件只需传输一次到云存储。在我们的设计中，文件先传输到块服务器，然后再传输到云存储。然而，这种新方法也存在一些缺点：\n首先，必须在不同平台（iOS、Android、Web）上实现相同的分块、压缩和加密逻辑。它容易出错，需要大量工程投入。在我们的设计中，所有这些逻辑都集中在一个地方实现：区块服务器。\n其次，由于客户端很容易被黑客攻击或操控，在客户端实现加密逻辑并不理想。\n系统的另一个有趣演进是将在线/离线逻辑迁移到独立服务中。我们就把它称作“在场服务”吧。通过将在线状态服务从通知服务器中迁移，在线/离线功能可以轻松地与其他服务进行整合。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 上传文件数据：https://developers.google.com/drive/api/v2/manage-uploads\n差分同步 https://neil.fraser.name/writing/sync/\n差分同步 YouTube 演讲：https://www.youtube.com/watch?v=S2Hp_1jqpY8\n我们如何扩展 Dropbox 的规模：https://youtu.be/PE4gwstWhmc\n算法。\n（无日期）。检索于 2015 年 4 月 18 日，来自 https://github.com/librsync/librsync\n酸：https://en.wikipedia.org/wiki/ACID\n安全白皮书：\n亚马逊 S3 冰川：https://aws.amazon.com/glacier/faqs/","headline":"设计笔记","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch15/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design Google Drive\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。\n在进入设计之前，让我们先花点时间了解一下 Google Drive。Google 云端硬盘是一款文件存储与同步服务，帮助您将文档、照片、视频及其他文件存储到云端。你可以在任何电脑、智能手机和平板电脑上访问你的文件。您可以轻松与朋友、家人和同事共享这些文件[1]。图 1 和图 15-2 分别展示了 Google Drive 在浏览器和移动应用上的样子。\n第一步　理解问题，确定设计范围 设计 Google Drive 是一个大型项目，因此提出问题以缩小范围非常重要。\n候选人 ：最重要的特征是什么？\n面试官：上传和下载文件、文件同步和通知。\n候选人 ：这是移动应用、网页应用，还是两者兼有？\n面试官 ：两者都有。\n候选人 ：支持的文件格式有哪些？\n面试官 ：任何文件类型。\n候选人 ：文件需要加密吗？\n面试官 ：是的，存储中的文件必须加密。\n候选人 ：有文件大小限制吗？\n面试官 ：是的，文件必须是 10 GB 或更小。\n候选人 ：这款产品有多少用户？\n面试官 ：1000 万日。\n本章重点介绍以下特征：\n添加文件。添加文件最简单的方式是将文件拖放到 Google 云端硬盘。\nDownload files. 下载文件。\n跨多设备同步文件。当文件添加到一个设备时，它会自动同步到其他设备。\n参见文件修订。\n与您的朋友、家人和同事共享文件\n当文件被编辑、删除或与您共享时发送通知。\n本章未讨论的功能包括：\nGoogle 文档编辑与协作。Google 文档允许多人同时编辑同一份文档。这超出了我们的设计范围。 除了澄清需求外，理解非功能性需求也很重要：\n可靠性。可靠性对存储系统极为重要。数据丢失是不可接受的。\n快速同步。如果文件同步耗时过长，用户会变得不耐烦并放弃该产品。\n带宽使用。如果某个产品占用大量不必要的网络带宽，用户会感到不满意，尤其是当他们使用移动数据套餐时。\n可扩展性。系统应能应对大量流量。\n高可用性。当部分服务器离线、运行速度变慢或出现突发网络错误时，用户仍应能使用该系统。\n粗略估算 假设该应用有 5000 万注册用户和 1000 万 DAU。\n用户可获得 10GB 免费空间。\n假设用户每天上传 2 个文件。平均文件大小为 500 KB。\n读写比例为1：1。\n总分配空间：5000 万 * 10 GB = 500 Petabyte\n上传 API 的 QPS：1000 万 * 2 次上传 / 24 小时 / 3600 秒 = ~ 240\n峰值 QPS = QPS * 2 = 480\n第二步　提出总体设计并达成共识。\n我们不会从一开始展示高层设计图，而是采用稍有不同的方法。我们先从一个简单的方法开始：在单一服务器上构建所有内容。然后，逐步扩展以支持数百万用户。通过完成这个练习，它会让你重新回忆课程中涉及的一些重要主题。\n让我们先从如下列出的单台服务器配置开始：\n用于上传和下载文件的 Web 服务器。\n一个数据库，用于跟踪元数据，比如用户数据、登录信息、文件信息等。\n用于存储文件的存储系统。我们为存储文件分配了 1TB 的存储空间。\n我们花了几个小时搭建一个 Apache Web 服务器、一个 MySql 数据库，以及一个名为 drive/ 的目录作为根目录，用来存储上传的文件。在驱动器/ 目录下，有一个目录列表，称为命名空间。每个命名空间包含该用户的所有上传文件。服务器上的文件名与原始文件名保持不变。每个文件或文件夹可以通过连接命名空间和相对路径来唯一标识。\n图 3 展示了左侧 /drive 目录的样子，右侧则是展开视图的示例。\n这些 API 是什么样的？我们主要需要三个 API：上传文件、下载文件和获取文件修订。\n将文件上传到 Google 云端硬盘\n支持两种上传类型：\n简单上传。当文件大小较小时，请使用此上传类型。\n可续上传。当文件大小较大且网络中断的可能性较高时，请使用此上传类型。\n以下是可恢复上传 API 的一个示例：\nhttps://api.example.com/files/upload?uploadType=resumable 参数：\nuploadType=resumable 数据：要上传的本地文件。 可恢复上传通过以下三个步骤实现 [2]：\n发送初始请求以获取可恢复的 URL。\n上传数据并监控上传状态。\n如果上传受到干扰，请继续上传。\n从 Google Drive 下载文件\n示例 API：https://api.example.com/files/download\n参数：\n下载文件路径。 示例参数：\n{ } 获取文件修订\n示例 API：https://api.example.com/files/list_revisions\n参数：\n您想要获取修订历史的文件路径。\n返回的最大修订次数。\n示例参数：\n{ } 所有 API 都需要用户认证并使用 HTTPS。安全套接字层（SSL）保护客户端与后端服务器之间的数据传输。\n远离单一服务器\n随着更多文件上传，最终你会收到“空间满满”的警报，如图4所示。\n只剩 10 MB 的存储空间了！这是紧急情况，因为用户已经无法上传文件了。我首先想到的解决方案是对数据进行分片，这样数据就存储在多个存储服务器上。图 5 展示了基于 user_id 的分片示例。\n你熬夜设置数据库分片并密切监控。一切又恢复了顺畅的状态。您已扑灭了火灾，但仍担心存储服务器故障可能导致的数据丢失。你打听一下，你的后端专家朋友 Frank 告诉你，很多领先公司，比如 Netflix 和 Airbnb，都用 Amazon S3 做存储。“Amazon 简单存储服务（Amazon S3）是一款对象存储服务，提供业界领先的可扩展性、数据可用性、安全性和性能”[3]。你决定做些调查，看看这是否适合你。\n经过大量阅读，你对 S3 存储系统有了较好的理解，并决定将文件存储在 S3 中。Amazon S3 支持同区域复制和跨区域复制。区域是指亚马逊云服务（AWS）设有数据中心的地理区域。如图 6 所示，数据可以在同一区域（左侧）和横区域（右侧）上复制。冗余文件存储在多个区域，以防止数据丢失并确保可用性。桶就像文件系统中的一个文件夹。\n在将文件放入 S3 后，你终于可以安心睡个好觉，不用担心数据丢失。为了防止类似问题在未来再次发生，你决定进一步研究可以改进的领域。以下是你能找到的一些领域：\n负载均衡器：添加负载均衡器以分配网络流量。负载均衡器确保流量分布均匀，如果 Web 服务器宕机，它会重新分配流量。\nWeb 服务器：添加负载均衡器后，可以根据流量负载轻松新增或移除更多 Web 服务器。\n元数据数据库：将数据库移出服务器以避免单点故障。与此同时，建立数据复制和分片功能，以满足可用性和可扩展性要求。\n文件存储：Amazon S3 用于文件存储。为确保可用性和耐久性，文件会在两个不同的地理区域复制。\n应用上述改进后，您已成功将 Web 服务器、元数据数据库和文件存储从单一服务器中解耦。更新后的设计如图 7 所示。\nSync conflicts 同步冲突 对于像 Google Drive 这样的大型存储系统，同步冲突时不时会发生。当两个用户同时修改同一个文件或文件夹时，会发生冲突。我们如何解决这场冲突？我们的策略是：第一个被处理的版本获胜，之后处理的版本获得冲突。图 8 展示了同步冲突的一个示例。\n在图 8 中，用户 1 和用户 2 尝试同时更新同一个文件，但我们的系统首先处理的是用户 1 的文件。用户 1 的更新操作顺利完成，但用户 2 遇到同步冲突。我们该如何解决用户2的冲突？我们的系统会同时呈现同一文件的两个副本：用户 2 的本地副本和服务器上的最新版本（见图 9）。用户 2 可以选择合并两个文件，或用另一个版本覆盖其中一个版本。\n当多个用户同时编辑同一文档时，保持文档同步是很困难的。感兴趣的读者应参考参考资料[4][5]。\nHigh-level design 高层次设计\n图10展示了所提议的高级设计。让我们来审视系统的每个组成部分。\n用户 ：用户通过浏览器或移动应用使用该应用。\n块服务器： 块服务器会把块上传到云存储。块存储，也称为块级存储，是一种在云端环境中存储数据文件的技术。一个文件可以被拆分成多个区块，每个区块都有独特的哈希值，存储在我们的元数据数据库中。每个块被当作独立对象，存储在我们的存储系统（S3）中。要重建文件，块会按特定顺序连接。至于块大小，我们以 Dropbox 为参考：它将块的最大大小设置为 4MB [6]。\n云存储： 文件被拆分成更小的块，存储在云存储中。\n冷藏： 冷存储是一种计算机系统，用于存储非活动数据，这意味着文件在很长时间内不会被访问。\n负载均衡器 ：负载均衡器在 API 服务器之间均匀分配请求。\nAPI 服务器： 它们几乎负责除上传流程之外的所有事情。API 服务器用于用户身份验证、管理用户资料、更新文件元数据等。\n元数据数据库： 它存储用户、文件、块、版本等元数据。请注意，文件存储在云端，元数据数据库仅包含元数据。\n元数据缓存 ：部分元数据被缓存以实现快速检索。\n通知服务 ：这是一种发布/订阅系统，允许在特定事件发生时将数据从通知服务传输到客户端。在我们的具体案例中，通知服务会在文件在其他地方添加/编辑/移除时通知相关客户，以便他们提取最新更改。\n离线备份队列 ：如果客户端处于离线状态且无法提取最新文件更改，离线备份队列会存储这些信息，以便在客户端在线时同步更改。\n我们已经从高层次讨论过 Google Drive 的设计。其中一些组件较为复杂，值得仔细考察;我们将在深入分析中详细讨论这些问题。\n第三步　深入设计 在本节中，我们将详细探讨以下内容：分块服务器、元数据数据库、上传流程、下载流程、通知服务、节省存储空间以及故障处理。\nBlock servers 分块服务器 对于经常更新的大文件，每次更新发送整个文件会消耗大量带宽。为最小化传输的网络流量，提出了两种优化方案：\n三角洲同步。当文件被修改时，只有修改过的块会被同步，而不是使用同步算法[7] [8]对整个文件进行同步。\n压缩。对块施加压缩可以显著减少数据大小。因此，块会根据文件类型使用压缩算法进行压缩。例如，gzip 和 bzip2 用于压缩文本文件。压缩图片和视频需要不同的压缩算法。\n在我们的系统中，区块服务器负责上传文件的繁重工作。块服务器通过将客户端传递的文件拆分成块，压缩每个块并加密来处理文件。与其上传整个文件到存储系统，只传输修改过的块。\n图 11 显示了添加新文件时块服务器的工作方式。\n文件被拆分成更小的块。\n每个块都采用压缩算法进行压缩。\n为确保安全性，每个区块在发送到云存储前都会进行加密。\n区块会上传到云存储。\n图 12 展示了差异同步，也就是说只有修改过的块才会被传输到云存储。标注出来的“区块 2”和“区块 5”代表已更改的区块。使用 delta sync 时，只有这两个块会上传到云存储。\n分块服务器通过提供差异同步和压缩功能，让我们节省网络流量。\n高一致性要求 我们的系统天生要求高度一致性。不同客户端同时以不同方式显示文件是不可接受的。系统需要为元数据缓存层和数据库层提供强一致性。\n内存缓存默认采用最终一致性模型，这意味着不同的副本可能拥有不同的数据。为了实现强有力的一致性，我们必须确保以下几点：\n缓存副本和主缓存中的数据是一致的。\n在数据库写入时使缓存失效，以确保缓存和数据库保持相同的值。\n在关系型数据库中实现强一致性很容易，因为它保留了 ACID（原子性、一致性、隔离、耐久性）属性[9]。然而，NoSQL 数据库默认不支持 ACID 属性。ACID 属性必须通过程序化方式集成到同步逻辑中。在我们的设计中，我们选择关系型数据库，因为 ACID 本身就已得到支持。\nMetadata database 元数据数据库\n图 13 展示了数据库架构的设计。请注意，这是一个高度简化的版本，因为它只包含最重要的表格和有趣的字段。\n用户 ：用户表包含用户的基本信息，如用户名、电子邮件、头像等。\n设备 ：设备表存储设备信息。Push_id 用于发送和接收移动推送通知。请注意，一个用户可以拥有多个设备。\n命名空间 ：命名空间是用户的根目录。\n文件： 文件表存储与最新文件相关的所有内容。\n它存储文件的版本历史。现有行为只读，以保持文件修订历史的完整性。\n块 ：它存储与文件块相关的一切。任何版本的文件都可以通过按正确顺序连接所有块来重建。\nUpload flow 上传流程 让我们来讨论一下当客户端上传文件时会发生什么。为了更好地理解流动，我们绘制了如图14所示的序列图。\n在图 14 中，有两个请求是同时发送的：添加文件元数据并将文件上传到云存储。这两个请求都来自客户端 1。\n添加文件元数据\n客户端 1 发送请求，要求添加新文件的元数据。\n将新文件元数据存储在元数据数据库中，并将文件上传状态更改为“待处理”。\n通知通知服务正在添加新文件。\n通知服务通知相关客户端（客户端2）文件正在上传。\n将文件上传到云存储\n客户端 1 将文件内容上传到块服务器。\n块服务器将文件分块成块，对这些块进行压缩、加密，然后上传到云存储。\n文件上传后，云存储会触发上传完成回调。请求会发送到 API 服务器。\n元数据数据库中的文件状态更改为“已上传”。\n通知通知服务文件状态已更改为“已上传”。\n通知服务通知相关客户端（客户端2）文件已完全上传。\n当文件被编辑时，流程是类似的，因此我们不会重复。\nDownload flow 下载流程 当文件在其他地方被添加或编辑时，下载流程会被触发。客户端如何知道文件是被其他客户端添加或编辑的？客户可以通过两种方式了解：\n如果客户端 A 在线，而文件被另一客户端更改，通知服务会通知客户端 A 某处发生了更改，因此需要提取最新数据。\n如果客户端 A 离线且文件被其他客户端更改，数据将被保存到缓存中。当离线客户端重新上线时，它会拉取最新的更改。\n一旦客户端知道文件已被更改，它首先通过 API 服务器请求元数据，然后下载模块来构建文件。图 15 显示了详细的流动情况。注意，由于空间限制，图中仅显示最重要的组件。\n通知服务通知客户端2文件在其他地方被更改。\n一旦客户端 2 知道有新更新可用，就会发送请求以获取元数据。\n服务器调用 metadata DB 以获取更改的元数据。\n元数据返回给 API 服务器。\n客户端2获取元数据。\n客户端收到元数据后，会向块服务器发送请求以下载块。\n先从云存储下载块，服务器先下载块。\n云存储将区块返回给区块服务器。\n客户端2下载所有新块以重建文件。\nNotification service 通知服务 为保持文件一致性，本地执行的文件任何变异都需要通知其他客户端以减少冲突。通知服务就是为实现这一目的而设计的。在高层面，通知服务允许在事件发生时将数据传输给客户端。以下是几个选项：\n长轮询。Dropbox 使用长轮询 [10]。\n在客户端和服务器之间提供持久连接。沟通是双向的。\n尽管两种方式都有效，我们选择长调，原因如下：\n通知服务的通信并非双向的。服务器会将文件更改的信息发送给客户端，但反过来则不会。\nWebSocket 适用于实时双向通信，例如聊天应用。对于 Google Drive，通知发送频率较低且没有数据突发。\n在长轮询中，每个客户端都建立与通知服务的长轮询连接。如果检测到文件有更改，客户端将关闭长轮询连接。关闭连接意味着客户端必须连接到元数据服务器以下载最新更改。收到响应或达到连接超时后，客户端会立即发送新的请求以保持连接开启。\n节省存储空间 为了支持文件版本历史并确保可靠性，同一文件的多个版本会存储在多个数据中心。通过频繁备份所有文件修订，存储空间可以迅速被填满。为降低存储成本，提出了三种技术：\n去重数据块。在账户层面消除冗余的块，是节省空间的简单方法。如果两个块的哈希值相同，则它们是相同的。\n采用智能数据备份策略。可以应用两种优化策略：\n设置限制：我们可以为存储的版本数量设置上限。如果达到限制，将以新版本替换最旧版本。\n只保留有价值的版本：有些文件可能会经常被编辑。例如，为一份经过大量修改的文档保存所有编辑版本，可能意味着该文件在短时间内被保存超过1000次。为了避免不必要的副本，我们可以限制保存版本的数量。我们更重视最新版本。多做实验有助于确定保存的最佳版本数量。\n将很少使用的数据迁移到冷存储。冷数据是指几个月甚至几年都没有激活的数据。像亚马逊 S3 冰川[11]这样的冷存储比 S3 便宜得多。\nFailure Handling 故障处理 大规模系统中可能发生故障，我们必须采用设计策略来应对这些故障。你的面试官可能会对你如何处理以下系统故障感兴趣：\n负载均衡器故障：如果负载均衡器发生故障，次级服务器会激活并接收流量。负载均衡器通常通过心跳（heartbeat）来相互监控，心跳是负载均衡器之间定期发送的信号。如果负载均衡器一段时间内未发送心跳信号，则视为失败。\n分块服务器失败：如果块服务器发生故障，其他服务器会接收未完成或待处理的作业。\n云存储故障：S3 存储桶在不同区域被复制多次。如果某一区域文件不可用，可以从不同区域获取文件。\nAPI 服务器故障：这是一个无状态服务。如果某个 API 服务器发生故障，流量会被负载均衡器重定向到其他 API 服务器。\n元数据缓存失败：元数据缓存服务器会被复制多次。如果一个节点宕机，你仍然可以访问其他节点获取数据。我们将启动一个新的缓存服务器来替换故障的缓存服务器。\n元数据数据库故障。\n主节点倒下：如果主节点倒下，提升其中一个奴隶作为新主，并启用一个新的从属节点。\n从属服务器：如果某个从服务器宕机，你可以使用另一个从服务器进行读取操作，并引入另一台数据库服务器来替换故障的服务器。\n通知服务失败：每个在线用户都与通知服务器保持长时间轮询连接。因此，每个通知服务器都连接着许多用户。根据 2012 年 Dropbox 演讲[6]，每台机器开启的连接超过 100 万个。如果服务器宕机，所有长轮询连接都会丢失，因此客户端必须重新连接到另一台服务器。即使一台服务器可以保持许多连接开放，它也无法一次性重新连接所有丢失的连接。重新联系所有失去的客户是一个相对缓慢的过程。\n离线备份队列失败：队列会被复制多次。如果某个队列失败，该队列的使用者可能需要重新订阅备份队列。\n第四步　收尾\n在本章中，我们提出了一个支持 Google Drive 的系统设计。强烈的稳定性、低网络带宽和快速同步的结合使设计变得有趣。我们的设计包含两个流程：管理文件元数据和文件同步。通知服务是该系统的另一个重要组成部分。它通过长时间轮询来让客户端及时掌握文件变更情况。\n就像任何系统设计面试问题一样，没有完美的解决方案。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。了解设计和技术选择的权衡非常重要。如果还剩几分钟，你们可以讨论不同的设计选择。\n例如，我们可以直接从客户端上传文件到云存储，而无需通过块服务器。这种方法的优点是可以加快文件上传速度，因为文件只需传输一次到云存储。在我们的设计中，文件先传输到块服务器，然后再传输到云存储。然而，这种新方法也存在一些缺点：\n首先，必须在不同平台（iOS、Android、Web）上实现相同的分块、压缩和加密逻辑。它容易出错，需要大量工程投入。在我们的设计中，所有这些逻辑都集中在一个地方实现：区块服务器。\n其次，由于客户端很容易被黑客攻击或操控，在客户端实现加密逻辑并不理想。\n系统的另一个有趣演进是将在线/离线逻辑迁移到独立服务中。我们就把它称作“在场服务”吧。通过将在线状态服务从通知服务器中迁移，在线/离线功能可以轻松地与其他服务进行整合。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 上传文件数据：https://developers.google.com/drive/api/v2/manage-uploads\n差分同步 https://neil.fraser.name/writing/sync/\n差分同步 YouTube 演讲：https://www.youtube.com/watch?v=S2Hp_1jqpY8\n我们如何扩展 Dropbox 的规模：https://youtu.be/PE4gwstWhmc\n算法。\n（无日期）。检索于 2015 年 4 月 18 日，来自 https://github.com/librsync/librsync\n酸：https://en.wikipedia.org/wiki/ACID\n安全白皮书：\n亚马逊 S3 冰川：https://aws.amazon.com/glacier/faqs/","headline":"第 15 章 · 设计 Google Drive","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch15/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch15/","name":"第 15 章 · 设计 Google Drive","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="设计笔记">
-	<meta name="twitter:description" content="第 15 章 · 设计 Google Drive ByteByteGo · Design Google Drive
+	<meta name="twitter:title" content="第 15 章 · 设计 Google Drive">
+	<meta name="twitter:description" content="ByteByteGo · Design Google Drive
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。
 在进入设计之前，让我们先花点时间了解一下 Google Drive。Google 云端硬盘是一款文件存储与同步服务，帮助您将文档、照片、视频及其他文件存储到云端。你可以在任何电脑、智能手机和平板电脑上访问你的文件。您可以轻松与朋友、家人和同事共享这些文件[1]。图 1 和图 15-2 分别展示了 Google Drive 在浏览器和移动应用上的样子。
@@ -675,6 +675,8 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
 <script defer src="/design-notes/case-reader.js"></script>
 
 
+<link rel="stylesheet" href="/design-notes/review.css">
+
 
 
 
@@ -691,7 +693,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4bd5ecc1e1"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4cdb32b4ea"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -832,7 +834,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=4bd5ecc1e1" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=4cdb32b4ea" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -845,7 +847,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=4bd5ecc1e1" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=4cdb32b4ea" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -853,7 +855,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=4bd5ecc1e1" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=4cdb32b4ea" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -861,7 +863,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=4bd5ecc1e1" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=4cdb32b4ea" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -869,7 +871,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=4bd5ecc1e1" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=4cdb32b4ea" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -877,7 +879,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=4bd5ecc1e1" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=4cdb32b4ea" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -885,7 +887,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=4bd5ecc1e1" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=4cdb32b4ea" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -893,7 +895,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=4bd5ecc1e1" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=4cdb32b4ea" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -901,7 +903,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=4bd5ecc1e1" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=4cdb32b4ea" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -909,7 +911,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=4bd5ecc1e1" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=4cdb32b4ea" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -917,7 +919,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=4bd5ecc1e1" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=4cdb32b4ea" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -925,7 +927,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=4bd5ecc1e1" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=4cdb32b4ea" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -933,7 +935,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=4bd5ecc1e1" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=4cdb32b4ea" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -941,7 +943,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=4bd5ecc1e1" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=4cdb32b4ea" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -949,7 +951,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=4bd5ecc1e1" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=4cdb32b4ea" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -971,6 +973,14 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
     </div><div id="m-design-notescases-children" class="td-shell-tree__children td-is-open">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch2-li">
     <div class="td-shell-tree__row">
       <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
@@ -987,115 +997,107 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch1-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch1/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch1"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch10-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch10/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch10"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch11-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch11/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch11"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch12-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch12/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch12"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch13-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch13/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch13"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch14-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch14/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch14"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-design-notescasesch15-li">
-    <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/cases/ch15/" aria-current="page" title=""
-        class="td-shell-tree__link active"
-        id="m-design-notescasesch15"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch16-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch16/" title=""
-        class="td-shell-tree__link"
-        id="m-design-notescasesch16"><span></span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch4-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch4/" title=""
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
         class="td-shell-tree__link"
-        id="m-design-notescasesch4"><span></span></a>
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch5-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch5/" title=""
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
         class="td-shell-tree__link"
-        id="m-design-notescasesch5"><span></span></a>
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch6-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch6/" title=""
+      <a href="/design-notes/cases/ch6/" title="第 6 章 · 设计键值存储"
         class="td-shell-tree__link"
-        id="m-design-notescasesch6"><span></span></a>
+        id="m-design-notescasesch6"><span>第 6 章 · 设计键值存储</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch7-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch7/" title=""
+      <a href="/design-notes/cases/ch7/" title="第 7 章 · 设计分布式唯一 ID 生成器"
         class="td-shell-tree__link"
-        id="m-design-notescasesch7"><span></span></a>
+        id="m-design-notescasesch7"><span>第 7 章 · 设计分布式唯一 ID 生成器</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch8-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch8/" title=""
+      <a href="/design-notes/cases/ch8/" title="第 8 章 · 设计短网址系统"
         class="td-shell-tree__link"
-        id="m-design-notescasesch8"><span></span></a>
+        id="m-design-notescasesch8"><span>第 8 章 · 设计短网址系统</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch9-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch9/" title=""
+      <a href="/design-notes/cases/ch9/" title="第 9 章 · 设计网络爬虫"
         class="td-shell-tree__link"
-        id="m-design-notescasesch9"><span></span></a>
+        id="m-design-notescasesch9"><span>第 9 章 · 设计网络爬虫</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch10/" title="第 10 章 · 设计通知系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch10"><span>第 10 章 · 设计通知系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch11/" title="第 11 章 · 设计新闻动态系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch11"><span>第 11 章 · 设计新闻动态系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch12/" title="第 12 章 · 设计聊天系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch12"><span>第 12 章 · 设计聊天系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch13/" title="第 13 章 · 设计搜索自动补全系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch13"><span>第 13 章 · 设计搜索自动补全系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch14/" title="第 14 章 · 设计 YouTube"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch14"><span>第 14 章 · 设计 YouTube</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-notescasesch15-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/cases/ch15/" aria-current="page" title="第 15 章 · 设计 Google Drive"
+        class="td-shell-tree__link active"
+        id="m-design-notescasesch15"><span>第 15 章 · 设计 Google Drive</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
       
     </div>
   </li></ul>
@@ -1488,7 +1490,7 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
       <li class="breadcrumb-item">
         <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        </li>
+        第 15 章 · 设计 Google Drive</li>
   </ol>
 </nav>
 
@@ -1522,16 +1524,14 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1></h1>
+  <h1>第 15 章 · 设计 Google Drive</h1>
 </div>
 
 	
 	<header class="td-article-meta">
 		
 </header>
-	<h1 id="第-15-章--设计-google-drive">第 15 章 · 设计 Google Drive<a class="td-heading-self-link" href="#%e7%ac%ac-15-%e7%ab%a0--%e8%ae%be%e8%ae%a1-google-drive" aria-label="链接到此标题"></a>
-</h1>
-<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-google-drive">ByteByteGo · Design Google Drive</a></p>
+	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-google-drive">ByteByteGo · Design Google Drive</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch15/#review">术语速查</a> <a href="/design-notes/cases/ch15/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch15/#study-points">知识点清单</a> <a href="/design-notes/cases/ch15/#relations">逻辑关系</a> <a href="/design-notes/cases/ch15/#mixups">易混淆点</a> <a href="/design-notes/cases/ch15/#takeaway">一句话总结</a></p>
 <div class="case-article">
 <p>近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。</p>
@@ -2220,12 +2220,12 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
   <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch14/"
-    aria-label="上一页 - " title="" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto"></span>
+    aria-label="上一页 - 第 14 章 · 设计 YouTube" title="第 14 章 · 设计 YouTube" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 14 章 · 设计 YouTube</span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/ch16/"
-    aria-label="下一页 - " title="" data-td-pager-next>
-    <span class="td-pager__title" dir="auto"></span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - 第 16 章 · 设计附近地点搜索服务" title="第 16 章 · 设计附近地点搜索服务" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 16 章 · 设计附近地点搜索服务</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -2518,8 +2518,8 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.ffcb3ec79d89ddf1f2bfb7fe9c7b89da.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.343357f0468dff2101cd54e521467e47.json" data-td-body-bytes="3450623"
+     data-td-index-src="/design-notes/offline-search-index.zh.d5e1c44550903cb67949f94738ca0f5f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.40d38ed244376bd431867a4e6feb0e19.json" data-td-body-bytes="3450110"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
@@ -2616,6 +2616,18 @@ API 服务器故障：这是一个无状态服务。如果某个 API 服务器�
     </div>
   </div>
 </div>
-<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
+<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
+        aria-label="图片预览"
+        data-td-open-label="打开图片预览">
+  <div class="td-image-zoom__surface">
+    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
+    </button>
+    <figure class="td-image-zoom__figure">
+      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
+      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
+    </figure>
+  </div>
+</dialog>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
   </body>
 </html>

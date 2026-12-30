@@ -1,4 +1,3 @@
-# 
 # 第 7 章 · 设计分布式唯一 ID 生成器
 [ByteByteGo · Design A Unique ID Generator In Distributed Systems](https://bytebytego.com/courses/system-design-interview/design-a-unique-id-generator-in-distributed-systems)
 {.case-original}
