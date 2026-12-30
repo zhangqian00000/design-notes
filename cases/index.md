@@ -1,7 +1,6 @@
 # ByteByteGo · 架构案例
 本节页面：
 
-- [第 1 章 · 从零扩展到数百万用户](/design-notes/cases/ch1/)
 - [第 2 章 · 粗略估算](/design-notes/cases/ch2/)
 - [第 3 章 · 系统设计面试框架](/design-notes/cases/ch3/)
 - [第 4 章 · 设计限流器](/design-notes/cases/ch4/)
@@ -17,3 +16,4 @@
 - [第 14 章 · 设计 YouTube](/design-notes/cases/ch14/)
 - [第 15 章 · 设计 Google Drive](/design-notes/cases/ch15/)
 - [第 16 章 · 设计附近地点搜索服务](/design-notes/cases/ch16/)
+- [](/design-notes/cases/ch1/)

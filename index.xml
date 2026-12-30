@@ -15,6 +15,15 @@
       <atom:link href="https://zhangqian00000.github.io/design-notes/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
+        <title></title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch1/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch1/</guid>
+        <description>&lt;h1 id=&#34;第-1-章--从零扩展到数百万用户&#34;&gt;第 1 章 · 从零扩展到数百万用户&#xA;&lt;/h1&gt;&#xA;&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users&#34;&gt;ByteByteGo · Scale From Zero To Millions Of Users&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;设计一个能服务数百万用户的系统并不容易，需要在实践中不断打磨和改进。本章从一个只服务一位用户的系统起步，一步步把它扩展到能服务数百万用户。读完这一章，你将掌握几种有助于解答系统设计面试题的实用技巧。&lt;/p&gt;</description>
+      </item>
+    <item>
         <title>DevSupport AI 智能客服</title>
         <link>https://zhangqian00000.github.io/design-notes/projects/devsupport/</link>
         
@@ -579,7 +588,7 @@
         
         
         <guid>https://zhangqian00000.github.io/design-notes/cases/ch3/</guid>
-        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews&#34;&gt;ByteByteGo · A Framework For System Design Interviews&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p id=&#34;purpose&#34;&gt;你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——&lt;strong&gt;系统设计面试&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;系统设计面试常常让人望而生畏。面试官可能只问一句：“要你来设计知名产品 X，你会怎么做？”题意含糊，范围又大得离谱。你心里犯嘀咕，完全可以理解。毕竟，一款风靡一时的产品，动辄要几百甚至上千名工程师才能做出来，谁能在一个小时内把它设计出来？&lt;/p&gt;</description>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews&#34;&gt;ByteByteGo · A Framework For System Design Interviews&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch3/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p id=&#34;purpose&#34;&gt;你刚刚获得了梦寐以求的现场面试机会，就在你梦想的公司里。招聘协调员会给你发当天的日程表。浏览列表时，你觉得自己挺满意的，直到你的目光落在这段面试环节——系统设计面试。&lt;/p&gt;&#xA;&lt;p&gt;系统设计面试往往令人生畏。这可能像“设计一款知名产品 X？”一样模糊。这些问题含糊不清，似乎过于宽泛。你的疲惫是可以理解的。毕竟，谁能在一个小时内设计出一款需要数百甚至数千名工程师打造的热门产品呢？&lt;/p&gt;</description>
       </item>
     <item>
         <title>第 3 章 · 数据模型与查询语言</title>
@@ -634,15 +643,6 @@
         
         <guid>https://zhangqian00000.github.io/design-notes/economics/ch01/</guid>
         <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/economics/&#34;&gt;经济学原理&lt;/a&gt;　·　微观经济学分册　第 7 版　·　PDF 第 23–41 页&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/economics/ch01/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/economics/ch01/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/economics/ch01/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/economics/ch01/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/economics/ch01/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/economics/ch01/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;span id=&#34;page-a023&#34; class=&#34;econ-anchor&#34; aria-hidden=&#34;true&#34;&gt;&lt;/span&gt;&#xA;&#xA;&lt;p class=&#34;econ-body&#34;&gt;经济（economy）这个词来源于希腊语oikonomos，它的意思是“管理一个家庭的人”。乍一看，这个来源似乎有点奇特。但事实上，家庭和经济有着许多相似之处。&lt;/p&gt;&#xA;&lt;p class=&#34;econ-body&#34;&gt;一个家庭面临着许多决策。它必须决定各个家庭成员分别去做什么，以及每个家庭成员能得到什么回报：谁做晚饭？谁洗衣服？谁在晚餐时多得到一块甜点？谁来开车？简而言之，家庭必须考虑到每个成员的能力、努力和愿望，以在其各个成员中分配稀缺资源（时间、甜点、汽车行驶里程）。&lt;/p&gt;&#xA;&lt;p class=&#34;econ-body&#34;&gt;和一个家庭一样，一个社会也面临着许多决策。社会必须找到某种方法决定将要做哪些工作以及谁来做这些工作。社会需要一些人种粮食，一些人做衣服，还有一些人开发电脑软件。一旦社会分配了人们（以及土地、建筑物和机器）去做各种工作，它就必然需要将他们生产的物品与服务进行分配。社会必须决定谁将吃鱼子酱而谁将吃土豆。它也必须决定谁将开法拉利跑车而谁将坐公共汽车。&lt;/p&gt;&#xA;&lt;p class=&#34;econ-body&#34;&gt;由于资源是稀缺的，社会资源的管理就尤为重要。稀缺性（scarcity）是指社会拥有的资源是有限的，因此不能生产人们希望拥有的所有物品与服务。正如每个家庭成员都不可能得到他想要的每一件东西一样，社会上的每个人也不能达到他希望的最高生活水平。&lt;/p&gt;&#xA;&lt;p class=&#34;econ-body&#34;&gt;经济学（economics）研究社会如何管理自己的稀缺资源。在大多数社会中，资源并不是由一个全权的独裁者来配置，而是通过千百万家庭和企业的共同选择来配置的。因此，经济学家研究人们如何做出决策：他们做多少工作、购买什么、储蓄多少，以及如何把储蓄用于投资。经济学家还研究人们如何相互影响。例如，经济学家考察一种物品的众多买者与卖者如何共同决定该物品的销售价格和销售量。最后，经济学家分析影响整个经济的力量和趋势，包括平均收入的增长、找不到工作的人占总人口的比例，以及价格上升的速度。&lt;/p&gt;&#xA;&lt;p class=&#34;econ-body&#34;&gt;经济学的研究是多方面的，但可以用几个核心思想把这个领域统一&lt;span id=&#34;page-a024&#34; class=&#34;econ-anchor&#34; aria-hidden=&#34;true&#34;&gt;&lt;/span&gt;&#xA;起来。在本章中，我们将阐述经济学十大原理。即使你开始时不完全理解这些原理，或者它们并不能使你完全信服，也不必担心。在以后各章中，我们将更充分地揭示这些思想。这里介绍的十大原理只是为了让你了解经济学所研究内容的概况。你可以把这一章作为“即将到来的魅力的预演”。&lt;/p&gt;</description>
-      </item>
-    <item>
-        <title>第 1 章 · 从零扩展到数百万用户</title>
-        <link>https://zhangqian00000.github.io/design-notes/cases/ch1/</link>
-        
-        
-        
-        <guid>https://zhangqian00000.github.io/design-notes/cases/ch1/</guid>
-        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users&#34;&gt;ByteByteGo · Scale From Zero To Millions Of Users&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch1/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;设计一个能服务数百万用户的系统并不容易，需要在实践中不断打磨和改进。本章从一个只服务一位用户的系统起步，一步步把它扩展到能服务数百万用户。读完这一章，你将掌握几种有助于解答系统设计面试题的实用技巧。&lt;/p&gt;</description>
       </item>
     
   </channel>
