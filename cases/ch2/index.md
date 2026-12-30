@@ -1,156 +1,259 @@
 # 第 2 章 · 粗略估算
+# 第 2 章 · 粗略估算
+
 [ByteByteGo · Back-of-the-envelope Estimation](https://bytebytego.com/courses/system-design-interview/back-of-the-envelope-estimation)
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
+<div class="case-article">
+<p id="estimation">在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” <a href="/design-notes/cases/ch2/#ref-1">[1]</a></p>
+<p>要做好这样的估算，得先掌握一些关于可扩展性的基础知识。尤其要熟悉三样东西，分别是 <strong>2 的幂</strong> <a href="/design-notes/cases/ch2/#ref-2">[2]</a>、<strong>常见操作的延迟</strong> 和 <strong>可用性指标</strong>。</p>
+<h2 id="powers-of-two">2 的幂<a class="td-heading-self-link" href="#powers-of-two" aria-label="链接到此标题"></a>
+</h2>
+<p>分布式系统处理的数据量可能大得惊人，算起来却还是要从最基本的单位入手。要算对，关键是弄清楚数据量的单位和 2 的幂之间的关系。一个字节（byte）由 8 个比特（bit，位）组成。一个 ASCII 字符在内存中占一个字节，也就是 8 位。<a href="/design-notes/cases/ch2/#tbl-2-1">表 2-1</a>列出了常用的数据量单位。</p>
+<p><strong>表 2-1.</strong> 以 2 的幂表示常用的数据量单位。</p>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">2 的幂</th>
+      <th scope="col" style="text-align: right">近似值</th>
+      <th scope="col" style="text-align: left">单位全称</th>
+      <th scope="col" style="text-align: left">简写</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">2¹⁰</td>
+      <td style="text-align: right">1 千</td>
+      <td style="text-align: left"><strong>千字节</strong> （Kilobyte）</td>
+      <td style="text-align: left">1 KB</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2²⁰</td>
+      <td style="text-align: right">100 万</td>
+      <td style="text-align: left"><strong>兆字节</strong> （Megabyte）</td>
+      <td style="text-align: left">1 MB</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2³⁰</td>
+      <td style="text-align: right">10 亿</td>
+      <td style="text-align: left"><strong>吉字节</strong> （Gigabyte）</td>
+      <td style="text-align: left">1 GB</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2⁴⁰</td>
+      <td style="text-align: right">1 万亿</td>
+      <td style="text-align: left"><strong>太字节</strong> （Terabyte）</td>
+      <td style="text-align: left">1 TB</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2⁵⁰</td>
+      <td style="text-align: right">1 千万亿</td>
+      <td style="text-align: left"><strong>拍字节</strong> （Petabyte）</td>
+      <td style="text-align: left">1 PB</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” [\[1\]](#ref-1)
-{#estimation}
+<blockquote>
+<p><strong>译注</strong>　上表沿用原书的习惯写法。严格区分单位时，2¹⁰ 字节写作 1 KiB，等于 1,024 字节，十进制的 1 KB 等于 1,000 字节。下文估算 Twitter 的存储量时按十进制换算。</p>
+</blockquote>
+<h2 id="latency">每个程序员都该知道的延迟数据<a class="td-heading-self-link" href="#latency" aria-label="链接到此标题"></a>
+</h2>
+<p>谷歌的迪恩博士在 2010 年列出了一些典型计算机操作的耗时 <a href="/design-notes/cases/ch2/#ref-1">[1]</a>，见<a href="/design-notes/cases/ch2/#tbl-2-2">表 2-2</a>。随着计算机性能不断提高，其中有些数字已经过时。不过，拿它们来比较各种操作的快慢，还是很有用的。</p>
+<p><strong>表 2-2.</strong> 常见计算机操作的耗时（2010 年）。</p>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">操作</th>
+      <th scope="col" style="text-align: right">耗时</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">访问一级缓存（L1）</td>
+      <td style="text-align: right">0.5 ns</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">分支预测错误</td>
+      <td style="text-align: right">5 ns</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">访问二级缓存（L2）</td>
+      <td style="text-align: right">7 ns</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">对互斥锁加锁、解锁</td>
+      <td style="text-align: right">100 ns</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">访问主存</td>
+      <td style="text-align: right">100 ns</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">用 Zippy 压缩 1 KB 数据</td>
+      <td style="text-align: right">10,000 ns = 10 µs</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">通过 1 Gbps 的网络发送 2 KB 数据</td>
+      <td style="text-align: right">20,000 ns = 20 µs</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">从内存顺序读取 1 MB 数据</td>
+      <td style="text-align: right">250,000 ns = 250 µs</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">在同一数据中心内往返一次</td>
+      <td style="text-align: right">500,000 ns = 500 µs</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">磁盘寻道</td>
+      <td style="text-align: right">10,000,000 ns = 10 ms</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">从网络顺序读取 1 MB 数据</td>
+      <td style="text-align: right">10,000,000 ns = 10 ms</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">从磁盘顺序读取 1 MB 数据</td>
+      <td style="text-align: right">30,000,000 ns = 30 ms</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">发送一个数据包，从加州到荷兰再回到加州</td>
+      <td style="text-align: right">150,000,000 ns = 150 ms</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-要做好这样的估算，得先掌握一些关于可扩展性的基础知识。尤其要熟悉三样东西，分别是 **2 的幂** [\[2\]](#ref-2)、**常见操作的延迟** 和 **可用性指标**。
+<p>表中的 ns、µs 和 ms 分别表示纳秒、微秒和毫秒。</p>
+<ul>
+<li>1 ns = 10⁻⁹ 秒。</li>
+<li>1 µs = 10⁻⁶ 秒 = 1,000 ns。</li>
+<li>1 ms = 10⁻³ 秒 = 1,000 µs = 1,000,000 ns。</li>
+</ul>
+<p>谷歌的一位软件工程师做了一个工具，把迪恩博士列出的延迟数据画了出来。这个工具还考虑了各项操作的耗时如何随年份变化。<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>展示的是 2020 年的情况 <a href="/design-notes/cases/ch2/#ref-3">[3]</a>。</p>
+<p><strong>图 2-1.</strong> 常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch2/fig-2-1.svg" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><p>从<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>可以得出几点结论。</p>
+<ul>
+<li>内存快，磁盘慢。</li>
+<li>尽量避免磁盘寻道。</li>
+<li>简单的压缩算法运行得很快。</li>
+<li>条件允许时，先压缩数据，再通过互联网发送。</li>
+<li>数据中心通常分布在不同地区，数据在它们之间传输需要时间。</li>
+</ul>
+<h2 id="availability">可用性指标<a class="td-heading-self-link" href="#availability" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>高可用性</strong> 是指系统能在预期的很长一段时间里持续运行的能力。可用性用百分比表示，100% 意味着服务一次也没有停过。大多数服务的可用性介于 99% 和 100% 之间。</p>
+<p>服务提供商常用到一个术语，叫作 <strong>服务等级协议</strong>（Service Level Agreement，SLA）。这是你作为服务提供商与客户签订的协议，里面正式约定了你所提供的服务在多大比例的时间里能正常运行。亚马逊 <a href="/design-notes/cases/ch2/#ref-4">[4]</a>、谷歌 <a href="/design-notes/cases/ch2/#ref-5">[5]</a> 和微软 <a href="/design-notes/cases/ch2/#ref-6">[6]</a> 等云服务商在协议中承诺的可用性达到了 99.9% 或更高。</p>
+<p>人们习惯用“几个 9”来描述服务的可用性。9 越多，可用性越高。<a href="/design-notes/cases/ch2/#tbl-2-3">表 2-3</a>列出了不同可用性水平对应的预计停机时间。</p>
+<p><strong>表 2-3.</strong> 不同可用性水平对应的停机时间。</p>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">可用性</th>
+      <th scope="col" style="text-align: right">每天</th>
+      <th scope="col" style="text-align: right">每周</th>
+      <th scope="col" style="text-align: right">每月</th>
+      <th scope="col" style="text-align: right">每年</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">99%</td>
+      <td style="text-align: right"><strong>14.40</strong> 分钟</td>
+      <td style="text-align: right"><strong>1.68</strong> 小时</td>
+      <td style="text-align: right"><strong>7.31</strong> 小时</td>
+      <td style="text-align: right"><strong>3.65</strong> 天</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">99.99%</td>
+      <td style="text-align: right"><strong>8.64</strong> 秒</td>
+      <td style="text-align: right"><strong>1.01</strong> 分钟</td>
+      <td style="text-align: right"><strong>4.38</strong> 分钟</td>
+      <td style="text-align: right"><strong>52.60</strong> 分钟</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">99.999%</td>
+      <td style="text-align: right"><strong>864.00</strong> 毫秒</td>
+      <td style="text-align: right"><strong>6.05</strong> 秒</td>
+      <td style="text-align: right"><strong>26.30</strong> 秒</td>
+      <td style="text-align: right"><strong>5.26</strong> 分钟</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">99.9999%</td>
+      <td style="text-align: right"><strong>86.40</strong> 毫秒</td>
+      <td style="text-align: right"><strong>604.80</strong> 毫秒</td>
+      <td style="text-align: right"><strong>2.63</strong> 秒</td>
+      <td style="text-align: right"><strong>31.56</strong> 秒</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-## 2 的幂 {#powers-of-two}
+<blockquote>
+<p><strong>译注</strong>　原表最后一行的每周停机时间只写了 604.80，漏了单位。按一周 604,800 秒计算，604,800 秒 × 0.000001 = 0.6048 秒，即 604.80 毫秒。表中其余数值保留原书的近似值。</p>
+</blockquote>
+<h2 id="twitter">估算 Twitter 的 QPS 和存储需求<a class="td-heading-self-link" href="#twitter" aria-label="链接到此标题"></a>
+</h2>
+<p>以下数字仅供这道练习使用，<strong>并非 Twitter 的真实数据</strong>。</p>
+<h3 id="assumptions">先列出假设<a class="td-heading-self-link" href="#assumptions" aria-label="链接到此标题"></a>
+</h3>
+<ul>
+<li>每月有 3 亿活跃用户。</li>
+<li>其中 50% 每天都会使用 Twitter。</li>
+<li>每位日活跃用户平均每天发 2 条推文。</li>
+<li>10% 的推文含有媒体内容。</li>
+<li>数据保存 5 年。</li>
+</ul>
+<h3 id="qps">每秒要处理多少次发推请求？<a class="td-heading-self-link" href="#qps" aria-label="链接到此标题"></a>
+</h3>
+<p>先算出日活跃用户数（DAU），再估算每秒请求数（QPS）的平均值和峰值。</p>
+<ul>
+<li><strong>日活跃用户数</strong> = 3 亿 × 50% = 1.5 亿。</li>
+<li><strong>平均发推 QPS</strong> = 1.5 亿 × 2 ÷ 24 ÷ 3,600 ≈ 3,500 次/秒。</li>
+<li><strong>峰值发推 QPS</strong> = 2 × 平均发推 QPS ≈ 7,000 次/秒。</li>
+</ul>
+<h3 id="storage">媒体文件需要多少存储空间？<a class="td-heading-self-link" href="#storage" aria-label="链接到此标题"></a>
+</h3>
+<p>这里只估算媒体文件占用的空间。先看一条推文各部分的平均大小。</p>
+<ul>
+<li>推文标识符（<code>tweet_id</code>）占 64 字节。</li>
+<li>正文占 140 字节。</li>
+<li>若附有媒体文件，媒体文件平均占 1 MB。</li>
+</ul>
+<p>据此可以估算出每天新增的媒体文件有多大，以及保留 5 年需要多少空间。</p>
+<ul>
+<li><strong>每天新增的媒体数据量</strong> = 1.5 亿 × 2 × 10% × 1 MB = 30 TB。</li>
+<li><strong>5 年的媒体存储量</strong> = 30 TB × 365 × 5 ≈ 55 PB。</li>
+</ul>
+<h2 id="tips">面试时的估算技巧<a class="td-heading-self-link" href="#tips" aria-label="链接到此标题"></a>
+</h2>
+<p>粗略估算最看重的是过程。你是怎么解题的，比最后算出了什么数更重要。面试官很可能想借此考察你解决问题的能力。下面有几条建议。</p>
+<ul>
+<li><strong>凑整，取近似值。</strong> 面试时很难做复杂的心算。比方说，99,987 ÷ 9.1 等于多少？面试官并不指望你算得很精确，没必要把宝贵的时间花在这里。把数字凑个整，算 100,000 ÷ 10 就容易多了。</li>
+<li><strong>写下假设。</strong> 把估算用到的假设记下来，后面随时可以回头查。</li>
+<li><strong>标明单位。</strong> 只写一个“5”，是 5 KB 还是 5 MB？过一会儿，你自己也可能弄混。直接写成“5 MB”，意思就很清楚了。</li>
+<li><strong>多练常见的估算题。</strong> 面试时经常要估算 QPS、峰值 QPS、存储空间、缓存容量和服务器台数等。准备面试时可以多练几遍，熟能生巧。</li>
+</ul>
+<p>恭喜你读到这里！给自己鼓鼓掌吧，干得好！</p>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+</h2>
+<p id="ref-1" class="case-source"><strong>[1]</strong> <a href="http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html">J. Dean. Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design</a></p>
+<p id="ref-2" class="case-source"><strong>[2]</strong> <a href="https://github.com/donnemartin/system-design-primer">System Design Primer</a></p>
+<p id="ref-3" class="case-source"><strong>[3]</strong> <a href="https://colin-scott.github.io/personal_website/research/interactive_latency.html">Latency Numbers Every Programmer Should Know</a></p>
+<p id="ref-4" class="case-source"><strong>[4]</strong> <a href="https://aws.amazon.com/compute/sla/">Amazon Compute Service Level Agreement</a></p>
+<p id="ref-5" class="case-source"><strong>[5]</strong> <a href="https://cloud.google.com/compute/sla">Compute Engine Service Level Agreement (SLA)</a></p>
+<p id="ref-6" class="case-source"><strong>[6]</strong> <a href="https://azure.microsoft.com/en-us/support/legal/sla/summary/">SLA Summary for Azure Services</a></p>
 
-分布式系统处理的数据量可能大得惊人，算起来却还是要从最基本的单位入手。要算对，关键是弄清楚数据量的单位和 2 的幂之间的关系。一个字节（byte）由 8 个比特（bit，位）组成。一个 ASCII 字符在内存中占一个字节，也就是 8 位。[表 2-1](#tbl-2-1)列出了常用的数据量单位。
+</div>
 
-**表 2-1.** 以 2 的幂表示常用的数据量单位。
-
-| 2 的幂 | 近似值 | 单位全称 | 简写 |
-|:---|---:|:---|:---|
-| 2¹⁰ | 1 千 | **千字节** （Kilobyte） | 1 KB |
-| 2²⁰ | 100 万 | **兆字节** （Megabyte） | 1 MB |
-| 2³⁰ | 10 亿 | **吉字节** （Gigabyte） | 1 GB |
-| 2⁴⁰ | 1 万亿 | **太字节** （Terabyte） | 1 TB |
-| 2⁵⁰ | 1 千万亿 | **拍字节** （Petabyte） | 1 PB |
-
-> **译注**　上表沿用原书的习惯写法。严格区分单位时，2¹⁰ 字节写作 1 KiB，等于 1,024 字节，十进制的 1 KB 等于 1,000 字节。下文估算 Twitter 的存储量时按十进制换算。
-
-## 每个程序员都该知道的延迟数据 {#latency}
-
-谷歌的迪恩博士在 2010 年列出了一些典型计算机操作的耗时 [\[1\]](#ref-1)，见[表 2-2](#tbl-2-2)。随着计算机性能不断提高，其中有些数字已经过时。不过，拿它们来比较各种操作的快慢，还是很有用的。
-
-**表 2-2.** 常见计算机操作的耗时（2010 年）。
-
-| 操作 | 耗时 |
-|:---|---:|
-| 访问一级缓存（L1） | 0.5 ns |
-| 分支预测错误 | 5 ns |
-| 访问二级缓存（L2） | 7 ns |
-| 对互斥锁加锁、解锁 | 100 ns |
-| 访问主存 | 100 ns |
-| 用 Zippy 压缩 1 KB 数据 | 10,000 ns = 10 µs |
-| 通过 1 Gbps 的网络发送 2 KB 数据 | 20,000 ns = 20 µs |
-| 从内存顺序读取 1 MB 数据 | 250,000 ns = 250 µs |
-| 在同一数据中心内往返一次 | 500,000 ns = 500 µs |
-| 磁盘寻道 | 10,000,000 ns = 10 ms |
-| 从网络顺序读取 1 MB 数据 | 10,000,000 ns = 10 ms |
-| 从磁盘顺序读取 1 MB 数据 | 30,000,000 ns = 30 ms |
-| 发送一个数据包，从加州到荷兰再回到加州 | 150,000,000 ns = 150 ms |
-
-表中的 ns、µs 和 ms 分别表示纳秒、微秒和毫秒。
-
-- 1 ns = 10⁻⁹ 秒。
-- 1 µs = 10⁻⁶ 秒 = 1,000 ns。
-- 1 ms = 10⁻³ 秒 = 1,000 µs = 1,000,000 ns。
-
-谷歌的一位软件工程师做了一个工具，把迪恩博士列出的延迟数据画了出来。这个工具还考虑了各项操作的耗时如何随年份变化。[图 2-1](#fig-2-1)展示的是 2020 年的情况 [\[3\]](#ref-3)。
-
-**图 2-1.** 常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。
-
-![常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。](/design-notes/cases/ch2/fig-2-1.svg)
-
-从[图 2-1](#fig-2-1)可以得出几点结论。
-
-- 内存快，磁盘慢。
-- 尽量避免磁盘寻道。
-- 简单的压缩算法运行得很快。
-- 条件允许时，先压缩数据，再通过互联网发送。
-- 数据中心通常分布在不同地区，数据在它们之间传输需要时间。
-
-## 可用性指标 {#availability}
-
-**高可用性** 是指系统能在预期的很长一段时间里持续运行的能力。可用性用百分比表示，100% 意味着服务一次也没有停过。大多数服务的可用性介于 99% 和 100% 之间。
-
-服务提供商常用到一个术语，叫作 **服务等级协议**（Service Level Agreement，SLA）。这是你作为服务提供商与客户签订的协议，里面正式约定了你所提供的服务在多大比例的时间里能正常运行。亚马逊 [\[4\]](#ref-4)、谷歌 [\[5\]](#ref-5) 和微软 [\[6\]](#ref-6) 等云服务商在协议中承诺的可用性达到了 99.9% 或更高。
-
-人们习惯用“几个 9”来描述服务的可用性。9 越多，可用性越高。[表 2-3](#tbl-2-3)列出了不同可用性水平对应的预计停机时间。
-
-**表 2-3.** 不同可用性水平对应的停机时间。
-
-| 可用性 | 每天 | 每周 | 每月 | 每年 |
-|:---|---:|---:|---:|---:|
-| 99% | **14.40** 分钟 | **1.68** 小时 | **7.31** 小时 | **3.65** 天 |
-| 99.99% | **8.64** 秒 | **1.01** 分钟 | **4.38** 分钟 | **52.60** 分钟 |
-| 99.999% | **864.00** 毫秒 | **6.05** 秒 | **26.30** 秒 | **5.26** 分钟 |
-| 99.9999% | **86.40** 毫秒 | **604.80** 毫秒 | **2.63** 秒 | **31.56** 秒 |
-
-> **译注**　原表最后一行的每周停机时间只写了 604.80，漏了单位。按一周 604,800 秒计算，604,800 秒 × 0.000001 = 0.6048 秒，即 604.80 毫秒。表中其余数值保留原书的近似值。
-
-## 估算 Twitter 的 QPS 和存储需求 {#twitter}
-
-以下数字仅供这道练习使用，**并非 Twitter 的真实数据**。
-
-### 先列出假设 {#assumptions}
-
-- 每月有 3 亿活跃用户。
-- 其中 50% 每天都会使用 Twitter。
-- 每位日活跃用户平均每天发 2 条推文。
-- 10% 的推文含有媒体内容。
-- 数据保存 5 年。
-
-### 每秒要处理多少次发推请求？ {#qps}
-
-先算出日活跃用户数（DAU），再估算每秒请求数（QPS）的平均值和峰值。
-
-- **日活跃用户数** = 3 亿 × 50% = 1.5 亿。
-- **平均发推 QPS** = 1.5 亿 × 2 ÷ 24 ÷ 3,600 ≈ 3,500 次/秒。
-- **峰值发推 QPS** = 2 × 平均发推 QPS ≈ 7,000 次/秒。
-
-### 媒体文件需要多少存储空间？ {#storage}
-
-这里只估算媒体文件占用的空间。先看一条推文各部分的平均大小。
-
-- 推文标识符（`tweet_id`）占 64 字节。
-- 正文占 140 字节。
-- 若附有媒体文件，媒体文件平均占 1 MB。
-
-据此可以估算出每天新增的媒体文件有多大，以及保留 5 年需要多少空间。
-
-- **每天新增的媒体数据量** = 1.5 亿 × 2 × 10% × 1 MB = 30 TB。
-- **5 年的媒体存储量** = 30 TB × 365 × 5 ≈ 55 PB。
-
-## 面试时的估算技巧 {#tips}
-
-粗略估算最看重的是过程。你是怎么解题的，比最后算出了什么数更重要。面试官很可能想借此考察你解决问题的能力。下面有几条建议。
-
-- **凑整，取近似值。** 面试时很难做复杂的心算。比方说，99,987 ÷ 9.1 等于多少？面试官并不指望你算得很精确，没必要把宝贵的时间花在这里。把数字凑个整，算 100,000 ÷ 10 就容易多了。
-- **写下假设。** 把估算用到的假设记下来，后面随时可以回头查。
-- **标明单位。** 只写一个“5”，是 5 KB 还是 5 MB？过一会儿，你自己也可能弄混。直接写成“5 MB”，意思就很清楚了。
-- **多练常见的估算题。** 面试时经常要估算 QPS、峰值 QPS、存储空间、缓存容量和服务器台数等。准备面试时可以多练几遍，熟能生巧。
-
-恭喜你读到这里！给自己鼓鼓掌吧，干得好！
-
-## 参考资料 {#references}
-
-**[1]** [J. Dean. Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design](http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html)
-{#ref-1 .case-source}
-
-**[2]** [System Design Primer](https://github.com/donnemartin/system-design-primer)
-{#ref-2 .case-source}
-
-**[3]** [Latency Numbers Every Programmer Should Know](https://colin-scott.github.io/personal_website/research/interactive_latency.html)
-{#ref-3 .case-source}
-
-**[4]** [Amazon Compute Service Level Agreement](https://aws.amazon.com/compute/sla/)
-{#ref-4 .case-source}
-
-**[5]** [Compute Engine Service Level Agreement (SLA)](https://cloud.google.com/compute/sla)
-{#ref-5 .case-source}
-
-**[6]** [SLA Summary for Azure Services](https://azure.microsoft.com/en-us/support/legal/sla/summary/)
-{#ref-6 .case-source}
 
 ## 一、术语、人物与事件 {#review}
 

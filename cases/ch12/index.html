@@ -57,7 +57,7 @@
 
 
 <title>第 12 章 · 设计聊天系统 | 设计笔记</title>
-<meta name="description" content="ByteByteGo · Design A Chat System
+<meta name="description" content="第 12 章 · 设计聊天系统 ByteByteGo · Design A Chat System
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 在本章中，我们探讨聊天系统的设计。几乎每个人都用聊天应用。图 1 展示了市场上一些最受欢迎的应用。
 聊天应用为不同的人执行不同功能。明确具体要求极为重要。例如，当面试官考虑的是一对一聊天时，你不希望设计一个只专注于群聊的系统。了解功能需求非常重要。
@@ -220,7 +220,7 @@ Error handling. 处理错误。
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch12/">
 	<meta property="og:site_name" content="设计笔记">
 	<meta property="og:title" content="第 12 章 · 设计聊天系统">
-	<meta property="og:description" content="ByteByteGo · Design A Chat System
+	<meta property="og:description" content="第 12 章 · 设计聊天系统 ByteByteGo · Design A Chat System
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 在本章中，我们探讨聊天系统的设计。几乎每个人都用聊天应用。图 1 展示了市场上一些最受欢迎的应用。
 聊天应用为不同的人执行不同功能。明确具体要求极为重要。例如，当面试官考虑的是一对一聊天时，你不希望设计一个只专注于群聊的系统。了解功能需求非常重要。
@@ -381,11 +381,11 @@ Error handling. 处理错误。
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Chat System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n在本章中，我们探讨聊天系统的设计。几乎每个人都用聊天应用。图 1 展示了市场上一些最受欢迎的应用。\n聊天应用为不同的人执行不同功能。明确具体要求极为重要。例如，当面试官考虑的是一对一聊天时，你不希望设计一个只专注于群聊的系统。了解功能需求非常重要。\n第一步　理解问题，确定设计范围 就要设计哪种聊天应用类型达成一致至关重要。在市场上，有像 Facebook Messenger、微信和 WhatsApp 这样的一对一聊天应用，还有像 Slack 这样专注于群聊的办公室聊天应用，或者像 Discord 这样的游戏聊天应用，专注于大型群组互动和低语音聊天延迟。\n第一组澄清问题应明确面试官在要求你设计聊天系统时具体想表达什么。至少，先弄清楚你应该专注于一对一聊天还是群聊应用。你可能会问的一些问题如下：\n候选人 ：我们应该设计什么样的聊天应用？一对一还是团体？\n面试官 ：它应该支持一对一和群聊。\n候选人：这是移动应用吗？或者网页应用？还是两者都有？\n面试官 ：两者都有。\n候选人 ：这个应用的规模有多大？是初创应用还是大规模？\n面试官 ：它应支持每日活跃用户（DAU）达 5000 万。\n候选人 ：群聊的成员人数限制是多少？\n面试官 ：最多 100 人\n候选人：聊天应用需要哪些功能？它能支持依恋吗？\n面试官 ：一对一聊天、群聊、线上指标。系统只支持短信。\n候选人 ：有消息大小限制吗？\n面试官 ：是的，文本长度应小于 100,000 个字符。\n候选人：是否需要端到端加密？\n面试官 ：目前还不是必须的，但如果时间允许，我们会讨论这个问题。\n候选人 ：我们应该保存聊天记录多久？\n面试官 ：永远。\n在本章中，我们重点介绍了如何设计一款类似 Facebook Messenger 的聊天应用，重点关注以下功能：\n一对一聊天，延迟极低\n小型群聊（最多100人）\nOnline presence 在线存在\n支持多设备。同一个账户可以同时登录多个账户。\nPush notifications 推送通知\n在设计尺度上达成一致也很重要。我们将设计一个支持 5000 万 DAU 的系统。\n第二步　提出总体设计并达成共识。\n为了开发高质量的设计，我们应当对客户端和服务器之间的通信有基本了解。在聊天系统中，客户端可以是移动应用或网页应用。客户之间并不直接沟通。相反，每个客户端连接到一个支持上述所有功能的聊天服务。让我们专注于根本性的操作。聊天服务必须支持以下功能：\n接收来自其他客户端的消息。\n为每条消息找到合适的收件人，并将消息转发给收件人。\n如果收件人未在线，请将该收件人的消息保留在服务器上，直到她在线。\n图 2 显示了客户端（发送方和接收方）与聊天服务之间的关系。\n当客户端打算启动聊天时，它会通过一个或多个网络协议连接聊天服务。对于聊天服务来说，网络协议的选择非常重要。让我们和面试官讨论这个问题。\n对于大多数客户端/服务器应用程序，请求由客户端发起。这对聊天应用的发送方也同样适用。在图 2 中，当发送方通过聊天服务向接收方发送消息时，它使用的是经过时间考验的 HTTP 协议，这是最常见的网络协议。在这种情况下，客户端与聊天服务建立 HTTP 连接并发送消息，通知服务将消息发送给接收方。keep-alive 对此很有效，因为 keep-alive 头允许客户端与聊天服务保持持久连接。它还减少了 TCP 握手次数。HTTP 在发送方方面是一个不错的选择，许多流行的聊天应用如 Facebook [1] 最初也使用 HTTP 发送消息。\n不过，接收端则要复杂一些。由于 HTTP 由客户端发起，从服务器发送消息并不容易。多年来，人们使用了多种技术来模拟服务器发起的连接：轮询、长轮询和 WebSocket。这些都是系统设计访谈中广泛使用的重要技巧，让我们逐一来探讨。\nPolling 轮询 如图3所示，轮询是一种技术，客户端定期询问服务器是否有可用消息。根据投票频率，投票可能成本较高。回答一个大多数时候答案是否定的问题，可能会消耗宝贵的服务器资源。\nLong polling 长轮询 由于轮询可能效率低下，下一步进程是长轮询（见图4）。\n在长轮询中，客户端会保持连接开启，直到真的有新消息可用或达到超时阈值。一旦客户端收到新消息，就会立即向服务器发送另一个请求，重新启动该过程。长期轮询存在一些缺点：\n发送者和接收者可能无法连接到同一个聊天服务器。基于 HTTP 的服务器通常是无状态的。如果你使用轮询进行负载均衡，接收消息的服务器可能没有与接收消息的客户端之间的长轮询连接。\n服务器没有好方法判断客户端是否已断开连接。\n它效率低下。如果用户聊天不多，长时间轮询在超时后仍会定期建立连接。\nWebSocket 是从服务器向客户端发送异步更新的最常用解决方案。图 5 展示了其工作原理。\nWebSocket 连接由客户端发起。它是双向且持续存在的。它最初作为 HTTP 连接开始，可以通过某种明确定义的握手方式“升级”为 WebSocket 连接。通过这种持久连接，服务器可以向客户端发送更新。即使有防火墙，WebSocket 连接通常也能正常工作。这是因为它们使用的端口 80 或 443，这些端口也用于 HTTP/HTTPS 连接。\n之前我们说过，在发送端使用 HTTP 是一种不错的协议，但由于 WebSocket 是双向的，没有强烈的技术理由不将其用于发送。图 6 展示了 WebSockets（ws）在发送端和接收端的使用方式。\n通过同时使用 WebSocket 进行发送和接收，它简化了设计，使客户端和服务器上的实现更加简单。由于 WebSocket 连接是持久性的，在服务器端高效管理连接至关重要。\nHigh-level design 高层次设计\n刚才我们提到，WebSocket 被选为客户端和服务器之间双向通信的主要协议，需要注意的是，其他所有协议并不一定非得是 WebSocket。事实上，聊天应用的大多数功能（注册、登录、用户资料等）都可以使用传统的 HTTP 请求/响应方式。让我们深入探讨一下系统的高层组成部分。\n如图7所示，聊天系统分为三大类：无状态服务、有状态服务和第三方集成。\nStateless Services 无状态服务\n无状态服务是传统的面向公众的请求/响应服务，用于管理登录、注册、用户资料等。这些都是许多网站和应用中常见的功能。\n无状态服务位于负载均衡器后面，其任务是根据请求路径将请求路由到正确的服务。这些服务可以是单体或单独的微服务。我们无需自行建设大量此类无状态服务，因为市场上已有易于整合的服务。我们将在深入探讨中更深入讨论的一项服务是服务发现。它的主要任务是向客户端提供一份聊天服务器的 DNS 主机名列表，供客户端连接到这些服务器。\nStateful Service 状态服务\n唯一的有状态服务是聊天服务。该服务具有状态性，因为每个客户端都保持与聊天服务器的持久网络连接。在此服务中，只要服务器仍然可用，客户端通常不会切换到另一台聊天服务器。服务发现与聊天服务紧密协调，以避免服务器过载。我们将深入探讨。\nThird-party integration 第三方集成\n对于聊天应用来说，推送通知是最重要的第三方集成。这是一种即使应用未运行时，也能通知用户新消息到达的方法。推送通知的正确集成至关重要。有关更多信息，请参阅“设计通知系统”章节。\nScalability 可扩展性\n在小规模上，上述所有服务都可以装在一台服务器上。即使在我们设计的规模下，理论上也完全可以将所有用户连接塞进一个现代云服务器中。服务器能处理的并发连接数量很可能是限制因素。在我们的情景中，100 万用户同时使用，假设每个用户连接服务器需要 1 万内存（这是一个非常粗略的数字，很大程度上取决于语言选择），那么将所有连接容纳在一台机器上大约需要 10GB 内存。\n如果我们提出一个所有内容都塞进一个服务器的方案，这可能会在面试官心中引发一个很大的警示信号。没有技术人员会在单台服务器上设计出如此规模的规模。单服务器设计是个致命因素，原因有很多。其中最大的是单点故障。\n不过，从单一服务器设计开始完全没问题。只要确保面试官知道这是一个起点就行。将我们提到的一切结合起来，图8显示了调整后的高层设计。\n在图 8 中，客户端与聊天服务器保持持久的 WebSocket 连接，用于实时消息传递。\n聊天服务器负责促进消息的发送和接收。\n在线服务器管理在线/离线状态。\nAPI 服务器负责所有事务，包括用户登录、注册、更改资料等。\n通知服务器发送推送通知。\n最后，键值存储用于存储聊天历史。当离线用户上线时，她会看到自己之前的所有聊天记录。\nStorage 存储\n目前，我们的服务器已就绪，服务已投入运行，第三方集成也已完成。技术栈深处是数据层。数据层通常需要一些努力才能做到正确。我们必须做出的一个重要决定是决定使用哪种数据库类型：关系型数据库还是 NoSQL 数据库？为了做出明智的决定，我们将审查数据类型和读写模式。\n典型聊天系统中存在两种类型的数据。第一种是通用数据，比如用户资料、设置、用户好友列表。这些数据存储在稳健且可靠的关系型数据库中。复制和分片是满足可用性和可扩展性需求的常用技术。\n第二种是聊天系统独有的：聊天历史数据。理解读写模式非常重要。\n聊天系统的数据量极其庞大。一项先前的研究[2]显示，Facebook Messenger 和 Whatsapp 每天处理 600 亿条消息。\n只有最近的聊天记录会被频繁访问。用户通常不会去查找旧聊天记录。\n虽然大多数情况下会查看非常近期的聊天记录，但用户可能会使用需要随机访问数据的功能，比如搜索、查看你的提及、跳转到特定消息等。这些情况应由数据访问层支持。\n一对一聊天应用的读写比例大约是1：1。\n选择能够支持所有使用场景的正确存储系统至关重要。我们推荐关键值存储，原因如下：\n键值存储便于实现横向缩放。\n键值存储为访问数据提供了极低的延迟。\n关系型数据库不擅长处理长尾数据[3]。当指数变得很大时，随机访问成本会很高。\n键值存储已被其他经过验证且可靠的聊天应用采用。例如，Facebook Messenger 和 Discord 都使用键值存储。Facebook Messenger 使用 HBase [4]，Discord 使用 Cassandra [5]。\nData models 数据模型\n刚才我们谈到了使用键值存储作为存储层。最重要的数据是消息数据。让我们仔细看看。\n一对一聊天的消息表 图 9 显示了 1 对 1 聊天的消息表。主键为 message_id，有助于确定消息顺序。我们不能指望 created_at 来决定消息顺序，因为两条消息可以同时生成。\n群聊用消息表\n图 10 显示了群聊的消息表。复合主键为 （channel_id， message_id）。 这里的“通道”和“组”代表的是同一个意思。channel_id 是分区键，因为群聊中的所有查询都在一个频道中进行。\nMessage ID 消息 ID\n如何生成 message_id 是一个值得深入探讨的有趣话题。Message_id 负责确保消息的顺序。为了确定消息的顺序，message_id 必须满足以下两个要求：\nID 必须是唯一的。\nID 应按时间排序，这意味着新行的 ID 比旧行高。\n我们如何实现这两项保障？我首先想到的是 MySQL 中的“auto_increment”关键词。然而，NoSQL 数据库通常不提供此类功能。\n第二种方法是使用像 Snowflake [6] 这样的全局 64 位序列号生成器。这在“在分布式系统中设计唯一 ID 生成器”章节中进行了讨论。\n最后一种方法是使用本地序列号生成器。本地意味着 ID 只在某个组内是唯一的。本地 ID 之所以有效，是因为在一对一通道或群组通道内保持消息顺序就足够了。与全局 ID 实现相比，这种方法更容易实现。\n第三步　深入设计 在系统设计面试中，通常你会被要求深入探讨高层设计中的某些组成部分。对于聊天系统、服务发现、消息流以及线上/线下指标，值得深入探讨。\nService discovery 服务发现 服务发现的主要作用是根据地理位置、服务器容量等条件，为客户端推荐最佳聊天服务器。Apache Zookeeper [7] 是一款流行的开源服务发现解决方案。它会注册所有可用的聊天服务器，并根据预定义的标准为客户端挑选最佳聊天服务器。\n图 11 展示了服务发现（Zookeeper）的工作原理。\n用户 A 尝试登录应用。\n负载均衡器将登录请求发送到 API 服务器。\n后端认证用户后，服务发现会为用户 A 找到最佳聊天服务器。在此示例中，选择服务器 2，服务器信息返回给用户 A。\n用户 A 通过 WebSocket 连接到聊天服务器 2。\nMessage flows 消息流\n理解聊天系统的端到端流程很有趣。在本节中，我们将探讨一对一聊天流程、跨多设备的信息同步以及群聊流程。\n一对一聊天流程\n图 12 解释了当用户 A 向用户 B 发送消息时会发生什么。\n用户 A 向聊天服务器发送聊天消息 1.\n聊天服务器 1 从 ID 生成器获取消息 ID。\n聊天服务器 1 将消息发送到消息同步队列。\n消息存储在键值存储中。\n如果用户 B 在线，消息会转发到连接用户 B 的聊天服务器 2。\n如果用户 B 处于离线状态，则会从推送通知（PN）服务器发送推送通知。\n聊天服务器 2 将消息转发给用户 B。用户 B 与聊天服务器 2 之间存在持久的 WebSocket 连接。\n跨多设备进行消息同步\n许多用户拥有多台设备。我们将解释如何在多台设备上同步消息。图 13 展示了消息同步的一个示例。\n在图 13 中，用户 A 有两个设备：一部手机和一台笔记本电脑。当用户 A 用手机登录聊天应用时，它会与聊天服务器 1 建立 WebSocket 连接。同样，笔记本和聊天服务器 1 之间也有连接。\n每个设备都维护一个名为 cur_max_message_id 的变量，用于跟踪设备上最新的消息 ID。满足以下两个条件的消息被视为新闻消息：\n收件人 ID 等于当前登录的用户 ID。\n键值存储中的消息 ID 大于 cur_max_message_id。\n由于每个设备都有不同的 cur_max_message_id，消息同步非常简单，因为每个设备都能从 KV 存储库获取新的消息。\n小型群聊流程 与一对一聊天相比，群聊的逻辑更为复杂。图12-14和图12-15解释了流动过程。\n图 14 解释了当用户 A 在群聊中发送消息时会发生什么。假设组中有 3 名成员（用户 A、用户 B 和用户 C）。首先，用户 A 的消息会被复制到每个组成员的消息同步队列：一个给用户 B，另一个给用户 C。你可以把消息同步队列想象成收件人的收件箱。这种设计选择适合小型群聊，因为：\n它简化了消息同步流程，因为每个客户端只需检查自己的收件箱即可接收新消息。\n当组数较少时，在每个收件人的收件箱中存储一份副本并不会太昂贵。\n微信采用类似的方法，它将一个群组限制在500人以内[8]。然而，对于用户众多的群组，为每个成员存储一份消息副本是不可接受的。\n在收件人端，收件人可以接收来自多个用户的消息。每个收件人都有一个收件箱（消息同步队列），其中包含来自不同发件人的消息。图15展示了该设计。\nOnline presence 在线存在\n在线存在状态指示器是许多聊天应用的重要功能。通常，你可以看到用户头像或用户名旁边有一个绿色点。本节将解释幕后发生的事情。\n在高层设计中，在线服务器负责管理在线状态并通过 WebSocket 与客户端通信。有几种流程会触发在线状态变更。让我们逐一审视。\nUser login 用户登录\n用户登录流程在“服务发现”部分中有说明。在客户端与实时服务之间建立 WebSocket 连接后，用户 A 的在线状态和 last_active_at 时间戳会被保存在 KV 存储中。在线状态指示显示用户登录后处于在线状态。\nUser logout 用户注销\n当用户注销时，会按照用户注销流程进行，如图 17 所示。KV 商店中的联机状态会被更改为离线。在线状态指示显示用户处于离线状态。\nUser disconnection 用户断开连接\n我们都希望自己的网络连接能稳定可靠。然而，情况并非总是如此;因此，我们必须在设计中正视这一问题。当用户断开互联网连接时，客户端与服务器之间的持久连接会丢失。处理用户断线的一个简单方法是将用户令牌为离线，并在连接重新建立时将状态更改为在线。然而，这种方法存在一个重大缺陷。用户在短时间内频繁断网又重新连接是很常见的。例如，用户通过隧道时网络连接可以开启或关闭。每次断开/重连更新在线状态会让在线指示器变动过频繁，导致用户体验变差。\n我们引入了心跳机制来解决这个问题。在线客户端会定期向在线状态服务器发送心跳事件。如果在线服务器在客户端发出的某一特定时间内（比如 x 秒）收到心跳事件，则该用户被视为在线。否则，它就是离线状态。\n在图 18 中，客户端每 5 秒向服务器发送一次心跳事件。发送 3 次心跳事件后，客户端会被断开连接，并且在 x = 30 秒内不会重新连接（这个数字是为演示逻辑而任意选择的）。在线状态被更改为离线。\n在线状态\n用户 A 的朋友怎么知道状态变化？图 19 解释了其工作原理。在线状态服务器采用发布-订阅模式，每对好友维护一个频道。当用户 A 的在线状态发生变化时，它会将事件发布到三个频道：频道 A-B、A-C 和 A-D。这三个频道分别由用户 B、C 和 D 订阅。因此，朋友们可以轻松获得在线状态更新。客户端与服务器之间的通信通过实时 WebSocket 进行。\n上述设计对于小用户群来说是有效的。例如，微信采用类似方法，其用户群被限制在500人。对于较大的团体来说，告知所有成员在线状态既昂贵又耗时。假设一个小组有 100,000 名成员。每次状态变化都会产生10万次事件。为解决性能瓶颈，一种可能的解决方案是仅在用户进入群组或手动刷新好友列表时获取在线状态。\n第四步　收尾\n在本章中，我们介绍了一种既支持一对一聊天又支持小型群聊的聊天系统架构。WebSocket 用于客户端与服务器之间的实时通信。聊天系统包含以下组件：用于实时消息发送的聊天服务器、用于管理在线状态的在线状态服务器、用于发送推送通知的推送通知服务器、用于聊天历史持久化的键值存储以及用于其他功能的 API 服务器。\n如果你在面试结束时有空，以下是额外的谈话要点：\n扩展聊天应用以支持照片和视频等媒体文件。媒体文件在大小上明显大于文本。压缩、云存储和缩略图都是值得讨论的有趣话题。\n端到端加密。WhatsApp 支持消息的端到端加密。只有发送者和接收方可以读取邮件。感兴趣的读者应参考参考资料中的文章[9]。\n在客户端缓存消息有效减少客户端与服务器之间的数据传输。\n提升加载时间。Slack 构建了一个地理分布式网络，用于缓存用户的数据、通道等，以提升加载速度[10]。\nError handling. 处理错误。\n聊天服务器错误。可能有数十万，甚至更持久的聊天服务器连接。如果聊天服务器离线，服务发现（Zookeeper）将为客户端提供一个新的聊天服务器以建立新连接。\n消息重发机制。重试和排队是重发消息的常用技术。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 在 Facebook 上的页面：\n和 WhatsApp 每天处理 600 亿条消息：\n长尾：https://en.wikipedia.org/wiki/Long_tail\n消息的基础技术：\n如何存储数十亿条消息：\n宣布雪花：https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html\n从无到有：微信背景系统的演变（中文文章）：\n端到端加密：https://faq.whatsapp.com/en/android/28030015/\n一个应用级边缘缓存，用于让 Slack 扩展：","headline":"第 12 章 · 设计聊天系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch12/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch12/","name":"第 12 章 · 设计聊天系统","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 12 章 · 设计聊天系统 ByteByteGo · Design A Chat System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n在本章中，我们探讨聊天系统的设计。几乎每个人都用聊天应用。图 1 展示了市场上一些最受欢迎的应用。\n聊天应用为不同的人执行不同功能。明确具体要求极为重要。例如，当面试官考虑的是一对一聊天时，你不希望设计一个只专注于群聊的系统。了解功能需求非常重要。\n第一步　理解问题，确定设计范围 就要设计哪种聊天应用类型达成一致至关重要。在市场上，有像 Facebook Messenger、微信和 WhatsApp 这样的一对一聊天应用，还有像 Slack 这样专注于群聊的办公室聊天应用，或者像 Discord 这样的游戏聊天应用，专注于大型群组互动和低语音聊天延迟。\n第一组澄清问题应明确面试官在要求你设计聊天系统时具体想表达什么。至少，先弄清楚你应该专注于一对一聊天还是群聊应用。你可能会问的一些问题如下：\n候选人 ：我们应该设计什么样的聊天应用？一对一还是团体？\n面试官 ：它应该支持一对一和群聊。\n候选人：这是移动应用吗？或者网页应用？还是两者都有？\n面试官 ：两者都有。\n候选人 ：这个应用的规模有多大？是初创应用还是大规模？\n面试官 ：它应支持每日活跃用户（DAU）达 5000 万。\n候选人 ：群聊的成员人数限制是多少？\n面试官 ：最多 100 人\n候选人：聊天应用需要哪些功能？它能支持依恋吗？\n面试官 ：一对一聊天、群聊、线上指标。系统只支持短信。\n候选人 ：有消息大小限制吗？\n面试官 ：是的，文本长度应小于 100,000 个字符。\n候选人：是否需要端到端加密？\n面试官 ：目前还不是必须的，但如果时间允许，我们会讨论这个问题。\n候选人 ：我们应该保存聊天记录多久？\n面试官 ：永远。\n在本章中，我们重点介绍了如何设计一款类似 Facebook Messenger 的聊天应用，重点关注以下功能：\n一对一聊天，延迟极低\n小型群聊（最多100人）\nOnline presence 在线存在\n支持多设备。同一个账户可以同时登录多个账户。\nPush notifications 推送通知\n在设计尺度上达成一致也很重要。我们将设计一个支持 5000 万 DAU 的系统。\n第二步　提出总体设计并达成共识。\n为了开发高质量的设计，我们应当对客户端和服务器之间的通信有基本了解。在聊天系统中，客户端可以是移动应用或网页应用。客户之间并不直接沟通。相反，每个客户端连接到一个支持上述所有功能的聊天服务。让我们专注于根本性的操作。聊天服务必须支持以下功能：\n接收来自其他客户端的消息。\n为每条消息找到合适的收件人，并将消息转发给收件人。\n如果收件人未在线，请将该收件人的消息保留在服务器上，直到她在线。\n图 2 显示了客户端（发送方和接收方）与聊天服务之间的关系。\n当客户端打算启动聊天时，它会通过一个或多个网络协议连接聊天服务。对于聊天服务来说，网络协议的选择非常重要。让我们和面试官讨论这个问题。\n对于大多数客户端/服务器应用程序，请求由客户端发起。这对聊天应用的发送方也同样适用。在图 2 中，当发送方通过聊天服务向接收方发送消息时，它使用的是经过时间考验的 HTTP 协议，这是最常见的网络协议。在这种情况下，客户端与聊天服务建立 HTTP 连接并发送消息，通知服务将消息发送给接收方。keep-alive 对此很有效，因为 keep-alive 头允许客户端与聊天服务保持持久连接。它还减少了 TCP 握手次数。HTTP 在发送方方面是一个不错的选择，许多流行的聊天应用如 Facebook [1] 最初也使用 HTTP 发送消息。\n不过，接收端则要复杂一些。由于 HTTP 由客户端发起，从服务器发送消息并不容易。多年来，人们使用了多种技术来模拟服务器发起的连接：轮询、长轮询和 WebSocket。这些都是系统设计访谈中广泛使用的重要技巧，让我们逐一来探讨。\nPolling 轮询 如图3所示，轮询是一种技术，客户端定期询问服务器是否有可用消息。根据投票频率，投票可能成本较高。回答一个大多数时候答案是否定的问题，可能会消耗宝贵的服务器资源。\nLong polling 长轮询 由于轮询可能效率低下，下一步进程是长轮询（见图4）。\n在长轮询中，客户端会保持连接开启，直到真的有新消息可用或达到超时阈值。一旦客户端收到新消息，就会立即向服务器发送另一个请求，重新启动该过程。长期轮询存在一些缺点：\n发送者和接收者可能无法连接到同一个聊天服务器。基于 HTTP 的服务器通常是无状态的。如果你使用轮询进行负载均衡，接收消息的服务器可能没有与接收消息的客户端之间的长轮询连接。\n服务器没有好方法判断客户端是否已断开连接。\n它效率低下。如果用户聊天不多，长时间轮询在超时后仍会定期建立连接。\nWebSocket 是从服务器向客户端发送异步更新的最常用解决方案。图 5 展示了其工作原理。\nWebSocket 连接由客户端发起。它是双向且持续存在的。它最初作为 HTTP 连接开始，可以通过某种明确定义的握手方式“升级”为 WebSocket 连接。通过这种持久连接，服务器可以向客户端发送更新。即使有防火墙，WebSocket 连接通常也能正常工作。这是因为它们使用的端口 80 或 443，这些端口也用于 HTTP/HTTPS 连接。\n之前我们说过，在发送端使用 HTTP 是一种不错的协议，但由于 WebSocket 是双向的，没有强烈的技术理由不将其用于发送。图 6 展示了 WebSockets（ws）在发送端和接收端的使用方式。\n通过同时使用 WebSocket 进行发送和接收，它简化了设计，使客户端和服务器上的实现更加简单。由于 WebSocket 连接是持久性的，在服务器端高效管理连接至关重要。\nHigh-level design 高层次设计\n刚才我们提到，WebSocket 被选为客户端和服务器之间双向通信的主要协议，需要注意的是，其他所有协议并不一定非得是 WebSocket。事实上，聊天应用的大多数功能（注册、登录、用户资料等）都可以使用传统的 HTTP 请求/响应方式。让我们深入探讨一下系统的高层组成部分。\n如图7所示，聊天系统分为三大类：无状态服务、有状态服务和第三方集成。\nStateless Services 无状态服务\n无状态服务是传统的面向公众的请求/响应服务，用于管理登录、注册、用户资料等。这些都是许多网站和应用中常见的功能。\n无状态服务位于负载均衡器后面，其任务是根据请求路径将请求路由到正确的服务。这些服务可以是单体或单独的微服务。我们无需自行建设大量此类无状态服务，因为市场上已有易于整合的服务。我们将在深入探讨中更深入讨论的一项服务是服务发现。它的主要任务是向客户端提供一份聊天服务器的 DNS 主机名列表，供客户端连接到这些服务器。\nStateful Service 状态服务\n唯一的有状态服务是聊天服务。该服务具有状态性，因为每个客户端都保持与聊天服务器的持久网络连接。在此服务中，只要服务器仍然可用，客户端通常不会切换到另一台聊天服务器。服务发现与聊天服务紧密协调，以避免服务器过载。我们将深入探讨。\nThird-party integration 第三方集成\n对于聊天应用来说，推送通知是最重要的第三方集成。这是一种即使应用未运行时，也能通知用户新消息到达的方法。推送通知的正确集成至关重要。有关更多信息，请参阅“设计通知系统”章节。\nScalability 可扩展性\n在小规模上，上述所有服务都可以装在一台服务器上。即使在我们设计的规模下，理论上也完全可以将所有用户连接塞进一个现代云服务器中。服务器能处理的并发连接数量很可能是限制因素。在我们的情景中，100 万用户同时使用，假设每个用户连接服务器需要 1 万内存（这是一个非常粗略的数字，很大程度上取决于语言选择），那么将所有连接容纳在一台机器上大约需要 10GB 内存。\n如果我们提出一个所有内容都塞进一个服务器的方案，这可能会在面试官心中引发一个很大的警示信号。没有技术人员会在单台服务器上设计出如此规模的规模。单服务器设计是个致命因素，原因有很多。其中最大的是单点故障。\n不过，从单一服务器设计开始完全没问题。只要确保面试官知道这是一个起点就行。将我们提到的一切结合起来，图8显示了调整后的高层设计。\n在图 8 中，客户端与聊天服务器保持持久的 WebSocket 连接，用于实时消息传递。\n聊天服务器负责促进消息的发送和接收。\n在线服务器管理在线/离线状态。\nAPI 服务器负责所有事务，包括用户登录、注册、更改资料等。\n通知服务器发送推送通知。\n最后，键值存储用于存储聊天历史。当离线用户上线时，她会看到自己之前的所有聊天记录。\nStorage 存储\n目前，我们的服务器已就绪，服务已投入运行，第三方集成也已完成。技术栈深处是数据层。数据层通常需要一些努力才能做到正确。我们必须做出的一个重要决定是决定使用哪种数据库类型：关系型数据库还是 NoSQL 数据库？为了做出明智的决定，我们将审查数据类型和读写模式。\n典型聊天系统中存在两种类型的数据。第一种是通用数据，比如用户资料、设置、用户好友列表。这些数据存储在稳健且可靠的关系型数据库中。复制和分片是满足可用性和可扩展性需求的常用技术。\n第二种是聊天系统独有的：聊天历史数据。理解读写模式非常重要。\n聊天系统的数据量极其庞大。一项先前的研究[2]显示，Facebook Messenger 和 Whatsapp 每天处理 600 亿条消息。\n只有最近的聊天记录会被频繁访问。用户通常不会去查找旧聊天记录。\n虽然大多数情况下会查看非常近期的聊天记录，但用户可能会使用需要随机访问数据的功能，比如搜索、查看你的提及、跳转到特定消息等。这些情况应由数据访问层支持。\n一对一聊天应用的读写比例大约是1：1。\n选择能够支持所有使用场景的正确存储系统至关重要。我们推荐关键值存储，原因如下：\n键值存储便于实现横向缩放。\n键值存储为访问数据提供了极低的延迟。\n关系型数据库不擅长处理长尾数据[3]。当指数变得很大时，随机访问成本会很高。\n键值存储已被其他经过验证且可靠的聊天应用采用。例如，Facebook Messenger 和 Discord 都使用键值存储。Facebook Messenger 使用 HBase [4]，Discord 使用 Cassandra [5]。\nData models 数据模型\n刚才我们谈到了使用键值存储作为存储层。最重要的数据是消息数据。让我们仔细看看。\n一对一聊天的消息表 图 9 显示了 1 对 1 聊天的消息表。主键为 message_id，有助于确定消息顺序。我们不能指望 created_at 来决定消息顺序，因为两条消息可以同时生成。\n群聊用消息表\n图 10 显示了群聊的消息表。复合主键为 （channel_id， message_id）。 这里的“通道”和“组”代表的是同一个意思。channel_id 是分区键，因为群聊中的所有查询都在一个频道中进行。\nMessage ID 消息 ID\n如何生成 message_id 是一个值得深入探讨的有趣话题。Message_id 负责确保消息的顺序。为了确定消息的顺序，message_id 必须满足以下两个要求：\nID 必须是唯一的。\nID 应按时间排序，这意味着新行的 ID 比旧行高。\n我们如何实现这两项保障？我首先想到的是 MySQL 中的“auto_increment”关键词。然而，NoSQL 数据库通常不提供此类功能。\n第二种方法是使用像 Snowflake [6] 这样的全局 64 位序列号生成器。这在“在分布式系统中设计唯一 ID 生成器”章节中进行了讨论。\n最后一种方法是使用本地序列号生成器。本地意味着 ID 只在某个组内是唯一的。本地 ID 之所以有效，是因为在一对一通道或群组通道内保持消息顺序就足够了。与全局 ID 实现相比，这种方法更容易实现。\n第三步　深入设计 在系统设计面试中，通常你会被要求深入探讨高层设计中的某些组成部分。对于聊天系统、服务发现、消息流以及线上/线下指标，值得深入探讨。\nService discovery 服务发现 服务发现的主要作用是根据地理位置、服务器容量等条件，为客户端推荐最佳聊天服务器。Apache Zookeeper [7] 是一款流行的开源服务发现解决方案。它会注册所有可用的聊天服务器，并根据预定义的标准为客户端挑选最佳聊天服务器。\n图 11 展示了服务发现（Zookeeper）的工作原理。\n用户 A 尝试登录应用。\n负载均衡器将登录请求发送到 API 服务器。\n后端认证用户后，服务发现会为用户 A 找到最佳聊天服务器。在此示例中，选择服务器 2，服务器信息返回给用户 A。\n用户 A 通过 WebSocket 连接到聊天服务器 2。\nMessage flows 消息流\n理解聊天系统的端到端流程很有趣。在本节中，我们将探讨一对一聊天流程、跨多设备的信息同步以及群聊流程。\n一对一聊天流程\n图 12 解释了当用户 A 向用户 B 发送消息时会发生什么。\n用户 A 向聊天服务器发送聊天消息 1.\n聊天服务器 1 从 ID 生成器获取消息 ID。\n聊天服务器 1 将消息发送到消息同步队列。\n消息存储在键值存储中。\n如果用户 B 在线，消息会转发到连接用户 B 的聊天服务器 2。\n如果用户 B 处于离线状态，则会从推送通知（PN）服务器发送推送通知。\n聊天服务器 2 将消息转发给用户 B。用户 B 与聊天服务器 2 之间存在持久的 WebSocket 连接。\n跨多设备进行消息同步\n许多用户拥有多台设备。我们将解释如何在多台设备上同步消息。图 13 展示了消息同步的一个示例。\n在图 13 中，用户 A 有两个设备：一部手机和一台笔记本电脑。当用户 A 用手机登录聊天应用时，它会与聊天服务器 1 建立 WebSocket 连接。同样，笔记本和聊天服务器 1 之间也有连接。\n每个设备都维护一个名为 cur_max_message_id 的变量，用于跟踪设备上最新的消息 ID。满足以下两个条件的消息被视为新闻消息：\n收件人 ID 等于当前登录的用户 ID。\n键值存储中的消息 ID 大于 cur_max_message_id。\n由于每个设备都有不同的 cur_max_message_id，消息同步非常简单，因为每个设备都能从 KV 存储库获取新的消息。\n小型群聊流程 与一对一聊天相比，群聊的逻辑更为复杂。图12-14和图12-15解释了流动过程。\n图 14 解释了当用户 A 在群聊中发送消息时会发生什么。假设组中有 3 名成员（用户 A、用户 B 和用户 C）。首先，用户 A 的消息会被复制到每个组成员的消息同步队列：一个给用户 B，另一个给用户 C。你可以把消息同步队列想象成收件人的收件箱。这种设计选择适合小型群聊，因为：\n它简化了消息同步流程，因为每个客户端只需检查自己的收件箱即可接收新消息。\n当组数较少时，在每个收件人的收件箱中存储一份副本并不会太昂贵。\n微信采用类似的方法，它将一个群组限制在500人以内[8]。然而，对于用户众多的群组，为每个成员存储一份消息副本是不可接受的。\n在收件人端，收件人可以接收来自多个用户的消息。每个收件人都有一个收件箱（消息同步队列），其中包含来自不同发件人的消息。图15展示了该设计。\nOnline presence 在线存在\n在线存在状态指示器是许多聊天应用的重要功能。通常，你可以看到用户头像或用户名旁边有一个绿色点。本节将解释幕后发生的事情。\n在高层设计中，在线服务器负责管理在线状态并通过 WebSocket 与客户端通信。有几种流程会触发在线状态变更。让我们逐一审视。\nUser login 用户登录\n用户登录流程在“服务发现”部分中有说明。在客户端与实时服务之间建立 WebSocket 连接后，用户 A 的在线状态和 last_active_at 时间戳会被保存在 KV 存储中。在线状态指示显示用户登录后处于在线状态。\nUser logout 用户注销\n当用户注销时，会按照用户注销流程进行，如图 17 所示。KV 商店中的联机状态会被更改为离线。在线状态指示显示用户处于离线状态。\nUser disconnection 用户断开连接\n我们都希望自己的网络连接能稳定可靠。然而，情况并非总是如此;因此，我们必须在设计中正视这一问题。当用户断开互联网连接时，客户端与服务器之间的持久连接会丢失。处理用户断线的一个简单方法是将用户令牌为离线，并在连接重新建立时将状态更改为在线。然而，这种方法存在一个重大缺陷。用户在短时间内频繁断网又重新连接是很常见的。例如，用户通过隧道时网络连接可以开启或关闭。每次断开/重连更新在线状态会让在线指示器变动过频繁，导致用户体验变差。\n我们引入了心跳机制来解决这个问题。在线客户端会定期向在线状态服务器发送心跳事件。如果在线服务器在客户端发出的某一特定时间内（比如 x 秒）收到心跳事件，则该用户被视为在线。否则，它就是离线状态。\n在图 18 中，客户端每 5 秒向服务器发送一次心跳事件。发送 3 次心跳事件后，客户端会被断开连接，并且在 x = 30 秒内不会重新连接（这个数字是为演示逻辑而任意选择的）。在线状态被更改为离线。\n在线状态\n用户 A 的朋友怎么知道状态变化？图 19 解释了其工作原理。在线状态服务器采用发布-订阅模式，每对好友维护一个频道。当用户 A 的在线状态发生变化时，它会将事件发布到三个频道：频道 A-B、A-C 和 A-D。这三个频道分别由用户 B、C 和 D 订阅。因此，朋友们可以轻松获得在线状态更新。客户端与服务器之间的通信通过实时 WebSocket 进行。\n上述设计对于小用户群来说是有效的。例如，微信采用类似方法，其用户群被限制在500人。对于较大的团体来说，告知所有成员在线状态既昂贵又耗时。假设一个小组有 100,000 名成员。每次状态变化都会产生10万次事件。为解决性能瓶颈，一种可能的解决方案是仅在用户进入群组或手动刷新好友列表时获取在线状态。\n第四步　收尾\n在本章中，我们介绍了一种既支持一对一聊天又支持小型群聊的聊天系统架构。WebSocket 用于客户端与服务器之间的实时通信。聊天系统包含以下组件：用于实时消息发送的聊天服务器、用于管理在线状态的在线状态服务器、用于发送推送通知的推送通知服务器、用于聊天历史持久化的键值存储以及用于其他功能的 API 服务器。\n如果你在面试结束时有空，以下是额外的谈话要点：\n扩展聊天应用以支持照片和视频等媒体文件。媒体文件在大小上明显大于文本。压缩、云存储和缩略图都是值得讨论的有趣话题。\n端到端加密。WhatsApp 支持消息的端到端加密。只有发送者和接收方可以读取邮件。感兴趣的读者应参考参考资料中的文章[9]。\n在客户端缓存消息有效减少客户端与服务器之间的数据传输。\n提升加载时间。Slack 构建了一个地理分布式网络，用于缓存用户的数据、通道等，以提升加载速度[10]。\nError handling. 处理错误。\n聊天服务器错误。可能有数十万，甚至更持久的聊天服务器连接。如果聊天服务器离线，服务发现（Zookeeper）将为客户端提供一个新的聊天服务器以建立新连接。\n消息重发机制。重试和排队是重发消息的常用技术。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 在 Facebook 上的页面：\n和 WhatsApp 每天处理 600 亿条消息：\n长尾：https://en.wikipedia.org/wiki/Long_tail\n消息的基础技术：\n如何存储数十亿条消息：\n宣布雪花：https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html\n从无到有：微信背景系统的演变（中文文章）：\n端到端加密：https://faq.whatsapp.com/en/android/28030015/\n一个应用级边缘缓存，用于让 Slack 扩展：","headline":"第 12 章 · 设计聊天系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch12/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch12/","name":"第 12 章 · 设计聊天系统","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 12 章 · 设计聊天系统">
-	<meta name="twitter:description" content="ByteByteGo · Design A Chat System
+	<meta name="twitter:description" content="第 12 章 · 设计聊天系统 ByteByteGo · Design A Chat System
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
 在本章中，我们探讨聊天系统的设计。几乎每个人都用聊天应用。图 1 展示了市场上一些最受欢迎的应用。
 聊天应用为不同的人执行不同功能。明确具体要求极为重要。例如，当面试官考虑的是一对一聊天时，你不希望设计一个只专注于群聊的系统。了解功能需求非常重要。
@@ -600,7 +600,7 @@ Error handling. 处理错误。
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4cdb32b4ea"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=685a570ea2"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -741,7 +741,7 @@ Error handling. 处理错误。
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=4cdb32b4ea" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=685a570ea2" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -754,7 +754,7 @@ Error handling. 处理错误。
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=4cdb32b4ea" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=685a570ea2" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -762,7 +762,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=4cdb32b4ea" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=685a570ea2" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -770,7 +770,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=4cdb32b4ea" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=685a570ea2" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -778,7 +778,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=4cdb32b4ea" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=685a570ea2" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -786,7 +786,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=4cdb32b4ea" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=685a570ea2" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -794,7 +794,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=4cdb32b4ea" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=685a570ea2" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -802,7 +802,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=4cdb32b4ea" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=685a570ea2" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -810,7 +810,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=4cdb32b4ea" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=685a570ea2" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -818,7 +818,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=4cdb32b4ea" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=685a570ea2" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -826,7 +826,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=4cdb32b4ea" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=685a570ea2" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -834,7 +834,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=4cdb32b4ea" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=685a570ea2" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -842,7 +842,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=4cdb32b4ea" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=685a570ea2" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -850,7 +850,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=4cdb32b4ea" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=685a570ea2" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -858,7 +858,7 @@ Error handling. 处理错误。
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=4cdb32b4ea" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=685a570ea2" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -1438,7 +1438,9 @@ Error handling. 处理错误。
 	<header class="td-article-meta">
 		
 </header>
-	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-chat-system">ByteByteGo · Design A Chat System</a></p>
+	<h1 id="第-12-章--设计聊天系统">第 12 章 · 设计聊天系统<a class="td-heading-self-link" href="#%e7%ac%ac-12-%e7%ab%a0--%e8%ae%be%e8%ae%a1%e8%81%8a%e5%a4%a9%e7%b3%bb%e7%bb%9f" aria-label="链接到此标题"></a>
+</h1>
+<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-chat-system">ByteByteGo · Design A Chat System</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch12/#review">术语速查</a> <a href="/design-notes/cases/ch12/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch12/#study-points">知识点清单</a> <a href="/design-notes/cases/ch12/#relations">逻辑关系</a> <a href="/design-notes/cases/ch12/#mixups">易混淆点</a> <a href="/design-notes/cases/ch12/#takeaway">一句话总结</a></p>
 <div class="case-article">
 <p>在本章中，我们探讨聊天系统的设计。几乎每个人都用聊天应用。图 1 展示了市场上一些最受欢迎的应用。</p>
@@ -1723,8 +1725,11 @@ Error handling. 处理错误。
 <p>从无到有：微信背景系统的演变（中文文章）：</p>
 <p>端到端加密：https://faq.whatsapp.com/en/android/28030015/</p>
 <p>一个应用级边缘缓存，用于让 Slack 扩展：</p>
+
 </div>
-## 一、术语、人物与事件 {#review}
+
+<h2 id="review">一、术语、人物与事件<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
 <details class="recall">
   <summary>连接协议 · 5 组</summary>
   <div><ul>
@@ -1980,20 +1985,7 @@ Error handling. 处理错误。
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#part-2">第一步　理解问题，确定设计范围</a>
-      <ul>
-        <li><a href="#part-4">Polling 轮询</a></li>
-        <li><a href="#part-5">Long polling 长轮询</a></li>
-        <li><a href="#part-14">一对一聊天的消息表</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-12">第三步　深入设计</a>
-      <ul>
-        <li><a href="#part-13">Service discovery 服务发现</a></li>
-        <li><a href="#part-16">小型群聊流程</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-20">参考材料</a></li>
+    <li><a href="#review">一、术语、人物与事件</a></li>
     <li><a href="#main-idea">二、章节主旨</a></li>
     <li><a href="#study-points">三、按原文顺序梳理的 51 个知识点</a>
       <ul>
@@ -2237,8 +2229,8 @@ Error handling. 处理错误。
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.d5e1c44550903cb67949f94738ca0f5f.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.40d38ed244376bd431867a4e6feb0e19.json" data-td-body-bytes="3450110"
+     data-td-index-src="/design-notes/offline-search-index.zh.ba0bae7f238de427e9c1b60dd96c1c00.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.a1a06e11742ec2416bb091f4cc3b7de9.json" data-td-body-bytes="3450513"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

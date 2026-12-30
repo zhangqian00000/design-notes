@@ -1,9 +1,12 @@
 .td-content .case-original{font-size:.875rem;line-height:1.55;margin:0 0 1.5rem}
 .td-content .case-original a{font-weight:500;color:var(--bs-secondary-color);text-decoration:none}
 .td-content .case-original a:hover{text-decoration:underline}
-.td-content .case-article{margin:1.35rem 0 2rem;line-height:1.82}
-.td-content .case-article>p{margin:1rem 0;text-indent:2em;text-align:justify}
-.td-content .case-article>h2,.td-content .case-article>h3,.td-content .case-article>h4{margin-top:2rem;text-indent:0}
+.td-content .case-article{margin:1.35rem 0 2rem;line-height:1.82;max-width:48rem}
+.td-content .case-article>p{margin:1rem 0;text-indent:2em;text-align:justify;line-break:strict;overflow-wrap:anywhere}
+.td-content .case-article>ul,.td-content .case-article>ol{margin:1rem 0 1.25rem;padding-inline-start:2.2em}
+.td-content .case-article>li,.td-content .case-article>ul li,.td-content .case-article>ol li{margin:.42rem 0;text-indent:0}
+.td-content .case-article>ul p,.td-content .case-article>ol p{margin:.35rem 0;text-indent:0;text-align:left}
+.td-content .case-article>h2,.td-content .case-article>h3,.td-content .case-article>h4{margin-top:2.35rem;margin-bottom:.85rem;text-indent:0;line-height:1.45}
 .td-content .case-article>h2{font-size:1.45rem}
 .td-content .case-article>h3{font-size:1.2rem}
 .td-content .case-article>h4{font-size:1.05rem}

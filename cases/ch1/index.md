@@ -1,448 +1,312 @@
 # 第 1 章 · 从零扩展到数百万用户
+# 第 1 章 · 从零扩展到数百万用户
 [ByteByteGo · Scale From Zero To Millions Of Users](https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users)
 {.case-original}
 
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
+<div class="case-article">
+<p>设计一个能服务数百万用户的系统并不容易，需要在实践中不断打磨和改进。本章从一个只服务一位用户的系统起步，一步步把它扩展到能服务数百万用户。读完这一章，你将掌握几种有助于解答系统设计面试题的实用技巧。</p>
+<h2 id="single-server">单台服务器<a class="td-heading-self-link" href="#single-server" aria-label="链接到此标题"></a>
+</h2>
+<p>千里之行，始于足下。构建复杂系统也是如此。我们先从最简单的方案入手，把所有东西都放到一台服务器上运行。如<a href="/design-notes/cases/ch1/#fig-1-1">图 1-1</a>所示，Web 应用、数据库、缓存等都在这台机器上。</p>
+<p><strong>图 1-1.</strong> 单台服务器运行 Web 应用、数据库和缓存。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-1.svg" alt="单台服务器运行 Web 应用、数据库和缓存。" loading="lazy" decoding="async"><p>要理解这种部署方式，可以从两个问题入手。一次请求要经过哪些环节？访问服务器的流量来自哪里？先来看请求的路径（<a href="/design-notes/cases/ch1/#fig-1-2">图 1-2</a>）。</p>
+<p><strong>图 1-2.</strong> 从域名解析到 Web 服务器返回页面的四个步骤。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-2.svg" alt="从域名解析到 Web 服务器返回页面的四个步骤。" loading="lazy" decoding="async"><ol>
+<li>用户通过域名访问网站，例如 <code>api.mysite.com</code>。域名系统（DNS）服务通常由第三方有偿提供，运行在服务商的服务器上。</li>
+<li>DNS 把查询到的网际协议地址（IP 地址）返回给浏览器或移动应用。在这个例子中，返回的地址是 <code>15.125.23.214</code>。</li>
+<li>拿到 IP 地址后，客户端就会直接向 Web 服务器发送超文本传输协议（HTTP）请求 <a href="/design-notes/cases/ch1/#ref-1">[1]</a>。</li>
+<li>Web 服务器返回 HTML 页面或 JSON 响应，供客户端渲染。</li>
+</ol>
+<p>再来看流量的来源。访问 Web 服务器的流量来自两类应用。</p>
+<ul>
+<li><strong>Web 应用。</strong> 服务端用 Java、Python 等语言处理业务逻辑、数据存储等工作，客户端用 HTML 和 JavaScript 等呈现页面。</li>
+<li><strong>移动应用。</strong> 移动应用通过 HTTP 与 Web 服务器通信。JavaScript 对象表示法（JSON）简单易用，因此 API 常用这种格式返回数据。下面是一个 JSON 响应的例子。</li>
+</ul>
+<p><code>GET /users/12</code> —— 获取 <code>id = 12</code> 的用户对象。</p>
+<div class="td-code td-code--untitled" id="td-code-996e0a6d-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="json" data-td-line-count="15">
+  <div class="td-code__viewport" id="td-code-996e0a6d-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;id&#34;</span><span class="p">:</span><span class="mi">12</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;firstName&#34;</span><span class="p">:</span><span class="s2">&#34;John&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;lastName&#34;</span><span class="p">:</span><span class="s2">&#34;Smith&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;address&#34;</span><span class="p">:{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;streetAddress&#34;</span><span class="p">:</span><span class="s2">&#34;21 2nd Street&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;city&#34;</span><span class="p">:</span><span class="s2">&#34;New York&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;state&#34;</span><span class="p">:</span><span class="s2">&#34;NY&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;postalCode&#34;</span><span class="p">:</span><span class="mi">10021</span>
+</span></span><span class="line"><span class="cl">   <span class="p">},</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;phoneNumbers&#34;</span><span class="p">:[</span>
+</span></span><span class="line"><span class="cl">      <span class="s2">&#34;212 555-1234&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="s2">&#34;646 555-4567&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+</div>
+<h2 id="database">数据库<a class="td-heading-self-link" href="#database" aria-label="链接到此标题"></a>
+</h2>
+<p>随着用户越来越多，一台服务器就不够用了。我们需要把工作分给多台服务器，一台处理来自 Web 和移动应用的流量，另一台运行数据库（<a href="/design-notes/cases/ch1/#fig-1-3">图 1-3</a>）。把处理请求的服务器（Web 层）和数据库服务器（数据层）分开，两层就能各自扩展。</p>
+<p><strong>图 1-3.</strong> Web 层处理客户端请求，数据层负责存取数据。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-3.svg" alt="Web 层处理客户端请求，数据层负责存取数据。" loading="lazy" decoding="async"><h3 id="which-database">该用哪种数据库？<a class="td-heading-self-link" href="#which-database" aria-label="链接到此标题"></a>
+</h3>
+<p>你可以选择传统的关系型数据库，也可以选择非关系型数据库。我们来看看两者的区别。</p>
+<p><strong>关系型数据库</strong>也常称为 SQL 数据库。管理这类数据库的软件称为关系数据库管理系统（RDBMS），常见的有 MySQL、Oracle 数据库和 PostgreSQL 等。关系型数据库用表和行来组织和存储数据。你可以用 SQL 对不同的表做连接（JOIN）操作。</p>
+<p><strong>非关系型数据库</strong>也叫 NoSQL 数据库。常见的有 CouchDB、Neo4j、Cassandra、HBase 和 Amazon DynamoDB 等 <a href="/design-notes/cases/ch1/#ref-2">[2]</a>。这类数据库可分为四类，即键值存储、图存储、列存储和文档存储。非关系型数据库通常不支持连接操作。</p>
+<p>对大多数开发者来说，关系型数据库是首选。它已有 40 多年的历史，经过了长期的实践检验。不过，如果关系型数据库不适合你的具体场景，就有必要看看其他选择。遇到以下情况，非关系型数据库可能更合适。</p>
+<ul>
+<li>应用要求极低的延迟。</li>
+<li>你处理的是非结构化数据，或者根本没有关系型数据。</li>
+<li>你只需对数据做序列化和反序列化，所用格式包括 JSON、XML、YAML 等。</li>
+<li>你需要存储海量数据。</li>
+</ul>
+<h2 id="scaling">纵向扩展与横向扩展<a class="td-heading-self-link" href="#scaling" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>纵向扩展（scale up）</strong> 指的是增强单台服务器的处理能力，例如增加 CPU 或内存（RAM）。<strong>横向扩展（scale out）</strong> 则是向资源池中添加更多服务器。</p>
+<p>流量不大时，纵向扩展是个好选择，最大的好处就是简单。可惜它也有两个很大的局限。</p>
+<ul>
+<li>单台服务器的硬件有上限，CPU 和内存不可能无限增加。</li>
+<li>单靠纵向扩展既没有冗余，也无法在故障时切换到其他机器。一旦这台服务器宕机，整个网站或应用就会随之停摆。</li>
+</ul>
+<p>考虑到这些局限，大规模应用更适合横向扩展。</p>
+<p>在先前的设计中，用户直接连接 Web 服务器。一旦服务器下线，用户就无法访问网站。即使服务器还在线，如果许多用户同时访问，负载达到上限，用户通常也会发现响应变慢，甚至连不上服务器。解决这些问题，最好的办法是引入负载均衡器。</p>
+<h2 id="load-balancer">负载均衡器<a class="td-heading-self-link" href="#load-balancer" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>负载均衡器（load balancer）</strong> 把收到的流量均匀分配给一组预先指定的 Web 服务器。<a href="/design-notes/cases/ch1/#fig-1-4">图 1-4</a>展示了它的工作方式。</p>
+<p><strong>图 1-4.</strong> 用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-4.svg" alt="用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。" loading="lazy" decoding="async"><p>如<a href="/design-notes/cases/ch1/#fig-1-4">图 1-4</a>所示，用户直接连接负载均衡器的公网 IP 地址。采用这种部署方式后，客户端就无法直接访问 Web 服务器了。为提高安全性，服务器之间使用私有 IP 地址通信。只有同一网络内的服务器才能通过私有 IP 地址彼此访问，互联网上的客户端无法直接访问这些地址。负载均衡器正是通过私有 IP 地址与 Web 服务器通信的。</p>
+<p>在<a href="/design-notes/cases/ch1/#fig-1-4">图 1-4</a>中，我们增加了负载均衡器和第二台 Web 服务器。这样，Web 层就能在发生故障时切换服务器，可用性也随之提高。具体来看两种情况。</p>
+<ul>
+<li>如果服务器 1 下线，所有流量都会转发到服务器 2，网站可以继续运行。我们还会往服务器池里补上一台工作正常的 Web 服务器，分担负载。</li>
+<li>如果网站流量迅速增长，两台服务器也应付不过来，负载均衡器同样能轻松应对。你只需往服务器池里添加更多 Web 服务器，负载均衡器就会自动开始向它们分发请求。</li>
+</ul>
+<p>Web 层的问题解决了，数据层呢？目前系统只有一个数据库，既没有冗余，也无法进行故障切换。解决这两个问题的常用办法是数据库复制。</p>
+<h2 id="replication">数据库复制<a class="td-heading-self-link" href="#replication" aria-label="链接到此标题"></a>
+</h2>
+<p>维基百科对数据库复制作了这样的描述 <a href="/design-notes/cases/ch1/#ref-3">[3]</a>。</p>
+<blockquote>
+<p>许多数据库管理系统都可以采用数据库复制。原始数据库（主库）和它的副本（从库）之间通常是主从关系。</p>
+</blockquote>
+<p>在这种分工下，主库通常只负责写入。从库复制主库的数据，只处理读请求。插入、删除、更新等所有会修改数据的命令都必须发给主库。大多数应用的读操作远多于写操作，因此系统里的从库通常也比主库多。<a href="/design-notes/cases/ch1/#fig-1-5">图 1-5</a>展示了一主多从的配置。</p>
+<p><strong>图 1-5.</strong> Web 服务器把写请求发给主库，读请求分散到三个从库。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-5.svg" alt="Web 服务器把写请求发给主库，读请求分散到三个从库。" loading="lazy" decoding="async"><p>数据库复制有以下几个好处。</p>
+<ul>
+<li><strong>性能更好。</strong> 主从架构把所有写入和更新交给主节点，把读取分散到多个从节点。这样就能并行处理更多查询，提高性能。</li>
+<li><strong>可靠性更高。</strong> 数据复制到了多个地点，即使台风、地震等自然灾害摧毁了其中一台数据库服务器，其他地方仍保留着副本，无须担心数据会随这台服务器一起丢失。</li>
+<li><strong>高可用性。</strong> 将数据复制到不同地点后，即使一个数据库下线，网站仍能从其他数据库服务器上读取数据，继续提供服务。</li>
+</ul>
+<p>上一节讨论了负载均衡器如何提高系统的可用性。现在我们再问一次，如果下线的是某个数据库，怎么办？<a href="/design-notes/cases/ch1/#fig-1-5">图 1-5</a>中的架构也能应对。</p>
+<ul>
+<li><strong>从库下线。</strong> 如果系统只有一个从库，就暂时把读请求转到主库，并在发现故障后尽快用新从库替换故障从库。如果有多个从库，就把读请求转给其他正常运行的从库，再用一台新的数据库服务器替换故障服务器。</li>
+<li><strong>主库下线。</strong> 我们会把一个从库提升为新主库，暂时由它执行所有数据库操作。随后立即补上一个新的从库，继续复制数据。在生产系统中，提升新主库要复杂得多，因为从库的数据可能还没跟上主库。我们需要运行数据恢复脚本，补齐缺失的数据。多主复制、环形复制等方式也能有所帮助，但配置更复杂，超出了本课程的讨论范围。感兴趣的读者可以参阅文献 <a href="/design-notes/cases/ch1/#ref-4">[4]</a> <a href="/design-notes/cases/ch1/#ref-5">[5]</a>。</li>
+</ul>
+<p>加上负载均衡器和数据库复制后，系统就变成了<a href="/design-notes/cases/ch1/#fig-1-6">图 1-6</a>中的样子。</p>
+<p><strong>图 1-6.</strong> 两台 Web 服务器分担请求，主库负责写入，从库负责读取。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-6.svg" alt="两台 Web 服务器分担请求，主库负责写入，从库负责读取。" loading="lazy" decoding="async"><p>我们来顺着这张图走一遍。</p>
+<ul>
+<li>用户从 DNS 得到负载均衡器的 IP 地址。</li>
+<li>用户通过这个 IP 地址连接负载均衡器。</li>
+<li>负载均衡器把 HTTP 请求转发给服务器 1 或服务器 2。</li>
+<li>Web 服务器向从库发起查询，读取用户数据。</li>
+<li>凡是修改数据的操作，包括写入、更新和删除，Web 服务器都交给主库。</li>
+</ul>
+<p>了解了 Web 层和数据层，接下来就可以着手缩短页面加载时间和请求响应时间了。我们可以加一层缓存，再把 JavaScript、CSS、图片和视频文件等静态内容交给内容分发网络（CDN）。</p>
+<h2 id="cache">缓存<a class="td-heading-self-link" href="#cache" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>缓存（cache）</strong> 是一块临时存储区。把计算开销大的请求结果或经常访问的数据保存在内存中，就能更快地响应后续请求。回看<a href="/design-notes/cases/ch1/#fig-1-6">图 1-6</a>，每加载一个新页面，应用都要访问一次或多次数据库。反复访问数据库会显著影响应用性能，缓存能缓解这个问题。</p>
+<h3 id="cache-tier">缓存层<a class="td-heading-self-link" href="#cache-tier" aria-label="链接到此标题"></a>
+</h3>
+<p>缓存层临时存放数据，速度比数据库快得多。单独设置一层缓存既能提高系统性能，减轻数据库的负担，也便于独立扩展缓存层。<a href="/design-notes/cases/ch1/#fig-1-7">图 1-7</a>给出了一种部署缓存服务器的方式。</p>
+<p><strong>图 1-7.</strong> 缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-7.svg" alt="缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。" loading="lazy" decoding="async"><p>收到请求后，Web 服务器先检查缓存里有没有现成的响应。如果有，就直接把数据发回客户端。如果没有，就查询数据库，把结果存入缓存，再返回给客户端。本章把这种策略称为 <em>读穿式缓存（read-through cache）</em>。根据数据类型、大小和访问模式，还可以选用其他缓存策略。文献 <a href="/design-notes/cases/ch1/#ref-6">[6]</a> 介绍了不同策略的工作原理。</p>
+<blockquote>
+<p><strong>译注</strong>　区分这两种策略，关键看谁在缓存未命中时查库、回填。按本章引用的<a href="/design-notes/cases/ch1/#ref-6">文献 6</a>，应用自己做这两步称为旁路缓存（Cache-Aside），由缓存组件代办才称为读穿式缓存（Read-Through）。上文沿用作者的称呼。</p>
+</blockquote>
+<p>大多数缓存服务器都为常用编程语言提供了 API，因此与缓存服务器交互很简单。下面这段代码展示了 Memcached API 的典型用法。</p>
+<div class="td-code td-code--untitled" id="td-code-996e0a6d-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="3">
+  <div class="td-code__viewport" id="td-code-996e0a6d-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">SECONDS = 1
+</span></span><span class="line"><span class="cl">cache.set(&#39;myKey, &#39;hi there&#39;, 3600 * SECONDS)
+</span></span><span class="line"><span class="cl">cache.get(&#39;myKey&#39;)</span></span></code></pre></div></div>
+</div>
+<blockquote>
+<p><strong>译注</strong>　原文第二行的 <code>myKey</code> 后漏了一个单引号。补全后是 <code>cache.set('myKey', 'hi there', 3600 * SECONDS)</code>。</p>
+</blockquote>
+<h3 id="cache-considerations">使用缓存时要考虑什么？<a class="td-heading-self-link" href="#cache-considerations" aria-label="链接到此标题"></a>
+</h3>
+<p>使用缓存系统时，有几个问题值得考虑。</p>
+<ul>
+<li><strong>什么时候用缓存？</strong> 如果一份数据读得多、改得少，可以考虑缓存。缓存里的数据放在易失性内存中，缓存服务器并不适合长期保存数据。例如，缓存服务器一重启，内存中的数据就全丢了。因此，重要数据应当保存在持久化存储中。</li>
+<li><strong>过期策略。</strong> 最好给缓存设置过期时间。数据一过期，就从缓存中移除。如果没有过期策略，缓存数据就会一直留在内存里。过期时间太短，系统得频繁地从数据库重新加载数据。过期时间太长，缓存里的数据又可能过时。</li>
+<li><strong>一致性。</strong> 缓存中的数据需要与数据存储中的数据保持同步。对两者的修改没有放在同一个事务里，因而可能出现不一致。系统跨越多个地理区域后，要维持这种一致性尤其困难。详情可参阅 Facebook 发表的论文《Scaling Memcache at Facebook》<a href="/design-notes/cases/ch1/#ref-7">[7]</a>。</li>
+<li><strong>减轻故障的影响。</strong> 只用一台缓存服务器，可能会引入单点故障（SPOF）。维基百科把它定义为“系统中一旦发生故障就会导致整个系统停止工作的部分” <a href="/design-notes/cases/ch1/#ref-8">[8]</a>。因此，建议在不同的数据中心部署多台缓存服务器，避免出现单点故障。还可以在估算所需内存后，按一定比例多配置一些内存，为用量增长留出余地。</li>
+</ul>
+<p><strong>图 1-8.</strong> 三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-8.svg" alt="三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。" loading="lazy" decoding="async"><ul>
+<li><strong>淘汰策略。</strong> 缓存满了以后，每次添加新条目都可能需要移除已有的条目，这叫作缓存淘汰。最常用的策略是 LRU（最近最少使用），即优先淘汰最久没有被访问的条目。根据使用场景，也可以采用 LFU（最不经常使用）或 FIFO（先进先出）等策略。</li>
+</ul>
+<h2 id="cdn">内容分发网络（CDN）<a class="td-heading-self-link" href="#cdn" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>内容分发网络（CDN）</strong> 由分布在不同地理位置的服务器组成，用来分发静态内容。CDN 服务器会缓存图片、视频、CSS 和 JavaScript 文件等静态资源。</p>
+<p>动态内容缓存是个相对较新的概念，超出了本课程的讨论范围。它可以根据请求路径、查询字符串、Cookie 和请求头来缓存 HTML 页面。想进一步了解这一点，可以读一读文献 <a href="/design-notes/cases/ch1/#ref-9">[9]</a>。本课程重点讨论如何用 CDN 缓存静态内容。</p>
+<p>用户访问网站时，离用户最近的 CDN 服务器会提供静态内容。直观地看，用户离 CDN 服务器越远，网站加载得就越慢。例如，假如 CDN 服务器在旧金山，洛杉矶的用户就会比欧洲用户更快拿到内容。<a href="/design-notes/cases/ch1/#fig-1-9">图 1-9</a>展示了 CDN 如何缩短加载时间。</p>
+<p><strong>图 1-9.</strong> 在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-9.svg" alt="在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。" loading="lazy" decoding="async"><p><a href="/design-notes/cases/ch1/#fig-1-10">图 1-10</a>展示了 CDN 处理请求的完整流程。</p>
+<p><strong>图 1-10.</strong> 用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-10.svg" alt="用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。" loading="lazy" decoding="async"><ol>
+<li>用户 A 通过图片的 URL 请求 <code>image.png</code>。URL 中的域名由 CDN 服务商提供。下面两个例子分别展示了 Amazon 和 Akamai 的 CDN 图片地址。
+<ul>
+<li><code>https://mysite.cloudfront.net/logo.jpg</code></li>
+<li><code>https://mysite.akamai.com/image-manager/img/logo.jpg</code></li>
+</ul>
+</li>
+<li>如果 CDN 服务器的缓存中没有 <code>image.png</code>，它就向源站请求这个文件。源站可以是 Web 服务器，也可以是 Amazon S3 这样的在线存储服务。</li>
+<li>源站将 <code>image.png</code> 返回给 CDN 服务器，还可以在 HTTP 响应头中指明图片的生存时间（Time to Live，TTL），即这张图片可以缓存多久。</li>
+<li>CDN 缓存这张图片，并把它返回给用户 A。图片会一直留在 CDN 缓存中，直到 TTL 到期。</li>
+<li>用户 B 请求同一张图片。</li>
+<li>只要 TTL 尚未到期，CDN 就直接从缓存中返回图片。</li>
+</ol>
+<h3 id="cdn-considerations">使用 CDN 时要考虑什么？<a class="td-heading-self-link" href="#cdn-considerations" aria-label="链接到此标题"></a>
+</h3>
+<ul>
+<li><strong>成本。</strong> CDN 由第三方服务商运营，数据传入和传出 CDN 都要收费。把很少有人访问的资源放到 CDN 上，收益并不明显，可以考虑将它们移出 CDN。</li>
+<li><strong>设置合适的缓存过期时间。</strong> 对时效性强的内容，这一点尤其重要。时间太长，用户可能看到过时的内容。时间太短，CDN 又得反复从源站加载内容。</li>
+<li><strong>CDN 故障时的后备方案。</strong> 你需要事先考虑 CDN 发生故障时，网站或应用该怎么办。如果 CDN 暂时中断服务，客户端应该能发现问题，转而向源站请求资源。</li>
+<li><strong>文件失效。</strong> 要让客户端在缓存到期前停止使用旧文件，可以采用下面两种办法之一。
+<ul>
+<li>调用 CDN 服务商提供的 API，让 CDN 中的对象失效。</li>
+<li>通过对象版本控制，让客户端请求另一个版本。可以在 URL 中加入版本号等参数来区分版本。例如，把版本号 2 加到查询字符串中，就得到 <code>image.png?v=2</code>。</li>
+</ul>
+</li>
+</ul>
+<p>加入 CDN 和缓存后，系统如<a href="/design-notes/cases/ch1/#fig-1-11">图 1-11</a>所示。</p>
+<p><strong>图 1-11.</strong> CDN 分发静态资源，缓存分担数据库的读取压力。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-11.svg" alt="CDN 分发静态资源，缓存分担数据库的读取压力。" loading="lazy" decoding="async"><ol>
+<li>客户端直接从 CDN 获取 JavaScript、CSS、图片等静态资源，Web 服务器不再负责提供这些文件，系统性能因而提高。</li>
+<li>缓存数据减轻了数据库的负载。</li>
+</ol>
+<h2 id="stateless-web-tier">无状态的 Web 层<a class="td-heading-self-link" href="#stateless-web-tier" aria-label="链接到此标题"></a>
+</h2>
+<p>现在该考虑如何横向扩展 Web 层了。为此，我们需要把状态（例如用户会话数据）移出 Web 层。一种好办法是把会话数据放在关系型数据库或 NoSQL 数据库等持久化存储中。集群中的每台 Web 服务器都能从数据库中取得状态数据。这样的 Web 层称为 <strong>无状态 Web 层</strong>。</p>
+<h3 id="stateful">有状态架构<a class="td-heading-self-link" href="#stateful" aria-label="链接到此标题"></a>
+</h3>
+<p>有状态服务器和无状态服务器有一个关键区别。有状态服务器处理完一次请求后，会记住客户端的数据（状态），供下次请求使用。无状态服务器自身不保留这些状态信息。</p>
+<p><a href="/design-notes/cases/ch1/#fig-1-12">图 1-12</a>给出了一个有状态架构的例子。</p>
+<p><strong>图 1-12.</strong> 每位用户的会话数据和头像都保存在指定的服务器上。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-12.svg" alt="每位用户的会话数据和头像都保存在指定的服务器上。" loading="lazy" decoding="async"><p>在<a href="/design-notes/cases/ch1/#fig-1-12">图 1-12</a>中，用户 A 的会话数据和头像保存在服务器 1 上。要验证用户 A 的身份，就必须把他的 HTTP 请求转发给服务器 1。如果请求发往别的服务器，例如服务器 2，身份验证就会失败，因为服务器 2 上没有用户 A 的会话数据。同理，用户 B 的所有 HTTP 请求都得发给服务器 2，用户 C 的所有请求都得发给服务器 3。</p>
+<p>问题在于，同一客户端的每个请求都得送到同一台服务器。大多数负载均衡器都可以通过 <em>粘性会话（sticky session）</em> 做到这一点 <a href="/design-notes/cases/ch1/#ref-10">[10]</a>，但维护这种对应关系会带来额外开销。增减服务器也会困难得多，处理服务器故障同样棘手。</p>
+<h3 id="stateless">无状态架构<a class="td-heading-self-link" href="#stateless" aria-label="链接到此标题"></a>
+</h3>
+<p><a href="/design-notes/cases/ch1/#fig-1-13">图 1-13</a>展示了无状态架构。</p>
+<p><strong>图 1-13.</strong> 任意一台 Web 服务器都能从共享存储中取回用户状态。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-13.svg" alt="任意一台 Web 服务器都能从共享存储中取回用户状态。" loading="lazy" decoding="async"><p>在这种架构中，用户的 HTTP 请求可以发给任意一台 Web 服务器。接到请求的服务器会从共享存储中读取状态数据。这样，状态数据就保存在共享存储里，Web 服务器自身无须保存状态。无状态系统更简单、更健壮，也更容易扩展。</p>
+<p>把 Web 层改为无状态后，系统如<a href="/design-notes/cases/ch1/#fig-1-14">图 1-14</a>所示。</p>
+<p><strong>图 1-14.</strong> 会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-14.svg" alt="会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。" loading="lazy" decoding="async"><p>在<a href="/design-notes/cases/ch1/#fig-1-14">图 1-14</a>中，我们把会话数据从 Web 层移到持久化存储中。可供多台服务器共享的存储包括关系型数据库、Memcached、Redis 和 NoSQL 数据库等。这里选用 NoSQL，因为它易于扩展。所谓 <strong>自动伸缩（autoscaling）</strong>，就是根据流量负载自动增加或减少 Web 服务器。把状态移出 Web 服务器后，就很容易实现 Web 层的自动伸缩。</p>
+<p>网站发展迅速，吸引了世界各地的大批用户。要提高可用性，让不同地区的用户都能获得更好的体验，支持多个数据中心就至关重要了。</p>
+<h2 id="data-centers">数据中心<a class="td-heading-self-link" href="#data-centers" aria-label="链接到此标题"></a>
+</h2>
+<p><a href="/design-notes/cases/ch1/#fig-1-15">图 1-15</a>展示了一种双数据中心部署方案。正常运行时，系统通过 GeoDNS 将用户引向最近的数据中心，这种做法也叫按地理位置路由。美国东部（US-East）的数据中心承担 x% 的流量，美国西部（US-West）的数据中心承担其余的 (100 − x)%。GeoDNS 是一种 DNS 服务，能根据用户所在的位置把域名解析为相应的 IP 地址。</p>
+<p><strong>图 1-15.</strong> 正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-15.svg" alt="正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。" loading="lazy" decoding="async"><p>如果某个数据中心发生严重故障，我们就把全部流量引向运行正常的数据中心。在<a href="/design-notes/cases/ch1/#fig-1-16">图 1-16</a>中，数据中心 2（美国西部）已下线，100% 的流量都转到了数据中心 1（美国东部）。</p>
+<p><strong>图 1-16.</strong> 美国西部的数据中心下线后，美国东部的数据中心接管全部流量。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-16.svg" alt="美国西部的数据中心下线后，美国东部的数据中心接管全部流量。" loading="lazy" decoding="async"><p>要让多个数据中心协同工作，必须解决几个技术问题。</p>
+<ul>
+<li><strong>流量重定向。</strong> 我们需要有效的工具，把流量引到正确的数据中心。GeoDNS 可以根据用户所在的位置，把流量引向最近的数据中心。</li>
+<li><strong>数据同步。</strong> 不同地区的用户可能各自使用当地的数据库或缓存。一旦发生故障切换，请求可能被转发到一个没有相应数据的数据中心。常用的做法是在多个数据中心之间复制数据。文献 <a href="/design-notes/cases/ch1/#ref-11">[11]</a> 介绍了 Netflix 如何实现跨数据中心的异步复制。</li>
+<li><strong>测试与部署。</strong> 使用多个数据中心时，务必在不同地点测试网站或应用。要让所有数据中心的服务保持一致，自动化部署工具至关重要 <a href="/design-notes/cases/ch1/#ref-11">[11]</a>。</li>
+</ul>
+<p>要进一步扩展系统，就得把不同组件解耦，让它们能够独立扩展。许多实际运行的分布式系统都用消息队列来解决这个问题。</p>
+<h2 id="message-queue">消息队列<a class="td-heading-self-link" href="#message-queue" aria-label="链接到此标题"></a>
+</h2>
+<p><strong>消息队列（message queue）</strong> 是一种支持异步通信的组件。本章描述的队列具有持久性，在内存中缓冲消息，并负责分发异步请求。消息队列的基本架构很简单。发送消息的服务称为 <em>生产者（producer）</em> 或 <em>发布者（publisher）</em>，负责创建消息并将其发布到队列中。其他服务或服务器称为 <em>消费者（consumer）</em> 或 <em>订阅者（subscriber）</em>，它们连接队列，执行消息指定的操作。这个模型如<a href="/design-notes/cases/ch1/#fig-1-17">图 1-17</a>所示。</p>
+<p><strong>图 1-17.</strong> 生产者向队列发布消息，消费者订阅并消费消息。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-17.svg" alt="生产者向队列发布消息，消费者订阅并消费消息。" loading="lazy" decoding="async"><p>正是这种解耦能力，让消息队列成为构建可扩展、可靠应用的首选架构之一。即使消费者暂时无法处理消息，生产者依然可以把消息发到队列中。即使生产者暂时不可用，消费者也能继续从队列读取消息。</p>
+<p>举个例子，你的应用允许用户裁剪、锐化或模糊照片。这些操作都需要时间。在<a href="/design-notes/cases/ch1/#fig-1-18">图 1-18</a>中，Web 服务器把照片处理任务发布到消息队列，负责处理照片的工作进程（worker）从队列中取出任务，异步完成各项操作。生产者和消费者可以独立扩展。队列里积压的任务多了，就增加工作进程，缩短处理时间。如果队列大部分时间都是空的，就可以减少工作进程。</p>
+<p><strong>图 1-18.</strong> Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-18.svg" alt="Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。" loading="lazy" decoding="async"><h2 id="operations">日志、指标与自动化<a class="td-heading-self-link" href="#operations" aria-label="链接到此标题"></a>
+</h2>
+<p>如果你维护的是一个只用几台服务器的小网站，记录日志、收集指标和引入自动化都是好习惯，但并非必需。如今网站已经要支撑大规模业务，在这些工具上的投入就必不可少了。</p>
+<p><strong>日志。</strong> 监控错误日志很重要，它能帮助我们发现系统中的错误和问题。你可以逐台监控服务器的错误日志，也可以用工具把日志汇总到一个集中式服务中，方便检索和查看。</p>
+<p><strong>指标。</strong> 收集不同类型的指标，有助于我们了解业务状况和系统是否健康。下面几类指标很有用。</p>
+<ul>
+<li><strong>主机级指标</strong>，例如 CPU、内存、磁盘 I/O 等。</li>
+<li><strong>汇总指标</strong>，例如整个数据库层或缓存层的性能。</li>
+<li><strong>关键业务指标</strong>，例如日活跃用户数、留存率、收入等。</li>
+</ul>
+<p><strong>自动化。</strong> 系统的规模和复杂度上升后，我们需要开发或使用自动化工具来提高生产效率。持续集成（continuous integration）就是一种好做法。每次提交的代码都会经过自动验证，团队因而能尽早发现问题。此外，把构建、测试和部署等流程自动化，也能显著提高开发效率。</p>
+<h3 id="queue-and-tools">加入消息队列和各类工具<a class="td-heading-self-link" href="#queue-and-tools" aria-label="链接到此标题"></a>
+</h3>
+<p><a href="/design-notes/cases/ch1/#fig-1-19">图 1-19</a>展示了更新后的设计。受篇幅限制，图中只画出了一个数据中心。</p>
+<ol>
+<li>加入消息队列后，组件之间的耦合度降低了，系统应对故障的能力也更强了。</li>
+<li>系统引入了日志、监控、指标和自动化工具。</li>
+</ol>
+<p><strong>图 1-19.</strong> 在一个数据中心内加入消息队列、工作进程和运维工具。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-19.svg" alt="在一个数据中心内加入消息队列、工作进程和运维工具。" loading="lazy" decoding="async"><p>数据与日俱增，数据库的负担也越来越重。是时候扩展数据层了。</p>
+<h2 id="database-scaling">扩展数据库<a class="td-heading-self-link" href="#database-scaling" aria-label="链接到此标题"></a>
+</h2>
+<p>扩展数据库大致有两种办法，纵向扩展和横向扩展。</p>
+<h3 id="vertical-scaling">纵向扩展<a class="td-heading-self-link" href="#vertical-scaling" aria-label="链接到此标题"></a>
+</h3>
+<p>纵向扩展（scale up）就是给现有机器增加 CPU、内存、磁盘等资源。有些数据库服务器的配置相当强大。据亚马逊关系数据库服务（RDS）介绍 <a href="/design-notes/cases/ch1/#ref-12">[12]</a>，你可以使用配备 24 TB 内存的数据库服务器。这样的服务器能存储和处理大量数据。例如，2013 年，Stack Overflow 每月的独立访客超过了 1,000 万，当时却只有一个主库 <a href="/design-notes/cases/ch1/#ref-13">[13]</a>。不过，纵向扩展有几个不容忽视的缺点。</p>
+<ul>
+<li>你可以给数据库服务器增加 CPU、内存等资源，但硬件总有上限。用户规模足够大时，一台服务器就不够用了。</li>
+<li>发生单点故障的风险更大。</li>
+<li>纵向扩展的总体成本很高。性能强劲的服务器要贵得多。</li>
+</ul>
+<blockquote>
+<p><strong>译注</strong>　正文提到的是 Amazon RDS，<a href="/design-notes/cases/ch1/#ref-12">文献 12</a> 链接到的却是 Amazon EC2 高内存实例。这里保留原文的 24 TB 示例，不能据此推断 RDS 的内存上限。</p>
+</blockquote>
+<h3 id="sharding">横向扩展<a class="td-heading-self-link" href="#sharding" aria-label="链接到此标题"></a>
+</h3>
+<p>本节讨论的数据库横向扩展方式是 <strong>分片（sharding）</strong>，即通过增加数据库服务器来扩展系统。<a href="/design-notes/cases/ch1/#fig-1-20">图 1-20</a>对比了纵向扩展和横向扩展。</p>
+<p><strong>图 1-20.</strong> 纵向扩展提高单台机器的配置，横向扩展增加机器的数量。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-20.svg" alt="纵向扩展提高单台机器的配置，横向扩展增加机器的数量。" loading="lazy" decoding="async"><p>通过分片，可以把一个大数据库拆成更小、更便于管理的部分，每一部分称为一个 <em>分片（shard）</em>。各分片使用相同的数据库模式（schema），但每个分片只保存分配给自己的那部分数据。</p>
+<p><a href="/design-notes/cases/ch1/#fig-1-21">图 1-21</a>给出了数据库分片的例子。系统根据用户 ID 把用户数据分配到不同的数据库服务器上。每次访问数据时，都用哈希函数找到相应的分片。在这个例子中，我们用 <code>user_id % 4</code> 作为哈希函数。余数为 0，就到分片 0 存取数据。余数为 1，就用分片 1。其他分片依此类推。</p>
+<p><strong>图 1-21.</strong> 用户 ID 除以 4 的余数决定数据落在哪个分片上。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-21.svg" alt="用户 ID 除以 4 的余数决定数据落在哪个分片上。" loading="lazy" decoding="async"><p><a href="/design-notes/cases/ch1/#fig-1-22">图 1-22</a>展示了分片后各个数据库中的用户表。</p>
+<p><strong>图 1-22.</strong> 四个分片中的 Users 表结构相同，各自存放不同的用户记录。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-22.svg" alt="四个分片中的 Users 表结构相同，各自存放不同的用户记录。" loading="lazy" decoding="async"><p>实施分片策略时，最重要的是选好 <strong>分片键（sharding key）</strong>。分片键也叫分区键（partition key），由一列或多列组成，决定数据如何分布。在<a href="/design-notes/cases/ch1/#fig-1-22">图 1-22</a>中，分片键是 <code>user_id</code>。借助分片键，系统可以把查询路由到正确的数据库，从而高效地读取和修改数据。选择分片键时，最重要的标准之一就是看它能否把数据均匀地分散开来。</p>
+<p>分片是扩展数据库的好办法，却远非万全之策。它也会让系统变得更复杂，带来新的挑战。</p>
+<p><strong>重新分片（resharding）。</strong> 有两种情况需要重新分片。第一，数据增长过快，单个分片已经装不下更多数据。第二，数据分布不均匀，某些分片比其他分片更早耗尽容量。一旦分片容量耗尽，就需要调整分片函数，并在分片之间搬迁数据。一致性哈希（consistent hashing）是解决这个问题的常用技术。</p>
+<p><strong>名人问题。</strong> 这个问题也叫热点键（hotspot key）问题。某个分片的访问量过大，可能导致服务器过载。试想，凯蒂·佩里（Katy Perry）、贾斯汀·比伯（Justin Bieber）和 Lady Gaga 的数据恰好都落在同一个分片上。在社交应用中，海量读请求会压垮这个分片。要解决这个问题，可能得给每位名人单独分配一个分片，甚至还要把每个这样的分片进一步拆分。</p>
+<p><strong>连接与反规范化（denormalization）。</strong> 数据库分片后，数据分散在多台服务器上，跨分片执行连接操作就很困难。一种常见的变通办法是对数据库做反规范化处理，让查询在一张表里就能完成。</p>
+<p>在<a href="/design-notes/cases/ch1/#fig-1-23">图 1-23</a>中，我们对数据库做了分片，以应对快速增长的数据访问量。同时，把一部分不依赖关系模型的功能迁移到 NoSQL 存储，减轻数据库的负载。文献 <a href="/design-notes/cases/ch1/#ref-14">[14]</a> 介绍了许多使用 NoSQL 的场景。</p>
+<p><strong>图 1-23.</strong> 数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch1/fig-1-23.svg" alt="数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。" loading="lazy" decoding="async"><h2 id="millions-and-beyond">从数百万用户到更大规模<a class="td-heading-self-link" href="#millions-and-beyond" aria-label="链接到此标题"></a>
+</h2>
+<p>扩展系统是一个不断迭代的过程。反复运用本章介绍的方法，我们就能走得很远。要在数百万用户的基础上继续扩展，还需要更细致的调优和新的策略。例如，你可能需要进一步优化系统，把它拆成更小、彼此解耦的服务。本章介绍的技术能为应对这些新挑战打下良好的基础。最后，我们来回顾一下，怎样把系统一步步扩展到能服务数百万用户。</p>
+<ul>
+<li>让 Web 层保持无状态。</li>
+<li>在每一层都做好冗余。</li>
+<li>尽可能缓存数据。</li>
+<li>支持多个数据中心。</li>
+<li>把静态资源托管到 CDN 上。</li>
+<li>通过分片扩展数据层。</li>
+<li>将各层拆分成独立的服务。</li>
+<li>监控系统，使用自动化工具。</li>
+</ul>
+<p>恭喜你读到了这里！给自己一点鼓励吧。干得好！</p>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+</h2>
+<p id="ref-1" class="case-source"><strong>[1]</strong> <a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol">Hypertext Transfer Protocol</a></p>
+<p id="ref-2" class="case-source"><strong>[2]</strong> <a href="https://blog.teamtreehouse.com/should-you-go-beyond-relational-databases">Should you go Beyond Relational Databases?</a></p>
+<p id="ref-3" class="case-source"><strong>[3]</strong> <a href="https://en.wikipedia.org/wiki/Replication_%28computing%29">Replication</a></p>
+<p id="ref-4" class="case-source"><strong>[4]</strong> <a href="https://en.wikipedia.org/wiki/Multi-master_replication">Multi-master replication</a></p>
+<p id="ref-5" class="case-source"><strong>[5]</strong> <a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-cluster-replication-multi-source.html">NDB Cluster Replication: Bidirectional and Circular Replication</a></p>
+<p id="ref-6" class="case-source"><strong>[6]</strong> <a href="https://codeahoy.com/2017/08/11/caching-strategies-and-how-to-choose-the-right-one/">Caching Strategies and How to Choose the Right One</a></p>
+<p id="ref-7" class="case-source"><strong>[7]</strong> <a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">R. Nishtala etc. al., &ldquo;Scaling Memcache at Facebook,&rdquo; 10th USENIX Symposium on Networked Systems Design and Implementation (NSDI ’13)</a></p>
+<p id="ref-8" class="case-source"><strong>[8]</strong> <a href="https://en.wikipedia.org/wiki/Single_point_of_failure">Single point of failure</a></p>
+<p id="ref-9" class="case-source"><strong>[9]</strong> <a href="https://aws.amazon.com/cloudfront/dynamic-content/">Amazon CloudFront Dynamic Content Delivery</a></p>
+<p id="ref-10" class="case-source"><strong>[10]</strong> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html">Configure Sticky Sessions for Your Classic Load Balancer</a></p>
+<p id="ref-11" class="case-source"><strong>[11]</strong> <a href="https://netflixtechblog.com/active-active-for-multi-regional-resiliency-c47719f6685b">Active-Active for Multi-Regional Resiliency</a></p>
+<p id="ref-12" class="case-source"><strong>[12]</strong> <a href="https://aws.amazon.com/ec2/instance-types/high-memory/">Amazon EC2 High Memory Instances</a></p>
+<p id="ref-13" class="case-source"><strong>[13]</strong> <a href="http://nickcraver.com/blog/2013/11/22/what-it-takes-to-run-stack-overflow">What it takes to run Stack Overflow</a></p>
+<p id="ref-14" class="case-source"><strong>[14]</strong> <a href="http://highscalability.com/blog/2010/12/6/what-the-heck-are-you-actually-using-nosql-for.html">What The Heck Are You Actually Using NoSQL For</a></p>
+
+</div>
 
-设计一个能服务数百万用户的系统并不容易，需要在实践中不断打磨和改进。本章从一个只服务一位用户的系统起步，一步步把它扩展到能服务数百万用户。读完这一章，你将掌握几种有助于解答系统设计面试题的实用技巧。
-
-## 单台服务器 {#single-server}
-
-千里之行，始于足下。构建复杂系统也是如此。我们先从最简单的方案入手，把所有东西都放到一台服务器上运行。如[图 1-1](#fig-1-1)所示，Web 应用、数据库、缓存等都在这台机器上。
-
-**图 1-1.** 单台服务器运行 Web 应用、数据库和缓存。
-
-![单台服务器运行 Web 应用、数据库和缓存。](/design-notes/cases/ch1/fig-1-1.svg)
-
-要理解这种部署方式，可以从两个问题入手。一次请求要经过哪些环节？访问服务器的流量来自哪里？先来看请求的路径（[图 1-2](#fig-1-2)）。
-
-**图 1-2.** 从域名解析到 Web 服务器返回页面的四个步骤。
-
-![从域名解析到 Web 服务器返回页面的四个步骤。](/design-notes/cases/ch1/fig-1-2.svg)
-
-1. 用户通过域名访问网站，例如 `api.mysite.com`。域名系统（DNS）服务通常由第三方有偿提供，运行在服务商的服务器上。
-2. DNS 把查询到的网际协议地址（IP 地址）返回给浏览器或移动应用。在这个例子中，返回的地址是 `15.125.23.214`。
-3. 拿到 IP 地址后，客户端就会直接向 Web 服务器发送超文本传输协议（HTTP）请求 [\[1\]](#ref-1)。
-4. Web 服务器返回 HTML 页面或 JSON 响应，供客户端渲染。
-
-再来看流量的来源。访问 Web 服务器的流量来自两类应用。
-
-- **Web 应用。** 服务端用 Java、Python 等语言处理业务逻辑、数据存储等工作，客户端用 HTML 和 JavaScript 等呈现页面。
-- **移动应用。** 移动应用通过 HTTP 与 Web 服务器通信。JavaScript 对象表示法（JSON）简单易用，因此 API 常用这种格式返回数据。下面是一个 JSON 响应的例子。
-
-`GET /users/12` —— 获取 `id = 12` 的用户对象。
-
-```json
-{
-   "id":12,
-   "firstName":"John",
-   "lastName":"Smith",
-   "address":{
-      "streetAddress":"21 2nd Street",
-      "city":"New York",
-      "state":"NY",
-      "postalCode":10021
-   },
-   "phoneNumbers":[
-      "212 555-1234",
-      "646 555-4567"
-   ]
-}
-```
-
-## 数据库 {#database}
-
-随着用户越来越多，一台服务器就不够用了。我们需要把工作分给多台服务器，一台处理来自 Web 和移动应用的流量，另一台运行数据库（[图 1-3](#fig-1-3)）。把处理请求的服务器（Web 层）和数据库服务器（数据层）分开，两层就能各自扩展。
-
-**图 1-3.** Web 层处理客户端请求，数据层负责存取数据。
-
-![Web 层处理客户端请求，数据层负责存取数据。](/design-notes/cases/ch1/fig-1-3.svg)
-
-### 该用哪种数据库？ {#which-database}
-
-你可以选择传统的关系型数据库，也可以选择非关系型数据库。我们来看看两者的区别。
-
-**关系型数据库**也常称为 SQL 数据库。管理这类数据库的软件称为关系数据库管理系统（RDBMS），常见的有 MySQL、Oracle 数据库和 PostgreSQL 等。关系型数据库用表和行来组织和存储数据。你可以用 SQL 对不同的表做连接（JOIN）操作。
-
-**非关系型数据库**也叫 NoSQL 数据库。常见的有 CouchDB、Neo4j、Cassandra、HBase 和 Amazon DynamoDB 等 [\[2\]](#ref-2)。这类数据库可分为四类，即键值存储、图存储、列存储和文档存储。非关系型数据库通常不支持连接操作。
-
-对大多数开发者来说，关系型数据库是首选。它已有 40 多年的历史，经过了长期的实践检验。不过，如果关系型数据库不适合你的具体场景，就有必要看看其他选择。遇到以下情况，非关系型数据库可能更合适。
-
-- 应用要求极低的延迟。
-- 你处理的是非结构化数据，或者根本没有关系型数据。
-- 你只需对数据做序列化和反序列化，所用格式包括 JSON、XML、YAML 等。
-- 你需要存储海量数据。
-
-## 纵向扩展与横向扩展 {#scaling}
-
-**纵向扩展（scale up）** 指的是增强单台服务器的处理能力，例如增加 CPU 或内存（RAM）。**横向扩展（scale out）** 则是向资源池中添加更多服务器。
-
-流量不大时，纵向扩展是个好选择，最大的好处就是简单。可惜它也有两个很大的局限。
-
-- 单台服务器的硬件有上限，CPU 和内存不可能无限增加。
-- 单靠纵向扩展既没有冗余，也无法在故障时切换到其他机器。一旦这台服务器宕机，整个网站或应用就会随之停摆。
-
-考虑到这些局限，大规模应用更适合横向扩展。
-
-在先前的设计中，用户直接连接 Web 服务器。一旦服务器下线，用户就无法访问网站。即使服务器还在线，如果许多用户同时访问，负载达到上限，用户通常也会发现响应变慢，甚至连不上服务器。解决这些问题，最好的办法是引入负载均衡器。
-
-## 负载均衡器 {#load-balancer}
-
-**负载均衡器（load balancer）** 把收到的流量均匀分配给一组预先指定的 Web 服务器。[图 1-4](#fig-1-4)展示了它的工作方式。
-
-**图 1-4.** 用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。
-
-![用户访问负载均衡器的公网地址，负载均衡器通过私有地址转发请求。](/design-notes/cases/ch1/fig-1-4.svg)
-
-如[图 1-4](#fig-1-4)所示，用户直接连接负载均衡器的公网 IP 地址。采用这种部署方式后，客户端就无法直接访问 Web 服务器了。为提高安全性，服务器之间使用私有 IP 地址通信。只有同一网络内的服务器才能通过私有 IP 地址彼此访问，互联网上的客户端无法直接访问这些地址。负载均衡器正是通过私有 IP 地址与 Web 服务器通信的。
-
-在[图 1-4](#fig-1-4)中，我们增加了负载均衡器和第二台 Web 服务器。这样，Web 层就能在发生故障时切换服务器，可用性也随之提高。具体来看两种情况。
-
-- 如果服务器 1 下线，所有流量都会转发到服务器 2，网站可以继续运行。我们还会往服务器池里补上一台工作正常的 Web 服务器，分担负载。
-- 如果网站流量迅速增长，两台服务器也应付不过来，负载均衡器同样能轻松应对。你只需往服务器池里添加更多 Web 服务器，负载均衡器就会自动开始向它们分发请求。
-
-Web 层的问题解决了，数据层呢？目前系统只有一个数据库，既没有冗余，也无法进行故障切换。解决这两个问题的常用办法是数据库复制。
-
-## 数据库复制 {#replication}
-
-维基百科对数据库复制作了这样的描述 [\[3\]](#ref-3)。
-
-> 许多数据库管理系统都可以采用数据库复制。原始数据库（主库）和它的副本（从库）之间通常是主从关系。
-
-在这种分工下，主库通常只负责写入。从库复制主库的数据，只处理读请求。插入、删除、更新等所有会修改数据的命令都必须发给主库。大多数应用的读操作远多于写操作，因此系统里的从库通常也比主库多。[图 1-5](#fig-1-5)展示了一主多从的配置。
-
-**图 1-5.** Web 服务器把写请求发给主库，读请求分散到三个从库。
-
-![Web 服务器把写请求发给主库，读请求分散到三个从库。](/design-notes/cases/ch1/fig-1-5.svg)
-
-数据库复制有以下几个好处。
-
-- **性能更好。** 主从架构把所有写入和更新交给主节点，把读取分散到多个从节点。这样就能并行处理更多查询，提高性能。
-- **可靠性更高。** 数据复制到了多个地点，即使台风、地震等自然灾害摧毁了其中一台数据库服务器，其他地方仍保留着副本，无须担心数据会随这台服务器一起丢失。
-- **高可用性。** 将数据复制到不同地点后，即使一个数据库下线，网站仍能从其他数据库服务器上读取数据，继续提供服务。
-
-上一节讨论了负载均衡器如何提高系统的可用性。现在我们再问一次，如果下线的是某个数据库，怎么办？[图 1-5](#fig-1-5)中的架构也能应对。
-
-- **从库下线。** 如果系统只有一个从库，就暂时把读请求转到主库，并在发现故障后尽快用新从库替换故障从库。如果有多个从库，就把读请求转给其他正常运行的从库，再用一台新的数据库服务器替换故障服务器。
-- **主库下线。** 我们会把一个从库提升为新主库，暂时由它执行所有数据库操作。随后立即补上一个新的从库，继续复制数据。在生产系统中，提升新主库要复杂得多，因为从库的数据可能还没跟上主库。我们需要运行数据恢复脚本，补齐缺失的数据。多主复制、环形复制等方式也能有所帮助，但配置更复杂，超出了本课程的讨论范围。感兴趣的读者可以参阅文献 [\[4\]](#ref-4) [\[5\]](#ref-5)。
-
-加上负载均衡器和数据库复制后，系统就变成了[图 1-6](#fig-1-6)中的样子。
-
-**图 1-6.** 两台 Web 服务器分担请求，主库负责写入，从库负责读取。
-
-![两台 Web 服务器分担请求，主库负责写入，从库负责读取。](/design-notes/cases/ch1/fig-1-6.svg)
-
-我们来顺着这张图走一遍。
-
-- 用户从 DNS 得到负载均衡器的 IP 地址。
-- 用户通过这个 IP 地址连接负载均衡器。
-- 负载均衡器把 HTTP 请求转发给服务器 1 或服务器 2。
-- Web 服务器向从库发起查询，读取用户数据。
-- 凡是修改数据的操作，包括写入、更新和删除，Web 服务器都交给主库。
-
-了解了 Web 层和数据层，接下来就可以着手缩短页面加载时间和请求响应时间了。我们可以加一层缓存，再把 JavaScript、CSS、图片和视频文件等静态内容交给内容分发网络（CDN）。
-
-## 缓存 {#cache}
-
-**缓存（cache）** 是一块临时存储区。把计算开销大的请求结果或经常访问的数据保存在内存中，就能更快地响应后续请求。回看[图 1-6](#fig-1-6)，每加载一个新页面，应用都要访问一次或多次数据库。反复访问数据库会显著影响应用性能，缓存能缓解这个问题。
-
-### 缓存层 {#cache-tier}
-
-缓存层临时存放数据，速度比数据库快得多。单独设置一层缓存既能提高系统性能，减轻数据库的负担，也便于独立扩展缓存层。[图 1-7](#fig-1-7)给出了一种部署缓存服务器的方式。
-
-**图 1-7.** 缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。
-
-![缓存命中时直接返回数据，未命中时从数据库取回数据并写入缓存。](/design-notes/cases/ch1/fig-1-7.svg)
-
-收到请求后，Web 服务器先检查缓存里有没有现成的响应。如果有，就直接把数据发回客户端。如果没有，就查询数据库，把结果存入缓存，再返回给客户端。本章把这种策略称为 *读穿式缓存（read-through cache）*。根据数据类型、大小和访问模式，还可以选用其他缓存策略。文献 [\[6\]](#ref-6) 介绍了不同策略的工作原理。
-
-> **译注**　区分这两种策略，关键看谁在缓存未命中时查库、回填。按本章引用的[文献 6](#ref-6)，应用自己做这两步称为旁路缓存（Cache-Aside），由缓存组件代办才称为读穿式缓存（Read-Through）。上文沿用作者的称呼。
-
-大多数缓存服务器都为常用编程语言提供了 API，因此与缓存服务器交互很简单。下面这段代码展示了 Memcached API 的典型用法。
-
-```text
-SECONDS = 1
-cache.set('myKey, 'hi there', 3600 * SECONDS)
-cache.get('myKey')
-```
-
-> **译注**　原文第二行的 `myKey` 后漏了一个单引号。补全后是 `cache.set('myKey', 'hi there', 3600 * SECONDS)`。
-
-### 使用缓存时要考虑什么？ {#cache-considerations}
-
-使用缓存系统时，有几个问题值得考虑。
-
-- **什么时候用缓存？** 如果一份数据读得多、改得少，可以考虑缓存。缓存里的数据放在易失性内存中，缓存服务器并不适合长期保存数据。例如，缓存服务器一重启，内存中的数据就全丢了。因此，重要数据应当保存在持久化存储中。
-- **过期策略。** 最好给缓存设置过期时间。数据一过期，就从缓存中移除。如果没有过期策略，缓存数据就会一直留在内存里。过期时间太短，系统得频繁地从数据库重新加载数据。过期时间太长，缓存里的数据又可能过时。
-- **一致性。** 缓存中的数据需要与数据存储中的数据保持同步。对两者的修改没有放在同一个事务里，因而可能出现不一致。系统跨越多个地理区域后，要维持这种一致性尤其困难。详情可参阅 Facebook 发表的论文《Scaling Memcache at Facebook》[\[7\]](#ref-7)。
-- **减轻故障的影响。** 只用一台缓存服务器，可能会引入单点故障（SPOF）。维基百科把它定义为“系统中一旦发生故障就会导致整个系统停止工作的部分” [\[8\]](#ref-8)。因此，建议在不同的数据中心部署多台缓存服务器，避免出现单点故障。还可以在估算所需内存后，按一定比例多配置一些内存，为用量增长留出余地。
-
-**图 1-8.** 三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。
-
-![三位用户都依赖同一台服务器。它一旦发生故障，三人都会失去服务。](/design-notes/cases/ch1/fig-1-8.svg)
-
-- **淘汰策略。** 缓存满了以后，每次添加新条目都可能需要移除已有的条目，这叫作缓存淘汰。最常用的策略是 LRU（最近最少使用），即优先淘汰最久没有被访问的条目。根据使用场景，也可以采用 LFU（最不经常使用）或 FIFO（先进先出）等策略。
-
-## 内容分发网络（CDN） {#cdn}
-
-**内容分发网络（CDN）** 由分布在不同地理位置的服务器组成，用来分发静态内容。CDN 服务器会缓存图片、视频、CSS 和 JavaScript 文件等静态资源。
-
-动态内容缓存是个相对较新的概念，超出了本课程的讨论范围。它可以根据请求路径、查询字符串、Cookie 和请求头来缓存 HTML 页面。想进一步了解这一点，可以读一读文献 [\[9\]](#ref-9)。本课程重点讨论如何用 CDN 缓存静态内容。
-
-用户访问网站时，离用户最近的 CDN 服务器会提供静态内容。直观地看，用户离 CDN 服务器越远，网站加载得就越慢。例如，假如 CDN 服务器在旧金山，洛杉矶的用户就会比欧洲用户更快拿到内容。[图 1-9](#fig-1-9)展示了 CDN 如何缩短加载时间。
-
-**图 1-9.** 在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。
-
-![在这个例子中，访问源站需要 120 毫秒，访问 CDN 只需 30 毫秒。](/design-notes/cases/ch1/fig-1-9.svg)
-
-[图 1-10](#fig-1-10)展示了 CDN 处理请求的完整流程。
-
-**图 1-10.** 用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。
-
-![用户 A 请求的图片未命中缓存，CDN 回源取图。用户 B 随后请求同一张图片，命中缓存。](/design-notes/cases/ch1/fig-1-10.svg)
-
-1. 用户 A 通过图片的 URL 请求 `image.png`。URL 中的域名由 CDN 服务商提供。下面两个例子分别展示了 Amazon 和 Akamai 的 CDN 图片地址。
-   - `https://mysite.cloudfront.net/logo.jpg`
-   - `https://mysite.akamai.com/image-manager/img/logo.jpg`
-2. 如果 CDN 服务器的缓存中没有 `image.png`，它就向源站请求这个文件。源站可以是 Web 服务器，也可以是 Amazon S3 这样的在线存储服务。
-3. 源站将 `image.png` 返回给 CDN 服务器，还可以在 HTTP 响应头中指明图片的生存时间（Time to Live，TTL），即这张图片可以缓存多久。
-4. CDN 缓存这张图片，并把它返回给用户 A。图片会一直留在 CDN 缓存中，直到 TTL 到期。
-5. 用户 B 请求同一张图片。
-6. 只要 TTL 尚未到期，CDN 就直接从缓存中返回图片。
-
-### 使用 CDN 时要考虑什么？ {#cdn-considerations}
-
-- **成本。** CDN 由第三方服务商运营，数据传入和传出 CDN 都要收费。把很少有人访问的资源放到 CDN 上，收益并不明显，可以考虑将它们移出 CDN。
-- **设置合适的缓存过期时间。** 对时效性强的内容，这一点尤其重要。时间太长，用户可能看到过时的内容。时间太短，CDN 又得反复从源站加载内容。
-- **CDN 故障时的后备方案。** 你需要事先考虑 CDN 发生故障时，网站或应用该怎么办。如果 CDN 暂时中断服务，客户端应该能发现问题，转而向源站请求资源。
-- **文件失效。** 要让客户端在缓存到期前停止使用旧文件，可以采用下面两种办法之一。
-  - 调用 CDN 服务商提供的 API，让 CDN 中的对象失效。
-  - 通过对象版本控制，让客户端请求另一个版本。可以在 URL 中加入版本号等参数来区分版本。例如，把版本号 2 加到查询字符串中，就得到 `image.png?v=2`。
-
-加入 CDN 和缓存后，系统如[图 1-11](#fig-1-11)所示。
-
-**图 1-11.** CDN 分发静态资源，缓存分担数据库的读取压力。
-
-![CDN 分发静态资源，缓存分担数据库的读取压力。](/design-notes/cases/ch1/fig-1-11.svg)
-
-1. 客户端直接从 CDN 获取 JavaScript、CSS、图片等静态资源，Web 服务器不再负责提供这些文件，系统性能因而提高。
-2. 缓存数据减轻了数据库的负载。
-
-## 无状态的 Web 层 {#stateless-web-tier}
-
-现在该考虑如何横向扩展 Web 层了。为此，我们需要把状态（例如用户会话数据）移出 Web 层。一种好办法是把会话数据放在关系型数据库或 NoSQL 数据库等持久化存储中。集群中的每台 Web 服务器都能从数据库中取得状态数据。这样的 Web 层称为 **无状态 Web 层**。
-
-### 有状态架构 {#stateful}
-
-有状态服务器和无状态服务器有一个关键区别。有状态服务器处理完一次请求后，会记住客户端的数据（状态），供下次请求使用。无状态服务器自身不保留这些状态信息。
-
-[图 1-12](#fig-1-12)给出了一个有状态架构的例子。
-
-**图 1-12.** 每位用户的会话数据和头像都保存在指定的服务器上。
-
-![每位用户的会话数据和头像都保存在指定的服务器上。](/design-notes/cases/ch1/fig-1-12.svg)
-
-在[图 1-12](#fig-1-12)中，用户 A 的会话数据和头像保存在服务器 1 上。要验证用户 A 的身份，就必须把他的 HTTP 请求转发给服务器 1。如果请求发往别的服务器，例如服务器 2，身份验证就会失败，因为服务器 2 上没有用户 A 的会话数据。同理，用户 B 的所有 HTTP 请求都得发给服务器 2，用户 C 的所有请求都得发给服务器 3。
-
-问题在于，同一客户端的每个请求都得送到同一台服务器。大多数负载均衡器都可以通过 *粘性会话（sticky session）* 做到这一点 [\[10\]](#ref-10)，但维护这种对应关系会带来额外开销。增减服务器也会困难得多，处理服务器故障同样棘手。
-
-### 无状态架构 {#stateless}
-
-[图 1-13](#fig-1-13)展示了无状态架构。
-
-**图 1-13.** 任意一台 Web 服务器都能从共享存储中取回用户状态。
-
-![任意一台 Web 服务器都能从共享存储中取回用户状态。](/design-notes/cases/ch1/fig-1-13.svg)
-
-在这种架构中，用户的 HTTP 请求可以发给任意一台 Web 服务器。接到请求的服务器会从共享存储中读取状态数据。这样，状态数据就保存在共享存储里，Web 服务器自身无须保存状态。无状态系统更简单、更健壮，也更容易扩展。
-
-把 Web 层改为无状态后，系统如[图 1-14](#fig-1-14)所示。
-
-**图 1-14.** 会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。
-
-![会话状态移出 Web 层后，可以按流量自动增减 Web 服务器。](/design-notes/cases/ch1/fig-1-14.svg)
-
-在[图 1-14](#fig-1-14)中，我们把会话数据从 Web 层移到持久化存储中。可供多台服务器共享的存储包括关系型数据库、Memcached、Redis 和 NoSQL 数据库等。这里选用 NoSQL，因为它易于扩展。所谓 **自动伸缩（autoscaling）**，就是根据流量负载自动增加或减少 Web 服务器。把状态移出 Web 服务器后，就很容易实现 Web 层的自动伸缩。
-
-网站发展迅速，吸引了世界各地的大批用户。要提高可用性，让不同地区的用户都能获得更好的体验，支持多个数据中心就至关重要了。
-
-## 数据中心 {#data-centers}
-
-[图 1-15](#fig-1-15)展示了一种双数据中心部署方案。正常运行时，系统通过 GeoDNS 将用户引向最近的数据中心，这种做法也叫按地理位置路由。美国东部（US-East）的数据中心承担 x% 的流量，美国西部（US-West）的数据中心承担其余的 (100 − x)%。GeoDNS 是一种 DNS 服务，能根据用户所在的位置把域名解析为相应的 IP 地址。
-
-**图 1-15.** 正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。
-
-![正常运行时，用户请求按地理位置分配到美国东部和西部的两个数据中心。](/design-notes/cases/ch1/fig-1-15.svg)
-
-如果某个数据中心发生严重故障，我们就把全部流量引向运行正常的数据中心。在[图 1-16](#fig-1-16)中，数据中心 2（美国西部）已下线，100% 的流量都转到了数据中心 1（美国东部）。
-
-**图 1-16.** 美国西部的数据中心下线后，美国东部的数据中心接管全部流量。
-
-![美国西部的数据中心下线后，美国东部的数据中心接管全部流量。](/design-notes/cases/ch1/fig-1-16.svg)
-
-要让多个数据中心协同工作，必须解决几个技术问题。
-
-- **流量重定向。** 我们需要有效的工具，把流量引到正确的数据中心。GeoDNS 可以根据用户所在的位置，把流量引向最近的数据中心。
-- **数据同步。** 不同地区的用户可能各自使用当地的数据库或缓存。一旦发生故障切换，请求可能被转发到一个没有相应数据的数据中心。常用的做法是在多个数据中心之间复制数据。文献 [\[11\]](#ref-11) 介绍了 Netflix 如何实现跨数据中心的异步复制。
-- **测试与部署。** 使用多个数据中心时，务必在不同地点测试网站或应用。要让所有数据中心的服务保持一致，自动化部署工具至关重要 [\[11\]](#ref-11)。
-
-要进一步扩展系统，就得把不同组件解耦，让它们能够独立扩展。许多实际运行的分布式系统都用消息队列来解决这个问题。
-
-## 消息队列 {#message-queue}
-
-**消息队列（message queue）** 是一种支持异步通信的组件。本章描述的队列具有持久性，在内存中缓冲消息，并负责分发异步请求。消息队列的基本架构很简单。发送消息的服务称为 *生产者（producer）* 或 *发布者（publisher）*，负责创建消息并将其发布到队列中。其他服务或服务器称为 *消费者（consumer）* 或 *订阅者（subscriber）*，它们连接队列，执行消息指定的操作。这个模型如[图 1-17](#fig-1-17)所示。
-
-**图 1-17.** 生产者向队列发布消息，消费者订阅并消费消息。
-
-![生产者向队列发布消息，消费者订阅并消费消息。](/design-notes/cases/ch1/fig-1-17.svg)
-
-正是这种解耦能力，让消息队列成为构建可扩展、可靠应用的首选架构之一。即使消费者暂时无法处理消息，生产者依然可以把消息发到队列中。即使生产者暂时不可用，消费者也能继续从队列读取消息。
-
-举个例子，你的应用允许用户裁剪、锐化或模糊照片。这些操作都需要时间。在[图 1-18](#fig-1-18)中，Web 服务器把照片处理任务发布到消息队列，负责处理照片的工作进程（worker）从队列中取出任务，异步完成各项操作。生产者和消费者可以独立扩展。队列里积压的任务多了，就增加工作进程，缩短处理时间。如果队列大部分时间都是空的，就可以减少工作进程。
-
-**图 1-18.** Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。
-
-![Web 服务器提交照片处理任务，工作进程从队列中取出任务并异步处理。](/design-notes/cases/ch1/fig-1-18.svg)
-
-## 日志、指标与自动化 {#operations}
-
-如果你维护的是一个只用几台服务器的小网站，记录日志、收集指标和引入自动化都是好习惯，但并非必需。如今网站已经要支撑大规模业务，在这些工具上的投入就必不可少了。
-
-**日志。** 监控错误日志很重要，它能帮助我们发现系统中的错误和问题。你可以逐台监控服务器的错误日志，也可以用工具把日志汇总到一个集中式服务中，方便检索和查看。
-
-**指标。** 收集不同类型的指标，有助于我们了解业务状况和系统是否健康。下面几类指标很有用。
-
-- **主机级指标**，例如 CPU、内存、磁盘 I/O 等。
-- **汇总指标**，例如整个数据库层或缓存层的性能。
-- **关键业务指标**，例如日活跃用户数、留存率、收入等。
-
-**自动化。** 系统的规模和复杂度上升后，我们需要开发或使用自动化工具来提高生产效率。持续集成（continuous integration）就是一种好做法。每次提交的代码都会经过自动验证，团队因而能尽早发现问题。此外，把构建、测试和部署等流程自动化，也能显著提高开发效率。
-
-### 加入消息队列和各类工具 {#queue-and-tools}
-
-[图 1-19](#fig-1-19)展示了更新后的设计。受篇幅限制，图中只画出了一个数据中心。
-
-1. 加入消息队列后，组件之间的耦合度降低了，系统应对故障的能力也更强了。
-2. 系统引入了日志、监控、指标和自动化工具。
-
-**图 1-19.** 在一个数据中心内加入消息队列、工作进程和运维工具。
-
-![在一个数据中心内加入消息队列、工作进程和运维工具。](/design-notes/cases/ch1/fig-1-19.svg)
-
-数据与日俱增，数据库的负担也越来越重。是时候扩展数据层了。
-
-## 扩展数据库 {#database-scaling}
-
-扩展数据库大致有两种办法，纵向扩展和横向扩展。
-
-### 纵向扩展 {#vertical-scaling}
-
-纵向扩展（scale up）就是给现有机器增加 CPU、内存、磁盘等资源。有些数据库服务器的配置相当强大。据亚马逊关系数据库服务（RDS）介绍 [\[12\]](#ref-12)，你可以使用配备 24 TB 内存的数据库服务器。这样的服务器能存储和处理大量数据。例如，2013 年，Stack Overflow 每月的独立访客超过了 1,000 万，当时却只有一个主库 [\[13\]](#ref-13)。不过，纵向扩展有几个不容忽视的缺点。
-
-- 你可以给数据库服务器增加 CPU、内存等资源，但硬件总有上限。用户规模足够大时，一台服务器就不够用了。
-- 发生单点故障的风险更大。
-- 纵向扩展的总体成本很高。性能强劲的服务器要贵得多。
-
-> **译注**　正文提到的是 Amazon RDS，[文献 12](#ref-12) 链接到的却是 Amazon EC2 高内存实例。这里保留原文的 24 TB 示例，不能据此推断 RDS 的内存上限。
-
-### 横向扩展 {#sharding}
-
-本节讨论的数据库横向扩展方式是 **分片（sharding）**，即通过增加数据库服务器来扩展系统。[图 1-20](#fig-1-20)对比了纵向扩展和横向扩展。
-
-**图 1-20.** 纵向扩展提高单台机器的配置，横向扩展增加机器的数量。
-
-![纵向扩展提高单台机器的配置，横向扩展增加机器的数量。](/design-notes/cases/ch1/fig-1-20.svg)
-
-通过分片，可以把一个大数据库拆成更小、更便于管理的部分，每一部分称为一个 *分片（shard）*。各分片使用相同的数据库模式（schema），但每个分片只保存分配给自己的那部分数据。
-
-[图 1-21](#fig-1-21)给出了数据库分片的例子。系统根据用户 ID 把用户数据分配到不同的数据库服务器上。每次访问数据时，都用哈希函数找到相应的分片。在这个例子中，我们用 `user_id % 4` 作为哈希函数。余数为 0，就到分片 0 存取数据。余数为 1，就用分片 1。其他分片依此类推。
-
-**图 1-21.** 用户 ID 除以 4 的余数决定数据落在哪个分片上。
-
-![用户 ID 除以 4 的余数决定数据落在哪个分片上。](/design-notes/cases/ch1/fig-1-21.svg)
-
-[图 1-22](#fig-1-22)展示了分片后各个数据库中的用户表。
-
-**图 1-22.** 四个分片中的 Users 表结构相同，各自存放不同的用户记录。
-
-![四个分片中的 Users 表结构相同，各自存放不同的用户记录。](/design-notes/cases/ch1/fig-1-22.svg)
-
-实施分片策略时，最重要的是选好 **分片键（sharding key）**。分片键也叫分区键（partition key），由一列或多列组成，决定数据如何分布。在[图 1-22](#fig-1-22)中，分片键是 `user_id`。借助分片键，系统可以把查询路由到正确的数据库，从而高效地读取和修改数据。选择分片键时，最重要的标准之一就是看它能否把数据均匀地分散开来。
-
-分片是扩展数据库的好办法，却远非万全之策。它也会让系统变得更复杂，带来新的挑战。
-
-**重新分片（resharding）。** 有两种情况需要重新分片。第一，数据增长过快，单个分片已经装不下更多数据。第二，数据分布不均匀，某些分片比其他分片更早耗尽容量。一旦分片容量耗尽，就需要调整分片函数，并在分片之间搬迁数据。一致性哈希（consistent hashing）是解决这个问题的常用技术。
-
-**名人问题。** 这个问题也叫热点键（hotspot key）问题。某个分片的访问量过大，可能导致服务器过载。试想，凯蒂·佩里（Katy Perry）、贾斯汀·比伯（Justin Bieber）和 Lady Gaga 的数据恰好都落在同一个分片上。在社交应用中，海量读请求会压垮这个分片。要解决这个问题，可能得给每位名人单独分配一个分片，甚至还要把每个这样的分片进一步拆分。
-
-**连接与反规范化（denormalization）。** 数据库分片后，数据分散在多台服务器上，跨分片执行连接操作就很困难。一种常见的变通办法是对数据库做反规范化处理，让查询在一张表里就能完成。
-
-在[图 1-23](#fig-1-23)中，我们对数据库做了分片，以应对快速增长的数据访问量。同时，把一部分不依赖关系模型的功能迁移到 NoSQL 存储，减轻数据库的负载。文献 [\[14\]](#ref-14) 介绍了许多使用 NoSQL 的场景。
-
-**图 1-23.** 数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。
-
-![数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。](/design-notes/cases/ch1/fig-1-23.svg)
-
-## 从数百万用户到更大规模 {#millions-and-beyond}
-
-扩展系统是一个不断迭代的过程。反复运用本章介绍的方法，我们就能走得很远。要在数百万用户的基础上继续扩展，还需要更细致的调优和新的策略。例如，你可能需要进一步优化系统，把它拆成更小、彼此解耦的服务。本章介绍的技术能为应对这些新挑战打下良好的基础。最后，我们来回顾一下，怎样把系统一步步扩展到能服务数百万用户。
-
-- 让 Web 层保持无状态。
-- 在每一层都做好冗余。
-- 尽可能缓存数据。
-- 支持多个数据中心。
-- 把静态资源托管到 CDN 上。
-- 通过分片扩展数据层。
-- 将各层拆分成独立的服务。
-- 监控系统，使用自动化工具。
-
-恭喜你读到了这里！给自己一点鼓励吧。干得好！
-
-## 参考资料 {#references}
-
-**[1]** [Hypertext Transfer Protocol](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol)
-{#ref-1 .case-source}
-
-**[2]** [Should you go Beyond Relational Databases?](https://blog.teamtreehouse.com/should-you-go-beyond-relational-databases)
-{#ref-2 .case-source}
-
-**[3]** [Replication](https://en.wikipedia.org/wiki/Replication_(computing))
-{#ref-3 .case-source}
-
-**[4]** [Multi-master replication](https://en.wikipedia.org/wiki/Multi-master_replication)
-{#ref-4 .case-source}
-
-**[5]** [NDB Cluster Replication: Bidirectional and Circular Replication](https://dev.mysql.com/doc/refman/8.4/en/mysql-cluster-replication-multi-source.html)
-{#ref-5 .case-source}
-
-**[6]** [Caching Strategies and How to Choose the Right One](https://codeahoy.com/2017/08/11/caching-strategies-and-how-to-choose-the-right-one/)
-{#ref-6 .case-source}
-
-**[7]** [R. Nishtala etc. al., "Scaling Memcache at Facebook," 10th USENIX Symposium on Networked Systems Design and Implementation (NSDI ’13)](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf)
-{#ref-7 .case-source}
-
-**[8]** [Single point of failure](https://en.wikipedia.org/wiki/Single_point_of_failure)
-{#ref-8 .case-source}
-
-**[9]** [Amazon CloudFront Dynamic Content Delivery](https://aws.amazon.com/cloudfront/dynamic-content/)
-{#ref-9 .case-source}
-
-**[10]** [Configure Sticky Sessions for Your Classic Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html)
-{#ref-10 .case-source}
-
-**[11]** [Active-Active for Multi-Regional Resiliency](https://netflixtechblog.com/active-active-for-multi-regional-resiliency-c47719f6685b)
-{#ref-11 .case-source}
-
-**[12]** [Amazon EC2 High Memory Instances](https://aws.amazon.com/ec2/instance-types/high-memory/)
-{#ref-12 .case-source}
-
-**[13]** [What it takes to run Stack Overflow](http://nickcraver.com/blog/2013/11/22/what-it-takes-to-run-stack-overflow)
-{#ref-13 .case-source}
-
-**[14]** [What The Heck Are You Actually Using NoSQL For](http://highscalability.com/blog/2010/12/6/what-the-heck-are-you-actually-using-nosql-for.html)
-{#ref-14 .case-source}
 
 ## 一、术语、人物与事件 {#review}
 

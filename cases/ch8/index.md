@@ -1,4 +1,5 @@
 # 第 8 章 · 设计短网址系统
+# 第 8 章 · 设计短网址系统
 [ByteByteGo · Design A URL Shortener](https://bytebytego.com/courses/system-design-interview/design-a-url-shortener)
 {.case-original}
 
@@ -6,273 +7,355 @@
 {.study-links}
 
 <div class="case-article">
-
-在本章中，我们将探讨一个有趣且经典的系统设计面试问题：设计一个类似 tinyurl 的 URL 缩短服务。
-
-## 第一步　理解问题，确定设计范围 {#part-1}
-
-系统设计面试问题故意保持开放式。要设计一个精心设计的系统，提出澄清性问题至关重要。
-
-> 候选人 ：你能举个例子说明 URL 缩短器是如何工作的吗？<br>
-> 面试官：假设 URL https://www.systeminterview.com/q=chatsystem&c=loggedin&v=v3&l=long 是原始 URL。您的服务会创建一个长度较短的别名：https://tinyurl.com/y7keocwj。如果你点击别名，它会重定向你到原始 URL。
-
-> 候选人 ：流量是多少？<br>
-> 面试官 ：每天生成 1 亿个 URL。
-
-> 候选人：缩短的 URL 有多长？<br>
-> 面试官 ：尽可能简短。
-
-> 候选人 ：缩短 URL 允许哪些字符？<br>
-> 面试官 ：缩短的 URL 可以由数字（0-9）和字符（a-z、A-Z）组合而成。
-
-> 候选人 ：缩短的网址可以被删除或更新吗？<br>
-> 面试官 ：为了简化起见，我们假设缩短后的网址无法被删除或更新。
-
-以下是基本的使用场景：
-
-- URL 缩短：给定一个较长的 URL =>返回一个更短的 URL
-
-- URL 重定向：给定较短的 URL => 重定向到原始 URL
-
-- 高可用性、可扩展性和容错性考量
-
-### 粗略估算 {#part-2}
-
-- 写入操作：每天生成 1 亿个 URL。
-
-- 每秒写入操作次数：1亿 / 24 /3600 = 1160
-
-- 读取操作：假设读操作与写操作的比例为10：1，每秒读取操作：1160 * 10 = 11,600
-
-- 假设 URL 缩短服务将运行 10 年，这意味着我们必须支持 1 亿条 * 365 * 10 = 3650 亿条记录。
-
-- 假设平均 URL 长度为 100。
-
-- 年存储需求：3650 亿 * 100 字节 = 36.5 TB
-
-你和面试官一起逐一梳理假设和计算，这样你们双方才能达成共识。
-
-第二步　提出总体设计并达成共识。
-
-在本节中，我们将讨论 API 端点、URL 重定向以及 URL 缩短流程。
-
-### 端点 {#part-4}
-
-API 端点促进客户端与服务器之间的通信。我们将以 REST 风格设计 API。如果您不熟悉 restful API，可以参考外部材料，例如参考材料 [\[1\]](#ref-1) 中的材料。URL 缩短器主用需要两个 API 端点。
-
-- URL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样：
-
-```text
-POST api/v1/data/shorten
-```
-
-- URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样：
-
-```text
-GET api/v1/shortUrl
-```
-
-### 重定向 {#part-5}
-
-图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。
-
-![响应中的状态码和 Location 字段指明跳转方式与目标](/design-notes/cases/ch8/fig-8-1.svg)
-
-客户端与服务器之间的详细通信如图 2 所示。
-
-![浏览器先访问短网址服务，再请求目标站点](/design-notes/cases/ch8/fig-8-2.svg)
-
-这里值得讨论的是301重定向和302重定向。
-
-重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。
-
-重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。
-
-每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。
-
-实现 URL 重定向最直观的方式是使用哈希表。假设哈希表存储 <shortURL、longURL> 对，URL 重定向可以通过以下方式实现：
-
-- 获取 longURL： longURL = hashTable.get（shortURL）
-
-- 获取 longURL 后，执行 URL 重定向。
-
-### 缩短 {#part-6}
-
-假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 *hashValue*，如图 3 所示。
-
-![将长网址映射为短码，再拼接短域名](/design-notes/cases/ch8/fig-8-3.svg)
-
-哈希函数必须满足以下要求：
-
-- 每个 longURL 必须被哈希为一个 hashValue。
-
-- 每个 hashValue 都可以映射回 longURL。
-
-哈希函数的详细设计将在深度分析中进行讨论。
-
-## 第三步　深入设计 {#part-7}
-
-到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。
-
-### Data model 数据模型 {#part-8}
-
-在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 <shortURL、longURL> 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。
-
-![url 表以 id 为主键，另外两列保存短码和原地址](/design-notes/cases/ch8/fig-8-4.svg)
-
-Hash function 哈希函数
-
-哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。
-
-哈希值长度
-
-hashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 + 26 + 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。
-
-| 长度 n | 容量 |
-| :--- | :--- |
-| 1 | 62 |
-| 2 | 3,844 |
-| 3 | 238,328 |
-| 4 | 14,776,336 |
-| 5 | 916,132,832 |
-| 6 | 56,800,235,584 |
-| 7 | 3,521,614,606,208，约 3.5 万亿 |
-| 8 | 218,340,105,584,896 |
-
-
-表1
-
-当 n = 7、62 ^ n = ~3.5 万亿时，3.5 万亿已经足够容纳 3650 亿个 URL，因此 hashValue 的长度为 7。
-
-我们将探讨两种用于 URL 缩短器的哈希函数。第一个是“哈希+碰撞解析”，第二个是“62 基制转换”。让我们逐一看看。
-
-哈希 + 碰撞分辨率
-
-要缩短一个较长的 URL，我们应该实现一个哈希函数，将一个较长的 URL 哈希成一个 7 字符的字符串。一个简单的解决方案是使用诸如 CRC32、MD5 或 SHA-1 等知名的哈希函数。下表比较了对该 URL 应用不同哈希函数后的哈希结果：
-
-| 函数 | 十六进制值 |
-| :--- | :--- |
-| CRC32 | 5cb54054 |
-| MD5 | 5a62509a84df9ee03fe1230b9df8b84e |
-| SHA-1 | 0eeae7916c06853901d9ccbefbfcaf4de57ed85b |
-
-
-表2
-
-如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？
-
-第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。
-
-![发现候选短码已占用时，修改输入并重新计算](/design-notes/cases/ch8/fig-8-5.svg)
-
-这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器[\[2\]](#ref-2)的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料[\[2\]](#ref-2)。
-
-改装
-
-基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。
-
-- 从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、...、9-9、10-a、11-b、...、35-z、36-A、...、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。
-
-- 在 62 进制表示中。图 6 显示了对话过程。
-
-![连续除以 62，把余数从下往上读成 2TX](/design-notes/cases/ch8/fig-8-6.svg)
-
-- 因此，短 URL 为 https://tinyurl.com/ 2TX
-
-### 两种方法的比较 {#part-12}
-
-表3展示了两种方法的差异。
-
-| 哈希加冲突处理 | Base62 转换 |
-| :--- | :--- |
-| 短码长度固定 | 长度随 ID 增大而增长 |
-| 无须唯一 ID 生成器 | 依赖唯一 ID 生成器 |
-| 可能发生冲突，需要处理 | 只要 ID 唯一且保留完整编码，就不会重码 |
-| 不依赖顺序 ID，难以推断下一个短码 | 若 ID 逐次加一，下一个短码容易预测，存在安全隐患 |
-
-
-表3
-
-URL 缩短深度解析
-
-作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。
-
-![先检查长网址是否已存在，只有新网址需要申请 ID](/design-notes/cases/ch8/fig-8-7.svg)
-
-- LongURL 是输入。
-
-- 系统检查 longURL 是否在数据库中。
-
-- 如果是，说明 longURL 之前已经被转换成 shortURL。在这种情况下，从数据库获取 shortURL 并将其返回给客户端。
-
-- 如果没有，则 longURL 是新的。由唯一 ID 生成器生成一个新的唯一 ID（主键）。
-
-- 将 ID 转换为 shortURL，并采用 62 进制转换。
-
-- 创建一个包含 ID、shortURL 和 longURL 的新数据库行。
-
-为了让流程更容易理解，让我们来看一个具体例子。
-
-- 假设输入 longURL 为：https://en.wikipedia.org/wiki/Systems_design
-
-- 唯一 ID 生成器返回 ID： 2009215674938。
-
-- 使用基础 62 转换将 ID 转换为 shortURL。ID （2009215674938） 转换为“zn9edcu”。
-
-- 将 ID、shortURL 和 longURL 保存到数据库中，如表 4 所示。
-
-| id | shortURL | longURL |
-| :--- | :--- | :--- |
-| 2009215674938 | zn9edcu | https://en.wikipedia.org/wiki/Systems_design |
-
-
-表4
-
-值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。
-
-URL 重定向深度解析
-
-图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，<shortURL 和 longURL> 映射会存储在缓存中以提升性能。
-
-![负载均衡器转发请求，Web 服务器先查缓存，再查数据库](/design-notes/cases/ch8/fig-8-8.svg)
-
-URL 重定向的流程总结如下：
-
-- 用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu
-
-- 负载均衡器将请求转发到 Web 服务器。
-
-- 如果缓存中已有 shortURL，则直接返回 longURL。
-
-- 如果缓存中不存在 shortURL，请从数据库中获取 longURL。如果数据库中不存在，很可能是用户输入了无效的 shortURL。
-
-- 长 URL 会返回给用户。
-
-第四步　收尾
-
-在本章中，我们讨论了 API 设计、数据模型、哈希函数、URL 缩短和 URL 重定向。
-
-如果面试结束时还有额外时间，这里有几个额外的谈话要点。
-
-- 速率限制器：我们可能面临的一个潜在安全问题是，恶意用户会发送大量 URL 缩短请求。速率限制器有助于根据 IP 地址或其他过滤规则过滤请求。如果你想回顾一下关于速率限制的知识，请参阅“设计速率限制器”章节。
-
-- Web 服务器扩展：由于 Web 层是无状态的，可以通过添加或移除 Web 服务器来轻松扩展 Web 层。
-
-- 数据库扩展：数据库复制和分片是常见技术。
-
-- 分析：数据对业务成功日益重要。将分析解决方案集成到 URL 缩短器中，可能有助于回答诸如有多少人点击一个链接等重要问题。他们什么时候点击链接？等等。
-
-- 可用性、一致性和可靠性。这些理念是任何大型系统成功的核心。我们在“从零到百万用户的规模”章节中详细讨论了这些内容，请大家回顾一下这些主题。
-
-恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-
-## 参考材料 {#part-15}
-
-一个 RESTful 教程：https://www.restapitutorial.com/index.html
-
-布隆过滤器：https://en.wikipedia.org/wiki/Bloom_filter
+<p>在本章中，我们将探讨一个有趣且经典的系统设计面试问题：设计一个类似 tinyurl 的 URL 缩短服务。</p>
+<h2 id="part-1">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
+</h2>
+<p>系统设计面试问题故意保持开放式。要设计一个精心设计的系统，提出澄清性问题至关重要。</p>
+<blockquote>
+<p>候选人 ：你能举个例子说明 URL 缩短器是如何工作的吗？<br>
+面试官：假设 URL <a href="https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long">https://www.systeminterview.com/q=chatsystem&c=loggedin&v=v3&l=long</a> 是原始 URL。您的服务会创建一个长度较短的别名：https://tinyurl.com/y7keocwj。如果你点击别名，它会重定向你到原始 URL。</p>
+</blockquote>
+<blockquote>
+<p>候选人 ：流量是多少？<br>
+面试官 ：每天生成 1 亿个 URL。</p>
+</blockquote>
+<blockquote>
+<p>候选人：缩短的 URL 有多长？<br>
+面试官 ：尽可能简短。</p>
+</blockquote>
+<blockquote>
+<p>候选人 ：缩短 URL 允许哪些字符？<br>
+面试官 ：缩短的 URL 可以由数字（0-9）和字符（a-z、A-Z）组合而成。</p>
+</blockquote>
+<blockquote>
+<p>候选人 ：缩短的网址可以被删除或更新吗？<br>
+面试官 ：为了简化起见，我们假设缩短后的网址无法被删除或更新。</p>
+</blockquote>
+<p>以下是基本的使用场景：</p>
+<ul>
+<li>
+<p>URL 缩短：给定一个较长的 URL =&gt;返回一个更短的 URL</p>
+</li>
+<li>
+<p>URL 重定向：给定较短的 URL =&gt; 重定向到原始 URL</p>
+</li>
+<li>
+<p>高可用性、可扩展性和容错性考量</p>
+</li>
+</ul>
+<h3 id="part-2">粗略估算<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+</h3>
+<ul>
+<li>
+<p>写入操作：每天生成 1 亿个 URL。</p>
+</li>
+<li>
+<p>每秒写入操作次数：1亿 / 24 /3600 = 1160</p>
+</li>
+<li>
+<p>读取操作：假设读操作与写操作的比例为10：1，每秒读取操作：1160 * 10 = 11,600</p>
+</li>
+<li>
+<p>假设 URL 缩短服务将运行 10 年，这意味着我们必须支持 1 亿条 * 365 * 10 = 3650 亿条记录。</p>
+</li>
+<li>
+<p>假设平均 URL 长度为 100。</p>
+</li>
+<li>
+<p>年存储需求：3650 亿 * 100 字节 = 36.5 TB</p>
+</li>
+</ul>
+<p>你和面试官一起逐一梳理假设和计算，这样你们双方才能达成共识。</p>
+<p>第二步　提出总体设计并达成共识。</p>
+<p>在本节中，我们将讨论 API 端点、URL 重定向以及 URL 缩短流程。</p>
+<h3 id="part-4">端点<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
+</h3>
+<p>API 端点促进客户端与服务器之间的通信。我们将以 REST 风格设计 API。如果您不熟悉 restful API，可以参考外部材料，例如参考材料 <a href="/design-notes/cases/ch8/#ref-1">[1]</a> 中的材料。URL 缩短器主用需要两个 API 端点。</p>
+<ul>
+<li>URL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样：</li>
+</ul>
+<div class="td-code td-code--untitled" id="td-code-de483337-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1">
+  <div class="td-code__viewport" id="td-code-de483337-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">POST api/v1/data/shorten</span></span></code></pre></div></div>
+</div>
+<ul>
+<li>URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样：</li>
+</ul>
+<div class="td-code td-code--untitled" id="td-code-de483337-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1">
+  <div class="td-code__viewport" id="td-code-de483337-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">GET api/v1/shortUrl</span></span></code></pre></div></div>
+</div>
+<h3 id="part-5">重定向<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
+</h3>
+<p>图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-1.svg" alt="响应中的状态码和 Location 字段指明跳转方式与目标" loading="lazy" decoding="async"><p>客户端与服务器之间的详细通信如图 2 所示。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-2.svg" alt="浏览器先访问短网址服务，再请求目标站点" loading="lazy" decoding="async"><p>这里值得讨论的是301重定向和302重定向。</p>
+<p>重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。</p>
+<p>重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。</p>
+<p>每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。</p>
+<p>实现 URL 重定向最直观的方式是使用哈希表。假设哈希表存储 &lt;shortURL、longURL&gt; 对，URL 重定向可以通过以下方式实现：</p>
+<ul>
+<li>
+<p>获取 longURL： longURL = hashTable.get（shortURL）</p>
+</li>
+<li>
+<p>获取 longURL 后，执行 URL 重定向。</p>
+</li>
+</ul>
+<h3 id="part-6">缩短<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
+</h3>
+<p>假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 <em>hashValue</em>，如图 3 所示。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-3.svg" alt="将长网址映射为短码，再拼接短域名" loading="lazy" decoding="async"><p>哈希函数必须满足以下要求：</p>
+<ul>
+<li>
+<p>每个 longURL 必须被哈希为一个 hashValue。</p>
+</li>
+<li>
+<p>每个 hashValue 都可以映射回 longURL。</p>
+</li>
+</ul>
+<p>哈希函数的详细设计将在深度分析中进行讨论。</p>
+<h2 id="part-7">第三步　深入设计<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
+</h2>
+<p>到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。</p>
+<h3 id="part-8">Data model 数据模型<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
+</h3>
+<p>在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-4.svg" alt="url 表以 id 为主键，另外两列保存短码和原地址" loading="lazy" decoding="async"><p>Hash function 哈希函数</p>
+<p>哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。</p>
+<p>哈希值长度</p>
+<p>hashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 + 26 + 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。</p>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">长度 n</th>
+      <th scope="col" style="text-align: left">容量</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">62</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3,844</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">238,328</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">14,776,336</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">916,132,832</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">56,800,235,584</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3,521,614,606,208，约 3.5 万亿</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">218,340,105,584,896</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>表1</p>
+<p>当 n = 7、62 ^ n = ~3.5 万亿时，3.5 万亿已经足够容纳 3650 亿个 URL，因此 hashValue 的长度为 7。</p>
+<p>我们将探讨两种用于 URL 缩短器的哈希函数。第一个是“哈希+碰撞解析”，第二个是“62 基制转换”。让我们逐一看看。</p>
+<p>哈希 + 碰撞分辨率</p>
+<p>要缩短一个较长的 URL，我们应该实现一个哈希函数，将一个较长的 URL 哈希成一个 7 字符的字符串。一个简单的解决方案是使用诸如 CRC32、MD5 或 SHA-1 等知名的哈希函数。下表比较了对该 URL 应用不同哈希函数后的哈希结果：</p>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">函数</th>
+      <th scope="col" style="text-align: left">十六进制值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">CRC32</td>
+      <td style="text-align: left">5cb54054</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">MD5</td>
+      <td style="text-align: left">5a62509a84df9ee03fe1230b9df8b84e</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">SHA-1</td>
+      <td style="text-align: left">0eeae7916c06853901d9ccbefbfcaf4de57ed85b</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>表2</p>
+<p>如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？</p>
+<p>第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-5.svg" alt="发现候选短码已占用时，修改输入并重新计算" loading="lazy" decoding="async"><p>这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器<a href="/design-notes/cases/ch8/#ref-2">[2]</a>的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料<a href="/design-notes/cases/ch8/#ref-2">[2]</a>。</p>
+<p>改装</p>
+<p>基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。</p>
+<ul>
+<li>
+<p>从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、&hellip;、9-9、10-a、11-b、&hellip;、35-z、36-A、&hellip;、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。</p>
+</li>
+<li>
+<p>在 62 进制表示中。图 6 显示了对话过程。</p>
+</li>
+</ul>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-6.svg" alt="连续除以 62，把余数从下往上读成 2TX" loading="lazy" decoding="async"><ul>
+<li>因此，短 URL 为 <a href="https://tinyurl.com/">https://tinyurl.com/</a> 2TX</li>
+</ul>
+<h3 id="part-12">两种方法的比较<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
+</h3>
+<p>表3展示了两种方法的差异。</p>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">哈希加冲突处理</th>
+      <th scope="col" style="text-align: left">Base62 转换</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">短码长度固定</td>
+      <td style="text-align: left">长度随 ID 增大而增长</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">无须唯一 ID 生成器</td>
+      <td style="text-align: left">依赖唯一 ID 生成器</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">可能发生冲突，需要处理</td>
+      <td style="text-align: left">只要 ID 唯一且保留完整编码，就不会重码</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">不依赖顺序 ID，难以推断下一个短码</td>
+      <td style="text-align: left">若 ID 逐次加一，下一个短码容易预测，存在安全隐患</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>表3</p>
+<p>URL 缩短深度解析</p>
+<p>作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-7.svg" alt="先检查长网址是否已存在，只有新网址需要申请 ID" loading="lazy" decoding="async"><ul>
+<li>
+<p>LongURL 是输入。</p>
+</li>
+<li>
+<p>系统检查 longURL 是否在数据库中。</p>
+</li>
+<li>
+<p>如果是，说明 longURL 之前已经被转换成 shortURL。在这种情况下，从数据库获取 shortURL 并将其返回给客户端。</p>
+</li>
+<li>
+<p>如果没有，则 longURL 是新的。由唯一 ID 生成器生成一个新的唯一 ID（主键）。</p>
+</li>
+<li>
+<p>将 ID 转换为 shortURL，并采用 62 进制转换。</p>
+</li>
+<li>
+<p>创建一个包含 ID、shortURL 和 longURL 的新数据库行。</p>
+</li>
+</ul>
+<p>为了让流程更容易理解，让我们来看一个具体例子。</p>
+<ul>
+<li>
+<p>假设输入 longURL 为：https://en.wikipedia.org/wiki/Systems_design</p>
+</li>
+<li>
+<p>唯一 ID 生成器返回 ID： 2009215674938。</p>
+</li>
+<li>
+<p>使用基础 62 转换将 ID 转换为 shortURL。ID （2009215674938） 转换为“zn9edcu”。</p>
+</li>
+<li>
+<p>将 ID、shortURL 和 longURL 保存到数据库中，如表 4 所示。</p>
+</li>
+</ul>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">id</th>
+      <th scope="col" style="text-align: left">shortURL</th>
+      <th scope="col" style="text-align: left">longURL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">2009215674938</td>
+      <td style="text-align: left">zn9edcu</td>
+      <td style="text-align: left"><a href="https://en.wikipedia.org/wiki/Systems_design">https://en.wikipedia.org/wiki/Systems_design</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>表4</p>
+<p>值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。</p>
+<p>URL 重定向深度解析</p>
+<p>图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-8.svg" alt="负载均衡器转发请求，Web 服务器先查缓存，再查数据库" loading="lazy" decoding="async"><p>URL 重定向的流程总结如下：</p>
+<ul>
+<li>
+<p>用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu</p>
+</li>
+<li>
+<p>负载均衡器将请求转发到 Web 服务器。</p>
+</li>
+<li>
+<p>如果缓存中已有 shortURL，则直接返回 longURL。</p>
+</li>
+<li>
+<p>如果缓存中不存在 shortURL，请从数据库中获取 longURL。如果数据库中不存在，很可能是用户输入了无效的 shortURL。</p>
+</li>
+<li>
+<p>长 URL 会返回给用户。</p>
+</li>
+</ul>
+<p>第四步　收尾</p>
+<p>在本章中，我们讨论了 API 设计、数据模型、哈希函数、URL 缩短和 URL 重定向。</p>
+<p>如果面试结束时还有额外时间，这里有几个额外的谈话要点。</p>
+<ul>
+<li>
+<p>速率限制器：我们可能面临的一个潜在安全问题是，恶意用户会发送大量 URL 缩短请求。速率限制器有助于根据 IP 地址或其他过滤规则过滤请求。如果你想回顾一下关于速率限制的知识，请参阅“设计速率限制器”章节。</p>
+</li>
+<li>
+<p>Web 服务器扩展：由于 Web 层是无状态的，可以通过添加或移除 Web 服务器来轻松扩展 Web 层。</p>
+</li>
+<li>
+<p>数据库扩展：数据库复制和分片是常见技术。</p>
+</li>
+<li>
+<p>分析：数据对业务成功日益重要。将分析解决方案集成到 URL 缩短器中，可能有助于回答诸如有多少人点击一个链接等重要问题。他们什么时候点击链接？等等。</p>
+</li>
+<li>
+<p>可用性、一致性和可靠性。这些理念是任何大型系统成功的核心。我们在“从零到百万用户的规模”章节中详细讨论了这些内容，请大家回顾一下这些主题。</p>
+</li>
+</ul>
+<p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<h2 id="part-15">参考材料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
+</h2>
+<p>一个 RESTful 教程：https://www.restapitutorial.com/index.html</p>
+<p>布隆过滤器：https://en.wikipedia.org/wiki/Bloom_filter</p>
 
 </div>
+
 ## 一、术语、人物与事件 {#review}
 
 <details class="recall">
