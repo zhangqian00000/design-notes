@@ -370,11 +370,7 @@ N 年以后　(1 + r)ᴺ × 100 美元
 有效市场假说认为，胜过市场是不可能的。关于金融市场的许多研究证实了，胜过市场是极为困难的。即使有效市场假说不是对世界的准确描述，它也包含了大量的真理成分。
 {.econ-body}
 
-新闻摘录
-
-老
-
-有效市场假说过时了吗
+**新闻摘录 有效市场假说过时了吗**
 
 在2008年和2009年，美国经济经历了一次金融危机，这场金融危机开始于房产价格的大幅度下跌，并扩大到抵押贷款的违约。一些观察家说，这场危机应该使我们放弃有效市场假说。宾夕法尼亚大学沃顿商学院金融学教授、经济学家Jeremy Siegel不同意这种说法。
 {.econ-body}
@@ -427,9 +423,12 @@ Jeremy Siegel
 
 资料来源：Reprinted with permission of The Wall Street Journal，Copyright © 2009 Dow Jones &amp; Company, Inc. All Rights Reserved Worldwide.
 
-约合193公里。
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 125 页</span></header>
+  <p>＊约合193公里。——编者注</p>
 
-编者注
+</aside>
+
 
 <span id="page-b126" class="econ-anchor" aria-hidden="true"></span>
 
