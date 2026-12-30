@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="690" viewBox="0 0 750 690" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>三国生活水平对照　·　据专栏数据重绘</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="8" y="8" width="734" height="47" rx="4" fill="#e4f2fd"/>
+<text x="25" y="40" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">人均 GDP（美元）</text>
+<text x="26" y="92" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">英国</text>
+<rect x="151" y="73" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="73" width="429.41925" height="21" rx="3" fill="#1167ad"/>
+<text x="714" y="92" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">36,010</text>
+<text x="26" y="138" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">墨西哥</text>
+<rect x="151" y="119" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="119" width="183.52575" height="21" rx="3" fill="#007c75"/>
+<text x="714" y="138" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">15,390</text>
+<text x="26" y="184" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">马里</text>
+<rect x="151" y="165" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="165" width="12.402" height="21" rx="3" fill="#a46337"/>
+<text x="714" y="184" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">1,040</text>
+<rect x="8" y="217" width="734" height="47" rx="4" fill="#e4f2fd"/>
+<text x="25" y="249" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">五岁前死亡的儿童比例（‰）</text>
+<text x="26" y="301" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">英国</text>
+<rect x="151" y="282" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="282" width="11.925" height="21" rx="3" fill="#1167ad"/>
+<text x="714" y="301" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">5</text>
+<text x="26" y="347" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">墨西哥</text>
+<rect x="151" y="328" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="328" width="38.16" height="21" rx="3" fill="#007c75"/>
+<text x="714" y="347" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">16</text>
+<text x="26" y="393" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">马里</text>
+<rect x="151" y="374" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="374" width="419.76" height="21" rx="3" fill="#a46337"/>
+<text x="714" y="393" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">176</text>
+<rect x="8" y="426" width="734" height="47" rx="4" fill="#e4f2fd"/>
+<text x="25" y="458" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">高中入学年龄的孩子中上学的比例（%）</text>
+<text x="26" y="510" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">英国</text>
+<rect x="151" y="491" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="491" width="467.46" height="21" rx="3" fill="#1167ad"/>
+<text x="714" y="510" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">98</text>
+<text x="26" y="556" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">墨西哥</text>
+<rect x="151" y="537" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="537" width="338.67" height="21" rx="3" fill="#007c75"/>
+<text x="714" y="556" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">71</text>
+<text x="26" y="602" text-anchor="start" font-size="22" font-weight="500" fill="#425e74">马里</text>
+<rect x="151" y="583" width="477" height="21" rx="4" fill="#ecf2f8"/>
+<rect x="151" y="583" width="147.87" height="21" rx="3" fill="#a46337"/>
+<text x="714" y="602" text-anchor="end" font-size="21" font-weight="650" fill="#17334a">31</text>
+<text x="375" y="664" text-anchor="middle" font-size="20" font-weight="500" fill="#425e74">数据为各国统计值。马里的 17.6% 换算为 176‰。</text>
+</svg>
