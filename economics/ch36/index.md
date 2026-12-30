@@ -45,13 +45,22 @@
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 346 页</span></header>
   <p>左边书名为《即将来临的繁荣》，右边书名为《即将来临的崩溃》。——译者注</p>
-<!-- raw HTML omitted -->
-<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b346-0.svg?v=817f601b5d&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;政策稳定争论漫画（重绘）　·　PDF 346&quot;&gt;
-</code></pre>
-<!-- raw HTML omitted -->
 <p>图片来源：© FRANK MODELL/WWW.CARTOONBANK.COM.</p>
 
 </aside>
+
+
+
+
+
+<figure id="fig-b346-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch36/b346-0.svg?v=817f601b5d" target="_blank" rel="noopener" title="放大查看政策稳定争论漫画（重绘）　·　PDF 346">
+    
+    <img src="/design-notes/economics/ch36/b346-0.svg?v=817f601b5d" width="760" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="政策稳定争论漫画（重绘）　·　PDF 346">
+    
+  </a>
+  <figcaption>政策稳定争论漫画（重绘）　·　PDF 346</figcaption>
+</figure>
 
 
 <span id="page-b347" class="econ-anchor" aria-hidden="true"></span>
@@ -142,13 +151,22 @@ Mishkin先生和Woodford先生都是哥伦比亚大学的经济学教授。
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 349 页</span></header>
   <p>2010年6月18日，星期五，巴拉克·奥巴马总统在俄亥俄州哥伦布市由《美国复兴与再投资法案》提供资金的一个公路项目的开工仪式上发表演讲。</p>
-<!-- raw HTML omitted -->
-<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b349-0.svg?v=c619035c14&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;公共投资项目（重绘）　·　PDF 349&quot;&gt;
-</code></pre>
-<!-- raw HTML omitted -->
 <p>图片来源：AP PHOTO/AMY SANCETTA.</p>
 
 </aside>
+
+
+
+
+
+<figure id="fig-b349-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch36/b349-0.svg?v=c619035c14" target="_blank" rel="noopener" title="放大查看公共投资项目（重绘）　·　PDF 349">
+    
+    <img src="/design-notes/economics/ch36/b349-0.svg?v=c619035c14" width="760" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="公共投资项目（重绘）　·　PDF 349">
+    
+  </a>
+  <figcaption>公共投资项目（重绘）　·　PDF 349</figcaption>
+</figure>
 
 
 当货币政策工具失去其效用时，财政政策特别有用。例如，在2008年和2009年的经济衰退期间，美联储把其目标利率降至几乎为零。美联储不能把利率降至零以下，因为在负利率时，人们宁愿持有现金也不把它借出去。因此，一旦利率为零，美联储就失去了它刺激经济最有力的工具。在这种情况下，政府为了增加总需求而转向财政政策——税收和政府支出，就是自然而然的。
@@ -399,13 +417,22 @@ Jon Hilsenrath
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 360 页</span></header>
   <p>“什么？我分担的政府债务是36000美元？”</p>
-<!-- raw HTML omitted -->
-<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b360-0.svg?v=e4d90c8023&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;人均政府债务（重绘）　·　PDF 360&quot;&gt;
-</code></pre>
-<!-- raw HTML omitted -->
 <p>图片来源：ANA BLAZIC PAVLOVIC/SHUTTERSTOCK.COM.</p>
 
 </aside>
+
+
+
+
+
+<figure id="fig-b360-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch36/b360-0.svg?v=e4d90c8023" target="_blank" rel="noopener" title="放大查看人均政府债务（重绘）　·　PDF 360">
+    
+    <img src="/design-notes/economics/ch36/b360-0.svg?v=e4d90c8023" width="760" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="人均政府债务（重绘）　·　PDF 360">
+    
+  </a>
+  <figcaption>人均政府债务（重绘）　·　PDF 360</figcaption>
+</figure>
 
 
 政府债务最直接的影响是把负担加在了子孙后代纳税人身上。当这些债务和累积的利息到期时，未来的纳税人就将面临一个困难的选择。为了把资源用于偿还债务和累积的利息，他们可以选择某种较高税收和较少政府支出的组合。或者，他们可以通过再借新债来偿还旧债务和利息来延迟偿还的日期，并使政府陷入更深的债务中。实际上，当政府有预算赤字并发行债券时，它就允许这一代纳税人把某些政府支出的账单转移给下一代纳税人。继承这样的巨额债务，只能是降低子孙后代的生活水平。
@@ -461,13 +488,22 @@ Jon Hilsenrath
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 362 页</span></header>
-  <!-- raw HTML omitted -->
-<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b362-0.svg?v=5031866d13&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;财政危机的债务负担（重绘）　·　PDF 362&quot;&gt;
-</code></pre>
-<!-- raw HTML omitted -->
-<p>图片来源：DAVID KLEIN.</p>
+  <p>图片来源：DAVID KLEIN.</p>
 
 </aside>
+
+
+
+
+
+<figure id="fig-b362-0" class="case-diagram econ-figure">
+  <a href="/design-notes/economics/ch36/b362-0.svg?v=5031866d13" target="_blank" rel="noopener" title="放大查看财政危机的债务负担（重绘）　·　PDF 362">
+    
+    <img src="/design-notes/economics/ch36/b362-0.svg?v=5031866d13" width="760" height="420" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="财政危机的债务负担（重绘）　·　PDF 362">
+    
+  </a>
+  <figcaption>财政危机的债务负担（重绘）　·　PDF 362</figcaption>
+</figure>
 
 
 **2026年，该还债了**
