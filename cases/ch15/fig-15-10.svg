@@ -1,39 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1888" height="792" viewBox="0 0 944 396" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1200 747" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <defs>
-<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
-<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
-<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="arrow-blue" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#276da3" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="arrow-green" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#167b63" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="arrow-purple" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#183449" flood-opacity=".12"/></filter>
 </defs>
-<rect width="944" height="396" fill="white"/>
-<polyline points="262.68,66.0 209.32,66.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="118.0,98.0 118.0,166.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="118.0,230.0 118.0,298.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="209.32,198.0 262.68,198.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="354.0,98.0 354.0,166.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="445.32,198.0 498.68,198.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="590.0,166.0 590.0,98.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="681.3199999999999,66.0 734.6800000000001,66.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="445.32,66.0 498.68,66.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
-<polyline points="532.7878787878788,230.0 411.2121212121212,298.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<polyline points="590.0,230.0 590.0,298.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
-<rect x="30.680000000000007" y="38.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="118.0" y="66.0" transform="rotate(0 118.0 66.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">分块服务器</text>
-<rect x="266.68" y="38.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="354.0" y="66.0" transform="rotate(0 354.0 66.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端</text>
-<rect x="502.68" y="38.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="590.0" y="66.0" transform="rotate(0 590.0 66.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">通知服务</text>
-<rect x="738.6800000000001" y="38.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="826.0" y="66.0" transform="rotate(0 826.0 66.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">离线队列</text>
-<rect x="30.680000000000007" y="170.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="118.0" y="198.0" transform="rotate(0 118.0 198.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">云存储</text>
-<rect x="266.68" y="170.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="354.0" y="198.0" transform="rotate(0 354.0 198.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">负载均衡器</text>
-<rect x="502.68" y="170.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="590.0" y="198.0" transform="rotate(0 590.0 198.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">API 服务</text>
-<rect x="30.680000000000007" y="302.0" width="174.64" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="118.0" y="330.0" transform="rotate(0 118.0 330.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">冷存储</text>
-<rect x="266.68" y="302.0" width="174.64" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="354.0" y="330.0" transform="rotate(0 354.0 330.0)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">元数据缓存</text>
-<rect x="502.68" y="302.0" width="174.64" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
-<text x="590.0" y="330.0" transform="rotate(0 590.0 330.0)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">元数据库</text>
+<rect width="1200" height="747" fill="#ffffff"/>
+
+<!-- Layer bands -->
+<rect x="26" y="22" width="1148" height="126" rx="16" fill="#f5f9fd" stroke="#b9d8ed" stroke-width="1.5"/>
+<rect x="26" y="166" width="1148" height="132" rx="16" fill="#f8fbfe" stroke="#b9d8ed" stroke-width="1.5"/>
+<rect x="26" y="316" width="1148" height="156" rx="16" fill="#fbf9fe" stroke="#d6c4e8" stroke-width="1.5"/>
+<rect x="26" y="490" width="1148" height="110" rx="16" fill="#f8fcfa" stroke="#b8dfd3" stroke-width="1.5"/>
+<rect x="26" y="618" width="1148" height="105" rx="16" fill="#fffaf5" stroke="#ead5bc" stroke-width="1.5"/>
+<text x="52" y="48" fill="#276da3" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">客户端层 · 用户从浏览器、手机或桌面同步客户端访问文件</text>
+<text x="52" y="192" fill="#276da3" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">访问与业务层 · 认证、路由和文件元数据操作</text>
+<text x="52" y="342" fill="#7954a0" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">元数据与同步控制面 · 描述文件，记录版本，通知设备</text>
+<text x="52" y="516" fill="#167b63" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">文件内容数据面 · 分块、压缩、加密并保存文件内容</text>
+<text x="52" y="644" fill="#a56a2b" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">持久化存储层 · 热数据在线访问，冷数据低成本保存</text>
+
+<!-- Client layer -->
+<g filter="url(#shadow)">
+<rect x="94" y="70" width="216" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+<rect x="358" y="70" width="216" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+<rect x="622" y="70" width="216" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+<rect x="886" y="70" width="216" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+</g>
+<text x="202" y="96" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">浏览器</text>
+<text x="466" y="96" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">移动应用</text>
+<text x="730" y="96" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">桌面同步客户端</text>
+<text x="994" y="96" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">本地文件与缓存</text>
+
+<!-- Access layer -->
+<g filter="url(#shadow)">
+<rect x="116" y="216" width="216" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+<rect x="414" y="216" width="216" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+<rect x="712" y="216" width="216" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+<rect x="1010" y="216" width="126" height="52" rx="9" fill="#eaf3fd" stroke="#276da3" stroke-width="1.8"/>
+</g>
+<text x="224" y="242" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">负载均衡器</text>
+<text x="522" y="242" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">API 服务器集群</text>
+<text x="820" y="242" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">身份认证与权限</text>
+<text x="1073" y="242" fill="#276da3" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="600">文件 API</text>
+
+<!-- Metadata and sync plane -->
+<g filter="url(#shadow)">
+<rect x="92" y="378" width="216" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
+<rect x="352" y="378" width="252" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
+<rect x="648" y="378" width="216" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
+<rect x="908" y="378" width="204" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
+</g>
+<text x="200" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">元数据缓存</text>
+<text x="478" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">元数据库：用户 / 文件 / 版本 / 块</text>
+<text x="756" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">通知服务（长轮询）</text>
+<text x="1010" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">离线同步队列</text>
+
+<!-- Content data plane -->
+<g filter="url(#shadow)">
+<rect x="168" y="536" width="242" height="42" rx="9" fill="#eaf8f3" stroke="#167b63" stroke-width="1.8"/>
+<rect x="478" y="536" width="242" height="42" rx="9" fill="#eaf8f3" stroke="#167b63" stroke-width="1.8"/>
+<rect x="788" y="536" width="242" height="42" rx="9" fill="#eaf8f3" stroke="#167b63" stroke-width="1.8"/>
+</g>
+<text x="289" y="557" fill="#167b63" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">分块服务器：拆分 / 压缩 / 加密</text>
+<text x="599" y="557" fill="#167b63" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">增量同步：只传变化的块</text>
+<text x="909" y="557" fill="#167b63" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">块哈希与顺序用于重建文件</text>
+
+<!-- Storage layer -->
+<g filter="url(#shadow)">
+<rect x="260" y="666" width="276" height="40" rx="9" fill="#fff5e8" stroke="#a56a2b" stroke-width="1.8"/>
+<rect x="664" y="666" width="276" height="40" rx="9" fill="#fff5e8" stroke="#a56a2b" stroke-width="1.8"/>
+</g>
+<text x="398" y="686" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">云对象存储（S3）：在线块</text>
+<text x="802" y="686" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">冷存储：低频访问的历史版本</text>
+
+<!-- Request and data flows -->
+<g stroke="#276da3" stroke-width="2.2" marker-end="url(#arrow-blue)">
+<polyline points="202,122 202,216"/>
+<polyline points="466,122 466,216"/>
+<polyline points="730,122 730,216"/>
+<polyline points="994,122 994,216"/>
+<polyline points="332,242 414,242"/>
+<polyline points="630,242 712,242"/>
+<polyline points="522,268 522,378"/>
+</g>
+<text x="352" y="231" fill="#276da3" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">请求路由</text>
+<text x="650" y="231" fill="#276da3" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">认证与业务调用</text>
+<text x="538" y="326" fill="#276da3" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">读写文件元数据</text>
+
+<g stroke="#167b63" stroke-width="2.2" marker-end="url(#arrow-green)">
+<polyline points="522,268 289,536"/>
+<polyline points="289,578 398,666"/>
+<polyline points="720,557 664,666"/>
+</g>
+<text x="334" y="407" fill="#167b63" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" transform="rotate(-41 334 407)">上传文件内容</text>
+<text x="322" y="625" fill="#167b63" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">写入对象存储</text>
+<text x="686" y="626" fill="#167b63" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">归档历史版本</text>
+
+<g stroke="#7954a0" stroke-width="2.2" marker-end="url(#arrow-purple)">
+<polyline points="756,436 994,436"/>
+<polyline points="756,378 730,122"/>
+<polyline points="1010,378 994,122"/>
+<polyline points="478,436 289,536" stroke-dasharray="6 6"/>
+</g>
+<text x="824" y="425" fill="#7954a0" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">离线设备记录待同步变更</text>
+<text x="804" y="270" fill="#7954a0" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" transform="rotate(-58 804 270)">文件变更通知</text>
+<text x="1032" y="278" fill="#7954a0" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" transform="rotate(-83 1032 278)">上线后补取变更</text>
+<text x="360" y="492" fill="#7954a0" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">按元数据中的块顺序定位内容</text>
 </svg>
