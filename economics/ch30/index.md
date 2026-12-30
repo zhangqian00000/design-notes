@@ -17,7 +17,10 @@
 对那些近几十年来在美国长大的人来说，通货膨胀似乎是自然的、不可避免的，但实际上它并不是不可避免的。在19世纪的较长时期中，大多数物价都在下降——这种现象被称为通货紧缩。1896年美国经济的平均物价水平比1880年低23％，而且这种通货紧缩成为1896年美国总统大选时的一个主要议题。当谷物价格下降减少了农民的收入，从而降低了他们偿还债务的能力时，积累了大量债务的农民苦不堪言，因而他们支持扭转通货紧缩的政府政策。
 {.econ-body}
 
-虽然通货膨胀在近代历史上是正常现象，但物价上升的比率有很大变动。从2002年到2012年，物价平均每年上升2.5％。相比之下，在20世纪70年代，物价平均每年上升7.8％，这意味着10年间物价水平就要翻一番。公众往往把这种高通货膨胀率看作一个主要的经济问题。实际上，当吉米·卡特（Jimmy Carter）在1980年再次竞选总统时，他的竞争对手罗纳德·里根就指出高通货膨胀是卡特政府经济政策的一个失败。国际数据表明，通货膨胀变动的范围还要大得多。在2012年，当美国的通货膨胀率为2.1％时，日本的通货膨胀率为一0.1％，俄罗斯为5.1％，印度为9.3％，委内瑞拉为21.1％。并且印度和委内瑞拉的高通货膨胀率按某些标准也是适度的。2008年2月，津巴布韦中央银行宣布，<span id="page-b184" class="econ-anchor" aria-hidden="true"></span>
+虽然通货膨胀在近代历史上是正常现象，但物价上升的比率有很大变动。从2002年到2012年，物价平均每年上升2.5％。相比之下，在20世纪70年代，物价平均每年上升7.8％，这意味着10年间物价水平就要翻一番。公众往往把这种高通货膨胀率看作一个主要的经济问题。实际上，当吉米·卡特（Jimmy Carter）在1980年再次竞选总统时，他的竞争对手罗纳德·里根就指出高通货膨胀是卡特政府经济政策的一个失败。
+{.econ-body}
+
+国际数据表明，通货膨胀变动的范围还要大得多。在2012年，当美国的通货膨胀率为2.1％时，日本的通货膨胀率为−0.1％，俄罗斯为5.1％，印度为9.3％，委内瑞拉为21.1％。并且印度和委内瑞拉的高通货膨胀率按某些标准也是适度的。2008年2月，津巴布韦中央银行宣布，<span id="page-b184" class="econ-anchor" aria-hidden="true"></span>
 它们经济中的通货膨胀率达到24000％，然而一些独立人士估计这个数字甚至还要高。像这样极高的通货膨胀率被称为超速通货膨胀。
 {.econ-body}
 
@@ -27,10 +30,10 @@
 在提出通货膨胀理论之后，我们回到一个与之相关的问题：为什么通货膨胀会成为一个问题？乍一看，对这个问题的回答似乎是显而易见的：
 {.econ-body}
 
-通货膨胀之所以成为一个问题，是因为人们不喜欢它。在20世纪70年代，当美国经历较高的通货膨胀时，民意调查把通货膨胀作为国家面临的最重要的问题。1974年，当福特总统把通货膨胀列为“头号公敌"时，他顺从了这种民意。当时，他在其上衣领子上别了一个写有“WIN"的徽章，意思是立刻铲除通货膨胀（Whip Inflation Now）。
+通货膨胀之所以成为一个问题，是因为人们不喜欢它。在20世纪70年代，当美国经历较高的通货膨胀时，民意调查把通货膨胀作为国家面临的最重要的问题。1974年，当福特总统把通货膨胀列为“头号公敌”时，他顺从了这种民意。当时，他在其上衣领子上别了一个写有“WIN”的徽章，意思是立刻铲除通货膨胀（Whip Inflation Now）。
 {.econ-body}
 
-但是，准确地说，通货膨胀给社会带来的成本是什么呢？答案可能会让你吃惊。确定通货膨胀的各种成本并不像乍看起来那么简单。因此，虽然所有经济学家都聵责超速通货膨胀，但一些经济学家认为，温和通货膨胀的成本并不像公众认为的那么大。
+但是，准确地说，通货膨胀给社会带来的成本是什么呢？答案可能会让你吃惊。确定通货膨胀的各种成本并不像乍看起来那么简单。因此，虽然所有经济学家都谴责超速通货膨胀，但一些经济学家认为，温和通货膨胀的成本并不像公众认为的那么大。
 {.econ-body}
 
 ## 30.1 古典通货膨胀理论
@@ -50,6 +53,7 @@
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 184 页</span></header>
   <p>“我们该怎么办？是要和去年一样大小的，还是要与去年一样价钱的？”</p>
+<p>图片来源：© Frank Modell/The New Yorker Collection/www.cartoonbank.com.</p>
 
 </aside>
 
@@ -93,17 +97,18 @@
 {.econ-body}
 
 图30-1说明了这些观点。该图的横轴表示货币量。左边纵轴表示货币价值1/P，而右边纵轴表示物价水平P。需要注意的是，物价水平轴正好上下颠倒：较低的物价水平接近于这条轴的顶端，而较高的物价水平则接近于底部。这种颠倒的轴表示，当货币价值高时（用接近左边纵轴的顶端来表示），物价水平低（用接近右边纵轴的顶端来表示）。
+{.econ-body}
 
 
 
 
 <figure id="fig-b186-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b186-0.svg?v=7047671552" target="_blank" rel="noopener" title="放大查看货币供求与均衡物价水平　·　PDF 186">
+  <a href="/design-notes/economics/ch30/b186-0.svg?v=3d9aa837dd" target="_blank" rel="noopener" title="放大查看图 30-1　货币供给与货币需求如何决定均衡的物价水平　·　PDF 186">
     
-    <img src="/design-notes/economics/ch30/b186-0.svg?v=7047671552" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供求与均衡物价水平　·　PDF 186">
+    <img src="/design-notes/economics/ch30/b186-0.svg?v=3d9aa837dd" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 30-1　货币供给与货币需求如何决定均衡的物价水平　·　PDF 186">
     
   </a>
-  <figcaption>货币供求与均衡物价水平　·　PDF 186</figcaption>
+  <figcaption>图 30-1　货币供给与货币需求如何决定均衡的物价水平　·　PDF 186</figcaption>
 </figure>
 
 
@@ -132,25 +137,31 @@
 
 
 <figure id="fig-b187-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b187-0.svg?v=fca0d6bf1c" target="_blank" rel="noopener" title="放大查看货币供给增加的影响　·　PDF 187">
+  <a href="/design-notes/economics/ch30/b187-0.svg?v=39d11482c1" target="_blank" rel="noopener" title="放大查看图 30-2　货币供给增加　·　PDF 187">
     
-    <img src="/design-notes/economics/ch30/b187-0.svg?v=fca0d6bf1c" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给增加的影响　·　PDF 187">
+    <img src="/design-notes/economics/ch30/b187-0.svg?v=39d11482c1" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 30-2　货币供给增加　·　PDF 187">
     
   </a>
-  <figcaption>货币供给增加的影响　·　PDF 187</figcaption>
+  <figcaption>图 30-2　货币供给增加　·　PDF 187</figcaption>
 </figure>
 
-
-这种对物价水平如何决定以及为什么它一直在变化的解释被称为货币数量论（quantity theory of money）。根据货币数量论，经济中可得到的货币量决定了货币的价值，而且货币量增长是通货膨胀的主要原因。正如经济学家米尔顿·弗里德曼曾指出的：“通货膨胀永远而且处处是一种货币现象。”
-{.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 187 页</span></header>
   <p>当美联储增加货币供给时，货币供给曲线从MS，移动到MS20货币价值（左边纵轴）和物价水平（右边纵轴）的调整使货币供求回到均衡状态。均衡点从A点移动到B点。因此，当货币供给增加使美元增多时，物价水平上升，这使每一美元更不值钱。</p>
-<p><strong>货币数量论</strong>　一种认为可得到的货币量决定物价水平，可得到的货币量的增长率决定通货膨胀率的理论。</p>
 
 </aside>
 
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 187 页</span></header>
+  <p><strong>货币数量论</strong>　一种认为可得到的货币量决定物价水平，可得到的货币量的增长率决定通货膨胀率的理论。</p>
+
+</aside>
+
+
+这种对物价水平如何决定以及为什么它一直在变化的解释被称为货币数量论（quantity theory of money）。根据货币数量论，经济中可得到的货币量决定了货币的价值，而且货币量增长是通货膨胀的主要原因。正如经济学家米尔顿·弗里德曼曾指出的：“通货膨胀永远而且处处是一种货币现象。”
+{.econ-body}
 
 <span id="page-b188" class="econ-anchor" aria-hidden="true"></span>
 
@@ -177,13 +188,21 @@
 我们已经说明了货币供给变动如何引起物品与服务的平均物价水平变动，这些货币变动又如何影响其他经济变量，如生产、就业、真实工资和真实利率呢？这个问题长期以来已引起经济学家们的极大兴趣，其中包括18世纪的大卫·休谟。
 {.econ-body}
 
-休谟与其同时代人提出，所有经济变量应该分为两类：第一类由名义变量（nominal variables）组成——名义变量是按货币单位衡量的变量。第二类由真实变量（real variables）组成一．一真实变量是按实物单位衡量的变量。例如，种玉米的农民的收入是名义变量，因为它是按美元衡量的；而他们生产的玉米量是真实变量，因为它是按蒲式耳衡量的。名义GDP<span id="page-b189" class="econ-anchor" aria-hidden="true"></span>
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 188 页</span></header>
+  <p><strong>名义变量</strong>　按货币单位衡量的变量。</p>
+<p><strong>真实变量</strong>　按实物单位衡量的变量。</p>
+
+</aside>
+
+
+休谟与其同时代人提出，所有经济变量应该分为两类：第一类由名义变量（nominal variables）组成——名义变量是按货币单位衡量的变量。第二类由真实变量（real variables）组成——真实变量是按实物单位衡量的变量。例如，种玉米的农民的收入是名义变量，因为它是按美元衡量的；而他们生产的玉米量是真实变量，因为它是按蒲式耳衡量的。名义GDP<span id="page-b189" class="econ-anchor" aria-hidden="true"></span>
 是名义变量，因为它衡量的是经济中物品与服务产出的美元价值；而真实GDP是真实变量，因为它衡量的是生产的物品与服务总量，并且不受这些物品与服务现期价格的影响。这种对名义变量和真实变量的区分称为古典二分法（classical dichotomy）。（二分法指分为两类，古典指早期的经济思想家。）
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 188 页</span></header>
-  <p>名义变量按货币单位衡量的变量。真实变量按实物单位衡量的变量。</p>
+  <header>页边注<span>原书 PDF 第 189 页</span></header>
+  <p><strong>古典二分法</strong>　名义变量和真实变量的理论区分。</p>
 
 </aside>
 
@@ -200,6 +219,13 @@
 这种思想隐含在我们关于长期中真实经济的讨论里。在前几章中，我们在没有引入货币的情况下讨论了真实GDP、储蓄、投资、真实利率和失业是如何决定的。在那种分析中，经济中物品与服务的生产取决于生产率和要素供给；真实利率的调整使可贷资金的供求平衡；真实工资的调整使劳动的供求平衡；当真实工资由于某种原因高于其均衡水平时，就引起了失业。这些重要结论均与货币供给量无关。
 {.econ-body}
 
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 189 页</span></header>
+  <p><strong>货币中性</strong>　认为货币供给变动并不影响真实变量的观点。</p>
+
+</aside>
+
+
 根据古典分析，货币供给变动影响名义变量而不影响真实变量。当中央银行使货币供给翻一番时，物价水平翻了一番，美元工资翻了一番，所有其他用美元衡量的价值都翻了一番。而真实变量，例如，生产、就业、真实工资和真实利率等都没有变动。这种货币供给变动对真实变量的无关性被称为货币中性（monetary neutrality）。
 {.econ-body}
 
@@ -210,14 +236,6 @@
 实变量有影响。休谟本人也怀疑货币中性在短期中的适用性。（在本书后面我们将研究短期货币非中性，这个主题将有助于解释为什么美联储一直变动货币供给。）
 {.econ-body}
 
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 189 页</span></header>
-  <p><strong>古典二分法</strong>　名义变量和真实变量的理论区分。</p>
-<p>货币中性．认为货币供给变动并不影响真实变量的观点。</p>
-
-</aside>
-
-
 然而古典分析对长期经济而言是正确的。例如，在十年期间，货币变动对名义变量（例如物价水平）有重要影响，但对真实变量（例如真实GDP）的影响却是微不足道的。在研究经济中的长期变动时，货币中性对世界如何运行提供了一个很好的描述。
 {.econ-body}
 
@@ -225,6 +243,13 @@
 
 我们可以通过考虑下面这个问题而从另一个角度说明货币数量论：
 {.econ-body}
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 190 页</span></header>
+  <p><strong>货币流通速度</strong>　货币易手的速度。</p>
+
+</aside>
+
 
 普通的一美元钞票每年有多少次要用于支付新生产的物品与服务？一个称为货币流通速度（velocity of money）的变量对这个问题做出了回答。在物理学中，速度这个词指物体运动的速度。在经济学中，货币流通速度指在经济中普通的一美元在不同人手中流动的速度。
 {.econ-body}
@@ -247,19 +272,18 @@ V = (10 美元 × 100) / 50 美元 = 20
 M × V = P × Y
 {.econ-body}
 
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 190 页</span></header>
+  <p><strong>数量方程式</strong>　即方程式M × V = P × Y，它把货币量、货币流通速度和经济中物品与服务产出的美元价值联系在一起。</p>
+
+</aside>
+
+
 这个方程式说明，货币数量（M）乘以货币流通速度（V）等于产品的价格（P）乘以产量（Y）。这个公式称为数量方程式（quantity equation），因为它把货币数量（M）与产出的名义价值（P × Y）联系起来。数量方程式说明，经济中货币量的增加必然反映在其他三个变量中的一个上：物价水平必然上升，产量必然上升，或货币流通速度必然下降。
 {.econ-body}
 
 在许多情况下，货币流通速度是较为稳定的。例如，图30-3显示了1960年以来美国经济的名义GDP、货币量（用M2衡量）以及货币流通速度。在这一时期，货币供给与名义GDP都增加了30倍左右。与此相反，虽然货币流通速度并不是完全不变的，但是它变动并不大。因此，就某些目的而言，货币流通速度不变的假设可能是相当接近现实的。
 {.econ-body}
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 190 页</span></header>
-  <p><strong>货币流通速度</strong>　货币易手的速度。</p>
-<p><strong>数量方程式</strong>　即方程式M × V = P × Y，它把货币量、货币流通速度和经济中物品与服务产出的美元价值联系在一起。</p>
-
-</aside>
-
 
 <span id="page-b191" class="econ-anchor" aria-hidden="true"></span>
 
@@ -268,13 +292,20 @@ M × V = P × Y
 
 
 <figure id="fig-b191-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b191-0.svg?v=85729f9324" target="_blank" rel="noopener" title="放大查看货币供给与名义 GDP　·　PDF 191">
+  <a href="/design-notes/economics/ch30/b191-0.svg?v=1a6bbdfad6" target="_blank" rel="noopener" title="放大查看图 30-3　名义 GDP、货币量与货币流通速度　·　PDF 191">
     
-    <img src="/design-notes/economics/ch30/b191-0.svg?v=85729f9324" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="货币供给与名义 GDP　·　PDF 191">
+    <img src="/design-notes/economics/ch30/b191-0.svg?v=1a6bbdfad6" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 30-3　名义 GDP、货币量与货币流通速度　·　PDF 191">
     
   </a>
-  <figcaption>货币供给与名义 GDP　·　PDF 191</figcaption>
+  <figcaption>图 30-3　名义 GDP、货币量与货币流通速度　·　PDF 191</figcaption>
 </figure>
+
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 191 页</span></header>
+  <p>该图显示了用名义GDP衡量的名义产出价值，用 M₂ 衡量的货币量，以及用这两者比率衡量的货币流通速度。为了便于比较，这三个指标系列均以1960年为100。需要注意的是，在这个时期，名义GDP与货币量增长幅度相当大，而货币流通速度则相对稳定。</p>
+
+</aside>
 
 
 现在我们有了解释均衡物价水平和通货膨胀率所需的所有因素。这些因素是：
@@ -298,20 +329,10 @@ M × V = P × Y
 这五个步骤是货币数量论的本质。
 {.econ-body}
 
-案例研究
-
-四次超速通货膨胀期间的货币与物价
-{.econ-body}
+**案例研究　四次超速通货膨胀期间的货币与物价**
 
 虽然地震对社会可能是一场大浩劫，但其有利的副产品是给地震学家提供了大量有用的数据。这些数据有助于地震学家发现可能正确的理论，从而有助于社会预测并应对未来的威胁。同样，超速通货膨胀也为货币经济学家提供了一个自然的试验，他们可以用这个试验研究货币对经济的影响。
 {.econ-body}
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 191 页</span></header>
-  <p>该图显示了用名义GDP衡量的名义产出价值，用 M₂ 衡量的货币量，以及用这两者比率衡量的货币流通速度。为了便于比较，这三个指标系列均以1960年为100。需要注意的是，在这个时期，名义GDP与货币量增长幅度相当大，而货币流通速度则相对稳定。</p>
-
-</aside>
-
 
 <span id="page-b192" class="econ-anchor" aria-hidden="true"></span>
 
@@ -323,23 +344,32 @@ M × V = P × Y
 {.econ-body}
 
 图30-4是20世纪20年代分别发生在奥地利、匈牙利、德国和波兰的四次经典性超速通货膨胀的数据。其中，每幅图表示一个经济中的货币量与物价水平指数。货币供给曲线的斜率代表货币量增长的比率，而物价水平曲线的斜率代表通货膨胀率。这两条曲线的倾斜度越大，货币增长率或通货膨胀率越大。
+{.econ-body}
 
 
 
 
 <figure id="fig-b192-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b192-0.svg?v=1b0373bd16" target="_blank" rel="noopener" title="放大查看恶性通货膨胀的例子　·　PDF 192">
+  <a href="/design-notes/economics/ch30/b192-0.svg?v=b3f9d7a66e" target="_blank" rel="noopener" title="放大查看图 30-4　四次超速通货膨胀期间的货币与物价　·　PDF 192">
     
-    <img src="/design-notes/economics/ch30/b192-0.svg?v=1b0373bd16" width="988" height="1898" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="恶性通货膨胀的例子　·　PDF 192">
+    <img src="/design-notes/economics/ch30/b192-0.svg?v=b3f9d7a66e" width="1010" height="1910" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 30-4　四次超速通货膨胀期间的货币与物价　·　PDF 192">
     
   </a>
-  <figcaption>恶性通货膨胀的例子　·　PDF 192</figcaption>
+  <figcaption>图 30-4　四次超速通货膨胀期间的货币与物价　·　PDF 192</figcaption>
 </figure>
+
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 192 页</span></header>
+  <p>该图显示了四次通货膨胀期间的货币量与物价水平。（需要注意的是，这些变量在图中是以对数形式表示的，这意味着图中纵轴上相等的距离代表变量相同的变动百分比。）在每种情况下，货币量与物价水平几乎同步运动。两者的高度相关与货币数量论中货币供给的增长是通货膨胀的主要原因这一论述是一致的。</p>
+
+</aside>
 
 
 资料来源：Adapted from Thomas J. Sargent, “The End of Four Big Inflations”, in Robert Hall, ed., Inflation (Chicago, University of Chicago Press, 1983), pp. 41–93.
 
 需要注意的是，在每幅图中，货币量与物价水平几乎是平行的。在这四种情况下，货币量的增长起初都是温和的，通货膨胀也是一样。但随着时间的推移，货币量增长得越来越快。几乎在同时，通货膨胀也加快了。
+{.econ-body}
 
 最后，当货币量稳定时，物价水平也稳定了。这些事件充分说明了经济学十大原理之一：当政府发行了过多货币时，物价上升。
 {.econ-body}
@@ -350,15 +380,15 @@ M × V = P × Y
 以致货币必然会一直迅速贬值呢？
 {.econ-body}
 
+答案是，这些国家的政府把货币创造作为支付其支出的一种方法。当政府想要修公路、支付军人薪水，或者对穷人或老年人进行转移支付时，它首先必须筹集必要的资金。在正常的情况下，政府可以通过征收所得税和销售税来筹资，也可以通过出售政府债券向公众借债来筹资。然而政府也可以简单地通过印发它需要的货币来为其支出进行支付。
+{.econ-body}
+
 <aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 192 页</span></header>
-  <p>该图显示了四次通货膨胀期间的货币量与物价水平。（需要注意的是，这些变量在图中是以对数形式表示的，这意味着图中纵轴上相等的距离代表变量相同的变动百分比。）在每种情况下，货币量与物价水平几乎同步运动。两者的高度相关与货币数量论中货币供给的增长是通货膨胀的主要原因这一论述是一致的。</p>
+  <header>页边注<span>原书 PDF 第 193 页</span></header>
+  <p><strong>通货膨胀税</strong>　政府通过创造货币而筹集的收入。</p>
 
 </aside>
 
-
-答案是，这些国家的政府把货币创造作为支付其支出的一种方法。当政府想要修公路、支付军人薪水，或者对穷人或老年人进行转移支付时，它首先必须筹集必要的资金。在正常的情况下，政府可以通过征收所得税和销售税来筹资，也可以通过出售政府债券向公众借债来筹资。然而政府也可以简单地通过印发它需要的货币来为其支出进行支付。
-{.econ-body}
 
 当政府通过印发货币筹集收入时，可以说是在征收一种通货膨胀税（inflation tax）。但是，通货膨胀税和其他税并不完全一样，因为没有一个人从政府那里收到这种税的税单。相反，通货膨胀税是较为隐蔽的。当政府印发货币时，物价水平就会上升，你钱包里的货币就不值钱了。因此，通货膨胀税就像是一种向每个持有货币的人征收的税。
 {.econ-body}
@@ -369,9 +399,7 @@ M × V = P × Y
 几乎所有超速通货膨胀都遵循了与美国独立战争时期超速通货膨胀相同的模式。政府面临高额支出，税收不足，而且借款能力有限，结果就只能通过印发钞票来为其支出进行支付。最终，货币的大量增加引起了高通货膨胀。当政府实行消除通货膨胀税所需的财政改革措施时——例如，削减政府支出——通货膨胀就结束了。
 {.econ-body}
 
-参考资料
-
-津巴布韦的超速通货膨胀
+**参考资料　津巴布韦的超速通货膨胀**
 
 在21世纪的第一个十年间，津巴布韦这个国家经历了历史上最严重的一次超速通货膨胀。这个故事听起来司空见惯：巨大的政府预算赤字引起创造大量货币，并引起高通货膨胀。在2009年4月，津巴布韦中央银行停止印制津巴布韦元，而且该国开始使用美元和南非兰特这类外国通货作为交换媒介，此时超速通货膨胀才结束。
 {.econ-body}
@@ -384,8 +412,13 @@ M × V = P × Y
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 193 页</span></header>
-  <p><strong>通货膨胀税</strong>　政府通过创造货币而筹集的收入。</p>
+  <header>页边注<span>原书 PDF 第 194 页</span></header>
+  <p>本厕所只能使用厕所手纸<br>
+不能用硬纸板<br>
+不能用布<br>
+不能用津巴布韦元<br>
+不能用报纸</p>
+<p>资料来源：© Eugene Baron.</p>
 
 </aside>
 
@@ -416,25 +449,19 @@ M × V = P × Y
 现在我们考虑货币供给增长如何影响利率。货币在长期中是中性的，货币增长的变动并不会影响真实利率。真实利率毕竟是真实变量。
 {.econ-body}
 
-由于真实利率不受影响，所以名义利率必然根据通货膨胀的变动进行一对一的调整。因此，当美联储提高货币增长率时，长期的结果是更高的通货膨胀率和更高的名义利率。这种名义利率根据通货膨胀率所做的调整称为费雪效应（Fishereffect），即以第一个研究这个问题的经济学家阿尔文·费雪（Irving Fisher，1867—1947）的名字命名。
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 194 页</span></header>
+  <p><strong>费雪效应</strong>　名义利率对通货膨胀率所进行的一对一的调整。</p>
+
+</aside>
+
+
+由于真实利率不受影响，所以名义利率必然根据通货膨胀的变动进行一对一的调整。因此，当美联储提高货币增长率时，长期的结果是更高的通货膨胀率和更高的名义利率。这种名义利率根据通货膨胀率所做的调整称为费雪效应（Fisher effect），即以第一个研究这个问题的经济学家阿尔文·费雪（Irving Fisher，1867—1947）的名字命名。
 {.econ-body}
 
 记住，我们对费雪效应的分析在长期中是正确的。费雪效应在短期中是不成立的，因为通货膨胀是不可预期的。名义利率是对一笔贷款的支付，而且它通常是在最初进行贷款时确定的。如果通货膨胀的变动出乎债务人和债权人的意料之外，他们事先达成协议的名义利率就没有反映较高的通货膨胀。但是，如果通货膨胀保持在高位，人们最终就会预期到这一较高的通货膨胀，而且贷款协议也将反映这种预期。确切地说，费雪效应表明名义利率是根据预期的通货膨胀进行调整的。长期中预期的<span id="page-b195" class="econ-anchor" aria-hidden="true"></span>
 通货膨胀随实际的通货膨胀而变动，但短期中不一定。
 {.econ-body}
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 194 页</span></header>
-  <p>本厕所只能使用厕所手纸<br>
-不能用硬纸板<br>
-不能用布<br>
-不能用津巴布韦元<br>
-不能用报纸</p>
-<p>资料来源：© Eugene Baron.</p>
-<p><strong>费雪效应</strong>　名义利率对通货膨胀率所进行的一对一的调整。</p>
-
-</aside>
-
 
 费雪效应对于理解名义利率在长期中的变动是至关重要的。图30-5显示了美国1960年以来的名义利率和通货膨胀率。这两个变量之间的密切联系是显而易见的。从20世纪60年代初到70年代，名义利率上升了，因为在这一时期通货膨胀率也上升了。同样，从20世纪80年代初到90年代，名义利率下降了，因为美联储控制住了通货膨胀。在最近几年，以历史标准衡量，名义利率和通货膨胀率都较低。
 {.econ-body}
@@ -443,13 +470,22 @@ M × V = P × Y
 
 
 <figure id="fig-b195-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b195-0.svg?v=24a37b3273" target="_blank" rel="noopener" title="放大查看名义利率与通货膨胀率　·　PDF 195">
+  <a href="/design-notes/economics/ch30/b195-0.svg?v=907ca9174b" target="_blank" rel="noopener" title="放大查看图 30-5　名义利率和通货膨胀率　·　PDF 195">
     
-    <img src="/design-notes/economics/ch30/b195-0.svg?v=24a37b3273" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="名义利率与通货膨胀率　·　PDF 195">
+    <img src="/design-notes/economics/ch30/b195-0.svg?v=907ca9174b" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 30-5　名义利率和通货膨胀率　·　PDF 195">
     
   </a>
-  <figcaption>名义利率与通货膨胀率　·　PDF 195</figcaption>
+  <figcaption>图 30-5　名义利率和通货膨胀率　·　PDF 195</figcaption>
 </figure>
+
+
+资料来源：U.S. Department of Treasury; U.S. Department of Labor.
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 195 页</span></header>
+  <p>该图用1960年以来的年度数据说明了三个月期国库券的名义利率和用消费物价指数衡量的通货膨胀率。这两个变量之间的密切联系验证了费雪效应：当通货膨胀率上升时，名义利率也上升。</p>
+
+</aside>
 
 
 ## 30.2 通货膨胀的成本
@@ -459,13 +495,6 @@ M × V = P × Y
 
 通货膨胀受到密切关注和广泛讨论是因为它被认为是一个严重的经济问题。但这种认识正确吗？如果正确的话，又是为什么呢？
 {.econ-body}
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 195 页</span></header>
-  <p>该图用1960年以来的年度数据说明了三个月期国库券的名义利率和用消费物价指数衡量的通货膨胀率。这两个变量之间的密切联系验证了费雪效应：当通货膨胀率上升时，名义利率也上升。</p>
-
-</aside>
-
 
 <span id="page-b196" class="econ-anchor" aria-hidden="true"></span>
 
@@ -492,6 +521,13 @@ M × V = P × Y
 一个人如何才能避免支付通货膨胀税呢？由于通货膨胀侵蚀了你钱包中货币的真实价值，所以你可以通过少持有货币来避免通货膨胀税。一种方法是你可以更经常地去银行。例如，你可以每周去银行提取50美元，而不是每四周提取200美元。通过更频繁地去银行，你可以把更多财富放在有利息的储蓄账户上，而少放一些在通货膨胀会侵蚀货币价值的<span id="page-b197" class="econ-anchor" aria-hidden="true"></span>
 钱包中。
 {.econ-body}
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 197 页</span></header>
+  <p><strong>皮鞋成本</strong>　当通货膨胀鼓励人们减少货币持有量时所浪费的资源。</p>
+
+</aside>
+
 
 减少货币持有量的成本称为通货膨胀的皮鞋成本（shoeleather cost），因为更经常地去银行会使你的鞋磨损得更快。当然，不能从字面上理解这个词，减少货币持有量的实际成本不是鞋的磨损，而是为了使手头保留的钱少于没有通货膨胀时的数量你必须牺牲的时间与便利。
 {.econ-body}
@@ -521,8 +557,8 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 197 页</span></header>
-  <p><strong>皮鞋成本</strong>　当通货膨胀鼓励人们减少货币持有量时所浪费的资源。</p>
+  <header>页边注<span>原书 PDF 第 198 页</span></header>
+  <p><strong>菜单成本</strong>　改变价格的成本。</p>
 
 </aside>
 
@@ -553,13 +589,6 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 元的价格抛出了该股票。根据税法规定，当计算应纳税收入时，你必须把赚到的40美元资本收益包括在你的收入中。但是，假设从1980年到2010年物价总水平翻了一番。在这种情况下，1980年你投资的10美元就相当于（按购买力计算）2010年的20美元。当你以50美元出售股票时，你的真实收益（购买力的增加）仅为30美元。但是，税法并不考虑通货膨胀，而是对你40美元的收益征税，因此，通货膨胀扩大了资本收益的规模，无形中增加了这种收入的税收负担。
 {.econ-body}
 
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 198 页</span></header>
-  <p><strong>菜单成本</strong>　改变价格的成本。</p>
-
-</aside>
-
-
 另一个例子是税收对利息收入的处理。尽管名义利率的一部分仅仅是为补偿通货膨胀，但所得税把名义储蓄利息作为收入。为了说明这种政策的影响，考虑表30-1中的数字例子。该表比较了两个经济，这两个经济都对利息收入按25％的税率征税。在经济A中，通货膨胀率为零，名义利率和真实利率都为4％。在这种情况下，对利息收入征收25％的税使真实利率从4％下降为3％。在经济B中，真实利率仍然是4％，但通货膨胀率是8％。由于费雪效应，名义利率是12％。因为所得税把整个12％的利息作为收入，政府对它征收25％的税，所以剩下的税后名义利率为9％，而税后真实利率仅为1％。在这种情况下，对利息收入征收25％的税使真实利率从4％下降为1％。因为税后真实利率提供了对储蓄的激励，所以，在存在通货膨胀的经济（经济B）中，储蓄的吸引力就比在价格稳定的经济（经济A）中要小得多。
 {.econ-body}
 
@@ -567,13 +596,20 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 
 
 <figure id="fig-b199-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch30/b199-0.svg?v=f3a5d5f23e" target="_blank" rel="noopener" title="放大查看通货膨胀与税收负担　·　PDF 199">
+  <a href="/design-notes/economics/ch30/b199-0.svg?v=0acf249410" target="_blank" rel="noopener" title="放大查看表 30-1　通货膨胀如何增加了储蓄的税收负担（单位为 %）　·　PDF 199">
     
-    <img src="/design-notes/economics/ch30/b199-0.svg?v=f3a5d5f23e" width="780" height="414" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="通货膨胀与税收负担　·　PDF 199">
+    <img src="/design-notes/economics/ch30/b199-0.svg?v=0acf249410" width="1032" height="415" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 30-1　通货膨胀如何增加了储蓄的税收负担（单位为 %）　·　PDF 199">
     
   </a>
-  <figcaption>通货膨胀与税收负担　·　PDF 199</figcaption>
+  <figcaption>表 30-1　通货膨胀如何增加了储蓄的税收负担（单位为 %）　·　PDF 199</figcaption>
 </figure>
+
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 199 页</span></header>
+  <p>在没有通货膨胀时，对利息收入征收25％的税使真实利率从4％下降为3％。在存在8％的通货膨胀时，同样的税收使真实利率从4％下降为1％。</p>
+
+</aside>
 
 
 对名义资本收益和名义利息收入的税收是税法与通货膨胀如何相互影响的两个例子。经济中还有许多其他例子。由于通货膨胀引起的税收变化，高通货膨胀倾向于抑制人们的储蓄。我们还记得，经济中的储蓄提供了投资资源，而投资又是长期经济增长的关键因素。因此，当通货膨胀增加了储蓄的税收负担时，它就倾向于抑制经济的长期增长率。但是，经济学家们对这种影响的大小的看法并不一致。
@@ -582,13 +618,6 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 除了消除通货膨胀之外，解决这个问题的另一种方法是税制指数化。<span id="page-b200" class="econ-anchor" aria-hidden="true"></span>
 这就是说，可以修改税法以考虑到通货膨胀的影响。例如，对于资本收益，税法可以用物价指数调整购买价格，并只对真实收益征税。对于利息收入，政府可以扣除补偿通货膨胀的那部分利息收入而只对真实利息收入征税。在某种程度上，税法已经按指数化的方向变动。例如，每年根据消费物价指数的变动来自动地调整所得税税率变动所依据的收入水平。
 {.econ-body}
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 199 页</span></header>
-  <p>在没有通货膨胀时，对利息收入征收25％的税使真实利率从4％下降为3％。在存在8％的通货膨胀时，同样的税收使真实利率从4下降为1％。</p>
-
-</aside>
-
 
 但税法的其他方面——例如，对资本收益和利息收入的税收处理——并没有指数化。
 {.econ-body}
@@ -632,7 +661,7 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 在美国近代的历史上，通货膨胀一直是正常的。但是也有物价水平下降的时期，例如19世纪后期与20世纪30年代初期。从1998年到2012年，日本经历了物价总水平约4％的下跌。到现在为止，我们总结了有关通货膨胀成本的讨论，我们也应该简单考虑一下通货紧缩的成本。
 {.econ-body}
 
-一些经济学家认为，小且可预期的通货紧缩可能是合意的。米尔顿．弗里德曼指出，通货紧缩会降低名义利率（回想一下费雪效应），而名义利率下降又引起持有货币的成本下降。他认为，持有货币的皮鞋成本会由于名义利率接近于零而达到最小，这反过来又要求通货紧缩等于真实利率。适度通货紧缩的这种做法被称为弗里德曼规则。
+一些经济学家认为，小且可预期的通货紧缩可能是合意的。米尔顿·弗里德曼指出，通货紧缩会降低名义利率（回想一下费雪效应），而名义利率下降又引起持有货币的成本下降。他认为，持有货币的皮鞋成本会由于名义利率接近于零而达到最小，这反过来又要求通货紧缩等于真实利率。适度通货紧缩的这种做法被称为弗里德曼规则。
 {.econ-body}
 
 但是，还有其他通货紧缩成本。有一些与通货膨胀成本相对应。例如，正如物价水平上升引起菜单成本和相对价格变动一样，物价水平下降<span id="page-b202" class="econ-anchor" aria-hidden="true"></span>
@@ -642,11 +671,18 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 也许更重要的是，通货紧缩也会由于广泛的宏观经济困难而经常出现。正如我们在以后几章将看到的，当出现货币紧缩这样的事情时，物价就会下降，并使经济中整个物品与服务的需求减少。总需求减少又会引起收入减少和失业增加。换言之，通货紧缩往往是更深层经济问题的症状。
 {.econ-body}
 
-**案例研究 《欧兹国历险记》与银币自由铸造的争论**
+**案例研究　《欧兹国历险记》与银币自由铸造的争论**
 {.econ-body}
 
-在孩提时代，你也许看过电影《欧兹国历险记》，这部电影以1900年写的一本儿童读物为蓝本。电影和书讲述了一个名叫陶利丝的小姑娘的故事，这个小姑娘在远离家乡的一块陌生土地上迷了路。但也许你并不知道，这个故事实际上是对19世纪后期美国货币政策的一种影射。
+在孩提时代，你也许看过电影《欧兹国历险记》＊，这部电影以1900年写的一本儿童读物为蓝本。电影和书讲述了一个名叫陶利丝的小姑娘的故事，这个小姑娘在远离家乡的一块陌生土地上迷了路。但也许你并不知道，这个故事实际上是对19世纪后期美国货币政策的一种影射。
 {.econ-body}
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 202 页</span></header>
+  <p>＊中文旧译《绿野仙踪》。——译者注</p>
+
+</aside>
+
 
 从1880年到1896年，美国物价水平下降了23％。由于这个事件是没有预期到的，所以引起了重大的财富再分配。美国西部地区的大部分农民成了债务人，而他们的债权人是东部的银行家。当物价水平下降时，它引起这些债务的真实价值上升，这就以损害农民的利益为代价而富了银行。
 {.econ-body}
@@ -657,10 +693,10 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 围绕银币的争论达到白热化，并且成为19世纪90年代政治的中心。
 {.econ-body}
 
-人民党的竞选口号是“我们负债累累，只剩下了手中的选票”。银币自由铸造的一位著名倡导者是民主党1896年总统候选人William JenningsBryan。他被人们记住部分是因为他在民主党提名大会上的一次演讲，在这次演讲中他说：“你们不应该把这顶满是荆棘的皇冠硬扣在劳动者头上，你们不应该用金十字架来残害自己的同胞。”从那时以来，很少再有政治家能用诗一样的语言来包装自己对货币政策的不同观点。但Bryan在竞选中败给了共和党人William McKinley，从而美国也保持了金本位。
+人民党的竞选口号是“我们负债累累，只剩下了手中的选票”。银币自由铸造的一位著名倡导者是民主党1896年总统候选人William Jennings Bryan。他被人们记住部分是因为他在民主党提名大会上的一次演讲，在这次演讲中他说：“你们不应该把这顶满是荆棘的皇冠硬扣在劳动者头上，你们不应该用金十字架来残害自己的同胞。”从那时以来，很少再有政治家能用诗一样的语言来包装自己对货币政策的不同观点。但Bryan在竞选中败给了共和党人William McKinley，从而美国也保持了金本位。
 {.econ-body}
 
-《欧兹国历险记》的作者L.Frank Baum是中西部的一名记者。当他给孩子们写这个故事时，他创造了几个代表当时重大政治斗争中人物的角色。下面是经济史学家Hugh Rockoff在1990年发表于《政治经济学杂志》上的对这个故事的解释：
+《欧兹国历险记》的作者L. Frank Baum是中西部的一名记者。当他给孩子们写这个故事时，他创造了几个代表当时重大政治斗争中人物的角色。下面是经济史学家Hugh Rockoff在1990年发表于《政治经济学杂志》上的对这个故事的解释：
 {.econ-body}
 
 陶利丝：传统的美国价值观
@@ -668,7 +704,7 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 小狗托托：禁酒党，又称戒酒主义者
 {.econ-body}
 
-中文旧译《绿野仙踪》。——译者注<span id="page-b203" class="econ-anchor" aria-hidden="true"></span>
+<span id="page-b203" class="econ-anchor" aria-hidden="true"></span>
 
 
 稻草人：农民
@@ -677,6 +713,7 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 202 页</span></header>
   <p>早期关于货币政策的争论</p>
+<p>图片来源：MGM/The Kobal Collection/Picture Desk.</p>
 
 </aside>
 
@@ -701,7 +738,7 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 在故事的结尾，陶利丝找到了回家的路，但并不是沿着黄砖路。在经历了漫长而危险的旅程之后，她懂得了魔法师不能帮助她或她的朋友们。最终陶利丝发现了她的银拖鞋的魔力。（当《欧兹国历险记》这本书1939年被拍成电影时，陶利丝的拖鞋从银的换成了红宝石的。显然，好莱坞的电影制片商更感兴趣于炫耀彩色印片这一新技术，而不是讲述有关19世纪的货币政策的故事。）
 {.econ-body}
 
-虽然人民党在关于银币自由铸造的争论中失败了，但他们最终得到了货币扩张和他们想要的通货膨胀。1898年，探矿者在加拿大育空地区的克朗代克河附近发现了黄金，从南非金矿运来的黄金也增加了。因此，美国和其他采用金本位的国家的货币供给和物价水平开始上升。在巧年内，美国的物价回升到19世纪80年代的水平，农民也能更好地应付他们的债务了。
+虽然人民党在关于银币自由铸造的争论中失败了，但他们最终得到了货币扩张和他们想要的通货膨胀。1898年，探矿者在加拿大育空地区的克朗代克河附近发现了黄金，从南非金矿运来的黄金也增加了。因此，美国和其他采用金本位的国家的货币供给和物价水平开始上升。在15年内，美国的物价回升到19世纪80年代的水平，农民也能更好地应付他们的债务了。
 {.econ-body}
 
 ## 30.3 结论
@@ -718,23 +755,17 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 
 ## 内容提要
 
-经济中物价总水平的调整使货币供给与货币需求平衡。当中央银行增加货币供给时，就会引起物价水平上升。货币供给量的持续增长引起了持续的通货膨胀。
-{.econ-body}
+- 经济中物价总水平的调整使货币供给与货币需求平衡。当中央银行增加货币供给时，就会引起物价水平上升。货币供给量的持续增长引起了持续的通货膨胀。
 
-货币中性原理断言，货币量变动只影响名义变量而不影响真实变量。大多数经济学家认为，货币中性近似地描述了长期中的经济行为。
-{.econ-body}
+- 货币中性原理断言，货币量变动只影响名义变量而不影响真实变量。大多数经济学家认为，货币中性近似地描述了长期中的经济行为。
 
-政府可以简单地通过印发货币来为自己的一些支出付款。当国家主要依靠这种通货膨胀税时，结果就是超速通货膨胀。
-{.econ-body}
+- 政府可以简单地通过印发货币来为自己的一些支出付款。当国家主要依靠这种通货膨胀税时，结果就是超速通货膨胀。
 
-货币中性原理的一个应用是费雪效应。根据费雪效应，当通货膨胀率上升时，名义利率等量上升，因此，真实利率仍然不变。
-{.econ-body}
+- 货币中性原理的一个应用是费雪效应。根据费雪效应，当通货膨胀率上升时，名义利率等量上升，因此，真实利率仍然不变。
 
-许多人认为，通货膨胀使他们变穷了，因为通货膨胀提高了他们所买东西的成本。但这种观点是错误的，因为通货膨胀也提高了名义收入。
-{.econ-body}
+- 许多人认为，通货膨胀使他们变穷了，因为通货膨胀提高了他们所买东西的成本。但这种观点是错误的，因为通货膨胀也提高了名义收入。
 
-经济学家确定了通货膨胀的六种成本：与减少货币持有量相关的皮鞋成本，与频繁地调整价格相关的菜单成本，相对价格变动的加剧，由于税法非指数化引起的意想不到的税收负担变动，由于计价单位变动引起的混乱和不方便，以及债务人与债权人之间任意的财富再分配。在超速通货膨胀时期，这些成本都是巨大的，但温和通货膨胀时期这些成本的大小并不清楚。
-{.econ-body}
+- 经济学家确定了通货膨胀的六种成本：与减少货币持有量相关的皮鞋成本，与频繁地调整价格相关的菜单成本，相对价格变动的加剧，由于税法非指数化引起的意想不到的税收负担变动，由于计价单位变动引起的混乱和不方便，以及债务人与债权人之间任意的财富再分配。在超速通货膨胀时期，这些成本都是巨大的，但温和通货膨胀时期这些成本的大小并不清楚。
 
 ## 关键概念
 
@@ -743,17 +774,30 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 ## 一、术语、人物与概念 {#review}
 
 <details class="recall">
-  <summary>本章术语速查 · 9 项</summary>
+  <summary>本章术语速查 · 22 项</summary>
   <div><ul>
-<li><a href="/design-notes/economics/ch30/#page-b184">货币价值</a>　·　§ 30.1　·　PDF 184</li>
-<li><a href="/design-notes/economics/ch30/#page-b189">古典二分法</a>　·　§ 30.1　·　PDF 189</li>
-<li><a href="/design-notes/economics/ch30/#page-b189">货币中性</a>　·　§ 30.1　·　PDF 189</li>
-<li><a href="/design-notes/economics/ch30/#page-b190">数量方程式</a>　·　§ 30.1　·　PDF 190</li>
-<li><a href="/design-notes/economics/ch30/#page-b192">通货膨胀税</a>　·　§ 30.1　·　PDF 192</li>
-<li><a href="/design-notes/economics/ch30/#page-b194">费雪效应</a>　·　§ 30.1　·　PDF 194</li>
-<li><a href="/design-notes/economics/ch30/#page-b196">皮鞋成本</a>　·　§ 30.2　·　PDF 196</li>
-<li><a href="/design-notes/economics/ch30/#page-b197">菜单成本</a>　·　§ 30.2　·　PDF 197</li>
-<li><a href="/design-notes/economics/ch30/#page-b195">意外通胀</a>　·　§ 30.2　·　PDF 195</li>
+<li><a href="/design-notes/economics/ch30/#page-b183">通货紧缩</a>　·　章首　·　PDF 183</li>
+<li><a href="/design-notes/economics/ch30/#page-b184">货币数量论</a>　·　§ 30.1　·　PDF 184</li>
+<li><a href="/design-notes/economics/ch30/#page-b185">货币价值</a>　·　§ 30.1.1　·　PDF 185</li>
+<li><a href="/design-notes/economics/ch30/#page-b186">货币均衡</a>　·　§ 30.1.2　·　PDF 186</li>
+<li><a href="/design-notes/economics/ch30/#page-b187">货币注入</a>　·　§ 30.1.3　·　PDF 187</li>
+<li><a href="/design-notes/economics/ch30/#page-b188">调整过程</a>　·　§ 30.1.4　·　PDF 188</li>
+<li><a href="/design-notes/economics/ch30/#page-b189">古典二分法</a>　·　§ 30.1.5　·　PDF 189</li>
+<li><a href="/design-notes/economics/ch30/#page-b189">货币中性</a>　·　§ 30.1.5　·　PDF 189</li>
+<li><a href="/design-notes/economics/ch30/#page-b190">货币流通速度</a>　·　§ 30.1.6　·　PDF 190</li>
+<li><a href="/design-notes/economics/ch30/#page-b191">数量方程式</a>　·　§ 30.1.6　·　PDF 191</li>
+<li><a href="/design-notes/economics/ch30/#page-b192">超速通货膨胀</a>　·　案例研究　·　PDF 192</li>
+<li><a href="/design-notes/economics/ch30/#page-b193">通货膨胀税</a>　·　§ 30.1.7　·　PDF 193</li>
+<li><a href="/design-notes/economics/ch30/#page-b194">费雪效应</a>　·　§ 30.1.8　·　PDF 194</li>
+<li><a href="/design-notes/economics/ch30/#page-b196">购买力</a>　·　§ 30.2.1　·　PDF 196</li>
+<li><a href="/design-notes/economics/ch30/#page-b197">皮鞋成本</a>　·　§ 30.2.2　·　PDF 197</li>
+<li><a href="/design-notes/economics/ch30/#page-b198">菜单成本</a>　·　§ 30.2.3　·　PDF 198</li>
+<li><a href="/design-notes/economics/ch30/#page-b198">相对价格扭曲</a>　·　§ 30.2.4　·　PDF 198</li>
+<li><a href="/design-notes/economics/ch30/#page-b199">税收扭曲</a>　·　§ 30.2.5　·　PDF 199</li>
+<li><a href="/design-notes/economics/ch30/#page-b200">计价单位不稳定</a>　·　§ 30.2.6　·　PDF 200</li>
+<li><a href="/design-notes/economics/ch30/#page-b201">财富再分配</a>　·　§ 30.2.7　·　PDF 201</li>
+<li><a href="/design-notes/economics/ch30/#page-b202">银币自由铸造</a>　·　案例研究　·　PDF 202</li>
+<li><a href="/design-notes/economics/ch30/#page-b203">温和通胀</a>　·　§ 30.3　·　PDF 203</li>
 </ul>
 </div>
 </details>
@@ -765,35 +809,89 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 
 ## 三、按原文顺序梳理的知识点 {#study-points}
 
-1. *核心* **货币价值**　物价水平为 P 时，单位货币的购买力可写成 1/P。 [§ 30.1 · PDF 184](#page-b184)
-2. *核心* **古典二分法**　把用货币衡量的名义变量与用实物衡量的真实变量分开分析。 [§ 30.1 · PDF 189](#page-b189)
-3. *核心* **货币中性**　在长期古典模型中，货币量变化不改变真实变量。 [§ 30.1 · PDF 189](#page-b189)
-4. *核心* **数量方程式**　M × V = P × Y，即货币量乘流通速度等于名义产出。 [§ 30.1 · PDF 190](#page-b190)
-5. *核心* **通货膨胀税**　政府通过发行货币取得资源，持币者的购买力受到侵蚀。 [§ 30.1 · PDF 192](#page-b192)
-6. *核心* **费雪效应**　真实利率稳定时，预期通胀上升带动名义利率上升。 [§ 30.1 · PDF 194](#page-b194)
-7. *核心* **皮鞋成本**　为减少货币持有量所消耗的时间和资源。 [§ 30.2 · PDF 196](#page-b196)
-8. *核心* **菜单成本**　改变标价和公布新价格所耗的资源。 [§ 30.2 · PDF 197](#page-b197)
-9. *核心* **意外通胀**　固定名义债务下，意外高通胀使债务人受益而债权人受损。 [§ 30.2 · PDF 195](#page-b195)
+1. *核心* **通货紧缩**　物价总水平下降，未预料的下降会加重固定金额债务的真实负担。 [章首 · PDF 183](#page-b183)
+2. *核心* **货币数量论**　在本章的长期假设下，货币量决定物价水平，货币增长影响通胀率。 [§ 30.1 · PDF 184](#page-b184)
+3. *核心* **货币价值**　物价水平为 P 时，一单位货币的购买力为 1/P。 [§ 30.1.1 · PDF 185](#page-b185)
+4. *核心* **货币均衡**　物价调整使长期货币需求量与货币供给量相等。 [§ 30.1.2 · PDF 186](#page-b186)
+5. *核心* **货币注入**　图中供给翻番，货币价值由 1/2 降到 1/4，物价由 2 升至 4。 [§ 30.1.3 · PDF 187](#page-b187)
+6. *支撑* **调整过程**　人们花掉或贷出超额货币，需求增加推动物价上升。 [§ 30.1.4 · PDF 188](#page-b188)
+7. *核心* **古典二分法**　区分以货币计量的名义变量与按实物计量的真实变量。 [§ 30.1.5 · PDF 189](#page-b189)
+8. *核心* **货币中性**　在长期分析中，货币供给变化不影响真实变量。 [§ 30.1.5 · PDF 189](#page-b189)
+9. *核心* **货币流通速度**　V = P × Y ÷ M，表示一定期间内货币平均易手次数。 [§ 30.1.6 · PDF 190](#page-b190)
+10. *核心* **数量方程式**　M × V = P × Y。若 V 稳定且 Y 由生产条件决定，M 的变化会反映在 P 上。 [§ 30.1.6 · PDF 191](#page-b191)
+11. *核心* **超速通货膨胀**　书中采用每月通胀率达到50%以上的标准。 [案例研究 · PDF 192](#page-b192)
+12. *核心* **通货膨胀税**　政府通过发行货币获得收入，持币人的购买力下降。 [§ 30.1.7 · PDF 193](#page-b193)
+13. *核心* **费雪效应**　长期真实利率不变时，名义利率随预期通胀率一对一调整。 [§ 30.1.8 · PDF 194](#page-b194)
+14. *核心* **购买力**　评价实际购买力要同时考察物价和名义收入。 [§ 30.2.1 · PDF 196](#page-b196)
+15. *核心* **皮鞋成本**　为减少持有货币而付出的时间和精力。 [§ 30.2.2 · PDF 197](#page-b197)
+16. *核心* **菜单成本**　调整价格、印制目录、通知客户等都会耗费资源。 [§ 30.2.3 · PDF 198](#page-b198)
+17. *核心* **相对价格扭曲**　企业并非同时调价，通胀会干扰相对价格传递的信号。 [§ 30.2.4 · PDF 198](#page-b198)
+18. *核心* **税收扭曲**　对名义收益征税会使通胀时的真实税负提高。 [§ 30.2.5 · PDF 199](#page-b199)
+19. *支撑* **计价单位不稳定**　不同时期的货币价值不同，衡量企业利润变得困难。 [§ 30.2.6 · PDF 200](#page-b200)
+20. *核心* **财富再分配**　未预料到的通胀有利于固定名义债务的债务人，通缩则有利于债权人。 [§ 30.2.7 · PDF 201](#page-b201)
+21. *支撑* **银币自由铸造**　倡导者希望增加货币供给以减轻农民债务的真实负担。 [案例研究 · PDF 202](#page-b202)
+22. *支撑* **温和通胀**　原文指出温和通胀的成本大小尚无定论。 [§ 30.3 · PDF 203](#page-b203)
 
 <details class="recall">
   <summary>回到原书 · 小节、专栏与案例</summary>
   <div><ul>
-<li><a href="/design-notes/economics/ch30/#page-b184">30.1.1 物价水平与货币价值</a>　·　PDF 184</li>
-<li><a href="/design-notes/economics/ch30/#page-b185">30.1.2 货币供给、货币需求与货币均衡</a>　·　PDF 185</li>
-<li><a href="/design-notes/economics/ch30/#page-b187">30.1.3 货币注入的影响</a>　·　PDF 187</li>
-<li><a href="/design-notes/economics/ch30/#page-b188">30.1.4 调整过程简述</a>　·　PDF 188</li>
-<li><a href="/design-notes/economics/ch30/#page-b188">30.1.5 古典二分法和货币中性</a>　·　PDF 188</li>
-<li><a href="/design-notes/economics/ch30/#page-b190">30.1.6 货币流通速度与货币数量方程式</a>　·　PDF 190</li>
-<li><a href="/design-notes/economics/ch30/#page-b192">30.1.7 通货膨胀税</a>　·　PDF 192</li>
-<li><a href="/design-notes/economics/ch30/#page-b194">30.1.8 费雪效应</a>　·　PDF 194</li>
-<li><a href="/design-notes/economics/ch30/#page-b196">30.2.1 购买力下降？通货膨胀的谬误</a>　·　PDF 196</li>
-<li><a href="/design-notes/economics/ch30/#page-b196">30.2.2 皮鞋成本</a>　·　PDF 196</li>
-<li><a href="/design-notes/economics/ch30/#page-b197">30.2.3 菜单成本</a>　·　PDF 197</li>
-<li><a href="/design-notes/economics/ch30/#page-b198">30.2.4 相对价格变动与资源配置不当</a>　·　PDF 198</li>
-<li><a href="/design-notes/economics/ch30/#page-b198">30.2.5 通货膨胀引起的税收扭曲</a>　·　PDF 198</li>
-<li><a href="/design-notes/economics/ch30/#page-b200">30.2.6 混乱与不方便</a>　·　PDF 200</li>
-<li><a href="/design-notes/economics/ch30/#page-b200">30.2.7 未预期到的通货膨胀的特殊成本：任意的财富再分配</a>　·　PDF 200</li>
-<li><a href="/design-notes/economics/ch30/#page-b201">30.2.8 通货膨胀不好，但通货紧缩可能更坏</a>　·　PDF 201</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b184">30.1.1 物价水平与货币价值</a>　·　PDF 184</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b185">30.1.2 货币供给、货币需求与货币均衡</a>　·　PDF 185</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b187">30.1.3 货币注入的影响</a>　·　PDF 187</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b188">30.1.4 调整过程简述</a>　·　PDF 188</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b188">30.1.5 古典二分法和货币中性</a>　·　PDF 188</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b190">30.1.6 货币流通速度与货币数量方程式</a>　·　PDF 190</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b192">30.1.7 通货膨胀税</a>　·　PDF 192</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b194">30.1.8 费雪效应</a>　·　PDF 194</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b196">30.2.1 购买力下降？通货膨胀的谬误</a>　·　PDF 196</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b196">30.2.2 皮鞋成本</a>　·　PDF 196</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b197">30.2.3 菜单成本</a>　·　PDF 197</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b198">30.2.4 相对价格变动与资源配置不当</a>　·　PDF 198</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b198">30.2.5 通货膨胀引起的税收扭曲</a>　·　PDF 198</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b200">30.2.6 混乱与不方便</a>　·　PDF 200</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b200">30.2.7 未预期到的通货膨胀的特殊成本：任意的财富再分配</a>　·　PDF 200</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b201">30.2.8 通货膨胀不好，但通货紧缩可能更坏</a>　·　PDF 201</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b191">四次超速通货膨胀</a>　·　PDF 191</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b193">津巴布韦的超速通货膨胀</a>　·　PDF 193</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch30/#page-b202">银币自由铸造的争论</a>　·　PDF 202</p>
+</li>
 </ul>
 </div>
 </details>
@@ -808,6 +906,13 @@ Miranda先生正是在失控的通货膨胀世界中实践第一生存规则。�
 <details class="recall">
   <summary>任何物品涨价都属于通货膨胀吗？</summary>
   <div><p>一种物品相对其他物品变贵，可能只反映供求变化。通货膨胀关注整个经济的物价水平。</p>
+</div>
+</details>
+
+
+<details class="recall">
+  <summary>表 30-1 中名义利率更高，为什么税后真实利率更低？</summary>
+  <div><p>B 的名义利率为12%，扣掉25%的利息税只剩9%，再减去8%的通胀率，只剩1%。A 没有通胀，税后仍有3%。</p>
 </div>
 </details>
 
