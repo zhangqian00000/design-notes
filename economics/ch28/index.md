@@ -20,7 +20,7 @@
 本章我们从观察描述失业的一些相关事实开始。特别是，我们要考察三个问题：政府如何衡量经济中的失业率？在解释失业数据时会出现什么问题？一般情况下失业者没有工作的时间会有多长？
 {.econ-body}
 
-然后，我们转向经济中总是存在某种失业的原因以及决策者可以帮助失业者的方式。我们讨论对经济中自然失业率的四种解释、——寻找工作、最低工资法、工会和效率工资。正如我们将要说明的，长期失业并不<span id="page-b131" class="econ-anchor" aria-hidden="true"></span>
+然后，我们转向经济中总是存在某种失业的原因以及决策者可以帮助失业者的方式。我们讨论对经济中自然失业率的四种解释——寻找工作、最低工资法、工会和效率工资。正如我们将要说明的，长期失业并不<span id="page-b131" class="econ-anchor" aria-hidden="true"></span>
 是由只有一种解决方法的单个问题所引起的。相反，它反映了多种相关问题。因此，对决策者来说，并没有一种轻而易举的方法能够既减少经济中的自然失业率，又减轻失业者所遭受的痛苦。
 {.econ-body}
 
@@ -37,19 +37,35 @@
 根据对调查问题的回答，劳工统计局把每个受调查家庭中的每个成年人（16岁以上）分别划入三个类别：
 {.econ-body}
 
-·就业者：这类人包括作为得到报酬的员工而工作的人，在自己的企业里工作且得到报酬的人，以及在家族企业里工作但拿不到报酬的人。无论全职工作还是部分时间工作的工人都计算在内。这类人还包括现在不工作，但有工作岗位，只是由于度假、生病或天气恶劣等原因暂时不在工作岗位上的人。
-
-失业者：这类人包括能够工作且在之前四周内努力找工作但没有找到工作的人，还包括被解雇正在等待重新被招回工作岗位的人。
+**就业者**　这类人包括作为得到报酬的员工而工作的人，在自己的企业里工作且得到报酬的人，以及在家族企业里工作但拿不到报酬的人。无论全职工作还是部分时间工作的工人都计算在内。这类人还包括现在不工作，但有工作岗位，只是由于度假、生病或天气恶劣等原因暂时不在工作岗位上的人。
 {.econ-body}
 
-·非劳动力：这类人包括不属于前两个类别的人，如全日制学生、家务劳动者和退休人员。
+**失业者**　这类人包括能够工作且在之前四周内努力找工作但没有找到工作的人，还包括被解雇正在等待重新被招回工作岗位的人。
+{.econ-body}
+
+**非劳动力**　这类人包括不属于前两个类别的人，如全日制学生、家务劳动者和退休人员。
+{.econ-body}
 
 图28-1显示了2012年这三种类别的划分。
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 131 页</span></header>
+  <p><strong>劳动力</strong>　既包括就业者又包括失业者的工人总数。</p>
+
+</aside>
+
 
 一旦劳工统计局把所有受调查者归人各个类别，它就可以计算出概括劳动市场状况的各种统计数字。劳工统计局把劳动力（labor force）定义为就业者与失业者之和：
 {.econ-body}
 
 劳动力 = 就业者人数 + 失业者人数
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 131 页</span></header>
+  <p><strong>失业率</strong>　劳动力中失业者所占的百分比。</p>
+
+</aside>
+
 
 劳工统计局把失业率（unemployment rate）定义为失业者占劳动力的百分比：
 {.econ-body}
@@ -64,27 +80,35 @@
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 131 页</span></header>
-  <p><strong>劳动力</strong>　既包括就业者又包括失业者的工人总数。</p>
-<p><strong>失业率</strong>　劳动力中失业者所占的百分比。</p>
+  <header>页边注<span>原书 PDF 第 132 页</span></header>
+  <p><strong>劳动力参工率</strong>　劳动力占成年人口的百分比。</p>
 
 </aside>
 
+
+劳动力参工率 =（劳动力 ÷ 成年人口）× 100%
 
 
 
 
 <figure id="fig-b132-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b132-0.svg?v=210f75b689" target="_blank" rel="noopener" title="放大查看图 28-1　2012 年人口的分类　·　PDF 132">
+  <a href="/design-notes/economics/ch28/b132-0.svg?v=f393b89224" target="_blank" rel="noopener" title="放大查看图 28-1　2012 年人口的分类　·　PDF 132">
     
-    <img src="/design-notes/economics/ch28/b132-0.svg?v=210f75b689" width="765" height="551" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 28-1　2012 年人口的分类　·　PDF 132">
+    <img src="/design-notes/economics/ch28/b132-0.svg?v=f393b89224" width="780" height="532" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 28-1　2012 年人口的分类　·　PDF 132">
     
   </a>
   <figcaption>图 28-1　2012 年人口的分类　·　PDF 132</figcaption>
 </figure>
 
 
-劳动力参工率 =（劳动力 ÷ 成年人口）× 100%
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 132 页</span></header>
+  <p>劳工统计局把成年人口分为三类：就业者、失业者和非劳动力。</p>
+
+</aside>
+
+
+资料来源：Bureau of Labor Statistics.
 
 这个统计数字告诉我们选择参与劳动市场的人口的比率。与失业率一样，劳动力参工率既可以计算整个成年人口的劳动力参工率，也可以计算更多的特殊群体的劳动力参工率。
 {.econ-body}
@@ -107,16 +131,6 @@
 因此，2012年几乎有2/3的美国成年人参与了劳动市场，这些劳动市场参与者中有8.1％的人没有工作。
 {.econ-body}
 
-劳动力
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 132 页</span></header>
-  <p><strong>劳动力参工率</strong>　劳动力占成年人口的百分比。</p>
-<p><strong>劳工统计局把成年人口分为三类</strong>　就业者、失业者和非劳动力。</p>
-
-</aside>
-
-
 <span id="page-b133" class="econ-anchor" aria-hidden="true"></span>
 
 
@@ -127,16 +141,31 @@
 
 
 <figure id="fig-b133-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b133-0.svg?v=b464aaed22" target="_blank" rel="noopener" title="放大查看不同群体的劳动市场状况　·　PDF 133">
+  <a href="/design-notes/economics/ch28/b133-0.svg?v=c1c82682f3" target="_blank" rel="noopener" title="放大查看表 28-1　不同人口群体的劳动市场经历　·　PDF 133">
     
-    <img src="/design-notes/economics/ch28/b133-0.svg?v=b464aaed22" width="671" height="510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="不同群体的劳动市场状况　·　PDF 133">
+    <img src="/design-notes/economics/ch28/b133-0.svg?v=c1c82682f3" width="671" height="510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 28-1　不同人口群体的劳动市场经历　·　PDF 133">
     
   </a>
-  <figcaption>不同群体的劳动市场状况　·　PDF 133</figcaption>
+  <figcaption>表 28-1　不同人口群体的劳动市场经历　·　PDF 133</figcaption>
 </figure>
 
 
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 133 页</span></header>
+  <p>该表显示了2012年美国人口中不同群体的失业率与劳动力参工率。</p>
+
+</aside>
+
+
 资料来源：Bureau of Labor Statistics.
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 134 页</span></header>
+  <p><strong>自然失业率</strong>　失业率围绕它而波动的正常失业率。</p>
+<p><strong>周期性失业</strong>　失业率对自然失业率的背离。</p>
+
+</aside>
+
 
 劳工统计局关于劳动市场的数据使经济学家和决策者可以监测一定时期内经济的变动。图28-2显示了美国1960年以来的失业率。该图表明，经济中总是存在某种失业，并且失业量逐年变动。失业率围绕正常<span id="page-b134" class="econ-anchor" aria-hidden="true"></span>
 失业率波动，这一正常失业率称为自然失业率（natural rate of unemployment），失业率对自然失业率的背离称为周期性失业（cyclical unemployment）。图中显示的自然失业率是由国会预算办公室的经济学家估算的一系列数字。2012年，他们估算出自然失业率为5.5％，远远低于实际失业率8.1％。在本书的后面我们要讨论短期经济波动，包括失业围绕自然失业率的逐年波动。但是，在本章的其余部分，我们不考虑短期波动，只考虑为什么市场经济中总有某种失业存在。
@@ -146,29 +175,25 @@
 
 
 <figure id="fig-b133-1" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b133-1.svg?v=1b0c348114" target="_blank" rel="noopener" title="放大查看失业率与自然失业率　·　PDF 133">
+  <a href="/design-notes/economics/ch28/b133-1.svg?v=182b573ad2" target="_blank" rel="noopener" title="放大查看图 28-2　1960 年以来的失业率　·　PDF 133">
     
-    <img src="/design-notes/economics/ch28/b133-1.svg?v=1b0c348114" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="失业率与自然失业率　·　PDF 133">
+    <img src="/design-notes/economics/ch28/b133-1.svg?v=182b573ad2" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 28-2　1960 年以来的失业率　·　PDF 133">
     
   </a>
-  <figcaption>失业率与自然失业率　·　PDF 133</figcaption>
+  <figcaption>图 28-2　1960 年以来的失业率　·　PDF 133</figcaption>
 </figure>
 
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 133 页</span></header>
-  <p>该表显示了2012年美国人口中不同群体的失业率与劳动力参工率。</p>
-<p>该图用美国失业率的年度数据来说明没有工作的劳动力的百分比。自然失业率是正常的失业水平，失业率围绕它上下波动。</p>
+  <p>该图用美国失业率的年度数据来说明没有工作的劳动力的百分比。自然失业率是正常的失业水平，失业率围绕它上下波动。</p>
 
 </aside>
 
 
-案例研究
+**案例研究　美国经济中男性与女性的劳动力参工率**
 
-美国经济中男性与女性的劳动力参工率
-{.econ-body}
-
-过去一个世纪以来，美国社会中女性的作用发生了巨大的变化。社会评论家已经指出了这种变化的许多原因．部分归因于新技术，如洗衣机、烘干机、电冰箱、冷藏柜和洗碗机，这些新技术减少了完成日常家务劳动所需的时间量；部分归因于有效的生育控制，减少了普通家庭生儿育女的数量；部分归因于政治与社会态度的变化，而这种变化又得到了技术进步与生育控制的促进。这些发展共同对社会总体，特别是对经济产生了深远的影响。
+过去一个世纪以来，美国社会中女性的作用发生了巨大的变化。社会评论家已经指出了这种变化的许多原因：部分归因于新技术，如洗衣机、烘干机、电冰箱、冷藏柜和洗碗机，这些新技术减少了完成日常家务劳动所需的时间量；部分归因于有效的生育控制，减少了普通家庭生儿育女的数量；部分归因于政治与社会态度的变化，而这种变化又得到了技术进步与生育控制的促进。这些发展共同对社会总体，特别是对经济产生了深远的影响。
 {.econ-body}
 
 这种影响在劳动力参工率数据上体现得最为明显。图28-3表明了美国1950年以来男性与女性的劳动力参工率。第二次世界大战后不久，男性与女性在社会中的作用差别很大。只有33％的女性从事工作或在找工作，相比之下，男性的这一比率为87％。在过去的六十年间，随着越来越多的女性进入劳动力队伍和一些男性离开劳动力队伍，男性与女性的劳动力参工率之间的差别逐渐缩小。2012年的数据表明，女<span id="page-b135" class="econ-anchor" aria-hidden="true"></span>
@@ -179,25 +204,23 @@
 
 
 <figure id="fig-b134-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b134-0.svg?v=14830a9f5f" target="_blank" rel="noopener" title="放大查看男性与女性的劳动力参工率　·　PDF 134">
+  <a href="/design-notes/economics/ch28/b134-0.svg?v=aac4fc6c3a" target="_blank" rel="noopener" title="放大查看图 28-3　1950 年以来男性与女性的劳动力参工率　·　PDF 134">
     
-    <img src="/design-notes/economics/ch28/b134-0.svg?v=14830a9f5f" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="男性与女性的劳动力参工率　·　PDF 134">
+    <img src="/design-notes/economics/ch28/b134-0.svg?v=aac4fc6c3a" width="988" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 28-3　1950 年以来男性与女性的劳动力参工率　·　PDF 134">
     
   </a>
-  <figcaption>男性与女性的劳动力参工率　·　PDF 134</figcaption>
+  <figcaption>图 28-3　1950 年以来男性与女性的劳动力参工率　·　PDF 134</figcaption>
 </figure>
 
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 134 页</span></header>
-  <p><strong>自然失业率</strong>　失业率围绕它而波动的正常失业率。</p>
-<p><strong>周期性失业</strong>　失业率对自然失业率的背离。</p>
-<p>该图显示了劳动力成员中成年男性与女性各自的百分比。它表明在过去的几十年间，更多的女性进入了劳动力队伍，而一些男性则离开了劳动力队伍。</p>
+  <p>该图显示了劳动力成员中成年男性与女性各自的百分比。它表明在过去的几十年间，更多的女性进入了劳动力队伍，而一些男性则离开了劳动力队伍。</p>
 
 </aside>
 
 
-女性劳动力参工率提高是很容易理解的，但男性劳动力参工率下降似乎有些令人困惑。这种下降有以下几个原因．第一，年轻男性在学校上学的时间比他们的父亲和祖父们长。第二，老年男性现在退休得更早并活得更长。第三，随着更多的女性就业，现在更多的父亲留在家里照料自己的子女。全日制学生、退休者和留在家里照料孩子的父亲都不算作劳动力。
+女性劳动力参工率提高是很容易理解的，但男性劳动力参工率下降似乎有些令人困惑。这种下降有以下几个原因：第一，年轻男性在学校上学的时间比他们的父亲和祖父们长。第二，老年男性现在退休得更早并活得更长。第三，随着更多的女性就业，现在更多的父亲留在家里照料自己的子女。全日制学生、退休者和留在家里照料孩子的父亲都不算作劳动力。
 {.econ-body}
 
 ### 28.1.2 失业率衡量了我们想要衡量的内容吗
@@ -208,7 +231,7 @@
 实际上，进入与退出劳动力队伍是极为常见的。1/3以上的失业者是最近进入劳动力队伍的。这些进入者包括第一次找工作的年轻工人，还包括相当多的以前离开劳动力队伍但现在又回来找工作的老工人。而且，并不是所有失业都以求职者找到工作而结束。在整个失业队伍中，几乎有一半失业最后是以失业者离开劳动力队伍而结束的。
 {.econ-body}
 
-由于人们如此频繁地进入和离开劳动力队伍，所以失业统计数字很难解释。一方面，一些报告自己失业的人事实上并没有努力去找工作。他们称自己为失业者，可能是因为他们想使自己符合为失业者提供经济帮助的政府计划的资格要求，或者是因为他们实际上在工作并且“暗中"获得了报酬，从而避免就其收入纳税。把这些人视为非劳动力，或者在某种情况下视为就业者更为真实。另一方面，一些报告自己是非劳动力的人实际上想工作。这些人可能已经努力地找工作，但在求职失败之后放弃了努力。这些人被称为丧失信心的工人（discouraged workers），尽管他们实际上是没有工作的工人，但在失业统计中并没有表示出来。
+由于人们如此频繁地进入和离开劳动力队伍，所以失业统计数字很难解释。一方面，一些报告自己失业的人事实上并没有努力去找工作。他们称自己为失业者，可能是因为他们想使自己符合为失业者提供经济帮助的政府计划的资格要求，或者是因为他们实际上在工作并且“暗中”获得了报酬，从而避免就其收入纳税。把这些人视为非劳动力，或者在某种情况下视为就业者更为真实。另一方面，一些报告自己是非劳动力的人实际上想工作。这些人可能已经努力地找工作，但在求职失败之后放弃了努力。这些人被称为丧失信心的工人（discouraged workers），尽管他们实际上是没有工作的工人，但在失业统计中并没有表示出来。
 {.econ-body}
 
 由于这些问题和其他问题，劳工统计局除了计算官方失业率之外，还计算其他几种劳动力利用不足的衡量指标。表28-2中提出了这些可供选择的衡量指标。最后，我们最好把官方失业率看作有用的但不完善的失业衡量指标。
@@ -228,13 +251,28 @@
 
 
 <figure id="fig-b136-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b136-0.svg?v=5ba3e46cb3" target="_blank" rel="noopener" title="放大查看失业持续时间　·　PDF 136">
+  <a href="/design-notes/economics/ch28/b136-0.svg?v=c62109ae64" target="_blank" rel="noopener" title="放大查看表 28-2　劳动力利用不足的可供选择的衡量指标　·　PDF 136">
     
-    <img src="/design-notes/economics/ch28/b136-0.svg?v=5ba3e46cb3" width="908" height="414" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="失业持续时间　·　PDF 136">
+    <img src="/design-notes/economics/ch28/b136-0.svg?v=c62109ae64" width="1000" height="557" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 28-2　劳动力利用不足的可供选择的衡量指标　·　PDF 136">
     
   </a>
-  <figcaption>失业持续时间　·　PDF 136</figcaption>
+  <figcaption>表 28-2　劳动力利用不足的可供选择的衡量指标　·　PDF 136</figcaption>
 </figure>
+
+
+**说明**　劳工统计局对部分术语的定义如下：
+
+- 边际状态的工人是那些现在既无工作又不找工作的人，但表明他们想工作而且得到过工作，并在最近有时也找过工作。
+- 丧失信心的工人是指那些属于边际状态且现在不找工作的原因与劳动市场状况相关的工人。
+- 由于经济原因非全职就业者是那些想要并得到全职工作，但不得不按部分时间表工作的人。
+
+资料来源：U.S. Department of Labor.
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 136 页</span></header>
+  <p>该表显示了美国经济中失业者的各种衡量指标，数据采自2013年1月。</p>
+
+</aside>
 
 
 ### 28.1.3 失业者没有工作的时间有多长
@@ -252,13 +290,6 @@
 着，52/55即95％的失业在1周内结束；但是，无论你什么时候去失业机构，你见的4个工人中有3个全年是失业者。因此，尽管95％的失业在1周内结束，但任一时刻我们所观察到的75％的失业是由全年失业的人引起的。在这个例子中，与全世界一样，美国的大多数失业是短期的，但在任何一个既定时间段所观察到的大多数失业却是长期的。
 {.econ-body}
 
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 136 页</span></header>
-  <p>该表显示了美国经济中失业者的各种衡量指标，数据采自2013年1月。</p>
-
-</aside>
-
-
 这种微妙的结论意味着，在解释失业数据以及在设计帮助失业者的政策时，经济学家和决策者一定要谨慎。那些成为失业者的大多数人将很快找到工作，而经济中的大部分失业问题是由少数长期没有工作的工人所造成的。
 {.econ-body}
 
@@ -273,24 +304,30 @@
 当然，现实与理想并不一致。甚至在整个经济运行良好时，也总有一些工人没有工作。换句话说，失业率从未降至零；相反，失业率总是围绕自然失业率波动。为了理解这种自然失业率，本章其余部分将研究实际劳动市场背离充分就业理想状态的原因。
 {.econ-body}
 
-为了预先展示我们的结论，我们将找出解释长期中失业的四种方法。第一种解释是工人寻找最适合自己的工作需要时间。由使工人与工作相匹配的过程所引起的失业有时被称为摩擦性失业（frictional unemploy-ment），通常认为这种失业可以解释较短的失业持续时间。
-{.econ-body}
-
-以下三种对失业的解释表明，在某些劳动市场上可提供的工作岗位数量可能不足以为每个想工作的人提供工作。当劳动的供给量大于需求量时就出现了这种情况。这种类型的失业有时被称为结构性失业（structural unemployment），通常认为这种失业可以解释较长的失业持续时间。正如我们将要看到的，当工资由于某些原因高于使供求均衡的水平时，就产生了这种失业。我们将考察存在高于均衡工资的三个可能原因：最低工资法、工会和效率工资。
-{.econ-body}
-
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 137 页</span></header>
   <p><strong>摩擦性失业</strong>　由于工人寻找最适合自己嗜好和技能的工作需要时间而引起的失业。</p>
-<p><strong>结构性失业</strong>　由于某些劳动市场上可提供的工作岗位数量不足以为每个想工作的人提供工作而引起的失业。</p>
 
 </aside>
 
 
+为了预先展示我们的结论，我们将找出解释长期中失业的四种方法。第一种解释是工人寻找最适合自己的工作需要时间。由使工人与工作相匹配的过程所引起的失业有时被称为摩擦性失业（frictional unemployment），通常认为这种失业可以解释较短的失业持续时间。
+{.econ-body}
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 137 页</span></header>
+  <p><strong>结构性失业</strong>　由于某些劳动市场上可提供的工作岗位数量不足以为每个想工作的人提供工作而引起的失业。</p>
+
+</aside>
+
+
+以下三种对失业的解释表明，在某些劳动市场上可提供的工作岗位数量可能不足以为每个想工作的人提供工作。当劳动的供给量大于需求量时就出现了这种情况。这种类型的失业有时被称为结构性失业（structural unemployment），通常认为这种失业可以解释较长的失业持续时间。正如我们将要看到的，当工资由于某些原因高于使供求均衡的水平时，就产生了这种失业。我们将考察存在高于均衡工资的三个可能原因：最低工资法、工会和效率工资。
+{.econ-body}
+
 <span id="page-b138" class="econ-anchor" aria-hidden="true"></span>
 
 
-**参考资料 就业岗位数**
+**参考资料　就业岗位数**
 
 每月初，劳工统计局都会公布失业率，同时也会公布经济中增加或者减少的就业岗位数。作为短期经济趋势的指标之一，就业岗位数和失业率一样引人关注。
 {.econ-body}
@@ -306,7 +343,14 @@
 
 ## 28.2 寻找工作
 
-经济中总存在某些失业的一个原因是寻找工作。寻找工作00hsearch）是使工人与适当工作相匹配的过程。如果所有工人和所有工作岗位是同样的，以至于所有工人都同样适合所有工作，那么寻找工作就不是一个问题。被解雇的工人可以很快找到非常适合他们的新工作。但是，实际上工人的嗜好与技能不同，工作的性质不同，而且寻找工作的人和空缺职位的信息在经济的许多企业和家庭中扩散得很慢。
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 138 页</span></header>
+  <p><strong>寻找工作</strong>　在工人的嗜好与技能既定时工人寻找适当工作的过程。</p>
+
+</aside>
+
+
+经济中总存在某些失业的一个原因是寻找工作。寻找工作（job search）是使工人与适当工作相匹配的过程。如果所有工人和所有工作岗位是同样的，以至于所有工人都同样适合所有工作，那么寻找工作就不是一个问题。被解雇的工人可以很快找到非常适合他们的新工作。但是，实际上工人的嗜好与技能不同，工作的性质不同，而且寻找工作的人和空缺职位的信息在经济的许多企业和家庭中扩散得很慢。
 {.econ-body}
 
 ### 28.2.1 为什么一些摩擦性失业是不可避免的
@@ -314,13 +358,6 @@
 摩擦性失业通常是不同企业间劳动需求变动的结果。当消费者对戴尔电脑的偏好大于苹果电脑时，戴尔公司就会增加就业，而苹果公司则裁减工人。苹果公司裁减的工人现在必须寻找新工作，而戴尔公司必须决<span id="page-b139" class="econ-anchor" aria-hidden="true"></span>
 定雇用哪些新工人来从事空缺的各种工作。这种转变的结果是出现一个失业的时期。
 {.econ-body}
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 138 页</span></header>
-  <p><strong>寻找工作</strong>　在工人的嗜好与技能既定时工人寻找适当工作的过程。</p>
-
-</aside>
-
 
 同样，由于一国的不同地区生产不同的物品，所以，当一个地区的就业增加时，另一个地区的就业可能减少。例如，考虑世界石油价格下跌时发生的情况。阿拉斯加石油生产企业对价格下跌的反应是减少生产和就业。同时，廉价的汽油刺激了汽车销售，因此，密歇根的汽车生产企业增加了生产和就业。当世界石油价格上升时，相反的情况就会出现。各行业或各地区之间的需求构成变动称为部门转移。由于工人在新部门找到工作需要时间，所以部门转移暂时引起失业。
 {.econ-body}
@@ -345,6 +382,13 @@
 
 ### 28.2.3 失业保险
 
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 140 页</span></header>
+  <p><strong>失业保险</strong>　当工人失业时为他们提供部分收入保障的政府计划。</p>
+
+</aside>
+
+
 无意增加摩擦性失业人数但却导致这一后果的一个政府计划是失业保险（unemployment insurance）。这个计划是给失去工作的工人提供部分保障。那些辞去自己的工作、由于过失而被开除，或刚刚进入劳动力队伍的失业者不具备受保障资格。失业保险仅仅向那些由于以前的雇主不再需要其技能而被解雇的失业者支付补助。虽然这个计划的条款在不同时期和不同州有所不同，但在美国享有失业保险的一个普通工人可以在26周内得到相当于其以前工资50％的补助。
 {.econ-body}
 
@@ -361,19 +405,10 @@
 学家认为，失业保险提高了一个经济使每个工人与其最适合的工作相匹配的能力。
 {.econ-body}
 
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 140 页</span></header>
-  <p><strong>失业保险</strong>　当工人失业时为他们提供部分收入保障的政府计划。</p>
-
-</aside>
-
-
 对失业保险的研究表明，失业率是衡量一国整体经济福利水平的一个不完善的指标。大多数经济学家一致认为，取消失业保险会减少经济中的失业量，但经济学家们对这种政策改变将会提高还是降低经济福利的看法并不一致。
 {.econ-body}
 
-新闻摘录
-
-就业为什么下滑
+**新闻摘录　就业为什么下滑**
 
 在这篇专栏文章中，俄亥俄大学经济学名誉教授Vedder先生认为，政府补助增加是最近就业—人口比率下降的原因之一。
 {.econ-body}
@@ -385,7 +420,7 @@ Richard Vedder
 从17世纪中叶到20世纪晚期，美国的经济增长率大致是每年3.5％。但增长率在这之后开始严重下跌。到2012年最终数据出来的时候，本世纪最初的这12年的年平均实际产出增长率可能是1.81％左右。
 {.econ-body}
 
-为什么增长率会降低？有部分重要原因其实很简单，美国人当今工作量大大减少了。这种趋势比近几年的衰退和经济放缓反映出了更多的问题。
+为什么增长率会降低？有部分重要原因其实很简单：美国人当今工作量大大减少了。这种趋势比近几年的衰退和经济放缓反映出了更多的问题。
 {.econ-body}
 
 国民收入账户说明美国产出的70％来自人们的劳动。但是，美国处于工作年龄的就业人群的比重一直在下降。
@@ -397,7 +432,10 @@ Richard Vedder
 这种减少的麻烦可比你想象的大得多。如果现在美国处于工作年龄的就业人口的比例和2000年一样，就应该多出约1400万人为经济做贡献。即使我们假定这多出的1400万人的平均生产率比现有劳动力低25％，美国的国内生产总值（GDP）还应该比当前的实际数字高5％（也就是8000亿美元，或者人均2600美元）。GDP的实际增长率应该是2.2％，而不是1.81％。简而言之，工作人口的消减影响甚大。
 {.econ-body}
 
-为什么美国人工作减少了？尽管因素很多，但产生这种现象最主要的原因是各种各样的公共政策减少了就业的激励。这些政策包括食品券。人们最基本的是为了吃而工作，如果政府提供了食物，<span id="page-b142" class="econ-anchor" aria-hidden="true"></span>
+为什么美国人工作减少了？尽管因素很多，但产生这种现象最主要的原因是各种各样的公共政策减少了就业的激励。这些政策包括：
+{.econ-body}
+
+**食品券**。人们最基本的是为了吃而工作，如果政府提供了食物，<span id="page-b142" class="econ-anchor" aria-hidden="true"></span>
 那么工作的必要性就大大降低了。从20世纪60年代食品券计划开始以来，食品券增长得很厉害，特别是进入21世纪之后。现在领食品券的美国人比2000年时多了3000万。
 {.econ-body}
 
@@ -410,13 +448,13 @@ Richard Vedder
 根据食品券计划的最新数据，我们来对比2010年10月和2012年10月的情况。失业率从9.6％降至7.8％，真实GDP即使不是强劲有力也是稳健增长了。食品券的使用应该已经过了最高峰并且开始下降了。但是领食品券的人数增加了722.3万。在失业降低、产出增长的时期，领食品券的人每天增加近1万人，国会应该想想原因。
 {.econ-body}
 
-用于补助残疾人的社会保障支出。美国人的健康状况改善了，从事相对危险的职业以及矿工的人数减少应该带来的结果是美国因残疾而不能工作的人数比例下降。但事实恰恰相反。
+**用于补助残疾人的社会保障支出**。美国人的健康状况改善了，从事相对危险的职业以及矿工的人数减少应该带来的结果是美国因残疾而不能工作的人数比例下降。但事实恰恰相反。
 {.econ-body}
 
 1990年，只有300万美国人从社会保障中收到与工作相关的残疾补贴支票。这个数字在此前十年或二十年变化都很小。但从1990年以后，收到残疾补贴支票的人急剧增加。2000年超过500万，2005年超过650万，今天已经达到约860万。麻省理工学院的David Autor在一系列论文中已经说明残疾补助计划低效、无能，并以不可持续的速度增加。新闻媒体已经报道了欺诈丛生的案例。
 {.econ-body}
 
-佩尔助学金。付钱让人们去上大学而不是去工作在传统上是基于一种认识，这种认识认为高等教育创造了“人力资本”，而人力资本对于国家经济的未来是至关重要的。但是，Christopher Denhart、Jonathan Robe和我为学院支付能力和生产率研究中心（TheCenter for College Affordabili-ty andProductivity）所做的研究说明，将近一半的四年制大学毕业生现在所从事的工作被劳工部认定是不需要大学学历的。比如，有100万的“零售人员”和11.5万的“门卫和清洁工"都是大学毕业生。
+**佩尔助学金**。付钱让人们去上大学而不是去工作在传统上是基于一种认识，这种认识认为高等教育创造了“人力资本”，而人力资本对于国家经济的未来是至关重要的。但是，Christopher Denhart、Jonathan Robe和我为学院支付能力和生产率研究中心（The Center for College Affordability and Productivity）所做的研究说明，将近一半的四年制大学毕业生现在所从事的工作被劳工部认定是不需要大学学历的。比如，有100万的“零售人员”和11.5万的“门卫和清洁工”都是大学毕业生。
 {.econ-body}
 
 2000年，不足390万的青年男女得到佩尔助学金上了大学。2005年，这一数字增加了三分之一，达到520万人，2008年又增加了100万人。
@@ -428,7 +466,7 @@ Richard Vedder
 这可比十年前多了600万人。结果是劳动人口减少。同时，大学毕业生数量和需要大学教育的工作岗位不匹配状况也在增加。
 {.econ-body}
 
-广泛的失业补助。20世纪30年代以来，失业保险制度旨在为失去工作的人给予短期的暂时性帮助，以便他们有喘息之机去寻找新工作。
+**广泛的失业补助**。20世纪30年代以来，失业保险制度旨在为失去工作的人给予短期的暂时性帮助，以便他们有喘息之机去寻找新工作。
 {.econ-body}
 
 但在过去的四年里，传统的26周补助一直在不断延长——很多人一年或<span id="page-b143" class="econ-anchor" aria-hidden="true"></span>
@@ -441,7 +479,7 @@ Richard Vedder
 这些政府项目还不是全部。例如，近几十年来以就业人口为导向的移民政策在很大程度上促进了经济增长，并提高了就业—人口比率。税收也是重要的一部分：今天所采用的更高的与工作相关的收入边际税率对那些纳税人来说带来了更低的工作意愿，同时也就减缓了经济增长。
 {.econ-body}
 
-很多美国人都认识到应该减少政府支出以控制国家债务。但其实削减政府为某些特定项目的开支还另有原因如果更多的人有更少的不加入劳动力大军的激励，他们就会去找工作，从而刺激经济增长。
+很多美国人都认识到应该减少政府支出以控制国家债务。但其实削减政府为某些特定项目的开支还另有原因：如果更多的人有更少的不加入劳动力大军的激励，他们就会去找工作，从而刺激经济增长。
 {.econ-body}
 
 资料来源：Reprinted with permission of The Wall Street Journal，Copyright © 2013 Dow Jones &amp; Company, Inc. All Rights Reserved Worldwide.
@@ -455,6 +493,7 @@ Richard Vedder
 {.econ-body}
 
 图28-4说明了最低工资的基本经济学分析。当最低工资法迫使工资高于供求平衡的水平时，与均衡水平相比，它就增加了劳动供给量而减少了劳动需求量，因而，存在着过剩的劳动。由于愿意工作的工人的数量多于工作岗位的数量，所以一些工人成为失业者。
+{.econ-body}
 
 尽管最低工资法是美国经济中存在失业的一个原因，但它并不是影响每一个人。大多数工人的工资远远高于法定最低工资，因此，最低工资法并不限制调节供求平衡的工资。最低工资法对劳动力中的最不熟练工人和经验最少的工人，如青少年，是最重要的。他们的均衡工资往往相当低，因此，更可能低于法定最低工资。最低工资法解释的只是这些工人中失业的存在。
 {.econ-body}
@@ -467,13 +506,20 @@ Richard Vedder
 
 
 <figure id="fig-b144-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch28/b144-0.svg?v=2513c304cf" target="_blank" rel="noopener" title="放大查看高于均衡水平的工资与失业　·　PDF 144">
+  <a href="/design-notes/economics/ch28/b144-0.svg?v=92ddcb2f6f" target="_blank" rel="noopener" title="放大查看图 28-4　工资高于均衡水平引起的失业　·　PDF 144">
     
-    <img src="/design-notes/economics/ch28/b144-0.svg?v=2513c304cf" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="高于均衡水平的工资与失业　·　PDF 144">
+    <img src="/design-notes/economics/ch28/b144-0.svg?v=92ddcb2f6f" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 28-4　工资高于均衡水平引起的失业　·　PDF 144">
     
   </a>
-  <figcaption>高于均衡水平的工资与失业　·　PDF 144</figcaption>
+  <figcaption>图 28-4　工资高于均衡水平引起的失业　·　PDF 144</figcaption>
 </figure>
+
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 144 页</span></header>
+  <p>在这个劳动市场上，使供给与需求平衡的工资是 Wₑ。在这一均衡工资下，劳动供给量与需求量都等于 Lₑ。与此相比，如果最低工资法使工资被迫高于均衡水平，劳动供给量增加到 Lₛ，而劳动需求量下降到 Lᴅ，就会引起过剩的劳动 Lₛ − Lᴅ，它代表失业量。</p>
+
+</aside>
 
 
 但是，现在我们应该停下来并关注，从某种重要的意义上说，产生于高于均衡工资的结构性失业不同于产生于寻找工作过程的摩擦性失业。
@@ -482,9 +528,7 @@ Richard Vedder
 需要寻找工作并不是因为工资不能使劳动的供求平衡。当把寻找工作作为失业的解释时，工人正在寻找最适于自己嗜好和技能的工作岗位。与此相反，当工资高于均衡水平时，劳动供给量大于劳动需求量，工人失业是因为他们等待工作岗位的开放。
 {.econ-body}
 
-参考资料
-
-谁在领取最低工资
+**参考资料　谁在领取最低工资**
 
 在2012年，劳工部公布了一项关于哪些工人的报告收入处于或低于2011年最低工资水平的研究，2011年的最低工资为每小时7.25美元。
 {.econ-body}
@@ -494,13 +538,6 @@ Richard Vedder
 
 在领取小时工资的工人中，约有4％的男性和6％的女性的报告工资处于或低于现行的联邦最低工资。
 {.econ-body}
-
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 144 页</span></header>
-  <p>在这个劳动市场上，使供给与需求平衡的工资是 Wₑ。在这一均衡工资下，劳动供给量与需求量都等于 Lₑ。与此相比，如果最低工资法使工资被迫高于均衡水平，劳动供给量增加到 Lₛ，而劳动需求量下降到 Lᴅ，就会引起过剩的劳动 Lₛ − Lᴅ，它代表失业量。</p>
-
-</aside>
-
 
 <span id="page-b145" class="econ-anchor" aria-hidden="true"></span>
 
@@ -517,12 +554,19 @@ Richard Vedder
 所报告的小时工资等于或低于最低工资的工人最多的行业是休闲和接待（约有22％）。工资处于或低于最低工资水平的所有工人中约有一半的人在这个行业就业，主要是餐饮服务。对这些人中的大多数来说，有小费补充不多的小时工资。
 {.econ-body}
 
-每小时得到的工资等于或低于联邦最低工资的工人的比例一直变化很大．从1979年——第一次开始定期收集数据的年份——的13％下降到2006年的2％，然后在2011年上升到5％。最近的这种上升部分要归因于法定最低工资从2006年的每小时5.15美元上升到2011年的每小时7.25美元。
+每小时得到的工资等于或低于联邦最低工资的工人的比例一直变化很大：从1979年——第一次开始定期收集数据的年份——的13％下降到2006年的2％，然后在2011年上升到5％。最近的这种上升部分要归因于法定最低工资从2006年的每小时5.15美元上升到2011年的每小时7.25美元。
 {.econ-body}
 
 ## 28.4 工会和集体谈判
 
-工会（union）是一个与雇主就工资、津贴和工作条件进行谈判的工人工会，协会。尽管美国现在只有11％的工人加入了工会，但是过去工会在美国与雇主就工资、津贴和工作条件进行劳动市场上曾起过重要作用。在20世纪40年代和50年代，工会处于鼎谈判的工人协会。盛时期，美国工人中大约有1/3加入了工会。
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 145 页</span></header>
+  <p><strong>工会</strong>　与雇主就工资、津贴和工作条件进行谈判的工人协会。</p>
+
+</aside>
+
+
+工会（union）是一个与雇主就工资、津贴和工作条件进行谈判的工人协会。尽管美国现在只有11％的工人加入了工会，但是过去工会在美国劳动市场上曾起过重要作用。在20世纪40年代和50年代，工会处于鼎盛时期，美国工人中大约有1/3加入了工会。
 {.econ-body}
 
 基于各种历史原因，在许多欧洲国家，工会仍然起着相当大的作用。例如，在比利时、挪威和瑞典，有一半以上的工人加入了工会。在法国和德国，大部分工人的工资是通过集体谈判再经由法律确定的，尽管这些工人中只有一部分是工会成员。在这些情况下，工资并不是由竞争的劳动市场上的供求均衡决定的。
@@ -530,9 +574,23 @@ Richard Vedder
 
 ### 28.4.1 工会经济学
 
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 146 页</span></header>
+  <p><strong>集体谈判</strong>　工会和企业就就业条件达成一致的过程。</p>
+
+</aside>
+
+
 工会是一种卡特尔。与任何卡特尔一样，工会是卖者共同行动以希<span id="page-b146" class="econ-anchor" aria-hidden="true"></span>
 望发挥其共同市场势力的一个集团。在美国经济中，大部分工人单独地与其雇主讨论工资、津贴和工作条件。与此相反，工会的工人是作为一个集团来这样做的。工会与企业就就业条件达成一致的过程称为集体谈判（collective bargaining）。
 {.econ-body}
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 146 页</span></header>
+  <p><strong>罢工</strong>　工会组织工人从企业撤出劳动。</p>
+
+</aside>
+
 
 当工会与企业谈判时，它提出的工资、津贴和工作条件会比没有工会时高。如果工会和企业没有达成协议，工会就会组织工人从企业撤出劳动，这称为罢工（strike）。由于罢工减少了生产、销售和利润，所以面临罢工威胁的企业可能同意支付比没有工会时更高的工资。研究工会影响的经济学家会发现，参加工会的工人赚得的收入比不属于工会的类似工人高出10％——20％。
 {.econ-body}
@@ -549,17 +607,12 @@ Richard Vedder
 影响工会市场势力的立法一直是政治争论的主题。州的立法者有时争论工作权利法，该法赋予有工会组织的企业中的工人选择是否加入工会的权利。在没有这类法律时，工会就会在集体谈判时坚持要求企业把成为工会会员作为就业的条件。联邦政府中的立法者一直在争论一项法律议案，该法律禁止企业靠雇用长期人员来替代正在罢工的工人。这项法律使罢工给企业带来的代价更高，从而加强了工会的市场势力。这些法律和类似的政策决策将有助于决定工会运动的未来。
 {.econ-body}
 
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 146 页</span></header>
-  <p><strong>集体谈判</strong>　工会和企业就就业条件达成一致的过程。</p>
-<p><strong>罢工</strong>　工会组织工人从企业撤出劳动。</p>
-<p>“先生们，除了管理者想利润最大化和工会想要更多钱以外，没有什么阻止最后的一致。”</p>
-
-</aside>
-
-
 <span id="page-b147" class="econ-anchor" aria-hidden="true"></span>
 
+
+> “先生们，除了管理者想利润最大化和工会想要更多钱以外，没有什么阻止最后的一致。”
+
+图片来源：© Alan Dunn / The New Yorker Collection / www.cartoonbank.com.
 
 ### 28.4.2 工会对经济是好是坏
 
@@ -579,6 +632,13 @@ Richard Vedder
 {.econ-body}
 
 ## 28.5 效率工资理论
+
+<aside class="econ-note" aria-label="页边注">
+  <header>页边注<span>原书 PDF 第 148 页</span></header>
+  <p><strong>效率工资</strong>　企业为了提高工人的生产率而支付的高于均衡水平的工资。</p>
+
+</aside>
+
 
 经济中总是存在一些失业的第四个原因——除了寻找工作、最低工<span id="page-b148" class="econ-anchor" aria-hidden="true"></span>
 资法和工会之外——是效率工资（efficiency wages）理论所提出来的。根据这种理论，如果工资高于均衡水平，企业的经营会更具效率。因此，即使存在超额劳动供给，企业保持高工资也是有利的。
@@ -610,13 +670,6 @@ Richard Vedder
 的工人就越少。因此，企业可以通过支付高工资来降低其工人的流动率。
 {.econ-body}
 
-<aside class="econ-note" aria-label="页边注">
-  <header>页边注<span>原书 PDF 第 148 页</span></header>
-  <p><strong>效率工资</strong>　企业为了提高工人的生产率而支付的高于均衡水平的工资。</p>
-
-</aside>
-
-
 为什么企业关心工人流动率呢？原因是企业雇用并培训新工人是有成本的。而且，即使在经过培训之后，新雇用的工人的生产率也不如有经验的工人高。因此，工人流动率高的企业往往生产成本也高。企业会发现，为了减少工人流动而支付给工人高于均衡水平的工资是有利的。
 {.econ-body}
 
@@ -645,10 +698,9 @@ Richard Vedder
 
 “再告诉我一遍，我为什么希望员工们士气高昂？”
 
-案例研究
+图片来源：S. Adams, © 1996 United Feature Syndicate, Inc. (NYC), © Scott Adams / Dist. by United Feature Syndicate, Inc.
 
-亨利·福特及其极为慷慨的每天5美元工资
-{.econ-body}
+**案例研究　亨利·福特及其极为慷慨的每天5美元工资**
 
 亨利·福特是一位有远见的工业家。作为福特汽车公司的创始人，他负责引进了现代生产技术。福特不是靠熟练工匠的小团队来生产汽车，而是用装配线来生产汽车，在装配线上不熟练工人被教会完成不断重复的简单工作。这种装配线的产品是T型福特车，它是早期最有名的汽车之一。
 {.econ-body}
@@ -675,26 +727,19 @@ Richard Vedder
 
 ## 内容提要
 
-失业率是那些想要工作但又没有工作的人所占的百分比。劳工统计局每月根据对成千上万户家庭的调查计算这个统计数字。
-{.econ-body}
+- 失业率是那些想要工作但又没有工作的人所占的百分比。劳工统计局每月根据对成千上万户家庭的调查计算这个统计数字。
 
-失业率是对失去工作者的一个不完善的衡量指标。一些自称失业的人实际上可能并不想工作；而一些想工作的人在寻找工作失败后离开了劳动力队伍，从而不被计算为失业者。
-{.econ-body}
+- 失业率是对失去工作者的一个不完善的衡量指标。一些自称失业的人实际上可能并不想工作；而一些想工作的人在寻找工作失败后离开了劳动力队伍，从而不被计算为失业者。
 
-在美国经济中，大多数成为失业者的人在短期内找到了工作。然而，在任何一个既定时间段内所观察到的大多数失业归因于少数几个长期失业者。
-{.econ-body}
+- 在美国经济中，大多数成为失业者的人在短期内找到了工作。然而，在任何一个既定时间段内所观察到的大多数失业归因于少数几个长期失业者。
 
-失业的一个原因是工人寻找最适合他们嗜好与技能的工作需要时间。由于失业保险、政府政策旨在保护工人收入，因此摩擦性失业增加。
-{.econ-body}
+- 失业的一个原因是工人寻找最适合他们嗜好与技能的工作需要时间。由于失业保险、政府政策旨在保护工人收入，因此摩擦性失业增加。
 
-经济中总是存在某种失业的第二个原因是最低工资法。最低工资法通过把不熟练与无经验的工人的工资提高到均衡水平以上而增加了劳动供给量，并减少了劳动需求量。它所引起的过剩劳动供给代表失业。
-{.econ-body}
+- 经济中总是存在某种失业的第二个原因是最低工资法。最低工资法通过把不熟练与无经验的工人的工资提高到均衡水平以上而增加了劳动供给量，并减少了劳动需求量。它所引起的过剩劳动供给代表失业。
 
-失业的第三个原因是工会的市场势力。当工会推动有工会组织的行业的工资提高到均衡水平之上时，工会就创造出了过剩的劳动供给。
-{.econ-body}
+- 失业的第三个原因是工会的市场势力。当工会推动有工会组织的行业的工资提高到均衡水平之上时，工会就创造出了过剩的劳动供给。
 
-效率工资理论提出了失业的第四个原因。根据这种理论，企业发现支付高于均衡水平的工资是有利的。高工资可以改善工人的健康状况，降低工人流动率，提高工人努力程度，以及提高工人素质。
-{.econ-body}
+- 效率工资理论提出了失业的第四个原因。根据这种理论，企业发现支付高于均衡水平的工资是有利的。高工资可以改善工人的健康状况，降低工人流动率，提高工人努力程度，以及提高工人素质。
 
 <span id="page-b152" class="econ-anchor" aria-hidden="true"></span>
 
@@ -706,17 +751,31 @@ Richard Vedder
 ## 一、术语、人物与概念 {#review}
 
 <details class="recall">
-  <summary>本章术语速查 · 9 项</summary>
+  <summary>本章术语速查 · 23 项</summary>
   <div><ul>
-<li><a href="/design-notes/economics/ch28/#page-b131">劳动力</a>　·　§ 28.1　·　PDF 131</li>
-<li><a href="/design-notes/economics/ch28/#page-b131">失业率</a>　·　§ 28.1　·　PDF 131</li>
-<li><a href="/design-notes/economics/ch28/#page-b131">劳动参工率</a>　·　§ 28.1　·　PDF 131</li>
-<li><a href="/design-notes/economics/ch28/#page-b131">自然失业率</a>　·　§ 28.1　·　PDF 131</li>
-<li><a href="/design-notes/economics/ch28/#page-b138">摩擦性失业</a>　·　§ 28.2　·　PDF 138</li>
-<li><a href="/design-notes/economics/ch28/#page-b138">结构性失业</a>　·　§ 28.2　·　PDF 138</li>
+<li><a href="/design-notes/economics/ch28/#page-b130">自然失业率</a>　·　章首　·　PDF 130</li>
+<li><a href="/design-notes/economics/ch28/#page-b131">劳动力</a>　·　§ 28.1.1　·　PDF 131</li>
+<li><a href="/design-notes/economics/ch28/#page-b131">失业率</a>　·　§ 28.1.1　·　PDF 131</li>
+<li><a href="/design-notes/economics/ch28/#page-b132">劳动力参工率</a>　·　§ 28.1.1　·　PDF 132</li>
+<li><a href="/design-notes/economics/ch28/#page-b133">群体差异</a>　·　§ 28.1.1　·　PDF 133</li>
+<li><a href="/design-notes/economics/ch28/#page-b134">周期性失业</a>　·　§ 28.1.1　·　PDF 134</li>
+<li><a href="/design-notes/economics/ch28/#page-b135">丧失信心的工人</a>　·　§ 28.1.2　·　PDF 135</li>
+<li><a href="/design-notes/economics/ch28/#page-b136">失业持续时间</a>　·　§ 28.1.3　·　PDF 136</li>
+<li><a href="/design-notes/economics/ch28/#page-b137">摩擦性失业</a>　·　§ 28.1.4　·　PDF 137</li>
+<li><a href="/design-notes/economics/ch28/#page-b137">结构性失业</a>　·　§ 28.1.4　·　PDF 137</li>
+<li><a href="/design-notes/economics/ch28/#page-b138">寻找工作</a>　·　§ 28.2　·　PDF 138</li>
+<li><a href="/design-notes/economics/ch28/#page-b139">部门转移</a>　·　§ 28.2.1　·　PDF 139</li>
+<li><a href="/design-notes/economics/ch28/#page-b140">失业保险</a>　·　§ 28.2.3　·　PDF 140</li>
+<li><a href="/design-notes/economics/ch28/#page-b141">匹配质量</a>　·　§ 28.2.3　·　PDF 141</li>
 <li><a href="/design-notes/economics/ch28/#page-b143">最低工资</a>　·　§ 28.3　·　PDF 143</li>
+<li><a href="/design-notes/economics/ch28/#page-b144">劳动过剩</a>　·　§ 28.3　·　PDF 144</li>
 <li><a href="/design-notes/economics/ch28/#page-b145">工会</a>　·　§ 28.4　·　PDF 145</li>
-<li><a href="/design-notes/economics/ch28/#page-b147">效率工资</a>　·　§ 28.5　·　PDF 147</li>
+<li><a href="/design-notes/economics/ch28/#page-b146">集体谈判</a>　·　§ 28.4.1　·　PDF 146</li>
+<li><a href="/design-notes/economics/ch28/#page-b147">工会争议</a>　·　§ 28.4.2　·　PDF 147</li>
+<li><a href="/design-notes/economics/ch28/#page-b148">效率工资</a>　·　§ 28.5　·　PDF 148</li>
+<li><a href="/design-notes/economics/ch28/#page-b149">工人素质</a>　·　§ 28.5.3　·　PDF 149</li>
+<li><a href="/design-notes/economics/ch28/#page-b150">工人努力程度</a>　·　§ 28.5.4　·　PDF 150</li>
+<li><a href="/design-notes/economics/ch28/#page-b151">政策影响</a>　·　§ 28.6　·　PDF 151</li>
 </ul>
 </div>
 </details>
@@ -728,32 +787,87 @@ Richard Vedder
 
 ## 三、按原文顺序梳理的知识点 {#study-points}
 
-1. *核心* **劳动力**　就业者与失业者之和。 [§ 28.1 · PDF 131](#page-b131)
-2. *核心* **失业率**　失业人数占劳动力的百分比。 [§ 28.1 · PDF 131](#page-b131)
-3. *核心* **劳动参工率**　劳动力占成年人口的百分比。 [§ 28.1 · PDF 131](#page-b131)
-4. *核心* **自然失业率**　失业率围绕其波动的正常水平。 [§ 28.1 · PDF 131](#page-b131)
-5. *核心* **摩擦性失业**　寻找适合技能和偏好的工作需要时间。 [§ 28.2 · PDF 138](#page-b138)
-6. *核心* **结构性失业**　某些市场在现行工资下提供的岗位数量不足。 [§ 28.2 · PDF 138](#page-b138)
-7. *核心* **最低工资**　有约束力的下限可能使低技能劳动供给超过需求。 [§ 28.3 · PDF 143](#page-b143)
-8. *核心* **工会**　劳动者通过集体谈判争取工资和工作条件。 [§ 28.4 · PDF 145](#page-b145)
-9. *核心* **效率工资**　企业可能主动支付较高工资来降低流动、改善招聘或激励努力。 [§ 28.5 · PDF 147](#page-b147)
+1. *核心* **自然失业率**　经济正常运行时仍会存在失业，这个水平可以改变。 [章首 · PDF 130](#page-b130)
+2. *核心* **劳动力**　就业者与失业者之和。 [§ 28.1.1 · PDF 131](#page-b131)
+3. *核心* **失业率**　失业人数除以劳动力，再乘100%。 [§ 28.1.1 · PDF 131](#page-b131)
+4. *核心* **劳动力参工率**　劳动力占成年人口的百分比。 [§ 28.1.1 · PDF 132](#page-b132)
+5. *支撑* **群体差异**　表中青少年的失业率较高，参工率较低。 [§ 28.1.1 · PDF 133](#page-b133)
+6. *核心* **周期性失业**　失业率偏离自然失业率的部分。 [§ 28.1.1 · PDF 134](#page-b134)
+7. *核心* **丧失信心的工人**　想工作却已放弃找工作的人未计入官方失业人数。 [§ 28.1.2 · PDF 135](#page-b135)
+8. *支撑* **失业持续时间**　按失业经历计数和在某一时点统计，会得出不同的时间分布。 [§ 28.1.3 · PDF 136](#page-b136)
+9. *核心* **摩擦性失业**　工人寻找匹配岗位需要时间。 [§ 28.1.4 · PDF 137](#page-b137)
+10. *核心* **结构性失业**　在某些市场中，现有工作岗位不足以容纳所有愿意工作的人。 [§ 28.1.4 · PDF 137](#page-b137)
+11. *核心* **寻找工作**　工人寻找适合其嗜好和技能的岗位。 [§ 28.2 · PDF 138](#page-b138)
+12. *核心* **部门转移**　行业或地区的需求改变，转岗需要时间。 [§ 28.2.1 · PDF 139](#page-b139)
+13. *核心* **失业保险**　为失业者提供部分保障，也会影响求职激励。 [§ 28.2.3 · PDF 140](#page-b140)
+14. *支撑* **匹配质量**　有时间拒绝不合适的岗位，可能提高匹配质量。 [§ 28.2.3 · PDF 141](#page-b141)
+15. *核心* **最低工资**　法定下限高于均衡工资时，劳动供给量将超过需求量。 [§ 28.3 · PDF 143](#page-b143)
+16. *支撑* **劳动过剩**　高于均衡工资时，劳动供给量减劳动需求量等于图中失业量。 [§ 28.3 · PDF 144](#page-b144)
+17. *核心* **工会**　代表工人与雇主就工资、津贴和工作条件谈判。 [§ 28.4 · PDF 145](#page-b145)
+18. *核心* **集体谈判**　工会与企业商定就业条件，无法达成协议时可能罢工。 [§ 28.4.1 · PDF 146](#page-b146)
+19. *支撑* **工会争议**　工会可能减少部分岗位，也可能制衡雇主的市场势力。 [§ 28.4.2 · PDF 147](#page-b147)
+20. *核心* **效率工资**　企业为了提高生产率而主动支付高于均衡水平的工资。 [§ 28.5 · PDF 148](#page-b148)
+21. *支撑* **工人素质**　较高工资有助于吸引更有能力的人申请职位。 [§ 28.5.3 · PDF 149](#page-b149)
+22. *核心* **工人努力程度**　高工资使失去工作的代价增加，从而激励工人付出努力。 [§ 28.5.4 · PDF 150](#page-b150)
+23. *支撑* **政策影响**　求职信息、最低工资、工会与薪酬制度都会影响自然失业率。 [§ 28.6 · PDF 151](#page-b151)
 
 <details class="recall">
   <summary>回到原书 · 小节、专栏与案例</summary>
   <div><ul>
-<li><a href="/design-notes/economics/ch28/#page-b131">28.1.1 如何衡量失业</a>　·　PDF 131</li>
-<li><a href="/design-notes/economics/ch28/#page-b135">28.1.2 失业率衡量了我们想要衡量的内容吗</a>　·　PDF 135</li>
-<li><a href="/design-notes/economics/ch28/#page-b136">28.1.3 失业者没有工作的时间有多长</a>　·　PDF 136</li>
-<li><a href="/design-notes/economics/ch28/#page-b137">28.1.4 为什么总有些人是失业者</a>　·　PDF 137</li>
-<li><a href="/design-notes/economics/ch28/#page-b138">28.2.1 为什么一些摩擦性失业是不可避免的</a>　·　PDF 138</li>
-<li><a href="/design-notes/economics/ch28/#page-b139">28.2.2 公共政策和寻找工作</a>　·　PDF 139</li>
-<li><a href="/design-notes/economics/ch28/#page-b140">28.2.3 失业保险</a>　·　PDF 140</li>
-<li><a href="/design-notes/economics/ch28/#page-b145">28.4.1 工会经济学</a>　·　PDF 145</li>
-<li><a href="/design-notes/economics/ch28/#page-b147">28.4.2 工会对经济是好是坏</a>　·　PDF 147</li>
-<li><a href="/design-notes/economics/ch28/#page-b148">28.5.1 工人健康</a>　·　PDF 148</li>
-<li><a href="/design-notes/economics/ch28/#page-b148">28.5.2 工人流动率</a>　·　PDF 148</li>
-<li><a href="/design-notes/economics/ch28/#page-b149">28.5.3 工人素质</a>　·　PDF 149</li>
-<li><a href="/design-notes/economics/ch28/#page-b149">28.5.4 工人努力程度</a>　·　PDF 149</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b131">28.1.1 如何衡量失业</a>　·　PDF 131</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b135">28.1.2 失业率衡量了我们想要衡量的内容吗</a>　·　PDF 135</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b136">28.1.3 失业者没有工作的时间有多长</a>　·　PDF 136</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b137">28.1.4 为什么总有些人是失业者</a>　·　PDF 137</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b138">28.2.1 为什么一些摩擦性失业是不可避免的</a>　·　PDF 138</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b139">28.2.2 公共政策和寻找工作</a>　·　PDF 139</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b140">28.2.3 失业保险</a>　·　PDF 140</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b145">28.4.1 工会经济学</a>　·　PDF 145</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b147">28.4.2 工会对经济是好是坏</a>　·　PDF 147</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b148">28.5.1 工人健康</a>　·　PDF 148</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b148">28.5.2 工人流动率</a>　·　PDF 148</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b149">28.5.3 工人素质</a>　·　PDF 149</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b149">28.5.4 工人努力程度</a>　·　PDF 149</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b134">男性与女性的劳动力参工率</a>　·　PDF 134</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b138">就业岗位数</a>　·　PDF 138</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b141">就业为什么下滑</a>　·　PDF 141</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b144">谁在领取最低工资</a>　·　PDF 144</p>
+</li>
+<li>
+<p><a href="/design-notes/economics/ch28/#page-b150">福特的日薪政策</a>　·　PDF 150</p>
+</li>
 </ul>
 </div>
 </details>
@@ -768,6 +882,13 @@ Richard Vedder
 <details class="recall">
   <summary>失业率下降一定表示更多人找到了工作吗？</summary>
   <div><p>有人可能停止找工作并退出劳动力。失业人数和劳动力总数都会变，判断时还要比较就业与劳动参与率。</p>
+</div>
+</details>
+
+
+<details class="recall">
+  <summary>为什么多数失业经历很短，某一周看到的失业者却多是长期失业者？</summary>
+  <div><p>全年共有55个人失业，52个人只失业一周，另外3人全年失业。按人算，短期失业者约占95%。按每周观察，4名失业者中有3名属于长期失业者，占75%。</p>
 </div>
 </details>
 
