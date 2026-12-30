@@ -7,7 +7,9 @@
 {.study-links}
 
 <div class="case-article"><p>在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“<a href="/design-notes/cases/ch11/#ref-1">[1]</a>。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。</p>
-<img class="td-image" src="/design-notes/cases/ch11/fig-11-1.svg" alt="移动端信息流中的文字、图片和视频帖子" loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+<figure id="fig-11-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-1">
+  <img src="/design-notes/cases/ch11/fig-11-1.svg" alt="移动端信息流中的文字、图片和视频帖子" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-1</span> <span class="td-fig-caption">移动端信息流中的文字、图片和视频帖子</span></figcaption>
+</figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>第一组澄清问题是了解面试官在请你设计新闻推送系统时心里想表达什么。至少，你应该弄清楚需要支持哪些功能。以下是候选人与面试官互动的一个示例：</p>
 <blockquote>
@@ -56,24 +58,33 @@
 <p>参数：</p>
 <ul>
 <li>
-<p>内容：内容是帖子的文本。</p>
+<p><code>content</code>：内容是帖子的文本。</p>
 </li>
 <li>
-<p>它用于验证 API 请求。</p>
+<p><code>auth_token</code>：它用于验证 API 请求。</p>
 </li>
 </ul>
 <p>检索 API</p>
 <p>用于检索新闻源的 API 如下所示：</p>
-<p>获取 /v1/me/feed</p>
+<div class="td-code td-code--untitled" id="td-code-354acdae-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1">
+  <div class="td-code__viewport" id="td-code-354acdae-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">GET /v1/me/feed</span></span></code></pre></div></div>
+</div>
 <p>参数：</p>
 <ul>
-<li>它用于验证 API 请求。</li>
+<li><code>auth_token</code>：它用于验证 API 请求。</li>
 </ul>
 <p>Feed publishing 订阅发布</p>
-<p>图2展示了订阅发布流程的宏观设计。</p>
-<img class="td-image" src="/design-notes/cases/ch11/fig-11-2.svg" alt="Web 服务器将发帖请求交给帖子、扇出与通知服务" loading="lazy" decoding="async"><ul>
+<p><a href="/design-notes/cases/ch11/#fig-11-2">图 11-2</a>展示了订阅发布流程的宏观设计。</p>
+<figure id="fig-11-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-2">
+  <img src="/design-notes/cases/ch11/fig-11-2.svg" alt="Web 服务器将发帖请求交给帖子、扇出与通知服务" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-2</span> <span class="td-fig-caption">Web 服务器将发帖请求交给帖子、扇出与通知服务</span></figcaption>
+</figure><ul>
 <li>
 <p>用户：用户可以在浏览器或移动应用上查看新闻推送。用户通过 API 发布了内容为“Hello”的帖子：</p>
+<div class="td-code td-code--untitled" id="td-code-354acdae-fence-2" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1">
+  <div class="td-code__viewport" id="td-code-354acdae-fence-2-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/v1/me/feed?content=Hello&amp;auth_token={auth_token}</span></span></code></pre></div></div>
+</div>
 </li>
 <li>
 <p>负载均衡器：将流量分配到 Web 服务器。</p>
@@ -92,8 +103,10 @@
 </li>
 </ul>
 <p>Newsfeed building 新闻推送构建</p>
-<p>在本节中，我们将讨论新闻推送在幕后是如何构建的。图3展示了高层设计：</p>
-<img class="td-image" src="/design-notes/cases/ch11/fig-11-3.svg" alt="获取信息流时，动态服务先读取缓存中的帖子 ID" loading="lazy" decoding="async"><ul>
+<p>在本节中，我们将讨论新闻推送在幕后是如何构建的。<a href="/design-notes/cases/ch11/#fig-11-3">图 11-3</a>展示了高层设计：</p>
+<figure id="fig-11-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-3">
+  <img src="/design-notes/cases/ch11/fig-11-3.svg" alt="获取信息流时，动态服务先读取缓存中的帖子 ID" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-3</span> <span class="td-fig-caption">获取信息流时，动态服务先读取缓存中的帖子 ID</span></figcaption>
+</figure><ul>
 <li>
 <p>用户：用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed。</p>
 </li>
@@ -114,8 +127,10 @@
 </h2>
 <p>高层设计简要涵盖了两个流程：新闻发布和新闻推送构建。在这里，我们将更深入地讨论这些话题。</p>
 <p>订阅发布深度分析</p>
-<p>图 4 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。</p>
-<img class="td-image" src="/design-notes/cases/ch11/fig-11-4.svg" alt="在发布入口验证身份、限制频率，再分发给可见的好友" loading="lazy" decoding="async"><p>服务器</p>
+<p><a href="/design-notes/cases/ch11/#fig-11-4">图 11-4</a> 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。</p>
+<figure id="fig-11-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-4">
+  <img src="/design-notes/cases/ch11/fig-11-4.svg" alt="在发布入口验证身份、限制频率，再分发给可见的好友" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-4</span> <span class="td-fig-caption">在发布入口验证身份、限制频率，再分发给可见的好友</span></figcaption>
+</figure><p>服务器</p>
 <p>除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。</p>
 <h3 id="part-10">服务<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
 </h3>
@@ -154,13 +169,17 @@
 <li>获取新闻源较慢，因为新闻源不是预先计算好的。</li>
 </ul>
 <p>我们采用混合方法，既能兼顾两者，又避免其中的陷阱。由于快速获取新闻推送至关重要，我们对大多数用户采用推送模式。对于拥有众多朋友/关注者的用户，我们允许关注者按需拉取新闻内容，以避免系统过载。一致哈希是一种有效缓解热键问题的技术，因为它有助于更均匀地分配请求和数据。</p>
-<p>让我们仔细看看图5所示的扇形服务。</p>
-<img class="td-image" src="/design-notes/cases/ch11/fig-11-5.svg" alt="从图数据库获取好友，再通过队列异步更新动态缓存" loading="lazy" decoding="async"><p>该出台服务的工作方式如下：</p>
+<p>让我们仔细看看<a href="/design-notes/cases/ch11/#fig-11-5">图 11-5</a>所示的扇形服务。</p>
+<figure id="fig-11-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-5">
+  <img src="/design-notes/cases/ch11/fig-11-5.svg" alt="从图数据库获取好友，再通过队列异步更新动态缓存" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-5</span> <span class="td-fig-caption">从图数据库获取好友，再通过队列异步更新动态缓存</span></figcaption>
+</figure><p>该出台服务的工作方式如下：</p>
 <p>从图数据库获取好友 ID。图数据库适合管理好友关系和推荐。有兴趣了解这一概念的读者应参考参考资料<a href="/design-notes/cases/ch11/#ref-2">[2]</a>。</p>
 <p>从用户缓存中获取好友信息。系统随后根据用户设置筛选出好友。比如，如果你静音了某个人，她的帖子就不会出现在你的动态消息里，尽管你们仍然是朋友。帖子不显示的另一个原因是用户可能选择性地与特定朋友分享信息，或对他人隐藏信息。</p>
 <p>将好友列表和新帖子 ID 发送到消息队列。</p>
-<p>工作者从消息队列中获取数据，并将新闻推送数据存储在新闻推送缓存中。你可以把新闻推送缓存想象成一个 &lt;post_id、user_id&gt; 的映射表。每当发布新帖子时，它都会被附加到新闻推送表中，如图 6 所示。如果我们把整个用户都存储在缓存中并发布对象，内存消耗可能会非常大。因此，只存储 ID。为了保持内存容量较小，我们设置了一个可配置的限制。用户在新闻推送中浏览成千上万条帖子的可能性很低。大多数用户只对最新内容感兴趣，因此缓存未命中率较低。</p>
-<p>在新闻源缓存中存储 &lt;post_id，user_id &gt;。图 6 展示了缓存中新闻推送的示例。</p>
+<p>工作者从消息队列中获取数据，并将新闻推送数据存储在新闻推送缓存中。你可以把新闻推送缓存想象成一个 &lt;post_id、user_id&gt; 的映射表。每当发布新帖子时，它都会被附加到新闻推送表中，如<a href="/design-notes/cases/ch11/#fig-11-6">图 11-6</a> 所示。如果我们把整个用户都存储在缓存中并发布对象，内存消耗可能会非常大。因此，只存储 ID。为了保持内存容量较小，我们设置了一个可配置的限制。用户在新闻推送中浏览成千上万条帖子的可能性很低。大多数用户只对最新内容感兴趣，因此缓存未命中率较低。</p>
+<p>在新闻源缓存中存储 &lt;post_id，user_id &gt;。<a href="/design-notes/cases/ch11/#fig-11-6">图 11-6</a> 展示了缓存中新闻推送的示例。</p>
+<figure id="fig-11-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-6">
+<div id="tbl-11-1">
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -202,9 +221,14 @@
 </table>
 </div>
 
+</div>
+<figcaption><span class="td-fig-label">图 11-6</span> <span class="td-fig-caption">信息流缓存中的帖子 ID 与用户 ID</span></figcaption>
+</figure>
 <p>新闻推送检索深度分析</p>
-<p>图 7 展示了新闻推送检索的详细设计。</p>
-<img class="td-image" src="/design-notes/cases/ch11/fig-11-6.svg" alt="读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供" loading="lazy" decoding="async"><p>如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。</p>
+<p><a href="/design-notes/cases/ch11/#fig-11-7">图 11-7</a> 展示了新闻推送检索的详细设计。</p>
+<figure id="fig-11-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-7">
+  <img src="/design-notes/cases/ch11/fig-11-7.svg?v=e35ff0df77" alt="读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-7</span> <span class="td-fig-caption">读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供</span></figcaption>
+</figure><p>如<a href="/design-notes/cases/ch11/#fig-11-7">图 11-7</a> 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。</p>
 <p>用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed</p>
 <p>负载均衡器将请求重新分配到 Web 服务器。</p>
 <p>服务器调用新闻推送服务以获取推送。</p>
@@ -212,8 +236,10 @@
 <p>用户的新闻推送不仅仅是一条信息流 ID 列表。它包含用户名、头像、帖子内容、帖子图片等。因此，新闻推送服务会从缓存（用户缓存和帖子缓存）中获取完整的用户和帖子对象，构建完全水合的新闻推送。</p>
 <p>完全填充好的新闻源以 JSON 格式返回客户端进行渲染。</p>
 <p>Cache architecture 缓存架构</p>
-<p>缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如图8所示。</p>
-<img class="td-image" src="/design-notes/cases/ch11/fig-11-7.svg" alt="信息流、内容、社交图谱、行为和计数分别缓存" loading="lazy" decoding="async"><ul>
+<p>缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如<a href="/design-notes/cases/ch11/#fig-11-8">图 11-8</a>所示。</p>
+<figure id="fig-11-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="11-8">
+  <img src="/design-notes/cases/ch11/fig-11-8.svg" alt="信息流、内容、社交图谱、行为和计数分别缓存" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 11-8</span> <span class="td-fig-caption">信息流、内容、社交图谱、行为和计数分别缓存</span></figcaption>
+</figure><ul>
 <li>
 <p>新闻推送：它存储新闻推送的 ID。</p>
 </li>
@@ -379,7 +405,7 @@
 
 ### 扇出服务的五个步骤 {#study-part-10}
 
-[回看译文](#part-10) · [图 11-5](#fig-11-5) · [表 11-1](#tbl-11-1)
+[回看译文](#part-10) · [图 11-5](#fig-11-5) · [图 11-6](#fig-11-6)
 {.study-source}
 
 22. *核心* **关系查询**　从图数据库取得好友列表。
@@ -390,7 +416,7 @@
 
 ### 读取动态的六个步骤 {#study-part-11}
 
-[回看译文](#part-11) · [图 11-6](#fig-11-6)
+[回看译文](#part-11) · [图 11-7](#fig-11-7)
 {.study-source}
 
 27. *核心* **对象组装**　列表只有 ID，展示还需要用户和帖子信息。
@@ -399,7 +425,7 @@
 
 ### 缓存的五种分工 {#study-part-12}
 
-[回看译文](#part-12) · [图 11-7](#fig-11-7)
+[回看译文](#part-12) · [图 11-8](#fig-11-8)
 {.study-source}
 
 30. *核心* **行为与计数**　行为回答谁做过什么，计数回答一共有多少次。

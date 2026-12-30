@@ -7,8 +7,10 @@
 {.study-links}
 
 <div class="case-article"><p>通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。</p>
-<p>通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-1.svg" alt="锁屏推送、短信对话与邮件收件箱中的通知" loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+<p>通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。<a href="/design-notes/cases/ch10/#fig-10-1">图 10-1</a> 展示了每种通知的示例。</p>
+<figure id="fig-10-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-1">
+  <img src="/design-notes/cases/ch10/fig-10-1.svg" alt="锁屏推送、短信对话与邮件收件箱中的通知" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-1</span> <span class="td-fig-caption">锁屏推送、短信对话与邮件收件箱中的通知</span></figcaption>
+</figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。</p>
 <blockquote>
@@ -51,7 +53,9 @@
 <p>不同类型的通知</p>
 <p>我们首先从高层次来看每种通知类型是如何工作的。</p>
 <p>推送通知</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-2.svg" alt="提供方向 APNs 提交通知，APNs 把它送到 iOS 设备" loading="lazy" decoding="async"><p>发送 iOS 推送通知主要需要三个组件：</p>
+<figure id="fig-10-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-2">
+  <img src="/design-notes/cases/ch10/fig-10-2.svg" alt="提供方向 APNs 提交通知，APNs 把它送到 iOS 设备" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-2</span> <span class="td-fig-caption">提供方向 APNs 提交通知，APNs 把它送到 iOS 设备</span></figcaption>
+</figure><p>发送 iOS 推送通知主要需要三个组件：</p>
 <ul>
 <li>
 <p>提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：</p>
@@ -64,21 +68,21 @@
 </li>
 </ul>
 <div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-0" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">{</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-1" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">},</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-2" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="2">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-2-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">}
-</span></span><span class="line"><span class="cl">}</span></span></code></pre></div></div>
+     data-td-language="json" data-td-line-count="10">
+  <div class="td-code__viewport" id="td-code-6d5bc572-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;aps&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;alert&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;Game Request&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;body&#34;</span><span class="p">:</span> <span class="s2">&#34;Bob wants to play chess&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;action-loc-key&#34;</span><span class="p">:</span> <span class="s2">&#34;PLAY&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;badge&#34;</span><span class="p">:</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
 </div>
 <ul>
 <li>
-<p>这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。</p>
+<p>APNs：这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。</p>
 </li>
 <li>
 <p>iOS 设备：它是终端客户端，负责接收推送通知。</p>
@@ -86,19 +90,33 @@
 </ul>
 <p>Android 推送通知</p>
 <p>Android 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-3.svg" alt="由 FCM 向 Android 设备投递消息" loading="lazy" decoding="async"><p>SMS message 短信消息</p>
+<figure id="fig-10-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-3">
+  <img src="/design-notes/cases/ch10/fig-10-3.svg" alt="由 FCM 向 Android 设备投递消息" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-3</span> <span class="td-fig-caption">由 FCM 向 Android 设备投递消息</span></figcaption>
+</figure><p>SMS message 短信消息</p>
 <p>对于短信，第三方短信服务如 Twilio <a href="/design-notes/cases/ch10/#ref-1">[1]</a>、Nexmo <a href="/design-notes/cases/ch10/#ref-2">[2]</a> 以及许多其他服务被广泛使用。其中大多数是商家服务。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-4.svg" alt="短信提供商把消息发送到对应手机" loading="lazy" decoding="async"><p>Email 电子邮件</p>
+<figure id="fig-10-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-4">
+  <img src="/design-notes/cases/ch10/fig-10-4.svg" alt="短信提供商把消息发送到对应手机" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-4</span> <span class="td-fig-caption">短信提供商把消息发送到对应手机</span></figcaption>
+</figure><p>Email 电子邮件</p>
 <p>虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid <a href="/design-notes/cases/ch10/#ref-3">[3]</a> 和 Mailchimp <a href="/design-notes/cases/ch10/#ref-4">[4]</a> 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-5.svg" alt="邮件服务把通知投递到用户邮箱" loading="lazy" decoding="async"><p>图 6 显示了包含所有第三方服务后的设计。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-6.svg" alt="两类移动推送、短信与邮件对应的外部服务" loading="lazy" decoding="async"><p>联系信息收集流程</p>
-<p>要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-7.svg" alt="从安装或注册事件到联系方式入库" loading="lazy" decoding="async"><p>图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-8.svg" alt="user 与 device 通过 user\_id 建立一对多关系" loading="lazy" decoding="async"><p>通知发送/接收流程</p>
+<figure id="fig-10-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-5">
+  <img src="/design-notes/cases/ch10/fig-10-5.svg" alt="邮件服务把通知投递到用户邮箱" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-5</span> <span class="td-fig-caption">邮件服务把通知投递到用户邮箱</span></figcaption>
+</figure><p><a href="/design-notes/cases/ch10/#fig-10-6">图 10-6</a> 显示了包含所有第三方服务后的设计。</p>
+<figure id="fig-10-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-6">
+  <img src="/design-notes/cases/ch10/fig-10-6.svg" alt="两类移动推送、短信与邮件对应的外部服务" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-6</span> <span class="td-fig-caption">两类移动推送、短信与邮件对应的外部服务</span></figcaption>
+</figure><p>联系信息收集流程</p>
+<p>要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如<a href="/design-notes/cases/ch10/#fig-10-7">图 10-7</a> 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。</p>
+<figure id="fig-10-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-7">
+  <img src="/design-notes/cases/ch10/fig-10-7.svg" alt="从安装或注册事件到联系方式入库" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-7</span> <span class="td-fig-caption">从安装或注册事件到联系方式入库</span></figcaption>
+</figure><p><a href="/design-notes/cases/ch10/#fig-10-8">图 10-8</a> 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。</p>
+<figure id="fig-10-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-8">
+  <img src="/design-notes/cases/ch10/fig-10-8.svg" alt="user 与 device 通过 user\_id 建立一对多关系" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-8</span> <span class="td-fig-caption">user 与 device 通过 user_id 建立一对多关系</span></figcaption>
+</figure><p>通知发送/接收流程</p>
 <p>我们首先会展示初步设计;然后，提出一些优化方案。</p>
 <p>High-level design 高层次设计</p>
-<p>图9展示了该设计，下面对每个系统组件进行了说明。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-9.svg" alt="多个上游服务通过单个通知服务器接入第三方渠道" loading="lazy" decoding="async"><p>服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。</p>
+<p><a href="/design-notes/cases/ch10/#fig-10-9">图 10-9</a>展示了该设计，下面对每个系统组件进行了说明。</p>
+<figure id="fig-10-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-9">
+  <img src="/design-notes/cases/ch10/fig-10-9.svg" alt="多个上游服务通过单个通知服务器接入第三方渠道" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-9</span> <span class="td-fig-caption">多个上游服务通过单个通知服务器接入第三方渠道</span></figcaption>
+</figure><p>服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。</p>
 <p>通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。</p>
 <p>第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。</p>
 <p>短信、电子邮件 ：用户会在设备上接收通知。</p>
@@ -127,8 +145,10 @@
 <p>引入消息队列以解耦系统组件。</p>
 </li>
 </ul>
-<p>图10展示了改进后的高级设计。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-10.svg" alt="独立缓存与数据库，各投递渠道拥有各自的队列和工作进程" loading="lazy" decoding="async"><p>按照上面的图，最好的方法是从左到右：</p>
+<p><a href="/design-notes/cases/ch10/#fig-10-10">图 10-10</a>展示了改进后的高级设计。</p>
+<figure id="fig-10-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-10">
+  <img src="/design-notes/cases/ch10/fig-10-10.svg" alt="独立缓存与数据库，各投递渠道拥有各自的队列和工作进程" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-10</span> <span class="td-fig-caption">独立缓存与数据库，各投递渠道拥有各自的队列和工作进程</span></figcaption>
+</figure><p>按照上面的图，最好的方法是从左到右：</p>
 <p>服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。</p>
 <p>通知服务器 ：它们提供以下功能：</p>
 <ul>
@@ -146,35 +166,33 @@
 </li>
 </ul>
 <p>以下是发送电子邮件的 API 示例：</p>
-<p>后</p>
-<p>Request body 请求代理</p>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-3" data-td-code data-td-code-auto-id
+<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-1" data-td-code data-td-code-auto-id
      data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-3-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">{</span></span></code></pre></div></div>
+  <div class="td-code__viewport" id="td-code-6d5bc572-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">POST https://api.example.com/v/sms/send</span></span></code></pre></div></div>
 </div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-4" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-4-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">{</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-5" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-5-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">}</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-6" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-6-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">},</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-7" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-7-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">{</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-8" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-8-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">}</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-9" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-9-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">}</span></span></code></pre></div></div>
+<blockquote>
+<p><strong>译注</strong>　原文将此例称为发送电子邮件，示例路径写作 <code>/v/sms/send</code>。这里保留原路径。</p>
+</blockquote>
+<p>请求体（Request body）</p>
+<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-2" data-td-code data-td-code-auto-id
+     data-td-language="json" data-td-line-count="17">
+  <div class="td-code__viewport" id="td-code-6d5bc572-fence-2-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;to&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;user_id&#34;</span><span class="p">:</span> <span class="mi">123456</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">],</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;from&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;email&#34;</span><span class="p">:</span> <span class="s2">&#34;from_address@example.com&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;subject&#34;</span><span class="p">:</span> <span class="s2">&#34;Hello World!&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;content&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;text/plain&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;Hello, World!&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
 </div>
 <p>缓存 ：用户信息、设备信息、通知模板都会被缓存。</p>
 <p>它存储关于用户、通知、设置等的数据。</p>
@@ -206,27 +224,32 @@
 <p>Reliability 可靠性</p>
 <p>在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。</p>
 <p>如何防止数据丢失？</p>
-<p>通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-11.svg" alt="工作进程在调用 APNs 的同时保留通知日志" loading="lazy" decoding="async"><p>收件人会只收到一次通知吗？</p>
+<p>通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如<a href="/design-notes/cases/ch10/#fig-10-11">图 10-11</a>所示。</p>
+<figure id="fig-10-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-11">
+  <img src="/design-notes/cases/ch10/fig-10-11.svg" alt="工作进程在调用 APNs 的同时保留通知日志" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-11</span> <span class="td-fig-caption">工作进程在调用 APNs 的同时保留通知日志</span></figcaption>
+</figure><p>收件人会只收到一次通知吗？</p>
 <p>简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：</p>
 <p>当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料<a href="/design-notes/cases/ch10/#ref-5">[5]</a>。</p>
 <p>附加组件和考虑因素</p>
 <p>我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。</p>
 <p>Notification template 通知模板</p>
 <p>大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。</p>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-10" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-10-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">BODY:</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-11" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-6d5bc572-fence-11-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">CTA:</span></span></code></pre></div></div>
+<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-3" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="4">
+  <div class="td-code__viewport" id="td-code-6d5bc572-fence-3-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">BODY:
+</span></span><span class="line"><span class="cl">You dreamed of it. We dared it. [ITEM NAME] is back — only until [DATE].
+</span></span><span class="line"><span class="cl">CTA:
+</span></span><span class="line"><span class="cl">Order Now. Or, Save My [ITEM NAME]</span></span></code></pre></div></div>
 </div>
 <p>使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。</p>
 <p>Notification setting 通知设置</p>
 <p>用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：</p>
-<p>频道 varchar # 推送通知、电子邮件或短信</p>
-<p>opt_in 布尔 # 选择加入以接收通知</p>
+<div class="td-code td-code--untitled" id="td-code-6d5bc572-fence-4" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="3">
+  <div class="td-code__viewport" id="td-code-6d5bc572-fence-4-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">user_id  bigInt
+</span></span><span class="line"><span class="cl">channel  varchar  # 推送通知、电子邮件或短信
+</span></span><span class="line"><span class="cl">opt_in   boolean  # 选择加入以接收通知</span></span></code></pre></div></div>
+</div>
 <p>在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。</p>
 <p>Rate limiting 速率限制</p>
 <p>为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。</p>
@@ -235,13 +258,19 @@
 <p>推送通知安全</p>
 <p>对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API <a href="/design-notes/cases/ch10/#ref-6">[6]</a>。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料<a href="/design-notes/cases/ch10/#ref-6">[6]</a>。</p>
 <p>监控排队通知</p>
-<p>一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自<a href="/design-notes/cases/ch10/#ref-7">[7]</a>）展示了待处理队列消息的示例。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-12.svg" alt="待处理消息数随时间变化，按原图趋势重绘" loading="lazy" decoding="async"><p>Events tracking 事件跟踪</p>
-<p>通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-13.svg" alt="从待发送到送达，再到点击、退订或出错的事件路径" loading="lazy" decoding="async"><h3 id="part-14">Updated design 更新设计<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
+<p>一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。<a href="/design-notes/cases/ch10/#fig-10-12">图 10-12</a>（出自<a href="/design-notes/cases/ch10/#ref-7">[7]</a>）展示了待处理队列消息的示例。</p>
+<figure id="fig-10-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-12">
+  <img src="/design-notes/cases/ch10/fig-10-12.svg" alt="待处理消息数随时间变化，按原图趋势重绘" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-12</span> <span class="td-fig-caption">待处理消息数随时间变化，按原图趋势重绘</span></figcaption>
+</figure><p>Events tracking 事件跟踪</p>
+<p>通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。<a href="/design-notes/cases/ch10/#fig-10-13">图 10-13</a> 展示了可能用于分析目的跟踪的事件示例。</p>
+<figure id="fig-10-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-13">
+  <img src="/design-notes/cases/ch10/fig-10-13.svg" alt="从待发送到送达，再到点击、退订或出错的事件路径" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-13</span> <span class="td-fig-caption">从待发送到送达，再到点击、退订或出错的事件路径</span></figcaption>
+</figure><h3 id="part-14">Updated design 更新设计<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h3>
-<p>综合来看，图14展示了更新后的通知系统设计。</p>
-<img class="td-image" src="/design-notes/cases/ch10/fig-10-14.svg" alt="以 iOS 推送为例，加入鉴权、限流、失败重试、模板、日志和分析" loading="lazy" decoding="async"><p>在这一设计中，与之前的设计相比，增加了许多新的组件。</p>
+<p>综合来看，<a href="/design-notes/cases/ch10/#fig-10-14">图 10-14</a>展示了更新后的通知系统设计。</p>
+<figure id="fig-10-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="10-14">
+  <img src="/design-notes/cases/ch10/fig-10-14.svg" alt="以 iOS 推送为例，加入鉴权、限流、失败重试、模板、日志和分析" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 10-14</span> <span class="td-fig-caption">以 iOS 推送为例，加入鉴权、限流、失败重试、模板、日志和分析</span></figcaption>
+</figure><p>在这一设计中，与之前的设计相比，增加了许多新的组件。</p>
 <ul>
 <li>
 <p>通知服务器配备了两个关键功能：身份验证和速率限制。</p>

@@ -79,12 +79,12 @@
 <p>在高层面上，设计分为两个流程：新闻发布和新闻推送构建。</p>
 <p>动态发布：当用户发布帖子时，相关数据会被写入缓存/数据库，帖子也会被添加到好友的新闻推送中。</p>
 <p>动态消息构建：新闻源通过按逆时间顺序汇总好友的帖子来构建。</p>
-<p>图1和图2分别展示了新闻发布和新闻推送构建流程的高级设计。</p>
-<p><strong>图 3-1.</strong> 发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。</p>
-<img class="td-image" src="/design-notes/cases/ch3/fig-3-1.svg" alt="发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。" loading="lazy" decoding="async"><p>图1</p>
-<p><strong>图 3-2.</strong> 构建动态流的总体设计。动态流服务从动态流缓存读取数据。</p>
-<img class="td-image" src="/design-notes/cases/ch3/fig-3-2.svg" alt="构建动态流的总体设计。动态流服务从动态流缓存读取数据。" loading="lazy" decoding="async"><p>图2</p>
-<h3 id="deep-dive">第三步　深入设计关键组件<a class="td-heading-self-link" href="#deep-dive" aria-label="链接到此标题"></a>
+<p><a href="/design-notes/cases/ch3/#fig-3-1">图 3-1</a>和<a href="/design-notes/cases/ch3/#fig-3-2">图 3-2</a>分别展示了新闻发布和新闻推送构建流程的高级设计。</p>
+<figure id="fig-3-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-1">
+  <img src="/design-notes/cases/ch3/fig-3-1.svg" alt="发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-1</span> <span class="td-fig-caption">发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。</span></figcaption>
+</figure><figure id="fig-3-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-2">
+  <img src="/design-notes/cases/ch3/fig-3-2.svg" alt="构建动态流的总体设计。动态流服务从动态流缓存读取数据。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-2</span> <span class="td-fig-caption">构建动态流的总体设计。动态流服务从动态流缓存读取数据。</span></figcaption>
+</figure><h3 id="deep-dive">第三步　深入设计关键组件<a class="td-heading-self-link" href="#deep-dive" aria-label="链接到此标题"></a>
 </h3>
 <p>在此阶段，您和面试官应已实现以下目标：</p>
 <p>就总体目标和功能范围达成一致</p>
@@ -104,12 +104,12 @@
 <p>新闻推送检索</p>
 </li>
 </ol>
-<p>图 3 和图 4 展示了这两种使用场景的详细设计，将在“设计新闻源系统”章节中详细说明。</p>
-<p><strong>图 3-3.</strong> 发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。</p>
-<img class="td-image" src="/design-notes/cases/ch3/fig-3-3.svg" alt="发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。" loading="lazy" decoding="async"><p>图3</p>
-<p><strong>图 3-4.</strong> 读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。</p>
-<img class="td-image" src="/design-notes/cases/ch3/fig-3-4.svg" alt="读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。" loading="lazy" decoding="async"><p>图4</p>
-<h3 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
+<p><a href="/design-notes/cases/ch3/#fig-3-3">图 3-3</a> 和<a href="/design-notes/cases/ch3/#fig-3-4">图 3-4</a> 展示了这两种使用场景的详细设计，将在“设计新闻源系统”章节中详细说明。</p>
+<figure id="fig-3-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-3">
+  <img src="/design-notes/cases/ch3/fig-3-3.svg" alt="发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-3</span> <span class="td-fig-caption">发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。</span></figcaption>
+</figure><figure id="fig-3-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="3-4">
+  <img src="/design-notes/cases/ch3/fig-3-4.svg" alt="读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 3-4</span> <span class="td-fig-caption">读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。</span></figcaption>
+</figure><h3 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
 </h3>
 <p>在最后一步，面试官可能会问你一些后续问题，或者允许你讨论其他补充点。以下是一些可遵循的指导：</p>
 <p>面试官可能希望你识别系统瓶颈并讨论潜在改进。永远不要说你的设计完美无缺，也别说什么都没法改进。总有需要改进的地方。这是一个展示批判性思维、留下良好最终印象的绝佳机会。</p>

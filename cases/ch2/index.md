@@ -137,8 +137,9 @@
 <li>1 ms = 10⁻³ 秒 = 1,000 µs = 1,000,000 ns。</li>
 </ul>
 <p>谷歌的一位软件工程师做了一个工具，把迪恩博士列出的延迟数据画了出来。这个工具还考虑了各项操作的耗时如何随年份变化。<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>展示的是 2020 年的情况 <a href="/design-notes/cases/ch2/#ref-3">[3]</a>。</p>
-<p><strong>图 2-1.</strong> 常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。</p>
-<img class="td-image" src="/design-notes/cases/ch2/fig-2-1.svg" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><p>从<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>可以得出几点结论。</p>
+<figure id="fig-2-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="2-1">
+  <img src="/design-notes/cases/ch2/fig-2-1.svg" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 2-1</span> <span class="td-fig-caption">常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。</span></figcaption>
+</figure><p>从<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>可以得出几点结论。</p>
 <ul>
 <li>内存快，磁盘慢。</li>
 <li>尽量避免磁盘寻道。</li>

@@ -8,7 +8,9 @@
 
 <div class="case-article"><p>在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。</p>
 <p>以下是一些唯一 ID 的示例：</p>
-<img class="td-image" src="/design-notes/cases/ch7/fig-7-1.svg" alt="用户表中的五个唯一标识符" loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+<figure id="fig-7-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="7-1">
+  <img src="/design-notes/cases/ch7/fig-7-1.svg" alt="用户表中的五个唯一标识符" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 7-1</span> <span class="td-fig-caption">用户表中的五个唯一标识符</span></figcaption>
+</figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>提出澄清性问题是应对任何系统设计面试问题的第一步。以下是候选人与面试官互动的一个示例：</p>
 <blockquote>
@@ -68,8 +70,10 @@
 <p>让我们来看看它们各自的运作方式，以及每种选项的优缺点。</p>
 <h3 id="part-4">多主复制<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
 </h3>
-<p>如图2所示，第一种方法是多主复制。</p>
-<img class="td-image" src="/design-notes/cases/ch7/fig-7-2.svg" alt="两台 MySQL 服务器分别生成奇数和偶数" loading="lazy" decoding="async"><p>这种方法利用了数据库的 auto_increment 功能。我们不是将下一个 ID 增加 1，而是增加 k，其中 k 是正在使用的数据库服务器数量。如图 2 所示，下一个要生成的 ID 等于同一服务器上一个 ID 加 2。这解决了一些可扩展性问题，因为 ID 可以随数据库服务器数量扩展。然而，这种策略存在一些主要缺点：</p>
+<p>如<a href="/design-notes/cases/ch7/#fig-7-2">图 7-2</a>所示，第一种方法是多主复制。</p>
+<figure id="fig-7-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="7-2">
+  <img src="/design-notes/cases/ch7/fig-7-2.svg" alt="两台 MySQL 服务器分别生成奇数和偶数" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 7-2</span> <span class="td-fig-caption">两台 MySQL 服务器分别生成奇数和偶数</span></figcaption>
+</figure><p>这种方法利用了数据库的 auto_increment 功能。我们不是将下一个 ID 增加 1，而是增加 k，其中 k 是正在使用的数据库服务器数量。如<a href="/design-notes/cases/ch7/#fig-7-2">图 7-2</a> 所示，下一个要生成的 ID 等于同一服务器上一个 ID 加 2。这解决了一些可扩展性问题，因为 ID 可以随数据库服务器数量扩展。然而，这种策略存在一些主要缺点：</p>
 <ul>
 <li>
 <p>多个数据中心难以扩展</p>
@@ -82,8 +86,10 @@
 </li>
 </ul>
 <p>UUID 是获取唯一 ID 的另一种简单方式。UUID 是一个 128 位的数字，用于识别计算机系统中的信息。UUID 被串通的可能性非常低。引用维基百科的话：“在每秒产生 10 亿个 UUID 持续约 100 年后，产生单一重复的概率会达到 50%”<a href="/design-notes/cases/ch7/#ref-1">[1]</a>。</p>
-<p>这里有一个 UUID 的示例：09c93e62-50b4-468d-bf8a-c07e1040bfb2。UUID 可以在服务器之间无需协调的情况下独立生成。图 3 展示了 UUID 的设计。</p>
-<img class="td-image" src="/design-notes/cases/ch7/fig-7-3.svg" alt="每台 Web 服务器都有自己的 ID 生成器" loading="lazy" decoding="async"><p>在这种设计中，每个 Web 服务器都包含一个 ID 生成器，而 Web 服务器负责独立生成 ID。</p>
+<p>这里有一个 UUID 的示例：09c93e62-50b4-468d-bf8a-c07e1040bfb2。UUID 可以在服务器之间无需协调的情况下独立生成。<a href="/design-notes/cases/ch7/#fig-7-3">图 7-3</a> 展示了 UUID 的设计。</p>
+<figure id="fig-7-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="7-3">
+  <img src="/design-notes/cases/ch7/fig-7-3.svg" alt="每台 Web 服务器都有自己的 ID 生成器" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 7-3</span> <span class="td-fig-caption">每台 Web 服务器都有自己的 ID 生成器</span></figcaption>
+</figure><p>在这种设计中，每个 Web 服务器都包含一个 ID 生成器，而 Web 服务器负责独立生成 ID。</p>
 <p>优点：</p>
 <ul>
 <li>
@@ -107,7 +113,9 @@
 </ul>
 <p>Ticket Server 工单服务器</p>
 <p>工单服务器是生成唯一 ID 的另一种有趣方式。Flicker 开发了用于生成分布式主键的工单服务器<a href="/design-notes/cases/ch7/#ref-2">[2]</a>。值得一提的是该系统的运作方式。</p>
-<img class="td-image" src="/design-notes/cases/ch7/fig-7-4.svg" alt="四台 Web 服务器向同一个发号服务申请 ID" loading="lazy" decoding="async"><p>其理念是在单一数据库服务器（工单服务器）中使用集中式 auto_increment 功能。想了解更多相关内容，请参阅 fllicker 的工程博客文章 <a href="/design-notes/cases/ch7/#ref-2">[2]</a>。</p>
+<figure id="fig-7-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="7-4">
+  <img src="/design-notes/cases/ch7/fig-7-4.svg" alt="四台 Web 服务器向同一个发号服务申请 ID" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 7-4</span> <span class="td-fig-caption">四台 Web 服务器向同一个发号服务申请 ID</span></figcaption>
+</figure><p>其理念是在单一数据库服务器（工单服务器）中使用集中式 auto_increment 功能。想了解更多相关内容，请参阅 fllicker 的工程博客文章 <a href="/design-notes/cases/ch7/#ref-2">[2]</a>。</p>
 <p>优点：</p>
 <ul>
 <li>
@@ -123,8 +131,10 @@
 </ul>
 <p>推特的“雪花式”做法</p>
 <p>上述方法为我们提供了一些关于不同 ID 生成系统如何工作的概念。然而，没有一个符合我们的具体要求;因此，我们需要另一种方法。Twitter 独特的 ID 生成系统“snowflake”<a href="/design-notes/cases/ch7/#ref-3">[3]</a> 令人鼓舞，能够满足我们的需求。</p>
-<p>分而治之，是我们的好朋友。我们不是直接生成一个 ID，而是将 ID 划分为不同的部分。图 5 显示了 64 位 ID 的布局。</p>
-<img class="td-image" src="/design-notes/cases/ch7/fig-7-5.svg" alt="64 位 ID 从高位到低位的五个字段" loading="lazy" decoding="async"><p>每个部分将在下面进行说明。</p>
+<p>分而治之，是我们的好朋友。我们不是直接生成一个 ID，而是将 ID 划分为不同的部分。<a href="/design-notes/cases/ch7/#fig-7-5">图 7-5</a> 显示了 64 位 ID 的布局。</p>
+<figure id="fig-7-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="7-5">
+  <img src="/design-notes/cases/ch7/fig-7-5.svg" alt="64 位 ID 从高位到低位的五个字段" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 7-5</span> <span class="td-fig-caption">64 位 ID 从高位到低位的五个字段</span></figcaption>
+</figure><p>每个部分将在下面进行说明。</p>
 <ul>
 <li>
 <p>符号位：1位。它永远都是 0。这保留给未来用途。它有可能用于区分带符号和无符号数字。</p>
@@ -145,11 +155,15 @@
 <h2 id="part-8">第三步　深入设计<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
 </h2>
 <p>在高层设计中，我们讨论了在分布式系统中设计唯一 ID 生成器的多种方案。我们最终采用了基于 Twitter 雪花 ID 生成器的方法。让我们深入探讨设计。为了让我们回忆一下，下面重新列出了设计图。</p>
-<img class="td-image" src="/design-notes/cases/ch7/fig-7-6.svg" alt="启动时配置位置字段，运行时更新时间和序列" loading="lazy" decoding="async"><p>数据中心 ID 和机器 ID 在启动时选择，通常在系统运行后固定。数据中心 ID 和机器 ID 的任何更改都需要仔细审查，因为这些值的意外更改可能导致 ID 冲突。时间戳和序列号在 ID 生成器运行时生成。</p>
+<figure id="fig-7-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="7-6">
+  <img src="/design-notes/cases/ch7/fig-7-6.svg" alt="启动时配置位置字段，运行时更新时间和序列" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 7-6</span> <span class="td-fig-caption">启动时配置位置字段，运行时更新时间和序列</span></figcaption>
+</figure><p>数据中心 ID 和机器 ID 在启动时选择，通常在系统运行后固定。数据中心 ID 和机器 ID 的任何更改都需要仔细审查，因为这些值的意外更改可能导致 ID 冲突。时间戳和序列号在 ID 生成器运行时生成。</p>
 <h3 id="part-9">Timestamp 时间戳<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
 </h3>
-<p>最重要的 41 位组成了时间戳部分。随着时间戳的增长，ID 可以按时间排序。图 7 展示了二进制表示如何转换为 UTC 的示例。你也可以用类似的方法将 UTC 转换回二进制表示。</p>
-<img class="td-image" src="/design-notes/cases/ch7/fig-7-7.svg" alt="提取时间字段，转成十进制后加上纪元，得到 UTC 时间" loading="lazy" decoding="async"><p>可用41位表示的最大时间戳为</p>
+<p>最重要的 41 位组成了时间戳部分。随着时间戳的增长，ID 可以按时间排序。<a href="/design-notes/cases/ch7/#fig-7-7">图 7-7</a> 展示了二进制表示如何转换为 UTC 的示例。你也可以用类似的方法将 UTC 转换回二进制表示。</p>
+<figure id="fig-7-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="7-7">
+  <img src="/design-notes/cases/ch7/fig-7-7.svg" alt="提取时间字段，转成十进制后加上纪元，得到 UTC 时间" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 7-7</span> <span class="td-fig-caption">提取时间字段，转成十进制后加上纪元，得到 UTC 时间</span></figcaption>
+</figure><p>可用41位表示的最大时间戳为</p>
 <p>毫秒（ms），这样我们得到： ~ 69 年 = 2199023255551 毫秒 / 1000 / 365 天 / 24 小时 / 3600 秒 。这意味着 ID 生成器可以使用 69 年，而将自定义的纪元时间设在接近今天日期，可以延迟溢出时间。经过 69 年，我们将需要一个新的纪元时间，或者采用其他技术来迁移身份证。</p>
 <h3 id="part-10">Sequence number 序列号<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
 </h3>

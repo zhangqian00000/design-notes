@@ -74,21 +74,28 @@
 <li>URL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样：</li>
 </ul>
 <div class="td-code td-code--untitled" id="td-code-de483337-fence-0" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-de483337-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">POST api/v1/data/shorten</span></span></code></pre></div></div>
+     data-td-language="text" data-td-line-count="3">
+  <div class="td-code__viewport" id="td-code-de483337-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">POST api/v1/data/shorten
+</span></span><span class="line"><span class="cl">- request parameter: {longUrl: longURLString}
+</span></span><span class="line"><span class="cl">- return: shortURL</span></span></code></pre></div></div>
 </div>
 <ul>
 <li>URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样：</li>
 </ul>
 <div class="td-code td-code--untitled" id="td-code-de483337-fence-1" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-de483337-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">GET api/v1/shortUrl</span></span></code></pre></div></div>
+     data-td-language="text" data-td-line-count="2">
+  <div class="td-code__viewport" id="td-code-de483337-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">GET api/v1/shortUrl
+</span></span><span class="line"><span class="cl">- return: longURL for HTTP redirection</span></span></code></pre></div></div>
 </div>
 <h3 id="part-5">重定向<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
 </h3>
-<p>图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。</p>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-1.svg" alt="响应中的状态码和 Location 字段指明跳转方式与目标" loading="lazy" decoding="async"><p>客户端与服务器之间的详细通信如图 2 所示。</p>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-2.svg" alt="浏览器先访问短网址服务，再请求目标站点" loading="lazy" decoding="async"><p>这里值得讨论的是301重定向和302重定向。</p>
+<p><a href="/design-notes/cases/ch8/#fig-8-1">图 8-1</a> 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。</p>
+<figure id="fig-8-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-1">
+  <img src="/design-notes/cases/ch8/fig-8-1.svg" alt="响应中的状态码和 Location 字段指明跳转方式与目标" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-1</span> <span class="td-fig-caption">响应中的状态码和 Location 字段指明跳转方式与目标</span></figcaption>
+</figure><p>客户端与服务器之间的详细通信如<a href="/design-notes/cases/ch8/#fig-8-2">图 8-2</a> 所示。</p>
+<figure id="fig-8-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-2">
+  <img src="/design-notes/cases/ch8/fig-8-2.svg" alt="浏览器先访问短网址服务，再请求目标站点" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-2</span> <span class="td-fig-caption">浏览器先访问短网址服务，再请求目标站点</span></figcaption>
+</figure><p>这里值得讨论的是301重定向和302重定向。</p>
 <p>重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。</p>
 <p>重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。</p>
 <p>每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。</p>
@@ -103,8 +110,10 @@
 </ul>
 <h3 id="part-6">缩短<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
-<p>假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 <em>hashValue</em>，如图 3 所示。</p>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-3.svg" alt="将长网址映射为短码，再拼接短域名" loading="lazy" decoding="async"><p>哈希函数必须满足以下要求：</p>
+<p>假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 <em>hashValue</em>，如<a href="/design-notes/cases/ch8/#fig-8-3">图 8-3</a> 所示。</p>
+<figure id="fig-8-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-3">
+  <img src="/design-notes/cases/ch8/fig-8-3.svg" alt="将长网址映射为短码，再拼接短域名" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-3</span> <span class="td-fig-caption">将长网址映射为短码，再拼接短域名</span></figcaption>
+</figure><p>哈希函数必须满足以下要求：</p>
 <ul>
 <li>
 <p>每个 longURL 必须被哈希为一个 hashValue。</p>
@@ -119,8 +128,10 @@
 <p>到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。</p>
 <h3 id="part-8">Data model 数据模型<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
 </h3>
-<p>在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。</p>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-4.svg" alt="url 表以 id 为主键，另外两列保存短码和原地址" loading="lazy" decoding="async"><p>Hash function 哈希函数</p>
+<p>在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。<a href="/design-notes/cases/ch8/#fig-8-4">图 8-4</a> 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。</p>
+<figure id="fig-8-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-4">
+  <img src="/design-notes/cases/ch8/fig-8-4.svg" alt="url 表以 id 为主键，另外两列保存短码和原地址" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-4</span> <span class="td-fig-caption">url 表以 id 为主键，另外两列保存短码和原地址</span></figcaption>
+</figure><p>Hash function 哈希函数</p>
 <p>哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。</p>
 <p>哈希值长度</p>
 <p>hashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 + 26 + 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。</p>
@@ -201,8 +212,10 @@
 
 <p>表2</p>
 <p>如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？</p>
-<p>第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。</p>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-5.svg" alt="发现候选短码已占用时，修改输入并重新计算" loading="lazy" decoding="async"><p>这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器<a href="/design-notes/cases/ch8/#ref-2">[2]</a>的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料<a href="/design-notes/cases/ch8/#ref-2">[2]</a>。</p>
+<p>第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在<a href="/design-notes/cases/ch8/#fig-8-5">图 8-5</a>中进行了说明。</p>
+<figure id="fig-8-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-5">
+  <img src="/design-notes/cases/ch8/fig-8-5.svg" alt="发现候选短码已占用时，修改输入并重新计算" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-5</span> <span class="td-fig-caption">发现候选短码已占用时，修改输入并重新计算</span></figcaption>
+</figure><p>这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器<a href="/design-notes/cases/ch8/#ref-2">[2]</a>的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料<a href="/design-notes/cases/ch8/#ref-2">[2]</a>。</p>
 <p>改装</p>
 <p>基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。</p>
 <ul>
@@ -210,10 +223,12 @@
 <p>从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、&hellip;、9-9、10-a、11-b、&hellip;、35-z、36-A、&hellip;、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。</p>
 </li>
 <li>
-<p>在 62 进制表示中。图 6 显示了对话过程。</p>
+<p>在 62 进制表示中。<a href="/design-notes/cases/ch8/#fig-8-6">图 8-6</a> 显示了对话过程。</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-6.svg" alt="连续除以 62，把余数从下往上读成 2TX" loading="lazy" decoding="async"><ul>
+<figure id="fig-8-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-6">
+  <img src="/design-notes/cases/ch8/fig-8-6.svg" alt="连续除以 62，把余数从下往上读成 2TX" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-6</span> <span class="td-fig-caption">连续除以 62，把余数从下往上读成 2TX</span></figcaption>
+</figure><ul>
 <li>因此，短 URL 为 <a href="https://tinyurl.com/">https://tinyurl.com/</a> 2TX</li>
 </ul>
 <h3 id="part-12">两种方法的比较<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
@@ -250,8 +265,10 @@
 
 <p>表3</p>
 <p>URL 缩短深度解析</p>
-<p>作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。</p>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-7.svg" alt="先检查长网址是否已存在，只有新网址需要申请 ID" loading="lazy" decoding="async"><ul>
+<p>作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（<a href="/design-notes/cases/ch8/#fig-8-7">图 8-7</a>）以展示这一流动过程。</p>
+<figure id="fig-8-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-7">
+  <img src="/design-notes/cases/ch8/fig-8-7.svg" alt="先检查长网址是否已存在，只有新网址需要申请 ID" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-7</span> <span class="td-fig-caption">先检查长网址是否已存在，只有新网址需要申请 ID</span></figcaption>
+</figure><ul>
 <li>
 <p>LongURL 是输入。</p>
 </li>
@@ -308,8 +325,10 @@
 <p>表4</p>
 <p>值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。</p>
 <p>URL 重定向深度解析</p>
-<p>图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。</p>
-<img class="td-image" src="/design-notes/cases/ch8/fig-8-8.svg" alt="负载均衡器转发请求，Web 服务器先查缓存，再查数据库" loading="lazy" decoding="async"><p>URL 重定向的流程总结如下：</p>
+<p><a href="/design-notes/cases/ch8/#fig-8-8">图 8-8</a> 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。</p>
+<figure id="fig-8-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-8">
+  <img src="/design-notes/cases/ch8/fig-8-8.svg" alt="负载均衡器转发请求，Web 服务器先查缓存，再查数据库" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 8-8</span> <span class="td-fig-caption">负载均衡器转发请求，Web 服务器先查缓存，再查数据库</span></figcaption>
+</figure><p>URL 重定向的流程总结如下：</p>
 <ul>
 <li>
 <p>用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu</p>

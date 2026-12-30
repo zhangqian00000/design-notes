@@ -7,8 +7,10 @@
 {.study-links}
 
 <div class="case-article"><p>在本章中，我们聚焦于网页爬虫设计：一个有趣且经典的系统设计面试问题。</p>
-<p>蜘蛛网爬行者被称为机器人或蜘蛛。它被搜索引擎广泛用于发现网络上的新内容或更新内容。内容可以是网页、图片、视频、PDF 文件等。网页爬虫首先收集几个网页，然后点击这些页面上的链接收集新内容。图 1 展示了爬行过程的视觉示例。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-1.svg" alt="从起始页出发，沿超链接逐层发现新网址" loading="lazy" decoding="async"><p>爬行车被用于多种用途：</p>
+<p>蜘蛛网爬行者被称为机器人或蜘蛛。它被搜索引擎广泛用于发现网络上的新内容或更新内容。内容可以是网页、图片、视频、PDF 文件等。网页爬虫首先收集几个网页，然后点击这些页面上的链接收集新内容。<a href="/design-notes/cases/ch9/#fig-9-1">图 9-1</a> 展示了爬行过程的视觉示例。</p>
+<figure id="fig-9-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-1">
+  <img src="/design-notes/cases/ch9/fig-9-1.svg" alt="从起始页出发，沿超链接逐层发现新网址" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-1</span> <span class="td-fig-caption">从起始页出发，沿超链接逐层发现新网址</span></figcaption>
+</figure><p>爬行车被用于多种用途：</p>
 <ul>
 <li>
 <p>搜索引擎索引：这是最常见的使用场景。爬虫收集网页以创建搜索引擎的本地索引。例如，Googlebot 是谷歌搜索引擎背后的网络爬虫。</p>
@@ -95,8 +97,10 @@
 </li>
 </ul>
 <p>第二步　提出总体设计并达成共识。</p>
-<p>一旦需求明确，我们就进入高层设计阶段。受以往关于网页爬虫的研究<a href="/design-notes/cases/ch9/#ref-4">[4]</a><a href="/design-notes/cases/ch9/#ref-5">[5]</a>启发，我们提出了如图2所示的高级设计方案。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-2.svg" alt="从种子网址到内容存储与链接回流的整体架构" loading="lazy" decoding="async"><p>首先，我们会探讨每个设计组件，以了解它们的功能。然后，我们会一步步分析爬虫工作流程。</p>
+<p>一旦需求明确，我们就进入高层设计阶段。受以往关于网页爬虫的研究<a href="/design-notes/cases/ch9/#ref-4">[4]</a><a href="/design-notes/cases/ch9/#ref-5">[5]</a>启发，我们提出了如<a href="/design-notes/cases/ch9/#fig-9-2">图 9-2</a>所示的高级设计方案。</p>
+<figure id="fig-9-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-2">
+  <img src="/design-notes/cases/ch9/fig-9-2.svg" alt="从种子网址到内容存储与链接回流的整体架构" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-2</span> <span class="td-fig-caption">从种子网址到内容存储与链接回流的整体架构</span></figcaption>
+</figure><p>首先，我们会探讨每个设计组件，以了解它们的功能。然后，我们会一步步分析爬虫工作流程。</p>
 <p>Seed URLs 种子 URL</p>
 <p>网页爬虫以种子 URL 作为爬取过程的起点。例如，要从某所大学的网站上爬取所有网页，选择种子网址的一个直观方法是使用该大学的域名。</p>
 <p>要爬取整个网络，我们需要在选择种子 URL 时发挥创造性。一个好的种子 URL 可以作为爬虫尽可能多地遍历链接的良好起点。一般策略是将整个 URL 空间划分为更小的空间。第一种建议的方法基于地区性，因为不同国家可能拥有不同的热门网站。另一种方法是根据主题选择种子 URL;例如，我们可以将 URL 空间划分为购物、体育、医疗保健等。种子 URL 选择是一个开放式问题。你并不被要求给出完美的答案。就大声思考吧。</p>
@@ -121,8 +125,10 @@
 </li>
 </ul>
 <p>提取器</p>
-<p>URL 提取器解析并提取 HTML 页面中的链接。图 3 展示了链路提取过程的一个示例。通过添加 “https://en.wikipedia.org” 前缀，相对路径转换为绝对 URL。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-3.svg" alt="维基百科页面中四条相对路径与对应的绝对网址" loading="lazy" decoding="async"><p>过滤器</p>
+<p>URL 提取器解析并提取 HTML 页面中的链接。<a href="/design-notes/cases/ch9/#fig-9-3">图 9-3</a> 展示了链路提取过程的一个示例。通过添加 “https://en.wikipedia.org” 前缀，相对路径转换为绝对 URL。</p>
+<figure id="fig-9-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-3">
+  <img src="/design-notes/cases/ch9/fig-9-3.svg" alt="维基百科页面中四条相对路径与对应的绝对网址" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-3</span> <span class="td-fig-caption">维基百科页面中四条相对路径与对应的绝对网址</span></figcaption>
+</figure><p>过滤器</p>
 <p>URL 过滤器排除了“黑名单”站点中的某些内容类型、文件扩展名、错误链接和 URL。</p>
 <p>已见的网址？</p>
 <p>“已见 URL？”是一种数据结构，用于跟踪在前沿地区或已访问的 URL。“URL Seen？”有助于避免重复添加同一个 URL，因为这会增加服务器负载并引发潜在的无限循环。</p>
@@ -132,8 +138,10 @@
 <p>URL 存储存储已访问过的 URL。</p>
 <p>到目前为止，我们已经讨论了每一个系统组件。接下来，我们把它们组合起来，解释工作流程。</p>
 <p>爬虫工作流程</p>
-<p>为了更好地分步骤说明工作流程，设计图中添加了序列号，如图4所示。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-4.svg" alt="按编号追踪一次下载及新链接重新入队的过程" loading="lazy" decoding="async"><p>步骤 1：向 URL 前沿添加种子 URL</p>
+<p>为了更好地分步骤说明工作流程，设计图中添加了序列号，如<a href="/design-notes/cases/ch9/#fig-9-4">图 9-4</a>所示。</p>
+<figure id="fig-9-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-4">
+  <img src="/design-notes/cases/ch9/fig-9-4.svg" alt="按编号追踪一次下载及新链接重新入队的过程" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-4</span> <span class="td-fig-caption">按编号追踪一次下载及新链接重新入队的过程</span></figcaption>
+</figure><p>步骤 1：向 URL 前沿添加种子 URL</p>
 <p>步骤 2：HTML Downloader 从 URL Frontier 获取 URL 列表。</p>
 <p>步骤 3：HTML 下载器从 DNS 解析器获取 URL 的 IP 地址并开始下载。</p>
 <p>步骤 4：内容解析器解析 HTML 页面并检查页面是否格式不佳。</p>
@@ -180,17 +188,21 @@
 <p>你可以把网络想象成一个有向图，网页充当节点，而超链接（URL）则是边。爬行过程可以看作是将有向图从一个网页遍历到另一个网页。两种常见的图遍历算法是 DFS 和 BFS。然而，DFS 通常不是个好选择，因为 DFS 的深度可能非常深。</p>
 <p>BFS 通常被网页爬虫使用，采用先进先出（FIFO）队列实现。在 FIFO 队列中，URL 按其排队顺序被取消排队。然而，这种实现存在两个问题：</p>
 <ul>
-<li>来自同一网页的大多数链接都会被链接回同一个主机。在图 5 中，wikipedia.com 中的所有链接都是内部链接，使爬虫忙于处理来自同一主机（wikipedia.com）的 URL。当爬虫尝试并行下载网页时，维基百科服务器将被大量请求淹没。这被视为“不礼貌”。</li>
+<li>来自同一网页的大多数链接都会被链接回同一个主机。在<a href="/design-notes/cases/ch9/#fig-9-5">图 9-5</a> 中，wikipedia.com 中的所有链接都是内部链接，使爬虫忙于处理来自同一主机（wikipedia.com）的 URL。当爬虫尝试并行下载网页时，维基百科服务器将被大量请求淹没。这被视为“不礼貌”。</li>
 </ul>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-5.svg" alt="站内链接层层展开，队列中可能连续出现同一台主机" loading="lazy" decoding="async"><ul>
+<figure id="fig-9-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-5">
+  <img src="/design-notes/cases/ch9/fig-9-5.svg" alt="站内链接层层展开，队列中可能连续出现同一台主机" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-5</span> <span class="td-fig-caption">站内链接层层展开，队列中可能连续出现同一台主机</span></figcaption>
+</figure><ul>
 <li>标准 BFS 不考虑 URL 的优先级。网络庞大，并非每个页面的质量和重要性都相同。因此，我们可能希望根据 URL 的页面排名、网站流量、更新频率等来排序优先级。</li>
 </ul>
 <p>边界</p>
 <p>URL Frontier 有助于解决这些问题。URL 前沿是一种用于存储待下载 URL 的数据结构。URL 前沿是确保礼貌、URL 优先级和新鲜性的重要组成部分。参考资料中提及了几篇关于 URL 前沿的值得注意的论文<a href="/design-notes/cases/ch9/#ref-5">[5]</a><a href="/design-notes/cases/ch9/#ref-9">[9]</a>。这些论文的研究结果如下：</p>
 <p>Politeness 礼貌</p>
 <p>一般来说，网络爬虫应避免在短时间内向同一托管服务器发送过多请求。发送过多请求被视为“不礼貌”，甚至被视为拒绝服务（DOS）攻击。例如，毫无限制地，爬虫可以每秒向同一网站发送数千个请求。这可能会让网络服务器不堪重负。</p>
-<p>强制礼貌的基本理念是一次从同一主机下载一页。两个下载任务之间可以添加延迟。礼貌约束通过维护从网站主机名到下载（工作）线程的映射来实现。每个下载线程都有独立的 FIFO 队列，只下载从该队列获得的 URL。图 6 展示了管理礼貌的设计。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-6.svg" alt="队列路由器按主机分流，各工作线程按间隔取出网址" loading="lazy" decoding="async"><ul>
+<p>强制礼貌的基本理念是一次从同一主机下载一页。两个下载任务之间可以添加延迟。礼貌约束通过维护从网站主机名到下载（工作）线程的映射来实现。每个下载线程都有独立的 FIFO 队列，只下载从该队列获得的 URL。<a href="/design-notes/cases/ch9/#fig-9-6">图 9-6</a> 展示了管理礼貌的设计。</p>
+<figure id="fig-9-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-6">
+  <img src="/design-notes/cases/ch9/fig-9-6.svg" alt="队列路由器按主机分流，各工作线程按间隔取出网址" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-6</span> <span class="td-fig-caption">队列路由器按主机分流，各工作线程按间隔取出网址</span></figcaption>
+</figure><ul>
 <li>
 <p>队列路由器：它确保每个队列（b1、b2、&hellip;bn）仅包含来自同一主机的 URL。</p>
 </li>
@@ -242,8 +254,10 @@
 <p>Priority 优先级</p>
 <p>一个关于苹果产品的讨论论坛上的随机帖子，其分量与苹果主页上的帖子完全不同。尽管它们都包含“Apple”关键词，但爬虫先爬取苹果主页是合理的。</p>
 <p>我们根据有用性来优先排序 URL，这可以通过 PageRank <a href="/design-notes/cases/ch9/#ref-10">[10]</a>、网站流量、更新频率等来衡量。“Priorityr” 是负责 URL 优先级的组件。有关这一概念的深入信息，请参阅参考资料 <a href="/design-notes/cases/ch9/#ref-5">[5]</a> <a href="/design-notes/cases/ch9/#ref-10">[10]</a>。</p>
-<p>图 7 显示了管理 URL 优先级的设计。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-7.svg" alt="前端队列按优先级分组，选择器更常抽到高优先级队列" loading="lazy" decoding="async"><ul>
+<p><a href="/design-notes/cases/ch9/#fig-9-7">图 9-7</a> 显示了管理 URL 优先级的设计。</p>
+<figure id="fig-9-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-7">
+  <img src="/design-notes/cases/ch9/fig-9-7.svg" alt="前端队列按优先级分组，选择器更常抽到高优先级队列" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-7</span> <span class="td-fig-caption">前端队列按优先级分组，选择器更常抽到高优先级队列</span></figcaption>
+</figure><ul>
 <li>
 <p>优先级：它接收 URL 作为输入并计算优先级。</p>
 </li>
@@ -254,7 +268,7 @@
 <p>队列选择器：随机选择一个偏向优先级更高的队列的队列。</p>
 </li>
 </ul>
-<p>图 8 展示了 URL 前沿设计，包含两个模块：</p>
+<p><a href="/design-notes/cases/ch9/#fig-9-8">图 9-8</a> 展示了 URL 前沿设计，包含两个模块：</p>
 <ul>
 <li>
 <p>前列队列：管理优先级</p>
@@ -263,7 +277,9 @@
 <p>后排队列：管理礼貌</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-8.svg" alt="前端队列决定先抓谁，后端队列控制同一主机的访问频率" loading="lazy" decoding="async"><p>Freshness 新鲜度</p>
+<figure id="fig-9-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-8">
+  <img src="/design-notes/cases/ch9/fig-9-8.svg" alt="前端队列决定先抓谁，后端队列控制同一主机的访问频率" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-8</span> <span class="td-fig-caption">前端队列决定先抓谁，后端队列控制同一主机的访问频率</span></figcaption>
+</figure><p>Freshness 新鲜度</p>
 <p>网页不断被添加、删除和编辑。网页爬虫必须定期重新爬取已下载的页面，以保持我们的数据集新鲜。重新爬取所有 URL 既耗时又耗资源。以下列出了几种优化新鲜度的策略：</p>
 <ul>
 <li>
@@ -293,8 +309,10 @@
 <p>性能优化</p>
 <p>以下是 HTML 下载器的性能优化列表。</p>
 <p>分布式爬取</p>
-<p>为了实现高性能，爬取作业被分散到多个服务器，每个服务器运行多个线程。URL 空间被划分为更小的部分;因此，每个下载者对其中一部分 URL 负责。图 9 展示了分布式爬行的一个示例。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-9.svg" alt="待抓取网址分配到多个 HTML 下载器" loading="lazy" decoding="async"><p>缓存 DNS 解析器</p>
+<p>为了实现高性能，爬取作业被分散到多个服务器，每个服务器运行多个线程。URL 空间被划分为更小的部分;因此，每个下载者对其中一部分 URL 负责。<a href="/design-notes/cases/ch9/#fig-9-9">图 9-9</a> 展示了分布式爬行的一个示例。</p>
+<figure id="fig-9-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-9">
+  <img src="/design-notes/cases/ch9/fig-9-9.svg" alt="待抓取网址分配到多个 HTML 下载器" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-9</span> <span class="td-fig-caption">待抓取网址分配到多个 HTML 下载器</span></figcaption>
+</figure><p>缓存 DNS 解析器</p>
 <p>DNS Resolver 对爬虫来说是一个瓶颈，因为由于许多 DNS 接口的同步特性，DNS 请求可能耗时。DNS 响应时间范围从 10ms 到 200ms。一旦爬虫线程对 DNS 发出请求，其他线程就会被阻止，直到第一个请求完成。维护我们的 DNS 缓存以避免频繁调用 DNS 是优化速度的有效方法。我们的 DNS 缓存保留域名到 IP 地址的映射，并通过定时任务定期更新。</p>
 <p>地理位置</p>
 <p>地理分布爬取服务器。当爬虫服务器靠近网站主机时，爬虫的下载速度会更快。设计局部性适用于大多数系统组件：爬取服务器、缓存、队列、存储等。</p>
@@ -317,8 +335,10 @@
 </li>
 </ul>
 <p>Extensibility 可扩展性</p>
-<p>随着几乎每个系统不断演进，设计目标之一是使系统足够灵活，以支持新的内容类型。爬虫可以通过插入新模块来扩展。图 10 展示了如何添加新模块。</p>
-<img class="td-image" src="/design-notes/cases/ch9/fig-9-10.svg" alt="在原有链接提取流程旁加入图片下载与网页监测模块" loading="lazy" decoding="async"><ul>
+<p>随着几乎每个系统不断演进，设计目标之一是使系统足够灵活，以支持新的内容类型。爬虫可以通过插入新模块来扩展。<a href="/design-notes/cases/ch9/#fig-9-10">图 9-10</a> 展示了如何添加新模块。</p>
+<figure id="fig-9-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="9-10">
+  <img src="/design-notes/cases/ch9/fig-9-10.svg" alt="在原有链接提取流程旁加入图片下载与网页监测模块" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 9-10</span> <span class="td-fig-caption">在原有链接提取流程旁加入图片下载与网页监测模块</span></figcaption>
+</figure><ul>
 <li>
 <p>PNG Downloader 模块已插入用于下载 PNG 文件。</p>
 </li>

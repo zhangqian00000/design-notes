@@ -88,12 +88,18 @@
 <p>客户端实现。一般来说，客户端并不是执行速率限制的可靠场所，因为客户端请求很容易被恶意行为者伪造。此外，我们可能无法控制客户端的实施。</p>
 </li>
 <li>
-<p>服务器端实现。图 1 显示了放置在服务器端的速率限制器。</p>
+<p>服务器端实现。<a href="/design-notes/cases/ch4/#fig-4-1">图 4-1</a> 显示了放置在服务器端的速率限制器。</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-1.svg" alt="在 API 服务器内部执行限流。" loading="lazy" decoding="async"><p>除了客户端和服务器端实现之外，还有一种替代方式。我们没有在 API 服务器设置速率限制器，而是创建一个速率限制中间件，它会如图 2 所示限制对 API 的请求。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-2.svg" alt="限流中间件位于客户端和 API 服务器之间。" loading="lazy" decoding="async"><p>让我们用图 3 中的一个例子来说明速率限制在该设计中是如何工作的。假设我们的 API 允许每秒 2 次请求，客户端在一秒内向服务器发送 3 次请求。前两个请求被路由到 API 服务器。然而，速率限制中间件会限制第三个请求，并返回 HTTP 状态码 429。HTTP 429 响应状态码表示用户发送了过多请求。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-3.svg" alt="一秒内前两次请求通过，第三次请求收到 HTTP 429。" loading="lazy" decoding="async"><p>云微服务<a href="/design-notes/cases/ch4/#ref-4">[4]</a>已经广泛流行，速率限制通常在一个名为 API 网关的组件中实现。API 网关是一个完全托管的服务，支持速率限制、SSL 终止、认证、IP 白名单、静态内容的服务等。目前，我们只需要知道 API 网关是一个支持速率限制的中间件。</p>
+<figure id="fig-4-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-1">
+  <img src="/design-notes/cases/ch4/fig-4-1.svg" alt="在 API 服务器内部执行限流。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-1</span> <span class="td-fig-caption">在 API 服务器内部执行限流。</span></figcaption>
+</figure><p>除了客户端和服务器端实现之外，还有一种替代方式。我们没有在 API 服务器设置速率限制器，而是创建一个速率限制中间件，它会如<a href="/design-notes/cases/ch4/#fig-4-2">图 4-2</a> 所示限制对 API 的请求。</p>
+<figure id="fig-4-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-2">
+  <img src="/design-notes/cases/ch4/fig-4-2.svg" alt="限流中间件位于客户端和 API 服务器之间。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-2</span> <span class="td-fig-caption">限流中间件位于客户端和 API 服务器之间。</span></figcaption>
+</figure><p>让我们用<a href="/design-notes/cases/ch4/#fig-4-3">图 4-3</a> 中的一个例子来说明速率限制在该设计中是如何工作的。假设我们的 API 允许每秒 2 次请求，客户端在一秒内向服务器发送 3 次请求。前两个请求被路由到 API 服务器。然而，速率限制中间件会限制第三个请求，并返回 HTTP 状态码 429。HTTP 429 响应状态码表示用户发送了过多请求。</p>
+<figure id="fig-4-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-3">
+  <img src="/design-notes/cases/ch4/fig-4-3.svg" alt="一秒内前两次请求通过，第三次请求收到 HTTP 429。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-3</span> <span class="td-fig-caption">一秒内前两次请求通过，第三次请求收到 HTTP 429。</span></figcaption>
+</figure><p>云微服务<a href="/design-notes/cases/ch4/#ref-4">[4]</a>已经广泛流行，速率限制通常在一个名为 API 网关的组件中实现。API 网关是一个完全托管的服务，支持速率限制、SSL 终止、认证、IP 白名单、静态内容的服务等。目前，我们只需要知道 API 网关是一个支持速率限制的中间件。</p>
 <p>在设计速率限制器时，我们需要问自己一个重要问题：速率限制器应该在服务器端还是网关中实现？没有绝对的答案。这取决于你公司当前的技术栈、工程资源、优先事项、目标等等。以下是一些一般性指导原则：</p>
 <ul>
 <li>
@@ -133,11 +139,13 @@
 <p>令牌桶算法被广泛用于速率限制。它简单、易于理解，并且被互联网公司广泛使用。Amazon <a href="/design-notes/cases/ch4/#ref-5">[5]</a> 和 Stripe <a href="/design-notes/cases/ch4/#ref-6">[6]</a> 都使用该算法来限速其 API 请求。</p>
 <p>令牌桶算法的工作原理如下：</p>
 <ul>
-<li>令牌桶是指具有预定义容量的容器。令牌会定期以预设速率放入桶中。一旦桶满了，就不会再添加新的令牌。如图4所示，令牌桶容量为4。补充器每秒会往桶里放2个令牌。一旦桶满了，额外令牌就会溢出。</li>
+<li>令牌桶是指具有预定义容量的容器。令牌会定期以预设速率放入桶中。一旦桶满了，就不会再添加新的令牌。如<a href="/design-notes/cases/ch4/#fig-4-4">图 4-4</a>所示，令牌桶容量为4。补充器每秒会往桶里放2个令牌。一旦桶满了，额外令牌就会溢出。</li>
 </ul>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-4.svg" alt="桶里最多保留 4 个令牌，每秒补充 2 个，多出的令牌不累积。" loading="lazy" decoding="async"><ul>
+<figure id="fig-4-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-4">
+  <img src="/design-notes/cases/ch4/fig-4-4.svg" alt="桶里最多保留 4 个令牌，每秒补充 2 个，多出的令牌不累积。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-4</span> <span class="td-fig-caption">桶里最多保留 4 个令牌，每秒补充 2 个，多出的令牌不累积。</span></figcaption>
+</figure><ul>
 <li>
-<p>每个请求消耗一个令牌。当请求到达时，我们会检查桶中是否有足够的令牌。图5解释了其工作原理。</p>
+<p>每个请求消耗一个令牌。当请求到达时，我们会检查桶中是否有足够的令牌。<a href="/design-notes/cases/ch4/#fig-4-5">图 4-5</a>解释了其工作原理。</p>
 </li>
 <li>
 <p>如果令牌足够多，我们会为每个请求取出一个令牌，请求就会通过。</p>
@@ -146,8 +154,12 @@
 <p>如果令牌数量不足，请求将被放弃。</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-5.svg" alt="请求必须拿到一个令牌才能继续向后转发。" loading="lazy" decoding="async"><p>图 6 展示了令牌消耗、充值和速率限制逻辑的工作原理。在此示例中，令牌桶大小为4，补充速率为每1分钟4个。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-6.svg" alt="前两批请求用完了 4 个令牌。1\:00\:20 的请求被拒绝，1\:01\:00 再补充 4 个令牌。" loading="lazy" decoding="async"><p>令牌桶算法需要两个参数：</p>
+<figure id="fig-4-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-5">
+  <img src="/design-notes/cases/ch4/fig-4-5.svg" alt="请求必须拿到一个令牌才能继续向后转发。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-5</span> <span class="td-fig-caption">请求必须拿到一个令牌才能继续向后转发。</span></figcaption>
+</figure><p><a href="/design-notes/cases/ch4/#fig-4-6">图 4-6</a> 展示了令牌消耗、充值和速率限制逻辑的工作原理。在此示例中，令牌桶大小为4，补充速率为每1分钟4个。</p>
+<figure id="fig-4-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-6">
+  <img src="/design-notes/cases/ch4/fig-4-6.svg" alt="前两批请求用完了 4 个令牌。1\:00\:20 的请求被拒绝，1\:01\:00 再补充 4 个令牌。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-6</span> <span class="td-fig-caption">前两批请求用完了 4 个令牌。1:00:20 的请求被拒绝，1:01:00 再补充 4 个令牌。</span></figcaption>
+</figure><p>令牌桶算法需要两个参数：</p>
 <ul>
 <li>
 <p>桶大小：桶中允许的最大令牌数</p>
@@ -198,8 +210,10 @@
 <p>请求会从队列中提取并定期处理。</p>
 </li>
 </ul>
-<p>图7解释了该算法的工作原理。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-7.svg" alt="队列接收等待处理的请求，系统按固定速率取出请求。队列满时，新请求被丢弃。" loading="lazy" decoding="async"><p>泄漏桶算法需要以下两个参数：</p>
+<p><a href="/design-notes/cases/ch4/#fig-4-7">图 4-7</a>解释了该算法的工作原理。</p>
+<figure id="fig-4-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-7">
+  <img src="/design-notes/cases/ch4/fig-4-7.svg" alt="队列接收等待处理的请求，系统按固定速率取出请求。队列满时，新请求被丢弃。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-7</span> <span class="td-fig-caption">队列接收等待处理的请求，系统按固定速率取出请求。队列满时，新请求被丢弃。</span></figcaption>
+</figure><p>泄漏桶算法需要以下两个参数：</p>
 <ul>
 <li>
 <p>桶大小：它等于队列大小。队列中保留以固定速率处理的请求。</p>
@@ -241,9 +255,13 @@
 <p>一旦计数器达到预设阈值，新的请求就会被丢弃，直到新的时间窗口开始。</p>
 </li>
 </ul>
-<p>让我们用一个具体的例子来看看它是如何运作的。在图 8 中，时间单位为 1 秒，系统允许每秒最多 3 次请求。在每个第二个窗口中，如果收到超过 3 个请求，会像图 8 所示，会丢弃额外的请求。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-8.svg" alt="五个窗口分别收到 3、6、4、2、5 次请求。带叉号的方块表示被限流的请求。" loading="lazy" decoding="async"><p>该算法的一个主要问题是，在时间窗口边缘的流量爆发可能导致超过允许配额通过的请求数量。考虑以下情况：</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-9.svg" alt="以整分钟为界，两边各放行 5 次。把观察区间向后移半分钟，就能看到 10 次请求。" loading="lazy" decoding="async"><p>在图 9 中，系统允许每分钟最多 5 次请求，可用配额在适合人类的轮分钟时重置。如图所示，2：00：00 到 2：01：00 之间有五个请求，2：01：00 到 2：02：00 之间又有五个请求。在2：00：30到2：01：30之间的一分钟窗口内，会有10个请求通过。这比允许的请求数量多了一倍。</p>
+<p>让我们用一个具体的例子来看看它是如何运作的。在<a href="/design-notes/cases/ch4/#fig-4-8">图 4-8</a> 中，时间单位为 1 秒，系统允许每秒最多 3 次请求。在每个第二个窗口中，如果收到超过 3 个请求，会像<a href="/design-notes/cases/ch4/#fig-4-8">图 4-8</a> 所示，会丢弃额外的请求。</p>
+<figure id="fig-4-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-8">
+  <img src="/design-notes/cases/ch4/fig-4-8.svg" alt="五个窗口分别收到 3、6、4、2、5 次请求。带叉号的方块表示被限流的请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-8</span> <span class="td-fig-caption">五个窗口分别收到 3、6、4、2、5 次请求。带叉号的方块表示被限流的请求。</span></figcaption>
+</figure><p>该算法的一个主要问题是，在时间窗口边缘的流量爆发可能导致超过允许配额通过的请求数量。考虑以下情况：</p>
+<figure id="fig-4-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-9">
+  <img src="/design-notes/cases/ch4/fig-4-9.svg" alt="以整分钟为界，两边各放行 5 次。把观察区间向后移半分钟，就能看到 10 次请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-9</span> <span class="td-fig-caption">以整分钟为界，两边各放行 5 次。把观察区间向后移半分钟，就能看到 10 次请求。</span></figcaption>
+</figure><p>在<a href="/design-notes/cases/ch4/#fig-4-9">图 4-9</a> 中，系统允许每分钟最多 5 次请求，可用配额在适合人类的轮分钟时重置。如图所示，2：00：00 到 2：01：00 之间有五个请求，2：01：00 到 2：02：00 之间又有五个请求。在2：00：30到2：01：30之间的一分钟窗口内，会有10个请求通过。这比允许的请求数量多了一倍。</p>
 <p>优点：</p>
 <ul>
 <li>
@@ -277,8 +295,10 @@
 <p>如果日志大小与允许的计数相同或更小，则请求被接受。否则，它将被否决。</p>
 </li>
 </ul>
-<p>我们用图10所示的示例来解释该算法。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-10.svg" alt="每分钟允许 2 次请求。第三次请求被拒绝，但它的时间戳仍然留在日志里。" loading="lazy" decoding="async"><p>在这个例子中，速率限制器允许每分钟 2 次请求。通常，Linux 的时间戳会存储在日志中。不过，为了更易读，我们的例子采用了人类易读的时间表示方式。</p>
+<p>我们用<a href="/design-notes/cases/ch4/#fig-4-10">图 4-10</a>所示的示例来解释该算法。</p>
+<figure id="fig-4-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-10">
+  <img src="/design-notes/cases/ch4/fig-4-10.svg" alt="每分钟允许 2 次请求。第三次请求被拒绝，但它的时间戳仍然留在日志里。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-10</span> <span class="td-fig-caption">每分钟允许 2 次请求。第三次请求被拒绝，但它的时间戳仍然留在日志里。</span></figcaption>
+</figure><p>在这个例子中，速率限制器允许每分钟 2 次请求。通常，Linux 的时间戳会存储在日志中。不过，为了更易读，我们的例子采用了人类易读的时间表示方式。</p>
 <ul>
 <li>
 <p>当新请求在 1：00：01 到达时，日志为空。因此，请求被允许。</p>
@@ -303,8 +323,10 @@
 </ul>
 <h3 id="sliding-counter">滑动窗口计数器算法<a class="td-heading-self-link" href="#sliding-counter" aria-label="链接到此标题"></a>
 </h3>
-<p>滑动窗口计数算法是一种混合方法，将固定窗口计数器和滑动窗口计数器结合起来。该算法可以通过两种不同的方法实现。我们将在本节中解释一种实现方式，并在本节末尾为另一种实现提供参考。图11展示了该算法的工作原理。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-11.svg" alt="当前分钟已过去 30\%，最近一分钟还覆盖了上一分钟的 70\%。原图右上角标出的限额与正文不同。" loading="lazy" decoding="async"><p>假设速率限制器允许每分钟最多 7 次请求，而上一分钟内有 5 次请求，当前分钟内有 3 次请求。对于当前分钟内达到30%位置的新请求，滚动窗口内的请求数量通过以下公式计算：</p>
+<p>滑动窗口计数算法是一种混合方法，将固定窗口计数器和滑动窗口计数器结合起来。该算法可以通过两种不同的方法实现。我们将在本节中解释一种实现方式，并在本节末尾为另一种实现提供参考。<a href="/design-notes/cases/ch4/#fig-4-11">图 4-11</a>展示了该算法的工作原理。</p>
+<figure id="fig-4-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-11">
+  <img src="/design-notes/cases/ch4/fig-4-11.svg" alt="当前分钟已过去 30\%，最近一分钟还覆盖了上一分钟的 70\%。原图右上角标出的限额与正文不同。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-11</span> <span class="td-fig-caption">当前分钟已过去 30%，最近一分钟还覆盖了上一分钟的 70%。原图右上角标出的限额与正文不同。</span></figcaption>
+</figure><p>假设速率限制器允许每分钟最多 7 次请求，而上一分钟内有 5 次请求，当前分钟内有 3 次请求。对于当前分钟内达到30%位置的新请求，滚动窗口内的请求数量通过以下公式计算：</p>
 <ul>
 <li>
 <p>当前窗口中的请求 + 上一个窗口的请求 * 滚动窗口与上一个窗口重叠的百分比</p>
@@ -340,8 +362,10 @@
 <p>过期：它为计数器设置超时。如果超时时间到期，计数器会自动被删除。</p>
 </li>
 </ul>
-<p>图 12 展示了速率限制的高级架构，其工作原理如下：</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-12.svg" alt="限流中间件从 Redis 读取计数，决定是否把请求转发给 API 服务器。" loading="lazy" decoding="async"><ul>
+<p><a href="/design-notes/cases/ch4/#fig-4-12">图 4-12</a> 展示了速率限制的高级架构，其工作原理如下：</p>
+<figure id="fig-4-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-12">
+  <img src="/design-notes/cases/ch4/fig-4-12.svg" alt="限流中间件从 Redis 读取计数，决定是否把请求转发给 API 服务器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-12</span> <span class="td-fig-caption">限流中间件从 Redis 读取计数，决定是否把请求转发给 API 服务器。</span></figcaption>
+</figure><ul>
 <li>
 <p>客户端发送请求到速率限制中间件。</p>
 </li>
@@ -357,7 +381,7 @@
 </ul>
 <h2 id="deep-dive">第三步　深入设计<a class="td-heading-self-link" href="#deep-dive" aria-label="链接到此标题"></a>
 </h2>
-<p>图12中的高层设计未回答以下问题：</p>
+<p><a href="/design-notes/cases/ch4/#fig-4-12">图 4-12</a>中的高层设计未回答以下问题：</p>
 <ul>
 <li>
 <p>速率限制规则是如何制定的？规则存储在哪里？</p>
@@ -370,29 +394,25 @@
 <p>速率限制规则</p>
 <p>Lyft 将其限速组件开源<a href="/design-notes/cases/ch4/#ref-12">[12]</a>。我们将深入组件内部，看看一些速率限制规则的示例：</p>
 <div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-0" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="2">
-  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">domain: messaging
-</span></span><span class="line"><span class="cl">descriptors:</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-1" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="4">
-  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">value: marketing
-</span></span><span class="line"><span class="cl">rate_limit:
-</span></span><span class="line"><span class="cl">unit: day
-</span></span><span class="line"><span class="cl">requests_per_unit: 5</span></span></code></pre></div></div>
+     data-td-language="yaml" data-td-line-count="7">
+  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l">messaging</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">descriptors</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l">message_type</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l">marketing</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">rate_limit</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l">day</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">requests_per_unit</span><span class="p">:</span><span class="w"> </span><span class="m">5</span></span></span></code></pre></div></div>
 </div>
 <p>在上述示例中，系统配置为每天最多允许发送 5 条营销消息。这里还有另一个例子：</p>
-<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-2" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="2">
-  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-2-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">domain: auth
-</span></span><span class="line"><span class="cl">descriptors:</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-3" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="4">
-  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-3-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">value: login
-</span></span><span class="line"><span class="cl">rate_limit:
-</span></span><span class="line"><span class="cl">unit: minute
-</span></span><span class="line"><span class="cl">requests_per_unit: 5</span></span></code></pre></div></div>
+<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="yaml" data-td-line-count="7">
+  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l">auth</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">descriptors</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l">auth_type</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l">login</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">rate_limit</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l">minute</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">requests_per_unit</span><span class="p">:</span><span class="w"> </span><span class="m">5</span></span></span></code></pre></div></div>
 </div>
 <p>该规则显示客户端在1分钟内登录次数不得超过5次。规则通常写入配置文件并保存在磁盘上。</p>
 <p>超过限流</p>
@@ -400,23 +420,25 @@
 <h3 id="headers">限流器响应头<a class="td-heading-self-link" href="#headers" aria-label="链接到此标题"></a>
 </h3>
 <p>客户端如何知道自己是否被限速？客户端如何知道允许的剩余请求数量，才会被限速？答案就在 HTTP 响应头中。速率限制器会向客户端返回以下 HTTP 头：</p>
+<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-2" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1">
+  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-2-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">X-Ratelimit-Remaining: The remaining number of allowed requests within the window.</span></span></code></pre></div></div>
+</div>
+<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-3" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1">
+  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-3-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">X-Ratelimit-Limit: It indicates how many calls the client can make per time window.</span></span></code></pre></div></div>
+</div>
 <div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-4" data-td-code data-td-code-auto-id
      data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-4-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">X-Ratelimit-Remaining: The remaining number of allowed requests within the window.</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-5" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-5-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">X-Ratelimit-Limit: It indicates how many calls the client can make per time window.</span></span></code></pre></div></div>
-</div>
-<div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-6" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1">
-  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-6-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">X-Ratelimit-Retry-After: The number of seconds to wait until you can make a request again without being throttled.</span></span></code></pre></div></div>
+  <div class="td-code__viewport" id="td-code-2a9f3ad9-fence-4-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">X-Ratelimit-Retry-After: The number of seconds to wait until you can make a request again without being throttled.</span></span></code></pre></div></div>
 </div>
 <p>当用户发送了过多请求时，会返回 429 请求过多错误和 X-Ratelimit-Retry-After 头。</p>
 <h3 id="detailed-design">详细设计<a class="td-heading-self-link" href="#detailed-design" aria-label="链接到此标题"></a>
 </h3>
-<p>图13展示了系统的详细设计。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-13.svg" alt="工作进程更新规则缓存。中间件结合规则和 Redis 中的请求记录，决定放行、丢弃或排队。" loading="lazy" decoding="async"><ul>
+<p><a href="/design-notes/cases/ch4/#fig-4-13">图 4-13</a>展示了系统的详细设计。</p>
+<figure id="fig-4-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-13">
+  <img src="/design-notes/cases/ch4/fig-4-13.svg" alt="工作进程更新规则缓存。中间件结合规则和 Redis 中的请求记录，决定放行、丢弃或排队。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-13</span> <span class="td-fig-caption">工作进程更新规则缓存。中间件结合规则和 Redis 中的请求记录，决定放行、丢弃或排队。</span></figcaption>
+</figure><ul>
 <li>
 <p>规则存储在磁盘上。工作者经常从磁盘中提取规则并将其存储在缓存中。</p>
 </li>
@@ -458,18 +480,26 @@
 <p>如果没有，就在 Redis 里把计数器数值增加 1。</p>
 </li>
 </ul>
-<p>竞赛条件可以在高度并发的环境中发生，如图14所示。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-14.svg" alt="两个请求先后读到 3，各自算出 4 并写回，结果少记了一次请求。" loading="lazy" decoding="async"><p>假设 Redis 中的计数器值是 3。如果两个请求同时读取计数器值，然后再写回该值，则每个请求都会将计数器增加一个，然后不检查另一线程。这两个请求（线程）都认为它们拥有正确的计数器值 4。不过，正确的计数器值应为 5。</p>
+<p>竞赛条件可以在高度并发的环境中发生，如<a href="/design-notes/cases/ch4/#fig-4-14">图 4-14</a>所示。</p>
+<figure id="fig-4-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-14">
+  <img src="/design-notes/cases/ch4/fig-4-14.svg" alt="两个请求先后读到 3，各自算出 4 并写回，结果少记了一次请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-14</span> <span class="td-fig-caption">两个请求先后读到 3，各自算出 4 并写回，结果少记了一次请求。</span></figcaption>
+</figure><p>假设 Redis 中的计数器值是 3。如果两个请求同时读取计数器值，然后再写回该值，则每个请求都会将计数器增加一个，然后不检查另一线程。这两个请求（线程）都认为它们拥有正确的计数器值 4。不过，正确的计数器值应为 5。</p>
 <p>锁定是解决竞态条件最明显的解决方案。然而，锁会显著拖慢系统运行速度。常用两种策略来解决该问题：Lua 脚本 <a href="/design-notes/cases/ch4/#ref-13">[13]</a> 和 Redis <a href="/design-notes/cases/ch4/#ref-8">[8]</a> 中的排序集数据结构。对于对这些策略感兴趣的读者，请参阅相应的参考资料<a href="/design-notes/cases/ch4/#ref-8">[8]</a><a href="/design-notes/cases/ch4/#ref-13">[13]</a>。</p>
 <h3 id="synchronization">同步问题<a class="td-heading-self-link" href="#synchronization" aria-label="链接到此标题"></a>
 </h3>
-<p>同步是分布式环境中另一个需要考虑的重要因素。为了支持数百万用户，一台速率限制服务器可能不足以处理流量。当使用多个速率限制服务器时，需要同步。例如，在图 15 的左侧，客户端 1 向速率限制器 1 发送请求，客户端 2 向速率限制器 2 发送请求。由于 Web 层是无状态的，客户端可以向不同的速率限制器发送请求，如图 15 右侧所示。如果没有同步发生，速率限制器 1 不包含任何关于客户端 2 的数据。因此，速率限制器无法正常工作。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-15.svg" alt="同一客户端的下一次请求，可能被路由到另一台限流器。" loading="lazy" decoding="async"><p>一种可能的解决方案是使用粘性会话，允许客户端将流量发送到相同的速率限制器。这种方案并不值得采用，因为它既不具规模性，也不具灵活性。更好的做法是使用像 Redis 这样的集中式数据存储。该设计如图 16 所示。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-16.svg" alt="两台限流器查询同一份 Redis 数据，客户端换一台限流器后仍能查到此前的用量。" loading="lazy" decoding="async"><h3 id="performance">性能优化<a class="td-heading-self-link" href="#performance" aria-label="链接到此标题"></a>
+<p>同步是分布式环境中另一个需要考虑的重要因素。为了支持数百万用户，一台速率限制服务器可能不足以处理流量。当使用多个速率限制服务器时，需要同步。例如，在<a href="/design-notes/cases/ch4/#fig-4-15">图 4-15</a> 的左侧，客户端 1 向速率限制器 1 发送请求，客户端 2 向速率限制器 2 发送请求。由于 Web 层是无状态的，客户端可以向不同的速率限制器发送请求，如<a href="/design-notes/cases/ch4/#fig-4-15">图 4-15</a> 右侧所示。如果没有同步发生，速率限制器 1 不包含任何关于客户端 2 的数据。因此，速率限制器无法正常工作。</p>
+<figure id="fig-4-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-15">
+  <img src="/design-notes/cases/ch4/fig-4-15.svg" alt="同一客户端的下一次请求，可能被路由到另一台限流器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-15</span> <span class="td-fig-caption">同一客户端的下一次请求，可能被路由到另一台限流器。</span></figcaption>
+</figure><p>一种可能的解决方案是使用粘性会话，允许客户端将流量发送到相同的速率限制器。这种方案并不值得采用，因为它既不具规模性，也不具灵活性。更好的做法是使用像 Redis 这样的集中式数据存储。该设计如<a href="/design-notes/cases/ch4/#fig-4-16">图 4-16</a> 所示。</p>
+<figure id="fig-4-16" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-16">
+  <img src="/design-notes/cases/ch4/fig-4-16.svg" alt="两台限流器查询同一份 Redis 数据，客户端换一台限流器后仍能查到此前的用量。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-16</span> <span class="td-fig-caption">两台限流器查询同一份 Redis 数据，客户端换一台限流器后仍能查到此前的用量。</span></figcaption>
+</figure><h3 id="performance">性能优化<a class="td-heading-self-link" href="#performance" aria-label="链接到此标题"></a>
 </h3>
 <p>性能优化是系统设计面试中常见的话题。我们将涵盖两个改进领域。</p>
 <p>首先，多数据中心的配置对于速率限制器至关重要，因为距离数据中心较远的用户延迟较高。大多数云服务提供商在全球范围内建设了许多边缘服务器站点。例如，截至 2020 年 5 月 20 日，Cloudflare 拥有 194 台分布在地理上的边缘服务器<a href="/design-notes/cases/ch4/#ref-14">[14]</a>。流量会自动路由到最近的边缘服务器以降低延迟。</p>
-<img class="td-image" src="/design-notes/cases/ch4/fig-4-17.svg" alt="用户的请求就近送到边缘服务器。示意图据原书所引文献 \[10\] 重绘。" loading="lazy" decoding="async"><p>其次，将数据与最终一致性模型同步。如果您对最终的一致性模型不清楚，请参阅“设计键值存储”章节中的“一致性”部分。</p>
+<figure id="fig-4-17" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-17">
+  <img src="/design-notes/cases/ch4/fig-4-17.svg" alt="用户的请求就近送到边缘服务器。示意图据原书所引文献 \[10\] 重绘。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-17</span> <span class="td-fig-caption">用户的请求就近送到边缘服务器。示意图据原书所引文献 <a href="#ref-10">[10]</a> 重绘。</span></figcaption>
+</figure><p>其次，将数据与最终一致性模型同步。如果您对最终的一致性模型不清楚，请参阅“设计键值存储”章节中的“一致性”部分。</p>
 <h3 id="monitoring">监控<a class="td-heading-self-link" href="#monitoring" aria-label="链接到此标题"></a>
 </h3>
 <p>在速率限制器安装完成后，收集分析数据以检查速率限制器的有效性非常重要。首先，我们希望确保：</p>
@@ -544,7 +574,7 @@
 <p>管理员 API 速率限制：</p>
 <p>通过 Redis 排序集合实现更好的速率限制：</p>
 <p>系统设计——速率限制器与数据建模：</p>
-<p>我们如何构建能够扩展到数百万域的速率限制：</p>
+<p><span id="ref-10">[10]</span> <a href="https://blog.cloudflare.com/counting-things-a-lot-of-different-things/">我们如何构建能够扩展到数百万域的速率限制</a></p>
 <p>网站：https://redis.io/</p>
 <p>限速：https://github.com/lyft/ratelimit</p>
 <p>使用速率限制器扩展您的 API：</p>
