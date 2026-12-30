@@ -58,29 +58,26 @@
 
 <title>第 5 章 · 设计一致性哈希 | 设计笔记</title>
 <meta name="description" content="ByteByteGo · Design Consistent Hashing
-术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。
-重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。">
+Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+Word 正文完整对照 要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 	<meta property="og:site_name" content="设计笔记">
 	<meta property="og:title" content="第 5 章 · 设计一致性哈希">
 	<meta property="og:description" content="ByteByteGo · Design Consistent Hashing
-术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。
-重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。">
+Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+Word 正文完整对照 要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design Consistent Hashing\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。\n重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。","headline":"第 5 章 · 设计一致性哈希","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch5/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch5/","name":"第 5 章 · 设计一致性哈希","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design Consistent Hashing\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。","headline":"第 5 章 · 设计一致性哈希","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch5/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch5/","name":"第 5 章 · 设计一致性哈希","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 5 章 · 设计一致性哈希">
 	<meta name="twitter:description" content="ByteByteGo · Design Consistent Hashing
-术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。
-重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。">
+Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+Word 正文完整对照 要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -138,7 +135,7 @@
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=2c7b0b64ea"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=d0864e6378"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -279,7 +276,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=2c7b0b64ea" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=d0864e6378" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -292,7 +289,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=2c7b0b64ea" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=d0864e6378" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -300,7 +297,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=2c7b0b64ea" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=d0864e6378" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -308,7 +305,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=2c7b0b64ea" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=d0864e6378" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -316,7 +313,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=2c7b0b64ea" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=d0864e6378" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -324,7 +321,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=2c7b0b64ea" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=d0864e6378" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -332,7 +329,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=2c7b0b64ea" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=d0864e6378" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -340,7 +337,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=2c7b0b64ea" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=d0864e6378" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -348,7 +345,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=2c7b0b64ea" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=d0864e6378" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -356,7 +353,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=2c7b0b64ea" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=d0864e6378" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -364,7 +361,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=2c7b0b64ea" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=d0864e6378" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -372,7 +369,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=2c7b0b64ea" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=d0864e6378" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -380,7 +377,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=2c7b0b64ea" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=d0864e6378" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -388,7 +385,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=2c7b0b64ea" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=d0864e6378" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -396,7 +393,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=2c7b0b64ea" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=d0864e6378" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -977,7 +974,10 @@
 		
 </header>
 	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-consistent-hashing">ByteByteGo · Design Consistent Hashing</a></p>
-<p class="study-links"><a href="/design-notes/cases/ch5/#review">术语速查</a> <a href="/design-notes/cases/ch5/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch5/#study-points">知识点清单</a> <a href="/design-notes/cases/ch5/#relations">逻辑关系</a> <a href="/design-notes/cases/ch5/#mixups">易混淆点</a> <a href="/design-notes/cases/ch5/#takeaway">一句话总结</a></p>
+<p class="study-links"><a href="/design-notes/cases/ch5/#word-original">Word 正文</a> <a href="/design-notes/cases/ch5/#review">术语速查</a> <a href="/design-notes/cases/ch5/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch5/#study-points">知识点清单</a> <a href="/design-notes/cases/ch5/#relations">逻辑关系</a> <a href="/design-notes/cases/ch5/#mixups">易混淆点</a> <a href="/design-notes/cases/ch5/#takeaway">一句话总结</a></p>
+<h2 id="word-original">Word 正文完整对照<a class="td-heading-self-link" href="#word-original" aria-label="链接到此标题"></a>
+</h2>
+<!-- raw HTML omitted -->
 <p id="purpose">要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。<strong>一致性哈希（consistent hashing）</strong> 是一种常用的办法。我们先仔细看看它要解决什么问题。</p>
 <h2 id="rehashing">重新哈希的问题<a class="td-heading-self-link" href="#rehashing" aria-label="链接到此标题"></a>
 </h2>
@@ -1132,7 +1132,8 @@
 </h2>
 <p>维基百科给出了这样的定义 <a href="/design-notes/cases/ch5/#ref-1">[1]</a>。</p>
 <blockquote>
-<p>一致性哈希是一种特殊的哈希方法。使用这种方法时，调整哈希表大小，平均只需要重新映射 <code>k/n</code> 个键，其中 <code>k</code> 是键的数量，<code>n</code> 是槽位数。作为对照，在大多数传统哈希表中，数组槽位数一变动，几乎所有键都要重新映射。</p>
+<p>一致性哈希是一种特殊的哈希方法。使用这种方法时，调整哈希表大小，平均只需要重新映射 <code>k/n</code> 个键，其中 <code>k</code> 是键的数量，
+` 是槽位数。作为对照，在大多数传统哈希表中，数组槽位数一变动，几乎所有键都要重新映射。</p>
 </blockquote>
 <h3 id="hash-ring">哈希空间与哈希环<a class="td-heading-self-link" href="#hash-ring" aria-label="链接到此标题"></a>
 </h3>
@@ -1280,8 +1281,10 @@
   <div><ul>
 <li><strong>一致性哈希</strong>　通过稳定的环上位置确定归属，增减节点时只改变部分键到服务器的映射。</li>
 <li><strong>哈希表</strong> （Hash table） 【补充】使用键的哈希结果来定位存储位置的数据结构。</li>
-<li><strong>槽位</strong> （Slot） 哈希表中可用于定位数据的位置。定义里的 <code>n</code> 指槽位数量。</li>
-<li><strong><code>k/n</code></strong>　原文描述的平均重映射键数。<code>k</code> 是键总数，<code>n</code> 是槽位数。</li>
+<li><strong>槽位</strong> （Slot） 哈希表中可用于定位数据的位置。定义里的
+` 指槽位数量。</li>
+<li><strong><code>k/n</code></strong>　原文描述的平均重映射键数。<code>k</code> 是键总数，
+` 是槽位数。</li>
 <li><strong>SHA-1</strong>　本章用来演示地址空间的哈希函数，输出长度为 160 位。</li>
 <li><strong>哈希空间</strong> （Hash space） 函数所有可能输出组成的范围。本例从 0 到 2¹⁶⁰ − 1。</li>
 <li><strong>哈希环</strong> （Hash ring） 把按顺序排列的哈希空间首尾相接，走过最大值后又回到最小值。</li>
@@ -1377,7 +1380,8 @@
 <p class="study-source"><a href="/design-notes/cases/ch5/#consistent-hashing">回看译文 · 一致性哈希的定义</a></p>
 <ol start="24">
 <li><em>支撑</em> <strong>定义中的键数</strong>　<code>k</code> 表示需要分配的键总数。</li>
-<li><em>支撑</em> <strong>定义中的槽位</strong>　<code>n</code> 表示可选槽位的数量。</li>
+<li><em>支撑</em> <strong>定义中的槽位</strong>　
+` 表示可选槽位的数量。</li>
 <li><em>核心</em> <strong>平均迁移量</strong>　原文用 <code>k/n</code> 描述调整时平均需要重新映射的键数。</li>
 <li><em>核心</em> <strong>传统哈希表对照</strong>　大多数传统哈希表改变槽位数后，几乎所有键都可能要重新定位。</li>
 </ol>
@@ -1603,6 +1607,7 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
+    <li><a href="#word-original">Word 正文完整对照</a></li>
     <li><a href="#rehashing">重新哈希的问题</a></li>
     <li><a href="#consistent-hashing">一致性哈希</a>
       <ul>
@@ -1873,8 +1878,8 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.75699e7ebe97f779b28171c855b2a894.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.da1eefe9793136b0690eb556eab56884.json" data-td-body-bytes="3364463"
+     data-td-index-src="/design-notes/offline-search-index.zh.b2a24ec5639404c097fa3367c73372a1.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.5f75e01ac17c6cd47fca49a795c1e30b.json" data-td-body-bytes="3365041"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

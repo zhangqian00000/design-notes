@@ -2,8 +2,241 @@
 [ByteByteGo · Design Consistent Hashing](https://bytebytego.com/courses/system-design-interview/design-consistent-hashing)
 {.case-original}
 
-[术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
+[Word 正文](#word-original) [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
+
+## Word 正文完整对照 {#word-original}
+
+<div class="word-original">
+<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
+<p data-word-paragraph="1">Design Consistent Hashing<br>
+设计一致哈希</p>
+<p data-word-paragraph="2">To achieve horizontal scaling, it is important to distribute requests/data efficiently and evenly across servers. Consistent hashing is a commonly used technique to achieve this goal. But first, let us take an in-depth look at the problem.<br>
+为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。</p>
+<p data-word-paragraph="3">The rehashing problem  重叠问题</p>
+<p data-word-paragraph="4">If you have n cache servers, a common way to balance the load is to use the following hash method:<br>
+如果你有 n 个缓存服务器，一种常见的负载平衡方式是使用以下哈希方法：</p>
+<p data-word-paragraph="5">serverIndex = hash(key) % N, where N is the size of the server pool.<br>
+serverIndex = 哈希（密钥）% N，其中 N 是服务器池的大小。</p>
+<p data-word-paragraph="6">Let us use an example to illustrate how it works. As shown in Table 1, we have 4 servers and 8 string keys with their hashes.<br>
+让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。</p>
+<table class="word-original-table">
+<tr>
+<td>key  关键</td>
+<td>hash  哈希</td>
+<td>hash % 4  哈希 % 4</td>
+</tr>
+<tr>
+<td>key0</td>
+<td>18358617</td>
+<td>1</td>
+</tr>
+<tr>
+<td>key1</td>
+<td>26143584</td>
+<td>0</td>
+</tr>
+<tr>
+<td>key2</td>
+<td>18131146</td>
+<td>2</td>
+</tr>
+<tr>
+<td>key3</td>
+<td>35863496</td>
+<td>0</td>
+</tr>
+<tr>
+<td>key4</td>
+<td>34085809</td>
+<td>1</td>
+</tr>
+<tr>
+<td>key5</td>
+<td>27581703</td>
+<td>3</td>
+</tr>
+<tr>
+<td>key6</td>
+<td>38164978</td>
+<td>2</td>
+</tr>
+<tr>
+<td>key7</td>
+<td>22530351</td>
+<td>3</td>
+</tr>
+</table>
+<p data-word-paragraph="7">Table 1  表1</p>
+<p data-word-paragraph="8">To fetch the server where a key is stored, we perform the modular operation f(key) % 4. For instance, hash(key0) % 4 = 1 means a client must contact server 1 to fetch the cached data. Figure 1 shows the distribution of keys based on Table 1.<br>
+要获取存储密钥的服务器，我们执行模块化操作 f（key） % 4。例如，hash（key0） % 4 = 1 表示客户端必须联系服务器 1 获取缓存数据。图 1 显示了基于表 1 的密钥分布情况。</p>
+<p data-word-paragraph="9">Figure 1  图1</p>
+<p data-word-paragraph="10">This approach works well when the size of the server pool is fixed, and the data distribution is even. However, problems arise when new servers are added, or existing servers are removed. For example, if server 1 goes offline, the size of the server pool becomes 3. Using the same hash function, we get the same hash value for a key. But applying modular operation gives us different server indexes because the number of servers is reduced by 1. We get the results as shown in Table 2 by applying hash % 3:<br>
+当服务器池大小固定且数据分布均匀时，这种方法效果良好。然而，当添加新服务器或移除现有服务器时，就会出现问题。例如，如果服务器 1 离线，服务器池的大小将变为 3。使用相同的哈希函数，我们得到的密钥哈希值相同。但应用模块化操作会让我们得到不同的服务器索引，因为服务器数量减少了 1。通过应用哈希 % 3，我们得到如表 2 所示的结果：</p>
+<table class="word-original-table">
+<tr>
+<td>key  关键</td>
+<td>hash  哈希</td>
+<td>hash % 3  哈希 % 3</td>
+</tr>
+<tr>
+<td>key0</td>
+<td>18358617</td>
+<td>0</td>
+</tr>
+<tr>
+<td>key1</td>
+<td>26143584</td>
+<td>0</td>
+</tr>
+<tr>
+<td>key2</td>
+<td>18131146</td>
+<td>1</td>
+</tr>
+<tr>
+<td>key3</td>
+<td>35863496</td>
+<td>2</td>
+</tr>
+<tr>
+<td>key4</td>
+<td>34085809</td>
+<td>1</td>
+</tr>
+<tr>
+<td>key5</td>
+<td>27581703</td>
+<td>0</td>
+</tr>
+<tr>
+<td>key6</td>
+<td>38164978</td>
+<td>1</td>
+</tr>
+<tr>
+<td>key7</td>
+<td>22530351</td>
+<td>0</td>
+</tr>
+</table>
+<p data-word-paragraph="11">Table 2  表2</p>
+<p data-word-paragraph="12">Figure 2 shows the new distribution of keys based on Table 2.<br>
+图 2 显示了基于表 2 的新密钥分布情况。</p>
+<p data-word-paragraph="13">Figure 2  图2</p>
+<p data-word-paragraph="14">As shown in Figure 2, most keys are redistributed, not just the ones originally stored in the offline server (server 1). This means that when server 1 goes offline, most cache clients will connect to the wrong servers to fetch data. This causes a storm of cache misses. Consistent hashing is an effective technique to mitigate this problem.<br>
+如图2所示，大多数密钥会被重新分配，而不仅仅是最初存储在离线服务器（服务器1）中的密钥。这意味着当服务器1离线时，大多数缓存客户端会连接到错误的服务器来获取数据。这会导致一连串缓存未命中。一致的哈希是缓解这一问题的有效方法。</p>
+<p data-word-paragraph="15">Consistent hashing  一致哈希</p>
+<p data-word-paragraph="16">Quoted from Wikipedia: &quot;Consistent hashing is a special kind of hashing such that when a hash table is re-sized and consistent hashing is used, only k/n keys need to be remapped on average, where k is the number of keys, and n is the number of slots. In contrast, in most traditional hash tables, a change in the number of array slots causes nearly all keys to be remapped [1]”.<br>
+引用自维基百科：“一致性哈希是一种特殊类型的哈希，当哈希表重新调整大小并使用一致哈希时，平均仅需重新映射 k/n 键，其中 k 是键数，n 是槽数。相比之下，在大多数传统哈希表中，数组槽数的变化几乎会导致所有键被重新映射[1]。</p>
+<p data-word-paragraph="17">Hash space and hash ring<br>
+哈希空间与哈希环</p>
+<p data-word-paragraph="18">Now we understand the definition of consistent hashing, let us find out how it works. Assume SHA-1 is used as the hash function f, and the output range of the hash function is: x0, x1, x2, x3, …, xn. In cryptography, SHA-1’s hash space goes from 0 to 2^160 - 1. That means x0 corresponds to 0, xn corresponds to 2^160 – 1, and all the other hash values in the middle fall between 0 and 2^160 - 1. Figure 3 shows the hash space.<br>
+现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， ...， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 3 显示了哈希空间。</p>
+<p data-word-paragraph="19">Figure 3  图3</p>
+<p data-word-paragraph="20">By collecting both ends, we get a hash ring as shown in Figure 4:<br>
+通过收集两端，我们得到如图4所示的哈希环：</p>
+<p data-word-paragraph="21">Figure 4  图4</p>
+<p data-word-paragraph="22">Hash servers  哈希服务器</p>
+<p data-word-paragraph="23">Using the same hash function f, we map servers based on server IP or name onto the ring. Figure 5 shows that 4 servers are mapped on the hash ring.<br>
+使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5 显示哈希环上映射了 4 台服务器。</p>
+<p data-word-paragraph="24">Figure 5  图 5</p>
+<p data-word-paragraph="25">Hash keys  哈希键</p>
+<p data-word-paragraph="26">One thing worth mentioning is that hash function used here is different from the one in “the rehashing problem,” and there is no modular operation. As shown in Figure 6, 4 cache keys (key0, key1, key2, and key3) are hashed onto the hash ring<br>
+值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有模块化操作。如图 6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上</p>
+<p data-word-paragraph="27">Figure 6  图6</p>
+<p data-word-paragraph="28">Server lookup  服务器查询</p>
+<p data-word-paragraph="29">To determine which server a key is stored on, we go clockwise from the key position on the ring until a server is found. Figure 7 explains this process. Going clockwise, key0 is stored on server 0; key1 is stored on server 1; key2 is stored on server 2 and key3 is stored on server 3.<br>
+为了确定密钥存储在哪个服务器上，我们从环上的密钥位置顺时针方向移动，直到找到服务器。图 7 解释了这一过程。顺时针方向，key0 存储在服务器 0 上;key1 存储在服务器 1 上; 密钥 2 存储在服务器 2 上， 密钥 3 存储在服务器 3 上。</p>
+<p data-word-paragraph="30">Figure 7  图7</p>
+<p data-word-paragraph="31">Add a server  添加服务器</p>
+<p data-word-paragraph="32">Using the logic described above, adding a new server will only require redistribution of a fraction of keys.<br>
+按照上述逻辑，添加新服务器只需重新分配部分密钥即可。</p>
+<p data-word-paragraph="33">In Figure 8, after a new server 4 is added, only key0 needs to be redistributed. k1, k2, and k3 remain on the same servers. Let us take a close look at the logic. Before server 4 is added, key0 is stored on server 0. Now, key0 will be stored on server 4 because server 4 is the first server it encounters by going clockwise from key0’s position on the ring. The other keys are not redistributed based on consistent hashing algorithm.<br>
+在图 8 中，在新增一台服务器 4 之后，只需要重新分配密钥 0。K1、K2 和 K3 仍位于同一服务器上。让我们仔细看看其中的逻辑。在添加服务器 4 之前，key0 存储在服务器 0 上。现在，key0 会存储在服务器 4 上，因为服务器 4 是它从环上 key0 位置顺时针方向移动时遇到的第一个服务器。其他密钥则不基于一致的哈希算法进行重新分布。</p>
+<p data-word-paragraph="34">Figure 8  图8</p>
+<p data-word-paragraph="35">Remove a server  移除服务器</p>
+<p data-word-paragraph="36">When a server is removed, only a small fraction of keys require redistribution with consistent hashing. In Figure 9, when server 1 is removed, only key1 must be remapped to server 2. The rest of the keys are unaffected.<br>
+当服务器被移除时，只有极少数密钥需要通过一致的哈希进行重新分发。在图 9 中，当移除服务器 1 时，只需将密钥 1 重新映射到服务器 2。其余的密钥不受影响。</p>
+<p data-word-paragraph="37">Figure 9  图9</p>
+<p data-word-paragraph="38">Two issues in the basic approach<br>
+基本方法中的两个问题</p>
+<p data-word-paragraph="39">The consistent hashing algorithm was introduced by Karger et al. at MIT [1]. The basic steps are:<br>
+一致哈希算法由 Karger 等人在麻省理工学院（MIT）[1] 提出。基本步骤如下：</p>
+<p data-word-paragraph="40">Map servers and keys on to the ring using a uniformly distributed hash function.<br>
+通过均匀分布的哈希函数将服务器和密钥映射到环上。</p>
+<p data-word-paragraph="41">To find out which server a key is mapped to, go clockwise from the key position until the first server on the ring is found.<br>
+要确定密钥映射到哪台服务器，请从密钥位置顺时针方向移动，直到找到环上的第一个服务器。</p>
+<p data-word-paragraph="42">Two problems are identified with this approach. First, it is impossible to keep the same size of partitions on the ring for all servers considering a server can be added or removed. A partition is the hash space between adjacent servers. It is possible that the size of the partitions on the ring assigned to each server is very small or fairly large. In Figure 10, if s1 is removed, s2’s partition (highlighted with the bidirectional arrows) is twice as large as s0 and s3’s partition.<br>
+这种方法发现了两个问题。首先，考虑到服务器可以新增或移除，环形上不可能保持相同的分区大小。分区是相邻服务器之间的哈希空间。环上分配给每个服务器的分区大小可能非常小或相当大。在图 10 中，如果移除 s1，则 s2 的划分（用双向箭头标示）的划分是 s0 和 s3 划分的两倍。</p>
+<p data-word-paragraph="43">Figure 10  图10</p>
+<p data-word-paragraph="44">Second, it is possible to have a non-uniform key distribution on the ring. For instance, if servers are mapped to positions listed in Figure 11, most of the keys are stored on server 2. However, server 1 and server 3 have no data.<br>
+其次，环上的密钥分布可能不均匀。例如，如果服务器映射到图 11 中列出的位置，大部分密钥存储在服务器 2 上。然而， 服务器 1 和服务器 3 没有数据。</p>
+<p data-word-paragraph="45">Figure 11  图11</p>
+<p data-word-paragraph="46">A technique called virtual nodes or replicas is used to solve these problems.<br>
+一种称为虚拟节点或副本的技术用于解决这些问题。</p>
+<p data-word-paragraph="47">Virtual nodes  虚拟节点</p>
+<p data-word-paragraph="48">A virtual node refers to the real node, and each server is represented by multiple virtual nodes on the ring. In Figure 12, both server 0 and server 1 have 3 virtual nodes. The 3 is arbitrarily chosen; and in real-world systems, the number of virtual nodes is much larger. Instead of using s0, we have s0_0, s0_1, and s0_2 to represent server 0 on the ring. Similarly, s1_0, s1_1, and s1_2 represent server 1 on the ring. With virtual nodes, each server is responsible for multiple partitions. Partitions (edges) with label s0 are managed by server 0. On the other hand, partitions with label s1 are managed by server 1.<br>
+虚拟节点指的是真实节点，每个服务器由环上的多个虚拟节点表示。在图 12 中， 服务器 0 和服务器 1 各有 3 个虚拟节点。3 是任意选择的;而在现实系统中，虚拟节点的数量要多得多。我们不用 s0，而是用 s0_0、s0_1 和 s0_2 来表示环上的服务器 0。同样，s1_0、s1_1 和 s1_2 代表环形上的第一服务器。对于虚拟节点，每个服务器负责多个分区。标签为 s0 的分区（边）由服务器 0 管理。另一方面，标签为 s1 的分区由服务器 1 管理。</p>
+<p data-word-paragraph="49">Figure 12  图12</p>
+<p data-word-paragraph="50">To find which server a key is stored on, we go clockwise from the key’s location and find the first virtual node encountered on the ring. In Figure 13, to find out which server k0 is stored on, we go clockwise from k0’s location and find virtual node s1_1, which refers to server 1.<br>
+为了查找密钥存储在哪一台服务器上，我们从密钥所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。</p>
+<p data-word-paragraph="51">Figure 13  图13</p>
+<p data-word-paragraph="52">As the number of virtual nodes increases, the distribution of keys becomes more balanced. This is because the standard deviation gets smaller with more virtual nodes, leading to balanced data distribution. Standard deviation measures how data are spread out. The outcome of an experiment carried out by online research [2] shows that with one or two hundred virtual nodes, the standard deviation is between 5% (200 virtual nodes) and 10% (100 virtual nodes) of the mean. The standard deviation will be smaller when we increase the number of virtual nodes. However, more spaces are needed to store data about virtual nodes. This is a tradeoff, and we can tune the number of virtual nodes to fit our system requirements.<br>
+随着虚拟节点数量的增加，密钥的分布变得更加均衡。这是因为随着虚拟节点的增加，标准差会变小，从而实现数据分布的平衡。标准差衡量的是数据的分布方式。一项通过在线研究[2]进行的实验结果显示，在拥有一两百个虚拟节点时，标准差在平均值的5%（200个虚拟节点）到10%（100个虚拟节点）之间。当虚拟节点数量增加时，标准差会更小。然而，存储虚拟节点数据需要更多空间。这是一个权衡，我们可以根据系统需求调整虚拟节点数量。</p>
+<p data-word-paragraph="53">Find affected keys  查找受影响的密钥</p>
+<p data-word-paragraph="54">When a server is added or removed, a fraction of data needs to be redistributed. How can we find the affected range to redistribute the keys?<br>
+当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配密钥？</p>
+<p data-word-paragraph="55">In Figure 14, server 4 is added onto the ring. The affected range starts from s4 (newly added node) and moves anticlockwise around the ring until a server is found (s3). Thus, keys located between s3 and s4 need to be redistributed to s4.<br>
+在图 14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的密钥需要重新分配到 s4。</p>
+<p data-word-paragraph="56">Figure 14  图14</p>
+<p data-word-paragraph="57">When a server (s1) is removed as shown in Figure 15, the affected range starts from s1 (removed node) and moves anticlockwise around the ring until a server is found (s0). Thus, keys located between s0 and s1 must be redistributed to s2.<br>
+当服务器（s1）被移除时，如图 15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。</p>
+<p data-word-paragraph="58">Figure 15  图15</p>
+<p data-word-paragraph="59">Wrap up  总结</p>
+<p data-word-paragraph="60">In this chapter, we had an in-depth discussion about consistent hashing, including why it is needed and how it works. The benefits of consistent hashing include:<br>
+在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：</p>
+<p data-word-paragraph="61">Minimized keys are redistributed when servers are added or removed.<br>
+在新增或移除服务器时，最小化的密钥会重新分配。</p>
+<p data-word-paragraph="62">It is easy to scale horizontally because data are more evenly distributed.<br>
+由于数据分布更均匀，横向扩展很容易。</p>
+<p data-word-paragraph="63">Mitigate hotspot key problem. Excessive access to a specific shard could cause server overload. Imagine data for Katy Perry, Justin Bieber, and Lady Gaga all end up on the same shard. Consistent hashing helps to mitigate the problem by distributing the data more evenly.<br>
+缓解热点密钥问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致的哈希有助于通过更均匀地分配数据来缓解这一问题。</p>
+<p data-word-paragraph="64">Consistent hashing is widely used in real-world systems, including some notable ones:<br>
+一致哈希在现实系统中被广泛使用，包括一些著名系统：</p>
+<p data-word-paragraph="65">Partitioning component of Amazon’s Dynamo database [3]<br>
+亚马逊 Dynamo 数据库的分区组件 [3]</p>
+<p data-word-paragraph="66">Data partitioning across the cluster in Apache Cassandra [4]<br>
+Apache Cassandra [4] 中集群间的数据分区</p>
+<p data-word-paragraph="67">Discord chat application [5]<br>
+Discord 聊天应用 [5]</p>
+<p data-word-paragraph="68">Akamai content delivery network [6]<br>
+Akamai 内容分发网络 [6]</p>
+<p data-word-paragraph="69">Maglev network load balancer [7]<br>
+磁悬浮网络负载均衡器 [7]</p>
+<p data-word-paragraph="70">Congratulations on getting this far! Now give yourself a pat on the back. Good job!<br>
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<p data-word-paragraph="71">Reference materials  参考材料</p>
+<p data-word-paragraph="72">[1] Consistent hashing:  [1] 一致性哈希：<br>
+https://en.wikipedia.org/wiki/Consistent_hashing</p>
+<p data-word-paragraph="73">[2] Consistent Hashing:  [2] 一致性哈希：<br>
+https://tom-e-white.com/2007/11/consistent-hashing.html</p>
+<p data-word-paragraph="74">[3] Dynamo: Amazon’s Highly Available Key-value Store:<br>
+[3] Dynamo：亚马逊高可用性键值存储：<br>
+https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf</p>
+<p data-word-paragraph="75">[4] Cassandra - A Decentralized Structured Storage System:<br>
+[4] Cassandra - 去中心化结构化存储系统：<br>
+http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF</p>
+<p data-word-paragraph="76">[5] How Discord Scaled Elixir to 5,000,000 Concurrent Users:<br>
+[5] Discord 如何将 Elixir 扩展到 5,000,000 名同时用户：<br>
+https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users</p>
+<p data-word-paragraph="77">[6] CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing:<br>
+[6] CS168：现代算法工具箱讲座 #1：导论与一致性哈希：<br>
+http://theory.stanford.edu/~tim/s16/l/l1.pdf</p>
+<p data-word-paragraph="78">[7] Maglev: A Fast and Reliable Software Network Load Balancer:<br>
+[7] 磁悬浮：一款快速可靠的软件网络负载均衡器：<br>
+https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf</p>
+</div>
 
 要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。**一致性哈希（consistent hashing）** 是一种常用的办法。我们先仔细看看它要解决什么问题。
 {#purpose}
@@ -71,7 +304,8 @@ serverIndex = hash(key) % N
 
 维基百科给出了这样的定义 [\[1\]](#ref-1)。
 
-> 一致性哈希是一种特殊的哈希方法。使用这种方法时，调整哈希表大小，平均只需要重新映射 `k/n` 个键，其中 `k` 是键的数量，`n` 是槽位数。作为对照，在大多数传统哈希表中，数组槽位数一变动，几乎所有键都要重新映射。
+> 一致性哈希是一种特殊的哈希方法。使用这种方法时，调整哈希表大小，平均只需要重新映射 `k/n` 个键，其中 `k` 是键的数量，
+` 是槽位数。作为对照，在大多数传统哈希表中，数组槽位数一变动，几乎所有键都要重新映射。
 
 ### 哈希空间与哈希环 {#hash-ring}
 
@@ -269,8 +503,10 @@ serverIndex = hash(key) % N
   <div><ul>
 <li><strong>一致性哈希</strong>　通过稳定的环上位置确定归属，增减节点时只改变部分键到服务器的映射。</li>
 <li><strong>哈希表</strong> （Hash table） 【补充】使用键的哈希结果来定位存储位置的数据结构。</li>
-<li><strong>槽位</strong> （Slot） 哈希表中可用于定位数据的位置。定义里的 <code>n</code> 指槽位数量。</li>
-<li><strong><code>k/n</code></strong>　原文描述的平均重映射键数。<code>k</code> 是键总数，<code>n</code> 是槽位数。</li>
+<li><strong>槽位</strong> （Slot） 哈希表中可用于定位数据的位置。定义里的
+` 指槽位数量。</li>
+<li><strong><code>k/n</code></strong>　原文描述的平均重映射键数。<code>k</code> 是键总数，
+` 是槽位数。</li>
 <li><strong>SHA-1</strong>　本章用来演示地址空间的哈希函数，输出长度为 160 位。</li>
 <li><strong>哈希空间</strong> （Hash space） 函数所有可能输出组成的范围。本例从 0 到 2¹⁶⁰ − 1。</li>
 <li><strong>哈希环</strong> （Hash ring） 把按顺序排列的哈希空间首尾相接，走过最大值后又回到最小值。</li>
@@ -374,7 +610,8 @@ serverIndex = hash(key) % N
 {.study-source}
 
 24. *支撑* **定义中的键数**　`k` 表示需要分配的键总数。
-25. *支撑* **定义中的槽位**　`n` 表示可选槽位的数量。
+25. *支撑* **定义中的槽位**　
+` 表示可选槽位的数量。
 26. *核心* **平均迁移量**　原文用 `k/n` 描述调整时平均需要重新映射的键数。
 27. *核心* **传统哈希表对照**　大多数传统哈希表改变槽位数后，几乎所有键都可能要重新定位。
 

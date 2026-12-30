@@ -2,8 +2,212 @@
 [ByteByteGo · A Framework For System Design Interviews](https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews)
 {.case-original}
 
-[术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
+[Word 正文](#word-original) [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
+
+## Word 正文完整对照 {#word-original}
+
+<div class="word-original">
+<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
+<p data-word-paragraph="1">A Framework For System Design Interviews<br>
+系统设计面试框架</p>
+<p data-word-paragraph="2">You have just landed a coveted on-site interview at your dream company. The hiring coordinator sends you a schedule for that day. Scanning down the list, you feel pretty good about it until your eyes land on this interview session - System Design Interview.<br>
+你刚刚获得了梦寐以求的现场面试机会，就在你梦想的公司里。招聘协调员会给你发当天的日程表。浏览列表时，你觉得自己挺满意的，直到你的目光落在这段面试环节——系统设计面试。</p>
+<p data-word-paragraph="3">System design interviews are often intimidating. It could be as vague as “designing a well-known product X?”. The questions are ambiguous and seem unreasonably broad. Your weariness is understandable. After all, how could anyone design a popular product in an hour that has taken hundreds if not thousands of engineers to build?<br>
+系统设计面试往往令人生畏。这可能像“设计一款知名产品 X？”一样模糊。这些问题含糊不清，似乎过于宽泛。你的疲惫是可以理解的。毕竟，谁能在一个小时内设计出一款需要数百甚至数千名工程师打造的热门产品呢？</p>
+<p data-word-paragraph="4">The good news is that no one expects you to. Real-world system design is extremely complicated. For example, Google search is deceptively simple; however, the amount of technology that underpins that simplicity is truly astonishing. If no one expects you to design a real-world system in an hour, what is the benefit of a system design interview?<br>
+好消息是，没有人指望你这么做。现实中的系统设计极其复杂。例如，谷歌搜索看似简单;然而，支撑这种简单性的技术量实在令人惊叹。如果没人期望你在一小时内设计一个真实系统，那么系统设计面试有什么好处？</p>
+<p data-word-paragraph="5">The system design interview simulates real-life problem solving where two co-workers collaborate on an ambiguous problem and come up with a solution that meets their goals. The problem is open-ended, and there is no perfect answer. The final design is less important compared to the work you put in the design process. This allows you to demonstrate your design skill, defend your design choices, and respond to feedback in a constructive manner.<br>
+系统设计面试模拟了现实中的问题解决过程，两位同事在一个模糊的问题上合作，并提出符合他们目标的解决方案。这个问题是开放式的，没有完美的答案。最终的设计比你在设计过程中投入的工作要不重要。这让你能够展示自己的设计能力，为自己的设计选择辩护，并以建设性的方式回应反馈。</p>
+<p data-word-paragraph="6">Let us flip the table and consider what goes through the interviewer’s head as she walks into the conference room to meet you. The primary goal of the interviewer is to accurately assess your abilities. The last thing she wants is to give an inconclusive evaluation because the session has gone poorly and there are not enough signals. What is an interviewer looking for in a system design interview?<br>
+让我们反过来看看，当面试官走进会议室与你见面时，她脑子里在想些什么。面试官的主要目标是准确评估你的能力。她最不想看到的，就是因为这次会谈进行得很糟糕、信号不够，就给出一个不定论的评价。面试官在系统设计面试中看重什么？</p>
+<p data-word-paragraph="7">Many think that system design interview is all about a person&#x27;s technical design skills. It is much more than that. An effective system design interview gives strong signals about a person&#x27;s ability to collaborate, to work under pressure, and to resolve ambiguity constructively. The ability to ask good questions is also an essential skill, and many interviewers specifically look for this skill.<br>
+许多人认为系统设计面试完全关乎一个人的技术设计技能。它远不止于此。一次有效的系统设计面谈能强烈传递出一个人协作能力、在压力下工作以及建设性地解决歧义的能力信号。提出好问题的能力也是一项必备技能，许多面试官特别看重这项技能。</p>
+<p data-word-paragraph="8">A good interviewer also looks for red flags. Over-engineering is a real disease of many engineers as they delight in design purity and ignore tradeoffs. They are often unaware of the compounding costs of over-engineered systems, and many companies pay a high price for that ignorance. You certainly do not want to demonstrate this tendency in a system design interview. Other red flags include narrow mindedness, stubbornness, etc.<br>
+一个好的面试官还会留意红旗。过度设计是许多工程师的真实病症，他们只追求设计的纯粹性，却忽视了权衡。他们往往不了解过度设计系统所带来的叠加成本，许多公司因此付出了沉重代价。你绝对不想在系统设计面试中表现出这种倾向。其他警示信号包括思想狭隘、固执等。</p>
+<p data-word-paragraph="9">In this chapter, we will go over some useful tips and introduce a simple and effective framework to solve system design interview problems.<br>
+在本章中，我们将介绍一些有用的建议，并介绍一个简单有效的框架来解决系统设计面试问题。</p>
+<p data-word-paragraph="10">A 4-step process for effective system design interview<br>
+有效系统设计面试的四步流程</p>
+<p data-word-paragraph="11">Every system design interview is different. A great system design interview is open-ended and there is no one-size-fits-all solution. However, there are steps and common ground to cover in every system design interview.<br>
+每一次系统设计面试都不一样。一场优秀的系统设计面试是开放式的，没有放诸四海而皆准的解决方案。然而，每次系统设计面试都需要了解一些步骤和共同点。</p>
+<p data-word-paragraph="12">Step 1 - Understand the problem and establish design scope<br>
+步骤 1 - 理解问题并确定设计范围</p>
+<p data-word-paragraph="13">&quot;Why did the tiger roar?&quot;<br>
+“老虎为什么咆哮？”</p>
+<p data-word-paragraph="14">A hand shot up in the back of the class.<br>
+一只手猛地从教室后方举起。</p>
+<p data-word-paragraph="15">&quot;Yes, Jimmy?&quot;, the teacher responded.<br>
+“是的，吉米？”老师回答道。</p>
+<p data-word-paragraph="16">&quot;Because he was HUNGRY&quot;.<br>
+“因为他饿了。”</p>
+<p data-word-paragraph="17">&quot;Very good Jimmy.&quot;  “非常好，吉米。”</p>
+<p data-word-paragraph="18">Throughout his childhood, Jimmy has always been the first to answer questions in the class. Whenever the teacher asks a question, there is always a kid in the classroom who loves to take a crack at the question, no matter if he knows the answer or not. That is Jimmy.<br>
+在整个童年时期，吉米总是班上第一个回答问题的人。每当老师提问时，教室里总有一个孩子喜欢尝试回答这个问题，不管他是否知道答案。那是吉米。</p>
+<p data-word-paragraph="19">Jimmy is an ace student. He takes pride in knowing all the answers fast. In exams, he is usually the first person to finish the questions. He is a teacher&#x27;s top choice for any academic competition.<br>
+吉米是个优秀学生。他以能很快知道所有答案为傲。考试中，他通常是第一个完成题目的人。他是任何学术竞赛中教师心目中的首选。</p>
+<p data-word-paragraph="20">DON&#x27;T be like Jimmy.<br>
+别像吉米那样。</p>
+<p data-word-paragraph="21">In a system design interview, giving out an answer quickly without thinking gives you no bonus points. Answering without a thorough understanding of the requirements is a huge red flag as the interview is not a trivia contest. There is no right answer.<br>
+在系统设计面试中，快速给出答案却不加分，不会给你任何额外加分。在没有充分了解要求的情况下回答是个大警示，因为面试不是知识竞赛。没有正确答案。</p>
+<p data-word-paragraph="22">So, do not jump right in to give a solution. Slow down. Think deeply and ask questions to clarify requirements and assumptions. This is extremely important.<br>
+所以，不要马上跳进去给出解决方案。慢点。深入思考并提出问题以澄清需求和假设。这极其重要。</p>
+<p data-word-paragraph="23">As an engineer, we like to solve hard problems and jump into the final design; however, this approach is likely to lead you to design the wrong system. One of the most important skills as an engineer is to ask the right questions, make the proper assumptions, and gather all the information needed to build a system. So, do not be afraid to ask questions.<br>
+作为工程师，我们喜欢解决难题并直接投入最终设计;然而，这种做法很可能会让你设计出错误的系统。作为工程师，最重要的技能之一是提出正确的问题，做出正确的假设，并收集构建系统所需的所有信息。所以，不要害怕提问。</p>
+<p data-word-paragraph="24">When you ask a question, the interviewer either answers your question directly or asks you to make your assumptions. If the latter happens, write down your assumptions on the whiteboard or paper. You might need them later.<br>
+当你提问时，面试官要么直接回答你的问题，要么让你做出自己的假设。如果发生后者，请在白板或纸上写下你的假设。你以后可能会用得上。</p>
+<p data-word-paragraph="25">What kind of questions to ask? Ask questions to understand the exact requirements. Here is a list of questions to help you get started:<br>
+该问什么样的问题？多问问题以了解具体要求。以下是一些问题，帮助你开始：</p>
+<p data-word-paragraph="26">What specific features are we going to build?<br>
+我们将构建哪些具体功能？</p>
+<p data-word-paragraph="27">How many users does the product have?<br>
+这款产品有多少用户？</p>
+<p data-word-paragraph="28">How fast does the company anticipate to scale up? What are the anticipated scales in 3 months, 6 months, and a year?<br>
+公司预计多快能实现规模扩张？预计3个月、6个月和一年后的体重尺度是多少？</p>
+<p data-word-paragraph="29">What is the company’s technology stack? What existing services you might leverage to simplify the design?<br>
+公司的技术栈是什么？你可能会利用哪些现有服务来简化设计？</p>
+<p data-word-paragraph="30">Example  示例</p>
+<p data-word-paragraph="31">If you are asked to design a news feed system, you want to ask questions that help you clarify the requirements. The conversation between you and the interviewer might look like this:<br>
+如果有人让你设计一个新闻推送系统，你会想问一些有助于澄清需求的问题。你和面试官之间的对话可能如下：</p>
+<p data-word-paragraph="32">Candidate: Is this a mobile app? Or a web app? Or both?<br>
+候选人：这是移动应用吗？或者网页应用？还是两者都有？<br>
+Interviewer: Both.<br>
+采访者 ：两者都有。</p>
+<p data-word-paragraph="33">Candidate: What are the most important features for the product?<br>
+候选人 ：产品最重要的功能有哪些？<br>
+Interviewer: Ability to make a post and see friends’ news feed.<br>
+采访者 ：能够发布帖子并查看好友的动态消息。</p>
+<p data-word-paragraph="34">Candidate: Is the news feed sorted in reverse chronological order or a particular order? The particular order means each post is given a different weight. For instance, posts from your close friends are more important than posts from a group.<br>
+候选人 ：新闻推送是按时间顺序倒序排列，还是按特定顺序排列？这种特定的顺序意味着每篇文章的权重都不同。例如，你亲密朋友的帖子比群组的帖子更重要。<br>
+Interviewer: To keep things simple, let us assume the feed is sorted by reverse chronological order.<br>
+采访者 ：为了简化起见，我们假设信息流是按倒序时间排序的。</p>
+<p data-word-paragraph="35">Candidate: How many friends can a user have?<br>
+候选人：用户最多能有多少个朋友？<br>
+Interviewer: 5000<br>
+采访者：5000</p>
+<p data-word-paragraph="36">Candidate: What is the traffic volume?<br>
+候选人 ：流量是多少？<br>
+Interviewer: 10 million daily active users (DAU)<br>
+采访者 ：每日活跃用户（DAU）为 1000 万</p>
+<p data-word-paragraph="37">Candidate: Can feed contain images, videos, or just text?<br>
+候选人 ：信息流可以包含图片、视频，还是仅包含文本？<br>
+Interviewer: It can contain media files, including both images and videos.<br>
+采访者 ：它可以包含媒体文件，包括图片和视频。</p>
+<p data-word-paragraph="38">Above are some sample questions that you can ask your interviewer. It is important to understand the requirements and clarify ambiguities<br>
+上面是你可以向面试官提问的一些示例问题。理解要求并澄清歧义非常重要</p>
+<p data-word-paragraph="39">Step 2 - Propose high-level design and get buy-in<br>
+步骤二——提出高层次设计并获得支持。</p>
+<p data-word-paragraph="40">In this step, we aim to develop a high-level design and reach an agreement with the interviewer on the design. It is a great idea to collaborate with the interviewer during the process.<br>
+在此阶段，我们的目标是制定一个高层次的设计，并就设计与面试官达成一致。在整个过程中与面试官合作是个很好的主意。</p>
+<p data-word-paragraph="41">Come up with an initial blueprint for the design. Ask for feedback. Treat your interviewer as a teammate and work together. Many good interviewers love to talk and get involved.<br>
+先拟定设计的初步蓝图。寻求反馈。把面试官当作队友，一起合作。许多优秀的面试官喜欢交流并积极参与。</p>
+<p data-word-paragraph="42">Draw box diagrams with key components on the whiteboard or paper. This might include clients (mobile/web), APIs, web servers, data stores, cache, CDN, message queue, etc.<br>
+在白板或纸上绘制包含关键组件的方框示意图。这可能包括客户端（移动端/网页端）、API、网页服务器、数据存储、缓存、CDN、消息队列等。</p>
+<p data-word-paragraph="43">Do back-of-the-envelope calculations to evaluate if your blueprint fits the scale constraints. Think out loud. Communicate with your interviewer if back-of-the-envelope is necessary before diving into it.<br>
+做一些粗略的计算，评估你的蓝图是否符合比例约束。大声思考。在开始之前，是否需要略作说明，先和面试官沟通一下。</p>
+<p data-word-paragraph="44">If possible, go through a few concrete use cases. This will help you frame the high-level design. It is also likely that the use cases would help you discover edge cases you have not yet considered.<br>
+如果可能的话，先梳理几个具体的使用场景。这将帮助你更好地构造高层次设计。这些用例也很可能帮助你发现尚未考虑过的边缘情况。</p>
+<p data-word-paragraph="45">Should we include API endpoints and database schema here? This depends on the problem. For large design problems like “Design Google search engine”, this is a bit of too low level. For a problem like designing the backend for a multi-player poker game, this is a fair game. Communicate with your interviewer.<br>
+我们应该在这里包括 API 端点和数据库模式吗？这取决于问题本身。对于像“设计谷歌搜索引擎”这样的大型设计问题，这个方案就有点太低级了。对于设计多人扑克游戏后端这样的问题，这游戏算是公平的。与面试官沟通。</p>
+<p data-word-paragraph="46">Example  示例</p>
+<p data-word-paragraph="47">Let us use “Design a news feed system” to demonstrate how to approach the high-level design. Here you are not required to understand how the system actually works. All the details will be explained in the &quot;Design A News Feed System&quot; chapter.<br>
+让我们用“设计新闻推送系统”来演示如何着手高层次的设计。在这里，你无需理解系统实际是如何运作的。所有细节将在“设计新闻推送系统”章节中详细说明。</p>
+<p data-word-paragraph="48">At the high level, the design is divided into two flows: feed publishing and news feed building.<br>
+在高层面上，设计分为两个流程：新闻发布和新闻推送构建。</p>
+<p data-word-paragraph="49">Feed publishing: when a user publishes a post, corresponding data is written into cache/database, and the post will be populated into friends’ news feed.<br>
+动态发布：当用户发布帖子时，相关数据会被写入缓存/数据库，帖子也会被添加到好友的新闻推送中。</p>
+<p data-word-paragraph="50">Newsfeed building: the news feed is built by aggregating friends’ posts in a reverse chronological order.<br>
+动态消息构建：新闻源通过按逆时间顺序汇总好友的帖子来构建。</p>
+<p data-word-paragraph="51">Figure 1 and Figure 2 present high-level designs for feed publishing and news feed building flows, respectively.<br>
+图1和图2分别展示了新闻发布和新闻推送构建流程的高级设计。</p>
+<p data-word-paragraph="52">Figure 1  图1</p>
+<p data-word-paragraph="53">Figure 2  图2</p>
+<p data-word-paragraph="54">Step 3 - Design deep dive<br>
+步骤3——设计深度探索</p>
+<p data-word-paragraph="55">At this step, you and your interviewer should have already achieved the following objectives:<br>
+在此阶段，您和面试官应已实现以下目标：</p>
+<p data-word-paragraph="56">Agreed on the overall goals and feature scope<br>
+就总体目标和功能范围达成一致</p>
+<p data-word-paragraph="57">Sketched out a high-level blueprint for the overall design<br>
+为整体设计绘制了高层次蓝图</p>
+<p data-word-paragraph="58">Obtained feedback from your interviewer on the high-level design<br>
+从面试官那里获得了关于高层设计的反馈</p>
+<p data-word-paragraph="59">Had some initial ideas about areas to focus on in deep dive based on her feedback<br>
+根据她的反馈，我对深度研究中的一些初步想法</p>
+<p data-word-paragraph="60">You shall work with the interviewer to identify and prioritize components in the architecture. It is worth stressing that every interview is different. Sometimes, the interviewer may give off hints that she likes focusing on high-level design. Sometimes, for a senior candidate interview, the discussion could be on the system performance characteristics, likely focusing on the bottlenecks and resource estimations. In most cases, the interviewer may want you to dig into details of some system components. For URL shortener, it is interesting to dive into the hash function design that converts a long URL to a short one. For a chat system, how to reduce latency and how to support online/offline status are two interesting topics.<br>
+你应与面试官合作，识别并优先排序架构中的组件。值得强调的是，每一次面试都是不同的。有时，面试官可能会暗示她喜欢专注于高层次的设计。有时，对于高级候选人面试，讨论内容可能围绕系统性能特性展开，重点可能集中在瓶颈和资源估算上。在大多数情况下，面试官可能会希望你深入探讨某些系统组件的细节。对于 URL 缩短器，深入研究将长 URL 转换为短 URL 的哈希函数设计很有趣。对于聊天系统来说，如何降低延迟以及如何支持在线/离线状态是两个有趣的话题。</p>
+<p data-word-paragraph="61">Time management is essential as it is easy to get carried away with minute details that do not demonstrate your abilities. You must be armed with signals to show your interviewer. Try not to get into unnecessary details. For example, talking about the EdgeRank algorithm of Facebook feed ranking in detail is not ideal during a system design interview as this takes much precious time and does not prove your ability in designing a scalable system.<br>
+时间管理至关重要，因为很容易被那些无法体现你能力的细节所迷惑。你必须准备好信号，向面试官展示。尽量不要讲不必要的细节。例如，在系统设计面试中详细讨论 Facebook 动态排名的 EdgeRank 算法并不理想，因为这耗费大量宝贵时间，并不能证明你设计可扩展系统的能力。</p>
+<p data-word-paragraph="62">Example  示例</p>
+<p data-word-paragraph="63">At this point, we have discussed the high-level design for a news feed system, and the interviewer is happy with your proposal. Next, we will investigate two of the most important use cases:<br>
+此时，我们已经讨论了新闻推送系统的高层设计，采访者对你的提案感到满意。接下来，我们将探讨两个最重要的应用场景：</p>
+<p data-word-paragraph="64">1. Feed publishing  1. 订阅发布</p>
+<p data-word-paragraph="65">2. News feed retrieval<br>
+2. 新闻推送检索</p>
+<p data-word-paragraph="66">Figure 3 and Figure 4 show the detailed design for the two use cases, which will be explained in detail in the &quot;Design A News Feed System&quot; chapter.<br>
+图 3 和图 4 展示了这两种使用场景的详细设计，将在“设计新闻源系统”章节中详细说明。</p>
+<p data-word-paragraph="67">Figure 3  图3</p>
+<p data-word-paragraph="68">Figure 4  图4</p>
+<p data-word-paragraph="69">Step 4 - Wrap up<br>
+步骤4——收尾</p>
+<p data-word-paragraph="70">In this final step, the interviewer might ask you a few follow-up questions or give you the freedom to discuss other additional points. Here are a few directions to follow:<br>
+在最后一步，面试官可能会问你一些后续问题，或者允许你讨论其他补充点。以下是一些可遵循的指导：</p>
+<p data-word-paragraph="71">The interviewer might want you to identify the system bottlenecks and discuss potential improvements. Never say your design is perfect and nothing can be improved. There is always something to improve upon. This is a great opportunity to show your critical thinking and leave a good final impression.<br>
+面试官可能希望你识别系统瓶颈并讨论潜在改进。永远不要说你的设计完美无缺，也别说什么都没法改进。总有需要改进的地方。这是一个展示批判性思维、留下良好最终印象的绝佳机会。</p>
+<p data-word-paragraph="72">It could be useful to give the interviewer a recap of your design. This is particularly important if you suggested a few solutions. Refreshing your interviewer’s memory can be helpful after a long session.<br>
+给面试官回顾一下你的设计可能会很有帮助。如果你提出了几个解决方案，这一点尤其重要。在长时间的面试后，让面试官回忆一下会很有帮助。</p>
+<p data-word-paragraph="73">Error cases (server failure, network loss, etc.) are interesting to talk about.<br>
+讨论错误案例（服务器故障、网络中断等）很有趣。</p>
+<p data-word-paragraph="74">Operation issues are worth mentioning. How do you monitor metrics and error logs? How to roll out the system?<br>
+运营方面的问题值得一提。你如何监控指标和错误日志？如何推广该系统？</p>
+<p data-word-paragraph="75">How to handle the next scale curve is also an interesting topic. For example, if your current design supports 1 million users, what changes do you need to make to support 10 million users?<br>
+如何处理下一个刻度曲线也是一个有趣的话题。例如，如果你当前的设计支持 100 万用户，那么为了支持 1000 万用户，你需要做哪些修改？</p>
+<p data-word-paragraph="76">Propose other refinements you need if you had more time.<br>
+如果有更多时间，可以提出其他需要改进的地方。</p>
+<p data-word-paragraph="77">To wrap up, we summarize a list of the Dos and Don’ts.<br>
+最后，我们总结了“该做与不该做”的清单。</p>
+<p data-word-paragraph="78">Dos  二</p>
+<p data-word-paragraph="79">Always ask for clarification. Do not assume your assumption is correct.<br>
+一定要主动询问澄清。不要假定你的假设是正确的。</p>
+<p data-word-paragraph="80">Understand the requirements of the problem.<br>
+了解问题的要求。</p>
+<p data-word-paragraph="81">There is neither the right answer nor the best answer. A solution designed to solve the problems of a young startup is different from that of an established company with millions of users. Make sure you understand the requirements.<br>
+既没有正确答案，也没有最佳答案。一个旨在解决年轻初创公司问题的解决方案，与一家拥有数百万用户的成熟公司所设计的方案是不同的。确保你了解相关要求。</p>
+<p data-word-paragraph="82">Let the interviewer know what you are thinking. Communicate with your interview.<br>
+让面试官知道你的想法。在面试时沟通。</p>
+<p data-word-paragraph="83">Suggest multiple approaches if possible.<br>
+如果可能，建议多种方法。</p>
+<p data-word-paragraph="84">Once you agree with your interviewer on the blueprint, go into details on each component. Design the most critical components first.<br>
+一旦你和面试官就蓝图达成一致，就详细介绍每个组成部分。先设计最关键的组件。</p>
+<p data-word-paragraph="85">Bounce ideas off the interviewer. A good interviewer works with you as a teammate.<br>
+和面试官交流想法。一个好的面试官会把你当作队友来和你一起工作。</p>
+<p data-word-paragraph="86">Never give up.  永远不要放弃。</p>
+<p data-word-paragraph="87">Don’ts  禁忌</p>
+<p data-word-paragraph="88">Don&#x27;t be unprepared for typical interview questions.<br>
+不要对典型的面试问题毫无准备。</p>
+<p data-word-paragraph="89">Don’t jump into a solution without clarifying the requirements and assumptions.<br>
+不要在未明确要求和假设的情况下贸然下结论。</p>
+<p data-word-paragraph="90">Don’t go into too much detail on a single component in the beginning. Give the high-level design first then drills down.<br>
+一开始不要对某个单一部件做过多细节。先给出高层设计，然后再深入挖掘。</p>
+<p data-word-paragraph="91">If you get stuck, don&#x27;t hesitate to ask for hints.<br>
+如果遇到卡住了，不要犹豫，随时向他们索取提示。</p>
+<p data-word-paragraph="92">Again, communicate. Don&#x27;t think in silence.<br>
+再次强调，沟通。不要沉默思考。</p>
+<p data-word-paragraph="93">Don’t think your interview is done once you give the design. You are not done until your interviewer says you are done. Ask for feedback early and often.<br>
+别以为你提交了设计稿就面试结束了。直到面试官说你结束了，你才算结束。尽早且经常寻求反馈。</p>
+<p data-word-paragraph="94">Time allocation on each step<br>
+每个步骤的时间分配</p>
+<p data-word-paragraph="95">System design interview questions are usually very broad, and 45 minutes or an hour is not enough to cover the entire design. Time management is essential. How much time should you spend on each step? The following is a very rough guide on distributing your time in a 45-minute interview session. Please remember this is a rough estimate, and the actual time distribution depends on the scope of the problem and the requirements from the interviewer.<br>
+系统设计面试的问题通常非常宽泛，45分钟或一小时不足以涵盖整个设计。时间管理至关重要。每个步骤应该花多少时间？以下是关于在45分钟面试中分配时间的非常粗略指南。请记住，这只是一个粗略估计，实际时间分配取决于问题的范围以及面试官的要求。</p>
+<p data-word-paragraph="96">Step 1 Understand the problem and establish design scope: 3 - 10 minutes<br>
+步骤 1 了解问题并确定设计范围：3 - 10 分钟</p>
+<p data-word-paragraph="97">Step 2 Propose high-level design and get buy-in: 10 - 15 minutes<br>
+步骤2 提出高层次设计并获得认可：10 - 15 分钟</p>
+<p data-word-paragraph="98">Step 3 Design deep dive: 10 - 25 minutes<br>
+步骤3 设计深度分析：10 - 25 分钟</p>
+<p data-word-paragraph="99">Step 4 Wrap: 3 - 5 minutes<br>
+步骤4 包裹：3 - 5分钟</p>
+</div>
 
 你一直想去的那家公司终于邀请你参加现场面试了。招聘协调员把当天的日程表发了过来。你从上往下扫了一眼，感觉还不错，直到看到这一项——**系统设计面试**。
 {#purpose}

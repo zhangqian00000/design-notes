@@ -2,8 +2,461 @@
 [ByteByteGo · Design A Rate Limiter](https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter)
 {.case-original}
 
-[术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
+[Word 正文](#word-original) [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
+
+## Word 正文完整对照 {#word-original}
+
+<div class="word-original">
+<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
+<p data-word-paragraph="1">Design A Rate Limiter  设计 A 速率限制器</p>
+<p data-word-paragraph="2">In a network system, a rate limiter is used to control the rate of traffic sent by a client or a service. In the HTTP world, a rate limiter limits the number of client requests allowed to be sent over a specified period. If the API request count exceeds the threshold defined by the rate limiter, all the excess calls are blocked. Here are a few examples:<br>
+在网络系统中，速率限制器用于控制客户端或服务发送的流量速率。在 HTTP 世界中，速率限制器限制在指定时间内允许发送的客户端请求数量。如果 API 请求次数超过速率限制器定义的阈值，所有多余调用都会被阻止。以下是一些例子：</p>
+<p data-word-paragraph="3">A user can write no more than 2 posts per second.<br>
+用户每秒最多只能写 2 篇帖子。</p>
+<p data-word-paragraph="4">You can create a maximum of 10 accounts per day from the same IP address.<br>
+您每天最多可以从同一 IP 地址创建 10 个账户。</p>
+<p data-word-paragraph="5">You can claim rewards no more than 5 times per week from the same device.<br>
+您每周最多只能在同一设备上领取5次奖励。</p>
+<p data-word-paragraph="6">In this chapter, you are asked to design a rate limiter. Before starting the design, we first look at the benefits of using an API rate limiter:<br>
+在本章中，你被要求设计一个速率限制器。在开始设计之前，我们首先了解使用 API 速率限制器的好处：</p>
+<p data-word-paragraph="7">Prevent resource starvation caused by Denial of Service (DoS) attack [1]. Almost all APIs published by large tech companies enforce some form of rate limiting. For example, Twitter limits the number of tweets to 300 per 3 hours [2]. Google docs APIs have the following default limit: 300 per user per 60 seconds for read requests [3]. A rate limiter prevents DoS attacks, either intentional or unintentional, by blocking the excess calls.<br>
+防止由拒绝服务（DoS）攻击引起的资源匮乏[1]。几乎所有大型科技公司发布的 API 都会强制执行某种形式的速率限制。例如，Twitter 将每 3 小时推文数量限制为 300 条[2]。Google 文档 API 的默认限制如下：每个用户每 60 秒读取请求 300 次 [3]。速率限制器通过阻止多余呼叫，防止有意或无意的 DoS 攻击。</p>
+<p data-word-paragraph="8">Reduce cost. Limiting excess requests means fewer servers and allocating more resources to high priority APIs. Rate limiting is extremely important for companies that use paid third party APIs. For example, you are charged on a per-call basis for the following external APIs: check credit, make a payment, retrieve health records, etc. Limiting the number of calls is essential to reduce costs.<br>
+降低成本。限制超额请求意味着服务器数量减少，并为高优先级 API 分配更多资源。对于使用付费第三方 API 的公司来说，速率限制极为重要。例如，您会按每个调用按以下外部 API 付费：检查信用、付款、检索健康记录等。限制通话次数对于降低成本至关重要。</p>
+<p data-word-paragraph="9">Prevent servers from being overloaded. To reduce server load, a rate limiter is used to filter out excess requests caused by bots or users’ misbehavior.<br>
+防止服务器过载。为了降低服务器负载，会使用速率限制器过滤因机器人或用户不当行为引起的超额请求。</p>
+<p data-word-paragraph="10">Step 1 - Understand the problem and establish design scope<br>
+步骤 1 - 理解问题并确定设计范围</p>
+<p data-word-paragraph="11">Rate limiting can be implemented using different algorithms, each with its pros and cons. The interactions between an interviewer and a candidate help to clarify the type of rate limiters we are trying to build.<br>
+速率限制可以通过不同的算法实现，每种算法都有其优缺点。面试官与候选人之间的互动有助于厘清我们想要构建的速率限制器的类型。</p>
+<p data-word-paragraph="12">Candidate: What kind of rate limiter are we going to design? Is it a client-side rate limiter or server-side API rate limiter?<br>
+候选人 ：我们打算设计什么样的速率限制器？它是客户端速率限制器还是服务器端 API 速率限制器？<br>
+Interviewer: Great question. We focus on the server-side API rate limiter.<br>
+采访者 ：好问题。我们专注于服务器端的 API 速率限制器。</p>
+<p data-word-paragraph="13">Candidate: Does the rate limiter throttle API requests based on IP, the user ID, or other properties?<br>
+候选人 ：速率限制器是否会根据 IP、用户 ID 或其他属性来限制 API 请求？<br>
+Interviewer: The rate limiter should be flexible enough to support different sets of throttle rules.<br>
+采访者 ：速率限制器应足够灵活，以支持不同油门规则。</p>
+<p data-word-paragraph="14">Candidate: What is the scale of the system? Is it built for a startup or a big company with a large user base?<br>
+候选人 ：系统的规模如何？它是为初创公司打造的，还是为拥有庞大用户群的大公司打造的？<br>
+Interviewer: The system must be able to handle a large number of requests.<br>
+采访者：系统必须能够处理大量请求。</p>
+<p data-word-paragraph="15">Candidate: Will the system work in a distributed environment?<br>
+候选人 ：系统能在分布式环境中运行吗？<br>
+Interviewer: Yes.<br>
+采访者 ：是的。</p>
+<p data-word-paragraph="16">Candidate: Is the rate limiter a separate service or should it be implemented in application code?<br>
+候选人：速率限制器是一个独立服务，还是应该在应用代码中实现？<br>
+Interviewer: It is a design decision up to you.<br>
+采访者 ：这是设计上的决定，由你自己决定。</p>
+<p data-word-paragraph="17">Candidate: Do we need to inform users who are throttled?<br>
+候选人 ：我们需要通知被限速的用户吗？<br>
+Interviewer: Yes.<br>
+采访者 ：是的。</p>
+<p data-word-paragraph="18">Requirements  要求</p>
+<p data-word-paragraph="19">Here is a summary of the requirements for the system:<br>
+以下是系统要求的摘要：</p>
+<p data-word-paragraph="20">Accurately limit excessive requests.<br>
+准确限制过多的请求。</p>
+<p data-word-paragraph="21">Low latency. The rate limiter should not slow down HTTP response time.<br>
+低延迟。速率限制器不应拖慢 HTTP 响应时间。</p>
+<p data-word-paragraph="22">Use as little memory as possible.<br>
+尽可能少使用内存。</p>
+<p data-word-paragraph="23">Distributed rate limiting. The rate limiter can be shared across multiple servers or processes.<br>
+分布式速率限制。速率限制器可以在多个服务器或多个进程之间共享。</p>
+<p data-word-paragraph="24">Exception handling. Show clear exceptions to users when their requests are throttled.<br>
+例外处理。当用户请求被限速时，向用户显示明确的例外情况。</p>
+<p data-word-paragraph="25">High fault tolerance. If there are any problems with the rate limiter (for example, a cache server goes offline), it does not affect the entire system.<br>
+高容错能力。如果速率限制器出现任何问题（例如缓存服务器离线），它不会影响整个系统。</p>
+<p data-word-paragraph="26">Step 2 - Propose high-level design and get buy-in<br>
+步骤二——提出高层次设计并获得支持。</p>
+<p data-word-paragraph="27">Let us keep things simple and use a basic client and server model for communication.<br>
+让我们保持简单，使用基本的客户端和服务器模型进行沟通。</p>
+<p data-word-paragraph="28">Where to put the rate limiter?<br>
+速率限制器应该放在哪里？</p>
+<p data-word-paragraph="29">Intuitively, you can implement a rate limiter at either the client or server-side.<br>
+直观地说，你可以在客户端或服务器端实现速率限制器。</p>
+<p data-word-paragraph="30">Client-side implementation. Generally speaking, client is an unreliable place to enforce rate limiting because client requests can easily be forged by malicious actors. Moreover, we might not have control over the client implementation.<br>
+客户端实现。一般来说，客户端并不是执行速率限制的可靠场所，因为客户端请求很容易被恶意行为者伪造。此外，我们可能无法控制客户端的实施。</p>
+<p data-word-paragraph="31">Server-side implementation. Figure 1 shows a rate limiter that is placed on the server-side.<br>
+服务器端实现。图 1 显示了放置在服务器端的速率限制器。</p>
+<p data-word-paragraph="32">Figure 1  图1</p>
+<p data-word-paragraph="33">Besides the client and server-side implementations, there is an alternative way. Instead of putting a rate limiter at the API servers, we create a rate limiter middleware, which throttles requests to your APIs as shown in Figure 2.<br>
+除了客户端和服务器端实现之外，还有一种替代方式。我们没有在 API 服务器设置速率限制器，而是创建一个速率限制中间件，它会如图 2 所示限制对 API 的请求。</p>
+<p data-word-paragraph="34">Figure 2  图2</p>
+<p data-word-paragraph="35">Let us use an example in Figure 3 to illustrate how rate limiting works in this design. Assume our API allows 2 requests per second, and a client sends 3 requests to the server within a second. The first two requests are routed to API servers. However, the rate limiter middleware throttles the third request and returns a HTTP status code 429. The HTTP 429 response status code indicates a user has sent too many requests.<br>
+让我们用图 3 中的一个例子来说明速率限制在该设计中是如何工作的。假设我们的 API 允许每秒 2 次请求，客户端在一秒内向服务器发送 3 次请求。前两个请求被路由到 API 服务器。然而，速率限制中间件会限制第三个请求，并返回 HTTP 状态码 429。HTTP 429 响应状态码表示用户发送了过多请求。</p>
+<p data-word-paragraph="36">Figure 3  图3</p>
+<p data-word-paragraph="37">Cloud microservices [4] have become widely popular and rate limiting is usually implemented within a component called API gateway. API gateway is a fully managed service that supports rate limiting, SSL termination, authentication, IP whitelisting, servicing static content, etc. For now, we only need to know that the API gateway is a middleware that supports rate limiting.<br>
+云微服务[4]已经广泛流行，速率限制通常在一个名为 API 网关的组件中实现。API 网关是一个完全托管的服务，支持速率限制、SSL 终止、认证、IP 白名单、静态内容的服务等。目前，我们只需要知道 API 网关是一个支持速率限制的中间件。</p>
+<p data-word-paragraph="38">While designing a rate limiter, an important question to ask ourselves is: where should the rate limiter be implemented, on the server-side or in a gateway? There is no absolute answer. It depends on your company’s current technology stack, engineering resources, priorities, goals, etc. Here are a few general guidelines:<br>
+在设计速率限制器时，我们需要问自己一个重要问题：速率限制器应该在服务器端还是网关中实现？没有绝对的答案。这取决于你公司当前的技术栈、工程资源、优先事项、目标等等。以下是一些一般性指导原则：</p>
+<p data-word-paragraph="39">Evaluate your current technology stack, such as programming language, cache service, etc. Make sure your current programming language is efficient to implement rate limiting on the server-side.<br>
+评估你当前的技术栈，比如编程语言、缓存服务等。确保你当前使用的编程语言在服务器端实现速率限制是高效的。</p>
+<p data-word-paragraph="40">Identify the rate limiting algorithm that fits your business needs. When you implement everything on the server-side, you have full control of the algorithm. However, your choice might be limited if you use a third-party gateway.<br>
+确定适合您业务需求的限速算法。当你在服务器端实现所有功能时，你就能完全掌控算法。不过，如果你使用第三方网关，选择可能会受到限制。</p>
+<p data-word-paragraph="41">If you have already used microservice architecture and included an API gateway in the design to perform authentication, IP whitelisting, etc., you may add a rate limiter to the API gateway.<br>
+如果你已经使用了微服务架构，并在设计中包含了用于身份验证、IP 白名单等的 API 网关，你可以在 API 网关中添加速率限制器。</p>
+<p data-word-paragraph="42">Building your own rate limiting service takes time. If you do not have enough engineering resources to implement a rate limiter, a commercial API gateway is a better option.<br>
+自己构建限速服务需要时间。如果你没有足够的工程资源来实现速率限制器，那么商业 API 网关是更好的选择。</p>
+<p data-word-paragraph="43">Algorithms for rate limiting<br>
+速率限制算法</p>
+<p data-word-paragraph="44">Rate limiting can be implemented using different algorithms, and each of them has distinct pros and cons. Even though this chapter does not focus on algorithms, understanding them at high-level helps to choose the right algorithm or combination of algorithms to fit our use cases. Here is a list of popular algorithms:<br>
+速率限制可以用不同的算法实现，每种算法都有其独特的优缺点。尽管本章不专注于算法，但从高层次理解它们有助于选择适合我们用例的正确算法或算法组合。以下是一些流行算法的列表：</p>
+<p data-word-paragraph="45">Token bucket  令牌桶</p>
+<p data-word-paragraph="46">Leaking bucket  漏水的桶</p>
+<p data-word-paragraph="47">Fixed window counter  固定窗台计数器</p>
+<p data-word-paragraph="48">Sliding window log  滑动窗口日志</p>
+<p data-word-paragraph="49">Sliding window counter  推拉窗计数器</p>
+<p data-word-paragraph="50">Token bucket algorithm  令牌桶算法</p>
+<p data-word-paragraph="51">The token bucket algorithm is widely used for rate limiting. It is simple, well understood and commonly used by internet companies. Both Amazon [5] and Stripe [6] use this algorithm to throttle their API requests.<br>
+令牌桶算法被广泛用于速率限制。它简单、易于理解，并且被互联网公司广泛使用。Amazon [5] 和 Stripe [6] 都使用该算法来限速其 API 请求。</p>
+<p data-word-paragraph="52">The token bucket algorithm work as follows:<br>
+令牌桶算法的工作原理如下：</p>
+<p data-word-paragraph="53">A token bucket is a container that has pre-defined capacity. Tokens are put in the bucket at preset rates periodically. Once the bucket is full, no more tokens are added. As shown in Figure 4, the token bucket capacity is 4. The refiller puts 2 tokens into the bucket every second. Once the bucket is full, extra tokens will overflow.<br>
+令牌桶是指具有预定义容量的容器。代币会定期以预设速率放入桶中。一旦桶满了，就不会再添加新的标记。如图4所示，代币桶容量为4。加注器每秒会往桶里放2个代币。一旦桶满了，额外代币就会溢出。</p>
+<p data-word-paragraph="54">Figure 4  图4</p>
+<p data-word-paragraph="55">Each request consumes one token. When a request arrives, we check if there are enough tokens in the bucket. Figure 5 explains how it works.<br>
+每个请求消耗一个令牌。当请求到达时，我们会检查桶中是否有足够的令牌。图5解释了其工作原理。</p>
+<p data-word-paragraph="56">If there are enough tokens, we take one token out for each request, and the request goes through.<br>
+如果代币足够多，我们会为每个请求取出一个代币，请求就会通过。</p>
+<p data-word-paragraph="57">If there are not enough tokens, the request is dropped.<br>
+如果令牌数量不足，请求将被放弃。</p>
+<p data-word-paragraph="58">Figure 5  图 5</p>
+<p data-word-paragraph="59">Figure 6 illustrates how token consumption, refill, and rate limiting logic work. In this example, the token bucket size is 4, and the refill rate is 4 per 1 minute.<br>
+图 6 展示了代币消耗、充值和速率限制逻辑的工作原理。在此示例中，令牌桶大小为4，补充速率为每1分钟4个。</p>
+<p data-word-paragraph="60">Figure 6  图6</p>
+<p data-word-paragraph="61">The token bucket algorithm takes two parameters:<br>
+令牌桶算法需要两个参数：</p>
+<p data-word-paragraph="62">Bucket size: the maximum number of tokens allowed in the bucket<br>
+桶大小：桶中允许的最大令牌数</p>
+<p data-word-paragraph="63">Refill rate: number of tokens put into the bucket every second<br>
+充值率：每秒投入桶中的代币数量</p>
+<p data-word-paragraph="64">How many buckets do we need? This varies, and it depends on the rate-limiting rules. Here are a few examples.<br>
+我们需要多少桶？这因价格限制而异，取决于具体的速率限制规则。以下是几个例子。</p>
+<p data-word-paragraph="65">It is usually necessary to have different buckets for different API endpoints. For instance, if a user is allowed to make 1 post per second, add 150 friends per day, and like 5 posts per second, 3 buckets are required for each user.<br>
+通常需要为不同的 API 端点设置不同的桶。比如，如果一个用户被允许每秒发 1 条帖子，每天添加 150 个好友，或者每秒 5 条帖子，那么每个用户需要 3 个桶。</p>
+<p data-word-paragraph="66">If we need to throttle requests based on IP addresses, each IP address requires a bucket.<br>
+如果我们需要基于 IP 地址限制请求，每个 IP 地址都需要一个桶。</p>
+<p data-word-paragraph="67">If the system allows a maximum of 10,000 requests per second, it makes sense to have a global bucket shared by all requests.<br>
+如果系统允许每秒最多 10,000 次请求，那么为所有请求共享一个全局桶是合理的。</p>
+<p data-word-paragraph="68">Pros:  优点：</p>
+<p data-word-paragraph="69">The algorithm is easy to implement.<br>
+该算法易于实现。</p>
+<p data-word-paragraph="70">Memory efficient.  内存高效。</p>
+<p data-word-paragraph="71">Token bucket allows a burst of traffic for short periods. A request can go through as long as there are tokens left.<br>
+令牌桶允许短时间内的流量突发。只要还有剩余的令牌，请求就可以通过。</p>
+<p data-word-paragraph="72">Cons:  缺点：</p>
+<p data-word-paragraph="73">Two parameters in the algorithm are bucket size and token refill rate. However, it might be challenging to tune them properly.<br>
+算法中的两个参数是桶大小和令牌填充率。不过，要把它们调得好可能会有挑战。</p>
+<p data-word-paragraph="74">Leaking bucket algorithm<br>
+泄漏桶算法</p>
+<p data-word-paragraph="75">The leaking bucket algorithm is similar to the token bucket except that requests are processed at a fixed rate. It is usually implemented with a first-in-first-out (FIFO) queue. The algorithm works as follows:<br>
+泄露桶算法类似于令牌桶，但请求的处理速率固定。它通常采用先进先出（FIFO）队列实现。该算法的工作原理如下：</p>
+<p data-word-paragraph="76">When a request arrives, the system checks if the queue is full. If it is not full, the request is added to the queue.<br>
+当请求到达时，系统会检查队列是否已满。如果未满，请求会被添加到队列中。</p>
+<p data-word-paragraph="77">Otherwise, the request is dropped.<br>
+否则，请求将被放弃。</p>
+<p data-word-paragraph="78">Requests are pulled from the queue and processed at regular intervals.<br>
+请求会从队列中提取并定期处理。</p>
+<p data-word-paragraph="79">Figure 7 explains how the algorithm works.<br>
+图7解释了该算法的工作原理。</p>
+<p data-word-paragraph="80">Figure 7  图7</p>
+<p data-word-paragraph="81">Leaking bucket algorithm takes the following two parameters:<br>
+泄漏桶算法需要以下两个参数：</p>
+<p data-word-paragraph="82">Bucket size: it is equal to the queue size. The queue holds the requests to be processed at a fixed rate.<br>
+桶大小：它等于队列大小。队列中保留以固定速率处理的请求。</p>
+<p data-word-paragraph="83">Outflow rate: it defines how many requests can be processed at a fixed rate, usually in seconds.<br>
+流出速率：它定义了以固定速率（通常在秒内）能处理多少请求。</p>
+<p data-word-paragraph="84">Shopify, an ecommerce company, uses leaky buckets for rate-limiting [7].<br>
+Shopify 是一家电商公司，使用漏水桶进行速率限制[7]。</p>
+<p data-word-paragraph="85">Pros:  优点：</p>
+<p data-word-paragraph="86">Memory efficient given the limited queue size.<br>
+考虑到有限的队列大小，内存效率极高。</p>
+<p data-word-paragraph="87">Requests are processed at a fixed rate therefore it is suitable for use cases that a stable outflow rate is needed.<br>
+请求以固定速率处理，因此适用于需要稳定出流速率的应用场景。</p>
+<p data-word-paragraph="88">Cons:  缺点：</p>
+<p data-word-paragraph="89">A burst of traffic fills up the queue with old requests, and if they are not processed in time, recent requests will be rate limited.<br>
+一波流量会用旧请求填满队列，如果这些请求未能及时处理，近期的请求将受到速率限制。</p>
+<p data-word-paragraph="90">There are two parameters in the algorithm. It might not be easy to tune them properly.<br>
+算法中有两个参数。要把它们调得恰当可能并不容易。</p>
+<p data-word-paragraph="91">Fixed window counter algorithm<br>
+固定窗口计数算法</p>
+<p data-word-paragraph="92">Fixed window counter algorithm works as follows:<br>
+固定窗口计数算法的工作原理如下：</p>
+<p data-word-paragraph="93">The algorithm divides the timeline into fix-sized time windows and assign a counter for each window.<br>
+该算法将时间轴划分为固定大小的时间窗口，并为每个窗口分配一个计数器。</p>
+<p data-word-paragraph="94">Each request increments the counter by one.<br>
+每个请求都会使计数器增加一个。</p>
+<p data-word-paragraph="95">Once the counter reaches the pre-defined threshold, new requests are dropped until a new time window starts.<br>
+一旦计数器达到预设阈值，新的请求就会被丢弃，直到新的时间窗口开始。</p>
+<p data-word-paragraph="96">Let us use a concrete example to see how it works. In Figure 8, the time unit is 1 second and the system allows a maximum of 3 requests per second. In each second window, if more than 3 requests are received, extra requests are dropped as shown in Figure 8.<br>
+让我们用一个具体的例子来看看它是如何运作的。在图 8 中，时间单位为 1 秒，系统允许每秒最多 3 次请求。在每个第二个窗口中，如果收到超过 3 个请求，会像图 8 所示，会丢弃额外的请求。</p>
+<p data-word-paragraph="97">Figure 8  图8</p>
+<p data-word-paragraph="98">A major problem with this algorithm is that a burst of traffic at the edges of time windows could cause more requests than allowed quota to go through. Consider the following case:<br>
+该算法的一个主要问题是，在时间窗口边缘的流量爆发可能导致超过允许配额通过的请求数量。考虑以下情况：</p>
+<p data-word-paragraph="99">Figure 9  图9</p>
+<p data-word-paragraph="100">In Figure 9, the system allows a maximum of 5 requests per minute, and the available quota resets at the human-friendly round minute. As seen, there are five requests between 2:00:00 and 2:01:00 and five more requests between 2:01:00 and 2:02:00. For the one-minute window between 2:00:30 and 2:01:30, 10 requests go through. That is twice as many as allowed requests.<br>
+在图 9 中，系统允许每分钟最多 5 次请求，可用配额在适合人类的轮分钟时重置。如图所示，2：00：00 到 2：01：00 之间有五个请求，2：01：00 到 2：02：00 之间又有五个请求。在2：00：30到2：01：30之间的一分钟窗口内，会有10个请求通过。这比允许的请求数量多了一倍。</p>
+<p data-word-paragraph="101">Pros:  优点：</p>
+<p data-word-paragraph="102">Memory efficient.  内存高效。</p>
+<p data-word-paragraph="103">Easy to understand.  很容易理解。</p>
+<p data-word-paragraph="104">Resetting available quota at the end of a unit time window fits certain use cases.<br>
+在单位时间窗口结束时重置可用配额符合某些使用场景。</p>
+<p data-word-paragraph="105">Cons:  缺点：</p>
+<p data-word-paragraph="106">Spike in traffic at the edges of a window could cause more requests than the allowed quota to go through.<br>
+窗口边缘的流量激增可能导致请求超过允许通过的配额。</p>
+<p data-word-paragraph="107">Sliding window log algorithm<br>
+滑动窗口日志算法</p>
+<p data-word-paragraph="108">As discussed previously, the fixed window counter algorithm has a major issue: it allows more requests to go through at the edges of a window. The sliding window log algorithm fixes the issue. It works as follows:<br>
+如前所述，固定窗口计数算法存在一个重大问题：它允许更多请求在窗口边缘通过。滑动窗口日志算法解决了这个问题。其工作原理如下：</p>
+<p data-word-paragraph="109">The algorithm keeps track of request timestamps. Timestamp data is usually kept in cache, such as sorted sets of Redis [8].<br>
+该算法会记录请求的时间戳。时间戳数据通常保存在缓存中，例如已排序的 Redis 集合[8]。</p>
+<p data-word-paragraph="110">When a new request comes in, remove all the outdated timestamps. Outdated timestamps are defined as those older than the start of the current time window.<br>
+当有新请求出现时，请移除所有过时的时间戳。过时的时间戳定义为比当前时间窗口开始时间更早的时间戳。</p>
+<p data-word-paragraph="111">Add timestamp of the new request to the log.<br>
+将新请求的时间戳添加到日志中。</p>
+<p data-word-paragraph="112">If the log size is the same or lower than the allowed count, a request is accepted. Otherwise, it is rejected.<br>
+如果日志大小与允许的计数相同或更小，则请求被接受。否则，它将被否决。</p>
+<p data-word-paragraph="113">We explain the algorithm with an example as revealed in Figure 10.<br>
+我们用图10所示的示例来解释该算法。</p>
+<p data-word-paragraph="114">Figure 10  图10</p>
+<p data-word-paragraph="115">In this example, the rate limiter allows 2 requests per minute. Usually, Linux timestamps are stored in the log. However, human-readable representation of time is used in our example for better readability.<br>
+在这个例子中，速率限制器允许每分钟 2 次请求。通常，Linux 的时间戳会存储在日志中。不过，为了更易读，我们的例子采用了人类易读的时间表示方式。</p>
+<p data-word-paragraph="116">The log is empty when a new request arrives at 1:00:01. Thus, the request is allowed.<br>
+当新请求在 1：00：01 到达时，日志为空。因此，请求被允许。</p>
+<p data-word-paragraph="117">A new request arrives at 1:00:30, the timestamp 1:00:30 is inserted into the log. After the insertion, the log size is 2, not larger than the allowed count. Thus, the request is allowed.<br>
+新请求在 1：00：30 到达，时间戳 1：00：30入日志中。插入后，日志大小为 2，且不大于允许的计数。因此，请求被允许。</p>
+<p data-word-paragraph="118">A new request arrives at 1:00:50, and the timestamp is inserted into the log. After the insertion, the log size is 3, larger than the allowed size 2. Therefore, this request is rejected even though the timestamp remains in the log.<br>
+新请求于 1：00：50 到达，并将时间戳插入日志中。插入后，日志大小为3，大于允许的2。因此，即使时间戳仍保留在日志中，此请求仍被拒绝。</p>
+<p data-word-paragraph="119">A new request arrives at 1:01:40. Requests in the range [1:00:40,1:01:40) are within the latest time frame, but requests sent before 1:00:40 are outdated. Two outdated timestamps, 1:00:01 and 1:00:30, are removed from the log. After the remove operation, the log size becomes 2; therefore, the request is accepted.<br>
+新的请求在1：01：40到达。范围为 [1：00：40， 1：01：40 的请求在最新时间框架内，但 1：00：40 之前发送的请求已经过时。日志中删除了两个过时的时间戳，1：00：01 和 1：00：30。移除操作结束后，日志大小变为 2;因此，请求被接受。</p>
+<p data-word-paragraph="120">Pros:  优点：</p>
+<p data-word-paragraph="121">Rate limiting implemented by this algorithm is very accurate. In any rolling window, requests will not exceed the rate limit.<br>
+该算法实现的速率限制非常准确。在任何滚动窗口中，请求都不会超过速率限制。</p>
+<p data-word-paragraph="122">Cons:  缺点：</p>
+<p data-word-paragraph="123">The algorithm consumes a lot of memory because even if a request is rejected, its timestamp might still be stored in memory.<br>
+该算法占用大量内存，因为即使请求被拒绝，其时间戳仍可能存储在内存中。</p>
+<p data-word-paragraph="124">Sliding window counter algorithm<br>
+滑动窗口计数器算法</p>
+<p data-word-paragraph="125">The sliding window counter algorithm is a hybrid approach that combines the fixed window counter and sliding window log. The algorithm can be implemented by two different approaches. We will explain one implementation in this section and provide reference for the other implementation at the end of the section. Figure 11 illustrates how this algorithm works.<br>
+滑动窗口计数算法是一种混合方法，将固定窗口计数器和滑动窗口计数器结合起来。该算法可以通过两种不同的方法实现。我们将在本节中解释一种实现方式，并在本节末尾为另一种实现提供参考。图11展示了该算法的工作原理。</p>
+<p data-word-paragraph="126">Figure 11  图11</p>
+<p data-word-paragraph="127">Assume the rate limiter allows a maximum of 7 requests per minute, and there are 5 requests in the previous minute and 3 in the current minute. For a new request that arrives at a 30% position in the current minute, the number of requests in the rolling window is calculated using the following formula:<br>
+假设速率限制器允许每分钟最多 7 次请求，而上一分钟内有 5 次请求，当前分钟内有 3 次请求。对于当前分钟内达到30%位置的新请求，滚动窗口内的请求数量通过以下公式计算：</p>
+<p data-word-paragraph="128">Requests in current window + requests in the previous window * overlap percentage of the rolling window and previous window<br>
+当前窗口中的请求 + 上一个窗口的请求 * 滚动窗口与上一个窗口重叠的百分比</p>
+<p data-word-paragraph="129">Using this formula, we get 3 + 5 * 0.7% = 6.5 request. Depending on the use case, the number can either be rounded up or down. In our example, it is rounded down to 6.<br>
+使用该公式，我们得到 3 + 5 * 0.7% = 6.5 请求。根据使用场景，这个数字可以向上取整或向下取整。在我们的例子中，它被向下取整为6。</p>
+<p data-word-paragraph="130">Since the rate limiter allows a maximum of 7 requests per minute, the current request can go through. However, the limit will be reached after receiving one more request.<br>
+由于速率限制器允许每分钟最多 7 次请求，当前请求可以通过。不过，在收到最后一个请求后，上限将达到。</p>
+<p data-word-paragraph="131">Due to the space limitation, we will not discuss the other implementation here. Interested readers should refer to the reference material [9]. This algorithm is not perfect. It has pros and cons.<br>
+由于篇幅有限，我们不会在这里讨论另一种实现方式。感兴趣的读者应参考参考资料[9]。这个算法并不完美。它有利有弊。</p>
+<p data-word-paragraph="132">Pros  优点</p>
+<p data-word-paragraph="133">It smooths out spikes in traffic because the rate is based on the average rate of the previous window.<br>
+它能平滑流量峰值，因为流量是基于上一个窗口的平均流量计算的。</p>
+<p data-word-paragraph="134">Memory efficient.  内存高效。</p>
+<p data-word-paragraph="135">Cons  缺点</p>
+<p data-word-paragraph="136">It only works for not-so-strict look back window. It is an approximation of the actual rate because it assumes requests in the previous window are evenly distributed. However, this problem may not be as bad as it seems. According to experiments done by Cloudflare [10], only 0.003% of requests are wrongly allowed or rate limited among 400 million requests.<br>
+它只适用于不太严格的回望窗口。它对实际速率的近似，因为它假设前一个窗口的请求分布均匀。不过，这个问题可能没有看起来那么严重。根据 Cloudflare [10] 的实验，在 4 亿个请求中，只有 0.003% 的请求被错误允许或速率受限。</p>
+<p data-word-paragraph="137">High-level architecture  高级架构</p>
+<p data-word-paragraph="138">The basic idea of rate limiting algorithms is simple. At the high-level, we need a counter to keep track of how many requests are sent from the same user, IP address, etc. If the counter is larger than the limit, the request is disallowed.<br>
+速率限制算法的基本思想很简单。在高层面，我们需要一个计数器来记录来自同一用户、IP 地址等的请求数量。如果计数器大于限制，请求将被拒绝。</p>
+<p data-word-paragraph="139">Where shall we store counters? Using the database is not a good idea due to slowness of disk access. In-memory cache is chosen because it is fast and supports time-based expiration strategy. For instance, Redis [11] is a popular option to implement rate limiting. It is an in-memory store that offers two commands: INCR and EXPIRE.<br>
+我们应该把柜台存放在哪里？由于磁盘访问速度较慢，使用数据库并不是好主意。选择内存缓存是因为它速度快且支持基于时间的过期策略。例如，Redis [11] 是一个流行的实现速率限制选项。它是一个内存存储，提供两个命令：INCR 和 EXPIRE。</p>
+<p data-word-paragraph="140">INCR: It increases the stored counter by 1.<br>
+INCR：它会将存储的计数器增加 1。</p>
+<p data-word-paragraph="141">EXPIRE: It sets a timeout for the counter. If the timeout expires, the counter is automatically deleted.<br>
+过期：它为计数器设置超时。如果超时时间到期，计数器会自动被删除。</p>
+<p data-word-paragraph="142">Figure 12 shows the high-level architecture for rate limiting, and this works as follows:<br>
+图 12 展示了速率限制的高级架构，其工作原理如下：</p>
+<p data-word-paragraph="143">Figure 12  图12</p>
+<p data-word-paragraph="144">The client sends a request to rate limiting middleware.<br>
+客户端发送请求到速率限制中间件。</p>
+<p data-word-paragraph="145">Rate limiting middleware fetches the counter from the corresponding bucket in Redis and checks if the limit is reached or not.<br>
+速率限制中间件会从 Redis 对应的桶中获取计数器，并检查是否达到了限制。</p>
+<p data-word-paragraph="146">If the limit is reached, the request is rejected.<br>
+如果达到限制，请求将被拒绝。</p>
+<p data-word-paragraph="147">If the limit is not reached, the request is sent to API servers. Meanwhile, the system increments the counter and saves it back to Redis.<br>
+如果未达到限制，请求将发送到 API 服务器。与此同时，系统会递增计数器，并将其存回 Redis。</p>
+<p data-word-paragraph="148">Step 3 - Design deep dive<br>
+步骤3——设计深度探索</p>
+<p data-word-paragraph="149">The high-level design in Figure 12 does not answer the following questions:<br>
+图12中的高层设计未回答以下问题：</p>
+<p data-word-paragraph="150">How are rate limiting rules created? Where are the rules stored?<br>
+速率限制规则是如何制定的？规则存储在哪里？</p>
+<p data-word-paragraph="151">How to handle requests that are rate limited?<br>
+如何处理有速率限制的请求？</p>
+<p data-word-paragraph="152">In this section, we will first answer the questions regarding rate limiting rules and then go over the strategies to handle rate-limited requests. Finally, we will discuss rate limiting in distributed environment, a detailed design, performance optimization and monitoring.<br>
+在本节中，我们将先回答有关速率限制规则的问题，然后介绍处理速率限制请求的策略。最后，我们将讨论分布式环境中的速率限制、详细设计、性能优化和监控。</p>
+<p data-word-paragraph="153">Rate limiting rules  速率限制规则</p>
+<p data-word-paragraph="154">Lyft open-sourced their rate-limiting component [12]. We will peek inside of the component and look at some examples of rate limiting rules:<br>
+Lyft 将其限速组件开源[12]。我们将深入组件内部，看看一些速率限制规则的示例：</p>
+<p data-word-paragraph="155">domain: messaging</p>
+<p data-word-paragraph="156">descriptors:</p>
+<p data-word-paragraph="157">  - key: message_type</p>
+<p data-word-paragraph="158">    value: marketing</p>
+<p data-word-paragraph="159">    rate_limit:</p>
+<p data-word-paragraph="160">      unit: day</p>
+<p data-word-paragraph="161">      requests_per_unit: 5</p>
+<p data-word-paragraph="162">In the above example, the system is configured to allow a maximum of 5 marketing messages per day. Here is another example:<br>
+在上述示例中，系统配置为每天最多允许发送 5 条营销消息。这里还有另一个例子：</p>
+<p data-word-paragraph="163">domain: auth</p>
+<p data-word-paragraph="164">descriptors:</p>
+<p data-word-paragraph="165">  - key: auth_type</p>
+<p data-word-paragraph="166">    value: login</p>
+<p data-word-paragraph="167">    rate_limit:</p>
+<p data-word-paragraph="168">      unit: minute</p>
+<p data-word-paragraph="169">      requests_per_unit: 5</p>
+<p data-word-paragraph="170">This rule shows that clients are not allowed to login more than 5 times in 1 minute. Rules are generally written in configuration files and saved on disk.<br>
+该规则显示客户端在1分钟内登录次数不得超过5次。规则通常写入配置文件并保存在磁盘上。</p>
+<p data-word-paragraph="171">Exceeding the rate limit<br>
+超过费率限制</p>
+<p data-word-paragraph="172">In case a request is rate limited, APIs return a HTTP response code 429 (too many requests) to the client. Depending on the use cases, we may enqueue the rate-limited requests to be processed later. For example, if some orders are rate limited due to system overload, we may keep those orders to be processed later.<br>
+如果请求有速率限制，API 会向客户端返回一个 HTTP 响应码 429（请求过多）。根据使用场景，我们可能会将速率限制的请求排队，以待后续处理。例如，如果某些订单因系统过载而被费率限制，我们可能会保留这些订单以待后续处理。</p>
+<p data-word-paragraph="173">Rate limiter headers  速率限制器头</p>
+<p data-word-paragraph="174">How does a client know whether it is being throttled? And how does a client know the number of allowed remaining requests before being throttled? The answer lies in HTTP response headers. The rate limiter returns the following HTTP headers to clients:<br>
+客户端如何知道自己是否被限速？客户端如何知道允许的剩余请求数量，才会被限速？答案就在 HTTP 响应头中。速率限制器会向客户端返回以下 HTTP 头：</p>
+<p data-word-paragraph="175">X-Ratelimit-Remaining: The remaining number of allowed requests within the window.</p>
+<p data-word-paragraph="176">X-Ratelimit-Limit: It indicates how many calls the client can make per time window.</p>
+<p data-word-paragraph="177">X-Ratelimit-Retry-After: The number of seconds to wait until you can make a request again without being throttled.</p>
+<p data-word-paragraph="178">When a user has sent too many requests, a 429 too many requests error and X-Ratelimit-Retry-After header are returned to the client.<br>
+当用户发送了过多请求时，会返回 429 请求过多错误和 X-Ratelimit-Retry-After 头。</p>
+<p data-word-paragraph="179">Detailed design  详细设计</p>
+<p data-word-paragraph="180">Figure 13 presents a detailed design of the system.<br>
+图13展示了系统的详细设计。</p>
+<p data-word-paragraph="181">Figure 13  图13</p>
+<p data-word-paragraph="182">Rules are stored on the disk. Workers frequently pull rules from the disk and store them in the cache.<br>
+规则存储在磁盘上。工作者经常从磁盘中提取规则并将其存储在缓存中。</p>
+<p data-word-paragraph="183">When a client sends a request to the server, the request is sent to the rate limiter middleware first.<br>
+当客户端向服务器发送请求时，请求首先会发送到速率限制器中间件。</p>
+<p data-word-paragraph="184">Rate limiter middleware loads rules from the cache. It fetches counters and last request timestamp from Redis cache. Based on the response, the rate limiter decides:<br>
+速率限制中间件从缓存加载规则。它从 Redis 缓存中获取计数器和最后请求时间戳。根据响应，速率限制器会决定：</p>
+<p data-word-paragraph="185">if the request is not rate limited, it is forwarded to API servers.<br>
+如果请求没有速率限制，则会转发到 API 服务器。</p>
+<p data-word-paragraph="186">if the request is rate limited, the rate limiter returns 429 too many requests error to the client. In the meantime, the request is either dropped or forwarded to the queue.<br>
+如果请求是速率限制的，速率限制器会向客户端返回 429 个请求多数错误。与此同时，请求要么被丢弃，要么转发到队列。</p>
+<p data-word-paragraph="187">Rate limiter in a distributed environment<br>
+分布式环境中的速率限制器</p>
+<p data-word-paragraph="188">Building a rate limiter that works in a single server environment is not difficult. However, scaling the system to support multiple servers and concurrent threads is a different story. There are two challenges:<br>
+构建一个在单一服务器环境中运行的速率限制器并不难。然而，要将系统扩展到支持多服务器和并发线程则是另一回事。面临两个挑战：</p>
+<p data-word-paragraph="189">Race condition  比赛条件</p>
+<p data-word-paragraph="190">Synchronization issue  同步问题</p>
+<p data-word-paragraph="191">Race condition  比赛条件</p>
+<p data-word-paragraph="192">As discussed earlier, rate limiter works as follows at the high-level:<br>
+如前所述，速率限制器在高层次上的工作方式如下：</p>
+<p data-word-paragraph="193">Read the counter value from Redis.<br>
+读取 Redis 上的计数值。</p>
+<p data-word-paragraph="194">Check if (counter + 1) exceeds the threshold.<br>
+检查（ 计数器+1）是否超过阈值。</p>
+<p data-word-paragraph="195">If not, increment the counter value by 1 in Redis.<br>
+如果没有，就在 Redis 里把计数器数值增加 1。</p>
+<p data-word-paragraph="196">Race conditions can happen in a highly concurrent environment as shown in Figure 14.<br>
+竞赛条件可以在高度并发的环境中发生，如图14所示。</p>
+<p data-word-paragraph="197">Figure 14  图14</p>
+<p data-word-paragraph="198">Assume the counter value in Redis is 3. If two requests concurrently read the counter value before either of them writes the value back, each will increment the counter by one and write it back without checking the other thread. Both requests (threads) believe they have the correct counter value 4. However, the correct counter value should be 5.<br>
+假设 Redis 中的计数器值是 3。如果两个请求同时读取计数器值，然后再写回该值，则每个请求都会将计数器增加一个，然后不检查另一线程。这两个请求（线程）都认为它们拥有正确的计数器值 4。不过，正确的计数器值应为 5。</p>
+<p data-word-paragraph="199">Locks are the most obvious solution for solving race condition. However, locks will significantly slow down the system. Two strategies are commonly used to solve the problem: Lua script [13] and sorted sets data structure in Redis [8]. For readers interested in these strategies, refer to the corresponding reference materials [8] [13].<br>
+锁定是解决竞态条件最明显的解决方案。然而，锁会显著拖慢系统运行速度。常用两种策略来解决该问题：Lua 脚本 [13] 和 Redis [8] 中的排序集数据结构。对于对这些策略感兴趣的读者，请参阅相应的参考资料[8][13]。</p>
+<p data-word-paragraph="200">Synchronization issue  同步问题</p>
+<p data-word-paragraph="201">Synchronization is another important factor to consider in a distributed environment. To support millions of users, one rate limiter server might not be enough to handle the traffic. When multiple rate limiter servers are used, synchronization is required. For example, on the left side of Figure 15, client 1 sends requests to rate limiter 1, and client 2 sends requests to rate limiter 2. As the web tier is stateless, clients can send requests to a different rate limiter as shown on the right side of Figure 15. If no synchronization happens, rate limiter 1 does not contain any data about client 2. Thus, the rate limiter cannot work properly.<br>
+同步是分布式环境中另一个需要考虑的重要因素。为了支持数百万用户，一台速率限制服务器可能不足以处理流量。当使用多个速率限制服务器时，需要同步。例如，在图 15 的左侧，客户端 1 向速率限制器 1 发送请求，客户端 2 向速率限制器 2 发送请求。由于 Web 层是无状态的，客户端可以向不同的速率限制器发送请求，如图 15 右侧所示。如果没有同步发生，速率限制器 1 不包含任何关于客户端 2 的数据。因此，速率限制器无法正常工作。</p>
+<p data-word-paragraph="202">Figure 15  图15</p>
+<p data-word-paragraph="203">One possible solution is to use sticky sessions that allow a client to send traffic to the same rate limiter. This solution is not advisable because it is neither scalable nor flexible. A better approach is to use centralized data stores like Redis. The design is shown in Figure 16.<br>
+一种可能的解决方案是使用粘性会话，允许客户端将流量发送到相同的速率限制器。这种方案并不值得采用，因为它既不具规模性，也不具灵活性。更好的做法是使用像 Redis 这样的集中式数据存储。该设计如图 16 所示。</p>
+<p data-word-paragraph="204">Figure 16  图16</p>
+<p data-word-paragraph="205">Performance optimization<br>
+性能优化</p>
+<p data-word-paragraph="206">Performance optimization is a common topic in system design interviews. We will cover two areas to improve.<br>
+性能优化是系统设计面试中常见的话题。我们将涵盖两个改进领域。</p>
+<p data-word-paragraph="207">First, multi-data center setup is crucial for a rate limiter because latency is high for users located far away from the data center. Most cloud service providers build many edge server locations around the world. For example, as of 5/20 2020, Cloudflare has 194 geographically distributed edge servers [14]. Traffic is automatically routed to the closest edge server to reduce latency.<br>
+首先，多数据中心的配置对于速率限制器至关重要，因为距离数据中心较远的用户延迟较高。大多数云服务提供商在全球范围内建设了许多边缘服务器站点。例如，截至 2020 年 5 月 20 日，Cloudflare 拥有 194 台分布在地理上的边缘服务器[14]。流量会自动路由到最近的边缘服务器以降低延迟。</p>
+<p data-word-paragraph="208">Figure 17 (Source: [10])  图17（来源：[10]）</p>
+<p data-word-paragraph="209">Second, synchronize data with an eventual consistency model. If you are unclear about the eventual consistency model, refer to the “Consistency” section in the “Design a Key-value Store” chapter.<br>
+其次，将数据与最终一致性模型同步。如果您对最终的一致性模型不清楚，请参阅“设计键值存储”章节中的“一致性”部分。</p>
+<p data-word-paragraph="210">Monitoring  监测</p>
+<p data-word-paragraph="211">After the rate limiter is put in place, it is important to gather analytics data to check whether the rate limiter is effective. Primarily, we want to make sure:<br>
+在速率限制器安装完成后，收集分析数据以检查速率限制器的有效性非常重要。首先，我们希望确保：</p>
+<p data-word-paragraph="212">The rate limiting algorithm is effective.<br>
+速率限制算法非常有效。</p>
+<p data-word-paragraph="213">The rate limiting rules are effective.<br>
+速率限制规则是有效的。</p>
+<p data-word-paragraph="214">For example, if rate limiting rules are too strict, many valid requests are dropped. In this case, we want to relax the rules a little bit. In another example, we notice our rate limiter becomes ineffective when there is a sudden increase in traffic like flash sales. In this scenario, we may replace the algorithm to support burst traffic. Token bucket is a good fit here.<br>
+例如，如果速率限制规则过于严格，许多有效请求会被丢弃。在这种情况下，我们想稍微放宽一些规则。另一个例子是，当流量突然增加，比如闪购时，我们的速率限制器会失效。在这种情况下，我们可能会替换算法以支持突发流量。代币桶在这里很合适。</p>
+<p data-word-paragraph="215">Step 4 - Wrap up<br>
+步骤4——收尾</p>
+<p data-word-paragraph="216">In this chapter, we discussed different algorithms of rate limiting and their pros/cons. Algorithms discussed include:<br>
+在本章中，我们讨论了不同的速率限制算法及其优缺点。讨论的算法包括：</p>
+<p data-word-paragraph="217">Token bucket  令牌桶</p>
+<p data-word-paragraph="218">Leaking bucket  漏水的桶</p>
+<p data-word-paragraph="219">Fixed window  固定窗口</p>
+<p data-word-paragraph="220">Sliding window log  滑动窗口日志</p>
+<p data-word-paragraph="221">Sliding window counter  推拉窗计数器</p>
+<p data-word-paragraph="222">Then, we discussed the system architecture, rate limiter in a distributed environment, performance optimization and monitoring. Similar to any system design interview questions, there are additional talking points you can mention if time allows:<br>
+随后，我们讨论了系统架构、分布式环境中的速率限制器、性能优化和监控。和任何系统设计面试问题类似，如果时间允许，还有其他谈话要点可以补充：</p>
+<p data-word-paragraph="223">Hard vs soft rate limiting.<br>
+硬速率限制与软速率限制。</p>
+<p data-word-paragraph="224">Hard: The number of requests cannot exceed the threshold.<br>
+困难：请求数量不能超过阈值。</p>
+<p data-word-paragraph="225">Soft: Requests can exceed the threshold for a short period.<br>
+软性：请求可能会在短时间内超过阈值。</p>
+<p data-word-paragraph="226">Rate limiting at different levels. In this chapter, we only talked about rate limiting at the application level (HTTP: layer 7). It is possible to apply rate limiting at other layers. For example, you can apply rate limiting by IP addresses using Iptables [15] (IP: layer 3). Note: The Open Systems Interconnection model (OSI model) has 7 layers [16]: Layer 1: Physical layer, Layer 2: Data link layer, Layer 3: Network layer, Layer 4: Transport layer, Layer 5: Session layer, Layer 6: Presentation layer, Layer 7: Application layer.<br>
+不同电平下的速率限制。在本章中，我们只讨论了应用层（HTTP：第 7 层）的速率限制。在其他层也可以应用速率限制。例如，您可以使用 Iptables [15]（IP：第 3 层）按 IP 地址进行速率限制。注：开放系统互联模型（OSI 模型）包含 7 层[16]：第 1 层：物理层，第 2 层：数据链路层，第 3 层：网络层，第 4 层：传输层，第 5 层：会话层，第 6 层：展示层，第 7 层：应用层。</p>
+<p data-word-paragraph="227">Avoid being rate limited. Design your client with best practices:<br>
+避免被速度限制。采用最佳实践设计您的客户：</p>
+<p data-word-paragraph="228">Use client cache to avoid making frequent API calls.<br>
+使用客户端缓存以避免频繁调用 API。</p>
+<p data-word-paragraph="229">Understand the limit and do not send too many requests in a short time frame.<br>
+了解限制，不要在短时间内发送过多请求。</p>
+<p data-word-paragraph="230">Include code to catch exceptions or errors so your client can gracefully recover from exceptions.<br>
+包含用于捕捉异常或错误的代码，以便您的客户端能够优雅地从异常中恢复。</p>
+<p data-word-paragraph="231">Add sufficient back off time to retry logic.<br>
+预留足够的退位时间来重试逻辑。</p>
+<p data-word-paragraph="232">Congratulations on getting this far! Now give yourself a pat on the back. Good job!<br>
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<p data-word-paragraph="233">Reference materials  参考材料</p>
+<p data-word-paragraph="234">[1] Rate-limiting strategies and techniques:<br>
+[1] 速率限制策略与技术：<br>
+https://cloud.google.com/solutions/rate-limiting-strategies-techniques</p>
+<p data-word-paragraph="235">[2] Twitter rate limits: https://developer.twitter.com/en/docs/basics/rate-limits<br>
+[2] Twitter 速率限制：https://developer.twitter.com/en/docs/basics/rate-limits</p>
+<p data-word-paragraph="236">[3] Google docs usage limits: https://developers.google.com/docs/api/limits<br>
+[3] Google 文档使用限制：https://developers.google.com/docs/api/limits</p>
+<p data-word-paragraph="237">[4] IBM microservices: https://www.ibm.com/cloud/learn/microservices<br>
+[4] IBM 微服务：https://www.ibm.com/cloud/learn/microservices</p>
+<p data-word-paragraph="238">[5] Throttle API requests for better throughput:<br>
+[5] 节流 API 请求以提升吞吐量：<br>
+https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html</p>
+<p data-word-paragraph="239">[6] Stripe rate limiters: https://stripe.com/blog/rate-limiters<br>
+[6] 条纹速率限制器：https://stripe.com/blog/rate-limiters</p>
+<p data-word-paragraph="240">[7] Shopify REST Admin API rate limits:<br>
+[7] Shopify REST 管理员 API 速率限制：<br>
+https://help.shopify.com/en/api/reference/rest-admin-api-rate-limits</p>
+<p data-word-paragraph="241">[8] Better Rate Limiting With Redis Sorted Sets:<br>
+[8] 通过 Redis 排序集合实现更好的速率限制：<br>
+https://engineering.classdojo.com/blog/2015/02/06/rolling-rate-limiter/</p>
+<p data-word-paragraph="242">[9] System Design — Rate limiter and Data modelling:<br>
+[9] 系统设计——速率限制器与数据建模：<br>
+https://medium.com/@saisandeepmopuri/system-design-rate-limiter-and-data-modelling-9304b0d18250</p>
+<p data-word-paragraph="243">[10] How we built rate limiting capable of scaling to millions of domains:<br>
+[10] 我们如何构建能够扩展到数百万域的速率限制：<br>
+https://blog.cloudflare.com/counting-things-a-lot-of-different-things/</p>
+<p data-word-paragraph="244">[11] Redis website: https://redis.io/<br>
+[11] Redis 网站：https://redis.io/</p>
+<p data-word-paragraph="245">[12] Lyft rate limiting: https://github.com/lyft/ratelimit<br>
+[12] Lyft 限速：https://github.com/lyft/ratelimit</p>
+<p data-word-paragraph="246">[13] Scaling your API with rate limiters:<br>
+[13] 使用速率限制器扩展您的 API：<br>
+https://gist.github.com/ptarjan/e38f45f2dfe601419ca3af937fff574d#request-rate-limiter</p>
+<p data-word-paragraph="247">[14] What is edge computing:<br>
+[14] 什么是边缘计算：<br>
+https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/</p>
+<p data-word-paragraph="248">[15] Rate Limit Requests with Iptables: https://blog.programster.org/rate-limit-requests-with-iptables<br>
+[15] 带 iptables 的速率限制请求：https://blog.programster.org/rate-limit-requests-with-iptables</p>
+<p data-word-paragraph="249">[16] OSI model:  [16] OSI 模型：<br>
+https://en.wikipedia.org/wiki/OSI_model#Layer_architecture</p>
+</div>
 
 在网络系统里，**限流器（rate limiter）** 控制客户端或服务发出流量的速率。具体到 HTTP，限流器规定客户端在一段时间内可以发出多少次请求。一旦 API 请求数超过设定的阈值，限流器就会拦下所有超额调用。来看几个例子。
 {#purpose}

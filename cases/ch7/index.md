@@ -2,8 +2,180 @@
 [ByteByteGo · Design A Unique ID Generator In Distributed Systems](https://bytebytego.com/courses/system-design-interview/design-a-unique-id-generator-in-distributed-systems)
 {.case-original}
 
-[术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
+[Word 正文](#word-original) [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
+
+## Word 正文完整对照 {#word-original}
+
+<div class="word-original">
+<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
+<p data-word-paragraph="1">Design A Unique ID Generator In Distributed Systems<br>
+在分布式系统中设计唯一 ID 生成器</p>
+<p data-word-paragraph="2">In this chapter, you are asked to design a unique ID generator in distributed systems. Your first thought might be to use a primary key with the auto_increment attribute in a traditional database. However, auto_increment does not work in a distributed environment because a single database server is not large enough and generating unique IDs across multiple databases with minimal delay is challenging.<br>
+在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。</p>
+<p data-word-paragraph="3">Here are a few examples of unique IDs:<br>
+以下是一些唯一 ID 的示例：</p>
+<p data-word-paragraph="4">Figure 1  图1</p>
+<p data-word-paragraph="5">Step 1 - Understand the problem and establish design scope<br>
+步骤 1 - 理解问题并确定设计范围</p>
+<p data-word-paragraph="6">Asking clarification questions is the first step to tackle any system design interview question. Here is an example of candidate-interviewer interaction:<br>
+提出澄清性问题是应对任何系统设计面试问题的第一步。以下是候选人与面试官互动的一个示例：</p>
+<p data-word-paragraph="7">Candidate: What are the characteristics of unique IDs?<br>
+候选人 ：唯一身份识别的特征有哪些？<br>
+Interviewer: IDs must be unique and sortable.<br>
+面试者 ：身份证必须唯一且可排序。</p>
+<p data-word-paragraph="8">Candidate: For each new record, does ID increment by 1?<br>
+候选人 ：每新增一条记录，ID 会增加 1 吗？<br>
+Interviewer: The ID increments by time but not necessarily only increments by 1. IDs created in the evening are larger than those created in the morning on the same day.<br>
+面试者 ：ID 会随时间递增，但不一定只是递增 1。晚上创建的 ID 比当天早上创建的 ID 要大。</p>
+<p data-word-paragraph="9">Candidate: Do IDs only contain numerical values?<br>
+候选人 ：ID 只包含数值吗？<br>
+Interviewer: Yes, that is correct.<br>
+采访者 ：是的，没错。</p>
+<p data-word-paragraph="10">Candidate: What is the ID length requirement?<br>
+候选人 ：ID 长度要求是什么？<br>
+Interviewer: IDs should fit into 64-bit.<br>
+采访者 ：身份证应该能容纳在 64 位格式中。</p>
+<p data-word-paragraph="11">Candidate: What is the scale of the system?<br>
+候选人 ：系统的规模如何？<br>
+Interviewer: The system should be able to generate 10,000 IDs per second.<br>
+采访者 ：系统应能每秒生成 10,000 个 ID。</p>
+<p data-word-paragraph="12">Above are some of the sample questions that you can ask your interviewer. It is important to understand the requirements and clarify ambiguities. For this interview question, the requirements are listed as follows:<br>
+上面是你可以向面试官提问的一些示例问题。理解这些要求并澄清歧义非常重要。对于这道面试问题，要求如下：</p>
+<p data-word-paragraph="13">IDs must be unique.<br>
+ID 必须是唯一的。</p>
+<p data-word-paragraph="14">IDs are numerical values only.<br>
+ID 仅为数值。</p>
+<p data-word-paragraph="15">IDs fit into 64-bit.<br>
+ID 可以支持 64 位。</p>
+<p data-word-paragraph="16">IDs are ordered by date.<br>
+身份证按日期排序。</p>
+<p data-word-paragraph="17">Ability to generate over 10,000 unique IDs per second.<br>
+能够每秒生成超过 10,000 个独立 ID。</p>
+<p data-word-paragraph="18">Step 2 - Propose high-level design and get buy-in<br>
+步骤二——提出高层次设计并获得支持。</p>
+<p data-word-paragraph="19">Multiple options can be used to generate unique IDs in distributed systems. The options we considered are:<br>
+在分布式系统中，可以使用多种选项生成唯一的 ID。我们考虑的选项包括：</p>
+<p data-word-paragraph="20">Multi-master replication<br>
+多主复制</p>
+<p data-word-paragraph="21">Universally unique identifier (UUID)<br>
+通用唯一标识符（UUID）</p>
+<p data-word-paragraph="22">Ticket server  工单服务器</p>
+<p data-word-paragraph="23">Twitter snowflake approach<br>
+推特的“雪花式”做法</p>
+<p data-word-paragraph="24">Let us look at each of them, how they work, and the pros/cons of each option.<br>
+让我们来看看它们各自的运作方式，以及每种选项的优缺点。</p>
+<p data-word-paragraph="25">Multi-master replication<br>
+多主复制</p>
+<p data-word-paragraph="26">As shown in Figure 2, the first approach is multi-master replication.<br>
+如图2所示，第一种方法是多主复制。</p>
+<p data-word-paragraph="27">Figure 2  图2</p>
+<p data-word-paragraph="28">This approach uses the databases’ auto_increment feature. Instead of increasing the next ID by 1, we increase it by k, where k is the number of database servers in use. As illustrated in Figure 2, next ID to be generated is equal to the previous ID in the same server plus 2. This solves some scalability issues because IDs can scale with the number of database servers. However, this strategy has some major drawbacks:<br>
+这种方法利用了数据库的 auto_increment 功能。我们不是将下一个 ID 增加 1，而是增加 k，其中 k 是正在使用的数据库服务器数量。如图 2 所示，下一个要生成的 ID 等于同一服务器上一个 ID 加 2。这解决了一些可扩展性问题，因为 ID 可以随数据库服务器数量扩展。然而，这种策略存在一些主要缺点：</p>
+<p data-word-paragraph="29">Hard to scale with multiple data centers<br>
+多个数据中心难以扩展</p>
+<p data-word-paragraph="30">IDs do not go up with time across multiple servers.<br>
+ID 不会随着时间推移在多个服务器上增加。</p>
+<p data-word-paragraph="31">It does not scale well when a server is added or removed.<br>
+添加或移除服务器时，扩展性不佳。</p>
+<p data-word-paragraph="32">UUID</p>
+<p data-word-paragraph="33">A UUID is another easy way to obtain unique IDs. UUID is a 128-bit number used to identify information in computer systems. UUID has a very low probability of getting collusion. Quoted from Wikipedia, “after generating 1 billion UUIDs every second for approximately 100 years would the probability of creating a single duplicate reach 50%” [1].<br>
+UUID 是获取唯一 ID 的另一种简单方式。UUID 是一个 128 位的数字，用于识别计算机系统中的信息。UUID 被串通的可能性非常低。引用维基百科的话：“在每秒产生 10 亿个 UUID 持续约 100 年后，产生单一重复的概率会达到 50%”[1]。</p>
+<p data-word-paragraph="34">Here is an example of UUID: 09c93e62-50b4-468d-bf8a-c07e1040bfb2. UUIDs can be generated independently without coordination between servers. Figure 3 presents the UUIDs design.<br>
+这里有一个 UUID 的示例：09c93e62-50b4-468d-bf8a-c07e1040bfb2。UUID 可以在服务器之间无需协调的情况下独立生成。图 3 展示了 UUID 的设计。</p>
+<p data-word-paragraph="35">Figure 3  图3</p>
+<p data-word-paragraph="36">In this design, each web server contains an ID generator, and a web server is responsible for generating IDs independently.<br>
+在这种设计中，每个 Web 服务器都包含一个 ID 生成器，而 Web 服务器负责独立生成 ID。</p>
+<p data-word-paragraph="37">Pros:  优点：</p>
+<p data-word-paragraph="38">Generating UUID is simple. No coordination between servers is needed so there will not be any synchronization issues.<br>
+生成 UUID 很简单。无需服务器间的协调，因此不会出现同步问题。</p>
+<p data-word-paragraph="39">The system is easy to scale because each web server is responsible for generating IDs they consume. ID generator can easily scale with web servers.<br>
+该系统易于扩展，因为每个 Web 服务器都负责生成它们消耗的 ID。ID 生成器可以轻松地与 Web 服务器同步扩展。</p>
+<p data-word-paragraph="40">Cons:  缺点：</p>
+<p data-word-paragraph="41">IDs are 128 bits long, but our requirement is 64 bits.<br>
+ID 长度为 128 位，但我们要求是 64 位。</p>
+<p data-word-paragraph="42">IDs do not go up with time.<br>
+身份证不会随着时间增加。</p>
+<p data-word-paragraph="43">IDs could be non-numeric.<br>
+ID 可以是非数字的。</p>
+<p data-word-paragraph="44">Ticket Server  工单服务器</p>
+<p data-word-paragraph="45">Ticket servers are another interesting way to generate unique IDs. Flicker developed ticket servers to generate distributed primary keys [2]. It is worth mentioning how the system works.<br>
+工单服务器是生成唯一 ID 的另一种有趣方式。Flicker 开发了用于生成分布式主键的工单服务器[2]。值得一提的是该系统的运作方式。</p>
+<p data-word-paragraph="46">Figure 4  图4</p>
+<p data-word-paragraph="47">The idea is to use a centralized auto_increment feature in a single database server (Ticket Server). To learn more about this, refer to flicker’s engineering blog article [2].<br>
+其理念是在单一数据库服务器（工单服务器）中使用集中式 auto_increment 功能。想了解更多相关内容，请参阅 fllicker 的工程博客文章 [2]。</p>
+<p data-word-paragraph="48">Pros:  优点：</p>
+<p data-word-paragraph="49">Numeric IDs.  数字 ID。</p>
+<p data-word-paragraph="50">It is easy to implement, and it works for small to medium-scale applications.<br>
+它易于实施，适用于中小型应用。</p>
+<p data-word-paragraph="51">Cons:  缺点：</p>
+<p data-word-paragraph="52">Single point of failure. Single ticket server means if the ticket server goes down, all systems that depend on it will face issues. To avoid a single point of failure, we can set up multiple ticket servers. However, this will introduce new challenges such as data synchronization.<br>
+单点故障。单一工单服务器意味着如果工单服务器宕机，所有依赖它的系统都会遇到问题。为了避免单点故障，我们可以设置多个工单服务器。然而，这将带来诸如数据同步等新挑战。</p>
+<p data-word-paragraph="53">Twitter snowflake approach<br>
+推特的“雪花式”做法</p>
+<p data-word-paragraph="54">Approaches mentioned above give us some ideas about how different ID generation systems work. However, none of them meet our specific requirements; thus, we need another approach. Twitter’s unique ID generation system called “snowflake” [3] is inspiring and can satisfy our requirements.<br>
+上述方法为我们提供了一些关于不同 ID 生成系统如何工作的概念。然而，没有一个符合我们的具体要求;因此，我们需要另一种方法。Twitter 独特的 ID 生成系统“snowflake”[3] 令人鼓舞，能够满足我们的需求。</p>
+<p data-word-paragraph="55">Divide and conquer is our friend. Instead of generating an ID directly, we divide an ID into different sections. Figure 5 shows the layout of a 64-bit ID.<br>
+分而治之，是我们的好朋友。我们不是直接生成一个 ID，而是将 ID 划分为不同的部分。图 5 显示了 64 位 ID 的布局。</p>
+<p data-word-paragraph="56">Figure 5  图 5</p>
+<p data-word-paragraph="57">Each section is explained below.<br>
+每个部分将在下面进行说明。</p>
+<p data-word-paragraph="58">Sign bit: 1 bit. It will always be 0. This is reserved for future uses. It can potentially be used to distinguish between signed and unsigned numbers.<br>
+符号位：1位。它永远都是 0。这保留给未来用途。它有可能用于区分带符号和无符号数字。</p>
+<p data-word-paragraph="59">Timestamp: 41 bits. Milliseconds since the epoch or custom epoch. We use Twitter snowflake default epoch 1288834974657, equivalent to Nov 04, 2010, 01:42:54 UTC.<br>
+时间戳：41 位。从纪元或自定义纪元起的毫秒。我们使用的是 Twitter 雪花默认的纪元 1288834974657，相当于 2010 年 11 月 4 日 01：42：54 UTC。</p>
+<p data-word-paragraph="60">Datacenter ID: 5 bits, which gives us 2 ^ 5 = 32 datacenters.<br>
+数据中心 ID：5 位，这意味着 2 ^ 5 = 32 个数据中心。</p>
+<p data-word-paragraph="61">Machine ID: 5 bits, which gives us 2 ^ 5 = 32 machines per datacenter.<br>
+机器 ID：5 位，这意味着每个数据中心有 2 ^ 5 = 32 台机器。</p>
+<p data-word-paragraph="62">Sequence number: 12 bits. For every ID generated on that machine/process, the sequence number is incremented by 1. The number is reset to 0 every millisecond.<br>
+序列号：12 位。对于该机器/进程生成的每一个 ID，序列号都会增加 1。该数字每毫秒被重置为 0。</p>
+<p data-word-paragraph="63">Step 3 - Design deep dive<br>
+步骤3——设计深度探索</p>
+<p data-word-paragraph="64">In the high-level design, we discussed various options to design a unique ID generator in distributed systems. We settle on an approach that is based on the Twitter snowflake ID generator. Let us dive deep into the design. To refresh our memory, the design diagram is relisted below.<br>
+在高层设计中，我们讨论了在分布式系统中设计唯一 ID 生成器的多种方案。我们最终采用了基于 Twitter 雪花 ID 生成器的方法。让我们深入探讨设计。为了让我们回忆一下，下面重新列出了设计图。</p>
+<p data-word-paragraph="65">Figure 6  图6</p>
+<p data-word-paragraph="66">Datacenter IDs and machine IDs are chosen at the startup time, generally fixed once the system is up running. Any changes in datacenter IDs and machine IDs require careful review since an accidental change in those values can lead to ID conflicts. Timestamp and sequence numbers are generated when the ID generator is running.<br>
+数据中心 ID 和机器 ID 在启动时选择，通常在系统运行后固定。数据中心 ID 和机器 ID 的任何更改都需要仔细审查，因为这些值的意外更改可能导致 ID 冲突。时间戳和序列号在 ID 生成器运行时生成。</p>
+<p data-word-paragraph="67">Timestamp  时间戳</p>
+<p data-word-paragraph="68">The most important 41 bits make up the timestamp section. As timestamps grow with time, IDs are sortable by time. Figure 7 shows an example of how binary representation is converted to UTC. You can also convert UTC back to binary representation using a similar method.<br>
+最重要的 41 位组成了时间戳部分。随着时间戳的增长，ID 可以按时间排序。图 7 展示了二进制表示如何转换为 UTC 的示例。你也可以用类似的方法将 UTC 转换回二进制表示。</p>
+<p data-word-paragraph="69">Figure 7  图7</p>
+<p data-word-paragraph="70">The maximum timestamp that can be represented in 41 bits is<br>
+可用41位表示的最大时间戳为</p>
+<p data-word-paragraph="71">2 ^ 41 - 1 = 2199023255551 milliseconds (ms), which gives us: ~ 69 years = 2199023255551 ms / 1000 / 365 days / 24 hours/ 3600 seconds. This means the ID generator will work for 69 years and having a custom epoch time close to today’s date delays the overflow time. After 69 years, we will need a new epoch time or adopt other techniques to migrate IDs.<br>
+2 ^ 41 - 1 = 2199023255551 毫秒（ms），这样我们得到： ~ 69 年 = 2199023255551 毫秒 / 1000 / 365 天 / 24 小时 / 3600 秒 。这意味着 ID 生成器可以使用 69 年，而将自定义的纪元时间设在接近今天日期，可以延迟溢出时间。经过 69 年，我们将需要一个新的纪元时间，或者采用其他技术来迁移身份证。</p>
+<p data-word-paragraph="72">Sequence number  序列号</p>
+<p data-word-paragraph="73">Sequence number is 12 bits, which give us 2 ^ 12 = 4096 combinations. This field is 0 unless more than one ID is generated in a millisecond on the same server. In theory, a machine can support a maximum of 4096 new IDs per millisecond.<br>
+序列号为 12 位，这意味着 2 ^ 12 = 4096 种组合。除非在同一服务器上每毫秒生成多个 ID，否则该字段为 0。理论上，一台机器每毫秒最多可支持 4096 个新 ID。</p>
+<p data-word-paragraph="74">Step 4 - Wrap up<br>
+步骤4——收尾</p>
+<p data-word-paragraph="75">In this chapter, we discussed different approaches to design a unique ID generator: multi-master replication, UUID, ticket server, and Twitter snowflake-like unique ID generator. We settle on snowflake as it supports all our use cases and is scalable in a distributed environment.<br>
+在本章中，我们讨论了设计唯一 ID 生成器的不同方法：多主复制、UUID、工单服务器，以及类似 Twitter 的“雪花”式唯一 ID 生成器。我们选择 snowflake，因为它支持我们所有的使用场景，并且在分布式环境中具有可扩展性。</p>
+<p data-word-paragraph="76">If there is extra time at the end of the interview, here are a few additional talking points:<br>
+如果面试结束时有额外时间，以下是一些额外的谈话要点：</p>
+<p data-word-paragraph="77">Clock synchronization. In our design, we assume ID generation servers have the same clock. This assumption might not be true when a server is running on multiple cores. The same challenge exists in multi-machine scenarios. Solutions to clock synchronization are out of the scope of this course; however, it is important to understand the problem exists. Network Time Protocol is the most popular solution to this problem. For interested readers, refer to the reference material [4].<br>
+时钟同步。在我们的设计中，我们假设 ID 生成服务器的时钟相同。当服务器运行在多个核心上时，这一假设可能不成立。在多机场景中同样存在同样的挑战。时钟同步的解决方案不在本课程范围内;然而，重要的是要理解问题的存在。网络时间协议是解决这一问题的最流行的方案。对感兴趣的读者，请参阅参考资料[4]。</p>
+<p data-word-paragraph="78">Section length tuning. For example, fewer sequence numbers but more timestamp bits are effective for low concurrency and long-term applications.<br>
+节长调校。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。</p>
+<p data-word-paragraph="79">High availability. Since an ID generator is a mission-critical system, it must be highly available.<br>
+高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。</p>
+<p data-word-paragraph="80">Congratulations on getting this far! Now give yourself a pat on the back. Good job!<br>
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<p data-word-paragraph="81">Reference materials  参考材料</p>
+<p data-word-paragraph="82">[1] Universally unique identifier:<br>
+[1] 通用唯一标识符：<br>
+https://en.wikipedia.org/wiki/Universally_unique_identifier</p>
+<p data-word-paragraph="83">[2] Ticket Servers: Distributed Unique Primary Keys on the Cheap:<br>
+[2] 工单服务器：分布式唯一主键，价格低廉：<br>
+https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/</p>
+<p data-word-paragraph="84">[3] Announcing Snowflake:<br>
+[3] 宣布《Snowflake》：<br>
+https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html</p>
+<p data-word-paragraph="85">[4] Network time protocol:<br>
+[4] 网络时间协议：<br>
+https://en.wikipedia.org/wiki/Network_Time_Protocol</p>
+</div>
 
 ## 从数据库自增主键说起 {#part-1}
 
