@@ -59,7 +59,117 @@
 <title>第 2 章 · 粗略估算 | 设计笔记</title>
 <meta name="description" content="ByteByteGo · Back-of-the-envelope Estimation
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” [1]">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Back-of-the-envelope Estimation
+粗略估算
+In a system design interview, sometimes you are asked to estimate system capacity or performance requirements using a back-of-the-envelope estimation. According to Jeff Dean, Google Senior Fellow, “back-of-the-envelope calculations are estimates you create using a combination of thought experiments and common performance numbers to get a good feel for which designs will meet your requirements” [1].
+在系统设计面试中，有时你会被要求用粗略估算来估算系统容量或性能需求。据谷歌高级研究员 Jeff Dean 介绍，“粗略计算是你结合思想实验和常见性能数据来估算出的，以大致判断哪些设计能满足你的需求”[1]。
+You need to have a good sense of scalability basics to effectively carry out back-of-the-envelope estimation. The following concepts should be well understood: power of two [2], latency numbers every programmer should know, and availability numbers.
+你需要对可扩展性的基本概念有很好的理解，才能有效进行“最低限度”的估算。以下概念应当充分理解：二的幂[2]、每个程序员都应了解的延迟数值，以及可用性数值。
+Power of two 二的幂
+Although data volume can become enormous when dealing with distributed systems, calculation all boils down to the basics. To obtain correct calculations, it is critical to know the data volume unit using the power of 2. A byte is a sequence of 8 bits. An ASCII character uses one byte of memory (8 bits). Below is a table explaining the data volume unit (Table 1).
+虽然在处理分布式系统时数据量可能变得庞大，但计算归根结底还是从基础开始。为了获得正确的计算，关键在于了解使用 2 的幂次方计算的数据体积单位。字节是 8 位的序列。ASCII 字符使用一字节内存（8 位）。下表说明了数据体积单位（见表 1）。
+Power 动力 Approximate value 近似值 Full name 全名 Short name 简称 10 1 Thousand 一千 1 Kilobyte 1 千字节 1 KB 20 1 Million 100万 1 Megabyte 1兆字节 1 MB 30 1 Billion 10亿 1 Gigabyte 1 吉字节 1 GB 40 1 Trillion 1万亿 1 Terabyte 1 TB 50 1 Quadrillion 1万亿 1 Petabyte 1 PB Table 1 表1
+Latency numbers every programmer should know
+每个程序员都应该了解的延迟数据
+Dr. Dean from Google reveals the length of typical computer operations in 2010 [1]. Some numbers are outdated as computers become faster and more powerful. However, those numbers should still be able to give us an idea of the fastness and slowness of different computer operations.
+谷歌的迪恩博士揭示了2010年典型计算机操作的时长[1]。随着计算机变得更快、更强大，有些数字已经过时了。不过，这些数字仍应能帮助我们了解不同计算机操作的速度和速度。
+Operation name 行动名称 Time 时间 L1 cache reference L1 缓存引用 0.5 ns 0.5 纳秒 Branch mispredict 分支预测失误 5 ns L2 cache reference L2 缓存引用 7 ns Mutex lock/unlock Mutex 锁定/解锁 100 ns Main memory reference 主存参考 100 ns Compress 1K bytes with Zippy 使用 Zippy 压缩 1K 字节 10,000 ns = 10 µs 10,000 纳秒 = 10 微秒 Send 2K bytes over 1 Gbps network 通过 1 Gbps 网络发送 2K 字节 20,000 ns = 20 µs 20,000纳秒 = 20微秒 Read 1 MB sequentially from memory 从内存中顺序读取 1 MB 250,000 ns = 250 µs 250,000 纳秒 = 250 微秒 Round trip within the same datacenter 在同一数据中心内往返 500,000 ns = 500 µs 500,000 纳秒 = 500 微秒 Disk seek 磁盘寻址 10,000,000 ns = 10 ms Read 1 MB sequentially from the network 从网络中依次读取 1 MB 数据 10,000,000 ns = 10 ms Read 1 MB sequentially from disk 从磁盘顺序读取 1 MB 30,000,000 ns = 30 ms Send packet CA (California) -&gt;Netherlands-&gt;CA 发送数据包 CA（加利福尼亚）-&gt;荷兰-&gt;CA 150,000,000 ns = 150 ms Table 2 表2
+Notes 注释
+ns = nanosecond, µs = microsecond, ms = millisecond
+NS = 纳秒，μs = 微秒，ms = 毫秒
+1 ns = 10^-9 seconds
+1 ns = 10^-9 秒
+1 µs= 10^-6 seconds = 1,000 ns
+1 μs = 10^-6 秒 = 1,000 纳秒
+1 ms = 10^-3 seconds = 1,000 µs = 1,000,000 ns
+1 ms = 10^-3 秒 = 1,000 μs = 1,000,000 ns
+A Google software engineer built a tool to visualize Dr. Dean’s numbers. The tool also takes the time factor into consideration. Figures 2-1 shows the visualized latency numbers as of 2020 (source of figures: reference material [3]).
+一位谷歌软件工程师开发了一个工具，用来可视化迪恩博士的数据。该工具还会考虑时间因素。图2-1显示了截至2020年的可视化延迟数据（数据来源：参考资料[3]）。
+Figure 1 图1
+By analyzing the numbers in Figure 1, we get the following conclusions:
+通过分析图1中的数字，我们得出以下结论：
+Memory is fast but the disk is slow.
+内存很快，但磁盘很慢。
+Avoid disk seeks if possible.
+如果可能的话，尽量避免磁盘寻道。
+Simple compression algorithms are fast.
+简单的压缩算法速度很快。
+Compress data before sending it over the internet if possible.
+如果可能，在通过互联网传输数据前先压缩数据。
+Data centers are usually in different regions, and it takes time to send data between them.
+数据中心通常分布在不同地区，传输数据需要时间。
+Availability numbers 可用性编号
+High availability is the ability of a system to be continuously operational for a desirably long period of time. High availability is measured as a percentage, with 100% means a service that has 0 downtime. Most services fall between 99% and 100%.
+高可用性是指系统能够在理想时间内持续运行的能力。高可用性以百分比衡量，100% 意味着服务停机时间为零。大多数服务的比例介于99%到100%之间。
+A service level agreement (SLA) is a commonly used term for service providers. This is an agreement between you (the service provider) and your customer, and this agreement formally defines the level of uptime your service will deliver. Cloud providers Amazon [4], Google [5] and Microsoft [6] set their SLAs at 99.9% or above. Uptime is traditionally measured in nines. The more the nines, the better. As shown in Table 3, the number of nines correlate to the expected system downtime.
+服务水平协议（SLA）是服务提供者常用的术语。这是您（服务提供商）与客户之间的协议，该协议正式定义了您的服务将提供的正常运行时间水平。云服务提供商亚马逊[4]、谷歌[5]和 Microsoft[6]将 SLA 设定在 99.9%或更高。正常运行时间传统上以九秒计。九越多越好。如表 3 所示，九的数量与预期系统停机时间相关。
+Availability % 可用性百分比 Downtime per day 每日停机时间 Downtime per week 每周停机时间 Downtime per month 每月停机时间 Downtime per year 每年停机时间 99% 14.40 minutes 14.40分钟 1.68 hours 1.68小时 7.31 hours 7.31小时 3.65 days 3.65天 99.99% 8.64 seconds 8.64秒 1.01 minutes 1.01分钟 4.38 minutes 4.38分钟 52.60 minutes 52.60分钟 99.999% 864.00 milliseconds 864.00毫秒 6.05 seconds 6.05秒 26.30 seconds 26.30秒 5.26 minutes 5.26分钟 99.9999% 86.40 milliseconds 86.40毫秒 604.80 2.63 seconds 2.63秒 31.56 seconds 31.56秒 Table 3 表3
+Example: Estimate Twitter QPS and storage requirements
+示例：估算 Twitter QPS 和存储需求
+Please note the following numbers are for this exercise only as they are not real numbers from Twitter.
+请注意，以下数字仅用于本次演习，并非来自 Twitter 的真实数字。
+Assumptions: 假设：
+300 million monthly active users.
+每月活跃用户达3亿。
+50% of users use Twitter daily.
+50%的用户每天使用 Twitter。
+Users post 2 tweets per day on average.
+用户平均每天发布2条推文。
+10% of tweets contain media.
+10%的推文包含媒体内容。
+Data is stored for 5 years.
+数据保存5年。
+Estimations: 估算：
+Query per second (QPS) estimate:
+每秒查询量（QPS）估计值：
+Daily active users (DAU) = 300 million * 50% = 150 million
+每日活跃用户（DAU）= 3 亿 * 50% = 1.5 亿
+Tweets QPS = 150 million * 2 tweets / 24 hour / 3600 seconds = ~3500
+推文 QPS = 1.5 亿 * 2 条推文 / 24 小时 / 3600 秒 = ~3500
+Peek QPS = 2 * QPS = ~7000
+We will only estimate media storage here.
+这里我们只会估算媒体存储量。
+Average tweet size: 平均推文长度：
+tweet_id 64 bytes tweet_id 64 字节
+text 140 bytes 文本 140 字节
+media 1 MB 媒体 1 MB
+Media storage: 150 million * 2 * 10% * 1 MB = 30 TB per day
+媒体存储：1.5 亿 * 2 * 10% * 1 MB = 每天 30 TB
+5-year media storage: 30 TB * 365 * 5 = ~55 PB
+5 年媒体存储：30 TB * 365 * 5 = ~55 PB
+Tips 提示
+Back-of-the-envelope estimation is all about the process. Solving the problem is more important than obtaining results. Interviewers may test your problem-solving skills. Here are a few tips to follow:
+粗略估算完全关乎过程。解决问题比获得结果更重要。面试官可能会考验你的解决问题能力。以下是一些建议：
+Rounding and Approximation. It is difficult to perform complicated math operations during the interview. For example, what is the result of “99987 / 9.1”? There is no need to spend valuable time to solve complicated math problems. Precision is not expected. Use round numbers and approximation to your advantage. The division question can be simplified as follows: “100,000 / 10”.
+四舍五入与近似。在面试中执行复杂的数学运算是很困难的。例如，“99987 / 9.1”的结果是什么？解决复杂的数学问题无需花费宝贵时间。并不期待精确。善用整数和近似值为你带来优势。除法问题可以简化为：“100,000 / 10”。
+Write down your assumptions. It is a good idea to write down your assumptions to be referenced later.
+把你的假设写下来。把你的假设写下来以便日后参考是个好主意。
+Label your units. When you write down “5”, does it mean 5 KB or 5 MB? You might confuse yourself with this. Write down the units because “5 MB” helps to remove ambiguity.
+给你的单位贴标签。写下“5”时，是指 5KB 还是 5MB？你可能会对这个感到困惑。记下单位，因为“5 MB”有助于消除歧义。
+Commonly asked back-of-the-envelope estimations: QPS, peak QPS, storage, cache, number of servers, etc. You can practice these calculations when preparing for an interview. Practice makes perfect.
+常见的粗略估计值：QPS、峰值 QPS、存储、缓存、服务器数量等。你可以在准备面试时练习这些计算。熟能生巧。
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+Reference materials 参考材料
+[1] J. Dean.Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design:
+[1] J. Dean.Google 专业提示：使用背包计算来选择最佳设计：
+http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html
+[2] System design primer:
+[2] 系统设计入门：
+https://github.com/donnemartin/system-design-primer
+[3] Latency Numbers Every Programmer Should Know:
+[3] 每位程序员都应了解的延迟数值：
+https://colin-scott.github.io/personal_website/research/interactive_latency.html
+[4] Amazon Compute Service Level Agreement:
+[4] 亚马逊计算服务级别协议：
+https://aws.amazon.com/compute/sla/
+[5] Compute Engine Service Level Agreement (SLA):
+[5] 计算引擎服务等级协议（SLA）：
+https://cloud.google.com/compute/sla
+[6] SLA summary for Azure services:
+[6] Azure 服务的 SLA 摘要：
+https://azure.microsoft.com/en-us/support/legal/sla/summary/">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch2/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch2/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch2/">
@@ -67,17 +177,237 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
 	<meta property="og:title" content="第 2 章 · 粗略估算">
 	<meta property="og:description" content="ByteByteGo · Back-of-the-envelope Estimation
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” [1]">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Back-of-the-envelope Estimation
+粗略估算
+In a system design interview, sometimes you are asked to estimate system capacity or performance requirements using a back-of-the-envelope estimation. According to Jeff Dean, Google Senior Fellow, “back-of-the-envelope calculations are estimates you create using a combination of thought experiments and common performance numbers to get a good feel for which designs will meet your requirements” [1].
+在系统设计面试中，有时你会被要求用粗略估算来估算系统容量或性能需求。据谷歌高级研究员 Jeff Dean 介绍，“粗略计算是你结合思想实验和常见性能数据来估算出的，以大致判断哪些设计能满足你的需求”[1]。
+You need to have a good sense of scalability basics to effectively carry out back-of-the-envelope estimation. The following concepts should be well understood: power of two [2], latency numbers every programmer should know, and availability numbers.
+你需要对可扩展性的基本概念有很好的理解，才能有效进行“最低限度”的估算。以下概念应当充分理解：二的幂[2]、每个程序员都应了解的延迟数值，以及可用性数值。
+Power of two 二的幂
+Although data volume can become enormous when dealing with distributed systems, calculation all boils down to the basics. To obtain correct calculations, it is critical to know the data volume unit using the power of 2. A byte is a sequence of 8 bits. An ASCII character uses one byte of memory (8 bits). Below is a table explaining the data volume unit (Table 1).
+虽然在处理分布式系统时数据量可能变得庞大，但计算归根结底还是从基础开始。为了获得正确的计算，关键在于了解使用 2 的幂次方计算的数据体积单位。字节是 8 位的序列。ASCII 字符使用一字节内存（8 位）。下表说明了数据体积单位（见表 1）。
+Power 动力 Approximate value 近似值 Full name 全名 Short name 简称 10 1 Thousand 一千 1 Kilobyte 1 千字节 1 KB 20 1 Million 100万 1 Megabyte 1兆字节 1 MB 30 1 Billion 10亿 1 Gigabyte 1 吉字节 1 GB 40 1 Trillion 1万亿 1 Terabyte 1 TB 50 1 Quadrillion 1万亿 1 Petabyte 1 PB Table 1 表1
+Latency numbers every programmer should know
+每个程序员都应该了解的延迟数据
+Dr. Dean from Google reveals the length of typical computer operations in 2010 [1]. Some numbers are outdated as computers become faster and more powerful. However, those numbers should still be able to give us an idea of the fastness and slowness of different computer operations.
+谷歌的迪恩博士揭示了2010年典型计算机操作的时长[1]。随着计算机变得更快、更强大，有些数字已经过时了。不过，这些数字仍应能帮助我们了解不同计算机操作的速度和速度。
+Operation name 行动名称 Time 时间 L1 cache reference L1 缓存引用 0.5 ns 0.5 纳秒 Branch mispredict 分支预测失误 5 ns L2 cache reference L2 缓存引用 7 ns Mutex lock/unlock Mutex 锁定/解锁 100 ns Main memory reference 主存参考 100 ns Compress 1K bytes with Zippy 使用 Zippy 压缩 1K 字节 10,000 ns = 10 µs 10,000 纳秒 = 10 微秒 Send 2K bytes over 1 Gbps network 通过 1 Gbps 网络发送 2K 字节 20,000 ns = 20 µs 20,000纳秒 = 20微秒 Read 1 MB sequentially from memory 从内存中顺序读取 1 MB 250,000 ns = 250 µs 250,000 纳秒 = 250 微秒 Round trip within the same datacenter 在同一数据中心内往返 500,000 ns = 500 µs 500,000 纳秒 = 500 微秒 Disk seek 磁盘寻址 10,000,000 ns = 10 ms Read 1 MB sequentially from the network 从网络中依次读取 1 MB 数据 10,000,000 ns = 10 ms Read 1 MB sequentially from disk 从磁盘顺序读取 1 MB 30,000,000 ns = 30 ms Send packet CA (California) -&gt;Netherlands-&gt;CA 发送数据包 CA（加利福尼亚）-&gt;荷兰-&gt;CA 150,000,000 ns = 150 ms Table 2 表2
+Notes 注释
+ns = nanosecond, µs = microsecond, ms = millisecond
+NS = 纳秒，μs = 微秒，ms = 毫秒
+1 ns = 10^-9 seconds
+1 ns = 10^-9 秒
+1 µs= 10^-6 seconds = 1,000 ns
+1 μs = 10^-6 秒 = 1,000 纳秒
+1 ms = 10^-3 seconds = 1,000 µs = 1,000,000 ns
+1 ms = 10^-3 秒 = 1,000 μs = 1,000,000 ns
+A Google software engineer built a tool to visualize Dr. Dean’s numbers. The tool also takes the time factor into consideration. Figures 2-1 shows the visualized latency numbers as of 2020 (source of figures: reference material [3]).
+一位谷歌软件工程师开发了一个工具，用来可视化迪恩博士的数据。该工具还会考虑时间因素。图2-1显示了截至2020年的可视化延迟数据（数据来源：参考资料[3]）。
+Figure 1 图1
+By analyzing the numbers in Figure 1, we get the following conclusions:
+通过分析图1中的数字，我们得出以下结论：
+Memory is fast but the disk is slow.
+内存很快，但磁盘很慢。
+Avoid disk seeks if possible.
+如果可能的话，尽量避免磁盘寻道。
+Simple compression algorithms are fast.
+简单的压缩算法速度很快。
+Compress data before sending it over the internet if possible.
+如果可能，在通过互联网传输数据前先压缩数据。
+Data centers are usually in different regions, and it takes time to send data between them.
+数据中心通常分布在不同地区，传输数据需要时间。
+Availability numbers 可用性编号
+High availability is the ability of a system to be continuously operational for a desirably long period of time. High availability is measured as a percentage, with 100% means a service that has 0 downtime. Most services fall between 99% and 100%.
+高可用性是指系统能够在理想时间内持续运行的能力。高可用性以百分比衡量，100% 意味着服务停机时间为零。大多数服务的比例介于99%到100%之间。
+A service level agreement (SLA) is a commonly used term for service providers. This is an agreement between you (the service provider) and your customer, and this agreement formally defines the level of uptime your service will deliver. Cloud providers Amazon [4], Google [5] and Microsoft [6] set their SLAs at 99.9% or above. Uptime is traditionally measured in nines. The more the nines, the better. As shown in Table 3, the number of nines correlate to the expected system downtime.
+服务水平协议（SLA）是服务提供者常用的术语。这是您（服务提供商）与客户之间的协议，该协议正式定义了您的服务将提供的正常运行时间水平。云服务提供商亚马逊[4]、谷歌[5]和 Microsoft[6]将 SLA 设定在 99.9%或更高。正常运行时间传统上以九秒计。九越多越好。如表 3 所示，九的数量与预期系统停机时间相关。
+Availability % 可用性百分比 Downtime per day 每日停机时间 Downtime per week 每周停机时间 Downtime per month 每月停机时间 Downtime per year 每年停机时间 99% 14.40 minutes 14.40分钟 1.68 hours 1.68小时 7.31 hours 7.31小时 3.65 days 3.65天 99.99% 8.64 seconds 8.64秒 1.01 minutes 1.01分钟 4.38 minutes 4.38分钟 52.60 minutes 52.60分钟 99.999% 864.00 milliseconds 864.00毫秒 6.05 seconds 6.05秒 26.30 seconds 26.30秒 5.26 minutes 5.26分钟 99.9999% 86.40 milliseconds 86.40毫秒 604.80 2.63 seconds 2.63秒 31.56 seconds 31.56秒 Table 3 表3
+Example: Estimate Twitter QPS and storage requirements
+示例：估算 Twitter QPS 和存储需求
+Please note the following numbers are for this exercise only as they are not real numbers from Twitter.
+请注意，以下数字仅用于本次演习，并非来自 Twitter 的真实数字。
+Assumptions: 假设：
+300 million monthly active users.
+每月活跃用户达3亿。
+50% of users use Twitter daily.
+50%的用户每天使用 Twitter。
+Users post 2 tweets per day on average.
+用户平均每天发布2条推文。
+10% of tweets contain media.
+10%的推文包含媒体内容。
+Data is stored for 5 years.
+数据保存5年。
+Estimations: 估算：
+Query per second (QPS) estimate:
+每秒查询量（QPS）估计值：
+Daily active users (DAU) = 300 million * 50% = 150 million
+每日活跃用户（DAU）= 3 亿 * 50% = 1.5 亿
+Tweets QPS = 150 million * 2 tweets / 24 hour / 3600 seconds = ~3500
+推文 QPS = 1.5 亿 * 2 条推文 / 24 小时 / 3600 秒 = ~3500
+Peek QPS = 2 * QPS = ~7000
+We will only estimate media storage here.
+这里我们只会估算媒体存储量。
+Average tweet size: 平均推文长度：
+tweet_id 64 bytes tweet_id 64 字节
+text 140 bytes 文本 140 字节
+media 1 MB 媒体 1 MB
+Media storage: 150 million * 2 * 10% * 1 MB = 30 TB per day
+媒体存储：1.5 亿 * 2 * 10% * 1 MB = 每天 30 TB
+5-year media storage: 30 TB * 365 * 5 = ~55 PB
+5 年媒体存储：30 TB * 365 * 5 = ~55 PB
+Tips 提示
+Back-of-the-envelope estimation is all about the process. Solving the problem is more important than obtaining results. Interviewers may test your problem-solving skills. Here are a few tips to follow:
+粗略估算完全关乎过程。解决问题比获得结果更重要。面试官可能会考验你的解决问题能力。以下是一些建议：
+Rounding and Approximation. It is difficult to perform complicated math operations during the interview. For example, what is the result of “99987 / 9.1”? There is no need to spend valuable time to solve complicated math problems. Precision is not expected. Use round numbers and approximation to your advantage. The division question can be simplified as follows: “100,000 / 10”.
+四舍五入与近似。在面试中执行复杂的数学运算是很困难的。例如，“99987 / 9.1”的结果是什么？解决复杂的数学问题无需花费宝贵时间。并不期待精确。善用整数和近似值为你带来优势。除法问题可以简化为：“100,000 / 10”。
+Write down your assumptions. It is a good idea to write down your assumptions to be referenced later.
+把你的假设写下来。把你的假设写下来以便日后参考是个好主意。
+Label your units. When you write down “5”, does it mean 5 KB or 5 MB? You might confuse yourself with this. Write down the units because “5 MB” helps to remove ambiguity.
+给你的单位贴标签。写下“5”时，是指 5KB 还是 5MB？你可能会对这个感到困惑。记下单位，因为“5 MB”有助于消除歧义。
+Commonly asked back-of-the-envelope estimations: QPS, peak QPS, storage, cache, number of servers, etc. You can practice these calculations when preparing for an interview. Practice makes perfect.
+常见的粗略估计值：QPS、峰值 QPS、存储、缓存、服务器数量等。你可以在准备面试时练习这些计算。熟能生巧。
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+Reference materials 参考材料
+[1] J. Dean.Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design:
+[1] J. Dean.Google 专业提示：使用背包计算来选择最佳设计：
+http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html
+[2] System design primer:
+[2] 系统设计入门：
+https://github.com/donnemartin/system-design-primer
+[3] Latency Numbers Every Programmer Should Know:
+[3] 每位程序员都应了解的延迟数值：
+https://colin-scott.github.io/personal_website/research/interactive_latency.html
+[4] Amazon Compute Service Level Agreement:
+[4] 亚马逊计算服务级别协议：
+https://aws.amazon.com/compute/sla/
+[5] Compute Engine Service Level Agreement (SLA):
+[5] 计算引擎服务等级协议（SLA）：
+https://cloud.google.com/compute/sla
+[6] SLA summary for Azure services:
+[6] Azure 服务的 SLA 摘要：
+https://azure.microsoft.com/en-us/support/legal/sla/summary/">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Back-of-the-envelope Estimation\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” [1]","headline":"第 2 章 · 粗略估算","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch2/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch2/","name":"第 2 章 · 粗略估算","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Back-of-the-envelope Estimation\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。\nBack-of-the-envelope Estimation\n粗略估算\nIn a system design interview, sometimes you are asked to estimate system capacity or performance requirements using a back-of-the-envelope estimation. According to Jeff Dean, Google Senior Fellow, “back-of-the-envelope calculations are estimates you create using a combination of thought experiments and common performance numbers to get a good feel for which designs will meet your requirements” [1].\n在系统设计面试中，有时你会被要求用粗略估算来估算系统容量或性能需求。据谷歌高级研究员 Jeff Dean 介绍，“粗略计算是你结合思想实验和常见性能数据来估算出的，以大致判断哪些设计能满足你的需求”[1]。\nYou need to have a good sense of scalability basics to effectively carry out back-of-the-envelope estimation. The following concepts should be well understood: power of two [2], latency numbers every programmer should know, and availability numbers.\n你需要对可扩展性的基本概念有很好的理解，才能有效进行“最低限度”的估算。以下概念应当充分理解：二的幂[2]、每个程序员都应了解的延迟数值，以及可用性数值。\nPower of two 二的幂\nAlthough data volume can become enormous when dealing with distributed systems, calculation all boils down to the basics. To obtain correct calculations, it is critical to know the data volume unit using the power of 2. A byte is a sequence of 8 bits. An ASCII character uses one byte of memory (8 bits). Below is a table explaining the data volume unit (Table 1).\n虽然在处理分布式系统时数据量可能变得庞大，但计算归根结底还是从基础开始。为了获得正确的计算，关键在于了解使用 2 的幂次方计算的数据体积单位。字节是 8 位的序列。ASCII 字符使用一字节内存（8 位）。下表说明了数据体积单位（见表 1）。\nPower 动力 Approximate value 近似值 Full name 全名 Short name 简称 10 1 Thousand 一千 1 Kilobyte 1 千字节 1 KB 20 1 Million 100万 1 Megabyte 1兆字节 1 MB 30 1 Billion 10亿 1 Gigabyte 1 吉字节 1 GB 40 1 Trillion 1万亿 1 Terabyte 1 TB 50 1 Quadrillion 1万亿 1 Petabyte 1 PB Table 1 表1\nLatency numbers every programmer should know\n每个程序员都应该了解的延迟数据\nDr. Dean from Google reveals the length of typical computer operations in 2010 [1]. Some numbers are outdated as computers become faster and more powerful. However, those numbers should still be able to give us an idea of the fastness and slowness of different computer operations.\n谷歌的迪恩博士揭示了2010年典型计算机操作的时长[1]。随着计算机变得更快、更强大，有些数字已经过时了。不过，这些数字仍应能帮助我们了解不同计算机操作的速度和速度。\nOperation name 行动名称 Time 时间 L1 cache reference L1 缓存引用 0.5 ns 0.5 纳秒 Branch mispredict 分支预测失误 5 ns L2 cache reference L2 缓存引用 7 ns Mutex lock/unlock Mutex 锁定/解锁 100 ns Main memory reference 主存参考 100 ns Compress 1K bytes with Zippy 使用 Zippy 压缩 1K 字节 10,000 ns = 10 µs 10,000 纳秒 = 10 微秒 Send 2K bytes over 1 Gbps network 通过 1 Gbps 网络发送 2K 字节 20,000 ns = 20 µs 20,000纳秒 = 20微秒 Read 1 MB sequentially from memory 从内存中顺序读取 1 MB 250,000 ns = 250 µs 250,000 纳秒 = 250 微秒 Round trip within the same datacenter 在同一数据中心内往返 500,000 ns = 500 µs 500,000 纳秒 = 500 微秒 Disk seek 磁盘寻址 10,000,000 ns = 10 ms Read 1 MB sequentially from the network 从网络中依次读取 1 MB 数据 10,000,000 ns = 10 ms Read 1 MB sequentially from disk 从磁盘顺序读取 1 MB 30,000,000 ns = 30 ms Send packet CA (California) -\u003eNetherlands-\u003eCA 发送数据包 CA（加利福尼亚）-\u003e荷兰-\u003eCA 150,000,000 ns = 150 ms Table 2 表2\nNotes 注释\nns = nanosecond, µs = microsecond, ms = millisecond\nNS = 纳秒，μs = 微秒，ms = 毫秒\n1 ns = 10^-9 seconds\n1 ns = 10^-9 秒\n1 µs= 10^-6 seconds = 1,000 ns\n1 μs = 10^-6 秒 = 1,000 纳秒\n1 ms = 10^-3 seconds = 1,000 µs = 1,000,000 ns\n1 ms = 10^-3 秒 = 1,000 μs = 1,000,000 ns\nA Google software engineer built a tool to visualize Dr. Dean’s numbers. The tool also takes the time factor into consideration. Figures 2-1 shows the visualized latency numbers as of 2020 (source of figures: reference material [3]).\n一位谷歌软件工程师开发了一个工具，用来可视化迪恩博士的数据。该工具还会考虑时间因素。图2-1显示了截至2020年的可视化延迟数据（数据来源：参考资料[3]）。\nFigure 1 图1\nBy analyzing the numbers in Figure 1, we get the following conclusions:\n通过分析图1中的数字，我们得出以下结论：\nMemory is fast but the disk is slow.\n内存很快，但磁盘很慢。\nAvoid disk seeks if possible.\n如果可能的话，尽量避免磁盘寻道。\nSimple compression algorithms are fast.\n简单的压缩算法速度很快。\nCompress data before sending it over the internet if possible.\n如果可能，在通过互联网传输数据前先压缩数据。\nData centers are usually in different regions, and it takes time to send data between them.\n数据中心通常分布在不同地区，传输数据需要时间。\nAvailability numbers 可用性编号\nHigh availability is the ability of a system to be continuously operational for a desirably long period of time. High availability is measured as a percentage, with 100% means a service that has 0 downtime. Most services fall between 99% and 100%.\n高可用性是指系统能够在理想时间内持续运行的能力。高可用性以百分比衡量，100% 意味着服务停机时间为零。大多数服务的比例介于99%到100%之间。\nA service level agreement (SLA) is a commonly used term for service providers. This is an agreement between you (the service provider) and your customer, and this agreement formally defines the level of uptime your service will deliver. Cloud providers Amazon [4], Google [5] and Microsoft [6] set their SLAs at 99.9% or above. Uptime is traditionally measured in nines. The more the nines, the better. As shown in Table 3, the number of nines correlate to the expected system downtime.\n服务水平协议（SLA）是服务提供者常用的术语。这是您（服务提供商）与客户之间的协议，该协议正式定义了您的服务将提供的正常运行时间水平。云服务提供商亚马逊[4]、谷歌[5]和 Microsoft[6]将 SLA 设定在 99.9%或更高。正常运行时间传统上以九秒计。九越多越好。如表 3 所示，九的数量与预期系统停机时间相关。\nAvailability % 可用性百分比 Downtime per day 每日停机时间 Downtime per week 每周停机时间 Downtime per month 每月停机时间 Downtime per year 每年停机时间 99% 14.40 minutes 14.40分钟 1.68 hours 1.68小时 7.31 hours 7.31小时 3.65 days 3.65天 99.99% 8.64 seconds 8.64秒 1.01 minutes 1.01分钟 4.38 minutes 4.38分钟 52.60 minutes 52.60分钟 99.999% 864.00 milliseconds 864.00毫秒 6.05 seconds 6.05秒 26.30 seconds 26.30秒 5.26 minutes 5.26分钟 99.9999% 86.40 milliseconds 86.40毫秒 604.80 2.63 seconds 2.63秒 31.56 seconds 31.56秒 Table 3 表3\nExample: Estimate Twitter QPS and storage requirements\n示例：估算 Twitter QPS 和存储需求\nPlease note the following numbers are for this exercise only as they are not real numbers from Twitter.\n请注意，以下数字仅用于本次演习，并非来自 Twitter 的真实数字。\nAssumptions: 假设：\n300 million monthly active users.\n每月活跃用户达3亿。\n50% of users use Twitter daily.\n50%的用户每天使用 Twitter。\nUsers post 2 tweets per day on average.\n用户平均每天发布2条推文。\n10% of tweets contain media.\n10%的推文包含媒体内容。\nData is stored for 5 years.\n数据保存5年。\nEstimations: 估算：\nQuery per second (QPS) estimate:\n每秒查询量（QPS）估计值：\nDaily active users (DAU) = 300 million * 50% = 150 million\n每日活跃用户（DAU）= 3 亿 * 50% = 1.5 亿\nTweets QPS = 150 million * 2 tweets / 24 hour / 3600 seconds = ~3500\n推文 QPS = 1.5 亿 * 2 条推文 / 24 小时 / 3600 秒 = ~3500\nPeek QPS = 2 * QPS = ~7000\nWe will only estimate media storage here.\n这里我们只会估算媒体存储量。\nAverage tweet size: 平均推文长度：\ntweet_id 64 bytes tweet_id 64 字节\ntext 140 bytes 文本 140 字节\nmedia 1 MB 媒体 1 MB\nMedia storage: 150 million * 2 * 10% * 1 MB = 30 TB per day\n媒体存储：1.5 亿 * 2 * 10% * 1 MB = 每天 30 TB\n5-year media storage: 30 TB * 365 * 5 = ~55 PB\n5 年媒体存储：30 TB * 365 * 5 = ~55 PB\nTips 提示\nBack-of-the-envelope estimation is all about the process. Solving the problem is more important than obtaining results. Interviewers may test your problem-solving skills. Here are a few tips to follow:\n粗略估算完全关乎过程。解决问题比获得结果更重要。面试官可能会考验你的解决问题能力。以下是一些建议：\nRounding and Approximation. It is difficult to perform complicated math operations during the interview. For example, what is the result of “99987 / 9.1”? There is no need to spend valuable time to solve complicated math problems. Precision is not expected. Use round numbers and approximation to your advantage. The division question can be simplified as follows: “100,000 / 10”.\n四舍五入与近似。在面试中执行复杂的数学运算是很困难的。例如，“99987 / 9.1”的结果是什么？解决复杂的数学问题无需花费宝贵时间。并不期待精确。善用整数和近似值为你带来优势。除法问题可以简化为：“100,000 / 10”。\nWrite down your assumptions. It is a good idea to write down your assumptions to be referenced later.\n把你的假设写下来。把你的假设写下来以便日后参考是个好主意。\nLabel your units. When you write down “5”, does it mean 5 KB or 5 MB? You might confuse yourself with this. Write down the units because “5 MB” helps to remove ambiguity.\n给你的单位贴标签。写下“5”时，是指 5KB 还是 5MB？你可能会对这个感到困惑。记下单位，因为“5 MB”有助于消除歧义。\nCommonly asked back-of-the-envelope estimations: QPS, peak QPS, storage, cache, number of servers, etc. You can practice these calculations when preparing for an interview. Practice makes perfect.\n常见的粗略估计值：QPS、峰值 QPS、存储、缓存、服务器数量等。你可以在准备面试时练习这些计算。熟能生巧。\nCongratulations on getting this far! Now give yourself a pat on the back. Good job!\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\nReference materials 参考材料\n[1] J. Dean.Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design:\n[1] J. Dean.Google 专业提示：使用背包计算来选择最佳设计：\nhttp://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html\n[2] System design primer:\n[2] 系统设计入门：\nhttps://github.com/donnemartin/system-design-primer\n[3] Latency Numbers Every Programmer Should Know:\n[3] 每位程序员都应了解的延迟数值：\nhttps://colin-scott.github.io/personal_website/research/interactive_latency.html\n[4] Amazon Compute Service Level Agreement:\n[4] 亚马逊计算服务级别协议：\nhttps://aws.amazon.com/compute/sla/\n[5] Compute Engine Service Level Agreement (SLA):\n[5] 计算引擎服务等级协议（SLA）：\nhttps://cloud.google.com/compute/sla\n[6] SLA summary for Azure services:\n[6] Azure 服务的 SLA 摘要：\nhttps://azure.microsoft.com/en-us/support/legal/sla/summary/","headline":"第 2 章 · 粗略估算","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch2/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch2/","name":"第 2 章 · 粗略估算","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 2 章 · 粗略估算">
 	<meta name="twitter:description" content="ByteByteGo · Back-of-the-envelope Estimation
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” [1]">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Back-of-the-envelope Estimation
+粗略估算
+In a system design interview, sometimes you are asked to estimate system capacity or performance requirements using a back-of-the-envelope estimation. According to Jeff Dean, Google Senior Fellow, “back-of-the-envelope calculations are estimates you create using a combination of thought experiments and common performance numbers to get a good feel for which designs will meet your requirements” [1].
+在系统设计面试中，有时你会被要求用粗略估算来估算系统容量或性能需求。据谷歌高级研究员 Jeff Dean 介绍，“粗略计算是你结合思想实验和常见性能数据来估算出的，以大致判断哪些设计能满足你的需求”[1]。
+You need to have a good sense of scalability basics to effectively carry out back-of-the-envelope estimation. The following concepts should be well understood: power of two [2], latency numbers every programmer should know, and availability numbers.
+你需要对可扩展性的基本概念有很好的理解，才能有效进行“最低限度”的估算。以下概念应当充分理解：二的幂[2]、每个程序员都应了解的延迟数值，以及可用性数值。
+Power of two 二的幂
+Although data volume can become enormous when dealing with distributed systems, calculation all boils down to the basics. To obtain correct calculations, it is critical to know the data volume unit using the power of 2. A byte is a sequence of 8 bits. An ASCII character uses one byte of memory (8 bits). Below is a table explaining the data volume unit (Table 1).
+虽然在处理分布式系统时数据量可能变得庞大，但计算归根结底还是从基础开始。为了获得正确的计算，关键在于了解使用 2 的幂次方计算的数据体积单位。字节是 8 位的序列。ASCII 字符使用一字节内存（8 位）。下表说明了数据体积单位（见表 1）。
+Power 动力 Approximate value 近似值 Full name 全名 Short name 简称 10 1 Thousand 一千 1 Kilobyte 1 千字节 1 KB 20 1 Million 100万 1 Megabyte 1兆字节 1 MB 30 1 Billion 10亿 1 Gigabyte 1 吉字节 1 GB 40 1 Trillion 1万亿 1 Terabyte 1 TB 50 1 Quadrillion 1万亿 1 Petabyte 1 PB Table 1 表1
+Latency numbers every programmer should know
+每个程序员都应该了解的延迟数据
+Dr. Dean from Google reveals the length of typical computer operations in 2010 [1]. Some numbers are outdated as computers become faster and more powerful. However, those numbers should still be able to give us an idea of the fastness and slowness of different computer operations.
+谷歌的迪恩博士揭示了2010年典型计算机操作的时长[1]。随着计算机变得更快、更强大，有些数字已经过时了。不过，这些数字仍应能帮助我们了解不同计算机操作的速度和速度。
+Operation name 行动名称 Time 时间 L1 cache reference L1 缓存引用 0.5 ns 0.5 纳秒 Branch mispredict 分支预测失误 5 ns L2 cache reference L2 缓存引用 7 ns Mutex lock/unlock Mutex 锁定/解锁 100 ns Main memory reference 主存参考 100 ns Compress 1K bytes with Zippy 使用 Zippy 压缩 1K 字节 10,000 ns = 10 µs 10,000 纳秒 = 10 微秒 Send 2K bytes over 1 Gbps network 通过 1 Gbps 网络发送 2K 字节 20,000 ns = 20 µs 20,000纳秒 = 20微秒 Read 1 MB sequentially from memory 从内存中顺序读取 1 MB 250,000 ns = 250 µs 250,000 纳秒 = 250 微秒 Round trip within the same datacenter 在同一数据中心内往返 500,000 ns = 500 µs 500,000 纳秒 = 500 微秒 Disk seek 磁盘寻址 10,000,000 ns = 10 ms Read 1 MB sequentially from the network 从网络中依次读取 1 MB 数据 10,000,000 ns = 10 ms Read 1 MB sequentially from disk 从磁盘顺序读取 1 MB 30,000,000 ns = 30 ms Send packet CA (California) -&gt;Netherlands-&gt;CA 发送数据包 CA（加利福尼亚）-&gt;荷兰-&gt;CA 150,000,000 ns = 150 ms Table 2 表2
+Notes 注释
+ns = nanosecond, µs = microsecond, ms = millisecond
+NS = 纳秒，μs = 微秒，ms = 毫秒
+1 ns = 10^-9 seconds
+1 ns = 10^-9 秒
+1 µs= 10^-6 seconds = 1,000 ns
+1 μs = 10^-6 秒 = 1,000 纳秒
+1 ms = 10^-3 seconds = 1,000 µs = 1,000,000 ns
+1 ms = 10^-3 秒 = 1,000 μs = 1,000,000 ns
+A Google software engineer built a tool to visualize Dr. Dean’s numbers. The tool also takes the time factor into consideration. Figures 2-1 shows the visualized latency numbers as of 2020 (source of figures: reference material [3]).
+一位谷歌软件工程师开发了一个工具，用来可视化迪恩博士的数据。该工具还会考虑时间因素。图2-1显示了截至2020年的可视化延迟数据（数据来源：参考资料[3]）。
+Figure 1 图1
+By analyzing the numbers in Figure 1, we get the following conclusions:
+通过分析图1中的数字，我们得出以下结论：
+Memory is fast but the disk is slow.
+内存很快，但磁盘很慢。
+Avoid disk seeks if possible.
+如果可能的话，尽量避免磁盘寻道。
+Simple compression algorithms are fast.
+简单的压缩算法速度很快。
+Compress data before sending it over the internet if possible.
+如果可能，在通过互联网传输数据前先压缩数据。
+Data centers are usually in different regions, and it takes time to send data between them.
+数据中心通常分布在不同地区，传输数据需要时间。
+Availability numbers 可用性编号
+High availability is the ability of a system to be continuously operational for a desirably long period of time. High availability is measured as a percentage, with 100% means a service that has 0 downtime. Most services fall between 99% and 100%.
+高可用性是指系统能够在理想时间内持续运行的能力。高可用性以百分比衡量，100% 意味着服务停机时间为零。大多数服务的比例介于99%到100%之间。
+A service level agreement (SLA) is a commonly used term for service providers. This is an agreement between you (the service provider) and your customer, and this agreement formally defines the level of uptime your service will deliver. Cloud providers Amazon [4], Google [5] and Microsoft [6] set their SLAs at 99.9% or above. Uptime is traditionally measured in nines. The more the nines, the better. As shown in Table 3, the number of nines correlate to the expected system downtime.
+服务水平协议（SLA）是服务提供者常用的术语。这是您（服务提供商）与客户之间的协议，该协议正式定义了您的服务将提供的正常运行时间水平。云服务提供商亚马逊[4]、谷歌[5]和 Microsoft[6]将 SLA 设定在 99.9%或更高。正常运行时间传统上以九秒计。九越多越好。如表 3 所示，九的数量与预期系统停机时间相关。
+Availability % 可用性百分比 Downtime per day 每日停机时间 Downtime per week 每周停机时间 Downtime per month 每月停机时间 Downtime per year 每年停机时间 99% 14.40 minutes 14.40分钟 1.68 hours 1.68小时 7.31 hours 7.31小时 3.65 days 3.65天 99.99% 8.64 seconds 8.64秒 1.01 minutes 1.01分钟 4.38 minutes 4.38分钟 52.60 minutes 52.60分钟 99.999% 864.00 milliseconds 864.00毫秒 6.05 seconds 6.05秒 26.30 seconds 26.30秒 5.26 minutes 5.26分钟 99.9999% 86.40 milliseconds 86.40毫秒 604.80 2.63 seconds 2.63秒 31.56 seconds 31.56秒 Table 3 表3
+Example: Estimate Twitter QPS and storage requirements
+示例：估算 Twitter QPS 和存储需求
+Please note the following numbers are for this exercise only as they are not real numbers from Twitter.
+请注意，以下数字仅用于本次演习，并非来自 Twitter 的真实数字。
+Assumptions: 假设：
+300 million monthly active users.
+每月活跃用户达3亿。
+50% of users use Twitter daily.
+50%的用户每天使用 Twitter。
+Users post 2 tweets per day on average.
+用户平均每天发布2条推文。
+10% of tweets contain media.
+10%的推文包含媒体内容。
+Data is stored for 5 years.
+数据保存5年。
+Estimations: 估算：
+Query per second (QPS) estimate:
+每秒查询量（QPS）估计值：
+Daily active users (DAU) = 300 million * 50% = 150 million
+每日活跃用户（DAU）= 3 亿 * 50% = 1.5 亿
+Tweets QPS = 150 million * 2 tweets / 24 hour / 3600 seconds = ~3500
+推文 QPS = 1.5 亿 * 2 条推文 / 24 小时 / 3600 秒 = ~3500
+Peek QPS = 2 * QPS = ~7000
+We will only estimate media storage here.
+这里我们只会估算媒体存储量。
+Average tweet size: 平均推文长度：
+tweet_id 64 bytes tweet_id 64 字节
+text 140 bytes 文本 140 字节
+media 1 MB 媒体 1 MB
+Media storage: 150 million * 2 * 10% * 1 MB = 30 TB per day
+媒体存储：1.5 亿 * 2 * 10% * 1 MB = 每天 30 TB
+5-year media storage: 30 TB * 365 * 5 = ~55 PB
+5 年媒体存储：30 TB * 365 * 5 = ~55 PB
+Tips 提示
+Back-of-the-envelope estimation is all about the process. Solving the problem is more important than obtaining results. Interviewers may test your problem-solving skills. Here are a few tips to follow:
+粗略估算完全关乎过程。解决问题比获得结果更重要。面试官可能会考验你的解决问题能力。以下是一些建议：
+Rounding and Approximation. It is difficult to perform complicated math operations during the interview. For example, what is the result of “99987 / 9.1”? There is no need to spend valuable time to solve complicated math problems. Precision is not expected. Use round numbers and approximation to your advantage. The division question can be simplified as follows: “100,000 / 10”.
+四舍五入与近似。在面试中执行复杂的数学运算是很困难的。例如，“99987 / 9.1”的结果是什么？解决复杂的数学问题无需花费宝贵时间。并不期待精确。善用整数和近似值为你带来优势。除法问题可以简化为：“100,000 / 10”。
+Write down your assumptions. It is a good idea to write down your assumptions to be referenced later.
+把你的假设写下来。把你的假设写下来以便日后参考是个好主意。
+Label your units. When you write down “5”, does it mean 5 KB or 5 MB? You might confuse yourself with this. Write down the units because “5 MB” helps to remove ambiguity.
+给你的单位贴标签。写下“5”时，是指 5KB 还是 5MB？你可能会对这个感到困惑。记下单位，因为“5 MB”有助于消除歧义。
+Commonly asked back-of-the-envelope estimations: QPS, peak QPS, storage, cache, number of servers, etc. You can practice these calculations when preparing for an interview. Practice makes perfect.
+常见的粗略估计值：QPS、峰值 QPS、存储、缓存、服务器数量等。你可以在准备面试时练习这些计算。熟能生巧。
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+Reference materials 参考材料
+[1] J. Dean.Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design:
+[1] J. Dean.Google 专业提示：使用背包计算来选择最佳设计：
+http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html
+[2] System design primer:
+[2] 系统设计入门：
+https://github.com/donnemartin/system-design-primer
+[3] Latency Numbers Every Programmer Should Know:
+[3] 每位程序员都应了解的延迟数值：
+https://colin-scott.github.io/personal_website/research/interactive_latency.html
+[4] Amazon Compute Service Level Agreement:
+[4] 亚马逊计算服务级别协议：
+https://aws.amazon.com/compute/sla/
+[5] Compute Engine Service Level Agreement (SLA):
+[5] 计算引擎服务等级协议（SLA）：
+https://cloud.google.com/compute/sla
+[6] SLA summary for Azure services:
+[6] Azure 服务的 SLA 摘要：
+https://azure.microsoft.com/en-us/support/legal/sla/summary/">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -135,7 +465,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=d0864e6378"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=6adec80350"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -276,7 +606,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=d0864e6378" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=6adec80350" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -289,7 +619,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=d0864e6378" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=6adec80350" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -297,7 +627,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=d0864e6378" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=6adec80350" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -305,7 +635,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=d0864e6378" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=6adec80350" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -313,7 +643,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=d0864e6378" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=6adec80350" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -321,7 +651,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=d0864e6378" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=6adec80350" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -329,7 +659,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=d0864e6378" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=6adec80350" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -337,7 +667,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=d0864e6378" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=6adec80350" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -345,7 +675,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=d0864e6378" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=6adec80350" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -353,7 +683,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=d0864e6378" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=6adec80350" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -361,7 +691,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=d0864e6378" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=6adec80350" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -369,7 +699,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=d0864e6378" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=6adec80350" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -377,7 +707,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=d0864e6378" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=6adec80350" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -385,7 +715,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=d0864e6378" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=6adec80350" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -393,7 +723,7 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=d0864e6378" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=6adec80350" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -977,7 +1307,263 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
 <p class="study-links"><a href="/design-notes/cases/ch2/#word-original">Word 正文</a> <a href="/design-notes/cases/ch2/#review">术语速查</a> <a href="/design-notes/cases/ch2/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch2/#study-points">知识点清单</a> <a href="/design-notes/cases/ch2/#relations">逻辑关系</a> <a href="/design-notes/cases/ch2/#mixups">易混淆点</a> <a href="/design-notes/cases/ch2/#takeaway">一句话总结</a></p>
 <h2 id="word-original">Word 正文完整对照<a class="td-heading-self-link" href="#word-original" aria-label="链接到此标题"></a>
 </h2>
-<!-- raw HTML omitted -->
+<div class="word-original">
+<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
+<p data-word-paragraph="1">Back-of-the-envelope Estimation<br>
+粗略估算</p>
+<p data-word-paragraph="2">In a system design interview, sometimes you are asked to estimate system capacity or performance requirements using a back-of-the-envelope estimation. According to Jeff Dean, Google Senior Fellow, “back-of-the-envelope calculations are estimates you create using a combination of thought experiments and common performance numbers to get a good feel for which designs will meet your requirements” [1].<br>
+在系统设计面试中，有时你会被要求用粗略估算来估算系统容量或性能需求。据谷歌高级研究员 Jeff Dean 介绍，“粗略计算是你结合思想实验和常见性能数据来估算出的，以大致判断哪些设计能满足你的需求”[1]。</p>
+<p data-word-paragraph="3">You need to have a good sense of scalability basics to effectively carry out back-of-the-envelope estimation. The following concepts should be well understood: power of two [2], latency numbers every programmer should know, and availability numbers.<br>
+你需要对可扩展性的基本概念有很好的理解，才能有效进行“最低限度”的估算。以下概念应当充分理解：二的幂[2]、每个程序员都应了解的延迟数值，以及可用性数值。</p>
+<p data-word-paragraph="4">Power of two  二的幂</p>
+<p data-word-paragraph="5">Although data volume can become enormous when dealing with distributed systems, calculation all boils down to the basics. To obtain correct calculations, it is critical to know the data volume unit using the power of 2. A byte is a sequence of 8 bits. An ASCII character uses one byte of memory (8 bits). Below is a table explaining the data volume unit (Table 1).<br>
+虽然在处理分布式系统时数据量可能变得庞大，但计算归根结底还是从基础开始。为了获得正确的计算，关键在于了解使用 2 的幂次方计算的数据体积单位。字节是 8 位的序列。ASCII 字符使用一字节内存（8 位）。下表说明了数据体积单位（见表 1）。</p>
+<table class="word-original-table">
+<tr>
+<td>Power  动力</td>
+<td>Approximate value  近似值</td>
+<td>Full name  全名</td>
+<td>Short name  简称</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1 Thousand  一千</td>
+<td>1 Kilobyte  1 千字节</td>
+<td>1 KB</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1 Million  100万</td>
+<td>1 Megabyte  1兆字节</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>30</td>
+<td>1 Billion  10亿</td>
+<td>1 Gigabyte  1 吉字节</td>
+<td>1 GB</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1 Trillion  1万亿</td>
+<td>1 Terabyte</td>
+<td>1 TB</td>
+</tr>
+<tr>
+<td>50</td>
+<td>1 Quadrillion  1万亿</td>
+<td>1 Petabyte</td>
+<td>1 PB</td>
+</tr>
+</table>
+<p data-word-paragraph="6">Table 1  表1</p>
+<p data-word-paragraph="7">Latency numbers every programmer should know<br>
+每个程序员都应该了解的延迟数据</p>
+<p data-word-paragraph="8">Dr. Dean from Google reveals the length of typical computer operations in 2010 [1]. Some numbers are outdated as computers become faster and more powerful. However, those numbers should still be able to give us an idea of the fastness and slowness of different computer operations.<br>
+谷歌的迪恩博士揭示了2010年典型计算机操作的时长[1]。随着计算机变得更快、更强大，有些数字已经过时了。不过，这些数字仍应能帮助我们了解不同计算机操作的速度和速度。</p>
+<table class="word-original-table">
+<tr>
+<td>Operation name  行动名称</td>
+<td>Time  时间</td>
+</tr>
+<tr>
+<td>L1 cache reference  L1 缓存引用</td>
+<td>0.5 ns  0.5 纳秒</td>
+</tr>
+<tr>
+<td>Branch mispredict  分支预测失误</td>
+<td>5 ns</td>
+</tr>
+<tr>
+<td>L2 cache reference  L2 缓存引用</td>
+<td>7 ns</td>
+</tr>
+<tr>
+<td>Mutex lock/unlock  Mutex 锁定/解锁</td>
+<td>100 ns</td>
+</tr>
+<tr>
+<td>Main memory reference  主存参考</td>
+<td>100 ns</td>
+</tr>
+<tr>
+<td>Compress 1K bytes with Zippy
+使用 Zippy 压缩 1K 字节</td>
+<td>10,000 ns = 10 µs
+10,000 纳秒 = 10 微秒</td>
+</tr>
+<tr>
+<td>Send 2K bytes over 1 Gbps network
+通过 1 Gbps 网络发送 2K 字节</td>
+<td>20,000 ns = 20 µs
+20,000纳秒 = 20微秒</td>
+</tr>
+<tr>
+<td>Read 1 MB sequentially from memory
+从内存中顺序读取 1 MB</td>
+<td>250,000 ns = 250 µs
+250,000 纳秒 = 250 微秒</td>
+</tr>
+<tr>
+<td>Round trip within the same datacenter
+在同一数据中心内往返</td>
+<td>500,000 ns = 500 µs
+500,000 纳秒 = 500 微秒</td>
+</tr>
+<tr>
+<td>Disk seek  磁盘寻址</td>
+<td>10,000,000 ns = 10 ms</td>
+</tr>
+<tr>
+<td>Read 1 MB sequentially from the network
+从网络中依次读取 1 MB 数据</td>
+<td>10,000,000 ns = 10 ms</td>
+</tr>
+<tr>
+<td>Read 1 MB sequentially from disk
+从磁盘顺序读取 1 MB</td>
+<td>30,000,000 ns = 30 ms</td>
+</tr>
+<tr>
+<td>Send packet CA (California) -&gt;Netherlands-&gt;CA
+发送数据包 CA（加利福尼亚）-&gt;荷兰-&gt;CA</td>
+<td>150,000,000 ns = 150 ms</td>
+</tr>
+</table>
+<p data-word-paragraph="9">Table 2  表2</p>
+<p data-word-paragraph="10">Notes  注释</p>
+<p data-word-paragraph="11">ns = nanosecond, µs = microsecond, ms = millisecond<br>
+NS = 纳秒，μs = 微秒，ms = 毫秒</p>
+<p data-word-paragraph="12">1 ns = 10^-9 seconds<br>
+1 ns = 10^-9 秒</p>
+<p data-word-paragraph="13">1 µs= 10^-6 seconds = 1,000 ns<br>
+1 μs = 10^-6 秒 = 1,000 纳秒</p>
+<p data-word-paragraph="14">1 ms = 10^-3 seconds = 1,000 µs = 1,000,000 ns<br>
+1 ms = 10^-3 秒 = 1,000 μs = 1,000,000 ns</p>
+<p data-word-paragraph="15">A Google software engineer built a tool to visualize Dr. Dean’s numbers. The tool also takes the time factor into consideration. Figures 2-1 shows the visualized latency numbers as of 2020 (source of figures: reference material [3]).<br>
+一位谷歌软件工程师开发了一个工具，用来可视化迪恩博士的数据。该工具还会考虑时间因素。图2-1显示了截至2020年的可视化延迟数据（数据来源：参考资料[3]）。</p>
+<p data-word-paragraph="16">Figure 1  图1</p>
+<p data-word-paragraph="17">By analyzing the numbers in Figure 1, we get the following conclusions:<br>
+通过分析图1中的数字，我们得出以下结论：</p>
+<p data-word-paragraph="18">Memory is fast but the disk is slow.<br>
+内存很快，但磁盘很慢。</p>
+<p data-word-paragraph="19">Avoid disk seeks if possible.<br>
+如果可能的话，尽量避免磁盘寻道。</p>
+<p data-word-paragraph="20">Simple compression algorithms are fast.<br>
+简单的压缩算法速度很快。</p>
+<p data-word-paragraph="21">Compress data before sending it over the internet if possible.<br>
+如果可能，在通过互联网传输数据前先压缩数据。</p>
+<p data-word-paragraph="22">Data centers are usually in different regions, and it takes time to send data between them.<br>
+数据中心通常分布在不同地区，传输数据需要时间。</p>
+<p data-word-paragraph="23">Availability numbers  可用性编号</p>
+<p data-word-paragraph="24">High availability is the ability of a system to be continuously operational for a desirably long period of time. High availability is measured as a percentage, with 100% means a service that has 0 downtime. Most services fall between 99% and 100%.<br>
+高可用性是指系统能够在理想时间内持续运行的能力。高可用性以百分比衡量，100% 意味着服务停机时间为零。大多数服务的比例介于99%到100%之间。</p>
+<p data-word-paragraph="25">A service level agreement (SLA) is a commonly used term for service providers. This is an agreement between you (the service provider) and your customer, and this agreement formally defines the level of uptime your service will deliver. Cloud providers Amazon [4], Google [5] and Microsoft [6] set their SLAs at 99.9% or above. Uptime is traditionally measured in nines. The more the nines, the better. As shown in Table 3, the number of nines correlate to the expected system downtime.<br>
+服务水平协议（SLA）是服务提供者常用的术语。这是您（服务提供商）与客户之间的协议，该协议正式定义了您的服务将提供的正常运行时间水平。云服务提供商亚马逊[4]、谷歌[5]和 Microsoft[6]将 SLA 设定在 99.9%或更高。正常运行时间传统上以九秒计。九越多越好。如表 3 所示，九的数量与预期系统停机时间相关。</p>
+<table class="word-original-table">
+<tr>
+<td>Availability %  可用性百分比</td>
+<td>Downtime per day  每日停机时间</td>
+<td>Downtime per week  每周停机时间</td>
+<td>Downtime per month  每月停机时间</td>
+<td>Downtime per year  每年停机时间</td>
+</tr>
+<tr>
+<td>99%</td>
+<td>14.40 minutes  14.40分钟</td>
+<td>1.68 hours  1.68小时</td>
+<td>7.31 hours  7.31小时</td>
+<td>3.65 days  3.65天</td>
+</tr>
+<tr>
+<td>99.99%</td>
+<td>8.64 seconds  8.64秒</td>
+<td>1.01 minutes  1.01分钟</td>
+<td>4.38 minutes  4.38分钟</td>
+<td>52.60 minutes  52.60分钟</td>
+</tr>
+<tr>
+<td>99.999%</td>
+<td>864.00 milliseconds  864.00毫秒</td>
+<td>6.05 seconds  6.05秒</td>
+<td>26.30 seconds  26.30秒</td>
+<td>5.26 minutes  5.26分钟</td>
+</tr>
+<tr>
+<td>99.9999%</td>
+<td>86.40 milliseconds  86.40毫秒</td>
+<td>604.80</td>
+<td>2.63 seconds  2.63秒</td>
+<td>31.56 seconds  31.56秒</td>
+</tr>
+</table>
+<p data-word-paragraph="26">Table 3  表3</p>
+<p data-word-paragraph="27">Example: Estimate Twitter QPS and storage requirements<br>
+示例：估算 Twitter QPS 和存储需求</p>
+<p data-word-paragraph="28">Please note the following numbers are for this exercise only as they are not real numbers from Twitter.<br>
+请注意，以下数字仅用于本次演习，并非来自 Twitter 的真实数字。</p>
+<p data-word-paragraph="29">Assumptions:  假设：</p>
+<p data-word-paragraph="30">300 million monthly active users.<br>
+每月活跃用户达3亿。</p>
+<p data-word-paragraph="31">50% of users use Twitter daily.<br>
+50%的用户每天使用 Twitter。</p>
+<p data-word-paragraph="32">Users post 2 tweets per day on average.<br>
+用户平均每天发布2条推文。</p>
+<p data-word-paragraph="33">10% of tweets contain media.<br>
+10%的推文包含媒体内容。</p>
+<p data-word-paragraph="34">Data is stored for 5 years.<br>
+数据保存5年。</p>
+<p data-word-paragraph="35">Estimations:  估算：</p>
+<p data-word-paragraph="36">Query per second (QPS) estimate:<br>
+每秒查询量（QPS）估计值：</p>
+<p data-word-paragraph="37">Daily active users (DAU) = 300 million * 50% = 150 million<br>
+每日活跃用户（DAU）= 3 亿 * 50% = 1.5 亿</p>
+<p data-word-paragraph="38">Tweets QPS = 150 million * 2 tweets / 24 hour / 3600 seconds = ~3500<br>
+推文 QPS = 1.5 亿 * 2 条推文 / 24 小时 / 3600 秒 = ~3500</p>
+<p data-word-paragraph="39">Peek QPS = 2 * QPS = ~7000</p>
+<p data-word-paragraph="40">We will only estimate media storage here.<br>
+这里我们只会估算媒体存储量。</p>
+<p data-word-paragraph="41">Average tweet size:  平均推文长度：</p>
+<p data-word-paragraph="42">tweet_id 64 bytes  tweet_id 64 字节</p>
+<p data-word-paragraph="43">text 140 bytes  文本 140 字节</p>
+<p data-word-paragraph="44">media 1 MB  媒体 1 MB</p>
+<p data-word-paragraph="45">Media storage: 150 million * 2 * 10% * 1 MB = 30 TB per day<br>
+媒体存储：1.5 亿 * 2 * 10% * 1 MB = 每天 30 TB</p>
+<p data-word-paragraph="46">5-year media storage: 30 TB * 365 * 5 = ~55 PB<br>
+5 年媒体存储：30 TB * 365 * 5 = ~55 PB</p>
+<p data-word-paragraph="47">Tips  提示</p>
+<p data-word-paragraph="48">Back-of-the-envelope estimation is all about the process. Solving the problem is more important than obtaining results. Interviewers may test your problem-solving skills. Here are a few tips to follow:<br>
+粗略估算完全关乎过程。解决问题比获得结果更重要。面试官可能会考验你的解决问题能力。以下是一些建议：</p>
+<p data-word-paragraph="49">Rounding and Approximation. It is difficult to perform complicated math operations during the interview. For example, what is the result of “99987 / 9.1”? There is no need to spend valuable time to solve complicated math problems. Precision is not expected. Use round numbers and approximation to your advantage. The division question can be simplified as follows: “100,000 / 10”.<br>
+四舍五入与近似。在面试中执行复杂的数学运算是很困难的。例如，“99987 / 9.1”的结果是什么？解决复杂的数学问题无需花费宝贵时间。并不期待精确。善用整数和近似值为你带来优势。除法问题可以简化为：“100,000 / 10”。</p>
+<p data-word-paragraph="50">Write down your assumptions. It is a good idea to write down your assumptions to be referenced later.<br>
+把你的假设写下来。把你的假设写下来以便日后参考是个好主意。</p>
+<p data-word-paragraph="51">Label your units. When you write down “5”, does it mean 5 KB or 5 MB? You might confuse yourself with this. Write down the units because “5 MB” helps to remove ambiguity.<br>
+给你的单位贴标签。写下“5”时，是指 5KB 还是 5MB？你可能会对这个感到困惑。记下单位，因为“5 MB”有助于消除歧义。</p>
+<p data-word-paragraph="52">Commonly asked back-of-the-envelope estimations: QPS, peak QPS, storage, cache, number of servers, etc. You can practice these calculations when preparing for an interview. Practice makes perfect.<br>
+常见的粗略估计值：QPS、峰值 QPS、存储、缓存、服务器数量等。你可以在准备面试时练习这些计算。熟能生巧。</p>
+<p data-word-paragraph="53">Congratulations on getting this far! Now give yourself a pat on the back. Good job!<br>
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<p data-word-paragraph="54">Reference materials  参考材料</p>
+<p data-word-paragraph="55">[1] J. Dean.Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design:<br>
+[1] J. Dean.Google 专业提示：使用背包计算来选择最佳设计：<br>
+http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html</p>
+<p data-word-paragraph="56">[2] System design primer:<br>
+[2] 系统设计入门：<br>
+https://github.com/donnemartin/system-design-primer</p>
+<p data-word-paragraph="57">[3] Latency Numbers Every Programmer Should Know:<br>
+[3] 每位程序员都应了解的延迟数值：<br>
+https://colin-scott.github.io/personal_website/research/interactive_latency.html</p>
+<p data-word-paragraph="58">[4] Amazon Compute Service Level Agreement:<br>
+[4] 亚马逊计算服务级别协议：<br>
+https://aws.amazon.com/compute/sla/</p>
+<p data-word-paragraph="59">[5] Compute Engine Service Level Agreement (SLA):<br>
+[5] 计算引擎服务等级协议（SLA）：<br>
+https://cloud.google.com/compute/sla</p>
+<p data-word-paragraph="60">[6] SLA summary for Azure services:<br>
+[6] Azure 服务的 SLA 摘要：<br>
+https://azure.microsoft.com/en-us/support/legal/sla/summary/</p>
+</div>
 <p id="estimation">在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” <a href="/design-notes/cases/ch2/#ref-1">[1]</a></p>
 <p>要做好这样的估算，得先掌握一些关于可扩展性的基础知识。尤其要熟悉三样东西，分别是 <strong>2 的幂</strong> <a href="/design-notes/cases/ch2/#ref-2">[2]</a>、<strong>常见操作的延迟</strong> 和 <strong>可用性指标</strong>。</p>
 <h2 id="powers-of-two">2 的幂<a class="td-heading-self-link" href="#powers-of-two" aria-label="链接到此标题"></a>
@@ -1810,8 +2396,8 @@ Word 正文完整对照 在系统设计面试中，面试官有时会请你粗�
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.b2a24ec5639404c097fa3367c73372a1.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.5f75e01ac17c6cd47fca49a795c1e30b.json" data-td-body-bytes="3365041"
+     data-td-index-src="/design-notes/offline-search-index.zh.7ea81e6478ceafb4498fa6c6a708ec73.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3e7cb8572aca237f380c3293b66187e5.json" data-td-body-bytes="3959161"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

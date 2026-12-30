@@ -59,7 +59,129 @@
 <title>第 8 章 · 设计短网址系统 | 设计笔记</title>
 <meta name="description" content="ByteByteGo · Design A URL Shortener
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Design A URL Shortener
+In this chapter, we will tackle an interesting and classic system design interview question: designing a URL shortening service like tinyurl.
+Step 1 - Understand the problem and establish design scope
+System design interview questions are intentionally left open-ended. To design a well-crafted system, it is critical to ask clarification questions.
+Candidate: Can you give an example of how a URL shortener work?
+Interviewer: Assume URL https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long is the original URL. Your service creates an alias with shorter length: https://tinyurl.com/y7keocwj. If you click the alias, it redirects you to the original URL.
+Candidate: What is the traffic volume?
+Interviewer: 100 million URLs are generated per day.
+Candidate: How long is the shortened URL?
+Interviewer: As short as possible.
+Candidate: What characters are allowed in the shortened URL?
+Interviewer: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-Z).
+Candidate: Can shortened URLs be deleted or updated?
+Interviewer: For simplicity, let us assume shortened URLs cannot be deleted or updated.
+Here are the basic use cases:
+URL shortening: given a long URL =&gt; return a much shorter URL
+URL redirecting: given a shorter URL =&gt; redirect to the original URL
+High availability, scalability, and fault tolerance considerations
+Back of the envelope estimation
+Write operation: 100 million URLs are generated per day.
+Write operation per second: 100 million / 24 /3600 = 1160
+Read operation: Assuming ratio of read operation to write operation is 10:1, read operation per second: 1160 * 10 = 11,600
+Assuming the URL shortener service will run for 10 years, this means we must support 100 million * 365 * 10 = 365 billion records.
+Assume average URL length is 100.
+Storage requirement over 10 years: 365 billion * 100 bytes = 36.5 TB
+It is important for you to walk through the assumptions and calculations with your interviewer so that both of you are on the same page.
+Step 2 - Propose high-level design and get buy-in
+In this section, we discuss the API endpoints, URL redirecting, and URL shortening flows.
+API Endpoints
+API endpoints facilitate the communication between clients and servers. We will design the APIs REST-style. If you are unfamiliar with restful API, you can consult external materials, such as the one in the reference material [1]. A URL shortener primary needs two API endpoints.
+URL shortening. To create a new short URL, a client sends a POST request, which contains one parameter: the original long URL. The API looks like this:
+POST api/v1/data/shorten
+- request parameter: {longUrl: longURLString}
+- return: shortURL
+URL redirecting. To redirect a short URL to the corresponding long URL, a client sends a GET request. The API looks like this:
+GET api/v1/shortUrl
+- return: longURL for HTTP redirection
+URL redirecting
+Figure 1 shows what happens when you enter a tinyurl onto the browser. Once the server receives a tinyurl request, it changes the short URL to the long URL with 301 redirect.
+Figure 1
+The detailed communication between clients and servers is shown in Figure 2.
+Figure 2
+One thing worth discussing here is 301 redirect vs 302 redirect.
+301 redirect. A 301 redirect shows that the requested URL is “permanently” moved to the long URL. Since it is permanently redirected, the browser caches the response, and subsequent requests for the same URL will not be sent to the URL shortening service. Instead, requests are redirected to the long URL server directly.
+302 redirect. A 302 redirect means that the URL is “temporarily” moved to the long URL, meaning that subsequent requests for the same URL will be sent to the URL shortening service first. Then, they are redirected to the long URL server.
+Each redirection method has its pros and cons. If the priority is to reduce the server load, using 301 redirect makes sense as only the first request of the same URL is sent to URL shortening servers. However, if analytics is important, 302 redirect is a better choice as it can track click rate and source of the click more easily.
+The most intuitive way to implement URL redirecting is to use hash tables. Assuming the hash table stores &lt;shortURL, longURL&gt; pairs, URL redirecting can be implemented by the following:
+Get longURL: longURL = hashTable.get(shortURL)
+Once you get the longURL, perform the URL redirect.
+URL shortening
+Let us assume the short URL looks like this: www.tinyurl.com/{hashValue}. To support the URL shortening use case, we must find a hash function fx that maps a long URL to the *hashValue*, as shown in Figure 3.
+Figure 3
+The hash function must satisfy the following requirements:
+Each longURL must be hashed to one hashValue.
+Each hashValue can be mapped back to the longURL.
+Detailed design for the hash function is discussed in deep dive.
+Step 3 - Design deep dive
+Up until now, we have discussed the high-level design of URL shortening and URL redirecting. In this section, we dive deep into the following: data model, hash function, URL shortening and URL redirecting.
+Data model
+In the high-level design, everything is stored in a hash table. This is a good starting point; however, this approach is not feasible for real-world systems as memory resources are limited and expensive. A better option is to store &lt;shortURL, longURL&gt; mapping in a relational database. Figure 4 shows a simple database table design. The simplified version of the table contains 3 columns: id, shortURL, longURL.
+Figure 4
+Hash function
+Hash function is used to hash a long URL to a short URL, also known as hashValue.
+Hash value length
+The hashValue consists of characters from [0-9, a-z, A-Z], containing 10 &#43; 26 &#43; 26 = 62 possible characters. To figure out the length of hashValue, find the smallest n such that 62^n ≥ 365 billion. The system must support up to 365 billion URLs based on the back of the envelope estimation. Table 1 shows the length of hashValue and the corresponding maximal number of URLs it can support.
+n Maximal number of URLs 1 62^1 = 62 2 62^2 = 3,844 3 62^3 = 238,328 4 62^ 4 = 14,776,336 5 62^5 = 916,132,832 6 62^6 = 56,800,235,584 7 62^7 = 3,521,614,606,208 = ~3.5 trillion 8 62^8 = 218,340,105,584,896 Table 1
+When n = 7, 62 ^ n = ~3.5 trillion, 3.5 trillion is more than enough to hold 365 billion URLs, so the length of hashValue is 7.
+We will explore two types of hash functions for a URL shortener. The first one is “hash &#43; collision resolution”, and the second one is “base 62 conversion.” Let us look at them one by one.
+Hash &#43; collision resolution
+To shorten a long URL, we should implement a hash function that hashes a long URL to a 7-character string. A straightforward solution is to use well-known hash functions like CRC32, MD5, or SHA-1. The following table compares the hash results after applying different hash functions on this URL:
+https://en.wikipedia.org/wiki/Systems_design
+Hash function Hash value (Hexadecimal) CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b Table 2
+As shown in Table 2, even the shortest hash value (from CRC32) is too long (more than 7 characters). How can we make it shorter?
+The first approach is to collect the first 7 characters of a hash value; however, this method can lead to hash collisions. To resolve hash collisions, we can recursively append a new predefined string until no more collision is discovered. This process is explained in Figure 5.
+Figure 5
+This method can eliminate collision; however, it is expensive to query the database to check if a shortURL exists for every request. A technique called bloom filters [2] can improve performance. A bloom filter is a space-efficient probabilistic technique to test if an element is a member of a set. Refer to the reference material [2] for more details.
+Base 62 conversion
+Base conversion is another approach commonly used for URL shorteners. Base conversion helps to convert the same number between its different number representation systems. Base 62 conversion is used as there are 62 possible characters for hashValue. Let us use an example to explain how the conversion works: convert 1115710 to base 62 representation (1115710 represents 11157 in a base 10 system).
+From its name, base 62 is a way of using 62 characters for encoding. The mappings are: 0-0, ..., 9-9, 10-a, 11-b, ..., 35-z, 36-A, ..., 61-Z, where ‘a’ stands for 10, ‘Z’ stands for 61, etc.
+1115710 = 2 x 622 &#43; 55 x 621 &#43; 59 x 620 = [2, 55, 59] -&gt; [2, T, X] in base 62 representation. Figure 6 shows the conversation process.
+Figure 6
+Thus, the short URL is https://tinyurl.com/2TX
+Comparison of the two approaches
+Table 3 shows the differences of the two approaches.
+Hash &#43; collision resolution Base 62 conversion Fixed short URL length. Short URL length is not fixed. It goes up with the ID. Does not need a unique ID generator. This option depends on a unique ID generator. Collision is possible and needs to be resolved. Collision is not possible because ID is unique. It’s not possible to figure out the next available short URL because it doesn’t depend on ID. It is easy to figure out what is the next available short URL if ID increments by 1 for a new entry. This can be a security concern. Table 3
+URL shortening deep dive
+As one of the core pieces of the system, we want the URL shortening flow to be logically simple and functional. Base 62 conversion is used in our design. We build the following diagram (Figure 7) to demonstrate the flow.
+Figure 7
+longURL is the input.
+The system checks if the longURL is in the database.
+If it is, it means the longURL was converted to shortURL before. In this case, fetch the shortURL from the database and return it to the client.
+If not, the longURL is new. A new unique ID (primary key) Is generated by the unique ID generator.
+Convert the ID to shortURL with base 62 conversion.
+Create a new database row with the ID, shortURL, and longURL.
+To make the flow easier to understand, let us look at a concrete example.
+Assuming the input longURL is: https://en.wikipedia.org/wiki/Systems_design
+Unique ID generator returns ID: 2009215674938.
+Convert the ID to shortURL using the base 62 conversion. ID (2009215674938) is converted to “zn9edcu”.
+Save ID, shortURL, and longURL to the database as shown in Table 4.
+id shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design Table 4
+The distributed unique ID generator is worth mentioning. Its primary function is to generate globally unique IDs, which are used for creating shortURLs. In a highly distributed environment, implementing a unique ID generator is challenging. Luckily, we have already discussed a few solutions in the “Design A Unique ID Generator in Distributed Systems” chapter. You can refer back to it to refresh your memory.
+URL redirecting deep dive
+Figure 8 shows the detailed design of the URL redirecting. As there are more reads than writes, &lt;shortURL, longURL&gt; mapping is stored in a cache to improve performance.
+Figure 8
+The flow of URL redirecting is summarized as follows:
+A user clicks a short URL link: https://tinyurl.com/zn9edcu
+The load balancer forwards the request to web servers.
+If a shortURL is already in the cache, return the longURL directly.
+If a shortURL is not in the cache, fetch the longURL from the database. If it is not in the database, it is likely a user entered an invalid shortURL.
+The longURL is returned to the user.
+Step 4 - Wrap up
+In this chapter, we talked about the API design, data model, hash function, URL shortening, and URL redirecting.
+If there is extra time at the end of the interview, here are a few additional talking points.
+Rate limiter: A potential security problem we could face is that malicious users send an overwhelmingly large number of URL shortening requests. Rate limiter helps to filter out requests based on IP address or other filtering rules. If you want to refresh your memory about rate limiting, refer to the “Design a rate limiter” chapter.
+Web server scaling: Since the web tier is stateless, it is easy to scale the web tier by adding or removing web servers.
+Database scaling: Database replication and sharding are common techniques.
+Analytics: Data is increasingly important for business success. Integrating an analytics solution to the URL shortener could help to answer important questions like how many people click on a link? When do they click the link? etc.
+Availability, consistency, and reliability. These concepts are at the core of any large system’s success. We discussed them in detail in the &#34;Scale From Zero To Millions Of Users&#34; chapter, please refresh your memory on these topics.
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+Reference materials
+[1] A RESTful Tutorial: https://www.restapitutorial.com/index.html
+[2] Bloom filter: https://en.wikipedia.org/wiki/Bloom_filter">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch8/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch8/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch8/">
@@ -67,17 +189,261 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
 	<meta property="og:title" content="第 8 章 · 设计短网址系统">
 	<meta property="og:description" content="ByteByteGo · Design A URL Shortener
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Design A URL Shortener
+In this chapter, we will tackle an interesting and classic system design interview question: designing a URL shortening service like tinyurl.
+Step 1 - Understand the problem and establish design scope
+System design interview questions are intentionally left open-ended. To design a well-crafted system, it is critical to ask clarification questions.
+Candidate: Can you give an example of how a URL shortener work?
+Interviewer: Assume URL https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long is the original URL. Your service creates an alias with shorter length: https://tinyurl.com/y7keocwj. If you click the alias, it redirects you to the original URL.
+Candidate: What is the traffic volume?
+Interviewer: 100 million URLs are generated per day.
+Candidate: How long is the shortened URL?
+Interviewer: As short as possible.
+Candidate: What characters are allowed in the shortened URL?
+Interviewer: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-Z).
+Candidate: Can shortened URLs be deleted or updated?
+Interviewer: For simplicity, let us assume shortened URLs cannot be deleted or updated.
+Here are the basic use cases:
+URL shortening: given a long URL =&gt; return a much shorter URL
+URL redirecting: given a shorter URL =&gt; redirect to the original URL
+High availability, scalability, and fault tolerance considerations
+Back of the envelope estimation
+Write operation: 100 million URLs are generated per day.
+Write operation per second: 100 million / 24 /3600 = 1160
+Read operation: Assuming ratio of read operation to write operation is 10:1, read operation per second: 1160 * 10 = 11,600
+Assuming the URL shortener service will run for 10 years, this means we must support 100 million * 365 * 10 = 365 billion records.
+Assume average URL length is 100.
+Storage requirement over 10 years: 365 billion * 100 bytes = 36.5 TB
+It is important for you to walk through the assumptions and calculations with your interviewer so that both of you are on the same page.
+Step 2 - Propose high-level design and get buy-in
+In this section, we discuss the API endpoints, URL redirecting, and URL shortening flows.
+API Endpoints
+API endpoints facilitate the communication between clients and servers. We will design the APIs REST-style. If you are unfamiliar with restful API, you can consult external materials, such as the one in the reference material [1]. A URL shortener primary needs two API endpoints.
+URL shortening. To create a new short URL, a client sends a POST request, which contains one parameter: the original long URL. The API looks like this:
+POST api/v1/data/shorten
+- request parameter: {longUrl: longURLString}
+- return: shortURL
+URL redirecting. To redirect a short URL to the corresponding long URL, a client sends a GET request. The API looks like this:
+GET api/v1/shortUrl
+- return: longURL for HTTP redirection
+URL redirecting
+Figure 1 shows what happens when you enter a tinyurl onto the browser. Once the server receives a tinyurl request, it changes the short URL to the long URL with 301 redirect.
+Figure 1
+The detailed communication between clients and servers is shown in Figure 2.
+Figure 2
+One thing worth discussing here is 301 redirect vs 302 redirect.
+301 redirect. A 301 redirect shows that the requested URL is “permanently” moved to the long URL. Since it is permanently redirected, the browser caches the response, and subsequent requests for the same URL will not be sent to the URL shortening service. Instead, requests are redirected to the long URL server directly.
+302 redirect. A 302 redirect means that the URL is “temporarily” moved to the long URL, meaning that subsequent requests for the same URL will be sent to the URL shortening service first. Then, they are redirected to the long URL server.
+Each redirection method has its pros and cons. If the priority is to reduce the server load, using 301 redirect makes sense as only the first request of the same URL is sent to URL shortening servers. However, if analytics is important, 302 redirect is a better choice as it can track click rate and source of the click more easily.
+The most intuitive way to implement URL redirecting is to use hash tables. Assuming the hash table stores &lt;shortURL, longURL&gt; pairs, URL redirecting can be implemented by the following:
+Get longURL: longURL = hashTable.get(shortURL)
+Once you get the longURL, perform the URL redirect.
+URL shortening
+Let us assume the short URL looks like this: www.tinyurl.com/{hashValue}. To support the URL shortening use case, we must find a hash function fx that maps a long URL to the *hashValue*, as shown in Figure 3.
+Figure 3
+The hash function must satisfy the following requirements:
+Each longURL must be hashed to one hashValue.
+Each hashValue can be mapped back to the longURL.
+Detailed design for the hash function is discussed in deep dive.
+Step 3 - Design deep dive
+Up until now, we have discussed the high-level design of URL shortening and URL redirecting. In this section, we dive deep into the following: data model, hash function, URL shortening and URL redirecting.
+Data model
+In the high-level design, everything is stored in a hash table. This is a good starting point; however, this approach is not feasible for real-world systems as memory resources are limited and expensive. A better option is to store &lt;shortURL, longURL&gt; mapping in a relational database. Figure 4 shows a simple database table design. The simplified version of the table contains 3 columns: id, shortURL, longURL.
+Figure 4
+Hash function
+Hash function is used to hash a long URL to a short URL, also known as hashValue.
+Hash value length
+The hashValue consists of characters from [0-9, a-z, A-Z], containing 10 &#43; 26 &#43; 26 = 62 possible characters. To figure out the length of hashValue, find the smallest n such that 62^n ≥ 365 billion. The system must support up to 365 billion URLs based on the back of the envelope estimation. Table 1 shows the length of hashValue and the corresponding maximal number of URLs it can support.
+n Maximal number of URLs 1 62^1 = 62 2 62^2 = 3,844 3 62^3 = 238,328 4 62^ 4 = 14,776,336 5 62^5 = 916,132,832 6 62^6 = 56,800,235,584 7 62^7 = 3,521,614,606,208 = ~3.5 trillion 8 62^8 = 218,340,105,584,896 Table 1
+When n = 7, 62 ^ n = ~3.5 trillion, 3.5 trillion is more than enough to hold 365 billion URLs, so the length of hashValue is 7.
+We will explore two types of hash functions for a URL shortener. The first one is “hash &#43; collision resolution”, and the second one is “base 62 conversion.” Let us look at them one by one.
+Hash &#43; collision resolution
+To shorten a long URL, we should implement a hash function that hashes a long URL to a 7-character string. A straightforward solution is to use well-known hash functions like CRC32, MD5, or SHA-1. The following table compares the hash results after applying different hash functions on this URL:
+https://en.wikipedia.org/wiki/Systems_design
+Hash function Hash value (Hexadecimal) CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b Table 2
+As shown in Table 2, even the shortest hash value (from CRC32) is too long (more than 7 characters). How can we make it shorter?
+The first approach is to collect the first 7 characters of a hash value; however, this method can lead to hash collisions. To resolve hash collisions, we can recursively append a new predefined string until no more collision is discovered. This process is explained in Figure 5.
+Figure 5
+This method can eliminate collision; however, it is expensive to query the database to check if a shortURL exists for every request. A technique called bloom filters [2] can improve performance. A bloom filter is a space-efficient probabilistic technique to test if an element is a member of a set. Refer to the reference material [2] for more details.
+Base 62 conversion
+Base conversion is another approach commonly used for URL shorteners. Base conversion helps to convert the same number between its different number representation systems. Base 62 conversion is used as there are 62 possible characters for hashValue. Let us use an example to explain how the conversion works: convert 1115710 to base 62 representation (1115710 represents 11157 in a base 10 system).
+From its name, base 62 is a way of using 62 characters for encoding. The mappings are: 0-0, ..., 9-9, 10-a, 11-b, ..., 35-z, 36-A, ..., 61-Z, where ‘a’ stands for 10, ‘Z’ stands for 61, etc.
+1115710 = 2 x 622 &#43; 55 x 621 &#43; 59 x 620 = [2, 55, 59] -&gt; [2, T, X] in base 62 representation. Figure 6 shows the conversation process.
+Figure 6
+Thus, the short URL is https://tinyurl.com/2TX
+Comparison of the two approaches
+Table 3 shows the differences of the two approaches.
+Hash &#43; collision resolution Base 62 conversion Fixed short URL length. Short URL length is not fixed. It goes up with the ID. Does not need a unique ID generator. This option depends on a unique ID generator. Collision is possible and needs to be resolved. Collision is not possible because ID is unique. It’s not possible to figure out the next available short URL because it doesn’t depend on ID. It is easy to figure out what is the next available short URL if ID increments by 1 for a new entry. This can be a security concern. Table 3
+URL shortening deep dive
+As one of the core pieces of the system, we want the URL shortening flow to be logically simple and functional. Base 62 conversion is used in our design. We build the following diagram (Figure 7) to demonstrate the flow.
+Figure 7
+longURL is the input.
+The system checks if the longURL is in the database.
+If it is, it means the longURL was converted to shortURL before. In this case, fetch the shortURL from the database and return it to the client.
+If not, the longURL is new. A new unique ID (primary key) Is generated by the unique ID generator.
+Convert the ID to shortURL with base 62 conversion.
+Create a new database row with the ID, shortURL, and longURL.
+To make the flow easier to understand, let us look at a concrete example.
+Assuming the input longURL is: https://en.wikipedia.org/wiki/Systems_design
+Unique ID generator returns ID: 2009215674938.
+Convert the ID to shortURL using the base 62 conversion. ID (2009215674938) is converted to “zn9edcu”.
+Save ID, shortURL, and longURL to the database as shown in Table 4.
+id shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design Table 4
+The distributed unique ID generator is worth mentioning. Its primary function is to generate globally unique IDs, which are used for creating shortURLs. In a highly distributed environment, implementing a unique ID generator is challenging. Luckily, we have already discussed a few solutions in the “Design A Unique ID Generator in Distributed Systems” chapter. You can refer back to it to refresh your memory.
+URL redirecting deep dive
+Figure 8 shows the detailed design of the URL redirecting. As there are more reads than writes, &lt;shortURL, longURL&gt; mapping is stored in a cache to improve performance.
+Figure 8
+The flow of URL redirecting is summarized as follows:
+A user clicks a short URL link: https://tinyurl.com/zn9edcu
+The load balancer forwards the request to web servers.
+If a shortURL is already in the cache, return the longURL directly.
+If a shortURL is not in the cache, fetch the longURL from the database. If it is not in the database, it is likely a user entered an invalid shortURL.
+The longURL is returned to the user.
+Step 4 - Wrap up
+In this chapter, we talked about the API design, data model, hash function, URL shortening, and URL redirecting.
+If there is extra time at the end of the interview, here are a few additional talking points.
+Rate limiter: A potential security problem we could face is that malicious users send an overwhelmingly large number of URL shortening requests. Rate limiter helps to filter out requests based on IP address or other filtering rules. If you want to refresh your memory about rate limiting, refer to the “Design a rate limiter” chapter.
+Web server scaling: Since the web tier is stateless, it is easy to scale the web tier by adding or removing web servers.
+Database scaling: Database replication and sharding are common techniques.
+Analytics: Data is increasingly important for business success. Integrating an analytics solution to the URL shortener could help to answer important questions like how many people click on a link? When do they click the link? etc.
+Availability, consistency, and reliability. These concepts are at the core of any large system’s success. We discussed them in detail in the &#34;Scale From Zero To Millions Of Users&#34; chapter, please refresh your memory on these topics.
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+Reference materials
+[1] A RESTful Tutorial: https://www.restapitutorial.com/index.html
+[2] Bloom filter: https://en.wikipedia.org/wiki/Bloom_filter">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A URL Shortener\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。","headline":"第 8 章 · 设计短网址系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch8/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch8/","name":"第 8 章 · 设计短网址系统","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A URL Shortener\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。\nDesign A URL Shortener\nIn this chapter, we will tackle an interesting and classic system design interview question: designing a URL shortening service like tinyurl.\nStep 1 - Understand the problem and establish design scope\nSystem design interview questions are intentionally left open-ended. To design a well-crafted system, it is critical to ask clarification questions.\nCandidate: Can you give an example of how a URL shortener work?\nInterviewer: Assume URL https://www.systeminterview.com/q=chatsystem\u0026c=loggedin\u0026v=v3\u0026l=long is the original URL. Your service creates an alias with shorter length: https://tinyurl.com/y7keocwj. If you click the alias, it redirects you to the original URL.\nCandidate: What is the traffic volume?\nInterviewer: 100 million URLs are generated per day.\nCandidate: How long is the shortened URL?\nInterviewer: As short as possible.\nCandidate: What characters are allowed in the shortened URL?\nInterviewer: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-Z).\nCandidate: Can shortened URLs be deleted or updated?\nInterviewer: For simplicity, let us assume shortened URLs cannot be deleted or updated.\nHere are the basic use cases:\nURL shortening: given a long URL =\u003e return a much shorter URL\nURL redirecting: given a shorter URL =\u003e redirect to the original URL\nHigh availability, scalability, and fault tolerance considerations\nBack of the envelope estimation\nWrite operation: 100 million URLs are generated per day.\nWrite operation per second: 100 million / 24 /3600 = 1160\nRead operation: Assuming ratio of read operation to write operation is 10:1, read operation per second: 1160 * 10 = 11,600\nAssuming the URL shortener service will run for 10 years, this means we must support 100 million * 365 * 10 = 365 billion records.\nAssume average URL length is 100.\nStorage requirement over 10 years: 365 billion * 100 bytes = 36.5 TB\nIt is important for you to walk through the assumptions and calculations with your interviewer so that both of you are on the same page.\nStep 2 - Propose high-level design and get buy-in\nIn this section, we discuss the API endpoints, URL redirecting, and URL shortening flows.\nAPI Endpoints\nAPI endpoints facilitate the communication between clients and servers. We will design the APIs REST-style. If you are unfamiliar with restful API, you can consult external materials, such as the one in the reference material [1]. A URL shortener primary needs two API endpoints.\nURL shortening. To create a new short URL, a client sends a POST request, which contains one parameter: the original long URL. The API looks like this:\nPOST api/v1/data/shorten\n- request parameter: {longUrl: longURLString}\n- return: shortURL\nURL redirecting. To redirect a short URL to the corresponding long URL, a client sends a GET request. The API looks like this:\nGET api/v1/shortUrl\n- return: longURL for HTTP redirection\nURL redirecting\nFigure 1 shows what happens when you enter a tinyurl onto the browser. Once the server receives a tinyurl request, it changes the short URL to the long URL with 301 redirect.\nFigure 1\nThe detailed communication between clients and servers is shown in Figure 2.\nFigure 2\nOne thing worth discussing here is 301 redirect vs 302 redirect.\n301 redirect. A 301 redirect shows that the requested URL is “permanently” moved to the long URL. Since it is permanently redirected, the browser caches the response, and subsequent requests for the same URL will not be sent to the URL shortening service. Instead, requests are redirected to the long URL server directly.\n302 redirect. A 302 redirect means that the URL is “temporarily” moved to the long URL, meaning that subsequent requests for the same URL will be sent to the URL shortening service first. Then, they are redirected to the long URL server.\nEach redirection method has its pros and cons. If the priority is to reduce the server load, using 301 redirect makes sense as only the first request of the same URL is sent to URL shortening servers. However, if analytics is important, 302 redirect is a better choice as it can track click rate and source of the click more easily.\nThe most intuitive way to implement URL redirecting is to use hash tables. Assuming the hash table stores \u003cshortURL, longURL\u003e pairs, URL redirecting can be implemented by the following:\nGet longURL: longURL = hashTable.get(shortURL)\nOnce you get the longURL, perform the URL redirect.\nURL shortening\nLet us assume the short URL looks like this: www.tinyurl.com/{hashValue}. To support the URL shortening use case, we must find a hash function fx that maps a long URL to the *hashValue*, as shown in Figure 3.\nFigure 3\nThe hash function must satisfy the following requirements:\nEach longURL must be hashed to one hashValue.\nEach hashValue can be mapped back to the longURL.\nDetailed design for the hash function is discussed in deep dive.\nStep 3 - Design deep dive\nUp until now, we have discussed the high-level design of URL shortening and URL redirecting. In this section, we dive deep into the following: data model, hash function, URL shortening and URL redirecting.\nData model\nIn the high-level design, everything is stored in a hash table. This is a good starting point; however, this approach is not feasible for real-world systems as memory resources are limited and expensive. A better option is to store \u003cshortURL, longURL\u003e mapping in a relational database. Figure 4 shows a simple database table design. The simplified version of the table contains 3 columns: id, shortURL, longURL.\nFigure 4\nHash function\nHash function is used to hash a long URL to a short URL, also known as hashValue.\nHash value length\nThe hashValue consists of characters from [0-9, a-z, A-Z], containing 10 + 26 + 26 = 62 possible characters. To figure out the length of hashValue, find the smallest n such that 62^n ≥ 365 billion. The system must support up to 365 billion URLs based on the back of the envelope estimation. Table 1 shows the length of hashValue and the corresponding maximal number of URLs it can support.\nn Maximal number of URLs 1 62^1 = 62 2 62^2 = 3,844 3 62^3 = 238,328 4 62^ 4 = 14,776,336 5 62^5 = 916,132,832 6 62^6 = 56,800,235,584 7 62^7 = 3,521,614,606,208 = ~3.5 trillion 8 62^8 = 218,340,105,584,896 Table 1\nWhen n = 7, 62 ^ n = ~3.5 trillion, 3.5 trillion is more than enough to hold 365 billion URLs, so the length of hashValue is 7.\nWe will explore two types of hash functions for a URL shortener. The first one is “hash + collision resolution”, and the second one is “base 62 conversion.” Let us look at them one by one.\nHash + collision resolution\nTo shorten a long URL, we should implement a hash function that hashes a long URL to a 7-character string. A straightforward solution is to use well-known hash functions like CRC32, MD5, or SHA-1. The following table compares the hash results after applying different hash functions on this URL:\nhttps://en.wikipedia.org/wiki/Systems_design\nHash function Hash value (Hexadecimal) CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b Table 2\nAs shown in Table 2, even the shortest hash value (from CRC32) is too long (more than 7 characters). How can we make it shorter?\nThe first approach is to collect the first 7 characters of a hash value; however, this method can lead to hash collisions. To resolve hash collisions, we can recursively append a new predefined string until no more collision is discovered. This process is explained in Figure 5.\nFigure 5\nThis method can eliminate collision; however, it is expensive to query the database to check if a shortURL exists for every request. A technique called bloom filters [2] can improve performance. A bloom filter is a space-efficient probabilistic technique to test if an element is a member of a set. Refer to the reference material [2] for more details.\nBase 62 conversion\nBase conversion is another approach commonly used for URL shorteners. Base conversion helps to convert the same number between its different number representation systems. Base 62 conversion is used as there are 62 possible characters for hashValue. Let us use an example to explain how the conversion works: convert 1115710 to base 62 representation (1115710 represents 11157 in a base 10 system).\nFrom its name, base 62 is a way of using 62 characters for encoding. The mappings are: 0-0, ..., 9-9, 10-a, 11-b, ..., 35-z, 36-A, ..., 61-Z, where ‘a’ stands for 10, ‘Z’ stands for 61, etc.\n1115710 = 2 x 622 + 55 x 621 + 59 x 620 = [2, 55, 59] -\u003e [2, T, X] in base 62 representation. Figure 6 shows the conversation process.\nFigure 6\nThus, the short URL is https://tinyurl.com/2TX\nComparison of the two approaches\nTable 3 shows the differences of the two approaches.\nHash + collision resolution Base 62 conversion Fixed short URL length. Short URL length is not fixed. It goes up with the ID. Does not need a unique ID generator. This option depends on a unique ID generator. Collision is possible and needs to be resolved. Collision is not possible because ID is unique. It’s not possible to figure out the next available short URL because it doesn’t depend on ID. It is easy to figure out what is the next available short URL if ID increments by 1 for a new entry. This can be a security concern. Table 3\nURL shortening deep dive\nAs one of the core pieces of the system, we want the URL shortening flow to be logically simple and functional. Base 62 conversion is used in our design. We build the following diagram (Figure 7) to demonstrate the flow.\nFigure 7\nlongURL is the input.\nThe system checks if the longURL is in the database.\nIf it is, it means the longURL was converted to shortURL before. In this case, fetch the shortURL from the database and return it to the client.\nIf not, the longURL is new. A new unique ID (primary key) Is generated by the unique ID generator.\nConvert the ID to shortURL with base 62 conversion.\nCreate a new database row with the ID, shortURL, and longURL.\nTo make the flow easier to understand, let us look at a concrete example.\nAssuming the input longURL is: https://en.wikipedia.org/wiki/Systems_design\nUnique ID generator returns ID: 2009215674938.\nConvert the ID to shortURL using the base 62 conversion. ID (2009215674938) is converted to “zn9edcu”.\nSave ID, shortURL, and longURL to the database as shown in Table 4.\nid shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design Table 4\nThe distributed unique ID generator is worth mentioning. Its primary function is to generate globally unique IDs, which are used for creating shortURLs. In a highly distributed environment, implementing a unique ID generator is challenging. Luckily, we have already discussed a few solutions in the “Design A Unique ID Generator in Distributed Systems” chapter. You can refer back to it to refresh your memory.\nURL redirecting deep dive\nFigure 8 shows the detailed design of the URL redirecting. As there are more reads than writes, \u003cshortURL, longURL\u003e mapping is stored in a cache to improve performance.\nFigure 8\nThe flow of URL redirecting is summarized as follows:\nA user clicks a short URL link: https://tinyurl.com/zn9edcu\nThe load balancer forwards the request to web servers.\nIf a shortURL is already in the cache, return the longURL directly.\nIf a shortURL is not in the cache, fetch the longURL from the database. If it is not in the database, it is likely a user entered an invalid shortURL.\nThe longURL is returned to the user.\nStep 4 - Wrap up\nIn this chapter, we talked about the API design, data model, hash function, URL shortening, and URL redirecting.\nIf there is extra time at the end of the interview, here are a few additional talking points.\nRate limiter: A potential security problem we could face is that malicious users send an overwhelmingly large number of URL shortening requests. Rate limiter helps to filter out requests based on IP address or other filtering rules. If you want to refresh your memory about rate limiting, refer to the “Design a rate limiter” chapter.\nWeb server scaling: Since the web tier is stateless, it is easy to scale the web tier by adding or removing web servers.\nDatabase scaling: Database replication and sharding are common techniques.\nAnalytics: Data is increasingly important for business success. Integrating an analytics solution to the URL shortener could help to answer important questions like how many people click on a link? When do they click the link? etc.\nAvailability, consistency, and reliability. These concepts are at the core of any large system’s success. We discussed them in detail in the \"Scale From Zero To Millions Of Users\" chapter, please refresh your memory on these topics.\nCongratulations on getting this far! Now give yourself a pat on the back. Good job!\nReference materials\n[1] A RESTful Tutorial: https://www.restapitutorial.com/index.html\n[2] Bloom filter: https://en.wikipedia.org/wiki/Bloom_filter","headline":"第 8 章 · 设计短网址系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch8/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch8/","name":"第 8 章 · 设计短网址系统","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 8 章 · 设计短网址系统">
 	<meta name="twitter:description" content="ByteByteGo · Design A URL Shortener
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Design A URL Shortener
+In this chapter, we will tackle an interesting and classic system design interview question: designing a URL shortening service like tinyurl.
+Step 1 - Understand the problem and establish design scope
+System design interview questions are intentionally left open-ended. To design a well-crafted system, it is critical to ask clarification questions.
+Candidate: Can you give an example of how a URL shortener work?
+Interviewer: Assume URL https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long is the original URL. Your service creates an alias with shorter length: https://tinyurl.com/y7keocwj. If you click the alias, it redirects you to the original URL.
+Candidate: What is the traffic volume?
+Interviewer: 100 million URLs are generated per day.
+Candidate: How long is the shortened URL?
+Interviewer: As short as possible.
+Candidate: What characters are allowed in the shortened URL?
+Interviewer: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-Z).
+Candidate: Can shortened URLs be deleted or updated?
+Interviewer: For simplicity, let us assume shortened URLs cannot be deleted or updated.
+Here are the basic use cases:
+URL shortening: given a long URL =&gt; return a much shorter URL
+URL redirecting: given a shorter URL =&gt; redirect to the original URL
+High availability, scalability, and fault tolerance considerations
+Back of the envelope estimation
+Write operation: 100 million URLs are generated per day.
+Write operation per second: 100 million / 24 /3600 = 1160
+Read operation: Assuming ratio of read operation to write operation is 10:1, read operation per second: 1160 * 10 = 11,600
+Assuming the URL shortener service will run for 10 years, this means we must support 100 million * 365 * 10 = 365 billion records.
+Assume average URL length is 100.
+Storage requirement over 10 years: 365 billion * 100 bytes = 36.5 TB
+It is important for you to walk through the assumptions and calculations with your interviewer so that both of you are on the same page.
+Step 2 - Propose high-level design and get buy-in
+In this section, we discuss the API endpoints, URL redirecting, and URL shortening flows.
+API Endpoints
+API endpoints facilitate the communication between clients and servers. We will design the APIs REST-style. If you are unfamiliar with restful API, you can consult external materials, such as the one in the reference material [1]. A URL shortener primary needs two API endpoints.
+URL shortening. To create a new short URL, a client sends a POST request, which contains one parameter: the original long URL. The API looks like this:
+POST api/v1/data/shorten
+- request parameter: {longUrl: longURLString}
+- return: shortURL
+URL redirecting. To redirect a short URL to the corresponding long URL, a client sends a GET request. The API looks like this:
+GET api/v1/shortUrl
+- return: longURL for HTTP redirection
+URL redirecting
+Figure 1 shows what happens when you enter a tinyurl onto the browser. Once the server receives a tinyurl request, it changes the short URL to the long URL with 301 redirect.
+Figure 1
+The detailed communication between clients and servers is shown in Figure 2.
+Figure 2
+One thing worth discussing here is 301 redirect vs 302 redirect.
+301 redirect. A 301 redirect shows that the requested URL is “permanently” moved to the long URL. Since it is permanently redirected, the browser caches the response, and subsequent requests for the same URL will not be sent to the URL shortening service. Instead, requests are redirected to the long URL server directly.
+302 redirect. A 302 redirect means that the URL is “temporarily” moved to the long URL, meaning that subsequent requests for the same URL will be sent to the URL shortening service first. Then, they are redirected to the long URL server.
+Each redirection method has its pros and cons. If the priority is to reduce the server load, using 301 redirect makes sense as only the first request of the same URL is sent to URL shortening servers. However, if analytics is important, 302 redirect is a better choice as it can track click rate and source of the click more easily.
+The most intuitive way to implement URL redirecting is to use hash tables. Assuming the hash table stores &lt;shortURL, longURL&gt; pairs, URL redirecting can be implemented by the following:
+Get longURL: longURL = hashTable.get(shortURL)
+Once you get the longURL, perform the URL redirect.
+URL shortening
+Let us assume the short URL looks like this: www.tinyurl.com/{hashValue}. To support the URL shortening use case, we must find a hash function fx that maps a long URL to the *hashValue*, as shown in Figure 3.
+Figure 3
+The hash function must satisfy the following requirements:
+Each longURL must be hashed to one hashValue.
+Each hashValue can be mapped back to the longURL.
+Detailed design for the hash function is discussed in deep dive.
+Step 3 - Design deep dive
+Up until now, we have discussed the high-level design of URL shortening and URL redirecting. In this section, we dive deep into the following: data model, hash function, URL shortening and URL redirecting.
+Data model
+In the high-level design, everything is stored in a hash table. This is a good starting point; however, this approach is not feasible for real-world systems as memory resources are limited and expensive. A better option is to store &lt;shortURL, longURL&gt; mapping in a relational database. Figure 4 shows a simple database table design. The simplified version of the table contains 3 columns: id, shortURL, longURL.
+Figure 4
+Hash function
+Hash function is used to hash a long URL to a short URL, also known as hashValue.
+Hash value length
+The hashValue consists of characters from [0-9, a-z, A-Z], containing 10 &#43; 26 &#43; 26 = 62 possible characters. To figure out the length of hashValue, find the smallest n such that 62^n ≥ 365 billion. The system must support up to 365 billion URLs based on the back of the envelope estimation. Table 1 shows the length of hashValue and the corresponding maximal number of URLs it can support.
+n Maximal number of URLs 1 62^1 = 62 2 62^2 = 3,844 3 62^3 = 238,328 4 62^ 4 = 14,776,336 5 62^5 = 916,132,832 6 62^6 = 56,800,235,584 7 62^7 = 3,521,614,606,208 = ~3.5 trillion 8 62^8 = 218,340,105,584,896 Table 1
+When n = 7, 62 ^ n = ~3.5 trillion, 3.5 trillion is more than enough to hold 365 billion URLs, so the length of hashValue is 7.
+We will explore two types of hash functions for a URL shortener. The first one is “hash &#43; collision resolution”, and the second one is “base 62 conversion.” Let us look at them one by one.
+Hash &#43; collision resolution
+To shorten a long URL, we should implement a hash function that hashes a long URL to a 7-character string. A straightforward solution is to use well-known hash functions like CRC32, MD5, or SHA-1. The following table compares the hash results after applying different hash functions on this URL:
+https://en.wikipedia.org/wiki/Systems_design
+Hash function Hash value (Hexadecimal) CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b Table 2
+As shown in Table 2, even the shortest hash value (from CRC32) is too long (more than 7 characters). How can we make it shorter?
+The first approach is to collect the first 7 characters of a hash value; however, this method can lead to hash collisions. To resolve hash collisions, we can recursively append a new predefined string until no more collision is discovered. This process is explained in Figure 5.
+Figure 5
+This method can eliminate collision; however, it is expensive to query the database to check if a shortURL exists for every request. A technique called bloom filters [2] can improve performance. A bloom filter is a space-efficient probabilistic technique to test if an element is a member of a set. Refer to the reference material [2] for more details.
+Base 62 conversion
+Base conversion is another approach commonly used for URL shorteners. Base conversion helps to convert the same number between its different number representation systems. Base 62 conversion is used as there are 62 possible characters for hashValue. Let us use an example to explain how the conversion works: convert 1115710 to base 62 representation (1115710 represents 11157 in a base 10 system).
+From its name, base 62 is a way of using 62 characters for encoding. The mappings are: 0-0, ..., 9-9, 10-a, 11-b, ..., 35-z, 36-A, ..., 61-Z, where ‘a’ stands for 10, ‘Z’ stands for 61, etc.
+1115710 = 2 x 622 &#43; 55 x 621 &#43; 59 x 620 = [2, 55, 59] -&gt; [2, T, X] in base 62 representation. Figure 6 shows the conversation process.
+Figure 6
+Thus, the short URL is https://tinyurl.com/2TX
+Comparison of the two approaches
+Table 3 shows the differences of the two approaches.
+Hash &#43; collision resolution Base 62 conversion Fixed short URL length. Short URL length is not fixed. It goes up with the ID. Does not need a unique ID generator. This option depends on a unique ID generator. Collision is possible and needs to be resolved. Collision is not possible because ID is unique. It’s not possible to figure out the next available short URL because it doesn’t depend on ID. It is easy to figure out what is the next available short URL if ID increments by 1 for a new entry. This can be a security concern. Table 3
+URL shortening deep dive
+As one of the core pieces of the system, we want the URL shortening flow to be logically simple and functional. Base 62 conversion is used in our design. We build the following diagram (Figure 7) to demonstrate the flow.
+Figure 7
+longURL is the input.
+The system checks if the longURL is in the database.
+If it is, it means the longURL was converted to shortURL before. In this case, fetch the shortURL from the database and return it to the client.
+If not, the longURL is new. A new unique ID (primary key) Is generated by the unique ID generator.
+Convert the ID to shortURL with base 62 conversion.
+Create a new database row with the ID, shortURL, and longURL.
+To make the flow easier to understand, let us look at a concrete example.
+Assuming the input longURL is: https://en.wikipedia.org/wiki/Systems_design
+Unique ID generator returns ID: 2009215674938.
+Convert the ID to shortURL using the base 62 conversion. ID (2009215674938) is converted to “zn9edcu”.
+Save ID, shortURL, and longURL to the database as shown in Table 4.
+id shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design Table 4
+The distributed unique ID generator is worth mentioning. Its primary function is to generate globally unique IDs, which are used for creating shortURLs. In a highly distributed environment, implementing a unique ID generator is challenging. Luckily, we have already discussed a few solutions in the “Design A Unique ID Generator in Distributed Systems” chapter. You can refer back to it to refresh your memory.
+URL redirecting deep dive
+Figure 8 shows the detailed design of the URL redirecting. As there are more reads than writes, &lt;shortURL, longURL&gt; mapping is stored in a cache to improve performance.
+Figure 8
+The flow of URL redirecting is summarized as follows:
+A user clicks a short URL link: https://tinyurl.com/zn9edcu
+The load balancer forwards the request to web servers.
+If a shortURL is already in the cache, return the longURL directly.
+If a shortURL is not in the cache, fetch the longURL from the database. If it is not in the database, it is likely a user entered an invalid shortURL.
+The longURL is returned to the user.
+Step 4 - Wrap up
+In this chapter, we talked about the API design, data model, hash function, URL shortening, and URL redirecting.
+If there is extra time at the end of the interview, here are a few additional talking points.
+Rate limiter: A potential security problem we could face is that malicious users send an overwhelmingly large number of URL shortening requests. Rate limiter helps to filter out requests based on IP address or other filtering rules. If you want to refresh your memory about rate limiting, refer to the “Design a rate limiter” chapter.
+Web server scaling: Since the web tier is stateless, it is easy to scale the web tier by adding or removing web servers.
+Database scaling: Database replication and sharding are common techniques.
+Analytics: Data is increasingly important for business success. Integrating an analytics solution to the URL shortener could help to answer important questions like how many people click on a link? When do they click the link? etc.
+Availability, consistency, and reliability. These concepts are at the core of any large system’s success. We discussed them in detail in the &#34;Scale From Zero To Millions Of Users&#34; chapter, please refresh your memory on these topics.
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+Reference materials
+[1] A RESTful Tutorial: https://www.restapitutorial.com/index.html
+[2] Bloom filter: https://en.wikipedia.org/wiki/Bloom_filter">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -135,7 +501,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=d0864e6378"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=6adec80350"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -276,7 +642,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=d0864e6378" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=6adec80350" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -289,7 +655,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=d0864e6378" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=6adec80350" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -297,7 +663,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=d0864e6378" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=6adec80350" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -305,7 +671,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=d0864e6378" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=6adec80350" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -313,7 +679,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=d0864e6378" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=6adec80350" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -321,7 +687,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=d0864e6378" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=6adec80350" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -329,7 +695,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=d0864e6378" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=6adec80350" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -337,7 +703,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=d0864e6378" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=6adec80350" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -345,7 +711,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=d0864e6378" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=6adec80350" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -353,7 +719,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=d0864e6378" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=6adec80350" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -361,7 +727,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=d0864e6378" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=6adec80350" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -369,7 +735,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=d0864e6378" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=6adec80350" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -377,7 +743,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=d0864e6378" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=6adec80350" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -385,7 +751,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=d0864e6378" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=6adec80350" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -393,7 +759,7 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=d0864e6378" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=6adec80350" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -977,7 +1343,221 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
 <p class="study-links"><a href="/design-notes/cases/ch8/#word-original">Word 正文</a> <a href="/design-notes/cases/ch8/#review">术语速查</a> <a href="/design-notes/cases/ch8/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch8/#study-points">知识点清单</a> <a href="/design-notes/cases/ch8/#relations">逻辑关系</a> <a href="/design-notes/cases/ch8/#mixups">易混淆点</a> <a href="/design-notes/cases/ch8/#takeaway">一句话总结</a></p>
 <h2 id="word-original">Word 正文完整对照<a class="td-heading-self-link" href="#word-original" aria-label="链接到此标题"></a>
 </h2>
-<!-- raw HTML omitted -->
+<div class="word-original">
+<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
+<p data-word-paragraph="1">Design A URL Shortener</p>
+<p data-word-paragraph="2">In this chapter, we will tackle an interesting and classic system design interview question: designing a URL shortening service like tinyurl.</p>
+<p data-word-paragraph="3">Step 1 - Understand the problem and establish design scope</p>
+<p data-word-paragraph="4">System design interview questions are intentionally left open-ended. To design a well-crafted system, it is critical to ask clarification questions.</p>
+<p data-word-paragraph="5">Candidate: Can you give an example of how a URL shortener work?<br>
+Interviewer: Assume URL https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long is the original URL. Your service creates an alias with shorter length: https://tinyurl.com/y7keocwj. If you click the alias, it redirects you to the original URL.</p>
+<p data-word-paragraph="6">Candidate: What is the traffic volume?<br>
+Interviewer: 100 million URLs are generated per day.</p>
+<p data-word-paragraph="7">Candidate: How long is the shortened URL?<br>
+Interviewer: As short as possible.</p>
+<p data-word-paragraph="8">Candidate: What characters are allowed in the shortened URL?<br>
+Interviewer: Shortened URL can be a combination of numbers (0-9) and characters (a-z, A-Z).</p>
+<p data-word-paragraph="9">Candidate: Can shortened URLs be deleted or updated?<br>
+Interviewer: For simplicity, let us assume shortened URLs cannot be deleted or updated.</p>
+<p data-word-paragraph="10">Here are the basic use cases:</p>
+<p data-word-paragraph="11">URL shortening: given a long URL =&gt; return a much shorter URL</p>
+<p data-word-paragraph="12">URL redirecting: given a shorter URL =&gt; redirect to the original URL</p>
+<p data-word-paragraph="13">High availability, scalability, and fault tolerance considerations</p>
+<p data-word-paragraph="14">Back of the envelope estimation</p>
+<p data-word-paragraph="15">Write operation: 100 million URLs are generated per day.</p>
+<p data-word-paragraph="16">Write operation per second: 100 million / 24 /3600 = 1160</p>
+<p data-word-paragraph="17">Read operation: Assuming ratio of read operation to write operation is 10:1, read operation per second: 1160 * 10 = 11,600</p>
+<p data-word-paragraph="18">Assuming the URL shortener service will run for 10 years, this means we must support 100 million * 365 * 10 = 365 billion records.</p>
+<p data-word-paragraph="19">Assume average URL length is 100.</p>
+<p data-word-paragraph="20">Storage requirement over 10 years: 365 billion * 100 bytes = 36.5 TB</p>
+<p data-word-paragraph="21">It is important for you to walk through the assumptions and calculations with your interviewer so that both of you are on the same page.</p>
+<p data-word-paragraph="22">Step 2 - Propose high-level design and get buy-in</p>
+<p data-word-paragraph="23">In this section, we discuss the API endpoints, URL redirecting, and URL shortening flows.</p>
+<p data-word-paragraph="24">API Endpoints</p>
+<p data-word-paragraph="25">API endpoints facilitate the communication between clients and servers. We will design the APIs REST-style. If you are unfamiliar with restful API, you can consult external materials, such as the one in the reference material [1]. A URL shortener primary needs two API endpoints.</p>
+<p data-word-paragraph="26">URL shortening. To create a new short URL, a client sends a POST request, which contains one parameter: the original long URL. The API looks like this:</p>
+<p data-word-paragraph="27">POST api/v1/data/shorten</p>
+<p data-word-paragraph="28">- request parameter: {longUrl: longURLString}</p>
+<p data-word-paragraph="29">- return: shortURL</p>
+<p data-word-paragraph="30">URL redirecting. To redirect a short URL to the corresponding long URL, a client sends a GET request. The API looks like this:</p>
+<p data-word-paragraph="31">GET api/v1/shortUrl</p>
+<p data-word-paragraph="32">- return: longURL for HTTP redirection</p>
+<p data-word-paragraph="33">URL redirecting</p>
+<p data-word-paragraph="34">Figure 1 shows what happens when you enter a tinyurl onto the browser. Once the server receives a tinyurl request, it changes the short URL to the long URL with 301 redirect.</p>
+<p data-word-paragraph="35">Figure 1</p>
+<p data-word-paragraph="36">The detailed communication between clients and servers is shown in Figure 2.</p>
+<p data-word-paragraph="37">Figure 2</p>
+<p data-word-paragraph="38">One thing worth discussing here is 301 redirect vs 302 redirect.</p>
+<p data-word-paragraph="39">301 redirect. A 301 redirect shows that the requested URL is “permanently” moved to the long URL. Since it is permanently redirected, the browser caches the response, and subsequent requests for the same URL will not be sent to the URL shortening service. Instead, requests are redirected to the long URL server directly.</p>
+<p data-word-paragraph="40">302 redirect. A 302 redirect means that the URL is “temporarily” moved to the long URL, meaning that subsequent requests for the same URL will be sent to the URL shortening service first. Then, they are redirected to the long URL server.</p>
+<p data-word-paragraph="41">Each redirection method has its pros and cons. If the priority is to reduce the server load, using 301 redirect makes sense as only the first request of the same URL is sent to URL shortening servers. However, if analytics is important, 302 redirect is a better choice as it can track click rate and source of the click more easily.</p>
+<p data-word-paragraph="42">The most intuitive way to implement URL redirecting is to use hash tables. Assuming the hash table stores &lt;shortURL, longURL&gt; pairs, URL redirecting can be implemented by the following:</p>
+<p data-word-paragraph="43">Get longURL: longURL = hashTable.get(shortURL)</p>
+<p data-word-paragraph="44">Once you get the longURL, perform the URL redirect.</p>
+<p data-word-paragraph="45">URL shortening</p>
+<p data-word-paragraph="46">Let us assume the short URL looks like this: www.tinyurl.com/{hashValue}. To support the URL shortening use case, we must find a hash function fx that maps a long URL to the *hashValue*, as shown in Figure 3.</p>
+<p data-word-paragraph="47">Figure 3</p>
+<p data-word-paragraph="48">The hash function must satisfy the following requirements:</p>
+<p data-word-paragraph="49">Each longURL must be hashed to one hashValue.</p>
+<p data-word-paragraph="50">Each hashValue can be mapped back to the longURL.</p>
+<p data-word-paragraph="51">Detailed design for the hash function is discussed in deep dive.</p>
+<p data-word-paragraph="52">Step 3 - Design deep dive</p>
+<p data-word-paragraph="53">Up until now, we have discussed the high-level design of URL shortening and URL redirecting. In this section, we dive deep into the following: data model, hash function, URL shortening and URL redirecting.</p>
+<p data-word-paragraph="54">Data model</p>
+<p data-word-paragraph="55">In the high-level design, everything is stored in a hash table. This is a good starting point; however, this approach is not feasible for real-world systems as memory resources are limited and expensive. A better option is to store &lt;shortURL, longURL&gt; mapping in a relational database. Figure 4 shows a simple database table design. The simplified version of the table contains 3 columns: id, shortURL, longURL.</p>
+<p data-word-paragraph="56">Figure 4</p>
+<p data-word-paragraph="57">Hash function</p>
+<p data-word-paragraph="58">Hash function is used to hash a long URL to a short URL, also known as hashValue.</p>
+<p data-word-paragraph="59">Hash value length</p>
+<p data-word-paragraph="60">The hashValue consists of characters from [0-9, a-z, A-Z], containing 10 + 26 + 26 = 62 possible characters. To figure out the length of hashValue, find the smallest n such that 62^n ≥ 365 billion. The system must support up to 365 billion URLs based on the back of the envelope estimation. Table 1 shows the length of hashValue and the corresponding maximal number of URLs it can support.</p>
+<table class="word-original-table">
+<tr>
+<td>n</td>
+<td>Maximal number of URLs</td>
+</tr>
+<tr>
+<td>1</td>
+<td>62^1 = 62</td>
+</tr>
+<tr>
+<td>2</td>
+<td>62^2 = 3,844</td>
+</tr>
+<tr>
+<td>3</td>
+<td>62^3 = 238,328</td>
+</tr>
+<tr>
+<td>4</td>
+<td>62^ 4 = 14,776,336</td>
+</tr>
+<tr>
+<td>5</td>
+<td>62^5 = 916,132,832</td>
+</tr>
+<tr>
+<td>6</td>
+<td>62^6 = 56,800,235,584</td>
+</tr>
+<tr>
+<td>7</td>
+<td>62^7 = 3,521,614,606,208 = ~3.5 trillion</td>
+</tr>
+<tr>
+<td>8</td>
+<td>62^8 = 218,340,105,584,896</td>
+</tr>
+</table>
+<p data-word-paragraph="61">Table 1</p>
+<p data-word-paragraph="62">When n = 7, 62 ^ n = ~3.5 trillion, 3.5 trillion is more than enough to hold 365 billion URLs, so the length of hashValue is 7.</p>
+<p data-word-paragraph="63">We will explore two types of hash functions for a URL shortener. The first one is “hash + collision resolution”, and the second one is “base 62 conversion.” Let us look at them one by one.</p>
+<p data-word-paragraph="64">Hash + collision resolution</p>
+<p data-word-paragraph="65">To shorten a long URL, we should implement a hash function that hashes a long URL to a 7-character string. A straightforward solution is to use well-known hash functions like CRC32, MD5, or SHA-1. The following table compares the hash results after applying different hash functions on this URL:<br>
+https://en.wikipedia.org/wiki/Systems_design</p>
+<table class="word-original-table">
+<tr>
+<td>Hash function</td>
+<td>Hash value (Hexadecimal)</td>
+</tr>
+<tr>
+<td>CRC32</td>
+<td>5cb54054</td>
+</tr>
+<tr>
+<td>MD5</td>
+<td>5a62509a84df9ee03fe1230b9df8b84e</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>0eeae7916c06853901d9ccbefbfcaf4de57ed85b</td>
+</tr>
+</table>
+<p data-word-paragraph="66">Table 2</p>
+<p data-word-paragraph="67">As shown in Table 2, even the shortest hash value (from CRC32) is too long (more than 7 characters). How can we make it shorter?</p>
+<p data-word-paragraph="68">The first approach is to collect the first 7 characters of a hash value; however, this method can lead to hash collisions. To resolve hash collisions, we can recursively append a new predefined string until no more collision is discovered. This process is explained in Figure 5.</p>
+<p data-word-paragraph="69">Figure 5</p>
+<p data-word-paragraph="70">This method can eliminate collision; however, it is expensive to query the database to check if a shortURL exists for every request. A technique called bloom filters [2] can improve performance. A bloom filter is a space-efficient probabilistic technique to test if an element is a member of a set. Refer to the reference material [2] for more details.</p>
+<p data-word-paragraph="71">Base 62 conversion</p>
+<p data-word-paragraph="72">Base conversion is another approach commonly used for URL shorteners. Base conversion helps to convert the same number between its different number representation systems. Base 62 conversion is used as there are 62 possible characters for hashValue. Let us use an example to explain how the conversion works: convert 1115710 to base 62 representation (1115710 represents 11157 in a base 10 system).</p>
+<p data-word-paragraph="73">From its name, base 62 is a way of using 62 characters for encoding. The mappings are: 0-0, ..., 9-9, 10-a, 11-b, ..., 35-z, 36-A, ..., 61-Z, where ‘a’ stands for 10, ‘Z’ stands for 61, etc.</p>
+<p data-word-paragraph="74">1115710 = 2 x 622 + 55 x 621 + 59 x 620 = [2, 55, 59] -&gt; [2, T, X] in base 62 representation. Figure 6 shows the conversation process.</p>
+<p data-word-paragraph="75">Figure 6</p>
+<p data-word-paragraph="76">Thus, the short URL is https://tinyurl.com/2TX</p>
+<p data-word-paragraph="77">Comparison of the two approaches</p>
+<p data-word-paragraph="78">Table 3 shows the differences of the two approaches.</p>
+<table class="word-original-table">
+<tr>
+<td>Hash + collision resolution</td>
+<td>Base 62 conversion</td>
+</tr>
+<tr>
+<td>Fixed short URL length.</td>
+<td>Short URL length is not fixed. It goes up with the ID.</td>
+</tr>
+<tr>
+<td>Does not need a unique ID generator.</td>
+<td>This option depends on a unique ID generator.</td>
+</tr>
+<tr>
+<td>Collision is possible and needs to be resolved.</td>
+<td>Collision is not possible because ID is unique.</td>
+</tr>
+<tr>
+<td>It’s not possible to figure out the next available short URL because it doesn’t depend on ID.</td>
+<td>It is easy to figure out what is the next available short URL if ID increments by 1 for a new entry. This can be a security concern.</td>
+</tr>
+</table>
+<p data-word-paragraph="79">Table 3</p>
+<p data-word-paragraph="80">URL shortening deep dive</p>
+<p data-word-paragraph="81">As one of the core pieces of the system, we want the URL shortening flow to be logically simple and functional. Base 62 conversion is used in our design. We build the following diagram (Figure 7) to demonstrate the flow.</p>
+<p data-word-paragraph="82">Figure 7</p>
+<p data-word-paragraph="83">longURL is the input.</p>
+<p data-word-paragraph="84">The system checks if the longURL is in the database.</p>
+<p data-word-paragraph="85">If it is, it means the longURL was converted to shortURL before. In this case, fetch the shortURL from the database and return it to the client.</p>
+<p data-word-paragraph="86">If not, the longURL is new. A new unique ID (primary key) Is generated by the unique ID generator.</p>
+<p data-word-paragraph="87">Convert the ID to shortURL with base 62 conversion.</p>
+<p data-word-paragraph="88">Create a new database row with the ID, shortURL, and longURL.</p>
+<p data-word-paragraph="89">To make the flow easier to understand, let us look at a concrete example.</p>
+<p data-word-paragraph="90">Assuming the input longURL is: https://en.wikipedia.org/wiki/Systems_design</p>
+<p data-word-paragraph="91">Unique ID generator returns ID: 2009215674938.</p>
+<p data-word-paragraph="92">Convert the ID to shortURL using the base 62 conversion. ID (2009215674938) is converted to “zn9edcu”.</p>
+<p data-word-paragraph="93">Save ID, shortURL, and longURL to the database as shown in Table 4.</p>
+<table class="word-original-table">
+<tr>
+<td>id</td>
+<td>shortURL</td>
+<td>longURL</td>
+</tr>
+<tr>
+<td>2009215674938</td>
+<td>zn9edcu</td>
+<td>https://en.wikipedia.org/wiki/Systems_design</td>
+</tr>
+</table>
+<p data-word-paragraph="94">Table 4</p>
+<p data-word-paragraph="95">The distributed unique ID generator is worth mentioning. Its primary function is to generate globally unique IDs, which are used for creating shortURLs. In a highly distributed environment, implementing a unique ID generator is challenging. Luckily, we have already discussed a few solutions in the “Design A Unique ID Generator in Distributed Systems” chapter. You can refer back to it to refresh your memory.</p>
+<p data-word-paragraph="96">URL redirecting deep dive</p>
+<p data-word-paragraph="97">Figure 8 shows the detailed design of the URL redirecting. As there are more reads than writes, &lt;shortURL, longURL&gt; mapping is stored in a cache to improve performance.</p>
+<p data-word-paragraph="98">Figure 8</p>
+<p data-word-paragraph="99">The flow of URL redirecting is summarized as follows:</p>
+<p data-word-paragraph="100">A user clicks a short URL link: https://tinyurl.com/zn9edcu</p>
+<p data-word-paragraph="101">The load balancer forwards the request to web servers.</p>
+<p data-word-paragraph="102">If a shortURL is already in the cache, return the longURL directly.</p>
+<p data-word-paragraph="103">If a shortURL is not in the cache, fetch the longURL from the database. If it is not in the database, it is likely a user entered an invalid shortURL.</p>
+<p data-word-paragraph="104">The longURL is returned to the user.</p>
+<p data-word-paragraph="105">Step 4 - Wrap up</p>
+<p data-word-paragraph="106">In this chapter, we talked about the API design, data model, hash function, URL shortening, and URL redirecting.</p>
+<p data-word-paragraph="107">If there is extra time at the end of the interview, here are a few additional talking points.</p>
+<p data-word-paragraph="108">Rate limiter: A potential security problem we could face is that malicious users send an overwhelmingly large number of URL shortening requests. Rate limiter helps to filter out requests based on IP address or other filtering rules. If you want to refresh your memory about rate limiting, refer to the “Design a rate limiter” chapter.</p>
+<p data-word-paragraph="109">Web server scaling: Since the web tier is stateless, it is easy to scale the web tier by adding or removing web servers.</p>
+<p data-word-paragraph="110">Database scaling: Database replication and sharding are common techniques.</p>
+<p data-word-paragraph="111">Analytics: Data is increasingly important for business success. Integrating an analytics solution to the URL shortener could help to answer important questions like how many people click on a link? When do they click the link? etc.</p>
+<p data-word-paragraph="112">Availability, consistency, and reliability. These concepts are at the core of any large system’s success. We discussed them in detail in the &quot;Scale From Zero To Millions Of Users&quot; chapter, please refresh your memory on these topics.</p>
+<p data-word-paragraph="113">Congratulations on getting this far! Now give yourself a pat on the back. Good job!</p>
+<p data-word-paragraph="114">Reference materials</p>
+<p data-word-paragraph="115">[1] A RESTful Tutorial: https://www.restapitutorial.com/index.html</p>
+<p data-word-paragraph="116">[2] Bloom filter: https://en.wikipedia.org/wiki/Bloom_filter</p>
+</div>
 <h2 id="part-1">第一步　理解问题并确定设计范围<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
 </h2>
 <p>设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。</p>
@@ -1735,8 +2315,8 @@ Word 正文完整对照 第一步　理解问题并确定设计范围 设计一�
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.b2a24ec5639404c097fa3367c73372a1.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.5f75e01ac17c6cd47fca49a795c1e30b.json" data-td-body-bytes="3365041"
+     data-td-index-src="/design-notes/offline-search-index.zh.7ea81e6478ceafb4498fa6c6a708ec73.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3e7cb8572aca237f380c3293b66187e5.json" data-td-body-bytes="3959161"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

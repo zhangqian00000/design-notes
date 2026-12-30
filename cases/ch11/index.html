@@ -59,7 +59,224 @@
 <title>第 11 章 · 设计新闻动态系统 | 设计笔记</title>
 <meta name="description" content="ByteByteGo · Design A News Feed System
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News Feed 描述为首页中持续更新的内容列表，包括关注的人、主页和群组发布的状态、照片、视频、链接、应用活动以及点赞等。类似的面试题还有设计 Instagram 动态和 Twitter 时间线。">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Design A News Feed System
+设计新闻推送系统
+In this chapter, you are asked to design a news feed system. What is news feed? According to the Facebook help page, “News feed is the constantly updating list of stories in the middle of your home page. News Feed includes status updates, photos, videos, links, app activity, and likes from people, pages, and groups that you follow on Facebook” [1]. This is a popular interview question. Similar questions commonly asked are to: design Facebook news feed, Instagram feed, Twitter timeline, etc.
+在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“[1]。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。
+Figure 1 图1
+Step 1 - Understand the problem and establish design scope
+步骤 1 - 理解问题并确定设计范围
+The first set of clarification questions are to understand what the interviewer has in mind when she asks you to design a news feed system. At the very least, you should figure out what features to support. Here is an example of candidate-interviewer interaction:
+第一组澄清问题是了解面试官在请你设计新闻推送系统时心里想表达什么。至少，你应该弄清楚需要支持哪些功能。以下是候选人与面试官互动的一个示例：
+Candidate: Is this a mobile app? Or a web app? Or both?
+候选人：这是移动应用吗？或者网页应用？还是两者都有？
+Interviewer: Both
+采访者 ：两者
+Candidate: What are the important features?
+候选人 ：有哪些重要特征？
+Interview: A user can publish a post and see her friends’ posts on the news feed page.
+采访： 用户可以发布帖子，并在新闻推送页面查看好友的帖子。
+Candidate: Is the news feed sorted by reverse chronological order or any particular order such as topic scores? For instance, posts from your close friends have higher scores.
+候选人 ：新闻推送是按倒时间顺序排序，还是按主题分数等特定顺序排列？例如，你亲密朋友的帖子得分更高。
+Interviewer: To keep things simple, let us assume the feed is sorted by reverse chronological order.
+采访者 ：为了简化起见，我们假设信息流是按倒序时间排序的。
+Candidate: How many friends can a user have?
+候选人：用户最多能有多少个朋友？
+Interviewer: 5000
+采访者：5000
+Candidate: What is the traffic volume?
+候选人 ：流量是多少？
+Interviewer: 10 million DAU
+采访者 ：1000 万 DAU
+Candidate: Can feed contain images, videos, or just text?
+候选人 ：信息流可以包含图片、视频，还是仅包含文本？
+Interviewer: It can contain media files, including both images and videos.
+采访者 ：它可以包含媒体文件，包括图片和视频。
+Now you have gathered the requirements, we focus on designing the system.
+既然你已经收集了需求，我们就专注于系统的设计。
+Step 2 - Propose high-level design and get buy-in
+步骤二——提出高层次设计并获得支持。
+The design is divided into two flows: feed publishing and news feed building.
+设计分为两个流程：信息流发布和新闻信息流构建。
+Feed publishing: when a user publishes a post, corresponding data is written into cache and database. A post is populated to her friends’ news feed.
+订阅发布：当用户发布帖子时，相应数据会写入缓存和数据库。一条帖子被刷新到她朋友的动态消息里。
+Newsfeed building: for simplicity, let us assume the news feed is built by aggregating friends’ posts in reverse chronological order.
+动态消息构建：为了简化起见，我们假设新闻动态是通过按倒时间顺序将朋友的帖子汇总而成。
+Newsfeed APIs 新闻源 API
+The news feed APIs are the primary ways for clients to communicate with servers. Those APIs are HTTP based that allow clients to perform actions, which include posting a status, retrieving news feed, adding friends, etc. We discuss two most important APIs: feed publishing API and news feed retrieval API.
+新闻源 API 是客户端与服务器通信的主要方式。这些 API 基于 HTTP，允许客户端执行操作，包括发布状态、获取新闻推送、添加好友等。我们讨论两个最重要的 API：信息流发布 API 和新闻信息源检索 API。
+Feed publishing API 订阅发布 API
+To publish a post, a HTTP POST request will be sent to the server. The API is shown below:
+要发布帖子，将向服务器发送一个 HTTP POST 请求。API 如下所示：
+POST /v1/me/feed
+Params: 参数：
+content: content is the text of the post.
+内容：内容是帖子的文本。
+auth_token: it is used to authenticate API requests.
+auth_token：它用于验证 API 请求。
+Newsfeed retrieval API Newsfeed 检索 API
+The API to retrieve news feed is shown below:
+用于检索新闻源的 API 如下所示：
+GET /v1/me/feed 获取 /v1/me/feed
+Params: 参数：
+auth_token: it is used to authenticate API requests.
+auth_token：它用于验证 API 请求。
+Feed publishing 订阅发布
+Figure 2 shows the high-level design of the feed publishing flow.
+图2展示了订阅发布流程的宏观设计。
+Figure 2 图2
+User: a user can view news feeds on a browser or mobile app. A user makes a post with content “Hello” through API:
+用户：用户可以在浏览器或移动应用上查看新闻推送。用户通过 API 发布了内容为“Hello”的帖子：
+/v1/me/feed?content=Hello&amp;auth_token={auth_token}
+/v1/me/feed？content=Hello&amp;auth_token={auth_token}
+Load balancer: distribute traffic to web servers.
+负载均衡器：将流量分配到 Web 服务器。
+Web servers: web servers redirect traffic to different internal services.
+Web 服务器：Web 服务器将流量重定向到不同的内部服务。
+Post service: persist post in the database and cache.
+POST 服务：将 post 持久化到数据库和缓存中。
+Fanout service: push new content to friends’ news feed. Newsfeed data is stored in the cache for fast retrieval.
+Fanout 服务：向朋友的动态推送新内容。新闻推送数据被存储在缓存中，以便快速检索。
+Notification service: inform friends that new content is available and send out push notifications.
+通知服务：通知朋友新内容可用并发送推送通知。
+Newsfeed building 新闻推送构建
+In this section, we discuss how news feed is built behind the scenes. Figure 3 shows the high-level design:
+在本节中，我们将讨论新闻推送在幕后是如何构建的。图3展示了高层设计：
+Figure 3 图3
+User: a user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed.
+用户：用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed。
+Load balancer: load balancer redirects traffic to web servers.
+负载均衡器：负载均衡器将流量重定向到 Web 服务器。
+Web servers: web servers route requests to newsfeed service.
+Web 服务器：Web 服务器将请求路由到新闻源服务。
+Newsfeed service: news feed service fetches news feed from the cache.
+新闻源服务：新闻源服务从缓存中获取新闻源。
+Newsfeed cache: store news feed IDs needed to render the news feed.
+新闻源缓存：用于渲染新闻源所需的商店新闻源 ID。
+Step 3 - Design deep dive
+步骤3——设计深度探索
+The high-level design briefly covered two flows: feed publishing and news feed building. Here, we discuss those topics in more depth.
+高层设计简要涵盖了两个流程：新闻发布和新闻推送构建。在这里，我们将更深入地讨论这些话题。
+Feed publishing deep dive
+订阅发布深度分析
+Figure 4 outlines the detailed design for feed publishing. We have discussed most of components in high-level design, and we will focus on two components: web servers and fanout service.
+图 4 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。
+Figure 4 图4
+Web servers Web 服务器
+Besides communicating with clients, web servers enforce authentication and rate-limiting. Only users signed in with valid auth_token are allowed to make posts. The system limits the number of posts a user can make within a certain period, vital to prevent spam and abusive content.
+除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。
+Fanout service Fanout 服务
+Fanout is the process of delivering a post to all friends. Two types of fanout models are: fanout on write (also called push model) and fanout on read (also called pull model). Both models have pros and cons. We explain their workflows and explore the best approach to support our system.
+Fanout 是向所有朋友发送帖子的过程。扇出模型有两种类型：写入扇出（也称为推送模型）和读出扇出（也称为拉取模型）。这两种型号各有优缺点。我们会解释他们的工作流程，并探索支持我们系统的最佳方式。
+Fanout on write. With this approach, news feed is pre-computed during write time. A new post is delivered to friends’ cache immediately after it is published.
+写入时用 Fanout 进行。 采用这种方法，新闻推送在写入时就已提前计算。新帖子发布后会立即被送到好友缓存中。
+Pros: 优点：
+The news feed is generated in real-time and can be pushed to friends immediately.
+新闻推送实时生成，可以立即推送给朋友。
+Fetching news feed is fast because the news feed is pre-computed during write time.
+获取新闻源之所以快速，是因为新闻源在写入时已预先计算好。
+Cons: 缺点：
+If a user has many friends, fetching the friend list and generating news feeds for all of them are slow and time consuming. It is called hotkey problem.
+如果用户有很多朋友，获取好友列表并为所有人生成新闻推送既慢又耗时。这叫做快捷键问题。
+For inactive users or those rarely log in, pre-computing news feeds waste computing resources.
+对于不活跃的用户或很少登录的用户来说，预先计算新闻推送会浪费计算资源。
+Fanout on read. The news feed is generated during read time. This is an on-demand model. Recent posts are pulled when a user loads her home page.
+已读 ，已读。新闻推送在阅读时间内生成。这是一个按需模式。当用户加载主页时，最近的帖子会被拉取。
+Pros: 优点：
+For inactive users or those who rarely log in, fanout on read works better because it will not waste computing resources on them.
+对于不活跃的用户或很少登录的用户，读出时的扇出效果更好，因为它不会浪费计算资源。
+Data is not pushed to friends so there is no hotkey problem.
+数据不会被推送到朋友那里，所以没有快捷键问题。
+Cons: 缺点：
+Fetching the news feed is slow as the news feed is not pre-computed.
+获取新闻源较慢，因为新闻源不是预先计算好的。
+We adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them. Since fetching the news feed fast is crucial, we use a push model for the majority of users. For celebrities or users who have many friends/followers, we let followers pull news content on-demand to avoid system overload. Consistent hashing is a useful technique to mitigate the hotkey problem as it helps to distribute requests/data more evenly.
+我们采用混合方法，既能兼顾两者，又避免其中的陷阱。由于快速获取新闻推送至关重要，我们对大多数用户采用推送模式。对于拥有众多朋友/关注者的用户，我们允许关注者按需拉取新闻内容，以避免系统过载。一致哈希是一种有效缓解热键问题的技术，因为它有助于更均匀地分配请求和数据。
+Let us take a close look at the fanout service as shown in Figure 5.
+让我们仔细看看图5所示的扇形服务。
+Figure 5 图 5
+The fanout service works as follows:
+该出台服务的工作方式如下：
+1. Fetch friend IDs from the graph database. Graph databases are suited for managing friend relationship and friend recommendations. Interested readers wishing to learn more about this concept should refer to the reference material [2].
+1. 从图数据库获取好友 ID。图数据库适合管理好友关系和推荐。有兴趣了解这一概念的读者应参考参考资料[2]。
+2. Get friends info from the user cache. The system then filters out friends based on user settings. For example, if you mute someone, her posts will not show up on your news feed even though you are still friends. Another reason why posts may not show is that a user could selectively share information with specific friends or hide it from other people.
+2. 从用户缓存中获取好友信息。系统随后根据用户设置筛选出好友。比如，如果你静音了某个人，她的帖子就不会出现在你的动态消息里，尽管你们仍然是朋友。帖子不显示的另一个原因是用户可能选择性地与特定朋友分享信息，或对他人隐藏信息。
+3. Send friends list and new post ID to the message queue.
+3. 将好友列表和新帖子 ID 发送到消息队列。
+4. Fanout workers fetch data from the message queue and store news feed data in the news feed cache. You can think of the news feed cache as a &lt;post_id, user_id&gt; mapping table. Whenever a new post is made, it will be appended to the news feed table as shown in Figure 6. The memory consumption can become very large if we store the entire user and post objects in the cache. Thus, only IDs are stored. To keep the memory size small, we set a configurable limit. The chance of a user scrolling through thousands of posts in news feed is slim. Most users are only interested in the latest content, so the cache miss rate is low.
+4. Fanout 工作者从消息队列中获取数据，并将新闻推送数据存储在新闻推送缓存中。你可以把新闻推送缓存想象成一个 &lt;post_id、user_id&gt; 的映射表。每当发布新帖子时，它都会被附加到新闻推送表中，如图 6 所示。如果我们把整个用户都存储在缓存中并发布对象，内存消耗可能会非常大。因此，只存储 ID。为了保持内存容量较小，我们设置了一个可配置的限制。用户在新闻推送中浏览成千上万条帖子的可能性很低。大多数用户只对最新内容感兴趣，因此缓存未命中率较低。
+5. Store &lt;post_id, user_id &gt; in news feed cache. Figure 6 shows an example of what the news feed looks like in cache.
+5. 在新闻源缓存中存储 &lt;post_id，user_id &gt;。图 6 展示了缓存中新闻推送的示例。
+post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id Figure 6 图6
+Newsfeed retrieval deep dive
+新闻推送检索深度分析
+Figure 7 illustrates the detailed design for news feed retrieval.
+图 7 展示了新闻推送检索的详细设计。
+Figure 7 图7
+As shown in Figure 7, media content (images, videos, etc.) are stored in CDN for fast retrieval. Let us look at how a client retrieves news feed.
+如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。
+1. A user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed
+1. 用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed
+2. The load balancer redistributes requests to web servers.
+2. 负载均衡器将请求重新分配到 Web 服务器。
+3. Web servers call the news feed service to fetch news feeds.
+3. Web 服务器调用新闻推送服务以获取推送。
+4. News feed service gets a list post IDs from the news feed cache.
+4. 新闻推送服务从新闻推送缓存获取帖子 ID 列表。
+5. A user’s news feed is more than just a list of feed IDs. It contains username, profile picture, post content, post image, etc. Thus, the news feed service fetches the complete user and post objects from caches (user cache and post cache) to construct the fully hydrated news feed.
+5. 用户的新闻推送不仅仅是一条信息流 ID 列表。它包含用户名、头像、帖子内容、帖子图片等。因此，新闻推送服务会从缓存（用户缓存和帖子缓存）中获取完整的用户和帖子对象，构建完全水合的新闻推送。
+6. The fully hydrated news feed is returned in JSON format back to the client for rendering.
+6. 完全填充好的新闻源以 JSON 格式返回客户端进行渲染。
+Cache architecture 缓存架构
+Cache is extremely important for a news feed system. We divide the cache tier into 5 layers as shown in Figure 8.
+缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如图8所示。
+Figure 8 图8
+News Feed: It stores IDs of news feeds.
+新闻推送：它存储新闻推送的 ID。
+Content: It stores every post data. Popular content is stored in hot cache.
+内容：它存储所有帖子数据。热门内容存储在热缓存中。
+Social Graph: It stores user relationship data.
+社交图谱：它存储用户关系数据。
+Action: It stores info about whether a user liked a post, replied a post, or took other actions on a post.
+操作：它会存储用户是否点赞帖子、回复帖子或对帖子采取了其他行为的信息。
+Counters: It stores counters for like, reply, follower, following, etc.
+计数器：它存储点赞、回复、关注、关注等计数器。
+Step 4 - Wrap up
+步骤4——收尾
+In this chapter, we designed a news feed system. Our design contains two flows: feed publishing and news feed retrieval.
+在本章中，我们设计了一个新闻推送系统。我们的设计包含两个流程：信息流发布和新闻信息流检索。
+Like any system design interview questions, there is no perfect way to design a system. Every company has its unique constraints, and you must design a system to fit those constraints. Understanding the tradeoffs of your design and technology choices are important. If there are a few minutes left, you can talk about scalability issues. To avoid duplicated discussion, only high-level talking points are listed below.
+就像任何系统设计面试问题一样，没有完美的系统设计方式。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。理解设计和技术选择的权衡非常重要。如果剩下几分钟，你们可以讨论可扩展性的问题。为避免重复讨论，以下仅列出高层次的谈话要点。
+Scaling the database: 数据库扩展：
+Vertical scaling vs Horizontal scaling
+垂直缩放与水平缩放
+SQL vs NoSQL SQL 与 NoSQL 的区别
+Master-slave replication
+主从复制
+Read replicas 读取副本
+Consistency models 一致性模型
+Database sharding 数据库分片
+Other talking points: 其他讨论点：
+Keep web tier stateless
+保持网页层级无状态
+Cache data as much as you can
+尽可能缓存数据
+Support multiple data centers
+支持多个数据中心
+Loosely coupled components with message queues
+带有消息队列的松耦合组件
+Monitor key metrics. For instance, QPS during peak hours and latency while users refreshing their news feed are interesting to monitor.
+监控关键指标。例如，高峰时段的 QPS 以及用户刷新新闻推送时的延迟，值得监测。
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+Reference materials 参考材料
+[1] How News Feed Works:
+[1] 新闻推送的工作原理：
+https://www.facebook.com/help/327131014036297/
+[2] Friend of Friend recommendations Neo4j and SQL Sever:
+[2] Friend of Friend 推荐 Neo4j 和 SQL Sever：
+http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch11/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch11/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch11/">
@@ -67,17 +284,451 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
 	<meta property="og:title" content="第 11 章 · 设计新闻动态系统">
 	<meta property="og:description" content="ByteByteGo · Design A News Feed System
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News Feed 描述为首页中持续更新的内容列表，包括关注的人、主页和群组发布的状态、照片、视频、链接、应用活动以及点赞等。类似的面试题还有设计 Instagram 动态和 Twitter 时间线。">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Design A News Feed System
+设计新闻推送系统
+In this chapter, you are asked to design a news feed system. What is news feed? According to the Facebook help page, “News feed is the constantly updating list of stories in the middle of your home page. News Feed includes status updates, photos, videos, links, app activity, and likes from people, pages, and groups that you follow on Facebook” [1]. This is a popular interview question. Similar questions commonly asked are to: design Facebook news feed, Instagram feed, Twitter timeline, etc.
+在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“[1]。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。
+Figure 1 图1
+Step 1 - Understand the problem and establish design scope
+步骤 1 - 理解问题并确定设计范围
+The first set of clarification questions are to understand what the interviewer has in mind when she asks you to design a news feed system. At the very least, you should figure out what features to support. Here is an example of candidate-interviewer interaction:
+第一组澄清问题是了解面试官在请你设计新闻推送系统时心里想表达什么。至少，你应该弄清楚需要支持哪些功能。以下是候选人与面试官互动的一个示例：
+Candidate: Is this a mobile app? Or a web app? Or both?
+候选人：这是移动应用吗？或者网页应用？还是两者都有？
+Interviewer: Both
+采访者 ：两者
+Candidate: What are the important features?
+候选人 ：有哪些重要特征？
+Interview: A user can publish a post and see her friends’ posts on the news feed page.
+采访： 用户可以发布帖子，并在新闻推送页面查看好友的帖子。
+Candidate: Is the news feed sorted by reverse chronological order or any particular order such as topic scores? For instance, posts from your close friends have higher scores.
+候选人 ：新闻推送是按倒时间顺序排序，还是按主题分数等特定顺序排列？例如，你亲密朋友的帖子得分更高。
+Interviewer: To keep things simple, let us assume the feed is sorted by reverse chronological order.
+采访者 ：为了简化起见，我们假设信息流是按倒序时间排序的。
+Candidate: How many friends can a user have?
+候选人：用户最多能有多少个朋友？
+Interviewer: 5000
+采访者：5000
+Candidate: What is the traffic volume?
+候选人 ：流量是多少？
+Interviewer: 10 million DAU
+采访者 ：1000 万 DAU
+Candidate: Can feed contain images, videos, or just text?
+候选人 ：信息流可以包含图片、视频，还是仅包含文本？
+Interviewer: It can contain media files, including both images and videos.
+采访者 ：它可以包含媒体文件，包括图片和视频。
+Now you have gathered the requirements, we focus on designing the system.
+既然你已经收集了需求，我们就专注于系统的设计。
+Step 2 - Propose high-level design and get buy-in
+步骤二——提出高层次设计并获得支持。
+The design is divided into two flows: feed publishing and news feed building.
+设计分为两个流程：信息流发布和新闻信息流构建。
+Feed publishing: when a user publishes a post, corresponding data is written into cache and database. A post is populated to her friends’ news feed.
+订阅发布：当用户发布帖子时，相应数据会写入缓存和数据库。一条帖子被刷新到她朋友的动态消息里。
+Newsfeed building: for simplicity, let us assume the news feed is built by aggregating friends’ posts in reverse chronological order.
+动态消息构建：为了简化起见，我们假设新闻动态是通过按倒时间顺序将朋友的帖子汇总而成。
+Newsfeed APIs 新闻源 API
+The news feed APIs are the primary ways for clients to communicate with servers. Those APIs are HTTP based that allow clients to perform actions, which include posting a status, retrieving news feed, adding friends, etc. We discuss two most important APIs: feed publishing API and news feed retrieval API.
+新闻源 API 是客户端与服务器通信的主要方式。这些 API 基于 HTTP，允许客户端执行操作，包括发布状态、获取新闻推送、添加好友等。我们讨论两个最重要的 API：信息流发布 API 和新闻信息源检索 API。
+Feed publishing API 订阅发布 API
+To publish a post, a HTTP POST request will be sent to the server. The API is shown below:
+要发布帖子，将向服务器发送一个 HTTP POST 请求。API 如下所示：
+POST /v1/me/feed
+Params: 参数：
+content: content is the text of the post.
+内容：内容是帖子的文本。
+auth_token: it is used to authenticate API requests.
+auth_token：它用于验证 API 请求。
+Newsfeed retrieval API Newsfeed 检索 API
+The API to retrieve news feed is shown below:
+用于检索新闻源的 API 如下所示：
+GET /v1/me/feed 获取 /v1/me/feed
+Params: 参数：
+auth_token: it is used to authenticate API requests.
+auth_token：它用于验证 API 请求。
+Feed publishing 订阅发布
+Figure 2 shows the high-level design of the feed publishing flow.
+图2展示了订阅发布流程的宏观设计。
+Figure 2 图2
+User: a user can view news feeds on a browser or mobile app. A user makes a post with content “Hello” through API:
+用户：用户可以在浏览器或移动应用上查看新闻推送。用户通过 API 发布了内容为“Hello”的帖子：
+/v1/me/feed?content=Hello&amp;auth_token={auth_token}
+/v1/me/feed？content=Hello&amp;auth_token={auth_token}
+Load balancer: distribute traffic to web servers.
+负载均衡器：将流量分配到 Web 服务器。
+Web servers: web servers redirect traffic to different internal services.
+Web 服务器：Web 服务器将流量重定向到不同的内部服务。
+Post service: persist post in the database and cache.
+POST 服务：将 post 持久化到数据库和缓存中。
+Fanout service: push new content to friends’ news feed. Newsfeed data is stored in the cache for fast retrieval.
+Fanout 服务：向朋友的动态推送新内容。新闻推送数据被存储在缓存中，以便快速检索。
+Notification service: inform friends that new content is available and send out push notifications.
+通知服务：通知朋友新内容可用并发送推送通知。
+Newsfeed building 新闻推送构建
+In this section, we discuss how news feed is built behind the scenes. Figure 3 shows the high-level design:
+在本节中，我们将讨论新闻推送在幕后是如何构建的。图3展示了高层设计：
+Figure 3 图3
+User: a user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed.
+用户：用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed。
+Load balancer: load balancer redirects traffic to web servers.
+负载均衡器：负载均衡器将流量重定向到 Web 服务器。
+Web servers: web servers route requests to newsfeed service.
+Web 服务器：Web 服务器将请求路由到新闻源服务。
+Newsfeed service: news feed service fetches news feed from the cache.
+新闻源服务：新闻源服务从缓存中获取新闻源。
+Newsfeed cache: store news feed IDs needed to render the news feed.
+新闻源缓存：用于渲染新闻源所需的商店新闻源 ID。
+Step 3 - Design deep dive
+步骤3——设计深度探索
+The high-level design briefly covered two flows: feed publishing and news feed building. Here, we discuss those topics in more depth.
+高层设计简要涵盖了两个流程：新闻发布和新闻推送构建。在这里，我们将更深入地讨论这些话题。
+Feed publishing deep dive
+订阅发布深度分析
+Figure 4 outlines the detailed design for feed publishing. We have discussed most of components in high-level design, and we will focus on two components: web servers and fanout service.
+图 4 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。
+Figure 4 图4
+Web servers Web 服务器
+Besides communicating with clients, web servers enforce authentication and rate-limiting. Only users signed in with valid auth_token are allowed to make posts. The system limits the number of posts a user can make within a certain period, vital to prevent spam and abusive content.
+除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。
+Fanout service Fanout 服务
+Fanout is the process of delivering a post to all friends. Two types of fanout models are: fanout on write (also called push model) and fanout on read (also called pull model). Both models have pros and cons. We explain their workflows and explore the best approach to support our system.
+Fanout 是向所有朋友发送帖子的过程。扇出模型有两种类型：写入扇出（也称为推送模型）和读出扇出（也称为拉取模型）。这两种型号各有优缺点。我们会解释他们的工作流程，并探索支持我们系统的最佳方式。
+Fanout on write. With this approach, news feed is pre-computed during write time. A new post is delivered to friends’ cache immediately after it is published.
+写入时用 Fanout 进行。 采用这种方法，新闻推送在写入时就已提前计算。新帖子发布后会立即被送到好友缓存中。
+Pros: 优点：
+The news feed is generated in real-time and can be pushed to friends immediately.
+新闻推送实时生成，可以立即推送给朋友。
+Fetching news feed is fast because the news feed is pre-computed during write time.
+获取新闻源之所以快速，是因为新闻源在写入时已预先计算好。
+Cons: 缺点：
+If a user has many friends, fetching the friend list and generating news feeds for all of them are slow and time consuming. It is called hotkey problem.
+如果用户有很多朋友，获取好友列表并为所有人生成新闻推送既慢又耗时。这叫做快捷键问题。
+For inactive users or those rarely log in, pre-computing news feeds waste computing resources.
+对于不活跃的用户或很少登录的用户来说，预先计算新闻推送会浪费计算资源。
+Fanout on read. The news feed is generated during read time. This is an on-demand model. Recent posts are pulled when a user loads her home page.
+已读 ，已读。新闻推送在阅读时间内生成。这是一个按需模式。当用户加载主页时，最近的帖子会被拉取。
+Pros: 优点：
+For inactive users or those who rarely log in, fanout on read works better because it will not waste computing resources on them.
+对于不活跃的用户或很少登录的用户，读出时的扇出效果更好，因为它不会浪费计算资源。
+Data is not pushed to friends so there is no hotkey problem.
+数据不会被推送到朋友那里，所以没有快捷键问题。
+Cons: 缺点：
+Fetching the news feed is slow as the news feed is not pre-computed.
+获取新闻源较慢，因为新闻源不是预先计算好的。
+We adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them. Since fetching the news feed fast is crucial, we use a push model for the majority of users. For celebrities or users who have many friends/followers, we let followers pull news content on-demand to avoid system overload. Consistent hashing is a useful technique to mitigate the hotkey problem as it helps to distribute requests/data more evenly.
+我们采用混合方法，既能兼顾两者，又避免其中的陷阱。由于快速获取新闻推送至关重要，我们对大多数用户采用推送模式。对于拥有众多朋友/关注者的用户，我们允许关注者按需拉取新闻内容，以避免系统过载。一致哈希是一种有效缓解热键问题的技术，因为它有助于更均匀地分配请求和数据。
+Let us take a close look at the fanout service as shown in Figure 5.
+让我们仔细看看图5所示的扇形服务。
+Figure 5 图 5
+The fanout service works as follows:
+该出台服务的工作方式如下：
+1. Fetch friend IDs from the graph database. Graph databases are suited for managing friend relationship and friend recommendations. Interested readers wishing to learn more about this concept should refer to the reference material [2].
+1. 从图数据库获取好友 ID。图数据库适合管理好友关系和推荐。有兴趣了解这一概念的读者应参考参考资料[2]。
+2. Get friends info from the user cache. The system then filters out friends based on user settings. For example, if you mute someone, her posts will not show up on your news feed even though you are still friends. Another reason why posts may not show is that a user could selectively share information with specific friends or hide it from other people.
+2. 从用户缓存中获取好友信息。系统随后根据用户设置筛选出好友。比如，如果你静音了某个人，她的帖子就不会出现在你的动态消息里，尽管你们仍然是朋友。帖子不显示的另一个原因是用户可能选择性地与特定朋友分享信息，或对他人隐藏信息。
+3. Send friends list and new post ID to the message queue.
+3. 将好友列表和新帖子 ID 发送到消息队列。
+4. Fanout workers fetch data from the message queue and store news feed data in the news feed cache. You can think of the news feed cache as a &lt;post_id, user_id&gt; mapping table. Whenever a new post is made, it will be appended to the news feed table as shown in Figure 6. The memory consumption can become very large if we store the entire user and post objects in the cache. Thus, only IDs are stored. To keep the memory size small, we set a configurable limit. The chance of a user scrolling through thousands of posts in news feed is slim. Most users are only interested in the latest content, so the cache miss rate is low.
+4. Fanout 工作者从消息队列中获取数据，并将新闻推送数据存储在新闻推送缓存中。你可以把新闻推送缓存想象成一个 &lt;post_id、user_id&gt; 的映射表。每当发布新帖子时，它都会被附加到新闻推送表中，如图 6 所示。如果我们把整个用户都存储在缓存中并发布对象，内存消耗可能会非常大。因此，只存储 ID。为了保持内存容量较小，我们设置了一个可配置的限制。用户在新闻推送中浏览成千上万条帖子的可能性很低。大多数用户只对最新内容感兴趣，因此缓存未命中率较低。
+5. Store &lt;post_id, user_id &gt; in news feed cache. Figure 6 shows an example of what the news feed looks like in cache.
+5. 在新闻源缓存中存储 &lt;post_id，user_id &gt;。图 6 展示了缓存中新闻推送的示例。
+post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id Figure 6 图6
+Newsfeed retrieval deep dive
+新闻推送检索深度分析
+Figure 7 illustrates the detailed design for news feed retrieval.
+图 7 展示了新闻推送检索的详细设计。
+Figure 7 图7
+As shown in Figure 7, media content (images, videos, etc.) are stored in CDN for fast retrieval. Let us look at how a client retrieves news feed.
+如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。
+1. A user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed
+1. 用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed
+2. The load balancer redistributes requests to web servers.
+2. 负载均衡器将请求重新分配到 Web 服务器。
+3. Web servers call the news feed service to fetch news feeds.
+3. Web 服务器调用新闻推送服务以获取推送。
+4. News feed service gets a list post IDs from the news feed cache.
+4. 新闻推送服务从新闻推送缓存获取帖子 ID 列表。
+5. A user’s news feed is more than just a list of feed IDs. It contains username, profile picture, post content, post image, etc. Thus, the news feed service fetches the complete user and post objects from caches (user cache and post cache) to construct the fully hydrated news feed.
+5. 用户的新闻推送不仅仅是一条信息流 ID 列表。它包含用户名、头像、帖子内容、帖子图片等。因此，新闻推送服务会从缓存（用户缓存和帖子缓存）中获取完整的用户和帖子对象，构建完全水合的新闻推送。
+6. The fully hydrated news feed is returned in JSON format back to the client for rendering.
+6. 完全填充好的新闻源以 JSON 格式返回客户端进行渲染。
+Cache architecture 缓存架构
+Cache is extremely important for a news feed system. We divide the cache tier into 5 layers as shown in Figure 8.
+缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如图8所示。
+Figure 8 图8
+News Feed: It stores IDs of news feeds.
+新闻推送：它存储新闻推送的 ID。
+Content: It stores every post data. Popular content is stored in hot cache.
+内容：它存储所有帖子数据。热门内容存储在热缓存中。
+Social Graph: It stores user relationship data.
+社交图谱：它存储用户关系数据。
+Action: It stores info about whether a user liked a post, replied a post, or took other actions on a post.
+操作：它会存储用户是否点赞帖子、回复帖子或对帖子采取了其他行为的信息。
+Counters: It stores counters for like, reply, follower, following, etc.
+计数器：它存储点赞、回复、关注、关注等计数器。
+Step 4 - Wrap up
+步骤4——收尾
+In this chapter, we designed a news feed system. Our design contains two flows: feed publishing and news feed retrieval.
+在本章中，我们设计了一个新闻推送系统。我们的设计包含两个流程：信息流发布和新闻信息流检索。
+Like any system design interview questions, there is no perfect way to design a system. Every company has its unique constraints, and you must design a system to fit those constraints. Understanding the tradeoffs of your design and technology choices are important. If there are a few minutes left, you can talk about scalability issues. To avoid duplicated discussion, only high-level talking points are listed below.
+就像任何系统设计面试问题一样，没有完美的系统设计方式。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。理解设计和技术选择的权衡非常重要。如果剩下几分钟，你们可以讨论可扩展性的问题。为避免重复讨论，以下仅列出高层次的谈话要点。
+Scaling the database: 数据库扩展：
+Vertical scaling vs Horizontal scaling
+垂直缩放与水平缩放
+SQL vs NoSQL SQL 与 NoSQL 的区别
+Master-slave replication
+主从复制
+Read replicas 读取副本
+Consistency models 一致性模型
+Database sharding 数据库分片
+Other talking points: 其他讨论点：
+Keep web tier stateless
+保持网页层级无状态
+Cache data as much as you can
+尽可能缓存数据
+Support multiple data centers
+支持多个数据中心
+Loosely coupled components with message queues
+带有消息队列的松耦合组件
+Monitor key metrics. For instance, QPS during peak hours and latency while users refreshing their news feed are interesting to monitor.
+监控关键指标。例如，高峰时段的 QPS 以及用户刷新新闻推送时的延迟，值得监测。
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+Reference materials 参考材料
+[1] How News Feed Works:
+[1] 新闻推送的工作原理：
+https://www.facebook.com/help/327131014036297/
+[2] Friend of Friend recommendations Neo4j and SQL Sever:
+[2] Friend of Friend 推荐 Neo4j 和 SQL Sever：
+http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A News Feed System\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News Feed 描述为首页中持续更新的内容列表，包括关注的人、主页和群组发布的状态、照片、视频、链接、应用活动以及点赞等。类似的面试题还有设计 Instagram 动态和 Twitter 时间线。","headline":"第 11 章 · 设计新闻动态系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch11/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch11/","name":"第 11 章 · 设计新闻动态系统","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A News Feed System\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。\nDesign A News Feed System\n设计新闻推送系统\nIn this chapter, you are asked to design a news feed system. What is news feed? According to the Facebook help page, “News feed is the constantly updating list of stories in the middle of your home page. News Feed includes status updates, photos, videos, links, app activity, and likes from people, pages, and groups that you follow on Facebook” [1]. This is a popular interview question. Similar questions commonly asked are to: design Facebook news feed, Instagram feed, Twitter timeline, etc.\n在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“[1]。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。\nFigure 1 图1\nStep 1 - Understand the problem and establish design scope\n步骤 1 - 理解问题并确定设计范围\nThe first set of clarification questions are to understand what the interviewer has in mind when she asks you to design a news feed system. At the very least, you should figure out what features to support. Here is an example of candidate-interviewer interaction:\n第一组澄清问题是了解面试官在请你设计新闻推送系统时心里想表达什么。至少，你应该弄清楚需要支持哪些功能。以下是候选人与面试官互动的一个示例：\nCandidate: Is this a mobile app? Or a web app? Or both?\n候选人：这是移动应用吗？或者网页应用？还是两者都有？\nInterviewer: Both\n采访者 ：两者\nCandidate: What are the important features?\n候选人 ：有哪些重要特征？\nInterview: A user can publish a post and see her friends’ posts on the news feed page.\n采访： 用户可以发布帖子，并在新闻推送页面查看好友的帖子。\nCandidate: Is the news feed sorted by reverse chronological order or any particular order such as topic scores? For instance, posts from your close friends have higher scores.\n候选人 ：新闻推送是按倒时间顺序排序，还是按主题分数等特定顺序排列？例如，你亲密朋友的帖子得分更高。\nInterviewer: To keep things simple, let us assume the feed is sorted by reverse chronological order.\n采访者 ：为了简化起见，我们假设信息流是按倒序时间排序的。\nCandidate: How many friends can a user have?\n候选人：用户最多能有多少个朋友？\nInterviewer: 5000\n采访者：5000\nCandidate: What is the traffic volume?\n候选人 ：流量是多少？\nInterviewer: 10 million DAU\n采访者 ：1000 万 DAU\nCandidate: Can feed contain images, videos, or just text?\n候选人 ：信息流可以包含图片、视频，还是仅包含文本？\nInterviewer: It can contain media files, including both images and videos.\n采访者 ：它可以包含媒体文件，包括图片和视频。\nNow you have gathered the requirements, we focus on designing the system.\n既然你已经收集了需求，我们就专注于系统的设计。\nStep 2 - Propose high-level design and get buy-in\n步骤二——提出高层次设计并获得支持。\nThe design is divided into two flows: feed publishing and news feed building.\n设计分为两个流程：信息流发布和新闻信息流构建。\nFeed publishing: when a user publishes a post, corresponding data is written into cache and database. A post is populated to her friends’ news feed.\n订阅发布：当用户发布帖子时，相应数据会写入缓存和数据库。一条帖子被刷新到她朋友的动态消息里。\nNewsfeed building: for simplicity, let us assume the news feed is built by aggregating friends’ posts in reverse chronological order.\n动态消息构建：为了简化起见，我们假设新闻动态是通过按倒时间顺序将朋友的帖子汇总而成。\nNewsfeed APIs 新闻源 API\nThe news feed APIs are the primary ways for clients to communicate with servers. Those APIs are HTTP based that allow clients to perform actions, which include posting a status, retrieving news feed, adding friends, etc. We discuss two most important APIs: feed publishing API and news feed retrieval API.\n新闻源 API 是客户端与服务器通信的主要方式。这些 API 基于 HTTP，允许客户端执行操作，包括发布状态、获取新闻推送、添加好友等。我们讨论两个最重要的 API：信息流发布 API 和新闻信息源检索 API。\nFeed publishing API 订阅发布 API\nTo publish a post, a HTTP POST request will be sent to the server. The API is shown below:\n要发布帖子，将向服务器发送一个 HTTP POST 请求。API 如下所示：\nPOST /v1/me/feed\nParams: 参数：\ncontent: content is the text of the post.\n内容：内容是帖子的文本。\nauth_token: it is used to authenticate API requests.\nauth_token：它用于验证 API 请求。\nNewsfeed retrieval API Newsfeed 检索 API\nThe API to retrieve news feed is shown below:\n用于检索新闻源的 API 如下所示：\nGET /v1/me/feed 获取 /v1/me/feed\nParams: 参数：\nauth_token: it is used to authenticate API requests.\nauth_token：它用于验证 API 请求。\nFeed publishing 订阅发布\nFigure 2 shows the high-level design of the feed publishing flow.\n图2展示了订阅发布流程的宏观设计。\nFigure 2 图2\nUser: a user can view news feeds on a browser or mobile app. A user makes a post with content “Hello” through API:\n用户：用户可以在浏览器或移动应用上查看新闻推送。用户通过 API 发布了内容为“Hello”的帖子：\n/v1/me/feed?content=Hello\u0026auth_token={auth_token}\n/v1/me/feed？content=Hello\u0026auth_token={auth_token}\nLoad balancer: distribute traffic to web servers.\n负载均衡器：将流量分配到 Web 服务器。\nWeb servers: web servers redirect traffic to different internal services.\nWeb 服务器：Web 服务器将流量重定向到不同的内部服务。\nPost service: persist post in the database and cache.\nPOST 服务：将 post 持久化到数据库和缓存中。\nFanout service: push new content to friends’ news feed. Newsfeed data is stored in the cache for fast retrieval.\nFanout 服务：向朋友的动态推送新内容。新闻推送数据被存储在缓存中，以便快速检索。\nNotification service: inform friends that new content is available and send out push notifications.\n通知服务：通知朋友新内容可用并发送推送通知。\nNewsfeed building 新闻推送构建\nIn this section, we discuss how news feed is built behind the scenes. Figure 3 shows the high-level design:\n在本节中，我们将讨论新闻推送在幕后是如何构建的。图3展示了高层设计：\nFigure 3 图3\nUser: a user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed.\n用户：用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed。\nLoad balancer: load balancer redirects traffic to web servers.\n负载均衡器：负载均衡器将流量重定向到 Web 服务器。\nWeb servers: web servers route requests to newsfeed service.\nWeb 服务器：Web 服务器将请求路由到新闻源服务。\nNewsfeed service: news feed service fetches news feed from the cache.\n新闻源服务：新闻源服务从缓存中获取新闻源。\nNewsfeed cache: store news feed IDs needed to render the news feed.\n新闻源缓存：用于渲染新闻源所需的商店新闻源 ID。\nStep 3 - Design deep dive\n步骤3——设计深度探索\nThe high-level design briefly covered two flows: feed publishing and news feed building. Here, we discuss those topics in more depth.\n高层设计简要涵盖了两个流程：新闻发布和新闻推送构建。在这里，我们将更深入地讨论这些话题。\nFeed publishing deep dive\n订阅发布深度分析\nFigure 4 outlines the detailed design for feed publishing. We have discussed most of components in high-level design, and we will focus on two components: web servers and fanout service.\n图 4 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。\nFigure 4 图4\nWeb servers Web 服务器\nBesides communicating with clients, web servers enforce authentication and rate-limiting. Only users signed in with valid auth_token are allowed to make posts. The system limits the number of posts a user can make within a certain period, vital to prevent spam and abusive content.\n除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。\nFanout service Fanout 服务\nFanout is the process of delivering a post to all friends. Two types of fanout models are: fanout on write (also called push model) and fanout on read (also called pull model). Both models have pros and cons. We explain their workflows and explore the best approach to support our system.\nFanout 是向所有朋友发送帖子的过程。扇出模型有两种类型：写入扇出（也称为推送模型）和读出扇出（也称为拉取模型）。这两种型号各有优缺点。我们会解释他们的工作流程，并探索支持我们系统的最佳方式。\nFanout on write. With this approach, news feed is pre-computed during write time. A new post is delivered to friends’ cache immediately after it is published.\n写入时用 Fanout 进行。 采用这种方法，新闻推送在写入时就已提前计算。新帖子发布后会立即被送到好友缓存中。\nPros: 优点：\nThe news feed is generated in real-time and can be pushed to friends immediately.\n新闻推送实时生成，可以立即推送给朋友。\nFetching news feed is fast because the news feed is pre-computed during write time.\n获取新闻源之所以快速，是因为新闻源在写入时已预先计算好。\nCons: 缺点：\nIf a user has many friends, fetching the friend list and generating news feeds for all of them are slow and time consuming. It is called hotkey problem.\n如果用户有很多朋友，获取好友列表并为所有人生成新闻推送既慢又耗时。这叫做快捷键问题。\nFor inactive users or those rarely log in, pre-computing news feeds waste computing resources.\n对于不活跃的用户或很少登录的用户来说，预先计算新闻推送会浪费计算资源。\nFanout on read. The news feed is generated during read time. This is an on-demand model. Recent posts are pulled when a user loads her home page.\n已读 ，已读。新闻推送在阅读时间内生成。这是一个按需模式。当用户加载主页时，最近的帖子会被拉取。\nPros: 优点：\nFor inactive users or those who rarely log in, fanout on read works better because it will not waste computing resources on them.\n对于不活跃的用户或很少登录的用户，读出时的扇出效果更好，因为它不会浪费计算资源。\nData is not pushed to friends so there is no hotkey problem.\n数据不会被推送到朋友那里，所以没有快捷键问题。\nCons: 缺点：\nFetching the news feed is slow as the news feed is not pre-computed.\n获取新闻源较慢，因为新闻源不是预先计算好的。\nWe adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them. Since fetching the news feed fast is crucial, we use a push model for the majority of users. For celebrities or users who have many friends/followers, we let followers pull news content on-demand to avoid system overload. Consistent hashing is a useful technique to mitigate the hotkey problem as it helps to distribute requests/data more evenly.\n我们采用混合方法，既能兼顾两者，又避免其中的陷阱。由于快速获取新闻推送至关重要，我们对大多数用户采用推送模式。对于拥有众多朋友/关注者的用户，我们允许关注者按需拉取新闻内容，以避免系统过载。一致哈希是一种有效缓解热键问题的技术，因为它有助于更均匀地分配请求和数据。\nLet us take a close look at the fanout service as shown in Figure 5.\n让我们仔细看看图5所示的扇形服务。\nFigure 5 图 5\nThe fanout service works as follows:\n该出台服务的工作方式如下：\n1. Fetch friend IDs from the graph database. Graph databases are suited for managing friend relationship and friend recommendations. Interested readers wishing to learn more about this concept should refer to the reference material [2].\n1. 从图数据库获取好友 ID。图数据库适合管理好友关系和推荐。有兴趣了解这一概念的读者应参考参考资料[2]。\n2. Get friends info from the user cache. The system then filters out friends based on user settings. For example, if you mute someone, her posts will not show up on your news feed even though you are still friends. Another reason why posts may not show is that a user could selectively share information with specific friends or hide it from other people.\n2. 从用户缓存中获取好友信息。系统随后根据用户设置筛选出好友。比如，如果你静音了某个人，她的帖子就不会出现在你的动态消息里，尽管你们仍然是朋友。帖子不显示的另一个原因是用户可能选择性地与特定朋友分享信息，或对他人隐藏信息。\n3. Send friends list and new post ID to the message queue.\n3. 将好友列表和新帖子 ID 发送到消息队列。\n4. Fanout workers fetch data from the message queue and store news feed data in the news feed cache. You can think of the news feed cache as a \u003cpost_id, user_id\u003e mapping table. Whenever a new post is made, it will be appended to the news feed table as shown in Figure 6. The memory consumption can become very large if we store the entire user and post objects in the cache. Thus, only IDs are stored. To keep the memory size small, we set a configurable limit. The chance of a user scrolling through thousands of posts in news feed is slim. Most users are only interested in the latest content, so the cache miss rate is low.\n4. Fanout 工作者从消息队列中获取数据，并将新闻推送数据存储在新闻推送缓存中。你可以把新闻推送缓存想象成一个 \u003cpost_id、user_id\u003e 的映射表。每当发布新帖子时，它都会被附加到新闻推送表中，如图 6 所示。如果我们把整个用户都存储在缓存中并发布对象，内存消耗可能会非常大。因此，只存储 ID。为了保持内存容量较小，我们设置了一个可配置的限制。用户在新闻推送中浏览成千上万条帖子的可能性很低。大多数用户只对最新内容感兴趣，因此缓存未命中率较低。\n5. Store \u003cpost_id, user_id \u003e in news feed cache. Figure 6 shows an example of what the news feed looks like in cache.\n5. 在新闻源缓存中存储 \u003cpost_id，user_id \u003e。图 6 展示了缓存中新闻推送的示例。\npost_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id Figure 6 图6\nNewsfeed retrieval deep dive\n新闻推送检索深度分析\nFigure 7 illustrates the detailed design for news feed retrieval.\n图 7 展示了新闻推送检索的详细设计。\nFigure 7 图7\nAs shown in Figure 7, media content (images, videos, etc.) are stored in CDN for fast retrieval. Let us look at how a client retrieves news feed.\n如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。\n1. A user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed\n1. 用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed\n2. The load balancer redistributes requests to web servers.\n2. 负载均衡器将请求重新分配到 Web 服务器。\n3. Web servers call the news feed service to fetch news feeds.\n3. Web 服务器调用新闻推送服务以获取推送。\n4. News feed service gets a list post IDs from the news feed cache.\n4. 新闻推送服务从新闻推送缓存获取帖子 ID 列表。\n5. A user’s news feed is more than just a list of feed IDs. It contains username, profile picture, post content, post image, etc. Thus, the news feed service fetches the complete user and post objects from caches (user cache and post cache) to construct the fully hydrated news feed.\n5. 用户的新闻推送不仅仅是一条信息流 ID 列表。它包含用户名、头像、帖子内容、帖子图片等。因此，新闻推送服务会从缓存（用户缓存和帖子缓存）中获取完整的用户和帖子对象，构建完全水合的新闻推送。\n6. The fully hydrated news feed is returned in JSON format back to the client for rendering.\n6. 完全填充好的新闻源以 JSON 格式返回客户端进行渲染。\nCache architecture 缓存架构\nCache is extremely important for a news feed system. We divide the cache tier into 5 layers as shown in Figure 8.\n缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如图8所示。\nFigure 8 图8\nNews Feed: It stores IDs of news feeds.\n新闻推送：它存储新闻推送的 ID。\nContent: It stores every post data. Popular content is stored in hot cache.\n内容：它存储所有帖子数据。热门内容存储在热缓存中。\nSocial Graph: It stores user relationship data.\n社交图谱：它存储用户关系数据。\nAction: It stores info about whether a user liked a post, replied a post, or took other actions on a post.\n操作：它会存储用户是否点赞帖子、回复帖子或对帖子采取了其他行为的信息。\nCounters: It stores counters for like, reply, follower, following, etc.\n计数器：它存储点赞、回复、关注、关注等计数器。\nStep 4 - Wrap up\n步骤4——收尾\nIn this chapter, we designed a news feed system. Our design contains two flows: feed publishing and news feed retrieval.\n在本章中，我们设计了一个新闻推送系统。我们的设计包含两个流程：信息流发布和新闻信息流检索。\nLike any system design interview questions, there is no perfect way to design a system. Every company has its unique constraints, and you must design a system to fit those constraints. Understanding the tradeoffs of your design and technology choices are important. If there are a few minutes left, you can talk about scalability issues. To avoid duplicated discussion, only high-level talking points are listed below.\n就像任何系统设计面试问题一样，没有完美的系统设计方式。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。理解设计和技术选择的权衡非常重要。如果剩下几分钟，你们可以讨论可扩展性的问题。为避免重复讨论，以下仅列出高层次的谈话要点。\nScaling the database: 数据库扩展：\nVertical scaling vs Horizontal scaling\n垂直缩放与水平缩放\nSQL vs NoSQL SQL 与 NoSQL 的区别\nMaster-slave replication\n主从复制\nRead replicas 读取副本\nConsistency models 一致性模型\nDatabase sharding 数据库分片\nOther talking points: 其他讨论点：\nKeep web tier stateless\n保持网页层级无状态\nCache data as much as you can\n尽可能缓存数据\nSupport multiple data centers\n支持多个数据中心\nLoosely coupled components with message queues\n带有消息队列的松耦合组件\nMonitor key metrics. For instance, QPS during peak hours and latency while users refreshing their news feed are interesting to monitor.\n监控关键指标。例如，高峰时段的 QPS 以及用户刷新新闻推送时的延迟，值得监测。\nCongratulations on getting this far! Now give yourself a pat on the back. Good job!\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\nReference materials 参考材料\n[1] How News Feed Works:\n[1] 新闻推送的工作原理：\nhttps://www.facebook.com/help/327131014036297/\n[2] Friend of Friend recommendations Neo4j and SQL Sever:\n[2] Friend of Friend 推荐 Neo4j 和 SQL Sever：\nhttp://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx","headline":"第 11 章 · 设计新闻动态系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch11/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch11/","name":"第 11 章 · 设计新闻动态系统","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 11 章 · 设计新闻动态系统">
 	<meta name="twitter:description" content="ByteByteGo · Design A News Feed System
 Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News Feed 描述为首页中持续更新的内容列表，包括关注的人、主页和群组发布的状态、照片、视频、链接、应用活动以及点赞等。类似的面试题还有设计 Instagram 动态和 Twitter 时间线。">
+Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
+Design A News Feed System
+设计新闻推送系统
+In this chapter, you are asked to design a news feed system. What is news feed? According to the Facebook help page, “News feed is the constantly updating list of stories in the middle of your home page. News Feed includes status updates, photos, videos, links, app activity, and likes from people, pages, and groups that you follow on Facebook” [1]. This is a popular interview question. Similar questions commonly asked are to: design Facebook news feed, Instagram feed, Twitter timeline, etc.
+在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“[1]。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。
+Figure 1 图1
+Step 1 - Understand the problem and establish design scope
+步骤 1 - 理解问题并确定设计范围
+The first set of clarification questions are to understand what the interviewer has in mind when she asks you to design a news feed system. At the very least, you should figure out what features to support. Here is an example of candidate-interviewer interaction:
+第一组澄清问题是了解面试官在请你设计新闻推送系统时心里想表达什么。至少，你应该弄清楚需要支持哪些功能。以下是候选人与面试官互动的一个示例：
+Candidate: Is this a mobile app? Or a web app? Or both?
+候选人：这是移动应用吗？或者网页应用？还是两者都有？
+Interviewer: Both
+采访者 ：两者
+Candidate: What are the important features?
+候选人 ：有哪些重要特征？
+Interview: A user can publish a post and see her friends’ posts on the news feed page.
+采访： 用户可以发布帖子，并在新闻推送页面查看好友的帖子。
+Candidate: Is the news feed sorted by reverse chronological order or any particular order such as topic scores? For instance, posts from your close friends have higher scores.
+候选人 ：新闻推送是按倒时间顺序排序，还是按主题分数等特定顺序排列？例如，你亲密朋友的帖子得分更高。
+Interviewer: To keep things simple, let us assume the feed is sorted by reverse chronological order.
+采访者 ：为了简化起见，我们假设信息流是按倒序时间排序的。
+Candidate: How many friends can a user have?
+候选人：用户最多能有多少个朋友？
+Interviewer: 5000
+采访者：5000
+Candidate: What is the traffic volume?
+候选人 ：流量是多少？
+Interviewer: 10 million DAU
+采访者 ：1000 万 DAU
+Candidate: Can feed contain images, videos, or just text?
+候选人 ：信息流可以包含图片、视频，还是仅包含文本？
+Interviewer: It can contain media files, including both images and videos.
+采访者 ：它可以包含媒体文件，包括图片和视频。
+Now you have gathered the requirements, we focus on designing the system.
+既然你已经收集了需求，我们就专注于系统的设计。
+Step 2 - Propose high-level design and get buy-in
+步骤二——提出高层次设计并获得支持。
+The design is divided into two flows: feed publishing and news feed building.
+设计分为两个流程：信息流发布和新闻信息流构建。
+Feed publishing: when a user publishes a post, corresponding data is written into cache and database. A post is populated to her friends’ news feed.
+订阅发布：当用户发布帖子时，相应数据会写入缓存和数据库。一条帖子被刷新到她朋友的动态消息里。
+Newsfeed building: for simplicity, let us assume the news feed is built by aggregating friends’ posts in reverse chronological order.
+动态消息构建：为了简化起见，我们假设新闻动态是通过按倒时间顺序将朋友的帖子汇总而成。
+Newsfeed APIs 新闻源 API
+The news feed APIs are the primary ways for clients to communicate with servers. Those APIs are HTTP based that allow clients to perform actions, which include posting a status, retrieving news feed, adding friends, etc. We discuss two most important APIs: feed publishing API and news feed retrieval API.
+新闻源 API 是客户端与服务器通信的主要方式。这些 API 基于 HTTP，允许客户端执行操作，包括发布状态、获取新闻推送、添加好友等。我们讨论两个最重要的 API：信息流发布 API 和新闻信息源检索 API。
+Feed publishing API 订阅发布 API
+To publish a post, a HTTP POST request will be sent to the server. The API is shown below:
+要发布帖子，将向服务器发送一个 HTTP POST 请求。API 如下所示：
+POST /v1/me/feed
+Params: 参数：
+content: content is the text of the post.
+内容：内容是帖子的文本。
+auth_token: it is used to authenticate API requests.
+auth_token：它用于验证 API 请求。
+Newsfeed retrieval API Newsfeed 检索 API
+The API to retrieve news feed is shown below:
+用于检索新闻源的 API 如下所示：
+GET /v1/me/feed 获取 /v1/me/feed
+Params: 参数：
+auth_token: it is used to authenticate API requests.
+auth_token：它用于验证 API 请求。
+Feed publishing 订阅发布
+Figure 2 shows the high-level design of the feed publishing flow.
+图2展示了订阅发布流程的宏观设计。
+Figure 2 图2
+User: a user can view news feeds on a browser or mobile app. A user makes a post with content “Hello” through API:
+用户：用户可以在浏览器或移动应用上查看新闻推送。用户通过 API 发布了内容为“Hello”的帖子：
+/v1/me/feed?content=Hello&amp;auth_token={auth_token}
+/v1/me/feed？content=Hello&amp;auth_token={auth_token}
+Load balancer: distribute traffic to web servers.
+负载均衡器：将流量分配到 Web 服务器。
+Web servers: web servers redirect traffic to different internal services.
+Web 服务器：Web 服务器将流量重定向到不同的内部服务。
+Post service: persist post in the database and cache.
+POST 服务：将 post 持久化到数据库和缓存中。
+Fanout service: push new content to friends’ news feed. Newsfeed data is stored in the cache for fast retrieval.
+Fanout 服务：向朋友的动态推送新内容。新闻推送数据被存储在缓存中，以便快速检索。
+Notification service: inform friends that new content is available and send out push notifications.
+通知服务：通知朋友新内容可用并发送推送通知。
+Newsfeed building 新闻推送构建
+In this section, we discuss how news feed is built behind the scenes. Figure 3 shows the high-level design:
+在本节中，我们将讨论新闻推送在幕后是如何构建的。图3展示了高层设计：
+Figure 3 图3
+User: a user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed.
+用户：用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed。
+Load balancer: load balancer redirects traffic to web servers.
+负载均衡器：负载均衡器将流量重定向到 Web 服务器。
+Web servers: web servers route requests to newsfeed service.
+Web 服务器：Web 服务器将请求路由到新闻源服务。
+Newsfeed service: news feed service fetches news feed from the cache.
+新闻源服务：新闻源服务从缓存中获取新闻源。
+Newsfeed cache: store news feed IDs needed to render the news feed.
+新闻源缓存：用于渲染新闻源所需的商店新闻源 ID。
+Step 3 - Design deep dive
+步骤3——设计深度探索
+The high-level design briefly covered two flows: feed publishing and news feed building. Here, we discuss those topics in more depth.
+高层设计简要涵盖了两个流程：新闻发布和新闻推送构建。在这里，我们将更深入地讨论这些话题。
+Feed publishing deep dive
+订阅发布深度分析
+Figure 4 outlines the detailed design for feed publishing. We have discussed most of components in high-level design, and we will focus on two components: web servers and fanout service.
+图 4 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。
+Figure 4 图4
+Web servers Web 服务器
+Besides communicating with clients, web servers enforce authentication and rate-limiting. Only users signed in with valid auth_token are allowed to make posts. The system limits the number of posts a user can make within a certain period, vital to prevent spam and abusive content.
+除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。
+Fanout service Fanout 服务
+Fanout is the process of delivering a post to all friends. Two types of fanout models are: fanout on write (also called push model) and fanout on read (also called pull model). Both models have pros and cons. We explain their workflows and explore the best approach to support our system.
+Fanout 是向所有朋友发送帖子的过程。扇出模型有两种类型：写入扇出（也称为推送模型）和读出扇出（也称为拉取模型）。这两种型号各有优缺点。我们会解释他们的工作流程，并探索支持我们系统的最佳方式。
+Fanout on write. With this approach, news feed is pre-computed during write time. A new post is delivered to friends’ cache immediately after it is published.
+写入时用 Fanout 进行。 采用这种方法，新闻推送在写入时就已提前计算。新帖子发布后会立即被送到好友缓存中。
+Pros: 优点：
+The news feed is generated in real-time and can be pushed to friends immediately.
+新闻推送实时生成，可以立即推送给朋友。
+Fetching news feed is fast because the news feed is pre-computed during write time.
+获取新闻源之所以快速，是因为新闻源在写入时已预先计算好。
+Cons: 缺点：
+If a user has many friends, fetching the friend list and generating news feeds for all of them are slow and time consuming. It is called hotkey problem.
+如果用户有很多朋友，获取好友列表并为所有人生成新闻推送既慢又耗时。这叫做快捷键问题。
+For inactive users or those rarely log in, pre-computing news feeds waste computing resources.
+对于不活跃的用户或很少登录的用户来说，预先计算新闻推送会浪费计算资源。
+Fanout on read. The news feed is generated during read time. This is an on-demand model. Recent posts are pulled when a user loads her home page.
+已读 ，已读。新闻推送在阅读时间内生成。这是一个按需模式。当用户加载主页时，最近的帖子会被拉取。
+Pros: 优点：
+For inactive users or those who rarely log in, fanout on read works better because it will not waste computing resources on them.
+对于不活跃的用户或很少登录的用户，读出时的扇出效果更好，因为它不会浪费计算资源。
+Data is not pushed to friends so there is no hotkey problem.
+数据不会被推送到朋友那里，所以没有快捷键问题。
+Cons: 缺点：
+Fetching the news feed is slow as the news feed is not pre-computed.
+获取新闻源较慢，因为新闻源不是预先计算好的。
+We adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them. Since fetching the news feed fast is crucial, we use a push model for the majority of users. For celebrities or users who have many friends/followers, we let followers pull news content on-demand to avoid system overload. Consistent hashing is a useful technique to mitigate the hotkey problem as it helps to distribute requests/data more evenly.
+我们采用混合方法，既能兼顾两者，又避免其中的陷阱。由于快速获取新闻推送至关重要，我们对大多数用户采用推送模式。对于拥有众多朋友/关注者的用户，我们允许关注者按需拉取新闻内容，以避免系统过载。一致哈希是一种有效缓解热键问题的技术，因为它有助于更均匀地分配请求和数据。
+Let us take a close look at the fanout service as shown in Figure 5.
+让我们仔细看看图5所示的扇形服务。
+Figure 5 图 5
+The fanout service works as follows:
+该出台服务的工作方式如下：
+1. Fetch friend IDs from the graph database. Graph databases are suited for managing friend relationship and friend recommendations. Interested readers wishing to learn more about this concept should refer to the reference material [2].
+1. 从图数据库获取好友 ID。图数据库适合管理好友关系和推荐。有兴趣了解这一概念的读者应参考参考资料[2]。
+2. Get friends info from the user cache. The system then filters out friends based on user settings. For example, if you mute someone, her posts will not show up on your news feed even though you are still friends. Another reason why posts may not show is that a user could selectively share information with specific friends or hide it from other people.
+2. 从用户缓存中获取好友信息。系统随后根据用户设置筛选出好友。比如，如果你静音了某个人，她的帖子就不会出现在你的动态消息里，尽管你们仍然是朋友。帖子不显示的另一个原因是用户可能选择性地与特定朋友分享信息，或对他人隐藏信息。
+3. Send friends list and new post ID to the message queue.
+3. 将好友列表和新帖子 ID 发送到消息队列。
+4. Fanout workers fetch data from the message queue and store news feed data in the news feed cache. You can think of the news feed cache as a &lt;post_id, user_id&gt; mapping table. Whenever a new post is made, it will be appended to the news feed table as shown in Figure 6. The memory consumption can become very large if we store the entire user and post objects in the cache. Thus, only IDs are stored. To keep the memory size small, we set a configurable limit. The chance of a user scrolling through thousands of posts in news feed is slim. Most users are only interested in the latest content, so the cache miss rate is low.
+4. Fanout 工作者从消息队列中获取数据，并将新闻推送数据存储在新闻推送缓存中。你可以把新闻推送缓存想象成一个 &lt;post_id、user_id&gt; 的映射表。每当发布新帖子时，它都会被附加到新闻推送表中，如图 6 所示。如果我们把整个用户都存储在缓存中并发布对象，内存消耗可能会非常大。因此，只存储 ID。为了保持内存容量较小，我们设置了一个可配置的限制。用户在新闻推送中浏览成千上万条帖子的可能性很低。大多数用户只对最新内容感兴趣，因此缓存未命中率较低。
+5. Store &lt;post_id, user_id &gt; in news feed cache. Figure 6 shows an example of what the news feed looks like in cache.
+5. 在新闻源缓存中存储 &lt;post_id，user_id &gt;。图 6 展示了缓存中新闻推送的示例。
+post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id Figure 6 图6
+Newsfeed retrieval deep dive
+新闻推送检索深度分析
+Figure 7 illustrates the detailed design for news feed retrieval.
+图 7 展示了新闻推送检索的详细设计。
+Figure 7 图7
+As shown in Figure 7, media content (images, videos, etc.) are stored in CDN for fast retrieval. Let us look at how a client retrieves news feed.
+如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。
+1. A user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed
+1. 用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed
+2. The load balancer redistributes requests to web servers.
+2. 负载均衡器将请求重新分配到 Web 服务器。
+3. Web servers call the news feed service to fetch news feeds.
+3. Web 服务器调用新闻推送服务以获取推送。
+4. News feed service gets a list post IDs from the news feed cache.
+4. 新闻推送服务从新闻推送缓存获取帖子 ID 列表。
+5. A user’s news feed is more than just a list of feed IDs. It contains username, profile picture, post content, post image, etc. Thus, the news feed service fetches the complete user and post objects from caches (user cache and post cache) to construct the fully hydrated news feed.
+5. 用户的新闻推送不仅仅是一条信息流 ID 列表。它包含用户名、头像、帖子内容、帖子图片等。因此，新闻推送服务会从缓存（用户缓存和帖子缓存）中获取完整的用户和帖子对象，构建完全水合的新闻推送。
+6. The fully hydrated news feed is returned in JSON format back to the client for rendering.
+6. 完全填充好的新闻源以 JSON 格式返回客户端进行渲染。
+Cache architecture 缓存架构
+Cache is extremely important for a news feed system. We divide the cache tier into 5 layers as shown in Figure 8.
+缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如图8所示。
+Figure 8 图8
+News Feed: It stores IDs of news feeds.
+新闻推送：它存储新闻推送的 ID。
+Content: It stores every post data. Popular content is stored in hot cache.
+内容：它存储所有帖子数据。热门内容存储在热缓存中。
+Social Graph: It stores user relationship data.
+社交图谱：它存储用户关系数据。
+Action: It stores info about whether a user liked a post, replied a post, or took other actions on a post.
+操作：它会存储用户是否点赞帖子、回复帖子或对帖子采取了其他行为的信息。
+Counters: It stores counters for like, reply, follower, following, etc.
+计数器：它存储点赞、回复、关注、关注等计数器。
+Step 4 - Wrap up
+步骤4——收尾
+In this chapter, we designed a news feed system. Our design contains two flows: feed publishing and news feed retrieval.
+在本章中，我们设计了一个新闻推送系统。我们的设计包含两个流程：信息流发布和新闻信息流检索。
+Like any system design interview questions, there is no perfect way to design a system. Every company has its unique constraints, and you must design a system to fit those constraints. Understanding the tradeoffs of your design and technology choices are important. If there are a few minutes left, you can talk about scalability issues. To avoid duplicated discussion, only high-level talking points are listed below.
+就像任何系统设计面试问题一样，没有完美的系统设计方式。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。理解设计和技术选择的权衡非常重要。如果剩下几分钟，你们可以讨论可扩展性的问题。为避免重复讨论，以下仅列出高层次的谈话要点。
+Scaling the database: 数据库扩展：
+Vertical scaling vs Horizontal scaling
+垂直缩放与水平缩放
+SQL vs NoSQL SQL 与 NoSQL 的区别
+Master-slave replication
+主从复制
+Read replicas 读取副本
+Consistency models 一致性模型
+Database sharding 数据库分片
+Other talking points: 其他讨论点：
+Keep web tier stateless
+保持网页层级无状态
+Cache data as much as you can
+尽可能缓存数据
+Support multiple data centers
+支持多个数据中心
+Loosely coupled components with message queues
+带有消息队列的松耦合组件
+Monitor key metrics. For instance, QPS during peak hours and latency while users refreshing their news feed are interesting to monitor.
+监控关键指标。例如，高峰时段的 QPS 以及用户刷新新闻推送时的延迟，值得监测。
+Congratulations on getting this far! Now give yourself a pat on the back. Good job!
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+Reference materials 参考材料
+[1] How News Feed Works:
+[1] 新闻推送的工作原理：
+https://www.facebook.com/help/327131014036297/
+[2] Friend of Friend recommendations Neo4j and SQL Sever:
+[2] Friend of Friend 推荐 Neo4j 和 SQL Sever：
+http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -135,7 +786,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=d0864e6378"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=6adec80350"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -276,7 +927,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=d0864e6378" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=6adec80350" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -289,7 +940,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=d0864e6378" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=6adec80350" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -297,7 +948,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=d0864e6378" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=6adec80350" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -305,7 +956,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=d0864e6378" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=6adec80350" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -313,7 +964,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=d0864e6378" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=6adec80350" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -321,7 +972,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=d0864e6378" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=6adec80350" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -329,7 +980,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=d0864e6378" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=6adec80350" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -337,7 +988,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=d0864e6378" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=6adec80350" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -345,7 +996,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=d0864e6378" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=6adec80350" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -353,7 +1004,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=d0864e6378" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=6adec80350" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -361,7 +1012,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=d0864e6378" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=6adec80350" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -369,7 +1020,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=d0864e6378" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=6adec80350" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -377,7 +1028,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=d0864e6378" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=6adec80350" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -385,7 +1036,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=d0864e6378" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=6adec80350" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -393,7 +1044,7 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=d0864e6378" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=6adec80350" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -977,7 +1628,260 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
 <p class="study-links"><a href="/design-notes/cases/ch11/#word-original">Word 正文</a> <a href="/design-notes/cases/ch11/#review">术语速查</a> <a href="/design-notes/cases/ch11/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch11/#study-points">知识点清单</a> <a href="/design-notes/cases/ch11/#relations">逻辑关系</a> <a href="/design-notes/cases/ch11/#mixups">易混淆点</a> <a href="/design-notes/cases/ch11/#takeaway">一句话总结</a></p>
 <h2 id="word-original">Word 正文完整对照<a class="td-heading-self-link" href="#word-original" aria-label="链接到此标题"></a>
 </h2>
-<!-- raw HTML omitted -->
+<div class="word-original">
+<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
+<p data-word-paragraph="1">Design A News Feed System<br>
+设计新闻推送系统</p>
+<p data-word-paragraph="2">In this chapter, you are asked to design a news feed system. What is news feed? According to the Facebook help page, “News feed is the constantly updating list of stories in the middle of your home page. News Feed includes status updates, photos, videos, links, app activity, and likes from people, pages, and groups that you follow on Facebook” [1]. This is a popular interview question. Similar questions commonly asked are to: design Facebook news feed, Instagram feed, Twitter timeline, etc.<br>
+在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“[1]。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。</p>
+<p data-word-paragraph="3">Figure 1  图1</p>
+<p data-word-paragraph="4">Step 1 - Understand the problem and establish design scope<br>
+步骤 1 - 理解问题并确定设计范围</p>
+<p data-word-paragraph="5">The first set of clarification questions are to understand what the interviewer has in mind when she asks you to design a news feed system. At the very least, you should figure out what features to support. Here is an example of candidate-interviewer interaction:<br>
+第一组澄清问题是了解面试官在请你设计新闻推送系统时心里想表达什么。至少，你应该弄清楚需要支持哪些功能。以下是候选人与面试官互动的一个示例：</p>
+<p data-word-paragraph="6">Candidate: Is this a mobile app? Or a web app? Or both?<br>
+候选人：这是移动应用吗？或者网页应用？还是两者都有？<br>
+Interviewer: Both<br>
+采访者 ：两者</p>
+<p data-word-paragraph="7">Candidate: What are the important features?<br>
+候选人 ：有哪些重要特征？<br>
+Interview: A user can publish a post and see her friends’ posts on the news feed page.<br>
+采访： 用户可以发布帖子，并在新闻推送页面查看好友的帖子。</p>
+<p data-word-paragraph="8">Candidate: Is the news feed sorted by reverse chronological order or any particular order such as topic scores? For instance, posts from your close friends have higher scores.<br>
+候选人 ：新闻推送是按倒时间顺序排序，还是按主题分数等特定顺序排列？例如，你亲密朋友的帖子得分更高。<br>
+Interviewer: To keep things simple, let us assume the feed is sorted by reverse chronological order.<br>
+采访者 ：为了简化起见，我们假设信息流是按倒序时间排序的。</p>
+<p data-word-paragraph="9">Candidate: How many friends can a user have?<br>
+候选人：用户最多能有多少个朋友？<br>
+Interviewer: 5000<br>
+采访者：5000</p>
+<p data-word-paragraph="10">Candidate: What is the traffic volume?<br>
+候选人 ：流量是多少？<br>
+Interviewer: 10 million DAU<br>
+采访者 ：1000 万 DAU</p>
+<p data-word-paragraph="11">Candidate: Can feed contain images, videos, or just text?<br>
+候选人 ：信息流可以包含图片、视频，还是仅包含文本？<br>
+Interviewer: It can contain media files, including both images and videos.<br>
+采访者 ：它可以包含媒体文件，包括图片和视频。</p>
+<p data-word-paragraph="12">Now you have gathered the requirements, we focus on designing the system.<br>
+既然你已经收集了需求，我们就专注于系统的设计。</p>
+<p data-word-paragraph="13">Step 2 - Propose high-level design and get buy-in<br>
+步骤二——提出高层次设计并获得支持。</p>
+<p data-word-paragraph="14">The design is divided into two flows: feed publishing and news feed building.<br>
+设计分为两个流程：信息流发布和新闻信息流构建。</p>
+<p data-word-paragraph="15">Feed publishing: when a user publishes a post, corresponding data is written into cache and database. A post is populated to her friends’ news feed.<br>
+订阅发布：当用户发布帖子时，相应数据会写入缓存和数据库。一条帖子被刷新到她朋友的动态消息里。</p>
+<p data-word-paragraph="16">Newsfeed building: for simplicity, let us assume the news feed is built by aggregating friends’ posts in reverse chronological order.<br>
+动态消息构建：为了简化起见，我们假设新闻动态是通过按倒时间顺序将朋友的帖子汇总而成。</p>
+<p data-word-paragraph="17">Newsfeed APIs  新闻源 API</p>
+<p data-word-paragraph="18">The news feed APIs are the primary ways for clients to communicate with servers. Those APIs are HTTP based that allow clients to perform actions, which include posting a status, retrieving news feed, adding friends, etc. We discuss two most important APIs: feed publishing API and news feed retrieval API.<br>
+新闻源 API 是客户端与服务器通信的主要方式。这些 API 基于 HTTP，允许客户端执行操作，包括发布状态、获取新闻推送、添加好友等。我们讨论两个最重要的 API：信息流发布 API 和新闻信息源检索 API。</p>
+<p data-word-paragraph="19">Feed publishing API  订阅发布 API</p>
+<p data-word-paragraph="20">To publish a post, a HTTP POST request will be sent to the server. The API is shown below:<br>
+要发布帖子，将向服务器发送一个 HTTP POST 请求。API 如下所示：</p>
+<p data-word-paragraph="21">POST /v1/me/feed</p>
+<p data-word-paragraph="22">Params:  参数：</p>
+<p data-word-paragraph="23">content: content is the text of the post.<br>
+内容：内容是帖子的文本。</p>
+<p data-word-paragraph="24">auth_token: it is used to authenticate API requests.<br>
+auth_token：它用于验证 API 请求。</p>
+<p data-word-paragraph="25">Newsfeed retrieval API  Newsfeed 检索 API</p>
+<p data-word-paragraph="26">The API to retrieve news feed is shown below:<br>
+用于检索新闻源的 API 如下所示：</p>
+<p data-word-paragraph="27">GET /v1/me/feed  获取 /v1/me/feed</p>
+<p data-word-paragraph="28">Params:  参数：</p>
+<p data-word-paragraph="29">auth_token: it is used to authenticate API requests.<br>
+auth_token：它用于验证 API 请求。</p>
+<p data-word-paragraph="30">Feed publishing  订阅发布</p>
+<p data-word-paragraph="31">Figure 2 shows the high-level design of the feed publishing flow.<br>
+图2展示了订阅发布流程的宏观设计。</p>
+<p data-word-paragraph="32">Figure 2  图2</p>
+<p data-word-paragraph="33">User: a user can view news feeds on a browser or mobile app. A user makes a post with content “Hello” through API:<br>
+用户：用户可以在浏览器或移动应用上查看新闻推送。用户通过 API 发布了内容为“Hello”的帖子：</p>
+<p data-word-paragraph="34">/v1/me/feed?content=Hello&amp;auth_token={auth_token}<br>
+/v1/me/feed？content=Hello&amp;auth_token={auth_token}</p>
+<p data-word-paragraph="35">Load balancer: distribute traffic to web servers.<br>
+负载均衡器：将流量分配到 Web 服务器。</p>
+<p data-word-paragraph="36">Web servers: web servers redirect traffic to different internal services.<br>
+Web 服务器：Web 服务器将流量重定向到不同的内部服务。</p>
+<p data-word-paragraph="37">Post service: persist post in the database and cache.<br>
+POST 服务：将 post 持久化到数据库和缓存中。</p>
+<p data-word-paragraph="38">Fanout service: push new content to friends’ news feed. Newsfeed data is stored in the cache for fast retrieval.<br>
+Fanout 服务：向朋友的动态推送新内容。新闻推送数据被存储在缓存中，以便快速检索。</p>
+<p data-word-paragraph="39">Notification service: inform friends that new content is available and send out push notifications.<br>
+通知服务：通知朋友新内容可用并发送推送通知。</p>
+<p data-word-paragraph="40">Newsfeed building  新闻推送构建</p>
+<p data-word-paragraph="41">In this section, we discuss how news feed is built behind the scenes. Figure 3 shows the high-level design:<br>
+在本节中，我们将讨论新闻推送在幕后是如何构建的。图3展示了高层设计：</p>
+<p data-word-paragraph="42">Figure 3  图3</p>
+<p data-word-paragraph="43">User: a user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed.<br>
+用户：用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed。</p>
+<p data-word-paragraph="44">Load balancer: load balancer redirects traffic to web servers.<br>
+负载均衡器：负载均衡器将流量重定向到 Web 服务器。</p>
+<p data-word-paragraph="45">Web servers: web servers route requests to newsfeed service.<br>
+Web 服务器：Web 服务器将请求路由到新闻源服务。</p>
+<p data-word-paragraph="46">Newsfeed service: news feed service fetches news feed from the cache.<br>
+新闻源服务：新闻源服务从缓存中获取新闻源。</p>
+<p data-word-paragraph="47">Newsfeed cache: store news feed IDs needed to render the news feed.<br>
+新闻源缓存：用于渲染新闻源所需的商店新闻源 ID。</p>
+<p data-word-paragraph="48">Step 3 - Design deep dive<br>
+步骤3——设计深度探索</p>
+<p data-word-paragraph="49">The high-level design briefly covered two flows: feed publishing and news feed building. Here, we discuss those topics in more depth.<br>
+高层设计简要涵盖了两个流程：新闻发布和新闻推送构建。在这里，我们将更深入地讨论这些话题。</p>
+<p data-word-paragraph="50">Feed publishing deep dive<br>
+订阅发布深度分析</p>
+<p data-word-paragraph="51">Figure 4 outlines the detailed design for feed publishing. We have discussed most of components in high-level design, and we will focus on two components: web servers and fanout service.<br>
+图 4 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。</p>
+<p data-word-paragraph="52">Figure 4  图4</p>
+<p data-word-paragraph="53">Web servers  Web 服务器</p>
+<p data-word-paragraph="54">Besides communicating with clients, web servers enforce authentication and rate-limiting. Only users signed in with valid auth_token are allowed to make posts. The system limits the number of posts a user can make within a certain period, vital to prevent spam and abusive content.<br>
+除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。</p>
+<p data-word-paragraph="55">Fanout service  Fanout 服务</p>
+<p data-word-paragraph="56">Fanout is the process of delivering a post to all friends. Two types of fanout models are: fanout on write (also called push model) and fanout on read (also called pull model). Both models have pros and cons. We explain their workflows and explore the best approach to support our system.<br>
+Fanout 是向所有朋友发送帖子的过程。扇出模型有两种类型：写入扇出（也称为推送模型）和读出扇出（也称为拉取模型）。这两种型号各有优缺点。我们会解释他们的工作流程，并探索支持我们系统的最佳方式。</p>
+<p data-word-paragraph="57">Fanout on write. With this approach, news feed is pre-computed during write time. A new post is delivered to friends’ cache immediately after it is published.<br>
+写入时用 Fanout 进行。 采用这种方法，新闻推送在写入时就已提前计算。新帖子发布后会立即被送到好友缓存中。</p>
+<p data-word-paragraph="58">Pros:  优点：</p>
+<p data-word-paragraph="59">The news feed is generated in real-time and can be pushed to friends immediately.<br>
+新闻推送实时生成，可以立即推送给朋友。</p>
+<p data-word-paragraph="60">Fetching news feed is fast because the news feed is pre-computed during write time.<br>
+获取新闻源之所以快速，是因为新闻源在写入时已预先计算好。</p>
+<p data-word-paragraph="61">Cons:  缺点：</p>
+<p data-word-paragraph="62">If a user has many friends, fetching the friend list and generating news feeds for all of them are slow and time consuming. It is called hotkey problem.<br>
+如果用户有很多朋友，获取好友列表并为所有人生成新闻推送既慢又耗时。这叫做快捷键问题。</p>
+<p data-word-paragraph="63">For inactive users or those rarely log in, pre-computing news feeds waste computing resources.<br>
+对于不活跃的用户或很少登录的用户来说，预先计算新闻推送会浪费计算资源。</p>
+<p data-word-paragraph="64">Fanout on read. The news feed is generated during read time. This is an on-demand model. Recent posts are pulled when a user loads her home page.<br>
+已读 ，已读。新闻推送在阅读时间内生成。这是一个按需模式。当用户加载主页时，最近的帖子会被拉取。</p>
+<p data-word-paragraph="65">Pros:  优点：</p>
+<p data-word-paragraph="66">For inactive users or those who rarely log in, fanout on read works better because it will not waste computing resources on them.<br>
+对于不活跃的用户或很少登录的用户，读出时的扇出效果更好，因为它不会浪费计算资源。</p>
+<p data-word-paragraph="67">Data is not pushed to friends so there is no hotkey problem.<br>
+数据不会被推送到朋友那里，所以没有快捷键问题。</p>
+<p data-word-paragraph="68">Cons:  缺点：</p>
+<p data-word-paragraph="69">Fetching the news feed is slow as the news feed is not pre-computed.<br>
+获取新闻源较慢，因为新闻源不是预先计算好的。</p>
+<p data-word-paragraph="70">We adopt a hybrid approach to get benefits of both approaches and avoid pitfalls in them. Since fetching the news feed fast is crucial, we use a push model for the majority of users. For celebrities or users who have many friends/followers, we let followers pull news content on-demand to avoid system overload. Consistent hashing is a useful technique to mitigate the hotkey problem as it helps to distribute requests/data more evenly.<br>
+我们采用混合方法，既能兼顾两者，又避免其中的陷阱。由于快速获取新闻推送至关重要，我们对大多数用户采用推送模式。对于拥有众多朋友/关注者的用户，我们允许关注者按需拉取新闻内容，以避免系统过载。一致哈希是一种有效缓解热键问题的技术，因为它有助于更均匀地分配请求和数据。</p>
+<p data-word-paragraph="71">Let us take a close look at the fanout service as shown in Figure 5.<br>
+让我们仔细看看图5所示的扇形服务。</p>
+<p data-word-paragraph="72">Figure 5  图 5</p>
+<p data-word-paragraph="73">The fanout service works as follows:<br>
+该出台服务的工作方式如下：</p>
+<p data-word-paragraph="74">1. Fetch friend IDs from the graph database. Graph databases are suited for managing friend relationship and friend recommendations. Interested readers wishing to learn more about this concept should refer to the reference material [2].<br>
+1. 从图数据库获取好友 ID。图数据库适合管理好友关系和推荐。有兴趣了解这一概念的读者应参考参考资料[2]。</p>
+<p data-word-paragraph="75">2. Get friends info from the user cache. The system then filters out friends based on user settings. For example, if you mute someone, her posts will not show up on your news feed even though you are still friends. Another reason why posts may not show is that a user could selectively share information with specific friends or hide it from other people.<br>
+2. 从用户缓存中获取好友信息。系统随后根据用户设置筛选出好友。比如，如果你静音了某个人，她的帖子就不会出现在你的动态消息里，尽管你们仍然是朋友。帖子不显示的另一个原因是用户可能选择性地与特定朋友分享信息，或对他人隐藏信息。</p>
+<p data-word-paragraph="76">3. Send friends list and new post ID to the message queue.<br>
+3. 将好友列表和新帖子 ID 发送到消息队列。</p>
+<p data-word-paragraph="77">4. Fanout workers fetch data from the message queue and store news feed data in the news feed cache. You can think of the news feed cache as a &lt;post_id, user_id&gt; mapping table. Whenever a new post is made, it will be appended to the news feed table as shown in Figure 6. The memory consumption can become very large if we store the entire user and post objects in the cache. Thus, only IDs are stored. To keep the memory size small, we set a configurable limit. The chance of a user scrolling through thousands of posts in news feed is slim. Most users are only interested in the latest content, so the cache miss rate is low.<br>
+4. Fanout 工作者从消息队列中获取数据，并将新闻推送数据存储在新闻推送缓存中。你可以把新闻推送缓存想象成一个 &lt;post_id、user_id&gt; 的映射表。每当发布新帖子时，它都会被附加到新闻推送表中，如图 6 所示。如果我们把整个用户都存储在缓存中并发布对象，内存消耗可能会非常大。因此，只存储 ID。为了保持内存容量较小，我们设置了一个可配置的限制。用户在新闻推送中浏览成千上万条帖子的可能性很低。大多数用户只对最新内容感兴趣，因此缓存未命中率较低。</p>
+<p data-word-paragraph="78">5. Store &lt;post_id, user_id &gt; in news feed cache. Figure 6 shows an example of what the news feed looks like in cache.<br>
+5. 在新闻源缓存中存储 &lt;post_id，user_id &gt;。图 6 展示了缓存中新闻推送的示例。</p>
+<table class="word-original-table">
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+<tr>
+<td>post_id</td>
+<td>user_id</td>
+</tr>
+</table>
+<p data-word-paragraph="79">Figure 6  图6</p>
+<p data-word-paragraph="80">Newsfeed retrieval deep dive<br>
+新闻推送检索深度分析</p>
+<p data-word-paragraph="81">Figure 7 illustrates the detailed design for news feed retrieval.<br>
+图 7 展示了新闻推送检索的详细设计。</p>
+<p data-word-paragraph="82">Figure 7  图7</p>
+<p data-word-paragraph="83">As shown in Figure 7, media content (images, videos, etc.) are stored in CDN for fast retrieval. Let us look at how a client retrieves news feed.<br>
+如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。</p>
+<p data-word-paragraph="84">1. A user sends a request to retrieve her news feed. The request looks like this: /v1/me/feed<br>
+1. 用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed</p>
+<p data-word-paragraph="85">2. The load balancer redistributes requests to web servers.<br>
+2. 负载均衡器将请求重新分配到 Web 服务器。</p>
+<p data-word-paragraph="86">3. Web servers call the news feed service to fetch news feeds.<br>
+3. Web 服务器调用新闻推送服务以获取推送。</p>
+<p data-word-paragraph="87">4. News feed service gets a list post IDs from the news feed cache.<br>
+4. 新闻推送服务从新闻推送缓存获取帖子 ID 列表。</p>
+<p data-word-paragraph="88">5. A user’s news feed is more than just a list of feed IDs. It contains username, profile picture, post content, post image, etc. Thus, the news feed service fetches the complete user and post objects from caches (user cache and post cache) to construct the fully hydrated news feed.<br>
+5. 用户的新闻推送不仅仅是一条信息流 ID 列表。它包含用户名、头像、帖子内容、帖子图片等。因此，新闻推送服务会从缓存（用户缓存和帖子缓存）中获取完整的用户和帖子对象，构建完全水合的新闻推送。</p>
+<p data-word-paragraph="89">6. The fully hydrated news feed is returned in JSON format back to the client for rendering.<br>
+6. 完全填充好的新闻源以 JSON 格式返回客户端进行渲染。</p>
+<p data-word-paragraph="90">Cache architecture  缓存架构</p>
+<p data-word-paragraph="91">Cache is extremely important for a news feed system. We divide the cache tier into 5 layers as shown in Figure 8.<br>
+缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如图8所示。</p>
+<p data-word-paragraph="92">Figure 8  图8</p>
+<p data-word-paragraph="93">News Feed: It stores IDs of news feeds.<br>
+新闻推送：它存储新闻推送的 ID。</p>
+<p data-word-paragraph="94">Content: It stores every post data. Popular content is stored in hot cache.<br>
+内容：它存储所有帖子数据。热门内容存储在热缓存中。</p>
+<p data-word-paragraph="95">Social Graph: It stores user relationship data.<br>
+社交图谱：它存储用户关系数据。</p>
+<p data-word-paragraph="96">Action: It stores info about whether a user liked a post, replied a post, or took other actions on a post.<br>
+操作：它会存储用户是否点赞帖子、回复帖子或对帖子采取了其他行为的信息。</p>
+<p data-word-paragraph="97">Counters: It stores counters for like, reply, follower, following, etc.<br>
+计数器：它存储点赞、回复、关注、关注等计数器。</p>
+<p data-word-paragraph="98">Step 4 - Wrap up<br>
+步骤4——收尾</p>
+<p data-word-paragraph="99">In this chapter, we designed a news feed system. Our design contains two flows: feed publishing and news feed retrieval.<br>
+在本章中，我们设计了一个新闻推送系统。我们的设计包含两个流程：信息流发布和新闻信息流检索。</p>
+<p data-word-paragraph="100">Like any system design interview questions, there is no perfect way to design a system. Every company has its unique constraints, and you must design a system to fit those constraints. Understanding the tradeoffs of your design and technology choices are important. If there are a few minutes left, you can talk about scalability issues. To avoid duplicated discussion, only high-level talking points are listed below.<br>
+就像任何系统设计面试问题一样，没有完美的系统设计方式。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。理解设计和技术选择的权衡非常重要。如果剩下几分钟，你们可以讨论可扩展性的问题。为避免重复讨论，以下仅列出高层次的谈话要点。</p>
+<p data-word-paragraph="101">Scaling the database:  数据库扩展：</p>
+<p data-word-paragraph="102">Vertical scaling vs Horizontal scaling<br>
+垂直缩放与水平缩放</p>
+<p data-word-paragraph="103">SQL vs NoSQL  SQL 与 NoSQL 的区别</p>
+<p data-word-paragraph="104">Master-slave replication<br>
+主从复制</p>
+<p data-word-paragraph="105">Read replicas  读取副本</p>
+<p data-word-paragraph="106">Consistency models  一致性模型</p>
+<p data-word-paragraph="107">Database sharding  数据库分片</p>
+<p data-word-paragraph="108">Other talking points:  其他讨论点：</p>
+<p data-word-paragraph="109">Keep web tier stateless<br>
+保持网页层级无状态</p>
+<p data-word-paragraph="110">Cache data as much as you can<br>
+尽可能缓存数据</p>
+<p data-word-paragraph="111">Support multiple data centers<br>
+支持多个数据中心</p>
+<p data-word-paragraph="112">Loosely coupled components with message queues<br>
+带有消息队列的松耦合组件</p>
+<p data-word-paragraph="113">Monitor key metrics. For instance, QPS during peak hours and latency while users refreshing their news feed are interesting to monitor.<br>
+监控关键指标。例如，高峰时段的 QPS 以及用户刷新新闻推送时的延迟，值得监测。</p>
+<p data-word-paragraph="114">Congratulations on getting this far! Now give yourself a pat on the back. Good job!<br>
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<p data-word-paragraph="115">Reference materials  参考材料</p>
+<p data-word-paragraph="116">[1] How News Feed Works:<br>
+[1] 新闻推送的工作原理：<br>
+https://www.facebook.com/help/327131014036297/</p>
+<p data-word-paragraph="117">[2] Friend of Friend recommendations Neo4j and SQL Sever:<br>
+[2] Friend of Friend 推荐 Neo4j 和 SQL Sever：<br>
+http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx</p>
+</div>
 <h2 id="part-1">什么是新闻动态<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
 </h2>
 <p>Facebook 帮助页面 <a href="/design-notes/cases/ch11/#ref-1">[1]</a> 把 News Feed 描述为首页中持续更新的内容列表，包括关注的人、主页和群组发布的状态、照片、视频、链接、应用活动以及点赞等。类似的面试题还有设计 Instagram 动态和 Twitter 时间线。</p>
@@ -1615,8 +2519,8 @@ Word 正文完整对照 什么是新闻动态 Facebook 帮助页面 [1] 把 News
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.b2a24ec5639404c097fa3367c73372a1.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.5f75e01ac17c6cd47fca49a795c1e30b.json" data-td-body-bytes="3365041"
+     data-td-index-src="/design-notes/offline-search-index.zh.7ea81e6478ceafb4498fa6c6a708ec73.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3e7cb8572aca237f380c3293b66187e5.json" data-td-body-bytes="3959161"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
