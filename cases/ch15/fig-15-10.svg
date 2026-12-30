@@ -46,12 +46,13 @@
 <!-- Metadata and sync plane -->
 <g filter="url(#shadow)">
 <rect x="92" y="378" width="216" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
-<rect x="352" y="378" width="252" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
+<rect x="352" y="370" width="252" height="74" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
 <rect x="648" y="378" width="216" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
 <rect x="908" y="378" width="204" height="58" rx="9" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8"/>
 </g>
 <text x="200" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">元数据缓存</text>
-<text x="478" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">元数据库：用户 / 文件 / 版本 / 块</text>
+<text x="478" y="395" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">元数据库：用户 / 文件 / 版本 / 块</text>
+<text x="478" y="422" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13">只存描述信息，不存文件字节</text>
 <text x="756" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">通知服务（长轮询）</text>
 <text x="1010" y="407" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">离线同步队列</text>
 
@@ -67,11 +68,13 @@
 
 <!-- Storage layer -->
 <g filter="url(#shadow)">
-<rect x="260" y="666" width="276" height="40" rx="9" fill="#fff5e8" stroke="#a56a2b" stroke-width="1.8"/>
-<rect x="664" y="666" width="276" height="40" rx="9" fill="#fff5e8" stroke="#a56a2b" stroke-width="1.8"/>
+<rect x="260" y="656" width="276" height="50" rx="9" fill="#fff5e8" stroke="#a56a2b" stroke-width="1.8"/>
+<rect x="664" y="656" width="276" height="50" rx="9" fill="#fff5e8" stroke="#a56a2b" stroke-width="1.8"/>
 </g>
-<text x="398" y="686" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">云对象存储（S3）：在线块</text>
-<text x="802" y="686" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">冷存储：低频访问的历史版本</text>
+<text x="398" y="674" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">云对象存储（S3）：在线文件块</text>
+<text x="398" y="695" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13">按块哈希保存，可跨区域复制</text>
+<text x="802" y="674" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="600">冷存储：低频访问的历史版本</text>
+<text x="802" y="695" fill="#a56a2b" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13">降低长期版本保存成本</text>
 
 <!-- Request and data flows -->
 <g stroke="#276da3" stroke-width="2.2" marker-end="url(#arrow-blue)">
@@ -89,8 +92,8 @@
 
 <g stroke="#167b63" stroke-width="2.2" marker-end="url(#arrow-green)">
 <polyline points="522,268 289,536"/>
-<polyline points="289,578 398,666"/>
-<polyline points="720,557 664,666"/>
+<polyline points="289,578 398,656"/>
+<polyline points="720,557 664,656"/>
 </g>
 <text x="334" y="407" fill="#167b63" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14" transform="rotate(-41 334 407)">上传文件内容</text>
 <text x="322" y="625" fill="#167b63" font-family="Arial, Microsoft YaHei, sans-serif" font-size="14">写入对象存储</text>

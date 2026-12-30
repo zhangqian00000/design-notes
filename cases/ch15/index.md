@@ -219,7 +219,15 @@
 <img class="td-image" src="/design-notes/cases/ch15/fig-15-9.svg" alt="保留服务器版本和用户 2 的冲突副本" loading="lazy" decoding="async"><p>当多个用户同时编辑同一文档时，保持文档同步是很困难的。感兴趣的读者应参考参考资料<a href="/design-notes/cases/ch15/#ref-4">[4]</a><a href="/design-notes/cases/ch15/#ref-5">[5]</a>。</p>
 <p>High-level design 高层次设计</p>
 <p>图10展示了所提议的高级设计。让我们来审视系统的每个组成部分。</p>
-<img class="td-image" src="/design-notes/cases/ch15/fig-15-10.svg" alt="云盘整体架构分层：客户端层、访问与业务层、元数据与同步控制面、文件内容数据面以及云对象存储和冷存储" loading="lazy" decoding="async"><p>用户 ：用户通过浏览器或移动应用使用该应用。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-10.svg" alt="云盘整体架构分层：客户端层、访问与业务层、元数据与同步控制面、文件内容数据面以及云对象存储和冷存储" loading="lazy" decoding="async"><div class="case-architecture-note">
+<strong>读图要点</strong>
+<ul>
+<li><strong>控制面</strong>负责用户、路径、版本和块顺序等元数据，元数据库不保存文件字节。</li>
+<li><strong>数据面</strong>负责把文件拆成块，压缩、加密后写入对象存储，读取时按元数据中的顺序重建文件。</li>
+<li><strong>同步面</strong>通过通知服务告诉其他设备有变更，离线设备则从队列补取变更。</li>
+</ul>
+</div>
+<p>用户 ：用户通过浏览器或移动应用使用该应用。</p>
 <p>块服务器： 块服务器会把块上传到云存储。块存储，也称为块级存储，是一种在云端环境中存储数据文件的技术。一个文件可以被拆分成多个区块，每个区块都有独特的哈希值，存储在我们的元数据数据库中。每个块被当作独立对象，存储在我们的存储系统（S3）中。要重建文件，块会按特定顺序连接。至于块大小，我们以 Dropbox 为参考：它将块的最大大小设置为 4MB <a href="/design-notes/cases/ch15/#ref-6">[6]</a>。</p>
 <p>云存储： 文件被拆分成更小的块，存储在云存储中。</p>
 <p>冷藏： 冷存储是一种计算机系统，用于存储非活动数据，这意味着文件在很长时间内不会被访问。</p>
