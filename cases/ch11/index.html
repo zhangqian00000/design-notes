@@ -438,7 +438,7 @@ Database sharding 数据库分片
 
 
   </head>
-  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar case-page">
     <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
 
     
@@ -1292,9 +1292,8 @@ Database sharding 数据库分片
 </h1>
 <p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-news-feed-system">ByteByteGo · Design A News Feed System</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch11/#review">术语速查</a> <a href="/design-notes/cases/ch11/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch11/#study-points">知识点清单</a> <a href="/design-notes/cases/ch11/#relations">逻辑关系</a> <a href="/design-notes/cases/ch11/#mixups">易混淆点</a> <a href="/design-notes/cases/ch11/#takeaway">一句话总结</a></p>
-<div class="case-article">
-<p>在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“<a href="/design-notes/cases/ch11/#ref-1">[1]</a>。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch11/fig-11-1.svg" alt="移动端信息流中的文字、图片和视频帖子" data-td-image-zoom loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+<div class="case-article"><p>在本章中，你被要求设计一个新闻推送系统。什么是新闻推送？根据 Facebook 帮助页面的介绍，“新闻推送是你首页中间不断更新的新闻列表。新闻推送包括状态更新、照片、视频、链接、应用活动，以及你在 Facebook 上关注的人物、页面和群组的点赞“<a href="/design-notes/cases/ch11/#ref-1">[1]</a>。这是一个很受欢迎的面试问题。常见问题包括：设计 Facebook 新闻动态、Instagram 动态、Twitter 时间线等。</p>
+<img class="td-image" src="/design-notes/cases/ch11/fig-11-1.svg" alt="移动端信息流中的文字、图片和视频帖子" data-td-image-zoom loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>第一组澄清问题是了解面试官在请你设计新闻推送系统时心里想表达什么。至少，你应该弄清楚需要支持哪些功能。以下是候选人与面试官互动的一个示例：</p>
 <blockquote>
@@ -1368,7 +1367,7 @@ Database sharding 数据库分片
 </ul>
 <p>Feed publishing 订阅发布</p>
 <p>图2展示了订阅发布流程的宏观设计。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch11/fig-11-2.svg" alt="Web 服务器将发帖请求交给帖子、扇出与通知服务" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch11/fig-11-2.svg" alt="Web 服务器将发帖请求交给帖子、扇出与通知服务" data-td-image-zoom loading="lazy" decoding="async"><ul>
 <li>
 <p>用户：用户可以在浏览器或移动应用上查看新闻推送。用户通过 API 发布了内容为“Hello”的帖子：</p>
 </li>
@@ -1390,7 +1389,7 @@ Database sharding 数据库分片
 </ul>
 <p>Newsfeed building 新闻推送构建</p>
 <p>在本节中，我们将讨论新闻推送在幕后是如何构建的。图3展示了高层设计：</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch11/fig-11-3.svg" alt="获取信息流时，动态服务先读取缓存中的帖子 ID" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch11/fig-11-3.svg" alt="获取信息流时，动态服务先读取缓存中的帖子 ID" data-td-image-zoom loading="lazy" decoding="async"><ul>
 <li>
 <p>用户：用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed。</p>
 </li>
@@ -1412,7 +1411,7 @@ Database sharding 数据库分片
 <p>高层设计简要涵盖了两个流程：新闻发布和新闻推送构建。在这里，我们将更深入地讨论这些话题。</p>
 <p>订阅发布深度分析</p>
 <p>图 4 概述了订阅源发布的详细设计。我们已经讨论了高层设计中的大部分组件，接下来将重点关注两个组件：Web 服务器和 Fanout 服务。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch11/fig-11-4.svg" alt="在发布入口验证身份、限制频率，再分发给可见的好友" data-td-image-zoom loading="lazy" decoding="async"><p>服务器</p>
+<img class="td-image" src="/design-notes/cases/ch11/fig-11-4.svg" alt="在发布入口验证身份、限制频率，再分发给可见的好友" data-td-image-zoom loading="lazy" decoding="async"><p>服务器</p>
 <p>除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。</p>
 <h3 id="part-10">服务<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
 </h3>
@@ -1452,7 +1451,7 @@ Database sharding 数据库分片
 </ul>
 <p>我们采用混合方法，既能兼顾两者，又避免其中的陷阱。由于快速获取新闻推送至关重要，我们对大多数用户采用推送模式。对于拥有众多朋友/关注者的用户，我们允许关注者按需拉取新闻内容，以避免系统过载。一致哈希是一种有效缓解热键问题的技术，因为它有助于更均匀地分配请求和数据。</p>
 <p>让我们仔细看看图5所示的扇形服务。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch11/fig-11-5.svg" alt="从图数据库获取好友，再通过队列异步更新动态缓存" data-td-image-zoom loading="lazy" decoding="async"><p>该出台服务的工作方式如下：</p>
+<img class="td-image" src="/design-notes/cases/ch11/fig-11-5.svg" alt="从图数据库获取好友，再通过队列异步更新动态缓存" data-td-image-zoom loading="lazy" decoding="async"><p>该出台服务的工作方式如下：</p>
 <p>从图数据库获取好友 ID。图数据库适合管理好友关系和推荐。有兴趣了解这一概念的读者应参考参考资料<a href="/design-notes/cases/ch11/#ref-2">[2]</a>。</p>
 <p>从用户缓存中获取好友信息。系统随后根据用户设置筛选出好友。比如，如果你静音了某个人，她的帖子就不会出现在你的动态消息里，尽管你们仍然是朋友。帖子不显示的另一个原因是用户可能选择性地与特定朋友分享信息，或对他人隐藏信息。</p>
 <p>将好友列表和新帖子 ID 发送到消息队列。</p>
@@ -1501,7 +1500,7 @@ Database sharding 数据库分片
 
 <p>新闻推送检索深度分析</p>
 <p>图 7 展示了新闻推送检索的详细设计。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch11/fig-11-6.svg" alt="读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供" data-td-image-zoom loading="lazy" decoding="async"><p>如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。</p>
+<img class="td-image" src="/design-notes/cases/ch11/fig-11-6.svg" alt="读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供" data-td-image-zoom loading="lazy" decoding="async"><p>如图 7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取新闻推送。</p>
 <p>用户发送请求以获取她的新闻源。请求内容如下：/v1/me/feed</p>
 <p>负载均衡器将请求重新分配到 Web 服务器。</p>
 <p>服务器调用新闻推送服务以获取推送。</p>
@@ -1510,7 +1509,7 @@ Database sharding 数据库分片
 <p>完全填充好的新闻源以 JSON 格式返回客户端进行渲染。</p>
 <p>Cache architecture 缓存架构</p>
 <p>缓存对新闻推送系统来说极其重要。我们将缓存层分为5个图层，如图8所示。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch11/fig-11-7.svg" alt="信息流、内容、社交图谱、行为和计数分别缓存" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch11/fig-11-7.svg" alt="信息流、内容、社交图谱、行为和计数分别缓存" data-td-image-zoom loading="lazy" decoding="async"><ul>
 <li>
 <p>新闻推送：它存储新闻推送的 ID。</p>
 </li>

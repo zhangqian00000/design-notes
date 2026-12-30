@@ -6,10 +6,9 @@
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
-<div class="case-article">
-<p>近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。</p>
+<div class="case-article"><p>近年来，Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务变得非常流行。在本章中，你被要求设计 Google Drive。</p>
 <p>在进入设计之前，让我们先花点时间了解一下 Google Drive。Google 云端硬盘是一款文件存储与同步服务，帮助您将文档、照片、视频及其他文件存储到云端。你可以在任何电脑、智能手机和平板电脑上访问你的文件。您可以轻松与朋友、家人和同事共享这些文件<a href="/design-notes/cases/ch15/#ref-1">[1]</a>。图 1 和图 15-2 分别展示了 Google Drive 在浏览器和移动应用上的样子。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-1.svg" alt="网页端的文件列表、所有者和修改时间" loading="lazy" decoding="async"><img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-2.svg" alt="移动端的文件与文件夹列表" loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-1.svg" alt="网页端的文件列表、所有者和修改时间" loading="lazy" decoding="async"><img class="td-image" src="/design-notes/cases/ch15/fig-15-2.svg" alt="移动端的文件与文件夹列表" loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>设计 Google Drive 是一个大型项目，因此提出问题以缩小范围非常重要。</p>
 <blockquote>
@@ -120,7 +119,7 @@
 </ul>
 <p>我们花了几个小时搭建一个 Apache Web 服务器、一个 MySql 数据库，以及一个名为 drive/ 的目录作为根目录，用来存储上传的文件。在驱动器/ 目录下，有一个目录列表，称为命名空间。每个命名空间包含该用户的所有上传文件。服务器上的文件名与原始文件名保持不变。每个文件或文件夹可以通过连接命名空间和相对路径来唯一标识。</p>
 <p>图 3 展示了左侧 /drive 目录的样子，右侧则是展开视图的示例。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-3.svg" alt="展开 drive 根目录，三个用户的文件分别放入各自目录" loading="lazy" decoding="async"><p>这些 API 是什么样的？我们主要需要三个 API：上传文件、下载文件和获取文件修订。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-3.svg" alt="展开 drive 根目录，三个用户的文件分别放入各自目录" loading="lazy" decoding="async"><p>这些 API 是什么样的？我们主要需要三个 API：上传文件、下载文件和获取文件修订。</p>
 <p>将文件上传到 Google 云端硬盘</p>
 <p>支持两种上传类型：</p>
 <ul>
@@ -194,10 +193,10 @@
 <p>所有 API 都需要用户认证并使用 HTTPS。安全套接字层（SSL）保护客户端与后端服务器之间的数据传输。</p>
 <p>远离单一服务器</p>
 <p>随着更多文件上传，最终你会收到“空间满满”的警报，如图4所示。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-4.svg" alt="总容量 1 TB 的分区只剩 10 MB" loading="lazy" decoding="async"><p>只剩 10 MB 的存储空间了！这是紧急情况，因为用户已经无法上传文件了。我首先想到的解决方案是对数据进行分片，这样数据就存储在多个存储服务器上。图 5 展示了基于 user_id 的分片示例。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-5.svg" alt="对 user\_id 取模，将用户分到四台服务器" loading="lazy" decoding="async"><p>你熬夜设置数据库分片并密切监控。一切又恢复了顺畅的状态。您已扑灭了火灾，但仍担心存储服务器故障可能导致的数据丢失。你打听一下，你的后端专家朋友 Frank 告诉你，很多领先公司，比如 Netflix 和 Airbnb，都用 Amazon S3 做存储。“Amazon 简单存储服务（Amazon S3）是一款对象存储服务，提供业界领先的可扩展性、数据可用性、安全性和性能”<a href="/design-notes/cases/ch15/#ref-3">[3]</a>。你决定做些调查，看看这是否适合你。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-4.svg" alt="总容量 1 TB 的分区只剩 10 MB" loading="lazy" decoding="async"><p>只剩 10 MB 的存储空间了！这是紧急情况，因为用户已经无法上传文件了。我首先想到的解决方案是对数据进行分片，这样数据就存储在多个存储服务器上。图 5 展示了基于 user_id 的分片示例。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-5.svg" alt="对 user\_id 取模，将用户分到四台服务器" loading="lazy" decoding="async"><p>你熬夜设置数据库分片并密切监控。一切又恢复了顺畅的状态。您已扑灭了火灾，但仍担心存储服务器故障可能导致的数据丢失。你打听一下，你的后端专家朋友 Frank 告诉你，很多领先公司，比如 Netflix 和 Airbnb，都用 Amazon S3 做存储。“Amazon 简单存储服务（Amazon S3）是一款对象存储服务，提供业界领先的可扩展性、数据可用性、安全性和性能”<a href="/design-notes/cases/ch15/#ref-3">[3]</a>。你决定做些调查，看看这是否适合你。</p>
 <p>经过大量阅读，你对 S3 存储系统有了较好的理解，并决定将文件存储在 S3 中。Amazon S3 支持同区域复制和跨区域复制。区域是指亚马逊云服务（AWS）设有数据中心的地理区域。如图 6 所示，数据可以在同一区域（左侧）和横区域（右侧）上复制。冗余文件存储在多个区域，以防止数据丢失并确保可用性。桶就像文件系统中的一个文件夹。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-6.svg" alt="同区域复制与跨区域复制的区别" loading="lazy" decoding="async"><p>在将文件放入 S3 后，你终于可以安心睡个好觉，不用担心数据丢失。为了防止类似问题在未来再次发生，你决定进一步研究可以改进的领域。以下是你能找到的一些领域：</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-6.svg" alt="同区域复制与跨区域复制的区别" loading="lazy" decoding="async"><p>在将文件放入 S3 后，你终于可以安心睡个好觉，不用担心数据丢失。为了防止类似问题在未来再次发生，你决定进一步研究可以改进的领域。以下是你能找到的一些领域：</p>
 <ul>
 <li>
 <p>负载均衡器：添加负载均衡器以分配网络流量。负载均衡器确保流量分布均匀，如果 Web 服务器宕机，它会重新分配流量。</p>
@@ -213,14 +212,14 @@
 </li>
 </ul>
 <p>应用上述改进后，您已成功将 Web 服务器、元数据数据库和文件存储从单一服务器中解耦。更新后的设计如图 7 所示。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-7.svg" alt="入口均衡流量，API 层分别访问元数据库和文件存储" loading="lazy" decoding="async"><h3 id="part-8">Sync conflicts 同步冲突<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-7.svg" alt="入口均衡流量，API 层分别访问元数据库和文件存储" loading="lazy" decoding="async"><h3 id="part-8">Sync conflicts 同步冲突<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
 </h3>
 <p>对于像 Google Drive 这样的大型存储系统，同步冲突时不时会发生。当两个用户同时修改同一个文件或文件夹时，会发生冲突。我们如何解决这场冲突？我们的策略是：第一个被处理的版本获胜，之后处理的版本获得冲突。图 8 展示了同步冲突的一个示例。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-8.svg" alt="用户 1 的版本先提交，用户 2 的修改出现冲突" loading="lazy" decoding="async"><p>在图 8 中，用户 1 和用户 2 尝试同时更新同一个文件，但我们的系统首先处理的是用户 1 的文件。用户 1 的更新操作顺利完成，但用户 2 遇到同步冲突。我们该如何解决用户2的冲突？我们的系统会同时呈现同一文件的两个副本：用户 2 的本地副本和服务器上的最新版本（见图 9）。用户 2 可以选择合并两个文件，或用另一个版本覆盖其中一个版本。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-9.svg" alt="保留服务器版本和用户 2 的冲突副本" loading="lazy" decoding="async"><p>当多个用户同时编辑同一文档时，保持文档同步是很困难的。感兴趣的读者应参考参考资料<a href="/design-notes/cases/ch15/#ref-4">[4]</a><a href="/design-notes/cases/ch15/#ref-5">[5]</a>。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-8.svg" alt="用户 1 的版本先提交，用户 2 的修改出现冲突" loading="lazy" decoding="async"><p>在图 8 中，用户 1 和用户 2 尝试同时更新同一个文件，但我们的系统首先处理的是用户 1 的文件。用户 1 的更新操作顺利完成，但用户 2 遇到同步冲突。我们该如何解决用户2的冲突？我们的系统会同时呈现同一文件的两个副本：用户 2 的本地副本和服务器上的最新版本（见图 9）。用户 2 可以选择合并两个文件，或用另一个版本覆盖其中一个版本。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-9.svg" alt="保留服务器版本和用户 2 的冲突副本" loading="lazy" decoding="async"><p>当多个用户同时编辑同一文档时，保持文档同步是很困难的。感兴趣的读者应参考参考资料<a href="/design-notes/cases/ch15/#ref-4">[4]</a><a href="/design-notes/cases/ch15/#ref-5">[5]</a>。</p>
 <p>High-level design 高层次设计</p>
 <p>图10展示了所提议的高级设计。让我们来审视系统的每个组成部分。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-10.svg" alt="客户端分别连接分块服务、元数据接口和长轮询通知服务" loading="lazy" decoding="async"><p>用户 ：用户通过浏览器或移动应用使用该应用。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-10.svg" alt="客户端分别连接分块服务、元数据接口和长轮询通知服务" loading="lazy" decoding="async"><p>用户 ：用户通过浏览器或移动应用使用该应用。</p>
 <p>块服务器： 块服务器会把块上传到云存储。块存储，也称为块级存储，是一种在云端环境中存储数据文件的技术。一个文件可以被拆分成多个区块，每个区块都有独特的哈希值，存储在我们的元数据数据库中。每个块被当作独立对象，存储在我们的存储系统（S3）中。要重建文件，块会按特定顺序连接。至于块大小，我们以 Dropbox 为参考：它将块的最大大小设置为 4MB <a href="/design-notes/cases/ch15/#ref-6">[6]</a>。</p>
 <p>云存储： 文件被拆分成更小的块，存储在云存储中。</p>
 <p>冷藏： 冷存储是一种计算机系统，用于存储非活动数据，这意味着文件在很长时间内不会被访问。</p>
@@ -247,7 +246,7 @@
 </ul>
 <p>在我们的系统中，区块服务器负责上传文件的繁重工作。块服务器通过将客户端传递的文件拆分成块，压缩每个块并加密来处理文件。与其上传整个文件到存储系统，只传输修改过的块。</p>
 <p>图 11 显示了添加新文件时块服务器的工作方式。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-11.svg" alt="分块、压缩、加密和上传的顺序" loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-11.svg" alt="分块、压缩、加密和上传的顺序" loading="lazy" decoding="async"><ul>
 <li>
 <p>文件被拆分成更小的块。</p>
 </li>
@@ -262,7 +261,7 @@
 </li>
 </ul>
 <p>图 12 展示了差异同步，也就是说只有修改过的块才会被传输到云存储。标注出来的“区块 2”和“区块 5”代表已更改的区块。使用 delta sync 时，只有这两个块会上传到云存储。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-12.svg" alt="十个块中只有第 2 和第 5 块发生改变" loading="lazy" decoding="async"><p>分块服务器通过提供差异同步和压缩功能，让我们节省网络流量。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-12.svg" alt="十个块中只有第 2 和第 5 块发生改变" loading="lazy" decoding="async"><p>分块服务器通过提供差异同步和压缩功能，让我们节省网络流量。</p>
 <h3 id="part-12">高一致性要求<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h3>
 <p>我们的系统天生要求高度一致性。不同客户端同时以不同方式显示文件是不可接受的。系统需要为元数据缓存层和数据库层提供强一致性。</p>
@@ -278,7 +277,7 @@
 <p>在关系型数据库中实现强一致性很容易，因为它保留了 ACID（原子性、一致性、隔离、耐久性）属性<a href="/design-notes/cases/ch15/#ref-9">[9]</a>。然而，NoSQL 数据库默认不支持 ACID 属性。ACID 属性必须通过程序化方式集成到同步逻辑中。在我们的设计中，我们选择关系型数据库，因为 ACID 本身就已得到支持。</p>
 <p>Metadata database 元数据数据库</p>
 <p>图 13 展示了数据库架构的设计。请注意，这是一个高度简化的版本，因为它只包含最重要的表格和有趣的字段。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-13.svg" alt="用户、设备、工作区、文件、版本与块之间的关系" loading="lazy" decoding="async"><p>用户 ：用户表包含用户的基本信息，如用户名、电子邮件、头像等。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-13.svg" alt="用户、设备、工作区、文件、版本与块之间的关系" loading="lazy" decoding="async"><p>用户 ：用户表包含用户的基本信息，如用户名、电子邮件、头像等。</p>
 <p>设备 ：设备表存储设备信息。Push_id 用于发送和接收移动推送通知。请注意，一个用户可以拥有多个设备。</p>
 <p>命名空间 ：命名空间是用户的根目录。</p>
 <p>文件： 文件表存储与最新文件相关的所有内容。</p>
@@ -287,7 +286,7 @@
 <h3 id="part-14">Upload flow 上传流程<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h3>
 <p>让我们来讨论一下当客户端上传文件时会发生什么。为了更好地理解流动，我们绘制了如图14所示的序列图。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-14.svg" alt="上传元数据和实际文件并行进行，完成回调推动状态更新" loading="lazy" decoding="async"><p>在图 14 中，有两个请求是同时发送的：添加文件元数据并将文件上传到云存储。这两个请求都来自客户端 1。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-14.svg" alt="上传元数据和实际文件并行进行，完成回调推动状态更新" loading="lazy" decoding="async"><p>在图 14 中，有两个请求是同时发送的：添加文件元数据并将文件上传到云存储。这两个请求都来自客户端 1。</p>
 <p>添加文件元数据</p>
 <p>客户端 1 发送请求，要求添加新文件的元数据。</p>
 <p>将新文件元数据存储在元数据数据库中，并将文件上传状态更改为“待处理”。</p>
@@ -313,7 +312,7 @@
 </li>
 </ul>
 <p>一旦客户端知道文件已被更改，它首先通过 API 服务器请求元数据，然后下载模块来构建文件。图 15 显示了详细的流动情况。注意，由于空间限制，图中仅显示最重要的组件。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch15/fig-15-15.svg" alt="客户端 2 获取变更清单后下载新块并重建文件" loading="lazy" decoding="async"><p>通知服务通知客户端2文件在其他地方被更改。</p>
+<img class="td-image" src="/design-notes/cases/ch15/fig-15-15.svg" alt="客户端 2 获取变更清单后下载新块并重建文件" loading="lazy" decoding="async"><p>通知服务通知客户端2文件在其他地方被更改。</p>
 <p>一旦客户端 2 知道有新更新可用，就会发送请求以获取元数据。</p>
 <p>服务器调用 metadata DB 以获取更改的元数据。</p>
 <p>元数据返回给 API 服务器。</p>

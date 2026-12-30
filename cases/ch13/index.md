@@ -6,9 +6,8 @@
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
-<div class="case-article">
-<p>在谷歌搜索或亚马逊购物时，当你在搜索框中输入时，系统会显示一个或多个匹配该搜索词的匹配对象。此功能被称为自动补全、提前输入、边输入边搜索或增量搜索。图 1 展示了 Google 搜索中当在搜索框中输入“dinner”时，显示自动填写结果列表的示例。搜索自动补全是许多产品的重要功能。这就引出了面试问题：设计一个搜索自动补全系统，也称为“设计前 k 条”或“设计最热门搜索查询”。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-1.svg" alt="输入 dinner 时搜索框显示的候选列表" loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+<div class="case-article"><p>在谷歌搜索或亚马逊购物时，当你在搜索框中输入时，系统会显示一个或多个匹配该搜索词的匹配对象。此功能被称为自动补全、提前输入、边输入边搜索或增量搜索。图 1 展示了 Google 搜索中当在搜索框中输入“dinner”时，显示自动填写结果列表的示例。搜索自动补全是许多产品的重要功能。这就引出了面试问题：设计一个搜索自动补全系统，也称为“设计前 k 条”或“设计最热门搜索查询”。</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-1.svg" alt="输入 dinner 时搜索框显示的候选列表" loading="lazy" decoding="async"><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>应对任何系统设计面试问题的第一步，就是问足够多的问题来澄清需求。以下是候选人与面试官互动的一个示例：</p>
 <blockquote>
@@ -108,7 +107,7 @@
 <h2 id="part-11">数据收集服务<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
 </h2>
 <p>让我们用一个简化的例子来了解数据收集服务是如何运作的。假设我们有一个频率表，用于存储查询字符串及其频率，如图 2 所示。一开始，频率表是空的。之后，用户依次输入“twitch”、“twitter”、“twitter”和“twillo”等查询。图 2 显示了频率表的更新方式。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-2.svg" alt="四次搜索后，twitter 出现两次，另外两个词各一次" loading="lazy" decoding="async"><h3 id="part-6">Query service 查询服务<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-2.svg" alt="四次搜索后，twitter 出现两次，另外两个词各一次" loading="lazy" decoding="async"><h3 id="part-6">Query service 查询服务<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
 <p>假设我们有一个频率表，如表1所示。它有两个字段。</p>
 <ul>
@@ -166,8 +165,8 @@
 
 <p>表1</p>
 <p>当用户在搜索框中输入“tw”时，会显示以下搜索前 5 条查询（见图 3），前提是频率表基于表 1。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-3.svg" alt="前缀 tw 对应的五条热门建议" loading="lazy" decoding="async"><p>要获取前 5 个最常被搜索的查询，请执行以下 SQL 查询：</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-4.svg" alt="通过前缀匹配、频次降序和 LIMIT 5 得到建议" loading="lazy" decoding="async"><p>当数据集较小时，这是一种可接受的解决方案。当数据库规模较大时，访问数据库就成为瓶颈。我们将深入探讨优化方法。</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-3.svg" alt="前缀 tw 对应的五条热门建议" loading="lazy" decoding="async"><p>要获取前 5 个最常被搜索的查询，请执行以下 SQL 查询：</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-4.svg" alt="通过前缀匹配、频次降序和 LIMIT 5 得到建议" loading="lazy" decoding="async"><p>当数据集较小时，这是一种可接受的解决方案。当数据库规模较大时，访问数据库就成为瓶颈。我们将深入探讨优化方法。</p>
 <h2 id="part-7">第三步　深入设计<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
 </h2>
 <p>在高层设计中，我们讨论了数据采集服务和查询服务。高层设计并非最优，但作为一个不错的起点。在本节中，我们将深入探讨几个组件，并探讨以下优化方法：</p>
@@ -207,7 +206,7 @@
 </li>
 </ul>
 <p>图 5 显示了一个带有搜索词“tree”、“try”、“true”、“toy”、“wish”、“win”的 trie。搜索查询会用更粗的边框突出显示。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-5.svg" alt="共享前缀的词沿同一条路径向下延伸" loading="lazy" decoding="async"><p>基本的 trie 数据结构将字符存储在节点中。为了支持按频率排序，需要在节点中包含频率信息。假设我们有以下频率表。</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-5.svg" alt="共享前缀的词沿同一条路径向下延伸" loading="lazy" decoding="async"><p>基本的 trie 数据结构将字符存储在节点中。为了支持按频率排序，需要在节点中包含频率信息。假设我们有以下频率表。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -247,7 +246,7 @@
 
 <p>表2</p>
 <p>在向节点添加频率信息后，更新后的 trie 数据结构如图 6 所示。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-6.svg" alt="在完整词的节点上标注搜索次数" loading="lazy" decoding="async"><p>自动补全如何与 trie 一起工作？在深入算法之前，让我们先定义一些术语。</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-6.svg" alt="在完整词的节点上标注搜索次数" loading="lazy" decoding="async"><p>自动补全如何与 trie 一起工作？在深入算法之前，让我们先定义一些术语。</p>
 <ul>
 <li>
 <p>前缀长度</p>
@@ -275,7 +274,7 @@
 <p>步骤 3：把孩子分好，选出前两名。[true： 35] 和 [try： 29] 是前缀为“tr”的前两个查询。</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-7.svg" alt="沿 t、tr 定位，遍历子树后按频次选出前两项" loading="lazy" decoding="async"><p>该算法的时间复杂度为上述每一步所花费时间的总和：O（p） + O（c） + O（clogc）</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-7.svg" alt="沿 t、tr 定位，遍历子树后按频次选出前两项" loading="lazy" decoding="async"><p>该算法的时间复杂度为上述每一步所花费时间的总和：O（p） + O（c） + O（clogc）</p>
 <p>上述算法很简单。不过，它太慢了，因为在最坏情况下，我们需要走遍整个尝试才能获得顶尖 k 的结果。以下是两个优化方案：</p>
 <p>限制前缀的最大长度</p>
 <p>在每个节点缓存顶级搜索查询</p>
@@ -286,7 +285,7 @@
 <p>为了避免遍历整个 tri，我们在每个节点存储了最常用的前 k 个查询。由于 5 到 10 个自动补全建议对用户来说就足够了，k 是一个相对较小的数字。在我们的具体案例中，只有前 5 个搜索查询被缓存。</p>
 <p>通过在每个节点缓存顶级搜索查询，我们大大降低了检索前5条查询所需的时间复杂度。然而，这种设计需要大量空间来在每个节点存储顶级查询。用时间换取空间非常值得，因为快速响应时间非常重要。</p>
 <p>图 8 显示了更新后的 trie 数据结构。每个节点上存储了前 5 个查询。例如，前缀为“be”的节点存储以下内容：[best： 35， bet： 29， bee： 20， be： 15， beer： 10]。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-8.svg" alt="为每个前缀保存一份候选榜单，读取时不再遍历全部后代" loading="lazy" decoding="async"><p>在应用上述两项优化后，让我们重新审视算法的时间复杂度：</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-8.svg" alt="为每个前缀保存一份候选榜单，读取时不再遍历全部后代" loading="lazy" decoding="async"><p>在应用上述两项优化后，让我们重新审视算法的时间复杂度：</p>
 <p>找到前缀节点。时间复杂度：O（1）</p>
 <p>返回顶部 k。由于顶 k 个查询被缓存，这一步的时间复杂度为 O（1）。</p>
 <p>由于每个步骤的时间复杂度被简化为 O（1）， 我们的算法只需 O（1） 就能获取顶 k 个查询。</p>
@@ -304,7 +303,7 @@
 <p>为了设计一个可扩展的数据收集服务，我们会考察数据的来源以及数据的使用方式。像 Twitter 这样的实时应用需要最新的自动补全建议。然而，许多谷歌关键词的自动补全建议在日常变化可能不大。</p>
 <p>尽管使用场景不同，数据收集服务的基本基础依然不变，因为构建数据数据通常来自分析或日志服务。</p>
 <p>图9显示了重新设计的数据收集服务。每个组成部分都会逐一审视。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-9.svg" alt="追加日志经过聚合和异步建树，生成持久快照并加载到缓存" loading="lazy" decoding="async"><p>分析日志。 它存储关于搜索查询的原始数据。日志仅为追加，不进行索引。表 3 展示了日志文件的一个示例。</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-9.svg" alt="追加日志经过聚合和异步建树，生成持久快照并加载到缓存" loading="lazy" decoding="async"><p>分析日志。 它存储关于搜索查询的原始数据。日志仅为追加，不进行索引。表 3 展示了日志文件的一个示例。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -406,11 +405,11 @@
 </li>
 </ul>
 <p>图 10 显示了 trie 表与哈希表之间的映射。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-10.svg" alt="前缀 b、be、bee 等分别对应自己的键值记录" loading="lazy" decoding="async"><p>在图 10 中，左侧的每个 trie 节点映射到右侧的 &lt;key 值 &gt; 对。如果您不清楚键值存储的工作原理，请参阅“设计键值存储”章节。</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-10.svg" alt="前缀 b、be、bee 等分别对应自己的键值记录" loading="lazy" decoding="async"><p>在图 10 中，左侧的每个 trie 节点映射到右侧的 &lt;key 值 &gt; 对。如果您不清楚键值存储的工作原理，请参阅“设计键值存储”章节。</p>
 <h2 id="part-12">Query service 查询服务<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h2>
 <p>在高层设计中，查询服务直接调用数据库以获取前 5 个结果。图11显示了改进的设计，因为之前的设计效率低下。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-11.svg" alt="请求经负载均衡器和 API 服务器到达缓存，未命中时回源" loading="lazy" decoding="async"><p>向负载均衡器发送搜索查询。</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-11.svg" alt="请求经负载均衡器和 API 服务器到达缓存，未命中时回源" loading="lazy" decoding="async"><p>向负载均衡器发送搜索查询。</p>
 <p>负载均衡器将请求路由到 API 服务器。</p>
 <p>服务器从 Trie 缓存获取 trie 数据，并为客户端构建自动补全建议。</p>
 <p>如果数据不在 Trie 缓存中，我们会将数据补充回缓存。这样，所有此后对同一前缀的请求都会从缓存中返回。缓存未命中可能发生在缓存服务器内存不足或离线时。</p>
@@ -423,7 +422,7 @@
 <p>浏览器缓存。对于许多应用程序来说，自动补全搜索建议在短时间内可能变化不大。因此，自动补全建议可以保存在浏览器缓存中，以便后续请求直接从缓存获取结果。谷歌搜索引擎使用相同的缓存机制。图 12 显示了在谷歌搜索引擎输入“system design interview”时的响应头。如你所见，谷歌会在浏览器中缓存结果 1 小时。请注意：“cache-control”中的“私有”意味着结果仅供单个用户使用，不得通过共享缓存缓存。“max-age=3600”表示缓存有效期为 3600 秒，即一小时。</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-12.svg" alt="private 限制共享缓存，max\-age 为 3600 秒" loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-12.svg" alt="private 限制共享缓存，max\-age 为 3600 秒" loading="lazy" decoding="async"><ul>
 <li>数据采样：对于大型系统来说，记录每一个搜索查询都需要大量处理能力和存储空间。数据抽样很重要。例如，系统记录的只有每 N 个请求中只有 1 个。</li>
 </ul>
 <p>行动</p>
@@ -434,9 +433,9 @@
 <p>更新 tri 有两种方式。</p>
 <p>选项一：每周更新 trie。一旦新尝试创建，新的尝试就会取代旧的。</p>
 <p>选项二：直接更新单个 trie 节点。我们尽量避免这项行动，因为它很慢。然而，如果 tri 的大小较小，则这是一个可接受的解决方案。当我们更新一个 trie 节点时，必须更新其一直到根节点的祖先节点，因为祖节点会存储子节点的顶层查询。图 13 展示了更新操作的工作原理示例。在左侧，搜索查询“beer”的原始值为 10。右侧更新为 30。如你所见，该节点及其祖先节点的“啤酒”值更新为 30。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-13.svg" alt="beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化" loading="lazy" decoding="async"><p>Delete 删除</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-13.svg" alt="beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化" loading="lazy" decoding="async"><p>Delete 删除</p>
 <p>我们必须删除充满仇恨、暴力、性露骨或危险的自动补全建议。我们在 Trie 缓存前添加一层过滤层（见图 14），以过滤不需要的建议。拥有滤波层让我们能够根据不同的过滤规则灵活地去除结果。不需要的建议会以异步方式从数据库中物理移除，以便使用正确的数据集在下一次更新周期中构建 trie。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-14.svg" alt="过滤层在候选送达 API 服务器之前检查内容" loading="lazy" decoding="async"><h2 id="part-14">扩展存储空间<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-14.svg" alt="过滤层在候选送达 API 服务器之前检查内容" loading="lazy" decoding="async"><h2 id="part-14">扩展存储空间<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h2>
 <p>既然我们已经开发出一套系统，可以向用户提供自动补全查询，那么当 tri 变得过大无法容纳在一台服务器时，是时候解决可扩展性问题了。</p>
 <p>由于英语是唯一支持的语言，简单的分片方式是基于第一个字符。以下是一些例子。</p>
@@ -451,7 +450,7 @@
 <p>按照这个逻辑，我们可以将查询分割到最多 26 个服务器，因为英文中有 26 个字母字符。我们先把基于第一个角色的分片定义为一级分片。为了存储超过 26 台服务器的数据，我们可以在第二层甚至第三层分片。例如，以 &lsquo;a&rsquo; 开头的数据查询可以被拆分为 4 个服务器：&lsquo;aa-ag&rsquo;、&lsquo;ah-an&rsquo;、&lsquo;ao-au&rsquo; 和 &lsquo;av-az&rsquo;。</p>
 <p>乍一看，这种做法似乎合理，但你会发现以字母“c”开头的词远多于“x”。这造成了不均匀的分布。</p>
 <p>为缓解数据失衡问题，我们分析了历史数据分布模式，并应用更智能的分片逻辑，如图 15 所示。分片映射管理器维护一个查找数据库，用于识别行应存储的位置。例如，如果对“s”和“u”、“v”、“w”、“x”、“y”和“z”的历史查询数量相近，我们可以维护两个分片：一个用于“s”，一个用于“u”到“z”。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch13/fig-13-15.svg" alt="先查分片映射，再到对应数据库获取前缀数据" loading="lazy" decoding="async"><p>第四步　收尾</p>
+<img class="td-image" src="/design-notes/cases/ch13/fig-13-15.svg" alt="先查分片映射，再到对应数据库获取前缀数据" loading="lazy" decoding="async"><p>第四步　收尾</p>
 <p>在你完成深度分析后，面试官可能会问你一些后续问题。</p>
 <blockquote>
 <p>面试官：你如何将设计扩展到支持多种语言？</p>

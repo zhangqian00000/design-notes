@@ -7,8 +7,7 @@
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
-<div class="case-article">
-<p id="estimation">在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” <a href="/design-notes/cases/ch2/#ref-1">[1]</a></p>
+<div class="case-article"><p id="estimation">在系统设计面试中，面试官有时会请你粗略估算系统需要多大容量，或者性能要达到什么水平。谷歌高级研究员杰夫·迪恩（Jeff Dean）这样解释粗略估算：“把思想实验和一些常见的性能数据结合起来，算一算，心里就大致有了数，知道哪些设计能满足你的要求。” <a href="/design-notes/cases/ch2/#ref-1">[1]</a></p>
 <p>要做好这样的估算，得先掌握一些关于可扩展性的基础知识。尤其要熟悉三样东西，分别是 <strong>2 的幂</strong> <a href="/design-notes/cases/ch2/#ref-2">[2]</a>、<strong>常见操作的延迟</strong> 和 <strong>可用性指标</strong>。</p>
 <h2 id="powers-of-two">2 的幂<a class="td-heading-self-link" href="#powers-of-two" aria-label="链接到此标题"></a>
 </h2>
@@ -139,7 +138,7 @@
 </ul>
 <p>谷歌的一位软件工程师做了一个工具，把迪恩博士列出的延迟数据画了出来。这个工具还考虑了各项操作的耗时如何随年份变化。<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>展示的是 2020 年的情况 <a href="/design-notes/cases/ch2/#ref-3">[3]</a>。</p>
 <p><strong>图 2-1.</strong> 常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch2/fig-2-1.svg" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><p>从<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>可以得出几点结论。</p>
+<img class="td-image" src="/design-notes/cases/ch2/fig-2-1.svg" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><p>从<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>可以得出几点结论。</p>
 <ul>
 <li>内存快，磁盘慢。</li>
 <li>尽量避免磁盘寻道。</li>

@@ -711,7 +711,7 @@ Fixed window 固定窗口
 
 
   </head>
-  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar case-page">
     <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
 
     
@@ -1565,8 +1565,7 @@ Fixed window 固定窗口
 </h1>
 <p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter">ByteByteGo · Design A Rate Limiter</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch4/#review">术语速查</a> <a href="/design-notes/cases/ch4/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch4/#study-points">知识点清单</a> <a href="/design-notes/cases/ch4/#relations">逻辑关系</a> <a href="/design-notes/cases/ch4/#mixups">易混淆点</a> <a href="/design-notes/cases/ch4/#takeaway">一句话总结</a></p>
-<div class="case-article">
-<p>在网络系统中，速率限制器用于控制客户端或服务发送的流量速率。在 HTTP 世界中，速率限制器限制在指定时间内允许发送的客户端请求数量。如果 API 请求次数超过速率限制器定义的阈值，所有多余调用都会被阻止。以下是一些例子：</p>
+<div class="case-article"><p>在网络系统中，速率限制器用于控制客户端或服务发送的流量速率。在 HTTP 世界中，速率限制器限制在指定时间内允许发送的客户端请求数量。如果 API 请求次数超过速率限制器定义的阈值，所有多余调用都会被阻止。以下是一些例子：</p>
 <ul>
 <li>
 <p>用户每秒最多只能写 2 篇帖子。</p>
@@ -1651,9 +1650,9 @@ Fixed window 固定窗口
 <p>服务器端实现。图 1 显示了放置在服务器端的速率限制器。</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-1.svg" alt="在 API 服务器内部执行限流。" data-td-image-zoom loading="lazy" decoding="async"><p>除了客户端和服务器端实现之外，还有一种替代方式。我们没有在 API 服务器设置速率限制器，而是创建一个速率限制中间件，它会如图 2 所示限制对 API 的请求。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-2.svg" alt="限流中间件位于客户端和 API 服务器之间。" data-td-image-zoom loading="lazy" decoding="async"><p>让我们用图 3 中的一个例子来说明速率限制在该设计中是如何工作的。假设我们的 API 允许每秒 2 次请求，客户端在一秒内向服务器发送 3 次请求。前两个请求被路由到 API 服务器。然而，速率限制中间件会限制第三个请求，并返回 HTTP 状态码 429。HTTP 429 响应状态码表示用户发送了过多请求。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-3.svg" alt="一秒内前两次请求通过，第三次请求收到 HTTP 429。" data-td-image-zoom loading="lazy" decoding="async"><p>云微服务<a href="/design-notes/cases/ch4/#ref-4">[4]</a>已经广泛流行，速率限制通常在一个名为 API 网关的组件中实现。API 网关是一个完全托管的服务，支持速率限制、SSL 终止、认证、IP 白名单、静态内容的服务等。目前，我们只需要知道 API 网关是一个支持速率限制的中间件。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-1.svg" alt="在 API 服务器内部执行限流。" data-td-image-zoom loading="lazy" decoding="async"><p>除了客户端和服务器端实现之外，还有一种替代方式。我们没有在 API 服务器设置速率限制器，而是创建一个速率限制中间件，它会如图 2 所示限制对 API 的请求。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-2.svg" alt="限流中间件位于客户端和 API 服务器之间。" data-td-image-zoom loading="lazy" decoding="async"><p>让我们用图 3 中的一个例子来说明速率限制在该设计中是如何工作的。假设我们的 API 允许每秒 2 次请求，客户端在一秒内向服务器发送 3 次请求。前两个请求被路由到 API 服务器。然而，速率限制中间件会限制第三个请求，并返回 HTTP 状态码 429。HTTP 429 响应状态码表示用户发送了过多请求。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-3.svg" alt="一秒内前两次请求通过，第三次请求收到 HTTP 429。" data-td-image-zoom loading="lazy" decoding="async"><p>云微服务<a href="/design-notes/cases/ch4/#ref-4">[4]</a>已经广泛流行，速率限制通常在一个名为 API 网关的组件中实现。API 网关是一个完全托管的服务，支持速率限制、SSL 终止、认证、IP 白名单、静态内容的服务等。目前，我们只需要知道 API 网关是一个支持速率限制的中间件。</p>
 <p>在设计速率限制器时，我们需要问自己一个重要问题：速率限制器应该在服务器端还是网关中实现？没有绝对的答案。这取决于你公司当前的技术栈、工程资源、优先事项、目标等等。以下是一些一般性指导原则：</p>
 <ul>
 <li>
@@ -1695,7 +1694,7 @@ Fixed window 固定窗口
 <ul>
 <li>令牌桶是指具有预定义容量的容器。令牌会定期以预设速率放入桶中。一旦桶满了，就不会再添加新的令牌。如图4所示，令牌桶容量为4。补充器每秒会往桶里放2个令牌。一旦桶满了，额外令牌就会溢出。</li>
 </ul>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-4.svg" alt="桶里最多保留 4 个令牌，每秒补充 2 个，多出的令牌不累积。" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-4.svg" alt="桶里最多保留 4 个令牌，每秒补充 2 个，多出的令牌不累积。" data-td-image-zoom loading="lazy" decoding="async"><ul>
 <li>
 <p>每个请求消耗一个令牌。当请求到达时，我们会检查桶中是否有足够的令牌。图5解释了其工作原理。</p>
 </li>
@@ -1706,8 +1705,8 @@ Fixed window 固定窗口
 <p>如果令牌数量不足，请求将被放弃。</p>
 </li>
 </ul>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-5.svg" alt="请求必须拿到一个令牌才能继续向后转发。" data-td-image-zoom loading="lazy" decoding="async"><p>图 6 展示了令牌消耗、充值和速率限制逻辑的工作原理。在此示例中，令牌桶大小为4，补充速率为每1分钟4个。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-6.svg" alt="前两批请求用完了 4 个令牌。1\:00\:20 的请求被拒绝，1\:01\:00 再补充 4 个令牌。" data-td-image-zoom loading="lazy" decoding="async"><p>令牌桶算法需要两个参数：</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-5.svg" alt="请求必须拿到一个令牌才能继续向后转发。" data-td-image-zoom loading="lazy" decoding="async"><p>图 6 展示了令牌消耗、充值和速率限制逻辑的工作原理。在此示例中，令牌桶大小为4，补充速率为每1分钟4个。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-6.svg" alt="前两批请求用完了 4 个令牌。1\:00\:20 的请求被拒绝，1\:01\:00 再补充 4 个令牌。" data-td-image-zoom loading="lazy" decoding="async"><p>令牌桶算法需要两个参数：</p>
 <ul>
 <li>
 <p>桶大小：桶中允许的最大令牌数</p>
@@ -1759,7 +1758,7 @@ Fixed window 固定窗口
 </li>
 </ul>
 <p>图7解释了该算法的工作原理。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-7.svg" alt="队列接收等待处理的请求，系统按固定速率取出请求。队列满时，新请求被丢弃。" data-td-image-zoom loading="lazy" decoding="async"><p>泄漏桶算法需要以下两个参数：</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-7.svg" alt="队列接收等待处理的请求，系统按固定速率取出请求。队列满时，新请求被丢弃。" data-td-image-zoom loading="lazy" decoding="async"><p>泄漏桶算法需要以下两个参数：</p>
 <ul>
 <li>
 <p>桶大小：它等于队列大小。队列中保留以固定速率处理的请求。</p>
@@ -1802,8 +1801,8 @@ Fixed window 固定窗口
 </li>
 </ul>
 <p>让我们用一个具体的例子来看看它是如何运作的。在图 8 中，时间单位为 1 秒，系统允许每秒最多 3 次请求。在每个第二个窗口中，如果收到超过 3 个请求，会像图 8 所示，会丢弃额外的请求。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-8.svg" alt="五个窗口分别收到 3、6、4、2、5 次请求。带叉号的方块表示被限流的请求。" data-td-image-zoom loading="lazy" decoding="async"><p>该算法的一个主要问题是，在时间窗口边缘的流量爆发可能导致超过允许配额通过的请求数量。考虑以下情况：</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-9.svg" alt="以整分钟为界，两边各放行 5 次。把观察区间向后移半分钟，就能看到 10 次请求。" data-td-image-zoom loading="lazy" decoding="async"><p>在图 9 中，系统允许每分钟最多 5 次请求，可用配额在适合人类的轮分钟时重置。如图所示，2：00：00 到 2：01：00 之间有五个请求，2：01：00 到 2：02：00 之间又有五个请求。在2：00：30到2：01：30之间的一分钟窗口内，会有10个请求通过。这比允许的请求数量多了一倍。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-8.svg" alt="五个窗口分别收到 3、6、4、2、5 次请求。带叉号的方块表示被限流的请求。" data-td-image-zoom loading="lazy" decoding="async"><p>该算法的一个主要问题是，在时间窗口边缘的流量爆发可能导致超过允许配额通过的请求数量。考虑以下情况：</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-9.svg" alt="以整分钟为界，两边各放行 5 次。把观察区间向后移半分钟，就能看到 10 次请求。" data-td-image-zoom loading="lazy" decoding="async"><p>在图 9 中，系统允许每分钟最多 5 次请求，可用配额在适合人类的轮分钟时重置。如图所示，2：00：00 到 2：01：00 之间有五个请求，2：01：00 到 2：02：00 之间又有五个请求。在2：00：30到2：01：30之间的一分钟窗口内，会有10个请求通过。这比允许的请求数量多了一倍。</p>
 <p>优点：</p>
 <ul>
 <li>
@@ -1838,7 +1837,7 @@ Fixed window 固定窗口
 </li>
 </ul>
 <p>我们用图10所示的示例来解释该算法。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-10.svg" alt="每分钟允许 2 次请求。第三次请求被拒绝，但它的时间戳仍然留在日志里。" data-td-image-zoom loading="lazy" decoding="async"><p>在这个例子中，速率限制器允许每分钟 2 次请求。通常，Linux 的时间戳会存储在日志中。不过，为了更易读，我们的例子采用了人类易读的时间表示方式。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-10.svg" alt="每分钟允许 2 次请求。第三次请求被拒绝，但它的时间戳仍然留在日志里。" data-td-image-zoom loading="lazy" decoding="async"><p>在这个例子中，速率限制器允许每分钟 2 次请求。通常，Linux 的时间戳会存储在日志中。不过，为了更易读，我们的例子采用了人类易读的时间表示方式。</p>
 <ul>
 <li>
 <p>当新请求在 1：00：01 到达时，日志为空。因此，请求被允许。</p>
@@ -1864,7 +1863,7 @@ Fixed window 固定窗口
 <h3 id="sliding-counter">滑动窗口计数器算法<a class="td-heading-self-link" href="#sliding-counter" aria-label="链接到此标题"></a>
 </h3>
 <p>滑动窗口计数算法是一种混合方法，将固定窗口计数器和滑动窗口计数器结合起来。该算法可以通过两种不同的方法实现。我们将在本节中解释一种实现方式，并在本节末尾为另一种实现提供参考。图11展示了该算法的工作原理。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-11.svg" alt="当前分钟已过去 30\%，最近一分钟还覆盖了上一分钟的 70\%。原图右上角标出的限额与正文不同。" data-td-image-zoom loading="lazy" decoding="async"><p>假设速率限制器允许每分钟最多 7 次请求，而上一分钟内有 5 次请求，当前分钟内有 3 次请求。对于当前分钟内达到30%位置的新请求，滚动窗口内的请求数量通过以下公式计算：</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-11.svg" alt="当前分钟已过去 30\%，最近一分钟还覆盖了上一分钟的 70\%。原图右上角标出的限额与正文不同。" data-td-image-zoom loading="lazy" decoding="async"><p>假设速率限制器允许每分钟最多 7 次请求，而上一分钟内有 5 次请求，当前分钟内有 3 次请求。对于当前分钟内达到30%位置的新请求，滚动窗口内的请求数量通过以下公式计算：</p>
 <ul>
 <li>
 <p>当前窗口中的请求 + 上一个窗口的请求 * 滚动窗口与上一个窗口重叠的百分比</p>
@@ -1901,7 +1900,7 @@ Fixed window 固定窗口
 </li>
 </ul>
 <p>图 12 展示了速率限制的高级架构，其工作原理如下：</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-12.svg" alt="限流中间件从 Redis 读取计数，决定是否把请求转发给 API 服务器。" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-12.svg" alt="限流中间件从 Redis 读取计数，决定是否把请求转发给 API 服务器。" data-td-image-zoom loading="lazy" decoding="async"><ul>
 <li>
 <p>客户端发送请求到速率限制中间件。</p>
 </li>
@@ -2046,7 +2045,7 @@ Fixed window 固定窗口
 <h3 id="detailed-design">详细设计<a class="td-heading-self-link" href="#detailed-design" aria-label="链接到此标题"></a>
 </h3>
 <p>图13展示了系统的详细设计。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-13.svg" alt="工作进程更新规则缓存。中间件结合规则和 Redis 中的请求记录，决定放行、丢弃或排队。" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-13.svg" alt="工作进程更新规则缓存。中间件结合规则和 Redis 中的请求记录，决定放行、丢弃或排队。" data-td-image-zoom loading="lazy" decoding="async"><ul>
 <li>
 <p>规则存储在磁盘上。工作者经常从磁盘中提取规则并将其存储在缓存中。</p>
 </li>
@@ -2089,17 +2088,17 @@ Fixed window 固定窗口
 </li>
 </ul>
 <p>竞赛条件可以在高度并发的环境中发生，如图14所示。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-14.svg" alt="两个请求先后读到 3，各自算出 4 并写回，结果少记了一次请求。" data-td-image-zoom loading="lazy" decoding="async"><p>假设 Redis 中的计数器值是 3。如果两个请求同时读取计数器值，然后再写回该值，则每个请求都会将计数器增加一个，然后不检查另一线程。这两个请求（线程）都认为它们拥有正确的计数器值 4。不过，正确的计数器值应为 5。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-14.svg" alt="两个请求先后读到 3，各自算出 4 并写回，结果少记了一次请求。" data-td-image-zoom loading="lazy" decoding="async"><p>假设 Redis 中的计数器值是 3。如果两个请求同时读取计数器值，然后再写回该值，则每个请求都会将计数器增加一个，然后不检查另一线程。这两个请求（线程）都认为它们拥有正确的计数器值 4。不过，正确的计数器值应为 5。</p>
 <p>锁定是解决竞态条件最明显的解决方案。然而，锁会显著拖慢系统运行速度。常用两种策略来解决该问题：Lua 脚本 <a href="/design-notes/cases/ch4/#ref-13">[13]</a> 和 Redis <a href="/design-notes/cases/ch4/#ref-8">[8]</a> 中的排序集数据结构。对于对这些策略感兴趣的读者，请参阅相应的参考资料<a href="/design-notes/cases/ch4/#ref-8">[8]</a><a href="/design-notes/cases/ch4/#ref-13">[13]</a>。</p>
 <h3 id="synchronization">同步问题<a class="td-heading-self-link" href="#synchronization" aria-label="链接到此标题"></a>
 </h3>
 <p>同步是分布式环境中另一个需要考虑的重要因素。为了支持数百万用户，一台速率限制服务器可能不足以处理流量。当使用多个速率限制服务器时，需要同步。例如，在图 15 的左侧，客户端 1 向速率限制器 1 发送请求，客户端 2 向速率限制器 2 发送请求。由于 Web 层是无状态的，客户端可以向不同的速率限制器发送请求，如图 15 右侧所示。如果没有同步发生，速率限制器 1 不包含任何关于客户端 2 的数据。因此，速率限制器无法正常工作。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-15.svg" alt="同一客户端的下一次请求，可能被路由到另一台限流器。" data-td-image-zoom loading="lazy" decoding="async"><p>一种可能的解决方案是使用粘性会话，允许客户端将流量发送到相同的速率限制器。这种方案并不值得采用，因为它既不具规模性，也不具灵活性。更好的做法是使用像 Redis 这样的集中式数据存储。该设计如图 16 所示。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-16.svg" alt="两台限流器查询同一份 Redis 数据，客户端换一台限流器后仍能查到此前的用量。" data-td-image-zoom loading="lazy" decoding="async"><h3 id="performance">性能优化<a class="td-heading-self-link" href="#performance" aria-label="链接到此标题"></a>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-15.svg" alt="同一客户端的下一次请求，可能被路由到另一台限流器。" data-td-image-zoom loading="lazy" decoding="async"><p>一种可能的解决方案是使用粘性会话，允许客户端将流量发送到相同的速率限制器。这种方案并不值得采用，因为它既不具规模性，也不具灵活性。更好的做法是使用像 Redis 这样的集中式数据存储。该设计如图 16 所示。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-16.svg" alt="两台限流器查询同一份 Redis 数据，客户端换一台限流器后仍能查到此前的用量。" data-td-image-zoom loading="lazy" decoding="async"><h3 id="performance">性能优化<a class="td-heading-self-link" href="#performance" aria-label="链接到此标题"></a>
 </h3>
 <p>性能优化是系统设计面试中常见的话题。我们将涵盖两个改进领域。</p>
 <p>首先，多数据中心的配置对于速率限制器至关重要，因为距离数据中心较远的用户延迟较高。大多数云服务提供商在全球范围内建设了许多边缘服务器站点。例如，截至 2020 年 5 月 20 日，Cloudflare 拥有 194 台分布在地理上的边缘服务器<a href="/design-notes/cases/ch4/#ref-14">[14]</a>。流量会自动路由到最近的边缘服务器以降低延迟。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch4/fig-4-17.svg" alt="用户的请求就近送到边缘服务器。示意图据原书所引文献 \[10\] 重绘。" data-td-image-zoom loading="lazy" decoding="async"><p>其次，将数据与最终一致性模型同步。如果您对最终的一致性模型不清楚，请参阅“设计键值存储”章节中的“一致性”部分。</p>
+<img class="td-image" src="/design-notes/cases/ch4/fig-4-17.svg" alt="用户的请求就近送到边缘服务器。示意图据原书所引文献 \[10\] 重绘。" data-td-image-zoom loading="lazy" decoding="async"><p>其次，将数据与最终一致性模型同步。如果您对最终的一致性模型不清楚，请参阅“设计键值存储”章节中的“一致性”部分。</p>
 <h3 id="monitoring">监控<a class="td-heading-self-link" href="#monitoring" aria-label="链接到此标题"></a>
 </h3>
 <p>在速率限制器安装完成后，收集分析数据以检查速率限制器的有效性非常重要。首先，我们希望确保：</p>

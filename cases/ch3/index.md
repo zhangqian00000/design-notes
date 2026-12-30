@@ -7,8 +7,7 @@
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
-<div class="case-article">
-<p>你刚刚获得了梦寐以求的现场面试机会，就在你梦想的公司里。招聘协调员会给你发当天的日程表。浏览列表时，你觉得自己挺满意的，直到你的目光落在这段面试环节——系统设计面试。</p>
+<div class="case-article"><p>你刚刚获得了梦寐以求的现场面试机会，就在你梦想的公司里。招聘协调员会给你发当天的日程表。浏览列表时，你觉得自己挺满意的，直到你的目光落在这段面试环节——系统设计面试。</p>
 <p>系统设计面试往往令人生畏。这可能像“设计一款知名产品 X？”一样模糊。这些问题含糊不清，似乎过于宽泛。你的疲惫是可以理解的。毕竟，谁能在一个小时内设计出一款需要数百甚至数千名工程师打造的热门产品呢？</p>
 <p>好消息是，没有人指望你这么做。现实中的系统设计极其复杂。例如，谷歌搜索看似简单;然而，支撑这种简单性的技术量实在令人惊叹。如果没人期望你在一小时内设计一个真实系统，那么系统设计面试有什么好处？</p>
 <p>系统设计面试模拟了现实中的问题解决过程，两位同事在一个模糊的问题上合作，并提出符合他们目标的解决方案。这个问题是开放式的，没有完美的答案。最终的设计比你在设计过程中投入的工作要不重要。这让你能够展示自己的设计能力，为自己的设计选择辩护，并以建设性的方式回应反馈。</p>
@@ -82,9 +81,9 @@
 <p>动态消息构建：新闻源通过按逆时间顺序汇总好友的帖子来构建。</p>
 <p>图1和图2分别展示了新闻发布和新闻推送构建流程的高级设计。</p>
 <p><strong>图 3-1.</strong> 发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch3/fig-3-1.svg" alt="发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。" loading="lazy" decoding="async"><p>图1</p>
+<img class="td-image" src="/design-notes/cases/ch3/fig-3-1.svg" alt="发布动态的总体设计。Web 服务器把请求分给帖子服务、扇出服务和通知服务。" loading="lazy" decoding="async"><p>图1</p>
 <p><strong>图 3-2.</strong> 构建动态流的总体设计。动态流服务从动态流缓存读取数据。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch3/fig-3-2.svg" alt="构建动态流的总体设计。动态流服务从动态流缓存读取数据。" loading="lazy" decoding="async"><p>图2</p>
+<img class="td-image" src="/design-notes/cases/ch3/fig-3-2.svg" alt="构建动态流的总体设计。动态流服务从动态流缓存读取数据。" loading="lazy" decoding="async"><p>图2</p>
 <h3 id="deep-dive">第三步　深入设计关键组件<a class="td-heading-self-link" href="#deep-dive" aria-label="链接到此标题"></a>
 </h3>
 <p>在此阶段，您和面试官应已实现以下目标：</p>
@@ -107,9 +106,9 @@
 </ol>
 <p>图 3 和图 4 展示了这两种使用场景的详细设计，将在“设计新闻源系统”章节中详细说明。</p>
 <p><strong>图 3-3.</strong> 发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch3/fig-3-3.svg" alt="发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。" loading="lazy" decoding="async"><p>图3</p>
+<img class="td-image" src="/design-notes/cases/ch3/fig-3-3.svg" alt="发布动态的详细设计。扇出服务查询好友信息，把任务放入消息队列，再由后台工作进程更新动态流缓存。" loading="lazy" decoding="async"><p>图3</p>
 <p><strong>图 3-4.</strong> 读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。</p>
-<img class="td-image" src="/design-notes/design-notes/cases/ch3/fig-3-4.svg" alt="读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。" loading="lazy" decoding="async"><p>图4</p>
+<img class="td-image" src="/design-notes/cases/ch3/fig-3-4.svg" alt="读取动态流的详细设计。动态流服务读取动态流缓存，再取出用户和帖子数据，最后由 Web 服务器把结果返回给客户端。" loading="lazy" decoding="async"><p>图4</p>
 <h3 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
 </h3>
 <p>在最后一步，面试官可能会问你一些后续问题，或者允许你讨论其他补充点。以下是一些可遵循的指导：</p>

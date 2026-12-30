@@ -1,3 +1,4 @@
+.case-page .td-page-heading{display:none}
 .td-content .case-original{font-size:.875rem;line-height:1.55;margin:0 0 1.5rem}
 .td-content .case-original a{font-weight:500;color:var(--bs-secondary-color);text-decoration:none}
 .td-content .case-original a:hover{text-decoration:underline}
