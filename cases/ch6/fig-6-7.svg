@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="612" viewBox="0 0 820 306" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="820" height="306" fill="white"/>
+<polyline points="539,78 539,226" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="none" />
+<g transform="translate(72 70) scale(0.86)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="72" y="127.12" transform="rotate(0 72 127.12)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">服务器 1</text>
+<g transform="translate(539 70) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="539" y="133" transform="rotate(0 539 133)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">n1</text>
+<polyline points="106,56 497,56" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="300" y="36" transform="rotate(0 300 36)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">get(&quot;name&quot;)</text>
+<polyline points="497,84 106,84" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="300" y="107" transform="rotate(0 300 107)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">返回 john</text>
+<text x="691" y="70" transform="rotate(0 691 70)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="600">name = john</text>
+<g transform="translate(72 218) scale(0.86)" opacity="1">
+<rect x="-25" y="-42" width="50" height="84" rx="5" fill="#137763" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M-15 -29H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -15H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<path d="M-15 -1H15" stroke="#ffffff" stroke-width="3.2" fill="none"/>
+<ellipse cx="-13" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+<ellipse cx="-4" cy="29" rx="2.3" ry="2.3" fill="#95eacc" stroke="none" stroke-width="2"/>
+</g>
+<text x="72" y="275.12" transform="rotate(0 72 275.12)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">服务器 2</text>
+<g transform="translate(539 218) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="539" y="281" transform="rotate(0 539 281)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">n2</text>
+<polyline points="106,204 497,204" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="300" y="184" transform="rotate(0 300 184)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">get(&quot;name&quot;)</text>
+<polyline points="497,232 106,232" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="300" y="255" transform="rotate(0 300 255)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">返回 john</text>
+<text x="691" y="218" transform="rotate(0 691 218)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="600">name = john</text>
+</svg>

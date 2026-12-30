@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1260" viewBox="0 0 750 630" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="750" height="630" fill="white"/>
+<polyline points="375.0,95.0 375.0,157.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="311.5079365079365,221.0 188.4920634920635,283.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="438.4920634920635,221.0 561.5079365079365,283.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="125.0,347.0 125.0,409.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="188.4920634920635,347.0 311.5079365079365,409.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="561.5079365079365,347.0 438.4920634920635,409.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="625.0,347.0 625.0,409.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="625.0,473.0 625.0,535.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="528.5,567.0 471.5,567.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="311.5079365079365,535.0 188.4920634920635,473.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<polyline points="375.0,535.0 375.0,473.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<rect x="282.5" y="35.0" width="185.0" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="375.0" y="63.0" transform="rotate(0 375.0 63.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">用户</text>
+<rect x="282.5" y="161.0" width="185.0" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="375.0" y="189.0" transform="rotate(0 375.0 189.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">负载均衡器</text>
+<rect x="32.5" y="287.0" width="185.0" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="125.0" y="315.0" transform="rotate(0 125.0 315.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">LBS</text>
+<rect x="532.5" y="287.0" width="185.0" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="625.0" y="315.0" transform="rotate(0 625.0 315.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">商家服务</text>
+<rect x="32.5" y="413.0" width="185.0" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="125.0" y="441.0" transform="rotate(0 125.0 441.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">网格缓存</text>
+<rect x="282.5" y="413.0" width="185.0" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="375.0" y="441.0" transform="rotate(0 375.0 441.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">详情缓存</text>
+<rect x="532.5" y="413.0" width="185.0" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="625.0" y="441.0" transform="rotate(0 625.0 441.0)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">主库</text>
+<rect x="282.5" y="539.0" width="185.0" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="375.0" y="567.0" transform="rotate(0 375.0 567.0)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">读副本 1</text>
+<rect x="532.5" y="539.0" width="185.0" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="625.0" y="567.0" transform="rotate(0 625.0 567.0)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">读副本 2</text>
+</svg>

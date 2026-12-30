@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1502" height="448" viewBox="0 0 751 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="751" height="224" fill="white"/>
+<rect x="18.0" y="18.0" width="140" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="88.0" y="40.0" transform="rotate(0 88.0 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">查询词</text>
+<rect x="162.0" y="18.0" width="111" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="217.5" y="40.0" transform="rotate(0 217.5 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">开始</text>
+<rect x="277.0" y="18.0" width="111" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="332.5" y="40.0" transform="rotate(0 332.5 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">twitch</text>
+<rect x="392.0" y="18.0" width="111" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="447.5" y="40.0" transform="rotate(0 447.5 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">twitter</text>
+<rect x="507.0" y="18.0" width="111" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="562.5" y="40.0" transform="rotate(0 562.5 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">twitter</text>
+<rect x="622.0" y="18.0" width="111" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="677.5" y="40.0" transform="rotate(0 677.5 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">twillo</text>
+<rect x="18.0" y="66.0" width="140" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="88.0" y="88.0" transform="rotate(0 88.0 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">twitch</text>
+<rect x="162.0" y="66.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="217.5" y="88.0" transform="rotate(0 217.5 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">—</text>
+<rect x="277.0" y="66.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="332.5" y="88.0" transform="rotate(0 332.5 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">1</text>
+<rect x="392.0" y="66.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="447.5" y="88.0" transform="rotate(0 447.5 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">1</text>
+<rect x="507.0" y="66.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="562.5" y="88.0" transform="rotate(0 562.5 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">1</text>
+<rect x="622.0" y="66.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="677.5" y="88.0" transform="rotate(0 677.5 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">1</text>
+<rect x="18.0" y="114.0" width="140" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="88.0" y="136.0" transform="rotate(0 88.0 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">twitter</text>
+<rect x="162.0" y="114.0" width="111" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="217.5" y="136.0" transform="rotate(0 217.5 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">—</text>
+<rect x="277.0" y="114.0" width="111" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="332.5" y="136.0" transform="rotate(0 332.5 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">—</text>
+<rect x="392.0" y="114.0" width="111" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="447.5" y="136.0" transform="rotate(0 447.5 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">1</text>
+<rect x="507.0" y="114.0" width="111" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="562.5" y="136.0" transform="rotate(0 562.5 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2</text>
+<rect x="622.0" y="114.0" width="111" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="677.5" y="136.0" transform="rotate(0 677.5 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">2</text>
+<rect x="18.0" y="162.0" width="140" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="88.0" y="184.0" transform="rotate(0 88.0 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">twillo</text>
+<rect x="162.0" y="162.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="217.5" y="184.0" transform="rotate(0 217.5 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">—</text>
+<rect x="277.0" y="162.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="332.5" y="184.0" transform="rotate(0 332.5 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">—</text>
+<rect x="392.0" y="162.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="447.5" y="184.0" transform="rotate(0 447.5 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">—</text>
+<rect x="507.0" y="162.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="562.5" y="184.0" transform="rotate(0 562.5 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">—</text>
+<rect x="622.0" y="162.0" width="111" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="677.5" y="184.0" transform="rotate(0 677.5 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">1</text>
+</svg>

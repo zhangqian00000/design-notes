@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="928" viewBox="0 0 364 464" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="364" height="464" fill="white"/>
+<rect x="18.0" y="18.0" width="328" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="40.0" transform="rotate(0 182.0 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">我的云端硬盘 · 手机端</text>
+<rect x="18.0" y="66.0" width="328" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="88.0" transform="rotate(0 182.0 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Recipes</text>
+<rect x="18.0" y="114.0" width="328" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="136.0" transform="rotate(0 182.0 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Salad</text>
+<rect x="18.0" y="162.0" width="328" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="184.0" transform="rotate(0 182.0 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Soup</text>
+<rect x="18.0" y="210.0" width="328" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="232.0" transform="rotate(0 182.0 232.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Getting started</text>
+<rect x="18.0" y="258.0" width="328" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="280.0" transform="rotate(0 182.0 280.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Lemon shortbread</text>
+<rect x="18.0" y="306.0" width="328" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="328.0" transform="rotate(0 182.0 328.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Pasta.JPG</text>
+<rect x="18.0" y="354.0" width="328" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="376.0" transform="rotate(0 182.0 376.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Pizza</text>
+<rect x="18.0" y="402.0" width="328" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="182.0" y="424.0" transform="rotate(0 182.0 424.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Potato latkes</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1572" height="804" viewBox="0 0 786 402" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="786" height="402" fill="white"/>
+<rect x="22.5" y="17.0" width="189" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="117" y="43.0" transform="rotate(0 117 43.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端</text>
+<polyline points="117,74 117,369" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="7 6" />
+<rect x="360.5" y="17.0" width="189" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="455" y="43.0" transform="rotate(0 455 43.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">在线状态服务</text>
+<polyline points="455,74 455,369" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="7 6" />
+<polyline points="117,110 455,110" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="274" y="93" transform="rotate(0 274 93)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">心跳 · 0 s</text>
+<text x="627" y="110" transform="rotate(0 627 110)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">在线</text>
+<polyline points="117,174 455,174" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="274" y="157" transform="rotate(0 274 157)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">心跳 · 5 s</text>
+<text x="627" y="174" transform="rotate(0 627 174)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">在线</text>
+<polyline points="117,238 455,238" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="274" y="221" transform="rotate(0 274 221)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">心跳 · 10 s</text>
+<text x="627" y="238" transform="rotate(0 627 238)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">在线</text>
+<text x="285" y="297" transform="rotate(0 285 297)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">连续 30 秒没有心跳</text>
+<rect x="508.5" y="331.5" width="205" height="49" rx="7" fill="#ffede8" stroke="#b84234" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="611" y="356.0" transform="rotate(0 611 356.0)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">切换为离线</text>
+</svg>

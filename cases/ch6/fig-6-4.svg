@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="988" viewBox="0 0 560 494" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="560" height="494" fill="white"/>
+<ellipse cx="280" cy="247" rx="181" ry="181" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<ellipse cx="280.0" cy="66.0" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="280.0" y="66.0" transform="rotate(0 280.0 66.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s0</text>
+<ellipse cx="407.9863273947651" cy="119.01367260523489" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="407.9863273947651" y="119.01367260523489" transform="rotate(0 407.9863273947651 119.01367260523489)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s1</text>
+<ellipse cx="461.0" cy="247.0" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="461.0" y="247.0" transform="rotate(0 461.0 247.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s2</text>
+<ellipse cx="407.9863273947651" cy="374.9863273947651" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="407.9863273947651" y="374.9863273947651" transform="rotate(0 407.9863273947651 374.9863273947651)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s3</text>
+<ellipse cx="280.0" cy="428.0" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="280.0" y="428.0" transform="rotate(0 280.0 428.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s4</text>
+<ellipse cx="152.01367260523492" cy="374.9863273947651" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="152.01367260523492" y="374.9863273947651" transform="rotate(0 152.01367260523492 374.9863273947651)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s5</text>
+<ellipse cx="99.0" cy="247.00000000000003" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="99.0" y="247.00000000000003" transform="rotate(0 99.0 247.00000000000003)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s6</text>
+<ellipse cx="152.0136726052349" cy="119.01367260523493" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="152.0136726052349" y="119.01367260523493" transform="rotate(0 152.0136726052349 119.01367260523493)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s7</text>
+<ellipse cx="345" cy="78" rx="7" ry="7" fill="#183449" stroke="#183449" stroke-width="2"/>
+<text x="345" y="46" transform="rotate(0 345 46)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">key0</text>
+<polyline points="352,76 391,76 406,94" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="846" viewBox="0 0 560 423" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="560" height="423" fill="white"/>
+<rect x="22" y="15" width="520" height="390" rx="0" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="69.27272727272728,15 37.27272727272728,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="116.54545454545455,15 84.54545454545455,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="163.8181818181818,15 131.8181818181818,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="211.0909090909091,15 179.0909090909091,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="258.3636363636364,15 226.36363636363637,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="305.6363636363636,15 273.6363636363636,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="352.90909090909093,15 320.90909090909093,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="400.1818181818182,15 368.1818181818182,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="447.45454545454544,15 415.45454545454544,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="494.72727272727275,15 462.72727272727275,405" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,74.75 542,46.75" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,123.5 542,95.5" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,172.25 542,144.25" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,221.0 542,193.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,269.75 542,241.75" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,318.5 542,290.5" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,367.25 542,339.25" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<ellipse cx="281" cy="203" rx="149" ry="149" fill="none" stroke="#137763" stroke-width="3"/>
+<ellipse cx="140" cy="229" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="314" cy="268" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="258" cy="160" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="346" cy="127" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="393" cy="243" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="507" cy="93" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="127" cy="325" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="186" cy="44" rx="7" ry="7" fill="#306294" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="281" cy="203" rx="11" ry="11" fill="#b84234" stroke="#ffffff" stroke-width="2"/>
+<polyline points="281,203 430,203" stroke="#137763" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a1)"/>
+<text x="355" y="183" transform="rotate(0 355 183)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">半径</text>
+</svg>

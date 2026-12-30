@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1392" height="564" viewBox="0 0 696 282" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="696" height="282" fill="white"/>
+<polyline points="295.34751773049646,102.5 168.65248226950354,179.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="232.0" y="141.0" transform="rotate(0 232.0 141.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">媒体流</text>
+<polyline points="400.65248226950354,102.5 527.3475177304964,179.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="464.0" y="141.0" transform="rotate(0 464.0 141.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">业务请求</text>
+<rect x="262.15999999999997" y="42.5" width="171.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="348.0" y="70.5" transform="rotate(0 348.0 70.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15.2" font-weight="600">电脑 · 手机 · 电视</text>
+<rect x="30.159999999999997" y="183.5" width="171.68" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="116.0" y="211.5" transform="rotate(0 116.0 211.5)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">CDN</text>
+<rect x="494.15999999999997" y="183.5" width="171.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="580.0" y="211.5" transform="rotate(0 580.0 211.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">API 服务器</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1726" height="1300" viewBox="0 0 863 650" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="863" height="650" fill="white"/>
+<ellipse cx="432" cy="54" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="432" y="54" transform="rotate(0 432 54)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">2 亿</text>
+<polyline points="432,79 122,129" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="122" cy="155" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="122" y="155" transform="rotate(0 122 155)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">4000 万</text>
+<polyline points="432,79 315,129" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="315" cy="155" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="315" y="155" transform="rotate(0 315 155)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">3000 万</text>
+<polyline points="432,79 555,129" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="555" cy="155" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="555" y="155" transform="rotate(0 555 155)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">7000 万</text>
+<polyline points="432,79 741,129" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="741" cy="155" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="741" y="155" transform="rotate(0 741 155)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">6000 万</text>
+<polyline points="315,180 94,230" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="94" cy="256" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="94" y="256" transform="rotate(0 94 256)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">1200 万</text>
+<polyline points="315,180 253,230" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="253" cy="256" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="253" y="256" transform="rotate(0 253 256)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">400 万</text>
+<polyline points="315,180 427,230" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="427" cy="256" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="427" y="256" transform="rotate(0 427 256)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">500 万</text>
+<polyline points="315,180 592,230" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="592" cy="256" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="592" y="256" transform="rotate(0 592 256)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">900 万</text>
+<polyline points="253,281 76,331" stroke="#306294" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a0)"/>
+<ellipse cx="76" cy="357" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="76" y="357" transform="rotate(0 76 357)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">…</text>
+<polyline points="253,281 197,331" stroke="#306294" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a0)"/>
+<ellipse cx="197" cy="357" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="197" y="357" transform="rotate(0 197 357)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">…</text>
+<polyline points="253,281 353,331" stroke="#306294" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a0)"/>
+<ellipse cx="353" cy="357" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="353" y="357" transform="rotate(0 353 357)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">340</text>
+<polyline points="253,281 551,331" stroke="#306294" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a0)"/>
+<ellipse cx="551" cy="357" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="551" y="357" transform="rotate(0 551 357)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">…</text>
+<polyline points="353,382 112,432" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="69" y="436" width="86" height="44" rx="3" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="112" y="458" transform="rotate(0 112 458)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">50</text>
+<polyline points="353,382 274,432" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="231" y="436" width="86" height="44" rx="3" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="274" y="458" transform="rotate(0 274 458)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">90</text>
+<polyline points="353,382 436,432" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="393" y="436" width="86" height="44" rx="3" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="436" y="458" transform="rotate(0 436 458)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">60</text>
+<polyline points="353,382 598,432" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="598" cy="458" rx="51" ry="24" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="598" y="458" transform="rotate(0 598 458)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">140</text>
+<polyline points="598,483 477,533" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="434" y="537" width="86" height="44" rx="3" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="477" y="559" transform="rotate(0 477 559)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">60</text>
+<polyline points="598,483 713,533" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="670" y="537" width="86" height="44" rx="3" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="713" y="559" transform="rotate(0 713 559)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">80</text>
+<text x="675" y="608" transform="rotate(0 675 608)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">虚线表示省略的层级</text>
+</svg>

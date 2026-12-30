@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="816" viewBox="0 0 920 408" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="920" height="408" fill="white"/>
+<text x="225" y="41" transform="rotate(0 225 41)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">s0 的成员列表</text>
+<rect x="20.5" y="72.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="94.0" transform="rotate(0 87 94.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">成员 ID</text>
+<rect x="157.5" y="72.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="94.0" transform="rotate(0 224 94.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">心跳计数</text>
+<rect x="294.5" y="72.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="361" y="94.0" transform="rotate(0 361 94.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">时间</text>
+<rect x="20.5" y="121.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="143.0" transform="rotate(0 87 143.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">0</text>
+<rect x="157.5" y="121.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="143.0" transform="rotate(0 224 143.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">10232</text>
+<rect x="294.5" y="121.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="361" y="143.0" transform="rotate(0 361 143.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">12:00:01</text>
+<rect x="20.5" y="170.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="192.0" transform="rotate(0 87 192.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">1</text>
+<rect x="157.5" y="170.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="192.0" transform="rotate(0 224 192.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">10224</text>
+<rect x="294.5" y="170.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="361" y="192.0" transform="rotate(0 361 192.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">12:00:10</text>
+<rect x="20.5" y="219.0" width="133" height="44" rx="7" fill="#ffede8" stroke="#b84234" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="241.0" transform="rotate(0 87 241.0)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">2</text>
+<rect x="157.5" y="219.0" width="133" height="44" rx="7" fill="#ffede8" stroke="#b84234" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="241.0" transform="rotate(0 224 241.0)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">9908</text>
+<rect x="294.5" y="219.0" width="133" height="44" rx="7" fill="#ffede8" stroke="#b84234" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="361" y="241.0" transform="rotate(0 361 241.0)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">11:58:02</text>
+<rect x="20.5" y="268.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="290.0" transform="rotate(0 87 290.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">3</text>
+<rect x="157.5" y="268.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="290.0" transform="rotate(0 224 290.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">10237</text>
+<rect x="294.5" y="268.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="361" y="290.0" transform="rotate(0 361 290.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">12:00:20</text>
+<rect x="20.5" y="317.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="339.0" transform="rotate(0 87 339.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">4</text>
+<rect x="157.5" y="317.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="339.0" transform="rotate(0 224 339.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">10234</text>
+<rect x="294.5" y="317.0" width="133" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="361" y="339.0" transform="rotate(0 361 339.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">12:00:34</text>
+<polyline points="640,54 781.96,130.44" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="640,54 669.6400000000001,218.58" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="678,265 578.94,327.40000000000003" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="678,265 794.22,311.02" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<ellipse cx="640" cy="54" rx="28" ry="28" fill="#e4f5ef" stroke="#137763" stroke-width="2"/>
+<text x="640" y="54" transform="rotate(0 640 54)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">s0</text>
+<ellipse cx="822" cy="152" rx="28" ry="28" fill="#e4f5ef" stroke="#137763" stroke-width="2"/>
+<text x="822" y="152" transform="rotate(0 822 152)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">s1</text>
+<ellipse cx="512" cy="194" rx="28" ry="28" fill="#ffede8" stroke="#b84234" stroke-width="2"/>
+<text x="512" y="194" transform="rotate(0 512 194)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">s2</text>
+<ellipse cx="678" cy="265" rx="28" ry="28" fill="#e4f5ef" stroke="#137763" stroke-width="2"/>
+<text x="678" y="265" transform="rotate(0 678 265)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">s3</text>
+<ellipse cx="551" cy="345" rx="28" ry="28" fill="#e4f5ef" stroke="#137763" stroke-width="2"/>
+<text x="551" y="345" transform="rotate(0 551 345)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">s4</text>
+<ellipse cx="827" cy="324" rx="28" ry="28" fill="#e4f5ef" stroke="#137763" stroke-width="2"/>
+<text x="827" y="324" transform="rotate(0 827 324)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">s5</text>
+<text x="512" y="240" transform="rotate(0 512 240)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">离线</text>
+</svg>

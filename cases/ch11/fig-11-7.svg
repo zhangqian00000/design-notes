@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="844" viewBox="0 0 740 422" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="740" height="422" fill="white"/>
+<rect x="18.0" y="18.0" width="182" height="61" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109.0" y="48.5" transform="rotate(0 109.0 48.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">缓存层</text>
+<rect x="204.0" y="18.0" width="170" height="61" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="289.0" y="48.5" transform="rotate(0 289.0 48.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">数据一</text>
+<rect x="378.0" y="18.0" width="170" height="61" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="463.0" y="48.5" transform="rotate(0 463.0 48.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">数据二</text>
+<rect x="552.0" y="18.0" width="170" height="61" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="637.0" y="48.5" transform="rotate(0 637.0 48.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">其他</text>
+<rect x="18.0" y="83.0" width="182" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109.0" y="113.5" transform="rotate(0 109.0 113.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">信息流</text>
+<rect x="204.0" y="83.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="289.0" y="113.5" transform="rotate(0 289.0 113.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">帖子 ID</text>
+<rect x="378.0" y="83.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="463.0" y="113.5" transform="rotate(0 463.0 113.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600"> </text>
+<rect x="552.0" y="83.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="637.0" y="113.5" transform="rotate(0 637.0 113.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600"> </text>
+<rect x="18.0" y="148.0" width="182" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109.0" y="178.5" transform="rotate(0 109.0 178.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">内容</text>
+<rect x="204.0" y="148.0" width="170" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="289.0" y="178.5" transform="rotate(0 289.0 178.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">热点缓存</text>
+<rect x="378.0" y="148.0" width="170" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="463.0" y="178.5" transform="rotate(0 463.0 178.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">普通缓存</text>
+<rect x="552.0" y="148.0" width="170" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="637.0" y="178.5" transform="rotate(0 637.0 178.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600"> </text>
+<rect x="18.0" y="213.0" width="182" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109.0" y="243.5" transform="rotate(0 109.0 243.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">社交图谱</text>
+<rect x="204.0" y="213.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="289.0" y="243.5" transform="rotate(0 289.0 243.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">关注者</text>
+<rect x="378.0" y="213.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="463.0" y="243.5" transform="rotate(0 463.0 243.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">正在关注</text>
+<rect x="552.0" y="213.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="637.0" y="243.5" transform="rotate(0 637.0 243.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600"> </text>
+<rect x="18.0" y="278.0" width="182" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109.0" y="308.5" transform="rotate(0 109.0 308.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">行为</text>
+<rect x="204.0" y="278.0" width="170" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="289.0" y="308.5" transform="rotate(0 289.0 308.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">已点赞</text>
+<rect x="378.0" y="278.0" width="170" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="463.0" y="308.5" transform="rotate(0 463.0 308.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">已回复</text>
+<rect x="552.0" y="278.0" width="170" height="61" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="637.0" y="308.5" transform="rotate(0 637.0 308.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">其他行为</text>
+<rect x="18.0" y="343.0" width="182" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="109.0" y="373.5" transform="rotate(0 109.0 373.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">计数</text>
+<rect x="204.0" y="343.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="289.0" y="373.5" transform="rotate(0 289.0 373.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">点赞数</text>
+<rect x="378.0" y="343.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="463.0" y="373.5" transform="rotate(0 463.0 373.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">回复数</text>
+<rect x="552.0" y="343.0" width="170" height="61" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="637.0" y="373.5" transform="rotate(0 637.0 373.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">其他计数</text>
+</svg>

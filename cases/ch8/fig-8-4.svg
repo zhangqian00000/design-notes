@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="448" viewBox="0 0 392 224" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="392" height="224" fill="white"/>
+<rect x="18.0" y="18.0" width="176" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="106.0" y="40.0" transform="rotate(0 106.0 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">url</text>
+<rect x="198.0" y="18.0" width="176" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="286.0" y="40.0" transform="rotate(0 286.0 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">字段</text>
+<rect x="18.0" y="66.0" width="176" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="106.0" y="88.0" transform="rotate(0 106.0 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">主键</text>
+<rect x="198.0" y="66.0" width="176" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="286.0" y="88.0" transform="rotate(0 286.0 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">id</text>
+<rect x="18.0" y="114.0" width="176" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="106.0" y="136.0" transform="rotate(0 106.0 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">短码</text>
+<rect x="198.0" y="114.0" width="176" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="286.0" y="136.0" transform="rotate(0 286.0 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">shortURL</text>
+<rect x="18.0" y="162.0" width="176" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="106.0" y="184.0" transform="rotate(0 106.0 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">原网址</text>
+<rect x="198.0" y="162.0" width="176" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="286.0" y="184.0" transform="rotate(0 286.0 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">longURL</text>
+</svg>

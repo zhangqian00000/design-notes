@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1698" height="588" viewBox="0 0 849 294" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="849" height="294" fill="white"/>
+<polyline points="233.90816326530614,115.0 332.09183673469386,81.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="250.20999999999998,147.0 315.79,147.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="233.90816326530614,179.0 332.09183673469386,213.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="533.21,49.0 598.79,49.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="533.21,147.0 598.79,147.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="533.21,245.0 598.79,245.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="319.79" y="21.0" width="209.42" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="424.5" y="49.0" transform="rotate(0 424.5 49.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">user1</text>
+<rect x="602.79" y="21.0" width="209.42" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="707.5" y="49.0" transform="rotate(0 707.5 49.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" font-weight="600">recipes · chicken_soup.txt</text>
+<rect x="36.790000000000006" y="119.0" width="209.42" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="141.5" y="147.0" transform="rotate(0 141.5 147.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">drive</text>
+<rect x="319.79" y="119.0" width="209.42" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="424.5" y="147.0" transform="rotate(0 424.5 147.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">user2</text>
+<rect x="602.79" y="119.0" width="209.42" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="707.5" y="147.0" transform="rotate(0 707.5 147.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.7" font-weight="600">football.mov · sports.txt</text>
+<rect x="319.79" y="217.0" width="209.42" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="424.5" y="245.0" transform="rotate(0 424.5 245.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">user3</text>
+<rect x="602.79" y="217.0" width="209.42" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="707.5" y="245.0" transform="rotate(0 707.5 245.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">best_pic_ever.png</text>
+</svg>

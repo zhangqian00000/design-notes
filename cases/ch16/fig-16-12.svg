@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1790" height="570" viewBox="0 0 895 285" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="895" height="285" fill="white"/>
+<rect x="20" y="23" width="240" height="240" rx="2" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="128" y="131" width="24" height="24" rx="0" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="44,23 44,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,47 260,47" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="68,23 68,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,71 260,71" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="92,23 92,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,95 260,95" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="116,23 116,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,119 260,119" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="140,23 140,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,143 260,143" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="164,23 164,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,167 260,167" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="188,23 188,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,191 260,191" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="212,23 212,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,215 260,215" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="236,23 236,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="20,239 260,239" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="270,143 319,143" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="328" y="23" width="240" height="240" rx="2" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="424" y="119" width="48" height="48" rx="0" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="352,23 352,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,47 568,47" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="376,23 376,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,71 568,71" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="400,23 400,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,95 568,95" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="424,23 424,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,119 568,119" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="448,23 448,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,143 568,143" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="472,23 472,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,167 568,167" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="496,23 496,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,191 568,191" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="520,23 520,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,215 568,215" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="544,23 544,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="328,239 568,239" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="578,143 627,143" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="636" y="23" width="240" height="240" rx="2" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="708" y="95" width="96" height="96" rx="0" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="660,23 660,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,47 876,47" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="684,23 684,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,71 876,71" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="708,23 708,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,95 876,95" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="732,23 732,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,119 876,119" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="756,23 756,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,143 876,143" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="780,23 780,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,167 876,167" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="804,23 804,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,191 876,191" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="828,23 828,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,215 876,215" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="852,23 852,263" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+<polyline points="636,239 876,239" stroke="#8caabd" stroke-width="1" stroke-dasharray="none" />
+</svg>

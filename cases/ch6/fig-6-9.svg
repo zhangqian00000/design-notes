@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1410" height="1024" viewBox="0 0 705 512" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="705" height="512" fill="white"/>
+<polyline points="352.5,96.0 352.5,160.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="352.5" y="128.0" transform="rotate(0 352.5 128.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">Sx</text>
+<polyline points="293.75,224.0 176.25,288.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="235.0" y="256.0" transform="rotate(0 235.0 256.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">Sy</text>
+<polyline points="411.25,224.0 528.75,288.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="470.0" y="256.0" transform="rotate(0 470.0 256.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">Sz</text>
+<polyline points="176.25,352.0 293.75,416.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="235.0" y="384.0" transform="rotate(0 235.0 384.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">合并</text>
+<polyline points="528.75,352.0 411.25,416.0" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="470.0" y="384.0" transform="rotate(0 470.0 384.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">Sx</text>
+<rect x="265.55" y="36.0" width="173.9" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="352.5" y="64.0" transform="rotate(0 352.5 64.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">D1 · Sx 1</text>
+<rect x="265.55" y="164.0" width="173.9" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="352.5" y="192.0" transform="rotate(0 352.5 192.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">D2 · Sx 2</text>
+<rect x="30.549999999999997" y="292.0" width="173.9" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="117.5" y="320.0" transform="rotate(0 117.5 320.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17.0" font-weight="600">D3 · Sx 2, Sy 1</text>
+<rect x="500.55" y="292.0" width="173.9" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="587.5" y="320.0" transform="rotate(0 587.5 320.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17.0" font-weight="600">D4 · Sx 2, Sz 1</text>
+<rect x="265.55" y="420.0" width="173.9" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="352.5" y="448.0" transform="rotate(0 352.5 448.0)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.3" font-weight="600">D5 · Sx 3, Sy 1, Sz 1</text>
+</svg>

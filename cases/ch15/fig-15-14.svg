@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2464" height="1556" viewBox="0 0 1232 778" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="1232" height="778" fill="white"/>
+<rect x="16.72" y="13.0" width="142.56" height="52" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="88.0" y="39.0" transform="rotate(0 88.0 39.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端 1</text>
+<polyline points="88.0,65 88.0,758" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="192.72" y="13.0" width="142.56" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="264.0" y="39.0" transform="rotate(0 264.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端 2</text>
+<polyline points="264.0,65 264.0,758" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="368.72" y="13.0" width="142.56" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="440.0" y="39.0" transform="rotate(0 440.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">分块服务</text>
+<polyline points="440.0,65 440.0,758" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="544.72" y="13.0" width="142.56" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.0" y="39.0" transform="rotate(0 616.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">云存储</text>
+<polyline points="616.0,65 616.0,758" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="720.72" y="13.0" width="142.56" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="792.0" y="39.0" transform="rotate(0 792.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">API 服务</text>
+<polyline points="792.0,65 792.0,758" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="896.72" y="13.0" width="142.56" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="968.0" y="39.0" transform="rotate(0 968.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">元数据库</text>
+<polyline points="968.0,65 968.0,758" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="1072.72" y="13.0" width="142.56" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1144.0" y="39.0" transform="rotate(0 1144.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">通知服务</text>
+<polyline points="1144.0,65 1144.0,758" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<polyline points="88.0,120 792.0,120" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="440.0" y="102" transform="rotate(0 440.0 102)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">① 添加元数据</text>
+<polyline points="792.0,186 968.0,186" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="880.0" y="168" transform="rotate(0 880.0 168)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">② 待处理</text>
+<polyline points="968.0,252 1144.0,252" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="1056.0" y="234" transform="rotate(0 1056.0 234)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">③ 通知变更</text>
+<polyline points="1144.0,318 264.0,318" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="704.0" y="300" transform="rotate(0 704.0 300)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">④ 正在上传</text>
+<polyline points="88.0,384 440.0,384" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="264.0" y="366" transform="rotate(0 264.0 366)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">A 上传文件</text>
+<polyline points="440.0,450 616.0,450" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="528.0" y="432" transform="rotate(0 528.0 432)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">B 上传数据块</text>
+<polyline points="616.0,516 792.0,516" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="704.0" y="498" transform="rotate(0 704.0 498)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">C 完成回调</text>
+<polyline points="792.0,582 968.0,582" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="880.0" y="564" transform="rotate(0 880.0 564)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">D 已上传</text>
+<polyline points="968.0,648 1144.0,648" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="1056.0" y="630" transform="rotate(0 1056.0 630)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">E 通知变更</text>
+<polyline points="1144.0,714 264.0,714" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="704.0" y="696" transform="rotate(0 704.0 696)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">F 上传完成</text>
+</svg>

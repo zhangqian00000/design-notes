@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1380" viewBox="0 0 910 690" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="910" height="690" fill="white"/>
+<polyline points="162.34,172.5 201.66,172.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="344.34000000000003,172.5 383.65999999999997,172.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="455.0,140.5 455.0,89.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="526.34,172.5 565.66,172.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="708.34,172.5 747.66,172.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="819.0,140.5 819.0,89.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="819.0,204.5 819.0,255.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="819.0,319.5 819.0,370.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="819.0,434.5 819.0,485.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<polyline points="819.0,549.5 819.0,600.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="747.66,517.5 273.0,517.5 273.0,204.5" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<rect x="387.65999999999997" y="29.5" width="134.68" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="455.0" y="57.5" transform="rotate(0 455.0 57.5)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">DNS 解析器</text>
+<rect x="751.66" y="29.5" width="134.68" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="819.0" y="57.5" transform="rotate(0 819.0 57.5)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">内容存储</text>
+<rect x="23.659999999999997" y="144.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="172.5" transform="rotate(0 91.0 172.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">种子 URL</text>
+<rect x="205.66" y="144.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="273.0" y="172.5" transform="rotate(0 273.0 172.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">待抓取队列</text>
+<rect x="387.65999999999997" y="144.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="455.0" y="172.5" transform="rotate(0 455.0 172.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">HTML 下载器</text>
+<rect x="569.66" y="144.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="637.0" y="172.5" transform="rotate(0 637.0 172.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">内容解析</text>
+<rect x="751.66" y="144.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="819.0" y="172.5" transform="rotate(0 819.0 172.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">内容去重</text>
+<rect x="751.66" y="259.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="819.0" y="287.5" transform="rotate(0 819.0 287.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">链接提取</text>
+<rect x="751.66" y="374.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="819.0" y="402.5" transform="rotate(0 819.0 402.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">URL 过滤</text>
+<rect x="751.66" y="489.5" width="134.68" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="819.0" y="517.5" transform="rotate(0 819.0 517.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">URL 去重</text>
+<rect x="751.66" y="604.5" width="134.68" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="819.0" y="632.5" transform="rotate(0 819.0 632.5)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">URL 存储</text>
+</svg>

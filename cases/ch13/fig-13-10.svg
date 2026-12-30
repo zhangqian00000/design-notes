@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="736" viewBox="0 0 720 368" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="720" height="368" fill="white"/>
+<rect x="18.0" y="18.0" width="207" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="40.0" transform="rotate(0 121.5 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">树中路径</text>
+<rect x="229.0" y="18.0" width="118" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="288.0" y="40.0" transform="rotate(0 288.0 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">键</text>
+<rect x="351.0" y="18.0" width="351" height="44" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="526.5" y="40.0" transform="rotate(0 526.5 40.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">值</text>
+<rect x="18.0" y="66.0" width="207" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="88.0" transform="rotate(0 121.5 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">根 → b</text>
+<rect x="229.0" y="66.0" width="118" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="288.0" y="88.0" transform="rotate(0 288.0 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">b</text>
+<rect x="351.0" y="66.0" width="351" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="526.5" y="88.0" transform="rotate(0 526.5 88.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">be 15, bee 20, beer 10, best 35</text>
+<rect x="18.0" y="114.0" width="207" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="136.0" transform="rotate(0 121.5 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">b → be</text>
+<rect x="229.0" y="114.0" width="118" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="288.0" y="136.0" transform="rotate(0 288.0 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">be</text>
+<rect x="351.0" y="114.0" width="351" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="526.5" y="136.0" transform="rotate(0 526.5 136.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">be 15, bee 20, beer 10, best 35</text>
+<rect x="18.0" y="162.0" width="207" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="184.0" transform="rotate(0 121.5 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">be → bee</text>
+<rect x="229.0" y="162.0" width="118" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="288.0" y="184.0" transform="rotate(0 288.0 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">bee</text>
+<rect x="351.0" y="162.0" width="351" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="526.5" y="184.0" transform="rotate(0 526.5 184.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">bee 20, beer 10</text>
+<rect x="18.0" y="210.0" width="207" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="232.0" transform="rotate(0 121.5 232.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">be → bes</text>
+<rect x="229.0" y="210.0" width="118" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="288.0" y="232.0" transform="rotate(0 288.0 232.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">bes</text>
+<rect x="351.0" y="210.0" width="351" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="526.5" y="232.0" transform="rotate(0 526.5 232.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">best 35</text>
+<rect x="18.0" y="258.0" width="207" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="280.0" transform="rotate(0 121.5 280.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">bee → beer</text>
+<rect x="229.0" y="258.0" width="118" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="288.0" y="280.0" transform="rotate(0 288.0 280.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">beer</text>
+<rect x="351.0" y="258.0" width="351" height="44" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="526.5" y="280.0" transform="rotate(0 526.5 280.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">beer 10</text>
+<rect x="18.0" y="306.0" width="207" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="328.0" transform="rotate(0 121.5 328.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">bes → best</text>
+<rect x="229.0" y="306.0" width="118" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="288.0" y="328.0" transform="rotate(0 288.0 328.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">best</text>
+<rect x="351.0" y="306.0" width="351" height="44" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="526.5" y="328.0" transform="rotate(0 526.5 328.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">best 35</text>
+</svg>

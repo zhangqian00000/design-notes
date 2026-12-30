@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="614" viewBox="0 0 502 307" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="502" height="307" fill="white"/>
+<rect x="21.0" y="15.5" width="460" height="57" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="251" y="44.0" transform="rotate(0 251 44.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="600">tw  │</text>
+<ellipse cx="49" cy="99" rx="7" ry="7" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<polyline points="54,105 60,111" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="none" />
+<text x="91" y="101" transform="rotate(0 91 101)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">twitter</text>
+<polyline points="32,123 469,123" stroke="#dee7ef" stroke-width="1" stroke-dasharray="none" />
+<ellipse cx="49" cy="140" rx="7" ry="7" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<polyline points="54,146 60,152" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="none" />
+<text x="91" y="142" transform="rotate(0 91 142)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">twitch</text>
+<polyline points="32,164 469,164" stroke="#dee7ef" stroke-width="1" stroke-dasharray="none" />
+<ellipse cx="49" cy="181" rx="7" ry="7" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<polyline points="54,187 60,193" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="none" />
+<text x="91" y="183" transform="rotate(0 91 183)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">twilight</text>
+<polyline points="32,205 469,205" stroke="#dee7ef" stroke-width="1" stroke-dasharray="none" />
+<ellipse cx="49" cy="222" rx="7" ry="7" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<polyline points="54,228 60,234" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="none" />
+<text x="91" y="224" transform="rotate(0 91 224)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">twin peak</text>
+<polyline points="32,246 469,246" stroke="#dee7ef" stroke-width="1" stroke-dasharray="none" />
+<ellipse cx="49" cy="263" rx="7" ry="7" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<polyline points="54,269 60,275" stroke="#8caabd" stroke-width="2.4" stroke-dasharray="none" />
+<text x="91" y="265" transform="rotate(0 91 265)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="500">twitch prime</text>
+<polyline points="32,287 469,287" stroke="#dee7ef" stroke-width="1" stroke-dasharray="none" />
+</svg>

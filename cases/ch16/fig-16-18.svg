@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="554" viewBox="0 0 500 277" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="500" height="277" fill="white"/>
+<rect x="24.0" y="17.0" width="224" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="136" y="45.0" transform="rotate(0 136 45.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">geohash</text>
+<rect x="252.0" y="17.0" width="224" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="364" y="45.0" transform="rotate(0 364 45.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">business_id</text>
+<rect x="24.0" y="78.0" width="224" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="136" y="106.0" transform="rotate(0 136 106.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">9q8zn</text>
+<rect x="252.0" y="78.0" width="224" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="364" y="106.0" transform="rotate(0 364 106.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">3</text>
+<rect x="24.0" y="139.0" width="224" height="56" rx="7" fill="#ffede8" stroke="#b84234" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="136" y="167.0" transform="rotate(0 136 167.0)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">9q8zn</text>
+<rect x="252.0" y="139.0" width="224" height="56" rx="7" fill="#ffede8" stroke="#b84234" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="364" y="167.0" transform="rotate(0 364 167.0)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">8</text>
+<rect x="24.0" y="200.0" width="224" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="136" y="228.0" transform="rotate(0 136 228.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">9q8zn</text>
+<rect x="252.0" y="200.0" width="224" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="364" y="228.0" transform="rotate(0 364 228.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">4</text>
+<polyline points="26,167 474,167" stroke="#b84234" stroke-width="2.4" stroke-dasharray="none" />
+</svg>

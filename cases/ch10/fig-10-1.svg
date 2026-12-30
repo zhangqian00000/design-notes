@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1712" height="886" viewBox="0 0 856 443" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="856" height="443" fill="white"/>
+<rect x="35" y="15" width="226" height="360" rx="22" fill="#f5f9fc" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M128 30h40 M126 358h44" stroke="#183449" stroke-width="4" fill="none"/>
+<text x="148" y="61" transform="rotate(0 148 61)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">12:43</text>
+<rect x="49" y="86" width="198" height="88" rx="8" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="75" cy="109" rx="11" ry="11" fill="#306294" stroke="none" stroke-width="2"/>
+<text x="97" y="109" transform="rotate(0 97 109)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600">Google</text>
+<path d="M70 135h154" stroke="#8caabd" stroke-width="5" fill="none"/>
+<path d="M70 152h114" stroke="#8caabd" stroke-width="5" fill="none"/>
+<rect x="49" y="190" width="198" height="88" rx="8" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="75" cy="213" rx="11" ry="11" fill="#137763" stroke="none" stroke-width="2"/>
+<text x="97" y="213" transform="rotate(0 97 213)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600">Amazon</text>
+<path d="M70 239h154" stroke="#8caabd" stroke-width="5" fill="none"/>
+<path d="M70 256h114" stroke="#8caabd" stroke-width="5" fill="none"/>
+<text x="148" y="408" transform="rotate(0 148 408)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">推送通知</text>
+<rect x="315" y="15" width="226" height="360" rx="22" fill="#f5f9fc" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M408 30h40 M406 358h44" stroke="#183449" stroke-width="4" fill="none"/>
+<text x="428" y="61" transform="rotate(0 428 61)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">短信</text>
+<rect x="330.5" y="132.0" width="171" height="90" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="416" y="166.5" transform="rotate(0 416 166.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600">停电提醒</text>
+<text x="416" y="187.5" transform="rotate(0 416 187.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600">请留意恢复时间</text>
+<rect x="417.5" y="244.5" width="103" height="53" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="469" y="271.0" transform="rotate(0 469 271.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">收到</text>
+<text x="428" y="408" transform="rotate(0 428 408)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">手机短信</text>
+<rect x="595" y="15" width="226" height="360" rx="22" fill="#f5f9fc" stroke="#183449" stroke-width="3" stroke-dasharray="none"/>
+<path d="M688 30h40 M686 358h44" stroke="#183449" stroke-width="4" fill="none"/>
+<text x="708" y="61" transform="rotate(0 708 61)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">收件箱</text>
+<rect x="609" y="86" width="198" height="88" rx="8" fill="#ffffff" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<ellipse cx="635" cy="109" rx="11" ry="11" fill="#306294" stroke="none" stroke-width="2"/>
+<text x="657" y="109" transform="rotate(0 657 109)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600">GoDaddy</text>
+<path d="M630 135h154" stroke="#8caabd" stroke-width="5" fill="none"/>
+<path d="M630 152h114" stroke="#8caabd" stroke-width="5" fill="none"/>
+<rect x="609" y="187" width="198" height="143" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="708" y="256" transform="rotate(0 708 256)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700">新年活动</text>
+<text x="708" y="408" transform="rotate(0 708 408)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">电子邮件</text>
+</svg>

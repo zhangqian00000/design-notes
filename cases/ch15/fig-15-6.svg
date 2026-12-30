@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1256" height="440" viewBox="0 0 628 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="628" height="220" fill="white"/>
+<polyline points="277.18,55.0 350.82,55.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="314.0" y="41.0" transform="rotate(0 314.0 41.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">同区域</text>
+<polyline points="277.18,165.0 350.82,165.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="314.0" y="151.0" transform="rotate(0 314.0 151.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">跨区域</text>
+<rect x="40.82000000000001" y="27.0" width="232.35999999999999" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="157.0" y="55.0" transform="rotate(0 157.0 55.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">区域 A · 源桶</text>
+<rect x="354.82" y="27.0" width="232.35999999999999" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="471.0" y="55.0" transform="rotate(0 471.0 55.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">区域 A · 副本</text>
+<rect x="40.82000000000001" y="137.0" width="232.35999999999999" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="157.0" y="165.0" transform="rotate(0 157.0 165.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">区域 A · 源桶</text>
+<rect x="354.82" y="137.0" width="232.35999999999999" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="471.0" y="165.0" transform="rotate(0 471.0 165.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">区域 B · 副本</text>
+</svg>

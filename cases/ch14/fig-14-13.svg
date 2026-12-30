@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="708" viewBox="0 0 860 354" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="860" height="354" fill="white"/>
+<rect x="18" y="15" width="398" height="321" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="41" y="40" transform="rotate(0 41 40)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">task {</text>
+<text x="53" y="67" transform="rotate(0 53 67)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">name &#x27;download-input&#x27;</text>
+<text x="53" y="94" transform="rotate(0 53 94)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">type &#x27;Download&#x27;</text>
+<text x="53" y="121" transform="rotate(0 53 121)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">input {</text>
+<text x="65" y="148" transform="rotate(0 65 148)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">url config.url</text>
+<text x="53" y="175" transform="rotate(0 53 175)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">}</text>
+<text x="53" y="202" transform="rotate(0 53 202)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">output { it -&gt;</text>
+<text x="65" y="229" transform="rotate(0 65 229)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">context.inputVideo = it.file</text>
+<text x="53" y="256" transform="rotate(0 53 256)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">}</text>
+<text x="53" y="283" transform="rotate(0 53 283)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">next &#x27;transcode&#x27;</text>
+<text x="41" y="310" transform="rotate(0 41 310)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">}</text>
+<rect x="442" y="15" width="398" height="321" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="465" y="40" transform="rotate(0 465 40)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">task {</text>
+<text x="477" y="67" transform="rotate(0 477 67)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">name &#x27;transcode&#x27;</text>
+<text x="477" y="94" transform="rotate(0 477 94)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">type &#x27;Transcode&#x27;</text>
+<text x="477" y="121" transform="rotate(0 477 121)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">input {</text>
+<text x="489" y="148" transform="rotate(0 489 148)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">input context.inputVideo</text>
+<text x="489" y="175" transform="rotate(0 489 175)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">config config.transConfig</text>
+<text x="477" y="202" transform="rotate(0 477 202)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">}</text>
+<text x="477" y="229" transform="rotate(0 477 229)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">output { it -&gt;</text>
+<text x="489" y="256" transform="rotate(0 489 256)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">context.file = it.outputVideo</text>
+<text x="477" y="283" transform="rotate(0 477 283)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">}</text>
+<text x="465" y="310" transform="rotate(0 465 310)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">}</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="632" viewBox="0 0 488 316" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="488" height="316" fill="white"/>
+<rect x="23.179999999999993" y="13.0" width="197.64000000000001" height="52" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="122.0" y="39.0" transform="rotate(0 122.0 39.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">播放器</text>
+<polyline points="122.0,65 122.0,296" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="267.18" y="13.0" width="197.64000000000001" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="366.0" y="39.0" transform="rotate(0 366.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">CDN 边缘节点</text>
+<polyline points="366.0,65 366.0,296" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<polyline points="122.0,120 366.0,120" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="244.0" y="102" transform="rotate(0 244.0 102)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">请求视频</text>
+<polyline points="366.0,186 122.0,186" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="244.0" y="168" transform="rotate(0 244.0 168)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">传输视频片段</text>
+<polyline points="366.0,252 122.0,252" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="244.0" y="234" transform="rotate(0 244.0 234)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">继续传输</text>
+</svg>

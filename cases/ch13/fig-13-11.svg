@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1458" height="572" viewBox="0 0 729 286" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="729" height="286" fill="white"/>
+<polyline points="215.41,71.5 270.59000000000003,71.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="243.0" y="57.5" transform="rotate(0 243.0 57.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">①</text>
+<polyline points="458.40999999999997,71.5 513.59,71.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="486.0" y="57.5" transform="rotate(0 486.0 57.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">②</text>
+<polyline points="607.5,103.5 607.5,182.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="607.5" y="143.0" transform="rotate(0 607.5 143.0)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">③</text>
+<polyline points="513.59,214.5 458.40999999999997,214.5" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="486.0" y="200.5" transform="rotate(0 486.0 200.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">④</text>
+<rect x="31.590000000000003" y="43.5" width="179.82" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="121.5" y="71.5" transform="rotate(0 121.5 71.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端</text>
+<rect x="274.59000000000003" y="43.5" width="179.82" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="364.5" y="71.5" transform="rotate(0 364.5 71.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">负载均衡器</text>
+<rect x="517.59" y="43.5" width="179.82" height="56" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="607.5" y="71.5" transform="rotate(0 607.5 71.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">API 服务器</text>
+<rect x="274.59000000000003" y="186.5" width="179.82" height="56" rx="7" fill="#f4eefb" stroke="#7954a0" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="364.5" y="214.5" transform="rotate(0 364.5 214.5)" fill="#7954a0" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">Trie 数据库</text>
+<rect x="517.59" y="186.5" width="179.82" height="56" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="607.5" y="214.5" transform="rotate(0 607.5 214.5)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">Trie 缓存</text>
+</svg>

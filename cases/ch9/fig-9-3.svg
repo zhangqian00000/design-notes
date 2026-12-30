@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="720" viewBox="0 0 870 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="870" height="360" fill="white"/>
+<rect x="26.0" y="71.0" width="286" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="169" y="97.0" transform="rotate(0 169 97.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">/wiki/Cong_Weixi</text>
+<polyline points="328,97 398,97" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="412.0" y="71.0" width="426" height="52" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="625" y="97.0" transform="rotate(0 625 97.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">https://en.wikipedia.org/wiki/Cong_Weixi</text>
+<rect x="26.0" y="139.0" width="286" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="169" y="165.0" transform="rotate(0 169 165.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">/wiki/Kay_Hagan</text>
+<polyline points="328,165 398,165" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="412.0" y="139.0" width="426" height="52" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="625" y="165.0" transform="rotate(0 625 165.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">https://en.wikipedia.org/wiki/Kay_Hagan</text>
+<rect x="26.0" y="207.0" width="286" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="169" y="233.0" transform="rotate(0 169 233.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">/wiki/Vladimir_Bukovsky</text>
+<polyline points="328,233 398,233" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="412.0" y="207.0" width="426" height="52" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="625" y="233.0" transform="rotate(0 625 233.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="14.6" font-weight="600">https://en.wikipedia.org/wiki/Vladimir_Bukovsky</text>
+<rect x="26.0" y="275.0" width="286" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="169" y="301.0" transform="rotate(0 169 301.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">/wiki/John_Conyers</text>
+<polyline points="328,301 398,301" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<rect x="412.0" y="275.0" width="426" height="52" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="625" y="301.0" transform="rotate(0 625 301.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16.3" font-weight="600">https://en.wikipedia.org/wiki/John_Conyers</text>
+<text x="169" y="38" transform="rotate(0 169 38)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700">HTML 中的相对路径</text>
+<text x="625" y="38" transform="rotate(0 625 38)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700">补全站点前缀后的网址</text>
+</svg>

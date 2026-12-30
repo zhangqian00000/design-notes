@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="912" viewBox="0 0 990 456" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="990" height="456" fill="white"/>
+<rect x="18.0" y="18.0" width="136" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="42.5" transform="rotate(0 86.0 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">月流量</text>
+<rect x="158.0" y="18.0" width="87" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="42.5" transform="rotate(0 201.5 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">美加</text>
+<rect x="249.0" y="18.0" width="131" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="42.5" transform="rotate(0 314.5 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">欧洲及以色列</text>
+<rect x="384.0" y="18.0" width="90" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="42.5" transform="rotate(0 429.0 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">南非等</text>
+<rect x="478.0" y="18.0" width="90" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="42.5" transform="rotate(0 523.0 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">南美洲</text>
+<rect x="572.0" y="18.0" width="90" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="42.5" transform="rotate(0 617.0 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">日本</text>
+<rect x="666.0" y="18.0" width="103" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="42.5" transform="rotate(0 717.5 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">澳大利亚</text>
+<rect x="773.0" y="18.0" width="105" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="42.5" transform="rotate(0 825.5 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">新加坡等</text>
+<rect x="882.0" y="18.0" width="90" height="49" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="42.5" transform="rotate(0 927.0 42.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">印度</text>
+<rect x="18.0" y="71.0" width="136" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="95.5" transform="rotate(0 86.0 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">首 10 TB</text>
+<rect x="158.0" y="71.0" width="87" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="95.5" transform="rotate(0 201.5 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.085</text>
+<rect x="249.0" y="71.0" width="131" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="95.5" transform="rotate(0 314.5 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.085</text>
+<rect x="384.0" y="71.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="95.5" transform="rotate(0 429.0 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.110</text>
+<rect x="478.0" y="71.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="95.5" transform="rotate(0 523.0 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.110</text>
+<rect x="572.0" y="71.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="95.5" transform="rotate(0 617.0 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.114</text>
+<rect x="666.0" y="71.0" width="103" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="95.5" transform="rotate(0 717.5 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.114</text>
+<rect x="773.0" y="71.0" width="105" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="95.5" transform="rotate(0 825.5 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.140</text>
+<rect x="882.0" y="71.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="95.5" transform="rotate(0 927.0 95.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.170</text>
+<rect x="18.0" y="124.0" width="136" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="148.5" transform="rotate(0 86.0 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">随后 40 TB</text>
+<rect x="158.0" y="124.0" width="87" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="148.5" transform="rotate(0 201.5 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.080</text>
+<rect x="249.0" y="124.0" width="131" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="148.5" transform="rotate(0 314.5 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.080</text>
+<rect x="384.0" y="124.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="148.5" transform="rotate(0 429.0 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.105</text>
+<rect x="478.0" y="124.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="148.5" transform="rotate(0 523.0 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.105</text>
+<rect x="572.0" y="124.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="148.5" transform="rotate(0 617.0 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.089</text>
+<rect x="666.0" y="124.0" width="103" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="148.5" transform="rotate(0 717.5 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.098</text>
+<rect x="773.0" y="124.0" width="105" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="148.5" transform="rotate(0 825.5 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.135</text>
+<rect x="882.0" y="124.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="148.5" transform="rotate(0 927.0 148.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.130</text>
+<rect x="18.0" y="177.0" width="136" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="201.5" transform="rotate(0 86.0 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">随后 100 TB</text>
+<rect x="158.0" y="177.0" width="87" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="201.5" transform="rotate(0 201.5 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.060</text>
+<rect x="249.0" y="177.0" width="131" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="201.5" transform="rotate(0 314.5 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.060</text>
+<rect x="384.0" y="177.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="201.5" transform="rotate(0 429.0 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.090</text>
+<rect x="478.0" y="177.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="201.5" transform="rotate(0 523.0 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.090</text>
+<rect x="572.0" y="177.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="201.5" transform="rotate(0 617.0 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.086</text>
+<rect x="666.0" y="177.0" width="103" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="201.5" transform="rotate(0 717.5 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.094</text>
+<rect x="773.0" y="177.0" width="105" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="201.5" transform="rotate(0 825.5 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.120</text>
+<rect x="882.0" y="177.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="201.5" transform="rotate(0 927.0 201.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.110</text>
+<rect x="18.0" y="230.0" width="136" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="254.5" transform="rotate(0 86.0 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">随后 350 TB</text>
+<rect x="158.0" y="230.0" width="87" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="254.5" transform="rotate(0 201.5 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.040</text>
+<rect x="249.0" y="230.0" width="131" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="254.5" transform="rotate(0 314.5 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.040</text>
+<rect x="384.0" y="230.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="254.5" transform="rotate(0 429.0 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.080</text>
+<rect x="478.0" y="230.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="254.5" transform="rotate(0 523.0 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.080</text>
+<rect x="572.0" y="230.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="254.5" transform="rotate(0 617.0 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.084</text>
+<rect x="666.0" y="230.0" width="103" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="254.5" transform="rotate(0 717.5 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.092</text>
+<rect x="773.0" y="230.0" width="105" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="254.5" transform="rotate(0 825.5 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.100</text>
+<rect x="882.0" y="230.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="254.5" transform="rotate(0 927.0 254.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.100</text>
+<rect x="18.0" y="283.0" width="136" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="307.5" transform="rotate(0 86.0 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">随后 524 TB</text>
+<rect x="158.0" y="283.0" width="87" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="307.5" transform="rotate(0 201.5 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.030</text>
+<rect x="249.0" y="283.0" width="131" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="307.5" transform="rotate(0 314.5 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.030</text>
+<rect x="384.0" y="283.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="307.5" transform="rotate(0 429.0 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.060</text>
+<rect x="478.0" y="283.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="307.5" transform="rotate(0 523.0 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.060</text>
+<rect x="572.0" y="283.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="307.5" transform="rotate(0 617.0 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.080</text>
+<rect x="666.0" y="283.0" width="103" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="307.5" transform="rotate(0 717.5 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.090</text>
+<rect x="773.0" y="283.0" width="105" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="307.5" transform="rotate(0 825.5 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.080</text>
+<rect x="882.0" y="283.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="307.5" transform="rotate(0 927.0 307.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.100</text>
+<rect x="18.0" y="336.0" width="136" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="360.5" transform="rotate(0 86.0 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">随后 4 PB</text>
+<rect x="158.0" y="336.0" width="87" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="360.5" transform="rotate(0 201.5 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.025</text>
+<rect x="249.0" y="336.0" width="131" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="360.5" transform="rotate(0 314.5 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.025</text>
+<rect x="384.0" y="336.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="360.5" transform="rotate(0 429.0 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.050</text>
+<rect x="478.0" y="336.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="360.5" transform="rotate(0 523.0 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.050</text>
+<rect x="572.0" y="336.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="360.5" transform="rotate(0 617.0 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.070</text>
+<rect x="666.0" y="336.0" width="103" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="360.5" transform="rotate(0 717.5 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.085</text>
+<rect x="773.0" y="336.0" width="105" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="360.5" transform="rotate(0 825.5 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.070</text>
+<rect x="882.0" y="336.0" width="90" height="49" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="360.5" transform="rotate(0 927.0 360.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.100</text>
+<rect x="18.0" y="389.0" width="136" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="86.0" y="413.5" transform="rotate(0 86.0 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">超过 5 PB</text>
+<rect x="158.0" y="389.0" width="87" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="201.5" y="413.5" transform="rotate(0 201.5 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.020</text>
+<rect x="249.0" y="389.0" width="131" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="314.5" y="413.5" transform="rotate(0 314.5 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.020</text>
+<rect x="384.0" y="389.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="429.0" y="413.5" transform="rotate(0 429.0 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.040</text>
+<rect x="478.0" y="389.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="523.0" y="413.5" transform="rotate(0 523.0 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.040</text>
+<rect x="572.0" y="389.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="617.0" y="413.5" transform="rotate(0 617.0 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.060</text>
+<rect x="666.0" y="389.0" width="103" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="717.5" y="413.5" transform="rotate(0 717.5 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.080</text>
+<rect x="773.0" y="389.0" width="105" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="825.5" y="413.5" transform="rotate(0 825.5 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.060</text>
+<rect x="882.0" y="389.0" width="90" height="49" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="927.0" y="413.5" transform="rotate(0 927.0 413.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">0.100</text>
+</svg>

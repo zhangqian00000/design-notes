@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1428" height="752" viewBox="0 0 714 376" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="714" height="376" fill="white"/>
+<rect x="28.0" y="24.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="48.0" transform="rotate(0 87 48.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 1</text>
+<rect x="165.0" y="24.5" width="118" height="47" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="48.0" transform="rotate(0 224 48.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 2</text>
+<rect x="28.0" y="94.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="118.0" transform="rotate(0 87 118.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 3</text>
+<rect x="165.0" y="94.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="118.0" transform="rotate(0 224 118.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 4</text>
+<rect x="28.0" y="164.5" width="118" height="47" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="188.0" transform="rotate(0 87 188.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 5</text>
+<rect x="165.0" y="164.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="188.0" transform="rotate(0 224 188.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 6</text>
+<rect x="28.0" y="234.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="258.0" transform="rotate(0 87 258.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 7</text>
+<rect x="165.0" y="234.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="258.0" transform="rotate(0 224 258.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 8</text>
+<rect x="28.0" y="304.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="87" y="328.0" transform="rotate(0 87 328.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 9</text>
+<rect x="165.0" y="304.5" width="118" height="47" rx="7" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="224" y="328.0" transform="rotate(0 224 328.0)" fill="#8caabd" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 10</text>
+<polyline points="311,190 468,190" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="392" y="160" transform="rotate(0 392 160)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="600">只上传变化</text>
+<rect x="481" y="64" width="205" height="258" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="584" y="105" transform="rotate(0 584 105)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="21" font-weight="700">云存储</text>
+<rect x="514.5" y="144.5" width="139" height="51" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="584" y="170.0" transform="rotate(0 584 170.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 2</text>
+<rect x="514.5" y="225.5" width="139" height="51" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="584" y="251.0" transform="rotate(0 584 251.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">块 5</text>
+</svg>

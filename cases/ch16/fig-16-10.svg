@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1392" height="648" viewBox="0 0 696 324" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="696" height="324" fill="white"/>
+<rect x="22" y="21" width="650" height="282" rx="0" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="81.0909090909091,21 49.09090909090909,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="140.1818181818182,21 108.18181818181819,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="199.27272727272728,21 167.27272727272728,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="258.3636363636364,21 226.36363636363637,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="317.45454545454544,21 285.45454545454544,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="376.54545454545456,21 344.54545454545456,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="435.6363636363636,21 403.6363636363636,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="494.72727272727275,21 462.72727272727275,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="553.8181818181819,21 521.8181818181819,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="612.9090909090909,21 580.9090909090909,303" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,67.25 672,39.25" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,102.5 672,74.5" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,137.75 672,109.75" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,173.0 672,145.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,208.25 672,180.25" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,243.5 672,215.5" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="22,278.75 672,250.75" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="228,225 469,91" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<rect x="57.5" y="206.0" width="167" height="68" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="141" y="229.5" transform="rotate(0 141 229.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">Pomerol</text>
+<text x="141" y="250.5" transform="rotate(0 141 250.5)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">ezzz</text>
+<rect x="435.5" y="40.0" width="213" height="68" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="542" y="63.5" transform="rotate(0 542 63.5)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">La Roche-Chalais</text>
+<text x="542" y="84.5" transform="rotate(0 542 84.5)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">u000</text>
+<text x="349" y="163" transform="rotate(0 349 163)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700" stroke="white" stroke-width="7" paint-order="stroke">约 30 公里</text>
+</svg>

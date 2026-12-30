@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1396" height="614" viewBox="0 0 698 307" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="698" height="307" fill="white"/>
+<rect x="18.0" y="18.0" width="164" height="51" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="100.0" y="43.5" transform="rotate(0 100.0 43.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">HTTP </text>
+<rect x="186.0" y="18.0" width="494" height="51" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="433.0" y="43.5" transform="rotate(0 433.0 43.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">浏览器网络面板 · 关键字段</text>
+<rect x="18.0" y="73.0" width="164" height="51" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="100.0" y="98.5" transform="rotate(0 100.0 98.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">请求地址</text>
+<rect x="186.0" y="73.0" width="494" height="51" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="433.0" y="98.5" transform="rotate(0 433.0 98.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">https:∕∕tinyurl.com∕qtj5opu</text>
+<rect x="18.0" y="128.0" width="164" height="51" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="100.0" y="153.5" transform="rotate(0 100.0 153.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">请求方法</text>
+<rect x="186.0" y="128.0" width="494" height="51" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="433.0" y="153.5" transform="rotate(0 433.0 153.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">GET</text>
+<rect x="18.0" y="183.0" width="164" height="51" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="100.0" y="208.5" transform="rotate(0 100.0 208.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">状态码</text>
+<rect x="186.0" y="183.0" width="494" height="51" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="433.0" y="208.5" transform="rotate(0 433.0 208.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">301  Moved Permanently</text>
+<rect x="18.0" y="238.0" width="164" height="51" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="100.0" y="263.5" transform="rotate(0 100.0 263.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">Location</text>
+<rect x="186.0" y="238.0" width="494" height="51" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="433.0" y="263.5" transform="rotate(0 433.0 263.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">https:∕∕www.amazon.com∕dp∕B017V4NTFA?…</text>
+</svg>

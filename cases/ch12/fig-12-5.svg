@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 560 382" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="560" height="382" fill="white"/>
+<rect x="26.599999999999994" y="13.0" width="226.8" height="52" rx="7" fill="#e4f5ef" stroke="#137763" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="140.0" y="39.0" transform="rotate(0 140.0 39.0)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端</text>
+<polyline points="140.0,65 140.0,362" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="306.6" y="13.0" width="226.8" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="420.0" y="39.0" transform="rotate(0 420.0 39.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">服务器</text>
+<polyline points="420.0,65 420.0,362" stroke="#8caabd" stroke-width="1.6" stroke-dasharray="7 6" />
+<polyline points="140.0,120 420.0,120" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="280.0" y="102" transform="rotate(0 280.0 102)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">GET /ws · HTTP 握手</text>
+<polyline points="420.0,186 140.0,186" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="280.0" y="168" transform="rotate(0 280.0 168)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">确认升级</text>
+<polyline points="140.0,252 420.0,252" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)"/>
+<text x="280.0" y="234" transform="rotate(0 280.0 234)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">发送消息</text>
+<polyline points="420.0,318 140.0,318" stroke="#137763" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#a1)"/>
+<text x="280.0" y="300" transform="rotate(0 280.0 300)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600" stroke="white" stroke-width="7" paint-order="stroke">推送消息</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1616" height="646" viewBox="0 0 808 323" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="808" height="323" fill="white"/>
+<polyline points="62,269 778,269" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="269" transform="rotate(0 37 269)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">30</text>
+<polyline points="62,245 778,245" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="245" transform="rotate(0 37 245)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">32</text>
+<polyline points="62,221 778,221" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="221" transform="rotate(0 37 221)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">34</text>
+<polyline points="62,197 778,197" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="197" transform="rotate(0 37 197)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">36</text>
+<polyline points="62,173 778,173" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="173" transform="rotate(0 37 173)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">38</text>
+<polyline points="62,149 778,149" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="149" transform="rotate(0 37 149)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">40</text>
+<polyline points="62,125 778,125" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="125" transform="rotate(0 37 125)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">42</text>
+<polyline points="62,101 778,101" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="101" transform="rotate(0 37 101)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">44</text>
+<polyline points="62,77 778,77" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="77" transform="rotate(0 37 77)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">46</text>
+<polyline points="62,53 778,53" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="53" transform="rotate(0 37 53)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">48</text>
+<polyline points="62,29 778,29" stroke="#dfe8ef" stroke-width="1" stroke-dasharray="none" />
+<text x="37" y="29" transform="rotate(0 37 29)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="500">50</text>
+<text x="146" y="295" transform="rotate(0 146 295)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">11:10</text>
+<text x="270" y="295" transform="rotate(0 270 295)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">11:15</text>
+<text x="394" y="295" transform="rotate(0 394 295)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">11:20</text>
+<text x="518" y="295" transform="rotate(0 518 295)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">11:25</text>
+<text x="642" y="295" transform="rotate(0 642 295)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">11:30</text>
+<text x="766" y="295" transform="rotate(0 766 295)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="500">11:35</text>
+<polyline points="62,221 101,221 108,209 115,221 246,221 252,113 294,113 301,77 309,101 391,101 399,125 412,125 420,137 568,137 576,149 584,137 742,137" stroke="#b84234" stroke-width="2.5" stroke-dasharray="none" />
+</svg>

@@ -1,0 +1,1938 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="system" data-td-preset="paper" data-td-site-preset="paper" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://zhangqian00000.github.io/design-notes/cases/ch6/index.md">
+
+<link rel="prev" href="/design-notes/cases/ch5/">
+<link rel="next" href="/design-notes/cases/ch7/"><meta name="robots" content="index, follow">
+
+
+<title>第 6 章 · 设计键值存储 | 设计笔记</title>
+<meta name="description" content="ByteByteGo · Design A Key-value Store
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。">
+<link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch6/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch6/">
+<meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch6/">
+	<meta property="og:site_name" content="设计笔记">
+	<meta property="og:title" content="第 6 章 · 设计键值存储">
+	<meta property="og:description" content="ByteByteGo · Design A Key-value Store
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="cases">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Key-value Store\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。","headline":"第 6 章 · 设计键值存储","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch6/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch6/","name":"第 6 章 · 设计键值存储","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="第 6 章 · 设计键值存储">
+	<meta name="twitter:description" content="ByteByteGo · Design A Key-value Store
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。">
+<link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+  <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
+<link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
+
+<link rel="stylesheet" href="/design-notes/case-reader.css">
+<script defer src="/design-notes/case-reader.js"></script>
+
+
+<link rel="stylesheet" href="/design-notes/review.css">
+
+
+
+
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/design-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">设计笔记</span>
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=2c7b0b64ea"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="DDIA" title="DDIA"
+  data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">DDIA</span></a>
+<a class="nav-link" href="/design-notes/cases/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="ByteByteGo" title="ByteByteGo"
+  data-td-navbar-region="desktop" data-td-navbar-label="ByteByteGo"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">ByteByteGo</span></a>
+<a class="nav-link" href="/design-notes/economics/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="经济学原理" title="经济学原理"
+  data-td-navbar-region="desktop" data-td-navbar-label="经济学原理"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">经济学原理</span></a>
+<a class="nav-link" href="/design-notes/projects/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="项目设计" title="项目设计"
+  data-td-navbar-region="desktop" data-td-navbar-label="项目设计"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">项目设计</span></a>
+<a class="nav-link" href="/design-notes/interview/"
+  data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
+  aria-label="面经八股" title="面经八股"
+  data-td-navbar-region="desktop" data-td-navbar-label="面经八股"
+  data-td-navbar-icon="true"
+  data-td-navbar-external="false">
+  <i class="fa-solid fa-link" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">面经八股</span></a>
+
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        <div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-wide"
+           style="--td-shell-sidebar-min: 270px; --td-shell-sidebar-max: 380px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/design-notes/" aria-label="设计笔记 — 首页">
+        <img src="/design-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">设计笔记</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/design-notes/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-design-notes-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/design-notes/" title="阅读地图"
+        class="td-shell-tree__link"
+        id="m-design-notes"><span>阅读地图</span></a>
+      
+    </div><div id="m-design-notes-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesddia-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/?v=2c7b0b64ea" title="DDIA · 数据系统原理"
+        class="td-shell-tree__link"
+        id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesddia-children"
+        aria-label="展开章节: DDIA · 数据系统原理"
+        data-td-label-expand="展开章节: DDIA · 数据系统原理"
+        data-td-label-collapse="收起章节: DDIA · 数据系统原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesddia-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatradeoffs-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/tradeoffs/?v=2c7b0b64ea" title="第 1 章 · 数据系统架构中的权衡"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiarequirements-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/requirements/?v=2c7b0b64ea" title="第 2 章 · 定义非功能性需求"
+        class="td-shell-tree__link"
+        id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadata-models-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/data-models/?v=2c7b0b64ea" title="第 3 章 · 数据模型与查询语言"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastorage-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/storage/?v=2c7b0b64ea" title="第 4 章 · 存储与检索"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaencoding-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/encoding/?v=2c7b0b64ea" title="第 5 章 · 编码与演化"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiareplication-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/replication/?v=2c7b0b64ea" title="第 6 章 · 复制"
+        class="td-shell-tree__link"
+        id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiapartition-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/partition/?v=2c7b0b64ea" title="第 7 章 · 分片"
+        class="td-shell-tree__link"
+        id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiatransactions-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/transactions/?v=2c7b0b64ea" title="第 8 章 · 事务"
+        class="td-shell-tree__link"
+        id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiadistributed-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/distributed-systems/?v=2c7b0b64ea" title="第 9 章 · 分布式系统的麻烦"
+        class="td-shell-tree__link"
+        id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaconsistency-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/consistency/?v=2c7b0b64ea" title="第 10 章 · 一致性与共识"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiabatch-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/batch/?v=2c7b0b64ea" title="第 11 章 · 批处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreams-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streams/?v=2c7b0b64ea" title="第 12 章 · 流处理"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiastreaming-systems-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/streaming-systems/?v=2c7b0b64ea" title="第 13 章 · 流式系统的哲学"
+        class="td-shell-tree__link"
+        id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesddiaethics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/ddia/ethics/?v=2c7b0b64ea" title="第 14 章 · 做正确的事情"
+        class="td-shell-tree__link"
+        id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child td-active-path"
+      id="m-design-notescases-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/" title="ByteByteGo · 架构案例"
+        class="td-shell-tree__link"
+        id="m-design-notescases"><span>ByteByteGo · 架构案例</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="true" aria-controls="m-design-notescases-children"
+        aria-label="收起章节: ByteByteGo · 架构案例"
+        data-td-label-expand="展开章节: ByteByteGo · 架构案例"
+        data-td-label-collapse="收起章节: ByteByteGo · 架构案例"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notescases-children" class="td-shell-tree__children td-is-open">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch1-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch1/" title="第 1 章 · 从零扩展到数百万用户"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch1"><span>第 1 章 · 从零扩展到数百万用户</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch2-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch2/" title="第 2 章 · 粗略估算"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch2"><span>第 2 章 · 粗略估算</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch3-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch3/" title="第 3 章 · 系统设计面试框架"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch3"><span>第 3 章 · 系统设计面试框架</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-notescasesch6-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/cases/ch6/" aria-current="page" title="第 6 章 · 设计键值存储"
+        class="td-shell-tree__link active"
+        id="m-design-notescasesch6"><span>第 6 章 · 设计键值存储</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch7-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch7/" title="第 7 章 · 设计分布式唯一 ID 生成器"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch7"><span>第 7 章 · 设计分布式唯一 ID 生成器</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch8-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch8/" title="第 8 章 · 设计短网址系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch8"><span>第 8 章 · 设计短网址系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch9-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch9/" title="第 9 章 · 设计网络爬虫"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch9"><span>第 9 章 · 设计网络爬虫</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch10/" title="第 10 章 · 设计通知系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch10"><span>第 10 章 · 设计通知系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch11/" title="第 11 章 · 设计新闻动态系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch11"><span>第 11 章 · 设计新闻动态系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch12/" title="第 12 章 · 设计聊天系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch12"><span>第 12 章 · 设计聊天系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch13/" title="第 13 章 · 设计搜索自动补全系统"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch13"><span>第 13 章 · 设计搜索自动补全系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch14/" title="第 14 章 · 设计 YouTube"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch14"><span>第 14 章 · 设计 YouTube</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch15/" title="第 15 章 · 设计 Google Drive"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch15"><span>第 15 章 · 设计 Google Drive</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-noteseconomics-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/" title="经济学原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomics"><span>经济学原理</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-noteseconomics-children"
+        aria-label="展开章节: 经济学原理"
+        data-td-label-expand="展开章节: 经济学原理"
+        data-td-label-collapse="收起章节: 经济学原理"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-noteseconomics-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch01-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch01/" title="第 1 章 · 经济学十大原理"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch01"><span>第 1 章 · 经济学十大原理</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch02-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch02/" title="第 2 章 · 像经济学家一样思考"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch02"><span>第 2 章 · 像经济学家一样思考</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch03-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch03/" title="第 3 章 · 相互依存性与贸易的好处"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch03"><span>第 3 章 · 相互依存性与贸易的好处</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch04-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch04/" title="第 4 章 · 供给与需求的市场力量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch04"><span>第 4 章 · 供给与需求的市场力量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch05-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch05/" title="第 5 章 · 弹性及其应用"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch05"><span>第 5 章 · 弹性及其应用</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch06-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch06/" title="第 6 章 · 供给、需求与政府政策"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch06"><span>第 6 章 · 供给、需求与政府政策</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch07-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch07/" title="第 7 章 · 消费者、生产者与市场效率"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch07"><span>第 7 章 · 消费者、生产者与市场效率</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch08-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch08/" title="第 8 章 · 应用：赋税的代价"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch08"><span>第 8 章 · 应用：赋税的代价</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch09-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch09/" title="第 9 章 · 应用：国际贸易"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch09"><span>第 9 章 · 应用：国际贸易</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch10/" title="第 10 章 · 外部性"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch10"><span>第 10 章 · 外部性</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch11/" title="第 11 章 · 公共物品和公共资源"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch11"><span>第 11 章 · 公共物品和公共资源</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch12/" title="第 12 章 · 税制的设计"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch12"><span>第 12 章 · 税制的设计</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch13/" title="第 13 章 · 生产成本"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch13"><span>第 13 章 · 生产成本</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch14/" title="第 14 章 · 竞争市场上的企业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch14"><span>第 14 章 · 竞争市场上的企业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch15/" title="第 15 章 · 垄断"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch15"><span>第 15 章 · 垄断</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch16/" title="第 16 章 · 垄断竞争"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch16"><span>第 16 章 · 垄断竞争</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch17/" title="第 17 章 · 寡头"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch17"><span>第 17 章 · 寡头</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch18/" title="第 18 章 · 生产要素市场"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch18"><span>第 18 章 · 生产要素市场</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch19/" title="第 19 章 · 收入与歧视"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch19"><span>第 19 章 · 收入与歧视</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch20-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch20/" title="第 20 章 · 收入不平等与贫困"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch20"><span>第 20 章 · 收入不平等与贫困</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch21-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch21/" title="第 21 章 · 消费者选择理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch21"><span>第 21 章 · 消费者选择理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch22-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch22/" title="第 22 章 · 微观经济学前沿"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch22"><span>第 22 章 · 微观经济学前沿</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch23-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch23/" title="第 23 章 · 一国收入的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch23"><span>第 23 章 · 一国收入的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch24-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch24/" title="第 24 章 · 生活费用的衡量"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch24"><span>第 24 章 · 生活费用的衡量</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch25-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch25/" title="第 25 章 · 生产与增长"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch25"><span>第 25 章 · 生产与增长</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch26-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch26/" title="第 26 章 · 储蓄、投资和金融体系"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch26"><span>第 26 章 · 储蓄、投资和金融体系</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch27-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch27/" title="第 27 章 · 金融学的基本工具"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch27"><span>第 27 章 · 金融学的基本工具</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch28-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch28/" title="第 28 章 · 失业"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch28"><span>第 28 章 · 失业</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch29-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch29/" title="第 29 章 · 货币制度"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch29"><span>第 29 章 · 货币制度</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch30-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch30/" title="第 30 章 · 货币增长与通货膨胀"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch30"><span>第 30 章 · 货币增长与通货膨胀</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch31-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch31/" title="第 31 章 · 开放经济的宏观经济学：基本概念"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch31"><span>第 31 章 · 开放经济的宏观经济学：基本概念</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch32-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch32/" title="第 32 章 · 开放经济的宏观经济理论"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch32"><span>第 32 章 · 开放经济的宏观经济理论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch33-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch33/" title="第 33 章 · 总需求与总供给"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch33"><span>第 33 章 · 总需求与总供给</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch34-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch34/" title="第 34 章 · 货币政策和财政政策对总需求的影响"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch34"><span>第 34 章 · 货币政策和财政政策对总需求的影响</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch35-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch35/" title="第 35 章 · 通货膨胀与失业之间的短期权衡取舍"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch35"><span>第 35 章 · 通货膨胀与失业之间的短期权衡取舍</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-noteseconomicsch36-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/economics/ch36/" title="第 36 章 · 宏观经济政策的六个争论问题"
+        class="td-shell-tree__link"
+        id="m-design-noteseconomicsch36"><span>第 36 章 · 宏观经济政策的六个争论问题</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-has-child"
+      id="m-design-notesprojects-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/" title="项目设计与复盘"
+        class="td-shell-tree__link"
+        id="m-design-notesprojects"><span>项目设计与复盘</span></a>
+      <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
+        aria-expanded="false" aria-controls="m-design-notesprojects-children"
+        aria-label="展开章节: 项目设计与复盘"
+        data-td-label-expand="展开章节: 项目设计与复盘"
+        data-td-label-collapse="收起章节: 项目设计与复盘"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></button>
+    </div><div id="m-design-notesprojects-children" class="td-shell-tree__children">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsoncall-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/oncall/" title="Paperless-ngx 与 OnCall"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsoncall"><span>Paperless-ngx 与 OnCall</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/interview/" title="InterviewAgent 智能面试"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsinterview"><span>InterviewAgent 智能面试</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsmewcode-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/mewcode/" title="Mewcode 编程助手"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsmewcode"><span>Mewcode 编程助手</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesprojectsdevsupport-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/projects/devsupport/" title="DevSupport AI 智能客服"
+        class="td-shell-tree__link"
+        id="m-design-notesprojectsdevsupport"><span>DevSupport AI 智能客服</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notesinterview-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/interview/" title="面经八股"
+        class="td-shell-tree__link"
+        id="m-design-notesinterview"><span>面经八股</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        第 6 章 · 设计键值存储</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/design-notes/cases/ch6/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/design-notes/cases/ch6/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/design-notes/cases/ch6/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>第 6 章 · 设计键值存储</h1>
+</div>
+
+	
+	<header class="td-article-meta">
+		
+</header>
+	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-key-value-store">ByteByteGo · Design A Key-value Store</a></p>
+<p class="study-links"><a href="/design-notes/cases/ch6/#review">术语速查</a> <a href="/design-notes/cases/ch6/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch6/#study-points">知识点清单</a> <a href="/design-notes/cases/ch6/#relations">逻辑关系</a> <a href="/design-notes/cases/ch6/#mixups">易混淆点</a> <a href="/design-notes/cases/ch6/#takeaway">一句话总结</a></p>
+<h2 id="part-1">键值对与操作<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
+</h2>
+<p>键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。</p>
+<p>键可以是明文，如 <code>last_logged_in_at</code>，也可以是哈希值，如 <code>253DDEC4</code>。从性能考虑，短键往往更合适。值可以是字符串、列表或对象等。在这里，我们把值当作不透明的对象来处理。Amazon Dynamo <a href="/design-notes/cases/ch6/#ref-1">[1]</a>、Memcached <a href="/design-notes/cases/ch6/#ref-2">[2]</a> 和 Redis <a href="/design-notes/cases/ch6/#ref-3">[3]</a> 都是文中列举的例子。</p>
+<figure id="tbl-6-1" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="6-1">
+  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">键</th>
+      <th scope="col" style="text-align: left">值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">145</td>
+      <td style="text-align: left">john</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">147</td>
+      <td style="text-align: left">bob</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">160</td>
+      <td style="text-align: left">julia</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+</div>
+  <figcaption><span class="td-tbl-label">表 6-1</span> <span class="td-tbl-caption">用编号查找姓名</span></figcaption>
+</figure>
+<p>本章要设计的存储提供两个操作。</p>
+<div class="td-code td-code--untitled" id="td-code-405e631a-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="2"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-405e631a-fence-0" data-td-copy-mode="all"
+          data-td-label-copy="复制代码"
+          data-td-label-copied="已复制"
+          data-td-label-error="复制失败"
+          aria-label="复制代码" title="复制代码">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-405e631a-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">put(key, value)   // 写入与 key 对应的 value
+</span></span><span class="line"><span class="cl">get(key)          // 取出与 key 对应的值</span></span></code></pre></div></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<h2 id="part-2">理解问题并确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+</h2>
+<p>没有完美的方案。读性能、写性能和内存占用之间要做取舍，一致性与可用性之间也一样。这里的目标如下。</p>
+<ul>
+<li>单个键值对小于 10 KB，整体数据量可以很大。</li>
+<li>具备高可用性，发生故障时仍能迅速响应。</li>
+<li>能随数据集增长而扩展，并能根据流量自动增减服务器。</li>
+<li>一致性级别可调，读写延迟低。</li>
+</ul>
+<h3 id="part-3">单机键值存储<a class="td-heading-self-link" href="#part-3" aria-label="链接到此标题"></a>
+</h3>
+<p>最直观的做法是在内存里放一张哈希表。访问很快，但内存未必装得下全部数据。为了让一台服务器存下更多数据，可以压缩数据，也可以只把常用数据留在内存，其余放到磁盘。即使如此，单机仍可能很快达到容量上限。要支持更大的数据集，就得让多台机器分担。</p>
+<h2 id="part-4">分布式键值存储与 CAP<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
+</h2>
+<p>把键值对分散到多台服务器上，就得到分布式键值存储，也称分布式哈希表。设计之前，先弄清 CAP 定理中三项保证各自的含义。</p>
+<ul>
+<li><strong>一致性（C）</strong>　无论连到哪个节点，所有客户端在同一时刻看到的数据都相同。</li>
+<li><strong>可用性（A）</strong>　即使部分节点失效，请求数据的客户端仍能得到响应。</li>
+<li><strong>分区容忍性（P）</strong>　节点间的通信可能中断，系统在发生网络分区时仍能运行。</li>
+</ul>
+<p>CAP 定理指出，三项保证无法同时满足。<a class="td-book-xref td-book-xref--fig" href="#fig-6-1" data-td-book-kind="fig" data-td-book-num="6-1">图 6-1</a> 把它们两两组合。</p>
+<figure id="fig-6-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-1"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-1.svg" alt="CAP 的三个维度及其两两组合" width="1240" height="910" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-1</span> <span class="td-fig-caption">CAP 的三个维度及其两两组合</span></figcaption>
+</figure>
+<p><strong>CP 系统</strong>保留一致性和分区容忍性，可能牺牲可用性。<strong>AP 系统</strong>保留可用性和分区容忍性，可能返回旧数据。<strong>CA 系统</strong>同时提供一致性与可用性，前提是没有网络分区。真实网络难免出现故障，分布式系统必须考虑分区。</p>
+<h3 id="part-5">三个副本的例子<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
+</h3>
+<p>假设数据有 n1、n2、n3 三份副本。理想情况下没有网络分区，写到 n1 的数据自动复制到 n2 和 n3，系统同时具备一致性和可用性。</p>
+<figure id="fig-6-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-2"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-2.svg" alt="三个节点之间的通信正常" width="1184" height="736" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-2</span> <span class="td-fig-caption">三个节点之间的通信正常</span></figcaption>
+</figure>
+<p>如果 n3 与另外两台机器失去联系，写给 n1 或 n2 的新值传不到 n3。反过来，如果 n3 已接受一笔尚未传出的写入，n1 和 n2 上的值就过时了。</p>
+<figure id="fig-6-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-3"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-3.svg" alt="n3 失联，两侧无法同步更新" width="1184" height="736" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-3</span> <span class="td-fig-caption">n3 失联，两侧无法同步更新</span></figcaption>
+</figure>
+<p>按文中的 CP 方案，为了让三份数据保持一致，暂停 n1 和 n2 的写入。银行很重视余额准确性，发生分区且无法保证一致时，可以先返回错误，等问题解决再恢复。</p>
+<p>按 AP 方案，即使可能读到旧值也继续接受读取。n1 和 n2 继续接受写入，等网络恢复再同步到 n3。面试时要和面试官讨论业务需要哪一种保证，再据此设计。</p>
+<blockquote>
+<p><strong>译注</strong>　暂停全部写入是本例采用的策略。CAP 定理本身并未要求所有 CP 系统一律停止写入。</p>
+</blockquote>
+<h2 id="part-6">系统组件<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
+</h2>
+<p>下面依次讨论分区、复制、一致性、版本冲突、故障处理、整体架构和读写路径。方案主要参考 Dynamo <a href="/design-notes/cases/ch6/#ref-4">[4]</a>、Cassandra <a href="/design-notes/cases/ch6/#ref-5">[5]</a> 和 Bigtable <a href="/design-notes/cases/ch6/#ref-6">[6]</a>。</p>
+<h3 id="part-7">数据分区<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
+</h3>
+<p>完整数据集无法放进一台服务器时，可以把它拆成较小的分区。难点有两个，一是让数据均匀分布，二是增减节点时尽量少搬数据。回顾<a href="/design-notes/cases/ch5/">上一章</a>的一致性哈希。</p>
+<p>先把 s0 到 s7 这八台服务器放在哈希环上。再把键映射到同一个环，从落点顺时针走，遇到的第一台服务器就负责这个键。因此 key0 落在 s1。</p>
+<figure id="fig-6-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-4"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-4.svg" alt="沿哈希环从 key0 顺时针找到 s1" width="1120" height="988" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-4</span> <span class="td-fig-caption">沿哈希环从 key0 顺时针找到 s1</span></figcaption>
+</figure>
+<p>这种分区方法允许随负载自动增减服务器，也能容纳不同配置的机器。让虚拟节点数与机器容量成正比，容量大的机器就能承担更多分区。</p>
+<h3 id="part-8">数据复制<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
+</h3>
+<p>为提高可用性和可靠性，把数据异步复制到 N 台服务器。N 可以配置。从键的落点顺时针选前 N 台服务器。N 为 3 时，key0 由 s1、s2、s3 保存。</p>
+<figure id="fig-6-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-5"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-5.svg" alt="三份副本分别放在 s1、s2 和 s3" width="1120" height="988" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-5</span> <span class="td-fig-caption">三份副本分别放在 s1、s2 和 s3</span></figcaption>
+</figure>
+<p>有虚拟节点时，前 N 个位置可能属于同一台物理机。沿环走时要跳过已经选过的机器。同一数据中心内的节点还可能因断电、网络故障或自然灾害一起失效。因此要跨数据中心放置副本，并用高速网络连接各中心。</p>
+<h3 id="part-9">读写需要多少份确认<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
+</h3>
+<p>数据复制之后，各副本要同步。使用法定数量机制（quorum）时，先约定三个参数。</p>
+<ul>
+<li><code>N</code> 是副本总数。</li>
+<li><code>W</code> 是写成功前至少要收到的副本确认数。</li>
+<li><code>R</code> 是读成功前至少要等到的副本响应数。</li>
+</ul>
+<figure id="fig-6-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-6"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-6.svg" alt="协调节点向三个副本发送写入，ACK 表示确认" width="1824" height="1028" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-6</span> <span class="td-fig-caption">协调节点向三个副本发送写入，ACK 表示确认</span></figcaption>
+</figure>
+<p>协调节点在客户端和存储节点之间转发请求。<a class="td-book-xref td-book-xref--fig" href="#fig-6-6" data-td-book-kind="fig" data-td-book-num="6-6">图 6-6</a> 中 s0、s1、s2 都会收到写入。W 为 1 时，只要 s1 已经确认，就可以向客户端报告成功，无须继续等另外两个节点。</p>
+<p>W 或 R 为 1 时，相应操作只等最快的一份响应。提高门槛通常有助于改善一致性，也意味着要等更多副本，延迟可能随之上升。若 <code>W + R &gt; N</code>，读集合与已确认写入的集合至少有一个共同节点。原文据此给出几种配置。</p>
+<ul>
+<li><code>R = 1，W = N</code>，优先读速度。</li>
+<li><code>W = 1，R = N</code>，优先写速度。</li>
+<li><code>W + R &gt; N</code>，原文将其列作强一致性配置，常用例子为 <code>N = 3，W = R = 2</code>。</li>
+<li><code>W + R ≤ N</code>，无法保证读写集合相交。</li>
+</ul>
+<blockquote>
+<p><strong>译注</strong>　这个不等式直接保证的是固定副本集合中的交集。要给出强一致性保证，还要说明系统如何判断最新版本，以及如何处理并发写、失败写和临时替代节点。</p>
+</blockquote>
+<h3 id="part-10">一致性模型<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
+</h3>
+<p>强一致性要求每次读都得到最近完成的写入结果。弱一致性允许后续读暂时看不到新值。最终一致性是弱一致性的一种形式，更新有足够时间传播后，各副本会收敛。</p>
+<p>实现强一致性的一种办法是在所有副本同意当前写入前阻塞新的读写，这会影响可用性。本章参考 Dynamo 和 Cassandra，选择最终一致性。并发写入可能留下多个不同的值，读到这些值的客户端需要参与合并。</p>
+<h2 id="part-11">用版本解决不一致<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
+</h2>
+<p>复制提高了可用性，也可能带来分歧。版本控制把每次修改都视作一个新的、不可变的版本。看一个例子，服务器 1 和 2 分别向 n1 和 n2 执行 <code>get(&quot;name&quot;)</code>，都读到原值 john。</p>
+<figure id="fig-6-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-7"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-7.svg" alt="两次读取看到相同的初始值 john" width="1640" height="612" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-7</span> <span class="td-fig-caption">两次读取看到相同的初始值 john</span></figcaption>
+</figure>
+<p>随后，两台服务器同时把姓名改为 johnSanFrancisco 和 johnNewYork，产生了冲突版本 v1、v2。</p>
+<figure id="fig-6-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-8"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-8.svg" alt="两次并发写入从同一个版本分叉" width="1640" height="612" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-8</span> <span class="td-fig-caption">两次并发写入从同一个版本分叉</span></figcaption>
+</figure>
+<p>可以舍弃被覆盖的原值，但仅凭这两个新值无法决定该保留哪一个。系统需要检测并协调冲突。<strong>向量时钟</strong>为数据项保存一组「服务器、版本计数」对，用来识别先后关系和并发分支。</p>
+<p>设数据项为 <code>D([S1, v1], [S2, v2], …, [Sn, vn])</code>。写入由 Si 处理时，如果已有对应条目，就把 vi 加一，否则新增 <code>[Si, 1]</code>。</p>
+<figure id="fig-6-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-9"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-9.svg" alt="从 D1 到 D5 的版本演化，D3 和 D4 分别继承 D2" width="1410" height="1024" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-9</span> <span class="td-fig-caption">从 D1 到 D5 的版本演化，D3 和 D4 分别继承 D2</span></figcaption>
+</figure>
+<ul>
+<li>Sx 处理初次写入，得到 <code>D1[(Sx, 1)]</code>。</li>
+<li>另一个客户端读出 D1，改为 D2，仍由 Sx 写回。<code>D2[(Sx, 2)]</code> 继承并覆盖 D1。</li>
+<li>客户端读出 D2，由 Sy 写入 <code>D3[(Sx, 2), (Sy, 1)]</code>。</li>
+<li>另一客户端也读出 D2，由 Sz 写入 <code>D4[(Sx, 2), (Sz, 1)]</code>。</li>
+<li>后来读取的客户端发现 D3、D4 冲突，合并后交给 Sx，得到 <code>D5[(Sx, 3), (Sy, 1), (Sz, 1)]</code>。</li>
+</ul>
+<p>比较两个向量时，若 Y 的各项都不小于 X，且至少有一项更大，X 就是 Y 的祖先。例如 <code>(1, 1)</code> 先于 <code>(1, 2)</code>。而 <code>(1, 2)</code> 和 <code>(2, 1)</code> 各有一项领先，无法确定先后，两者发生冲突。</p>
+<p>向量时钟有两个明显的缺点。其一，客户端要实现合并逻辑。其二，条目可能迅速增多。可以设长度上限，超限时移除最早的条目，但这会让祖先关系更难判断。Dynamo 论文 <a href="/design-notes/cases/ch6/#ref-4">[4]</a> 称，当时亚马逊在生产中尚未遇到这个问题，因此这种取舍可能适用于许多公司。</p>
+<h2 id="part-12">处理故障<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
+</h2>
+<p>大型系统中故障很常见。先看怎样发现故障，再看面对不同故障该怎样恢复。</p>
+<h3 id="part-13">故障检测<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
+</h3>
+<p>不能仅凭一台服务器的报告就断定另一台服务器宕机，通常至少需要两个独立来源。全员互发消息容易实现，但节点一多，开销就很高。</p>
+<figure id="fig-6-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-10"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-10.svg" alt="四个节点两两交换状态" width="1120" height="988" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-10</span> <span class="td-fig-caption">四个节点两两交换状态</span></figcaption>
+</figure>
+<p>Gossip 协议把检测工作分散给各节点。每个节点维护成员列表，记录成员 ID 和心跳计数。节点定期增加自己的计数，把心跳信息发送给随机选择的若干节点，接收者更新列表并继续传播。某成员的计数超过规定时间没有增加，就会被怀疑离线。</p>
+<figure id="fig-6-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-11"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-11.svg" alt="s0 的成员表中，s2 的心跳计数长期停在 9908" width="1840" height="816" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-11</span> <span class="td-fig-caption">s0 的成员表中，s2 的心跳计数长期停在 9908</span></figcaption>
+</figure>
+<p>例如，s0 发现成员 2 的心跳长时间不变，便把含有 s2 状态的消息发给若干随机节点。其他节点确认后标记 s2 离线，再把结果传给其余成员。</p>
+<h3 id="part-14">临时故障<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
+</h3>
+<p>严格要求原定副本凑齐法定数量时，部分读写会阻塞。宽松法定数量（sloppy quorum）<a href="/design-notes/cases/ch6/#ref-4">[4]</a> 沿环跳过离线机器，写时找前 W 台健康服务器，读时找前 R 台。</p>
+<p>网络或服务器故障期间，另一台机器临时接管请求。原机器恢复后，代管者把变更交回去，这个过程叫提示移交（hinted handoff）。例如 s2 故障时由 s3 代管，s2 恢复后由 s3 交还。</p>
+<figure id="fig-6-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-12"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-12.svg" alt="s2 不可用时由 s3 暂存写入，待恢复后移交" width="1824" height="1028" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-12</span> <span class="td-fig-caption">s2 不可用时由 s3 暂存写入，待恢复后移交</span></figcaption>
+</figure>
+<blockquote>
+<p><strong>译注</strong>　原图画出了 s3，但写入箭头仍指向 s2。重绘时按正文把临时写入指向 s3。</p>
+</blockquote>
+<h3 id="part-15">永久故障<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
+</h3>
+<p>如果副本永久失效，仅靠等待原节点恢复就不够了。反熵协议比较副本数据，把不一致的部分更新到最新版本。为了快速找出差异并减少传输量，可以使用 Merkle 树。</p>
+<p>按维基百科 <a href="/design-notes/cases/ch6/#ref-7">[7]</a> 的定义，哈希树又称 Merkle 树，非叶节点保存由子节点标签计算出的哈希值，叶节点对应数据的哈希值。这种结构可以高效地验证大型数据结构的内容。</p>
+<p>假设键空间为 1 至 12，下图用高亮表示两台服务器上的差异。</p>
+<p><strong>第一步</strong>　把键空间划为四个桶，用桶限制树的深度。</p>
+<figure id="fig-6-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-13"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-13.svg" alt="两台服务器在第三个桶内的键 8 处存在差异" width="2160" height="484" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-13</span> <span class="td-fig-caption">两台服务器在第三个桶内的键 8 处存在差异</span></figcaption>
+</figure>
+<p><strong>第二步</strong>　用相同的哈希方法处理每个桶中的键。</p>
+<figure id="fig-6-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-14"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-14.svg" alt="两侧逐键计算哈希值" width="2160" height="484" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-14</span> <span class="td-fig-caption">两侧逐键计算哈希值</span></figcaption>
+</figure>
+<p><strong>第三步</strong>　为每个桶计算一个汇总哈希。</p>
+<figure id="fig-6-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-15"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-15.svg" alt="第三个桶的哈希值分别为 8601 和 7975" width="2160" height="636" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-15</span> <span class="td-fig-caption">第三个桶的哈希值分别为 8601 和 7975</span></figcaption>
+</figure>
+<p><strong>第四步</strong>　对各组子节点的哈希值继续计算哈希，一层层向上，直到根节点。</p>
+<figure id="fig-6-16" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-16"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-16.svg" alt="根哈希不同，沿右侧子树定位到第三个桶" width="2160" height="916" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-16</span> <span class="td-fig-caption">根哈希不同，沿右侧子树定位到第三个桶</span></figcaption>
+</figure>
+<p>比较时先看根。根哈希相同就视为数据一致。否则依次比较左右子节点，沿着不一致的分支向下找，只同步存在差异的桶。这样，传输量主要取决于差异数据的规模。实际配置中可以把十亿个键分成一百万个桶，平均每桶一千个键。</p>
+<h3 id="part-16">数据中心故障<a class="td-heading-self-link" href="#part-16" aria-label="链接到此标题"></a>
+</h3>
+<p>电力中断、网络故障和自然灾害都可能使整个数据中心离线。通过跨数据中心复制，即使其中一个完全停机，用户仍能从其他中心访问数据。</p>
+<h2 id="part-17">系统架构<a class="td-heading-self-link" href="#part-17" aria-label="链接到此标题"></a>
+</h2>
+<p>把前面的设计组合起来，就得到 <a class="td-book-xref td-book-xref--fig" href="#fig-6-17" data-td-book-kind="fig" data-td-book-num="6-17">图 6-17</a> 中的架构。</p>
+<figure id="fig-6-17" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-17"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-17.svg" alt="客户端经 n6 读写，n6 协调 n0、n1 和 n2" width="1604" height="988" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-17</span> <span class="td-fig-caption">客户端经 n6 读写，n6 协调 n0、n1 和 n2</span></figcaption>
+</figure>
+<p>客户端调用 <code>get(key)</code> 和 <code>put(key, value)</code>。协调节点在客户端和存储系统之间做代理。节点按照一致性哈希分布在环上，数据复制到多个节点。系统完全去中心化，节点可以自动增减，各节点职责相同，避免了固定的单点故障。</p>
+<figure id="fig-6-18" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-18"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-18.svg" alt="每个节点都承担接口、复制、存储和故障处理等职责" width="1056" height="656" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-18</span> <span class="td-fig-caption">每个节点都承担接口、复制、存储和故障处理等职责</span></figcaption>
+</figure>
+<h3 id="part-18">写入路径<a class="td-heading-self-link" href="#part-18" aria-label="链接到此标题"></a>
+</h3>
+<p>读写路径主要参考 Cassandra 的架构 <a href="/design-notes/cases/ch6/#ref-8">[8]</a>。一次写入到达目标节点后，按以下顺序执行。</p>
+<figure id="fig-6-19" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-19"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-19.svg" alt="先追加提交日志，再更新内存，达到阈值后刷盘" width="1464" height="608" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-19</span> <span class="td-fig-caption">先追加提交日志，再更新内存，达到阈值后刷盘</span></figcaption>
+</figure>
+<ul>
+<li>先把请求持久化到提交日志。</li>
+<li>把数据写进内存缓存。</li>
+<li>缓存满或达到阈值时，把数据刷到磁盘上的 SSTable <a href="/design-notes/cases/ch6/#ref-9">[9]</a>。SSTable 是排序字符串表，保存按键排序的键值对。</li>
+</ul>
+<h3 id="part-19">读取路径<a class="td-heading-self-link" href="#part-19" aria-label="链接到此标题"></a>
+</h3>
+<p>读请求到达节点后，先查内存缓存。命中时直接返回给客户端。</p>
+<figure id="fig-6-20" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-20"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-20.svg" alt="内存命中，直接返回结果" width="1368" height="764" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-20</span> <span class="td-fig-caption">内存命中，直接返回结果</span></figcaption>
+</figure>
+<p>内存中没有数据时，需要知道哪些磁盘文件可能包含这个键。布隆过滤器 <a href="/design-notes/cases/ch6/#ref-10">[10]</a> 可以帮助缩小查找范围。</p>
+<figure id="fig-6-21" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="6-21"><img class="td-book-figure__image" src="/design-notes/cases/ch6/fig-6-21.svg" alt="内存未命中，借助布隆过滤器筛选候选 SSTable" width="1386" height="592" data-td-image-zoom loading="lazy" decoding="async">
+  <figcaption><span class="td-fig-label">图 6-21</span> <span class="td-fig-caption">内存未命中，借助布隆过滤器筛选候选 SSTable</span></figcaption>
+</figure>
+<ul>
+<li>检查内存中有没有所需数据。</li>
+<li>未命中时检查布隆过滤器。</li>
+<li>确定哪些 SSTable 可能包含该键。</li>
+<li>从候选 SSTable 读取结果。</li>
+<li>把结果返回客户端。</li>
+</ul>
+<h2 id="part-20">小结<a class="td-heading-self-link" href="#part-20" aria-label="链接到此标题"></a>
+</h2>
+<figure id="tbl-6-2" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="6-2">
+  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<table>
+  <thead>
+    <tr>
+      <th scope="col" style="text-align: left">目标或问题</th>
+      <th scope="col" style="text-align: left">采用的技术</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">海量数据</td>
+      <td style="text-align: left">用一致性哈希分散负载</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">读高可用</td>
+      <td style="text-align: left">复制与多数据中心部署</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">写高可用</td>
+      <td style="text-align: left">版本控制与向量时钟</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">数据分区</td>
+      <td style="text-align: left">一致性哈希</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">渐进扩容</td>
+      <td style="text-align: left">一致性哈希</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">机器配置不同</td>
+      <td style="text-align: left">一致性哈希与虚拟节点</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">可调一致性</td>
+      <td style="text-align: left">法定数量机制</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">临时故障</td>
+      <td style="text-align: left">宽松法定数量和提示移交</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">永久故障</td>
+      <td style="text-align: left">Merkle 树</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">机房故障</td>
+      <td style="text-align: left">跨数据中心复制</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+</div>
+  <figcaption><span class="td-tbl-label">表 6-2</span> <span class="td-tbl-caption">分布式键值存储的目标与技术</span></figcaption>
+</figure>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+</h2>
+<p id="ref-1" class="case-source"><strong>[1]</strong> <a href="https://aws.amazon.com/dynamodb/">Amazon DynamoDB</a></p>
+<p id="ref-2" class="case-source"><strong>[2]</strong> <a href="https://memcached.org/">memcached</a></p>
+<p id="ref-3" class="case-source"><strong>[3]</strong> <a href="https://redis.io/">Redis</a></p>
+<p id="ref-4" class="case-source"><strong>[4]</strong> <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Dynamo: Amazon’s Highly Available Key-value Store</a></p>
+<p id="ref-5" class="case-source"><strong>[5]</strong> <a href="https://cassandra.apache.org/">Cassandra</a></p>
+<p id="ref-6" class="case-source"><strong>[6]</strong> <a href="https://static.googleusercontent.com/media/research.google.com/en/archive/bigtable-osdi06.pdf">Bigtable: A Distributed Storage System for Structured Data</a></p>
+<p id="ref-7" class="case-source"><strong>[7]</strong> <a href="https://en.wikipedia.org/wiki/Merkle_tree">Merkle tree</a></p>
+<p id="ref-8" class="case-source"><strong>[8]</strong> <a href="https://cassandra.apache.org/doc/latest/architecture/">Cassandra architecture</a></p>
+<p id="ref-9" class="case-source"><strong>[9]</strong> <a href="https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/">SStable</a></p>
+<p id="ref-10" class="case-source"><strong>[10]</strong> <a href="https://en.wikipedia.org/wiki/Bloom_filter">Bloom filter</a></p>
+<h2 id="review">一、术语、人物与事件<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
+</h2>
+<details class="recall">
+  <summary>数据放在哪里 · 5 组</summary>
+  <div><ul>
+<li><strong>键值对</strong>　一个唯一标识和它指向的数据。</li>
+<li><strong>哈希表</strong>　通过键计算查找位置的结构。</li>
+<li><strong>分区</strong>　将整体数据拆成若干部分。</li>
+<li><strong>副本</strong>　同一数据保存在不同节点上的拷贝。</li>
+<li><strong>虚拟节点</strong>　一台机器在哈希环上对应的逻辑位置。</li>
+</ul>
+</div>
+</details>
+
+<details class="recall">
+  <summary>副本之间如何协作 · 7 组</summary>
+  <div><ul>
+<li><strong>网络分区</strong>　节点之间的通信中断。</li>
+<li><strong>协调节点</strong>　代客户端联系副本并收集响应。</li>
+<li><strong>Quorum</strong>　操作成功需要达到的响应门槛。</li>
+<li><strong>向量时钟</strong>　各节点的版本计数集合。</li>
+<li><strong>Gossip</strong>　通过随机节点接力传播状态的协议。</li>
+<li><strong>反熵</strong>　检查副本差异并执行修复的过程。</li>
+<li><strong>Merkle树</strong>　逐层汇总子节点哈希的树。</li>
+</ul>
+</div>
+</details>
+
+<details class="recall">
+  <summary>单机读写 · 3 组</summary>
+  <div><ul>
+<li><strong>提交日志</strong>　持久记录写入请求的文件。</li>
+<li><strong>SSTable</strong>　按键排序的磁盘表。</li>
+<li><strong>布隆过滤器</strong>　用很少的空间判断某个键是否可能存在。</li>
+</ul>
+</div>
+</details>
+
+<h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
+</h2>
+<p>单机哈希表查询很快，容量却受内存限制。把键分散到多台机器后，要决定每个键存在哪些节点、读写要等几份响应，以及副本失联时怎样继续工作。向量时钟记录版本的先后，反熵修复让副本逐渐收敛。最后沿着一次写入和一次读取，看看日志、内存和磁盘怎样配合。</p>
+<h2 id="study-points">三、按原文顺序梳理的 57 个知识点<a class="td-heading-self-link" href="#study-points" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="study-part-1">键值对与操作<a class="td-heading-self-link" href="#study-part-1" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-1">回看译文</a> · <a href="/design-notes/cases/ch6/#tbl-6-1">表 6-1</a></p>
+<ol>
+<li><em>核心</em> <strong>键的唯一性</strong>　同一个键确定要访问的数据项。</li>
+<li><em>核心</em> <strong>接口</strong>　读与写都以键为入口。</li>
+<li><em>支撑</em> <strong>值的边界</strong>　存储层可以不解释对象内部的字段。</li>
+<li><em>背景</em> <strong>示例数据</strong>　用 147 查询可以得到 bob。</li>
+</ol>
+<h3 id="study-part-2">理解问题并确定设计范围<a class="td-heading-self-link" href="#study-part-2" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-2">回看译文</a></p>
+<ol start="5">
+<li><em>核心</em> <strong>单条与总量</strong>　单条数据小于 10 KB，全部数据仍可能超出单机容量。</li>
+<li><em>支撑</em> <strong>弹性</strong>　根据流量增减机器。</li>
+<li><em>支撑</em> <strong>可调性</strong>　允许业务选择不同的一致性级别。</li>
+</ol>
+<h3 id="study-part-3">单机键值存储<a class="td-heading-self-link" href="#study-part-3" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-3">回看译文</a></p>
+<ol start="8">
+<li><em>支撑</em> <strong>压缩</strong>　减少每项占用的空间。</li>
+<li><em>支撑</em> <strong>冷热分层</strong>　把有限的内存留给常用数据。</li>
+</ol>
+<h3 id="study-part-4">分布式键值存储与 CAP<a class="td-heading-self-link" href="#study-part-4" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-4">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-1">图 6-1</a></p>
+<ol start="10">
+<li><em>核心</em> <strong>分区期间</strong>　节点失联时必须决定能否接受过期读。</li>
+<li><em>核心</em> <strong>CP</strong>　可以拒绝一部分操作来保护一致性。</li>
+<li><em>核心</em> <strong>AP</strong>　继续服务可能让不同客户端看到不同版本。</li>
+<li><em>支撑</em> <strong>CA</strong>　的前提 不能靠假设网络永远正常来应对故障。</li>
+</ol>
+<h3 id="study-part-5">三个副本的例子<a class="td-heading-self-link" href="#study-part-5" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-5">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-2">图 6-2</a> · <a href="/design-notes/cases/ch6/#fig-6-3">图 6-3</a></p>
+<ol start="14">
+<li><em>背景</em> <strong>银行余额</strong>　无法确认余额时可先返回错误。</li>
+<li><em>支撑</em> <strong>双向滞后</strong>　隔离两侧都有可能缺少对方最后的写入。</li>
+<li><em>支撑</em> <strong>恢复时机</strong>　AP 方案在网络恢复后补齐数据。</li>
+</ol>
+<h3 id="study-part-7">数据分区<a class="td-heading-self-link" href="#study-part-7" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-7">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-4">图 6-4</a></p>
+<ol start="17">
+<li><em>核心</em> <strong>分区目标</strong>　同时考虑负载分布与迁移量。</li>
+<li><em>核心</em> <strong>查找规则</strong>　顺时针选择第一台服务器。</li>
+<li><em>支撑</em> <strong>异构机器</strong>　按容量分配虚拟节点。</li>
+</ol>
+<h3 id="study-part-8">数据复制<a class="td-heading-self-link" href="#study-part-8" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-8">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-5">图 6-5</a></p>
+<ol start="20">
+<li><em>核心</em> <strong>副本因子</strong>　N 规定数据要放到多少台不同的机器上。</li>
+<li><em>支撑</em> <strong>物理去重</strong>　多个虚拟节点可能共用一台机器。</li>
+<li><em>支撑</em> <strong>故障隔离</strong>　跨机房复制降低同一地点故障的影响。</li>
+</ol>
+<h3 id="study-part-9">读写需要多少份确认<a class="td-heading-self-link" href="#study-part-9" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-9">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-6">图 6-6</a></p>
+<ol start="23">
+<li><em>核心</em> <strong>写门槛</strong>　W 决定何时可以报告写成功。</li>
+<li><em>核心</em> <strong>读门槛</strong>　R 决定读操作至少等到几份响应。</li>
+<li><em>核心</em> <strong>交集条件</strong>　两个集合的大小之和超过副本总数时必有重叠。</li>
+<li><em>支撑</em> <strong>低延迟读</strong>　让写操作等待全部副本。</li>
+<li><em>支撑</em> <strong>低延迟写</strong>　把等待成本移到读取一侧。</li>
+<li><em>背景</em> <strong>三副本实例</strong>　三份里写两份、读两份至少重叠一份。</li>
+</ol>
+<h3 id="study-part-10">一致性模型<a class="td-heading-self-link" href="#study-part-10" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-10">回看译文</a></p>
+<ol start="29">
+<li><em>核心</em> <strong>强一致性</strong>　已完成的写入应能被后续读取观察到。</li>
+<li><em>核心</em> <strong>最终一致性</strong>　更新传播完毕后副本收敛。</li>
+<li><em>支撑</em> <strong>代价</strong>　等待所有副本可能阻塞后续请求。</li>
+</ol>
+<h3 id="study-part-11">用版本解决不一致<a class="td-heading-self-link" href="#study-part-11" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-11">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-7">图 6-7</a> · <a href="/design-notes/cases/ch6/#fig-6-8">图 6-8</a> · <a href="/design-notes/cases/ch6/#fig-6-9">图 6-9</a></p>
+<ol start="32">
+<li><em>核心</em> <strong>版本控制</strong>　每次修改产生一个不可变版本。</li>
+<li><em>核心</em> <strong>写入计数</strong>　已有节点递增，新节点从 1 开始。</li>
+<li><em>核心</em> <strong>祖先判定</strong>　一个向量逐项不大于另一个且至少一项较小。</li>
+<li><em>核心</em> <strong>并发判定</strong>　两个方向都存在领先分量。</li>
+<li><em>支撑</em> <strong>合并</strong>　写回的新版本继承两条分支的计数。</li>
+<li><em>支撑</em> <strong>截断</strong>　删除早期条目可能丢失因果信息。</li>
+<li><em>背景</em> <strong>D3</strong>　与 D4 两次修改都基于 D2。</li>
+</ol>
+<h3 id="study-part-13">故障检测<a class="td-heading-self-link" href="#study-part-13" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-13">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-10">图 6-10</a> · <a href="/design-notes/cases/ch6/#fig-6-11">图 6-11</a></p>
+<ol start="39">
+<li><em>核心</em> <strong>交叉确认</strong>　结合多个独立观察判断节点状态。</li>
+<li><em>核心</em> <strong>Gossip</strong>　随机选取少量节点逐轮传播信息。</li>
+<li><em>支撑</em> <strong>心跳超时</strong>　判断依据是计数是否在规定时间内增长。</li>
+</ol>
+<h3 id="study-part-14">临时故障<a class="td-heading-self-link" href="#study-part-14" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-14">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-12">图 6-12</a></p>
+<ol start="42">
+<li><em>核心</em> <strong>临时替代</strong>　沿环跳过不可用的副本。</li>
+<li><em>核心</em> <strong>提示移交</strong>　原节点恢复后把代管变更送回。</li>
+</ol>
+<h3 id="study-part-15">永久故障<a class="td-heading-self-link" href="#study-part-15" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-15">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-13">图 6-13</a> · <a href="/design-notes/cases/ch6/#fig-6-14">图 6-14</a> · <a href="/design-notes/cases/ch6/#fig-6-15">图 6-15</a> · <a href="/design-notes/cases/ch6/#fig-6-16">图 6-16</a></p>
+<ol start="44">
+<li><em>核心</em> <strong>反熵</strong>　对比并修复副本差异。</li>
+<li><em>核心</em> <strong>构树方向</strong>　从每个桶向上逐层汇总。</li>
+<li><em>核心</em> <strong>比较方向</strong>　从根向下排除相同的分支。</li>
+<li><em>支撑</em> <strong>传输粒度</strong>　只同步不一致的桶。</li>
+<li><em>背景</em> <strong>分桶示例</strong>　十亿个键分到一百万个桶，平均每桶一千个键。</li>
+</ol>
+<h3 id="study-part-16">数据中心故障<a class="td-heading-self-link" href="#study-part-16" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-16">回看译文</a></p>
+<ol start="49">
+<li><em>核心</em> <strong>异地副本</strong>　整个机房失效时仍有可访问的数据。</li>
+</ol>
+<h3 id="study-part-17">系统架构<a class="td-heading-self-link" href="#study-part-17" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-17">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-17">图 6-17</a> · <a href="/design-notes/cases/ch6/#fig-6-18">图 6-18</a></p>
+<ol start="50">
+<li><em>核心</em> <strong>协调角色</strong>　由存储节点代理一次请求。</li>
+<li><em>核心</em> <strong>对等架构</strong>　各节点具备相同职责，便于自动增减。</li>
+</ol>
+<h3 id="study-part-18">写入路径<a class="td-heading-self-link" href="#study-part-18" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-18">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-19">图 6-19</a></p>
+<ol start="52">
+<li><em>核心</em> <strong>日志先行</strong>　写入先持久化到提交日志。</li>
+<li><em>核心</em> <strong>内存更新</strong>　工作集暂存在内存中。</li>
+<li><em>支撑</em> <strong>刷盘时机</strong>　达到阈值后形成有序磁盘文件。</li>
+</ol>
+<h3 id="study-part-19">读取路径<a class="td-heading-self-link" href="#study-part-19" aria-label="链接到此标题"></a>
+</h3>
+<p class="study-source"><a href="/design-notes/cases/ch6/#part-19">回看译文</a> · <a href="/design-notes/cases/ch6/#fig-6-20">图 6-20</a> · <a href="/design-notes/cases/ch6/#fig-6-21">图 6-21</a></p>
+<ol start="55">
+<li><em>核心</em> <strong>读取顺序</strong>　内存命中时跳过磁盘查找。</li>
+<li><em>核心</em> <strong>候选过滤</strong>　过滤器排除不可能包含该键的文件。</li>
+<li><em>支撑</em> <strong>结果确认</strong>　仍需读取候选文件才能得到值。</li>
+</ol>
+<h2 id="relations">四、逻辑关系<a class="td-heading-self-link" href="#relations" aria-label="链接到此标题"></a>
+</h2>
+<ul>
+<li>单机容量不足 <code>--因果--&gt;</code> 分区 <code>--递进--&gt;</code> 一致性哈希</li>
+<li>复制 <code>--因果--&gt;</code> 多版本并存 <code>--递进--&gt;</code> 向量时钟检测分支</li>
+<li>严格法定数量 <code>--对比--&gt;</code> 跳过失效机器的宽松法定数量</li>
+<li>临时失联 <code>--因果--&gt;</code> 提示移交 <code>--并列--&gt;</code> 永久失效时的反熵修复</li>
+<li>内存未命中 <code>--因果--&gt;</code> 筛选 SSTable <code>--递进--&gt;</code> 读取候选文件</li>
+</ul>
+<h2 id="mixups">五、易混淆点<a class="td-heading-self-link" href="#mixups" aria-label="链接到此标题"></a>
+</h2>
+<ol>
+<li><strong>W 等于 1 就只写一台吗？</strong> 协调节点可以同时发给三台，只需等到其中一台确认。</li>
+<li><strong>读写集合相交一定能解决并发冲突吗？</strong> 交集提供接触已写副本的机会，版本比较和冲突处理仍要另行设计。</li>
+<li><strong>出现一个更小的计数就一定并发吗？</strong> 还要看反方向，两个向量各有领先项才不可比较。</li>
+<li><strong>三个虚拟节点能扛住三台机器故障吗？</strong> 它们可能都在同一台物理机上。</li>
+<li><strong>Merkle 树和布隆过滤器都用来找键吗？</strong> 前者定位副本差异，后者筛选可能含键的文件。</li>
+<li><strong>提示移交和反熵什么时候用？</strong> 前者处理临时代管，后者通过比对修复已经出现的差异。</li>
+</ol>
+<h2 id="takeaway">六、一句话总结<a class="td-heading-self-link" href="#takeaway" aria-label="链接到此标题"></a>
+</h2>
+<p>用哈希环分配数据，用副本容错，用版本和修复机制处理分歧。</p>
+<p><a href="/design-notes/cases/ch6/#part-1">返回译文开头</a>　·　<a href="/design-notes/cases/ch6/#review">回到术语速查</a></p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch5/"
+    aria-label="上一页 - 第 5 章 · 设计一致性哈希" title="第 5 章 · 设计一致性哈希" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 5 章 · 设计一致性哈希</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/ch7/"
+    aria-label="下一页 - 第 7 章 · 设计分布式唯一 ID 生成器" title="第 7 章 · 设计分布式唯一 ID 生成器" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">第 7 章 · 设计分布式唯一 ID 生成器</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#part-1">键值对与操作</a></li>
+    <li><a href="#part-2">理解问题并确定设计范围</a>
+      <ul>
+        <li><a href="#part-3">单机键值存储</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-4">分布式键值存储与 CAP</a>
+      <ul>
+        <li><a href="#part-5">三个副本的例子</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-6">系统组件</a>
+      <ul>
+        <li><a href="#part-7">数据分区</a></li>
+        <li><a href="#part-8">数据复制</a></li>
+        <li><a href="#part-9">读写需要多少份确认</a></li>
+        <li><a href="#part-10">一致性模型</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-11">用版本解决不一致</a></li>
+    <li><a href="#part-12">处理故障</a>
+      <ul>
+        <li><a href="#part-13">故障检测</a></li>
+        <li><a href="#part-14">临时故障</a></li>
+        <li><a href="#part-15">永久故障</a></li>
+        <li><a href="#part-16">数据中心故障</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-17">系统架构</a>
+      <ul>
+        <li><a href="#part-18">写入路径</a></li>
+        <li><a href="#part-19">读取路径</a></li>
+      </ul>
+    </li>
+    <li><a href="#part-20">小结</a></li>
+    <li><a href="#references">参考资料</a></li>
+    <li><a href="#review">一、术语、人物与事件</a></li>
+    <li><a href="#main-idea">二、章节主旨</a></li>
+    <li><a href="#study-points">三、按原文顺序梳理的 57 个知识点</a>
+      <ul>
+        <li><a href="#study-part-1">键值对与操作</a></li>
+        <li><a href="#study-part-2">理解问题并确定设计范围</a></li>
+        <li><a href="#study-part-3">单机键值存储</a></li>
+        <li><a href="#study-part-4">分布式键值存储与 CAP</a></li>
+        <li><a href="#study-part-5">三个副本的例子</a></li>
+        <li><a href="#study-part-7">数据分区</a></li>
+        <li><a href="#study-part-8">数据复制</a></li>
+        <li><a href="#study-part-9">读写需要多少份确认</a></li>
+        <li><a href="#study-part-10">一致性模型</a></li>
+        <li><a href="#study-part-11">用版本解决不一致</a></li>
+        <li><a href="#study-part-13">故障检测</a></li>
+        <li><a href="#study-part-14">临时故障</a></li>
+        <li><a href="#study-part-15">永久故障</a></li>
+        <li><a href="#study-part-16">数据中心故障</a></li>
+        <li><a href="#study-part-17">系统架构</a></li>
+        <li><a href="#study-part-18">写入路径</a></li>
+        <li><a href="#study-part-19">读取路径</a></li>
+      </ul>
+    </li>
+    <li><a href="#relations">四、逻辑关系</a></li>
+    <li><a href="#mixups">五、易混淆点</a></li>
+    <li><a href="#takeaway">六、一句话总结</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">设计笔记</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__center">Powered by <a href="https://oink.pgsty.com">Oink</a></div>
+  <div class="td-shell-footline__right">
+    
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/design-notes/cases/ch6/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://zhangqian00000.github.io/design-notes/cases/ch6/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/design-notes/cases/ch6/index.md"},{"available":false,"description":"查看编辑历史","disabledReason":"查看编辑历史: 暂不可用","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":""},{"available":false,"description":"编辑当前页面","disabledReason":"编辑当前页面: 暂不可用","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":""},{"available":false,"description":"添加子页面","disabledReason":"添加子页面: 暂不可用","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":""},{"available":false,"description":"提交文档议题","disabledReason":"提交文档议题: 暂不可用","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":""},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":false,"description":"打印完整章节","disabledReason":"打印完整章节: 暂不可用","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":""},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":false,"description":"切换语言","disabledReason":"切换语言: 暂不可用","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"zh","url":"/design-notes/cases/ch6/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":false,"description":"版本","disabledReason":"版本: 暂不可用","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":false,"description":"外观","disabledReason":"暂不可用","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":false,"description":"GitHub","disabledReason":"GitHub: 暂不可用","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":""},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""}],"commands":[],"home":"/design-notes/","language":"zh","quickLinks":[],"rootOrder":["ddia","bytebytego","%e7%bb%8f%e6%b5%8e%e5%ad%a6%e5%8e%9f%e7%90%86","%e9%a1%b9%e7%9b%ae%e8%ae%be%e8%ae%a1","%e9%9d%a2%e7%bb%8f%e5%85%ab%e8%82%a1"],"version":1}</script>
+
+<script src="/design-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
+<div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/design-notes/offline-search-index.zh.75699e7ebe97f779b28171c855b2a894.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.da1eefe9793136b0690eb556eab56884.json" data-td-body-bytes="3364463"
+     data-td-t-body-load="搜索正文（{size}）"
+     data-td-t-body-loading="正在加载正文…"
+     data-td-max-results="12"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="cases" tabindex="-1" data-td-search-scope>
+          <span>ByteByteGo · 架构案例</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/design-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
+        aria-label="图片预览"
+        data-td-open-label="打开图片预览">
+  <div class="td-image-zoom__surface">
+    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
+    </button>
+    <figure class="td-image-zoom__figure">
+      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
+      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
+    </figure>
+  </div>
+</dialog>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
+  </body>
+</html>

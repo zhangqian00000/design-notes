@@ -15,6 +15,105 @@
       <atom:link href="https://zhangqian00000.github.io/design-notes/cases/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
+        <title>第 16 章 · 设计附近地点搜索服务</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch16/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch16/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/proximity-service&#34;&gt;ByteByteGo · Proximity Service&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch16/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch16/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch16/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch16/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch16/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch16/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;附近有哪些地方&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;附近地点搜索服务（Proximity Service）用于发现周围的餐馆、酒店等场所。以 Yelp &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch16/#ref-1&#34;&gt;[1]&lt;/a&gt; 为例，用户输入想找的地点，列表展示匹配的商家，地图标出它们的位置。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 15 章 · 设计 Google Drive</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch15/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch15/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-google-drive&#34;&gt;ByteByteGo · Design Google Drive&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch15/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch15/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch15/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch15/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch15/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch15/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;文件存储与同步&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Google Drive、Dropbox、Microsoft OneDrive 和 Apple iCloud 等云存储服务已经很常见。本章以 Google Drive &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch15/#ref-1&#34;&gt;[1]&lt;/a&gt; 为例。用户把文件保存在云端，在电脑、手机和平板间同步，还可以把文件分享给其他人。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 14 章 · 设计 YouTube</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch14/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch14/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-youtube&#34;&gt;ByteByteGo · Design YouTube&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;从上传和播放看视频平台&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;本章要设计 YouTube。同样的思路也可用于 Netflix 一类的视频流媒体服务。&lt;/p&gt;&#xA;&lt;figure id=&#34;fig-14-1&#34; class=&#34;td-figure td-book-figure td-book-figure--fig case-diagram&#34; data-td-book-kind=&#34;fig&#34; data-td-book-num=&#34;14-1&#34;&gt;&lt;img class=&#34;td-book-figure__image&#34; src=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/fig-14-1.svg&#34; alt=&#34;视频首页中的搜索、推荐和播放入口示意&#34; width=&#34;1720&#34; height=&#34;804&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&#xA;  &lt;figcaption&gt;&lt;span class=&#34;td-fig-label&#34;&gt;图 14-1&lt;/span&gt; &lt;span class=&#34;td-fig-caption&#34;&gt;视频首页中的搜索、推荐和播放入口示意&lt;/span&gt;&lt;/figcaption&gt;&#xA;&lt;/figure&gt;&#xA;&lt;p&gt;创作者上传，观众点击播放，表面上只有两个动作。看一下原文引用的历史数字 &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#ref-1&#34;&gt;[1]&lt;/a&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch14/#ref-2&#34;&gt;[2]&lt;/a&gt;，就能理解背后的规模。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 13 章 · 设计搜索自动补全系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch13/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch13/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-search-autocomplete-system&#34;&gt;ByteByteGo · Design A Search Autocomplete System&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch13/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch13/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch13/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch13/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch13/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch13/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;输入一个词时会发生什么&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;在 Google 搜索或到 Amazon 购物时，输入几个字符，搜索框下方就会显示匹配的建议。这个功能也叫 typeahead、边输入边搜索或增量搜索。类似的面试题还有返回前 k 项、查找最热门搜索词。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 12 章 · 设计聊天系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch12/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch12/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-chat-system&#34;&gt;ByteByteGo · Design A Chat System&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch12/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch12/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch12/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch12/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch12/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch12/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;要设计哪一种聊天应用&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;聊天应用随处可见，但产品的侧重点各不相同。先弄清楚面试官问的是一对一聊天，还是群聊。&lt;/p&gt;&#xA;&lt;figure id=&#34;fig-12-1&#34; class=&#34;td-figure td-book-figure td-book-figure--fig case-diagram&#34; data-td-book-kind=&#34;fig&#34; data-td-book-num=&#34;12-1&#34;&gt;&lt;img class=&#34;td-book-figure__image&#34; src=&#34;https://zhangqian00000.github.io/design-notes/cases/ch12/fig-12-1.svg&#34; alt=&#34;常见聊天产品与不同使用场景&#34; width=&#34;1272&#34; height=&#34;360&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&#xA;  &lt;figcaption&gt;&lt;span class=&#34;td-fig-label&#34;&gt;图 12-1&lt;/span&gt; &lt;span class=&#34;td-fig-caption&#34;&gt;常见聊天产品与不同使用场景&lt;/span&gt;&lt;/figcaption&gt;&#xA;&lt;/figure&gt;&#xA;&lt;p&gt;Facebook Messenger、微信、WhatsApp 都支持一对一聊天。Slack 侧重办公群聊，面向游戏用户的 Discord 还要考虑大型群组互动与低延迟语音。若题目想看的是私聊系统，只讨论群聊就偏离了目标。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 11 章 · 设计新闻动态系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch11/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch11/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-news-feed-system&#34;&gt;ByteByteGo · Design A News Feed System&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch11/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch11/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch11/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch11/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch11/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch11/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;什么是新闻动态&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Facebook 帮助页面 &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch11/#ref-1&#34;&gt;[1]&lt;/a&gt; 把 News Feed 描述为首页中持续更新的内容列表，包括关注的人、主页和群组发布的状态、照片、视频、链接、应用活动以及点赞等。类似的面试题还有设计 Instagram 动态和 Twitter 时间线。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 10 章 · 设计通知系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch10/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch10/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-notification-system&#34;&gt;ByteByteGo · Design A Notification System&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch10/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch10/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch10/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch10/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch10/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch10/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;通知可以通过哪些渠道送达&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;突发新闻、产品更新、活动和商品信息都可以通过通知提醒用户。本章要设计一个通知系统，覆盖移动推送、短信和电子邮件三种形式。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 9 章 · 设计网络爬虫</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch9/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch9/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-web-crawler&#34;&gt;ByteByteGo · Design A Web Crawler&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch9/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch9/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch9/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch9/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch9/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch9/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;从链接发现新页面&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;网络爬虫也叫机器人或蜘蛛。搜索引擎用它发现新发布或更新的网页、图片、视频和 PDF 文件。它先收集少量页面，再沿页面中的链接寻找新内容。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 8 章 · 设计短网址系统</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch8/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch8/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-url-shortener&#34;&gt;ByteByteGo · Design A URL Shortener&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch8/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch8/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch8/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch8/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch8/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch8/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;第一步　理解问题并确定设计范围&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 7 章 · 设计分布式唯一 ID 生成器</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch7/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch7/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-unique-id-generator-in-distributed-systems&#34;&gt;ByteByteGo · Design A Unique ID Generator In Distributed Systems&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch7/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch7/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch7/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch7/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch7/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch7/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;从数据库自增主键说起&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;在分布式系统中设计唯一 ID 生成器，你首先想到的也许是传统数据库带有 &lt;code&gt;auto_increment&lt;/code&gt; 属性的主键。单台数据库的扩展能力有限。分散到多个数据库之后，又很难以很低的延迟生成全局唯一的 ID。下面是一些 ID 的例子。&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>第 6 章 · 设计键值存储</title>
+        <link>https://zhangqian00000.github.io/design-notes/cases/ch6/</link>
+        
+        
+        
+        <guid>https://zhangqian00000.github.io/design-notes/cases/ch6/</guid>
+        <description>&lt;p class=&#34;case-original&#34;&gt;&lt;a href=&#34;https://bytebytego.com/courses/system-design-interview/design-a-key-value-store&#34;&gt;ByteByteGo · Design A Key-value Store&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p class=&#34;study-links&#34;&gt;&lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch6/#review&#34;&gt;术语速查&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch6/#main-idea&#34;&gt;章节主旨&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch6/#study-points&#34;&gt;知识点清单&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch6/#relations&#34;&gt;逻辑关系&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch6/#mixups&#34;&gt;易混淆点&lt;/a&gt; &lt;a href=&#34;https://zhangqian00000.github.io/design-notes/cases/ch6/#takeaway&#34;&gt;一句话总结&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;part-1&#34;&gt;键值对与操作&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。&lt;/p&gt;</description>
+      </item>
+    <item>
         <title>第 5 章 · 设计一致性哈希</title>
         <link>https://zhangqian00000.github.io/design-notes/cases/ch5/</link>
         

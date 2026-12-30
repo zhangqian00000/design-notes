@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1604" height="988" viewBox="0 0 802 494" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="802" height="494" fill="white"/>
+<ellipse cx="492" cy="247" rx="181" ry="181" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<polyline points="338.15,219.85000000000002 466.65999999999997,91.34" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="357.34794910921477,227.80205089078527 576.728241559498,136.931758440502" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="365.3,247.00000000000003 622.3199999999999,247.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<rect x="44.0" y="221.0" width="126" height="52" rx="7" fill="#eaf3fd" stroke="#306294" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="107" y="247.0" transform="rotate(0 107 247.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="600">客户端</text>
+<polyline points="178,247 278.0,247" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<text x="224" y="226" transform="rotate(0 224 226)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">读写</text>
+<text x="224" y="269" transform="rotate(0 224 269)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">响应</text>
+<text x="311.0" y="293" transform="rotate(0 311.0 293)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="17" font-weight="500">协调节点</text>
+<ellipse cx="492.0" cy="66.0" rx="25" ry="25" fill="#137763" stroke="#137763" stroke-width="2"/>
+<text x="492.0" y="66.0" transform="rotate(0 492.0 66.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n0</text>
+<ellipse cx="619.9863273947651" cy="119.01367260523489" rx="25" ry="25" fill="#137763" stroke="#137763" stroke-width="2"/>
+<text x="619.9863273947651" y="119.01367260523489" transform="rotate(0 619.9863273947651 119.01367260523489)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n1</text>
+<ellipse cx="673.0" cy="247.0" rx="25" ry="25" fill="#137763" stroke="#137763" stroke-width="2"/>
+<text x="673.0" y="247.0" transform="rotate(0 673.0 247.0)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n2</text>
+<ellipse cx="619.9863273947651" cy="374.9863273947651" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="619.9863273947651" y="374.9863273947651" transform="rotate(0 619.9863273947651 374.9863273947651)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n3</text>
+<ellipse cx="492.0" cy="428.0" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="492.0" y="428.0" transform="rotate(0 492.0 428.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n4</text>
+<ellipse cx="364.0136726052349" cy="374.9863273947651" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="364.0136726052349" y="374.9863273947651" transform="rotate(0 364.0136726052349 374.9863273947651)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n5</text>
+<ellipse cx="311.0" cy="247.00000000000003" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="311.0" y="247.00000000000003" transform="rotate(0 311.0 247.00000000000003)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n6</text>
+<ellipse cx="364.0136726052349" cy="119.01367260523493" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="364.0136726052349" y="119.01367260523493" transform="rotate(0 364.0136726052349 119.01367260523493)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">n7</text>
+</svg>

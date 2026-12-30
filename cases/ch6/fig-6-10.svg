@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="988" viewBox="0 0 560 494" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="560" height="494" fill="white"/>
+<ellipse cx="280" cy="247" rx="181" ry="181" fill="#ffffff" stroke="#8caabd" stroke-width="2"/>
+<polyline points="301.2132034355964,87.21320343559643 439.7867965644036,225.78679656440357" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="280.0,96.0 280.0,398.0" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="258.7867965644036,87.21320343559643 120.21320343559643,225.7867965644036" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="439.7867965644036,268.2132034355964 301.2132034355964,406.7867965644036" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="431.0,247.0 129.0,247.00000000000003" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<polyline points="258.7867965644036,406.7867965644036 120.21320343559643,268.2132034355964" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" marker-end="url(#a0)" marker-start="url(#a0)"/>
+<ellipse cx="280.0" cy="66.0" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="280.0" y="66.0" transform="rotate(0 280.0 66.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s0</text>
+<ellipse cx="461.0" cy="247.0" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="461.0" y="247.0" transform="rotate(0 461.0 247.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s1</text>
+<ellipse cx="280.0" cy="428.0" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="280.0" y="428.0" transform="rotate(0 280.0 428.0)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s2</text>
+<ellipse cx="99.0" cy="247.00000000000003" rx="25" ry="25" fill="#eaf3fd" stroke="#306294" stroke-width="2"/>
+<text x="99.0" y="247.00000000000003" transform="rotate(0 99.0 247.00000000000003)" fill="#306294" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">s3</text>
+</svg>

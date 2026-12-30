@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1184" height="736" viewBox="0 0 592 368" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="592" height="368" fill="white"/>
+<polyline points="135,252 296,64" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" />
+<polyline points="135,252 457,252 296,64" stroke="#306294" stroke-width="2.4" stroke-dasharray="none" />
+<g transform="translate(296 64) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="296" y="127" transform="rotate(0 296 127)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">n1</text>
+<g transform="translate(135 252) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="135" y="315" transform="rotate(0 135 315)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">n2</text>
+<g transform="translate(457 252) scale(1)" opacity="1">
+<path d="M-34 -30V28C-34 47 34 47 34 28V-30Z" stroke="#306294" stroke-width="2" fill="#306294"/>
+<ellipse cx="0" cy="-30" rx="34" ry="12" fill="#eaf3fd" stroke="#306294" stroke-width="3"/>
+<text x="0" y="10" transform="rotate(0 0 10)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700">DB</text>
+</g>
+<text x="457" y="315" transform="rotate(0 457 315)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="500">n3</text>
+</svg>

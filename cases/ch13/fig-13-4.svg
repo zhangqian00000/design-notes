@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="470" viewBox="0 0 624 235" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="624" height="235" fill="white"/>
+<rect x="13" y="15" width="598" height="205" rx="14" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="45" y="53" transform="rotate(0 45 53)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">SELECT * FROM frequency_table</text>
+<text x="45" y="97" transform="rotate(0 45 97)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">WHERE query LIKE &#x27;prefix%&#x27;</text>
+<text x="45" y="141" transform="rotate(0 45 141)" fill="#306294" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">ORDER BY frequency DESC</text>
+<text x="45" y="185" transform="rotate(0 45 185)" fill="#183449" text-anchor="start" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="600">LIMIT 5</text>
+</svg>

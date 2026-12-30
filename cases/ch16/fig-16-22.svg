@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="976" viewBox="0 0 770 488" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="770" height="488" fill="white"/>
+<rect x="18.0" y="18.0" width="146" height="53" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="44.5" transform="rotate(0 91.0 44.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">阶段</text>
+<rect x="168.0" y="18.0" width="309" height="53" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="44.5" transform="rotate(0 322.5 44.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">主题</text>
+<rect x="481.0" y="18.0" width="271" height="53" rx="7" fill="#306294" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="44.5" transform="rotate(0 616.5 44.5)" fill="#ffffff" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">核心问题</text>
+<rect x="18.0" y="75.0" width="146" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="101.5" transform="rotate(0 91.0 101.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">需求</text>
+<rect x="168.0" y="75.0" width="309" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="101.5" transform="rotate(0 322.5 101.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">位置、范围与更新</text>
+<rect x="481.0" y="75.0" width="271" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="101.5" transform="rotate(0 616.5 101.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">何时生效，是否扩大范围</text>
+<rect x="18.0" y="132.0" width="146" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="158.5" transform="rotate(0 91.0 158.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">估算</text>
+<rect x="168.0" y="132.0" width="309" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="158.5" transform="rotate(0 322.5 158.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">一亿日活、五次搜索</text>
+<rect x="481.0" y="132.0" width="271" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="158.5" transform="rotate(0 616.5 158.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">平均每秒请求量</text>
+<rect x="18.0" y="189.0" width="146" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="215.5" transform="rotate(0 91.0 215.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">总体设计</text>
+<rect x="168.0" y="189.0" width="309" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="215.5" transform="rotate(0 322.5 215.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">接口与数据模型</text>
+<rect x="481.0" y="189.0" width="271" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="215.5" transform="rotate(0 616.5 215.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">读写如何分担</text>
+<rect x="18.0" y="246.0" width="146" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="272.5" transform="rotate(0 91.0 272.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">索引</text>
+<rect x="168.0" y="246.0" width="309" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="272.5" transform="rotate(0 322.5 272.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">网格、Geohash、四叉树、S2</text>
+<rect x="481.0" y="246.0" width="271" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="272.5" transform="rotate(0 616.5 272.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">如何处理边界与密度</text>
+<rect x="18.0" y="303.0" width="146" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="329.5" transform="rotate(0 91.0 329.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">扩展</text>
+<rect x="168.0" y="303.0" width="309" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="329.5" transform="rotate(0 322.5 329.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">读副本、分片与缓存</text>
+<rect x="481.0" y="303.0" width="271" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="329.5" transform="rotate(0 616.5 329.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">先测容量与吞吐</text>
+<rect x="18.0" y="360.0" width="146" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="386.5" transform="rotate(0 91.0 386.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">部署</text>
+<rect x="168.0" y="360.0" width="309" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="386.5" transform="rotate(0 322.5 386.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">区域与可用区</text>
+<rect x="481.0" y="360.0" width="271" height="53" rx="7" fill="#ffffff" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="386.5" transform="rotate(0 616.5 386.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">延迟、容量与隐私</text>
+<rect x="18.0" y="417.0" width="146" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="91.0" y="443.5" transform="rotate(0 91.0 443.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">返回结果</text>
+<rect x="168.0" y="417.0" width="309" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="322.5" y="443.5" transform="rotate(0 322.5 443.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">距离、时间与商家类型</text>
+<rect x="481.0" y="417.0" width="271" height="53" rx="7" fill="#f5f9fc" stroke="#183449" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="616.5" y="443.5" transform="rotate(0 616.5 443.5)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="600">取回对象后过滤、排序</text>
+</svg>

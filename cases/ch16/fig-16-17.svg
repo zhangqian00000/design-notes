@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1424" height="768" viewBox="0 0 712 384" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="712" height="384" fill="white"/>
+<rect x="27" y="24" width="658" height="336" rx="0" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="86.81818181818181,24 54.81818181818181,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="146.63636363636363,24 114.63636363636363,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="206.45454545454547,24 174.45454545454547,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="266.27272727272725,24 234.27272727272725,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="326.09090909090907,24 294.09090909090907,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="385.90909090909093,24 353.90909090909093,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="445.72727272727275,24 413.72727272727275,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="505.54545454545456,24 473.54545454545456,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="565.3636363636364,24 533.3636363636364,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="625.1818181818181,24 593.1818181818181,360" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="27,77.0 685,49.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="27,119.0 685,91.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="27,161.0 685,133.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="27,203.0 685,175.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="27,245.0 685,217.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="27,287.0 685,259.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<polyline points="27,329.0 685,301.0" stroke="#d9e5ec" stroke-width="6" stroke-dasharray="none" />
+<path d="M139 142L253 67H488L565 100L493 205V302H290L141 247Z" stroke="#137763" stroke-width="3" fill="#bce9e3"/>
+<text x="350" y="190" transform="rotate(0 350 190)" fill="#137763" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="700">地理围栏</text>
+</svg>

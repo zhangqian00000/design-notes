@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1236" height="326" viewBox="0 0 618 163" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<marker id="a0" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#306294" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a1" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#137763" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+<marker id="a2" orient="auto-start-reverse" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path fill="#7954a0" d="M0 0L10 5 0 10 2.2 5Z"/></marker>
+</defs>
+<rect width="618" height="163" fill="white"/>
+<text x="310" y="37" transform="rotate(0 310 37)" fill="#183449" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="700">/drive</text>
+<rect x="28" y="66" width="562" height="28" rx="5" fill="#f5f9fc" stroke="#8caabd" stroke-width="1.8" stroke-dasharray="none"/>
+<rect x="28" y="66" width="557" height="28" rx="5" fill="#b84234" stroke="#b84234" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="310" y="125" transform="rotate(0 310 125)" fill="#b84234" text-anchor="middle" dy=".34em" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="600">总容量 1 TB   ·   剩余 10 MB</text>
+</svg>
