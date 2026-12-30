@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="518" height="270" viewBox="0 0 518 270" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="100%" height="100%" fill="white"/><title>投票偏好</title><defs><marker id="a1767aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1767aa"/></marker></defs><defs><marker id="a087c74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087c74"/></marker></defs><defs><marker id="a607d92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#607d92"/></marker></defs><rect x="16" y="14" width="486" height="48" rx="0" fill="#e2f1fc"/><text x="100.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">选民类型</text><text x="237.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">类型 1</text><text x="343.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">类型 2</text><text x="449.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">类型 3</text><path d="M16 62L502 62" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="62" width="486" height="48" rx="0" fill="#f2f7fb"/><text x="100.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">选民的百分比</text><text x="237.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">35%</text><text x="343.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">45%</text><text x="449.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">20%</text><path d="M16 110L502 110" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="110" width="486" height="48" rx="0" fill="#fff"/><text x="100.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">第一选择</text><text x="237.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">A</text><text x="343.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">B</text><text x="449.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">C</text><path d="M16 158L502 158" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="158" width="486" height="48" rx="0" fill="#f2f7fb"/><text x="100.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">第二选择</text><text x="237.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">B</text><text x="343.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">C</text><text x="449.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">A</text><path d="M16 206L502 206" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="206" width="486" height="48" rx="0" fill="#fff"/><text x="100.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">第三选择</text><text x="237.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">C</text><text x="343.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">A</text><text x="449.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">B</text><path d="M16 254L502 254" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="686" height="350" viewBox="0 0 686 350" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>表 22-1　康多塞悖论</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="8" y="6" width="670" height="47" rx="0" fill="#e4f2fd"/>
+<text x="457" y="39" text-anchor="middle" font-size="24" font-weight="650" fill="#1167ad">选民类型</text>
+<path d="M248 53 L675 53" stroke="#c5dbeb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="55" width="670" height="57" rx="3" fill="#e4f2fd"/>
+<text x="126" y="91.9" text-anchor="middle" font-size="24" font-weight="650" fill="#1167ad"></text>
+<text x="318" y="91.9" text-anchor="middle" font-size="24" font-weight="650" fill="#1167ad">类型 1</text>
+<text x="456" y="91.9" text-anchor="middle" font-size="24" font-weight="650" fill="#1167ad">类型 2</text>
+<text x="604" y="91.9" text-anchor="middle" font-size="24" font-weight="650" fill="#1167ad">类型 3</text>
+<path d="M8 112 L678 112" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="112" width="670" height="57" rx="3" fill="#f4f8fc"/>
+<text x="126" y="148.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">选民的百分比（%）</text>
+<text x="318" y="148.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">35</text>
+<text x="456" y="148.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">45</text>
+<text x="604" y="148.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">20</text>
+<path d="M8 169 L678 169" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="169" width="670" height="57" rx="3" fill="#ffffff"/>
+<text x="126" y="205.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">第一选择</text>
+<text x="318" y="205.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">A</text>
+<text x="456" y="205.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">B</text>
+<text x="604" y="205.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">C</text>
+<path d="M8 226 L678 226" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="226" width="670" height="57" rx="3" fill="#f4f8fc"/>
+<text x="126" y="262.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">第二选择</text>
+<text x="318" y="262.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">B</text>
+<text x="456" y="262.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">C</text>
+<text x="604" y="262.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">A</text>
+<path d="M8 283 L678 283" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="283" width="670" height="57" rx="3" fill="#ffffff"/>
+<text x="126" y="319.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">第三选择</text>
+<text x="318" y="319.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">C</text>
+<text x="456" y="319.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">A</text>
+<text x="604" y="319.9" text-anchor="middle" font-size="24" font-weight="450" fill="#17334a">B</text>
+<path d="M8 340 L678 340" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>
