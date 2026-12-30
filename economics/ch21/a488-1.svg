@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="468" viewBox="0 0 720 468" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>图 21-4　凸向原点的无差异曲线</title><rect width="100%" height="100%" fill="#fff"/>
+<path d="M95 58 V390 H692" stroke="#425e74" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="85" y="420" text-anchor="end" font-size="22" font-weight="500" fill="#425e74">0</text>
+<text x="18" y="33" text-anchor="start" font-size="24" font-weight="650" fill="#17334a">百事可乐数量（升）</text>
+<text x="692" y="426" text-anchor="end" font-size="24" font-weight="650" fill="#17334a"></text>
+<text x="698" y="460" text-anchor="end" font-size="22" font-weight="550" fill="#17334a">比萨饼数量（个）</text>
+<path d="M95 110 H215 V390" stroke="#8197aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M95 230 H275 V390" stroke="#8197aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M95 310 H455 V390" stroke="#8197aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M95 330 H515 V390" stroke="#8197aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<text x="85" y="117" text-anchor="end" font-size="22" font-weight="550" fill="#425e74">14</text>
+<text x="85" y="237" text-anchor="end" font-size="22" font-weight="550" fill="#425e74">8</text>
+<text x="85" y="315" text-anchor="end" font-size="22" font-weight="550" fill="#425e74">4</text>
+<text x="85" y="342" text-anchor="end" font-size="22" font-weight="550" fill="#425e74">3</text>
+<text x="215" y="419" text-anchor="middle" font-size="22" font-weight="550" fill="#425e74">2</text>
+<text x="275" y="419" text-anchor="middle" font-size="22" font-weight="550" fill="#425e74">3</text>
+<text x="455" y="419" text-anchor="middle" font-size="22" font-weight="550" fill="#425e74">6</text>
+<text x="515" y="419" text-anchor="middle" font-size="22" font-weight="550" fill="#425e74">7</text>
+<path d="M212 72 C213 94 214 101 215 110 Q222 191 275 230 Q335 276 455 310 L515 330 Q571 346 628 357" stroke="#1167ad" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M215 110V230H275 M455 310V330H515" stroke="#425e74" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="215" cy="110" r="7" fill="#17334a" stroke="white" stroke-width="2"/>
+<circle cx="455" cy="310" r="7" fill="#17334a" stroke="white" stroke-width="2"/>
+<circle cx="275" cy="230" r="8" fill="#17334a" stroke="white" stroke-width="2"/>
+<text x="287" y="220" text-anchor="start" font-size="22" font-weight="550" fill="#17334a">A</text>
+<circle cx="515" cy="330" r="8" fill="#17334a" stroke="white" stroke-width="2"/>
+<text x="527" y="320" text-anchor="start" font-size="22" font-weight="550" fill="#17334a">B</text>
+<text x="111" y="181" text-anchor="start" font-size="22" font-weight="550" fill="#17334a">MRS = 6</text>
+<text x="421" y="363" text-anchor="end" font-size="22" font-weight="550" fill="#425e74">MRS = 1</text>
+<text x="243" y="257" text-anchor="start" font-size="22" font-weight="550" fill="#17334a">1</text>
+<text x="478" y="360" text-anchor="start" font-size="22" font-weight="550" fill="#17334a">1</text>
+<path d="M417 25 L449 25" stroke="#1167ad" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="460" y="33" text-anchor="start" font-size="21" font-weight="550" fill="#1167ad">无差异曲线</text>
+</svg>

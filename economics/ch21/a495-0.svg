@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="528" height="222" viewBox="0 0 528 222" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="100%" height="100%" fill="white"/><title>收入效应与替代效应</title><defs><marker id="a1767aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1767aa"/></marker></defs><defs><marker id="a087c74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087c74"/></marker></defs><defs><marker id="a607d92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#607d92"/></marker></defs><rect x="16" y="14" width="496" height="48" rx="0" fill="#e2f1fc"/><text x="78.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">物品</text><text x="202.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">收入效应</text><text x="326.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">替代效应</text><text x="450.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">总效应</text><path d="M16 62L512 62" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="62" width="496" height="48" rx="0" fill="#f2f7fb"/><text x="78.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">百事可乐</text><text x="202.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">购买更多</text><text x="326.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">购买更多</text><text x="450.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">增加</text><path d="M16 110L512 110" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="110" width="496" height="48" rx="0" fill="#fff"/><text x="78.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">比萨饼</text><text x="202.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">购买更多</text><text x="326.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">购买更少</text><text x="450.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">难以确定</text><path d="M16 158L512 158" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><text x="22" y="192" text-anchor="start" fill="#52677a" font-size="15.1" font-weight="400">百事可乐降价提高了购买力，也使百事可乐相对便宜、比萨饼相对昂贵。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="706" height="347" viewBox="0 0 706 347" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>表 21-1　百事可乐价格下降时的收入效应与替代效应</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="8" y="8" width="690" height="59" rx="0" fill="#e4f2fd"/>
+<text x="55" y="46" text-anchor="middle" font-size="23" font-weight="650" fill="#1167ad">物品</text>
+<text x="188" y="46" text-anchor="middle" font-size="23" font-weight="650" fill="#1167ad">收入效应</text>
+<text x="379" y="46" text-anchor="middle" font-size="23" font-weight="650" fill="#1167ad">替代效应</text>
+<text x="581" y="46" text-anchor="middle" font-size="23" font-weight="650" fill="#1167ad">总效应</text>
+<rect x="8" y="67" width="690" height="135" rx="0" fill="#f3f8fc"/>
+<text x="20" y="101" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">百事</text>
+<text x="20" y="128" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">可乐</text>
+<text x="108" y="101" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">消费者比以前更</text>
+<text x="108" y="128" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">富有了，因此，他</text>
+<text x="108" y="155" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">会购买更多百事</text>
+<text x="108" y="182" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">可乐。</text>
+<text x="297" y="101" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">百事可乐相对便</text>
+<text x="297" y="128" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">宜了，因此，消费</text>
+<text x="297" y="155" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">者会购买更多百</text>
+<text x="297" y="182" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">事可乐。</text>
+<text x="476" y="101" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">收入效应与替代效应</text>
+<text x="476" y="128" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">同方向发生作用，因</text>
+<text x="476" y="155" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">此消费者会购买更多</text>
+<text x="476" y="182" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">百事可乐。</text>
+<rect x="8" y="202" width="690" height="135" rx="0" fill="#fff"/>
+<text x="20" y="236" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">比萨饼</text>
+<text x="108" y="236" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">消费者比以前更</text>
+<text x="108" y="263" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">富有了，因此，他</text>
+<text x="108" y="290" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">会购买更多比</text>
+<text x="108" y="317" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">萨饼。</text>
+<text x="297" y="236" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">比萨饼相对贵了，</text>
+<text x="297" y="263" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">因此，消费者会购</text>
+<text x="297" y="290" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">买更少的比萨饼。</text>
+<text x="476" y="236" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">收入效应与替代效应</text>
+<text x="476" y="263" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">反方向发生作用，因</text>
+<text x="476" y="290" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">此对比萨饼消费的总</text>
+<text x="476" y="317" text-anchor="start" font-size="21" font-weight="550" fill="#17334a">效应难以确定。</text>
+</svg>
