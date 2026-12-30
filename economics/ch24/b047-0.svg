@@ -1,1 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="890" height="318" viewBox="0 0 890 318" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="100%" height="100%" fill="white"/><title>消费物价指数的计算</title><defs><marker id="a1767aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1767aa"/></marker></defs><defs><marker id="a087c74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087c74"/></marker></defs><defs><marker id="a607d92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#607d92"/></marker></defs><rect x="16" y="14" width="858" height="48" rx="0" fill="#e2f1fc"/><text x="60.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">年份</text><text x="166.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">热狗价格</text><text x="301.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">汉堡包价格</text><text x="507.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">一篮子费用（美元）</text><text x="684.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">CPI</text><text x="801.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">通货膨胀率</text><path d="M16 62L874 62" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="62" width="858" height="48" rx="0" fill="#f2f7fb"/><text x="60.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">2013</text><text x="166.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">1</text><text x="301.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">2</text><text x="507.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">4 × 1 + 2 × 2 = 8</text><text x="684.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">100</text><text x="801.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">—</text><path d="M16 110L874 110" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="110" width="858" height="48" rx="0" fill="#fff"/><text x="60.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">2014</text><text x="166.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">2</text><text x="301.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">3</text><text x="507.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">4 × 2 + 2 × 3 = 14</text><text x="684.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">175</text><text x="801.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">75%</text><path d="M16 158L874 158" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="158" width="858" height="48" rx="0" fill="#f2f7fb"/><text x="60.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">2015</text><text x="166.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">3</text><text x="301.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">4</text><text x="507.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">4 × 3 + 2 × 4 = 20</text><text x="684.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">250</text><text x="801.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">43%</text><path d="M16 206L874 206" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><text x="22" y="240" text-anchor="start" fill="#52677a" font-size="20" font-weight="400">一篮子物品为 4 个热狗和 2 个汉堡包，表中价格单位为美元。</text><text x="22" y="288" text-anchor="start" fill="#52677a" font-size="20" font-weight="400">CPI = 当年费用 ÷ 8 × 100。通货膨胀率 =（本年 CPI ÷ 上年 CPI − 1）× 100%。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="754" height="1122" viewBox="0 0 754 1122" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>表 24-1　计算消费物价指数和通货膨胀率的一个例子</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="8" y="8" width="738" height="51" rx="5" fill="#dfeffb"/>
+<text x="26" y="42" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">第一步　调查消费者以确定固定的一篮子物品</text>
+<text x="34" y="96" text-anchor="start" font-size="22" font-weight="500" fill="#17334a">一篮子物品 ＝ 4 个热狗，2 个汉堡包</text>
+<rect x="8" y="118" width="738" height="51" rx="5" fill="#dfeffb"/>
+<text x="26" y="152" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">第二步　找出每年每种物品的价格</text>
+<rect x="8" y="170" width="738" height="45" rx="3" fill="#e4f2fd"/>
+<text x="80" y="199.85" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">年份</text>
+<text x="289" y="199.85" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">热狗的价格（美元）</text>
+<text x="587" y="199.85" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">汉堡包的价格（美元）</text>
+<path d="M8 215 L746 215" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="215" width="738" height="45" rx="3" fill="#f4f8fc"/>
+<text x="80" y="244.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2013</text>
+<text x="289" y="244.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">1</text>
+<text x="587" y="244.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2</text>
+<path d="M8 260 L746 260" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="260" width="738" height="45" rx="3" fill="#ffffff"/>
+<text x="80" y="289.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2014</text>
+<text x="289" y="289.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2</text>
+<text x="587" y="289.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">3</text>
+<path d="M8 305 L746 305" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="305" width="738" height="45" rx="3" fill="#f4f8fc"/>
+<text x="80" y="334.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2015</text>
+<text x="289" y="334.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">3</text>
+<text x="587" y="334.85" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">4</text>
+<path d="M8 350 L746 350" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="366" width="738" height="51" rx="5" fill="#dfeffb"/>
+<text x="26" y="400" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">第三步　计算每年一篮子物品的费用</text>
+<rect x="8" y="418" width="738" height="79" rx="0" fill="#f5f9fc"/>
+<text x="81" y="464" text-anchor="middle" font-size="23" font-weight="500" fill="#1167ad">2013</text>
+<text x="158" y="448" text-anchor="start" font-size="21" font-weight="500" fill="#17334a">（每个热狗 1 美元 × 4 个热狗）</text>
+<text x="137" y="480" text-anchor="start" font-size="21" font-weight="500" fill="#17334a">＋（每个汉堡包 2 美元 × 2 个汉堡包）＝ 8 美元</text>
+<rect x="8" y="497" width="738" height="79" rx="0" fill="#fff"/>
+<text x="81" y="543" text-anchor="middle" font-size="23" font-weight="500" fill="#1167ad">2014</text>
+<text x="158" y="527" text-anchor="start" font-size="21" font-weight="500" fill="#17334a">（每个热狗 2 美元 × 4 个热狗）</text>
+<text x="137" y="559" text-anchor="start" font-size="21" font-weight="500" fill="#17334a">＋（每个汉堡包 3 美元 × 2 个汉堡包）＝ 14 美元</text>
+<rect x="8" y="576" width="738" height="79" rx="0" fill="#f5f9fc"/>
+<text x="81" y="622" text-anchor="middle" font-size="23" font-weight="500" fill="#1167ad">2015</text>
+<text x="158" y="606" text-anchor="start" font-size="21" font-weight="500" fill="#17334a">（每个热狗 3 美元 × 4 个热狗）</text>
+<text x="137" y="638" text-anchor="start" font-size="21" font-weight="500" fill="#17334a">＋（每个汉堡包 4 美元 × 2 个汉堡包）＝ 20 美元</text>
+<rect x="8" y="666" width="738" height="51" rx="5" fill="#dfeffb"/>
+<text x="26" y="700" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">第四步　选择一年作为基年（2010 年）并计算每年的消费物价指数</text>
+<rect x="8" y="718" width="738" height="46" rx="3" fill="#e4f2fd"/>
+<text x="80" y="748.35" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">年份</text>
+<text x="427" y="748.35" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">消费物价指数</text>
+<path d="M8 764 L746 764" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="764" width="738" height="46" rx="3" fill="#f4f8fc"/>
+<text x="80" y="794.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2013</text>
+<text x="427" y="794.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">（8 美元 ÷ 8 美元）× 100 ＝ 100</text>
+<path d="M8 810 L746 810" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="810" width="738" height="46" rx="3" fill="#ffffff"/>
+<text x="80" y="840.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2014</text>
+<text x="427" y="840.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">（14 美元 ÷ 8 美元）× 100 ＝ 175</text>
+<path d="M8 856 L746 856" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="856" width="738" height="46" rx="3" fill="#f4f8fc"/>
+<text x="80" y="886.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2015</text>
+<text x="427" y="886.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">（20 美元 ÷ 8 美元）× 100 ＝ 250</text>
+<path d="M8 902 L746 902" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="915" width="738" height="51" rx="5" fill="#dfeffb"/>
+<text x="26" y="949" text-anchor="start" font-size="22" font-weight="650" fill="#1167ad">第五步　用消费物价指数计算自上一年以来的通货膨胀率</text>
+<rect x="8" y="967" width="738" height="48" rx="3" fill="#e4f2fd"/>
+<text x="80" y="998.35" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">年份</text>
+<text x="427" y="998.35" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">通货膨胀率</text>
+<path d="M8 1015 L746 1015" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="1015" width="738" height="48" rx="3" fill="#f4f8fc"/>
+<text x="80" y="1046.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2014</text>
+<text x="427" y="1046.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">（175 − 100）÷ 100 × 100% ＝ 75%</text>
+<path d="M8 1063 L746 1063" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="8" y="1063" width="738" height="48" rx="3" fill="#ffffff"/>
+<text x="80" y="1094.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">2015</text>
+<text x="427" y="1094.35" text-anchor="middle" font-size="21" font-weight="450" fill="#17334a">（250 − 175）÷ 175 × 100% ≈ 43%</text>
+<path d="M8 1111 L746 1111" stroke="#c9dce9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>
