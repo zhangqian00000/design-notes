@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="530" viewBox="0 0 700 530" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="100%" height="100%" fill="white"/><title>多元化与风险</title><defs><marker id="a1767aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1767aa"/></marker></defs><defs><marker id="a087c74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087c74"/></marker></defs><defs><marker id="a607d92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#607d92"/></marker></defs><g transform="translate(0 0)"><path d="M96 62V395H669" stroke="#607d92" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/><text x="20" y="37" text-anchor="start" fill="#18344a" font-size="22" font-weight="650">风险（有价证券组合收益的标准差）</text><text x="669" y="459" text-anchor="end" fill="#18344a" font-size="21" font-weight="650">有价证券组合中股票的数量</text><text x="82" y="420" text-anchor="middle" fill="#52677a" font-size="18" font-weight="400">0</text><path d="M96 90L632 90" stroke="#607d92" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" stroke-dasharray="6 6"/><text x="76" y="97" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">49</text><path d="M96 344L632 344" stroke="#607d92" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none" stroke-dasharray="6 6"/><text x="76" y="351" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">20</text><path d="M109.00 90.00L122.00 177.00L148.00 244.00L174.00 275.00L200.00 290.00L226.00 301.00L356.00 323.00L486.00 334.00L616.00 338.00" stroke="#1767aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/><text x="109" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">1</text><text x="148" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">4</text><text x="174" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">6</text><text x="200" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">8</text><text x="226" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">10</text><text x="356" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">20</text><text x="486" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">30</text><text x="616" y="420" text-anchor="middle" fill="#18344a" font-size="17" font-weight="400">40</text><text x="432" y="176" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="400">多元化降低企业特有风险</text><text x="421" y="376" text-anchor="middle" fill="#087c74" font-size="21" font-weight="400">市场风险仍然存在</text><text x="350" y="505" text-anchor="middle" fill="#18344a" font-size="23" font-weight="650">增加股票种类可分散风险</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="975" height="523" viewBox="0 0 975 523" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>图 27-2　多元化降低风险</title><rect width="100%" height="100%" fill="#fff"/>
+<path d="M85 55 V435 H940" stroke="#425e74" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="75" y="465" text-anchor="end" font-size="22" font-weight="500" fill="#425e74">0</text>
+<text x="18" y="33" text-anchor="start" font-size="24" font-weight="650" fill="#17334a">风险（有价证券组合收益的标准差）</text>
+<text x="940" y="503" text-anchor="end" font-size="24" font-weight="650" fill="#17334a">有价证券组合中股票的数量</text>
+<text x="99" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">1</text>
+<path d="M99 428 L99 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="141" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">4</text>
+<path d="M141 428 L141 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="169" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">6</text>
+<path d="M169 428 L169 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="197" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">8</text>
+<path d="M197 428 L197 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="225" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">10</text>
+<path d="M225 428 L225 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="365" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">20</text>
+<path d="M365 428 L365 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="505" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">30</text>
+<path d="M505 428 L505 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="645" y="467" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">40</text>
+<path d="M645 428 L645 435" stroke="#425e74" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M85 92 L657 92" stroke="#8197aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 4"/>
+<text x="58" y="100" text-anchor="middle" font-size="23" font-weight="500" fill="#17334a">49</text>
+<path d="M85 295 L657 295" stroke="#8197aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 4"/>
+<text x="58" y="303" text-anchor="middle" font-size="23" font-weight="500" fill="#17334a">20</text>
+<path d="M99 92 L113 175 141 226 169 250 197 258 225 266 365 282 505 290 645 292" stroke="#1167ad" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M669 92 h10 V291 h-10 M669 299 h10 V435 h-10" stroke="#425e74" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="704" y="160" text-anchor="start" font-size="22" font-weight="500" fill="#1167ad">1．增加组合中的</text>
+<text x="704" y="188" text-anchor="start" font-size="22" font-weight="500" fill="#1167ad">股票数量，降低</text>
+<text x="704" y="216" text-anchor="start" font-size="22" font-weight="500" fill="#1167ad">企业特有风险。</text>
+<text x="704" y="358" text-anchor="start" font-size="22" font-weight="500" fill="#007c75">2．市场风险</text>
+<text x="704" y="386" text-anchor="start" font-size="22" font-weight="500" fill="#007c75">仍然存在。</text>
+</svg>
