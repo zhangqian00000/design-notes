@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>财政危机的债务负担（重绘）</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="30" y="25" width="700" height="350" rx="16" fill="#fff7f2"/>
+<text x="380" y="70" text-anchor="middle" font-size="30" font-weight="650" fill="#17334a">2026 年，该还债了</text>
+<path d="M120 310 L640 310" stroke="#425e74" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="145" y="250" width="105" height="60" rx="4" fill="#ffffff"/>
+<rect x="275" y="205" width="105" height="105" rx="4" fill="#ffffff"/>
+<rect x="405" y="160" width="105" height="150" rx="4" fill="#ffffff"/>
+<rect x="535" y="115" width="105" height="195" rx="4" fill="#ffffff"/>
+<text x="198" y="286" text-anchor="middle" font-size="20" font-weight="600" fill="#425e74">支出</text>
+<text x="328" y="270" text-anchor="middle" font-size="20" font-weight="600" fill="#425e74">赤字</text>
+<text x="458" y="240" text-anchor="middle" font-size="20" font-weight="600" fill="#425e74">债务</text>
+<text x="588" y="210" text-anchor="middle" font-size="20" font-weight="600" fill="#a54925">融资成本</text>
+<path d="M185 230 L586.0304762088307 91.37218106361408" stroke="#a54925" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M576.933475830973 88.93025884428454 L590 90 580.3835310766311 98.91077580493874Z" stroke="#a54925" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a54925"/>
+<text x="380" y="390" text-anchor="middle" font-size="22" font-weight="500" fill="#425e74">信心下降会推高借款成本并加重财政压力</text>
+</svg>

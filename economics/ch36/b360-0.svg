@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>人均政府债务（重绘）</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="30" y="25" width="700" height="350" rx="16" fill="#f4f8fc"/>
+<text x="380" y="72" text-anchor="middle" font-size="27" font-weight="650" fill="#17334a">“我分担的政府债务是 36 000 美元？”</text>
+<rect x="165" y="140" width="430" height="130" rx="12" fill="#ffffff"/>
+<path d="M250 270 L250 325" stroke="#425e74" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M510 270 L510 325" stroke="#425e74" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="250" cy="350" r="30" fill="#1167ad" stroke="white" stroke-width="2"/>
+<circle cx="510" cy="350" r="30" fill="#1167ad" stroke="white" stroke-width="2"/>
+<path d="M280 200 L480 200" stroke="#a54925" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M470 200 L565.8 200.0" stroke="#a54925" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M558.0 194.72 L570 200 558.0 205.28Z" stroke="#a54925" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a54925"/>
+<text x="380" y="232" text-anchor="middle" font-size="23" font-weight="600" fill="#a54925">政府债务 → 后代纳税人的负担</text>
+</svg>

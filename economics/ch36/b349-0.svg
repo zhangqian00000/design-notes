@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>公共投资项目（重绘）</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="30" y="35" width="700" height="330" rx="16" fill="#f4f8fc"/>
+<path d="M85 286 L675 286" stroke="#425e74" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="105" y="205" width="120" height="80" rx="4" fill="#d9eaf5"/>
+<rect x="250" y="180" width="145" height="105" rx="4" fill="#d9eaf5"/>
+<rect x="420" y="150" width="170" height="135" rx="4" fill="#d9eaf5"/>
+<path d="M85 320 L675 320" stroke="#c9dce9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="380" y="78" text-anchor="middle" font-size="30" font-weight="650" fill="#17334a">现建现用：道路与桥梁</text>
+<text x="165" y="250" text-anchor="middle" font-size="21" font-weight="600" fill="#1167ad">道路维修</text>
+<text x="322" y="240" text-anchor="middle" font-size="21" font-weight="600" fill="#1167ad">公共工程</text>
+<text x="505" y="220" text-anchor="middle" font-size="21" font-weight="600" fill="#1167ad">立即开工</text>
+<circle cx="150" cy="320" r="12" fill="#007c75" stroke="white" stroke-width="2"/>
+<circle cx="210" cy="320" r="12" fill="#007c75" stroke="white" stroke-width="2"/>
+<circle cx="270" cy="320" r="12" fill="#007c75" stroke="white" stroke-width="2"/>
+<circle cx="330" cy="320" r="12" fill="#007c75" stroke="white" stroke-width="2"/>
+<circle cx="390" cy="320" r="12" fill="#007c75" stroke="white" stroke-width="2"/>
+<text x="380" y="390" text-anchor="middle" font-size="22" font-weight="500" fill="#425e74">政府购买可以直接带动需求和就业</text>
+</svg>

@@ -45,6 +45,10 @@
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 346 页</span></header>
   <p>左边书名为《即将来临的繁荣》，右边书名为《即将来临的崩溃》。——译者注</p>
+<!-- raw HTML omitted -->
+<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b346-0.svg?v=817f601b5d&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;政策稳定争论漫画（重绘）　·　PDF 346&quot;&gt;
+</code></pre>
+<!-- raw HTML omitted -->
 <p>图片来源：© FRANK MODELL/WWW.CARTOONBANK.COM.</p>
 
 </aside>
@@ -138,6 +142,10 @@ Mishkin先生和Woodford先生都是哥伦比亚大学的经济学教授。
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 349 页</span></header>
   <p>2010年6月18日，星期五，巴拉克·奥巴马总统在俄亥俄州哥伦布市由《美国复兴与再投资法案》提供资金的一个公路项目的开工仪式上发表演讲。</p>
+<!-- raw HTML omitted -->
+<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b349-0.svg?v=c619035c14&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;公共投资项目（重绘）　·　PDF 349&quot;&gt;
+</code></pre>
+<!-- raw HTML omitted -->
 <p>图片来源：AP PHOTO/AMY SANCETTA.</p>
 
 </aside>
@@ -391,6 +399,10 @@ Jon Hilsenrath
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 360 页</span></header>
   <p>“什么？我分担的政府债务是36000美元？”</p>
+<!-- raw HTML omitted -->
+<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b360-0.svg?v=e4d90c8023&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;人均政府债务（重绘）　·　PDF 360&quot;&gt;
+</code></pre>
+<!-- raw HTML omitted -->
 <p>图片来源：ANA BLAZIC PAVLOVIC/SHUTTERSTOCK.COM.</p>
 
 </aside>
@@ -449,7 +461,11 @@ Jon Hilsenrath
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 362 页</span></header>
-  <p>图片来源：DAVID KLEIN.</p>
+  <!-- raw HTML omitted -->
+<pre><code>&lt;img src=&quot;/design-notes/economics/ch36/b362-0.svg?v=5031866d13&quot; width=&quot;760&quot; height=&quot;420&quot; style=&quot;max-width:100%;width:100%;height:auto;background:white&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;财政危机的债务负担（重绘）　·　PDF 362&quot;&gt;
+</code></pre>
+<!-- raw HTML omitted -->
+<p>图片来源：DAVID KLEIN.</p>
 
 </aside>
 
