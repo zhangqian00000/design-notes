@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="469" viewBox="0 0 940 469" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="100%" height="100%" fill="white"/><title>军备竞赛</title><defs><marker id="a1767aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1767aa"/></marker></defs><defs><marker id="a087c74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087c74"/></marker></defs><defs><marker id="a607d92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#607d92"/></marker></defs><text x="543" y="41" text-anchor="middle" fill="#1767aa" font-size="24" font-weight="650">美国 的决策</text><text x="87" y="92" text-anchor="middle" fill="#087c74" font-size="22" font-weight="400">苏联 的决策</text><text x="361" y="93" text-anchor="middle" fill="#18344a" font-size="22" font-weight="400">军备</text><text x="88" y="191" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">军备</text><rect x="177" y="117" width="362" height="132" rx="0" fill="#eff7fd"/><text x="358" y="165" text-anchor="middle" fill="#1767aa" font-size="22" font-weight="400">美国　处于危险之中</text><text x="358" y="213" text-anchor="middle" fill="#087c74" font-size="22" font-weight="400">苏联　处于危险之中</text><rect x="550" y="117" width="362" height="132" rx="0" fill="#f4f8fa"/><text x="731" y="165" text-anchor="middle" fill="#1767aa" font-size="22" font-weight="400">美国　处于危险之中并弱小</text><text x="731" y="213" text-anchor="middle" fill="#087c74" font-size="22" font-weight="400">苏联　安全并强大</text><text x="734" y="93" text-anchor="middle" fill="#18344a" font-size="22" font-weight="400">裁军</text><text x="88" y="333" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">裁军</text><rect x="177" y="259" width="362" height="132" rx="0" fill="#f4f8fa"/><text x="358" y="307" text-anchor="middle" fill="#1767aa" font-size="22" font-weight="400">美国　安全并强大</text><text x="358" y="355" text-anchor="middle" fill="#087c74" font-size="22" font-weight="400">苏联　处于危险之中并弱小</text><rect x="550" y="259" width="362" height="132" rx="0" fill="#eff7fd"/><text x="731" y="307" text-anchor="middle" fill="#1767aa" font-size="22" font-weight="400">美国　安全</text><text x="731" y="355" text-anchor="middle" fill="#087c74" font-size="22" font-weight="400">苏联　安全</text><text x="533" y="444" text-anchor="middle" fill="#52677a" font-size="20" font-weight="400">安全状况</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="443" viewBox="0 0 640 443" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>图 17-3　军备竞赛博弈</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="147" y="4" width="490" height="47" rx="8" fill="#e5f1fb"/>
+<text x="392" y="36" text-anchor="middle" font-size="24" font-weight="650" fill="#165f99">美国 的决策</text>
+<text x="71" y="34" text-anchor="middle" font-size="22" font-weight="600" fill="#08746d">苏联</text>
+<text x="71" y="64" text-anchor="middle" font-size="21" font-weight="600" fill="#08746d">的决策</text>
+<text x="267" y="88" text-anchor="middle" font-size="22" font-weight="550" fill="#18344a">军备</text>
+<text x="72" y="191" text-anchor="middle" font-size="22" font-weight="550" fill="#18344a">军备</text>
+<text x="515" y="88" text-anchor="middle" font-size="22" font-weight="550" fill="#18344a">裁军</text>
+<text x="72" y="360" text-anchor="middle" font-size="22" font-weight="550" fill="#18344a">裁军</text>
+<rect x="146" y="104" width="242" height="163" rx="7" fill="#edf6fc"/>
+<rect x="160" y="185" width="214" height="1" rx="0" fill="#cbdde9"/>
+<text x="267" y="135" text-anchor="middle" font-size="21" font-weight="600" fill="#125e9d">美国</text>
+<text x="267" y="167" text-anchor="middle" font-size="21" font-weight="400" fill="#125e9d">处于危险之中</text>
+<text x="267" y="216" text-anchor="middle" font-size="21" font-weight="600" fill="#066a61">苏联</text>
+<text x="267" y="248" text-anchor="middle" font-size="21" font-weight="400" fill="#066a61">处于危险之中</text>
+<rect x="394" y="104" width="242" height="163" rx="7" fill="#f5f8fa"/>
+<rect x="408" y="185" width="214" height="1" rx="0" fill="#cbdde9"/>
+<text x="515" y="135" text-anchor="middle" font-size="21" font-weight="600" fill="#125e9d">美国</text>
+<text x="515" y="167" text-anchor="middle" font-size="21" font-weight="400" fill="#125e9d">处于危险之中并弱小</text>
+<text x="515" y="216" text-anchor="middle" font-size="21" font-weight="600" fill="#066a61">苏联</text>
+<text x="515" y="248" text-anchor="middle" font-size="21" font-weight="400" fill="#066a61">安全并强大</text>
+<rect x="146" y="273" width="242" height="163" rx="7" fill="#f5f8fa"/>
+<rect x="160" y="354" width="214" height="1" rx="0" fill="#cbdde9"/>
+<text x="267" y="304" text-anchor="middle" font-size="21" font-weight="600" fill="#125e9d">美国</text>
+<text x="267" y="336" text-anchor="middle" font-size="21" font-weight="400" fill="#125e9d">安全并强大</text>
+<text x="267" y="385" text-anchor="middle" font-size="21" font-weight="600" fill="#066a61">苏联</text>
+<text x="267" y="417" text-anchor="middle" font-size="21" font-weight="400" fill="#066a61">处于危险之中并弱小</text>
+<rect x="394" y="273" width="242" height="163" rx="7" fill="#edf6fc"/>
+<rect x="408" y="354" width="214" height="1" rx="0" fill="#cbdde9"/>
+<text x="515" y="304" text-anchor="middle" font-size="21" font-weight="600" fill="#125e9d">美国</text>
+<text x="515" y="336" text-anchor="middle" font-size="21" font-weight="400" fill="#125e9d">安全</text>
+<text x="515" y="385" text-anchor="middle" font-size="21" font-weight="600" fill="#066a61">苏联</text>
+<text x="515" y="417" text-anchor="middle" font-size="21" font-weight="400" fill="#066a61">安全</text>
+</svg>
