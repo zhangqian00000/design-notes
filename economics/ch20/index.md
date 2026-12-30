@@ -343,7 +343,7 @@
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 467 页</span></header>
   <p><strong>自由主义</strong>　一种政治哲学，根据这种政治哲学，政府应该选择被认为是公正的政策，这种公正要由一位在“无知面纱&quot;背后的无偏见观察者来评价。</p>
-<p><strong>最大最小准则</strong>　一种主张，认为政府的目标应该是使#社会上状况最差的人的福利最大化。</p>
+<p><strong>最大最小准则</strong>　一种主张，认为政府的目标应该是使社会上状况最差的人的福利最大化。</p>
 
 </aside>
 

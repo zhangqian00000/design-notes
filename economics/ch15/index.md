@@ -47,7 +47,7 @@
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 340 页</span></header>
   <p><strong>垄断企业</strong>　作为一种没有相近替代品的产品的唯一卖者的企业。</p>
-<p>“我们不是垄断者，我们认为自己是．镇上唯一的游戏参与者&rsquo;。</p>
+<p>“我们不是垄断者，我们认为自己是‘镇上唯一的游戏参与者’。”</p>
 
 </aside>
 
@@ -652,7 +652,7 @@ Evan Soltas
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 359 页</span></header>
-  <p>“如果我们公司与&rsquo;大一统企业，合并，我们就有足够的资源来对抗因为此项合并所引发的反垄断制裁行动。”</p>
+  <p>“如果我们公司与‘大一统企业’合并，我们就有足够的资源来对抗因为此项合并所引发的反垄断制裁行动。”</p>
 
 </aside>
 
