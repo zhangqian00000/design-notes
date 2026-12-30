@@ -58,1097 +58,26 @@
 
 <title>第 6 章 · 设计键值存储 | 设计笔记</title>
 <meta name="description" content="ByteByteGo · Design A Key-value Store
-Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
-Design A Key-value Store 设计一个关键值存储
-A key-value store, also referred to as a key-value database, is a non-relational database. Each unique identifier is stored as a key with its associated value. This data pairing is known as a “key-value” pair.
-键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。
-In a key-value pair, the key must be unique, and the value associated with the key can be accessed through the key. Keys can be plain text or hashed values. For performance reasons, a short key works better. What do keys look like? Here are a few examples:
-在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：
-Plain text key: “last_logged_in_at”
-纯文本键：“last_logged_in_at”
-Hashed key: 253DDEC4 哈希密钥：253DDEC4
-The value in a key-value pair can be strings, lists, objects, etc. The value is usually treated as an opaque object in key-value stores, such as Amazon dynamo [1], Memcached [2], Redis [3], etc.
-键值对中的值可以是字符串、列表、对象等。在键值存储中，该值通常被视为不透明对象，例如 Amazon dynamo [1]、Memcached [2]、Redis [3] 等。
-Here is a data snippet in a key-value store:
-以下是键值存储中的一个数据片段：
-key 关键 value 价值 145 john 147 bob 鲍勃 160 julia 朱莉娅 Table 1 表1
-In this chapter, you are asked to design a key-value store that supports the following operations:
-在本章中，您将被要求设计一个支持以下操作的键值存储：
-- put(key, value) // insert “value” associated with “key”
-- put（key， value） // 插入与“key”相关的“value”
-- get(key) // get “value” associated with “key”
-- get（key） // 获取与“key”相关的“值”
-Understand the problem and establish design scope
-理解问题并确定设计范围
-There is no perfect design. Each design achieves a specific balance regarding the tradeoffs of the read, write, and memory usage. Another tradeoff has to be made was between consistency and availability. In this chapter, we design a key-value store that comprises of the following characteristics:
-没有完美的设计。每种设计都在读、写和内存使用方面实现了特定的平衡。另一个必须在一致性和可用性之间做出权衡。在本章中，我们将设计一个包含以下特征的键值存储：
-The size of a key-value pair is small: less than 10 KB.
-键值对的大小很小：小于 10 KB。
-Ability to store big data.
-存储大数据的能力。
-High availability: The system responds quickly, even during failures.
-高可用性：即使在故障发生时，系统也能迅速响应。
-High scalability: The system can be scaled to support large data set.
-高可扩展性：系统可扩展以支持大型数据集。
-Automatic scaling: The addition/deletion of servers should be automatic based on traffic.
-自动扩展：服务器的添加/删除应根据流量自动进行。
-Tunable consistency. 可调一致性。
-Low latency. 低延迟。
-Single server key-value store
-单服务器键值存储
-Developing a key-value store that resides in a single server is easy. An intuitive approach is to store key-value pairs in a hash table, which keeps everything in memory. Even though memory access is fast, fitting everything in memory may be impossible due to the space constraint. Two optimizations can be done to fit more data in a single server:
-开发一个位于单台服务器上的键值存储非常简单。一种直观的方法是将键值对存储在哈希表中，这样所有内容都能保存在内存中。尽管内存访问很快，但由于空间限制，要将所有内容塞进内存中可能几乎不可能。可以进行两种优化，以便在单台服务器中容纳更多数据：
-Data compression 数据压缩
-Store only frequently used data in memory and the rest on disk
-只将常用数据存储在内存中，其余存储在磁盘上
-Even with these optimizations, a single server can reach its capacity very quickly. A distributed key-value store is required to support big data.
-即便经过这些优化，单个服务器也能很快达到其容量。支持大数据需要分布式键值存储。
-Distributed key-value store
-分布式键值存储
-A distributed key-value store is also called a distributed hash table, which distributes key-value pairs across many servers. When designing a distributed system, it is important to understand CAP (Consistency, Availability, Partition Tolerance) theorem.
-分布式键值存储也称为分布式哈希表，它将键值对分配到多个服务器之间。在设计分布式系统时，理解 CAP（C 向量、A 可保性、P 构件容忍）定理非常重要。
-CAP theorem CAP 定理
-CAP theorem states it is impossible for a distributed system to simultaneously provide more than two of these three guarantees: consistency, availability, and partition tolerance. Let us establish a few definitions.
-CAP 定理指出，分布式系统不可能同时提供这三种保证中的超过两项：一致性、可用性和分区容忍度。让我们先确定几个定义。
-Consistency: consistency means all clients see the same data at the same time no matter which node they connect to.
-一致性 ：一致性意味着所有客户端无论连接到哪个节点，都能同时看到相同的数据。
-Availability: availability means any client which requests data gets a response even if some of the nodes are down.
-可用性： 可用性意味着任何请求数据的客户端即使部分节点宕机，也会收到响应。
-Partition Tolerance: a partition indicates a communication break between two nodes. Partition tolerance means the system continues to operate despite network partitions.
-分区容忍： 分区表示两个节点之间的通信中断。分区容忍意味着系统在存在网络分区的情况下仍能继续运行。
-CAP theorem states that one of the three properties must be sacrificed to support 2 of the 3 properties as shown in Figure 1.
-CAP 定理指出，必须牺牲其中一个性质，以支持这三个性质中的两个，如图 1 所示。
-Figure 1 图1
-Nowadays, key-value stores are classified based on the two CAP characteristics they support:
-如今，键值存储是根据它们支持的两个 CAP 特性进行分类的：
-CP (consistency and partition tolerance) systems: a CP key-value store supports consistency and partition tolerance while sacrificing availability.
-CP（一致性与分区容忍）系统 ：CP 键值存储支持一致性和分区容忍，同时牺牲可用性。
-AP (availability and partition tolerance) systems: an AP key-value store supports availability and partition tolerance while sacrificing consistency.
-AP（可用性与分区容忍）系统 ：AP 键值存储支持可用性和分区容忍，同时牺牲一致性。
-CA (consistency and availability) systems: a CA key-value store supports consistency and availability while sacrificing partition tolerance. Since network failure is unavoidable, a distributed system must tolerate network partition. Thus, a CA system cannot exist in real-world applications.
-CA（一致性与可用性）系统 ：CA 键值存储在牺牲分区容差的同时，支持一致性和可用性。由于网络故障不可避免，分布式系统必须容忍网络分区。因此，CA 系统无法在现实应用中存在。
-What you read above is mostly the definition part. To make it easier to understand, let us take a look at some concrete examples. In distributed systems, data is usually replicated multiple times. Assume data are replicated on three replica nodes, n1, n2 and n3 as shown in Figure 2.
-你上面看到的内容主要是定义部分。为了更容易理解，让我们看看一些具体例子。在分布式系统中，数据通常会被复制多次。假设数据复制到三个副本节点上，n1、n2 和 n3，如图 2 所示。
-Ideal situation 理想位置
-In the ideal world, network partition never occurs. Data written to n1 is automatically replicated to n2 and n3. Both consistency and availability are achieved.
-在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。
-Figure 2 图2
-Real-world distributed systems
-现实世界的分布式系统
-In a distributed system, partitions cannot be avoided, and when a partition occurs, we must choose between consistency and availability. In Figure 3, n3 goes down and cannot communicate with n1 and n2. If clients write data to n1 or n2, data cannot be propagated to n3. If data is written to n3 but not propagated to n1 and n2 yet, n1 and n2 would have stale data.
-在分布式系统中，分区无法避免，一旦出现分区，我们必须在一致性和可用性之间做出选择。在图 3 中，n3 下沉，无法与 n1 和 n2 通信。如果客户端将数据写入 n1 或 n2，则数据无法传播到 n3。如果数据写入 n3，但尚未传播到 n1 和 n2，n1 和 n2 的数据就会过时。
-Figure 3 图3
-If we choose consistency over availability (CP system), we must block all write operations to n1 and n2 to avoid data inconsistency among these three servers, which makes the system unavailable. Bank systems usually have extremely high consistent requirements. For example, it is crucial for a bank system to display the most up-to-date balance info. If inconsistency occurs due to a network partition, the bank system returns an error before the inconsistency is resolved.
-如果我们选择一致性而非可用性（CP 系统），必须阻止对 n1 和 n2 的所有写入操作，以避免这三个服务器之间的数据不一致，从而导致系统无法使用。银行系统通常有非常高且一致的要求。例如，银行系统显示最新的余额信息至关重要。如果由于网络分区导致不一致，银行系统会在不一致问题解决前返回错误。
-However, if we choose availability over consistency (AP system), the system keeps accepting reads, even though it might return stale data. For writes, n1 and n2 will keep accepting writes, and data will be synced to n3 when the network partition is resolved.
-然而，如果我们选择可用性而非一致性（AP 系统），系统会持续接受读取，尽管它可能返回过时的数据。对于写入，n1 和 n2 会继续接受写入，当网络分区解析完成时，数据会同步到 n3。
-Choosing the right CAP guarantees that fit your use case is an important step in building a distributed key-value store. You can discuss this with your interviewer and design the system accordingly.
-选择适合您用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。
-System components 系统组件
-In this section, we will discuss the following core components and techniques used to build a key-value store:
-在本节中，我们将讨论构建键值存储所使用的核心组件和技术：
-Data partition 数据分区
-Data replication 数据复制
-Consistency 一致性
-Inconsistency resolution
-不一致解决
-Handling failures 处理故障
-System architecture diagram
-系统架构示意图
-Write path 写入路径
-Read path 读取路径
-The content below is largely based on three popular key-value store systems: Dynamo [4], Cassandra [5], and BigTable [6].
-以下内容主要基于三种流行的键值存储系统：Dynamo [4]、Cassandra [5]和 BigTable [6]。
-Data partition 数据分区
-For large applications, it is infeasible to fit the complete data set in a single server. The simplest way to accomplish this is to split the data into smaller partitions and store them in multiple servers. There are two challenges while partitioning the data:
-对于大型应用来说，无法将完整数据集装入单一服务器。实现这一点最简单的方法是将数据拆分成更小的分区，并存储在多个服务器中。在数据划分过程中存在两个挑战：
-Distribute data across multiple servers evenly.
-将数据均匀分布到多台服务器之间。
-Minimize data movement when nodes are added or removed.
-在添加或移除节点时，尽量减少数据流动。
-Consistent hashing discussed in the previous chapter is a great technique to solve these problems. Let us revisit how consistent hashing works at a high-level.
-前一章讨论的一致性哈希是解决这些问题的一种极佳方法。让我们重新探讨一下一致性哈希在高层次上是如何工作的。
-First, servers are placed on a hash ring. In Figure 4, eight servers, represented by s0, s1, …, s7, are placed on the hash ring.
-首先，服务器被放置在哈希环上。在图 4 中，八台服务器（由 s0、s1、...、s7 表示）放置在哈希环上。
-Next, a key is hashed onto the same ring, and it is stored on the first server encountered while moving in the clockwise direction. For instance, key0 is stored in s1 using this logic.
-接着，将密钥哈希到同一个环上，并在顺时针方向移动时存储在遇到的第一个服务器上。例如，key0 是用这个逻辑存储在 s1 中的。
-Figure 4 图4
-Using consistent hashing to partition data has the following advantages:
-使用一致哈希来分区数据具有以下优势：
-Automatic scaling: servers could be added and removed automatically depending on the load.
-自动扩展： 服务器可根据负载自动添加或移除。
-Heterogeneity: the number of virtual nodes for a server is proportional to the server capacity. For example, servers with higher capacity are assigned with more virtual nodes.
-异构性： 服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。
-Data replication 数据复制
-To achieve high availability and reliability, data must be replicated asynchronously over N servers, where N is a configurable parameter. These N servers are chosen using the following logic: after a key is mapped to a position on the hash ring, walk clockwise from that position and choose the first N servers on the ring to store data copies. In Figure 5 (N = 3), key0 is replicated at s1, s2, and s3.
-为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将密钥映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在图 5（N = 3）中，key0 在 s1、s2 和 s3 处被复制。
-Figure 5 图 5
-With virtual nodes, the first N nodes on the ring may be owned by fewer than N physical servers. To avoid this issue, we only choose unique servers while performing the clockwise walk logic.
-对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。
-Nodes in the same data center often fail at the same time due to power outages, network issues, natural disasters, etc. For better reliability, replicas are placed in distinct data centers, and data centers are connected through high-speed networks.
-同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。
-Consistency 一致性
-Since data is replicated at multiple nodes, it must be synchronized across replicas. Quorum consensus can guarantee consistency for both read and write operations. Let us establish a few definitions first.
-由于数据在多个节点上复制，因此必须在多个副本之间同步。法定人数共识可以保证读写操作的一致性。让我们先定义几个定义。
-N = The number of replicas
-N = 副本数量
-W = A write quorum of size W. For a write operation to be considered as successful, write operation must be acknowledged from W replicas.
-W = 写入法定人数为 W。要将写入操作视为成功，写入操作必须从 W 个副本获得确认。
-R = A read quorum of size R. For a read operation to be considered as successful, read operation must wait for responses from at least R replicas.
-R = 规模为 R 的读法定人数。要将读取操作视为成功，必须等待至少 R 个副本的响应。
-Consider the following example shown in Figure 6 with N = 3.
-考虑图 6 中 N=3 的示例。
-Figure 6 (ACK = acknowledgement)
-图 6（ACK = 确认）
-W = 1 does not mean data is written on one server. For instance, with the configuration in Figure 6, data is replicated at s0, s1, and s2. W = 1 means that the coordinator must receive at least one acknowledgment before the write operation is considered as successful. For instance, if we get an acknowledgment from s1, we no longer need to wait for acknowledgements from s0 and s2. A coordinator acts as a proxy between the client and the nodes.
-W = 1 并不意味着数据写入在同一台服务器上。例如，在图 6 中的配置中，数据在 s0、s1 和 s2 处被复制。W = 1 表示协调者必须至少收到一次确认，写入操作才被视为成功。例如，如果我们从 s1 收到确认，就不必再等待来自 s0 和 s2 的确认。协调者充当客户端与节点之间的代理角色。
-The configuration of W, R and N is a typical tradeoff between latency and consistency. If W = 1 or R = 1, an operation is returned quickly because a coordinator only needs to wait for a response from any of the replicas. If W or R &gt; 1, the system offers better consistency; however, the query will be slower because the coordinator must wait for the response from the slowest replica.
-W、R 和 N 的配置是延迟与一致性之间的典型权衡。如果 W = 1 或 R = 1，则操作会很快返回，因为协调者只需等待任一副本的响应。如果 W 或 R &gt; 1，系统能提供更好的一致性;然而，查询速度会变慢，因为协调者必须等待最慢副本的响应。
-If W &#43; R &gt; N, strong consistency is guaranteed because there must be at least one overlapping node that has the latest data to ensure consistency.
-如果 W &#43; R &gt; N，则强一致性是有保证的，因为必须至少存在一个重叠节点，并且拥有最新数据以确保一致性。
-How to configure N, W, and R to fit our use cases? Here are some of the possible setups:
-如何配置 N、W 和 R 以适应我们的使用场景？以下是一些可能的设置：
-If R = 1 and W = N, the system is optimized for a fast read.
-如果 R = 1 且 W = N，系统就优化为快速读取。
-If W = 1 and R = N, the system is optimized for fast write.
-如果 W = 1 且 R = N，系统就为快速写入进行了优化。
-If W &#43; R &gt; N, strong consistency is guaranteed (Usually N = 3, W = R = 2).
-如果 W &#43; R &gt; N，则保证强一致性（通常为 N = 3，W = R = 2）。
-If W &#43; R &lt;= N, strong consistency is not guaranteed.
-如果 W &#43; R &lt;= N，则不保证强一致性。
-Depending on the requirement, we can tune the values of W, R, N to achieve the desired level of consistency.
-根据需求，我们可以调整 W、R、N 的数值，以达到所需的一致性水平。
-Consistency models 一致性模型
-Consistency model is other important factor to consider when designing a key-value store. A consistency model defines the degree of data consistency, and a wide spectrum of possible consistency models exist:
-一致性模型是设计关键值存储时需要考虑的另一个重要因素。一致性模型定义了数据一致性的程度，存在广泛的相容性模型：
-Strong consistency: any read operation returns a value corresponding to the result of the most updated write data item. A client never sees out-of-date data.
-强一致性：任何读取操作都会返回与最新写入数据项结果相对应的值。客户永远不会看到过时的数据。
-Weak consistency: subsequent read operations may not see the most updated value.
-一致性较弱：后续读取操作可能看不到最新值。
-Eventual consistency: this is a specific form of weak consistency. Given enough time, all updates are propagated, and all replicas are consistent.
-最终一致性：这是一种弱一致性的具体形式。只要有足够时间，所有更新都会被传播，所有副本都是一致的。
-Strong consistency is usually achieved by forcing a replica not to accept new reads/writes until every replica has agreed on current write. This approach is not ideal for highly available systems because it could block new operations. Dynamo and Cassandra adopt eventual consistency, which is our recommended consistency model for our key-value store. From concurrent writes, eventual consistency allows inconsistent values to enter the system and force the client to read the values to reconcile. The next section explains how reconciliation works with versioning.
-强一致性通常通过强制副本在所有副本都同意当前写入前不接受新的读写来实现。这种方法对于高可用系统来说并不理想，因为它可能会阻断新的操作。Dynamo 和 Cassandra 采用了最终一致性模式，这是我们推荐的键值存储一致性模型。通过并发写入，最终一致性允许不一致的值进入系统，迫使客户端读取这些值进行对应。下一节将解释与版本控制相关的对账工作原理。
-Inconsistency resolution: versioning
-不一致解决：版本控制
-Replication gives high availability but causes inconsistencies among replicas. Versioning and vector locks are used to solve inconsistency problems. Versioning means treating each data modification as a new immutable version of data. Before we talk about versioning, let us use an example to explain how inconsistency happens:
-复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：
-As shown in Figure 7, both replica nodes n1 and n2 have the same value. Let us call this value the original value. Server 1 and server 2 get the same value for get(“name”) operation.
-如图 7 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。
-Figure 7 图7
-Next, server 1 changes the name to “johnSanFrancisco”, and server 2 changes the name to “johnNewYork” as shown in Figure 8. These two changes are performed simultaneously. Now, we have conflicting values, called versions v1 and v2.
-接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如图 8 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。
-Figure 8 图8
-In this example, the original value could be ignored because the modifications were based on it. However, there is no clear way to resolve the conflict of the last two versions. To resolve this issue, we need a versioning system that can detect conflicts and reconcile conflicts. A vector clock is a common technique to solve this problem. Let us examine how vector clocks work.
-在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看矢量时钟是如何工作的。
-A vector clock is a [server, version] pair associated with a data item. It can be used to check if one version precedes, succeeds, or in conflict with others.
-矢量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。
-Assume a vector clock is represented by D([S1, v1], [S2, v2], …, [Sn, vn]), where D is a data item, v1 is a version counter, and s1 is a server number, etc. If data item D is written to server Si, the system must perform one of the following tasks.
-假设向量时钟由 D（[S1， v1]， [S2， v2]， ...， [Sn， vn]） 表示，其中 D 是一个数据项，v1 是一个版本计数器，而 s1 是一个服务器编号，依此类推。如果数据项 D 写入服务器 Si，系统必须执行以下任务之一。
-Increment vi if [Si, vi] exists.
-如果存在 [Si， vi] 则增量 vi。
-Otherwise, create a new entry [Si, 1].
-否则，请创建新条目 [Si， 1]。
-The above abstract logic is explained with a concrete example as shown in Figure 9.
-上述抽象逻辑通过图9所示的具体例子加以解释。
-Figure 9 图9
-1. A client writes a data item D1 to the system, and the write is handled by server Sx, which now has the vector clock D1[(Sx, 1)].
-1. 客户端向系统写入数据项 D1，写入由服务器 Sx 处理，Sx 现在拥有向量时钟 D1[（Sx， 1）]。
-2. Another client reads the latest D1, updates it to D2, and writes it back. D2 descends from D1 so it overwrites D1. Assume the write is handled by the same server Sx, which now has vector clock D2([Sx, 2]).
-2. 另一个客户端读取最新的 D1，将其更新为 D2，然后写回。D2 是从 D1 衍生出来的，所以它会覆盖 D1。假设写入由同一服务器 Sx 处理，该服务器现在拥有向量时钟 D2（[Sx， 2]））。
-3. Another client reads the latest D2, updates it to D3, and writes it back. Assume the write is handled by server Sy, which now has vector clock D3([Sx, 2], [Sy, 1])).
-3. 另一个客户端读取最新的 D2，更新为 D3，然后再写回。假设写入由服务器 Sy 处理，其向量时钟为 D3（[Sx， 2]， [Sy， 1]））。
-4. Another client reads the latest D2, updates it to D4, and writes it back. Assume the write is handled by server Sz, which now has D4([Sx, 2], [Sz, 1])).
-4. 另一个客户端读取最新的 D2，更新为 D4，然后写回它。假设写入由服务器 Sz 处理，该服务器现在有 D4（[Sx， 2]， [Sz， 1]））。
-5. When another client reads D3 and D4, it discovers a conflict, which is caused by data item D2 being modified by both Sy and Sz. The conflict is resolved by the client and updated data is sent to the server. Assume the write is handled by Sx, which now has D5([Sx, 3], [Sy, 1], [Sz, 1]). We will explain how to detect conflict shortly.
-5. 当另一个客户端读取 D3 和 D4 时，发现冲突，这是由于数据项 D2 同时被 Sy 和 Sz 修改引起的。冲突由客户端解决，更新后的数据会发送到服务器。假设写入由 Sx 处理，现在 Sx 具有 D5（[Sx， 3]， [Sy， 1]， [Sz， 1]）。 我们稍后会解释如何发现冲突。
-Using vector clocks, it is easy to tell that a version X is an ancestor (i.e. no conflict) of version Y if the version counters for each participant in the vector clock of Y is greater than or equal to the ones in version X. For example, the vector clock D([s0, 1], [s1, 1])] is an ancestor of D([s0, 1], [s1, 2]). Therefore, no conflict is recorded.
-利用向量时钟，如果 Y 的向量时钟中每个参与者的版本计数器大于或等于版本 X 的计数器，那么就很容易判断版本 X 是版本 Y 的祖先（即无冲突）。 例如，向量时钟 D（[s0， 1]， [s1， 1]）] 是 D（[s0， 1]， [s1， 2]） 的祖先。因此，没有任何冲突记录。
-Similarly, you can tell that a version X is a sibling (i.e., a conflict exists) of Y if there is any participant in Y&#39;s vector clock who has a counter that is less than its corresponding counter in X. For example, the following two vector clocks indicate there is a conflict: D([s0, 1], [s1, 2]) and D([s0, 2], [s1, 1]).
-同样，如果 Y 的向量时钟中存在任何一个计数器小于 X 中对应计数器的计数器，那么你就可以判断，版本 X 是 Y 的兄弟节点（即存在冲突）。例如，以下两个向量时钟表示存在冲突：D（[s0， 1]， [s1， 2]） 和 D（[s0， 2]， [s1， 1]）。
-Even though vector clocks can resolve conflicts, there are two notable downsides. First, vector clocks add complexity to the client because it needs to implement conflict resolution logic.
-尽管矢量时钟可以解决冲突，但仍有两个显著缺点。首先，向量时钟会给客户端带来复杂性，因为它需要实现冲突解决逻辑。
-Second, the [server: version] pairs in the vector clock could grow rapidly. To fix this problem, we set a threshold for the length, and if it exceeds the limit, the oldest pairs are removed. This can lead to inefficiencies in reconciliation because the descendant relationship cannot be determined accurately. However, based on Dynamo paper [4], Amazon has not yet encountered this problem in production; therefore, it is probably an acceptable solution for most companies.
-其次，向量时钟中的 [服务器：版本] 对可能会快速增长。为解决这个问题，我们设定长度阈值，如果超过限制，则移除最早的对。这可能导致调和效率低下，因为无法准确确定后代关系。然而，根据 Dynamo 纸张[4]的数据，亚马逊在生产阶段尚未遇到过这一问题;因此，这对大多数公司来说可能是可接受的解决方案。
-Handling failures 处理故障
-As with any large system at scale, failures are not only inevitable but common. Handling failure scenarios is very important. In this section, we first introduce techniques to detect failures. Then, we go over common failure resolution strategies.
-像任何大型大规模系统一样，故障不仅不可避免，而且很常见。处理失败情景非常重要。在本节中，我们首先介绍检测故障的技术。然后，我们会讨论共同的失败解决策略。
-Failure detection 故障检测
-In a distributed system, it is insufficient to believe that a server is down because another server says so. Usually, it requires at least two independent sources of information to mark a server down.
-在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做标记，至少需要两个独立的信息来源。
-As shown in Figure 10, all-to-all multicasting is a straightforward solution. However, this is inefficient when many servers are in the system.
-如图10所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。
-Figure 10 图10
-A better solution is to use decentralized failure detection methods like gossip protocol. Gossip protocol works as follows:
-更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：
-Each node maintains a node membership list, which contains member IDs and heartbeat counters.
-每个节点维护一个节点成员列表，其中包含成员 ID 和心跳计数器。
-Each node periodically increments its heartbeat counter.
-每个节点都会定期递增其心跳计数器。
-Each node periodically sends heartbeats to a set of random nodes, which in turn propagate to another set of nodes.
-每个节点定期向一组随机节点发送心跳，这些节点再传播到另一组节点。
-Once nodes receive heartbeats, membership list is updated to the latest info.
-一旦节点收到心跳信号，成员列表就会更新为最新信息。
-•If the heartbeat has not increased for more than predefined periods, the member is considered as offline.
-•如果心跳未超过预先定义的时间增加，则该成员被视为离线。
-Figure 11 图11
-As shown in Figure 11:
-如图11所示：
-Node s0 maintains a node membership list shown on the left side.
-节点 s0 维护一个节点成员列表，如左侧所示。
-Node s0 notices that node s2’s (member ID = 2) heartbeat counter has not increased for a long time.
-节点 s0 注意到节点 s2（成员 ID = 2）的心跳计数器长时间未增加。
-Node s0 sends heartbeats that include s2’s info to a set of random nodes. Once other nodes confirm that s2’s heartbeat counter has not been updated for a long time, node s2 is marked down, and this information is propagated to other nodes.
-节点 s0 会将包含 s2 信息的心跳发送给一组随机节点。一旦其他节点确认 s2 的心跳计数器长时间未更新，s2 就会被标记，并将该信息传播给其他节点。
-Handling temporary failures
-处理临时故障
-After failures have been detected through the gossip protocol, the system needs to deploy certain mechanisms to ensure availability. In the strict quorum approach, read and write operations could be blocked as illustrated in the quorum consensus section.
-在通过八卦协议检测到故障后，系统需要部署特定机制以确保可用性。在严格的法定人数方法中，读写操作可以被阻止，如法定人数共识部分所示。
-A technique called “sloppy quorum” [4] is used to improve availability. Instead of enforcing the quorum requirement, the system chooses the first W healthy servers for writes and first R healthy servers for reads on the hash ring. Offline servers are ignored.
-一种称为“马虎法定人数”[4]的技术用于提高可用性。系统不强制执行法定人数要求，而是选择前 W 个健康服务器进行写入，选择第一个 R 个健康服务器进行哈希环的读取。离线服务器被忽略。
-If a server is unavailable due to network or server failures, another server will process requests temporarily. When the down server is up, changes will be pushed back to achieve data consistency. This process is called hinted handoff. Since s2 is unavailable in Figure 12, reads and writes will be handled by s3 temporarily. When s2 comes back online, s3 will hand the data back to s2.
-如果因网络或服务器故障导致服务器不可用，另一台服务器将临时处理请求。当服务器宕机时，更改会被推回以实现数据一致性。这一过程称为提示切换。由于图 12 中 s2 不可用，读写工作暂时由 s3 处理。当 s2 重新上线时，s3 会把数据交还给 s2。
-Figure 12 图12
-Handling permanent failures
-处理永久性故障
-Hinted handoff is used to handle temporary failures. What if a replica is permanently unavailable? To handle such a situation, we implement an anti-entropy protocol to keep replicas in sync. Anti-entropy involves comparing each piece of data on replicas and updating each replica to the newest version. A Merkle tree is used for inconsistency detection and minimizing the amount of data transferred.
-提示切换用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。
-Quoted from Wikipedia [7]: “A hash tree or Merkle tree is a tree in which every non-leaf node is labeled with the hash of the labels or values (in case of leaves) of its child nodes. Hash trees allow efficient and secure verification of the contents of large data structures”.
-引用自维基百科[7]：“哈希树或默克尔树是一种树，其中每个非叶节点都以其子节点的标签或值（叶节点的例）的哈希值标记。哈希树允许高效且安全地验证大型数据结构的内容。”
-Assuming key space is from 1 to 12, the following steps show how to build a Merkle tree. Highlighted boxes indicate inconsistency.
-假设密钥空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。
-Step 1: Divide key space into buckets (4 in our example) as shown in Figure 13. A bucket is used as the root level node to maintain a limited depth of the tree.
-步骤 1：将密钥空间划分为桶（我们示例中为 4 个桶），如图 13 所示。使用桶作为根级节点，以维持树的有限深度。
-Figure 13 图13
-Step 2: Once the buckets are created, hash each key in a bucket using a uniform hashing method (Figure 14).
-步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见图 14）。
-Figure 14 图14
-Step 3: Create a single hash node per bucket (Figure 15).
-步骤 3：每个桶创建一个哈希节点（见图 15）。
-Figure 15 图15
-Step 4: Build the tree upwards till root by calculating hashes of children (Figure 16).
-步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见图 16）。
-Figure 16 图16
-To compare two Merkle trees, start by comparing the root hashes. If root hashes match, both servers have the same data. If root hashes disagree, then the left child hashes are compared followed by right child hashes. You can traverse the tree to find which buckets are not synchronized and synchronize those buckets only.
-要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。您可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。
-Using Merkle trees, the amount of data needed to be synchronized is proportional to the differences between the two replicas, and not the amount of data they contain. In real-world systems, the bucket size is quite big. For instance, a possible configuration is one million buckets per one billion keys, so each bucket only contains 1000 keys.
-使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个密钥有一百万个桶，因此每个桶只包含 1000 个密钥。
-Handling data center outage
-处理数据中心宕机
-Data center outage could happen due to power outage, network outage, natural disaster, etc. To build a system capable of handling data center outage, it is important to replicate data across multiple data centers. Even if a data center is completely offline, users can still access data through the other data centers.
-数据中心宕机可能因停电、网络中断、自然灾害等原因而发生。为了构建一个能够应对数据中心宕机的系统，跨多个数据中心复制数据至关重要。即使某个数据中心完全离线，用户仍可通过其他数据中心访问数据。
-System architecture diagram
-系统架构示意图
-Now that we have discussed different technical considerations in designing a key-value store, we can shift our focus on the architecture diagram, shown in Figure 17.
-既然我们已经讨论了设计关键值存储时的不同技术考量，现在可以将注意力转向图17所示的架构图。
-Figure 17 图17
-Main features of the architecture are listed as follows:
-建筑的主要特点如下：
-Clients communicate with the key-value store through simple APIs: get(key) and put(key, value).
-客户端通过简单的 API 与键值存储通信：get（key） 和 put（key， value）。
-A coordinator is a node that acts as a proxy between the client and the key-value store.
-协调器是一个节点，充当客户端与键值存储之间的代理。
-Nodes are distributed on a ring using consistent hashing.
-节点通过一致哈希分布在环上。
-The system is completely decentralized so adding and moving nodes can be automatic.
-系统完全去中心化，因此新增和移动节点可以实现自动化。
-Data is replicated at multiple nodes.
-数据在多个节点上复制。
-There is no single point of failure as every node has the same set of responsibilities.
-没有单一故障点，因为每个节点都有相同的职责。
-As the design is decentralized, each node performs many tasks as presented in Figure 18.
-由于设计去中心化，每个节点执行许多任务，如图18所示。
-Figure 18 图18
-Write path 写入路径
-Figure 19 explains what happens after a write request is directed to a specific node. Please note the proposed designs for write/read paths are primary based on the architecture of Cassandra [8].
-图 19 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra [8] 的架构。
-Figure 19 图19
-1. The write request is persisted on a commit log file.
-1. 写入请求被持久化在提交日志文件上。
-2. Data is saved in the memory cache.
-2. 数据被保存在内存缓存中。
-3. When the memory cache is full or reaches a predefined threshold, data is flushed to SSTable [9] on disk. Note: A sorted-string table (SSTable) is a sorted list of &lt;key, value&gt; pairs. For readers interested in learning more about SStable, refer to the reference material [9].
-3. 当内存缓存满或达到预定义阈值时，数据会被刷新到磁盘上的可 SST 级[9]。注意：排序字符串表（SSTable）是包含&lt;键、值&gt;对的排序列表。对于有兴趣进一步了解 SStable 的读者，请参阅参考资料[9]。
-Read path 读取路径
-After a read request is directed to a specific node, it first checks if data is in the memory cache. If so, the data is returned to the client as shown in Figure 20.
-当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如图20所示返回给客户端。
-Figure 20 图20
-If the data is not in memory, it will be retrieved from the disk instead. We need an efficient way to find out which SSTable contains the key. Bloom filter [10] is commonly used to solve this problem.
-如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含密钥。布隆滤波器[10]常用于解决这个问题。
-The read path is shown in Figure 21 when data is not in memory.
-当数据不在内存中时，读取路径如图21所示。
-Figure 21 图21
-1. The system first checks if data is in memory. If not, go to step 2.
-1. 系统首先检查数据是否在内存中。如果没有，就进入第二步。
-2. If data is not in memory, the system checks the bloom filter.
-2. 如果数据不在内存中，系统会检查光晕过滤器。
-3. The bloom filter is used to figure out which SSTables might contain the key.
-3. 用于确定哪些 SSTable 可能包含密钥。
-4. SSTables return the result of the data set.
-4. SSTables 返回数据集的结果。
-5. The result of the data set is returned to the client.
-5. 数据集的结果返回给客户端。
-Summary 摘要
-This chapter covers many concepts and techniques. To refresh your memory, the following table summarizes features and corresponding techniques used for a distributed key-value store.
-本章涵盖许多概念和技巧。为了让你回忆一下，下表总结了分布式键值存储所采用的功能及其相应技术。
-Goal/Problems 目标/问题 Technique 技术 Ability to store big data 存储大数据的能力 Use consistent hashing to spread load across servers 使用一致的哈希在服务器间分摊负载 High availability reads 高可用性读取 Data replication 数据复制
-Multi-datacenter setup 多数据中心设置 Highly available writes 高可用写入 Versioning and conflict resolution with vector clocks 使用向量时钟进行版本控制与冲突解决 Dataset partition 数据集分区 Consistent Hashing 一致性哈希 Incremental scalability 增量可扩展性 Consistent Hashing 一致性哈希 Heterogeneity 异质性 Consistent Hashing 一致性哈希 Tunable consistency 可调一致性 Quorum consensus 谁的同意 Handling temporary failures 处理临时故障 Sloppy quorum and hinted handoff 法定人数疏漏与暗示交接 Handling permanent failures 处理永久性故障 Merkle tree 默克尔树 Handling data center outage 处理数据中心宕机 Cross-datacenter replication 跨数据中心复制 Table 2 表2
-Reference materials 参考材料
-[1] Amazon DynamoDB: https://aws.amazon.com/dynamodb/
-[1] Amazon DynamoDB：https://aws.amazon.com/dynamodb/
-[2] memcached: https://memcached.org/
-[2] memcached：https://memcached.org/
-[3] Redis: https://redis.io/
-[3] Redis：https://redis.io/
-[4] Dynamo: Amazon’s Highly Available Key-value Store:
-[4] Dynamo：亚马逊高可用性的关键值存储：
-https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
-[5] Cassandra: https://cassandra.apache.org/
-[5] 卡珊德拉：https://cassandra.apache.org/
-[6] Bigtable: A Distributed Storage System for Structured Data:
-[6] Bigtable：结构化数据分布式存储系统：
-https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf
-[7] Merkle tree: https://en.wikipedia.org/wiki/Merkle_tree
-[7] Merkle 树：https://en.wikipedia.org/wiki/Merkle_tree
-[8] Cassandra architecture: https://cassandra.apache.org/doc/latest/architecture/
-[8] Cassandra 建筑：https://cassandra.apache.org/doc/latest/architecture/
-[9] SStable: https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/
-[9] SStable：https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/
-[10] Bloom filter https://en.wikipedia.org/wiki/Bloom_filter
-[10] 布隆过滤器 https://en.wikipedia.org/wiki/Bloom_filter">
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch6/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch6/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch6/">
 	<meta property="og:site_name" content="设计笔记">
 	<meta property="og:title" content="第 6 章 · 设计键值存储">
 	<meta property="og:description" content="ByteByteGo · Design A Key-value Store
-Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
-Design A Key-value Store 设计一个关键值存储
-A key-value store, also referred to as a key-value database, is a non-relational database. Each unique identifier is stored as a key with its associated value. This data pairing is known as a “key-value” pair.
-键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。
-In a key-value pair, the key must be unique, and the value associated with the key can be accessed through the key. Keys can be plain text or hashed values. For performance reasons, a short key works better. What do keys look like? Here are a few examples:
-在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：
-Plain text key: “last_logged_in_at”
-纯文本键：“last_logged_in_at”
-Hashed key: 253DDEC4 哈希密钥：253DDEC4
-The value in a key-value pair can be strings, lists, objects, etc. The value is usually treated as an opaque object in key-value stores, such as Amazon dynamo [1], Memcached [2], Redis [3], etc.
-键值对中的值可以是字符串、列表、对象等。在键值存储中，该值通常被视为不透明对象，例如 Amazon dynamo [1]、Memcached [2]、Redis [3] 等。
-Here is a data snippet in a key-value store:
-以下是键值存储中的一个数据片段：
-key 关键 value 价值 145 john 147 bob 鲍勃 160 julia 朱莉娅 Table 1 表1
-In this chapter, you are asked to design a key-value store that supports the following operations:
-在本章中，您将被要求设计一个支持以下操作的键值存储：
-- put(key, value) // insert “value” associated with “key”
-- put（key， value） // 插入与“key”相关的“value”
-- get(key) // get “value” associated with “key”
-- get（key） // 获取与“key”相关的“值”
-Understand the problem and establish design scope
-理解问题并确定设计范围
-There is no perfect design. Each design achieves a specific balance regarding the tradeoffs of the read, write, and memory usage. Another tradeoff has to be made was between consistency and availability. In this chapter, we design a key-value store that comprises of the following characteristics:
-没有完美的设计。每种设计都在读、写和内存使用方面实现了特定的平衡。另一个必须在一致性和可用性之间做出权衡。在本章中，我们将设计一个包含以下特征的键值存储：
-The size of a key-value pair is small: less than 10 KB.
-键值对的大小很小：小于 10 KB。
-Ability to store big data.
-存储大数据的能力。
-High availability: The system responds quickly, even during failures.
-高可用性：即使在故障发生时，系统也能迅速响应。
-High scalability: The system can be scaled to support large data set.
-高可扩展性：系统可扩展以支持大型数据集。
-Automatic scaling: The addition/deletion of servers should be automatic based on traffic.
-自动扩展：服务器的添加/删除应根据流量自动进行。
-Tunable consistency. 可调一致性。
-Low latency. 低延迟。
-Single server key-value store
-单服务器键值存储
-Developing a key-value store that resides in a single server is easy. An intuitive approach is to store key-value pairs in a hash table, which keeps everything in memory. Even though memory access is fast, fitting everything in memory may be impossible due to the space constraint. Two optimizations can be done to fit more data in a single server:
-开发一个位于单台服务器上的键值存储非常简单。一种直观的方法是将键值对存储在哈希表中，这样所有内容都能保存在内存中。尽管内存访问很快，但由于空间限制，要将所有内容塞进内存中可能几乎不可能。可以进行两种优化，以便在单台服务器中容纳更多数据：
-Data compression 数据压缩
-Store only frequently used data in memory and the rest on disk
-只将常用数据存储在内存中，其余存储在磁盘上
-Even with these optimizations, a single server can reach its capacity very quickly. A distributed key-value store is required to support big data.
-即便经过这些优化，单个服务器也能很快达到其容量。支持大数据需要分布式键值存储。
-Distributed key-value store
-分布式键值存储
-A distributed key-value store is also called a distributed hash table, which distributes key-value pairs across many servers. When designing a distributed system, it is important to understand CAP (Consistency, Availability, Partition Tolerance) theorem.
-分布式键值存储也称为分布式哈希表，它将键值对分配到多个服务器之间。在设计分布式系统时，理解 CAP（C 向量、A 可保性、P 构件容忍）定理非常重要。
-CAP theorem CAP 定理
-CAP theorem states it is impossible for a distributed system to simultaneously provide more than two of these three guarantees: consistency, availability, and partition tolerance. Let us establish a few definitions.
-CAP 定理指出，分布式系统不可能同时提供这三种保证中的超过两项：一致性、可用性和分区容忍度。让我们先确定几个定义。
-Consistency: consistency means all clients see the same data at the same time no matter which node they connect to.
-一致性 ：一致性意味着所有客户端无论连接到哪个节点，都能同时看到相同的数据。
-Availability: availability means any client which requests data gets a response even if some of the nodes are down.
-可用性： 可用性意味着任何请求数据的客户端即使部分节点宕机，也会收到响应。
-Partition Tolerance: a partition indicates a communication break between two nodes. Partition tolerance means the system continues to operate despite network partitions.
-分区容忍： 分区表示两个节点之间的通信中断。分区容忍意味着系统在存在网络分区的情况下仍能继续运行。
-CAP theorem states that one of the three properties must be sacrificed to support 2 of the 3 properties as shown in Figure 1.
-CAP 定理指出，必须牺牲其中一个性质，以支持这三个性质中的两个，如图 1 所示。
-Figure 1 图1
-Nowadays, key-value stores are classified based on the two CAP characteristics they support:
-如今，键值存储是根据它们支持的两个 CAP 特性进行分类的：
-CP (consistency and partition tolerance) systems: a CP key-value store supports consistency and partition tolerance while sacrificing availability.
-CP（一致性与分区容忍）系统 ：CP 键值存储支持一致性和分区容忍，同时牺牲可用性。
-AP (availability and partition tolerance) systems: an AP key-value store supports availability and partition tolerance while sacrificing consistency.
-AP（可用性与分区容忍）系统 ：AP 键值存储支持可用性和分区容忍，同时牺牲一致性。
-CA (consistency and availability) systems: a CA key-value store supports consistency and availability while sacrificing partition tolerance. Since network failure is unavoidable, a distributed system must tolerate network partition. Thus, a CA system cannot exist in real-world applications.
-CA（一致性与可用性）系统 ：CA 键值存储在牺牲分区容差的同时，支持一致性和可用性。由于网络故障不可避免，分布式系统必须容忍网络分区。因此，CA 系统无法在现实应用中存在。
-What you read above is mostly the definition part. To make it easier to understand, let us take a look at some concrete examples. In distributed systems, data is usually replicated multiple times. Assume data are replicated on three replica nodes, n1, n2 and n3 as shown in Figure 2.
-你上面看到的内容主要是定义部分。为了更容易理解，让我们看看一些具体例子。在分布式系统中，数据通常会被复制多次。假设数据复制到三个副本节点上，n1、n2 和 n3，如图 2 所示。
-Ideal situation 理想位置
-In the ideal world, network partition never occurs. Data written to n1 is automatically replicated to n2 and n3. Both consistency and availability are achieved.
-在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。
-Figure 2 图2
-Real-world distributed systems
-现实世界的分布式系统
-In a distributed system, partitions cannot be avoided, and when a partition occurs, we must choose between consistency and availability. In Figure 3, n3 goes down and cannot communicate with n1 and n2. If clients write data to n1 or n2, data cannot be propagated to n3. If data is written to n3 but not propagated to n1 and n2 yet, n1 and n2 would have stale data.
-在分布式系统中，分区无法避免，一旦出现分区，我们必须在一致性和可用性之间做出选择。在图 3 中，n3 下沉，无法与 n1 和 n2 通信。如果客户端将数据写入 n1 或 n2，则数据无法传播到 n3。如果数据写入 n3，但尚未传播到 n1 和 n2，n1 和 n2 的数据就会过时。
-Figure 3 图3
-If we choose consistency over availability (CP system), we must block all write operations to n1 and n2 to avoid data inconsistency among these three servers, which makes the system unavailable. Bank systems usually have extremely high consistent requirements. For example, it is crucial for a bank system to display the most up-to-date balance info. If inconsistency occurs due to a network partition, the bank system returns an error before the inconsistency is resolved.
-如果我们选择一致性而非可用性（CP 系统），必须阻止对 n1 和 n2 的所有写入操作，以避免这三个服务器之间的数据不一致，从而导致系统无法使用。银行系统通常有非常高且一致的要求。例如，银行系统显示最新的余额信息至关重要。如果由于网络分区导致不一致，银行系统会在不一致问题解决前返回错误。
-However, if we choose availability over consistency (AP system), the system keeps accepting reads, even though it might return stale data. For writes, n1 and n2 will keep accepting writes, and data will be synced to n3 when the network partition is resolved.
-然而，如果我们选择可用性而非一致性（AP 系统），系统会持续接受读取，尽管它可能返回过时的数据。对于写入，n1 和 n2 会继续接受写入，当网络分区解析完成时，数据会同步到 n3。
-Choosing the right CAP guarantees that fit your use case is an important step in building a distributed key-value store. You can discuss this with your interviewer and design the system accordingly.
-选择适合您用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。
-System components 系统组件
-In this section, we will discuss the following core components and techniques used to build a key-value store:
-在本节中，我们将讨论构建键值存储所使用的核心组件和技术：
-Data partition 数据分区
-Data replication 数据复制
-Consistency 一致性
-Inconsistency resolution
-不一致解决
-Handling failures 处理故障
-System architecture diagram
-系统架构示意图
-Write path 写入路径
-Read path 读取路径
-The content below is largely based on three popular key-value store systems: Dynamo [4], Cassandra [5], and BigTable [6].
-以下内容主要基于三种流行的键值存储系统：Dynamo [4]、Cassandra [5]和 BigTable [6]。
-Data partition 数据分区
-For large applications, it is infeasible to fit the complete data set in a single server. The simplest way to accomplish this is to split the data into smaller partitions and store them in multiple servers. There are two challenges while partitioning the data:
-对于大型应用来说，无法将完整数据集装入单一服务器。实现这一点最简单的方法是将数据拆分成更小的分区，并存储在多个服务器中。在数据划分过程中存在两个挑战：
-Distribute data across multiple servers evenly.
-将数据均匀分布到多台服务器之间。
-Minimize data movement when nodes are added or removed.
-在添加或移除节点时，尽量减少数据流动。
-Consistent hashing discussed in the previous chapter is a great technique to solve these problems. Let us revisit how consistent hashing works at a high-level.
-前一章讨论的一致性哈希是解决这些问题的一种极佳方法。让我们重新探讨一下一致性哈希在高层次上是如何工作的。
-First, servers are placed on a hash ring. In Figure 4, eight servers, represented by s0, s1, …, s7, are placed on the hash ring.
-首先，服务器被放置在哈希环上。在图 4 中，八台服务器（由 s0、s1、...、s7 表示）放置在哈希环上。
-Next, a key is hashed onto the same ring, and it is stored on the first server encountered while moving in the clockwise direction. For instance, key0 is stored in s1 using this logic.
-接着，将密钥哈希到同一个环上，并在顺时针方向移动时存储在遇到的第一个服务器上。例如，key0 是用这个逻辑存储在 s1 中的。
-Figure 4 图4
-Using consistent hashing to partition data has the following advantages:
-使用一致哈希来分区数据具有以下优势：
-Automatic scaling: servers could be added and removed automatically depending on the load.
-自动扩展： 服务器可根据负载自动添加或移除。
-Heterogeneity: the number of virtual nodes for a server is proportional to the server capacity. For example, servers with higher capacity are assigned with more virtual nodes.
-异构性： 服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。
-Data replication 数据复制
-To achieve high availability and reliability, data must be replicated asynchronously over N servers, where N is a configurable parameter. These N servers are chosen using the following logic: after a key is mapped to a position on the hash ring, walk clockwise from that position and choose the first N servers on the ring to store data copies. In Figure 5 (N = 3), key0 is replicated at s1, s2, and s3.
-为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将密钥映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在图 5（N = 3）中，key0 在 s1、s2 和 s3 处被复制。
-Figure 5 图 5
-With virtual nodes, the first N nodes on the ring may be owned by fewer than N physical servers. To avoid this issue, we only choose unique servers while performing the clockwise walk logic.
-对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。
-Nodes in the same data center often fail at the same time due to power outages, network issues, natural disasters, etc. For better reliability, replicas are placed in distinct data centers, and data centers are connected through high-speed networks.
-同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。
-Consistency 一致性
-Since data is replicated at multiple nodes, it must be synchronized across replicas. Quorum consensus can guarantee consistency for both read and write operations. Let us establish a few definitions first.
-由于数据在多个节点上复制，因此必须在多个副本之间同步。法定人数共识可以保证读写操作的一致性。让我们先定义几个定义。
-N = The number of replicas
-N = 副本数量
-W = A write quorum of size W. For a write operation to be considered as successful, write operation must be acknowledged from W replicas.
-W = 写入法定人数为 W。要将写入操作视为成功，写入操作必须从 W 个副本获得确认。
-R = A read quorum of size R. For a read operation to be considered as successful, read operation must wait for responses from at least R replicas.
-R = 规模为 R 的读法定人数。要将读取操作视为成功，必须等待至少 R 个副本的响应。
-Consider the following example shown in Figure 6 with N = 3.
-考虑图 6 中 N=3 的示例。
-Figure 6 (ACK = acknowledgement)
-图 6（ACK = 确认）
-W = 1 does not mean data is written on one server. For instance, with the configuration in Figure 6, data is replicated at s0, s1, and s2. W = 1 means that the coordinator must receive at least one acknowledgment before the write operation is considered as successful. For instance, if we get an acknowledgment from s1, we no longer need to wait for acknowledgements from s0 and s2. A coordinator acts as a proxy between the client and the nodes.
-W = 1 并不意味着数据写入在同一台服务器上。例如，在图 6 中的配置中，数据在 s0、s1 和 s2 处被复制。W = 1 表示协调者必须至少收到一次确认，写入操作才被视为成功。例如，如果我们从 s1 收到确认，就不必再等待来自 s0 和 s2 的确认。协调者充当客户端与节点之间的代理角色。
-The configuration of W, R and N is a typical tradeoff between latency and consistency. If W = 1 or R = 1, an operation is returned quickly because a coordinator only needs to wait for a response from any of the replicas. If W or R &gt; 1, the system offers better consistency; however, the query will be slower because the coordinator must wait for the response from the slowest replica.
-W、R 和 N 的配置是延迟与一致性之间的典型权衡。如果 W = 1 或 R = 1，则操作会很快返回，因为协调者只需等待任一副本的响应。如果 W 或 R &gt; 1，系统能提供更好的一致性;然而，查询速度会变慢，因为协调者必须等待最慢副本的响应。
-If W &#43; R &gt; N, strong consistency is guaranteed because there must be at least one overlapping node that has the latest data to ensure consistency.
-如果 W &#43; R &gt; N，则强一致性是有保证的，因为必须至少存在一个重叠节点，并且拥有最新数据以确保一致性。
-How to configure N, W, and R to fit our use cases? Here are some of the possible setups:
-如何配置 N、W 和 R 以适应我们的使用场景？以下是一些可能的设置：
-If R = 1 and W = N, the system is optimized for a fast read.
-如果 R = 1 且 W = N，系统就优化为快速读取。
-If W = 1 and R = N, the system is optimized for fast write.
-如果 W = 1 且 R = N，系统就为快速写入进行了优化。
-If W &#43; R &gt; N, strong consistency is guaranteed (Usually N = 3, W = R = 2).
-如果 W &#43; R &gt; N，则保证强一致性（通常为 N = 3，W = R = 2）。
-If W &#43; R &lt;= N, strong consistency is not guaranteed.
-如果 W &#43; R &lt;= N，则不保证强一致性。
-Depending on the requirement, we can tune the values of W, R, N to achieve the desired level of consistency.
-根据需求，我们可以调整 W、R、N 的数值，以达到所需的一致性水平。
-Consistency models 一致性模型
-Consistency model is other important factor to consider when designing a key-value store. A consistency model defines the degree of data consistency, and a wide spectrum of possible consistency models exist:
-一致性模型是设计关键值存储时需要考虑的另一个重要因素。一致性模型定义了数据一致性的程度，存在广泛的相容性模型：
-Strong consistency: any read operation returns a value corresponding to the result of the most updated write data item. A client never sees out-of-date data.
-强一致性：任何读取操作都会返回与最新写入数据项结果相对应的值。客户永远不会看到过时的数据。
-Weak consistency: subsequent read operations may not see the most updated value.
-一致性较弱：后续读取操作可能看不到最新值。
-Eventual consistency: this is a specific form of weak consistency. Given enough time, all updates are propagated, and all replicas are consistent.
-最终一致性：这是一种弱一致性的具体形式。只要有足够时间，所有更新都会被传播，所有副本都是一致的。
-Strong consistency is usually achieved by forcing a replica not to accept new reads/writes until every replica has agreed on current write. This approach is not ideal for highly available systems because it could block new operations. Dynamo and Cassandra adopt eventual consistency, which is our recommended consistency model for our key-value store. From concurrent writes, eventual consistency allows inconsistent values to enter the system and force the client to read the values to reconcile. The next section explains how reconciliation works with versioning.
-强一致性通常通过强制副本在所有副本都同意当前写入前不接受新的读写来实现。这种方法对于高可用系统来说并不理想，因为它可能会阻断新的操作。Dynamo 和 Cassandra 采用了最终一致性模式，这是我们推荐的键值存储一致性模型。通过并发写入，最终一致性允许不一致的值进入系统，迫使客户端读取这些值进行对应。下一节将解释与版本控制相关的对账工作原理。
-Inconsistency resolution: versioning
-不一致解决：版本控制
-Replication gives high availability but causes inconsistencies among replicas. Versioning and vector locks are used to solve inconsistency problems. Versioning means treating each data modification as a new immutable version of data. Before we talk about versioning, let us use an example to explain how inconsistency happens:
-复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：
-As shown in Figure 7, both replica nodes n1 and n2 have the same value. Let us call this value the original value. Server 1 and server 2 get the same value for get(“name”) operation.
-如图 7 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。
-Figure 7 图7
-Next, server 1 changes the name to “johnSanFrancisco”, and server 2 changes the name to “johnNewYork” as shown in Figure 8. These two changes are performed simultaneously. Now, we have conflicting values, called versions v1 and v2.
-接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如图 8 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。
-Figure 8 图8
-In this example, the original value could be ignored because the modifications were based on it. However, there is no clear way to resolve the conflict of the last two versions. To resolve this issue, we need a versioning system that can detect conflicts and reconcile conflicts. A vector clock is a common technique to solve this problem. Let us examine how vector clocks work.
-在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看矢量时钟是如何工作的。
-A vector clock is a [server, version] pair associated with a data item. It can be used to check if one version precedes, succeeds, or in conflict with others.
-矢量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。
-Assume a vector clock is represented by D([S1, v1], [S2, v2], …, [Sn, vn]), where D is a data item, v1 is a version counter, and s1 is a server number, etc. If data item D is written to server Si, the system must perform one of the following tasks.
-假设向量时钟由 D（[S1， v1]， [S2， v2]， ...， [Sn， vn]） 表示，其中 D 是一个数据项，v1 是一个版本计数器，而 s1 是一个服务器编号，依此类推。如果数据项 D 写入服务器 Si，系统必须执行以下任务之一。
-Increment vi if [Si, vi] exists.
-如果存在 [Si， vi] 则增量 vi。
-Otherwise, create a new entry [Si, 1].
-否则，请创建新条目 [Si， 1]。
-The above abstract logic is explained with a concrete example as shown in Figure 9.
-上述抽象逻辑通过图9所示的具体例子加以解释。
-Figure 9 图9
-1. A client writes a data item D1 to the system, and the write is handled by server Sx, which now has the vector clock D1[(Sx, 1)].
-1. 客户端向系统写入数据项 D1，写入由服务器 Sx 处理，Sx 现在拥有向量时钟 D1[（Sx， 1）]。
-2. Another client reads the latest D1, updates it to D2, and writes it back. D2 descends from D1 so it overwrites D1. Assume the write is handled by the same server Sx, which now has vector clock D2([Sx, 2]).
-2. 另一个客户端读取最新的 D1，将其更新为 D2，然后写回。D2 是从 D1 衍生出来的，所以它会覆盖 D1。假设写入由同一服务器 Sx 处理，该服务器现在拥有向量时钟 D2（[Sx， 2]））。
-3. Another client reads the latest D2, updates it to D3, and writes it back. Assume the write is handled by server Sy, which now has vector clock D3([Sx, 2], [Sy, 1])).
-3. 另一个客户端读取最新的 D2，更新为 D3，然后再写回。假设写入由服务器 Sy 处理，其向量时钟为 D3（[Sx， 2]， [Sy， 1]））。
-4. Another client reads the latest D2, updates it to D4, and writes it back. Assume the write is handled by server Sz, which now has D4([Sx, 2], [Sz, 1])).
-4. 另一个客户端读取最新的 D2，更新为 D4，然后写回它。假设写入由服务器 Sz 处理，该服务器现在有 D4（[Sx， 2]， [Sz， 1]））。
-5. When another client reads D3 and D4, it discovers a conflict, which is caused by data item D2 being modified by both Sy and Sz. The conflict is resolved by the client and updated data is sent to the server. Assume the write is handled by Sx, which now has D5([Sx, 3], [Sy, 1], [Sz, 1]). We will explain how to detect conflict shortly.
-5. 当另一个客户端读取 D3 和 D4 时，发现冲突，这是由于数据项 D2 同时被 Sy 和 Sz 修改引起的。冲突由客户端解决，更新后的数据会发送到服务器。假设写入由 Sx 处理，现在 Sx 具有 D5（[Sx， 3]， [Sy， 1]， [Sz， 1]）。 我们稍后会解释如何发现冲突。
-Using vector clocks, it is easy to tell that a version X is an ancestor (i.e. no conflict) of version Y if the version counters for each participant in the vector clock of Y is greater than or equal to the ones in version X. For example, the vector clock D([s0, 1], [s1, 1])] is an ancestor of D([s0, 1], [s1, 2]). Therefore, no conflict is recorded.
-利用向量时钟，如果 Y 的向量时钟中每个参与者的版本计数器大于或等于版本 X 的计数器，那么就很容易判断版本 X 是版本 Y 的祖先（即无冲突）。 例如，向量时钟 D（[s0， 1]， [s1， 1]）] 是 D（[s0， 1]， [s1， 2]） 的祖先。因此，没有任何冲突记录。
-Similarly, you can tell that a version X is a sibling (i.e., a conflict exists) of Y if there is any participant in Y&#39;s vector clock who has a counter that is less than its corresponding counter in X. For example, the following two vector clocks indicate there is a conflict: D([s0, 1], [s1, 2]) and D([s0, 2], [s1, 1]).
-同样，如果 Y 的向量时钟中存在任何一个计数器小于 X 中对应计数器的计数器，那么你就可以判断，版本 X 是 Y 的兄弟节点（即存在冲突）。例如，以下两个向量时钟表示存在冲突：D（[s0， 1]， [s1， 2]） 和 D（[s0， 2]， [s1， 1]）。
-Even though vector clocks can resolve conflicts, there are two notable downsides. First, vector clocks add complexity to the client because it needs to implement conflict resolution logic.
-尽管矢量时钟可以解决冲突，但仍有两个显著缺点。首先，向量时钟会给客户端带来复杂性，因为它需要实现冲突解决逻辑。
-Second, the [server: version] pairs in the vector clock could grow rapidly. To fix this problem, we set a threshold for the length, and if it exceeds the limit, the oldest pairs are removed. This can lead to inefficiencies in reconciliation because the descendant relationship cannot be determined accurately. However, based on Dynamo paper [4], Amazon has not yet encountered this problem in production; therefore, it is probably an acceptable solution for most companies.
-其次，向量时钟中的 [服务器：版本] 对可能会快速增长。为解决这个问题，我们设定长度阈值，如果超过限制，则移除最早的对。这可能导致调和效率低下，因为无法准确确定后代关系。然而，根据 Dynamo 纸张[4]的数据，亚马逊在生产阶段尚未遇到过这一问题;因此，这对大多数公司来说可能是可接受的解决方案。
-Handling failures 处理故障
-As with any large system at scale, failures are not only inevitable but common. Handling failure scenarios is very important. In this section, we first introduce techniques to detect failures. Then, we go over common failure resolution strategies.
-像任何大型大规模系统一样，故障不仅不可避免，而且很常见。处理失败情景非常重要。在本节中，我们首先介绍检测故障的技术。然后，我们会讨论共同的失败解决策略。
-Failure detection 故障检测
-In a distributed system, it is insufficient to believe that a server is down because another server says so. Usually, it requires at least two independent sources of information to mark a server down.
-在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做标记，至少需要两个独立的信息来源。
-As shown in Figure 10, all-to-all multicasting is a straightforward solution. However, this is inefficient when many servers are in the system.
-如图10所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。
-Figure 10 图10
-A better solution is to use decentralized failure detection methods like gossip protocol. Gossip protocol works as follows:
-更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：
-Each node maintains a node membership list, which contains member IDs and heartbeat counters.
-每个节点维护一个节点成员列表，其中包含成员 ID 和心跳计数器。
-Each node periodically increments its heartbeat counter.
-每个节点都会定期递增其心跳计数器。
-Each node periodically sends heartbeats to a set of random nodes, which in turn propagate to another set of nodes.
-每个节点定期向一组随机节点发送心跳，这些节点再传播到另一组节点。
-Once nodes receive heartbeats, membership list is updated to the latest info.
-一旦节点收到心跳信号，成员列表就会更新为最新信息。
-•If the heartbeat has not increased for more than predefined periods, the member is considered as offline.
-•如果心跳未超过预先定义的时间增加，则该成员被视为离线。
-Figure 11 图11
-As shown in Figure 11:
-如图11所示：
-Node s0 maintains a node membership list shown on the left side.
-节点 s0 维护一个节点成员列表，如左侧所示。
-Node s0 notices that node s2’s (member ID = 2) heartbeat counter has not increased for a long time.
-节点 s0 注意到节点 s2（成员 ID = 2）的心跳计数器长时间未增加。
-Node s0 sends heartbeats that include s2’s info to a set of random nodes. Once other nodes confirm that s2’s heartbeat counter has not been updated for a long time, node s2 is marked down, and this information is propagated to other nodes.
-节点 s0 会将包含 s2 信息的心跳发送给一组随机节点。一旦其他节点确认 s2 的心跳计数器长时间未更新，s2 就会被标记，并将该信息传播给其他节点。
-Handling temporary failures
-处理临时故障
-After failures have been detected through the gossip protocol, the system needs to deploy certain mechanisms to ensure availability. In the strict quorum approach, read and write operations could be blocked as illustrated in the quorum consensus section.
-在通过八卦协议检测到故障后，系统需要部署特定机制以确保可用性。在严格的法定人数方法中，读写操作可以被阻止，如法定人数共识部分所示。
-A technique called “sloppy quorum” [4] is used to improve availability. Instead of enforcing the quorum requirement, the system chooses the first W healthy servers for writes and first R healthy servers for reads on the hash ring. Offline servers are ignored.
-一种称为“马虎法定人数”[4]的技术用于提高可用性。系统不强制执行法定人数要求，而是选择前 W 个健康服务器进行写入，选择第一个 R 个健康服务器进行哈希环的读取。离线服务器被忽略。
-If a server is unavailable due to network or server failures, another server will process requests temporarily. When the down server is up, changes will be pushed back to achieve data consistency. This process is called hinted handoff. Since s2 is unavailable in Figure 12, reads and writes will be handled by s3 temporarily. When s2 comes back online, s3 will hand the data back to s2.
-如果因网络或服务器故障导致服务器不可用，另一台服务器将临时处理请求。当服务器宕机时，更改会被推回以实现数据一致性。这一过程称为提示切换。由于图 12 中 s2 不可用，读写工作暂时由 s3 处理。当 s2 重新上线时，s3 会把数据交还给 s2。
-Figure 12 图12
-Handling permanent failures
-处理永久性故障
-Hinted handoff is used to handle temporary failures. What if a replica is permanently unavailable? To handle such a situation, we implement an anti-entropy protocol to keep replicas in sync. Anti-entropy involves comparing each piece of data on replicas and updating each replica to the newest version. A Merkle tree is used for inconsistency detection and minimizing the amount of data transferred.
-提示切换用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。
-Quoted from Wikipedia [7]: “A hash tree or Merkle tree is a tree in which every non-leaf node is labeled with the hash of the labels or values (in case of leaves) of its child nodes. Hash trees allow efficient and secure verification of the contents of large data structures”.
-引用自维基百科[7]：“哈希树或默克尔树是一种树，其中每个非叶节点都以其子节点的标签或值（叶节点的例）的哈希值标记。哈希树允许高效且安全地验证大型数据结构的内容。”
-Assuming key space is from 1 to 12, the following steps show how to build a Merkle tree. Highlighted boxes indicate inconsistency.
-假设密钥空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。
-Step 1: Divide key space into buckets (4 in our example) as shown in Figure 13. A bucket is used as the root level node to maintain a limited depth of the tree.
-步骤 1：将密钥空间划分为桶（我们示例中为 4 个桶），如图 13 所示。使用桶作为根级节点，以维持树的有限深度。
-Figure 13 图13
-Step 2: Once the buckets are created, hash each key in a bucket using a uniform hashing method (Figure 14).
-步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见图 14）。
-Figure 14 图14
-Step 3: Create a single hash node per bucket (Figure 15).
-步骤 3：每个桶创建一个哈希节点（见图 15）。
-Figure 15 图15
-Step 4: Build the tree upwards till root by calculating hashes of children (Figure 16).
-步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见图 16）。
-Figure 16 图16
-To compare two Merkle trees, start by comparing the root hashes. If root hashes match, both servers have the same data. If root hashes disagree, then the left child hashes are compared followed by right child hashes. You can traverse the tree to find which buckets are not synchronized and synchronize those buckets only.
-要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。您可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。
-Using Merkle trees, the amount of data needed to be synchronized is proportional to the differences between the two replicas, and not the amount of data they contain. In real-world systems, the bucket size is quite big. For instance, a possible configuration is one million buckets per one billion keys, so each bucket only contains 1000 keys.
-使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个密钥有一百万个桶，因此每个桶只包含 1000 个密钥。
-Handling data center outage
-处理数据中心宕机
-Data center outage could happen due to power outage, network outage, natural disaster, etc. To build a system capable of handling data center outage, it is important to replicate data across multiple data centers. Even if a data center is completely offline, users can still access data through the other data centers.
-数据中心宕机可能因停电、网络中断、自然灾害等原因而发生。为了构建一个能够应对数据中心宕机的系统，跨多个数据中心复制数据至关重要。即使某个数据中心完全离线，用户仍可通过其他数据中心访问数据。
-System architecture diagram
-系统架构示意图
-Now that we have discussed different technical considerations in designing a key-value store, we can shift our focus on the architecture diagram, shown in Figure 17.
-既然我们已经讨论了设计关键值存储时的不同技术考量，现在可以将注意力转向图17所示的架构图。
-Figure 17 图17
-Main features of the architecture are listed as follows:
-建筑的主要特点如下：
-Clients communicate with the key-value store through simple APIs: get(key) and put(key, value).
-客户端通过简单的 API 与键值存储通信：get（key） 和 put（key， value）。
-A coordinator is a node that acts as a proxy between the client and the key-value store.
-协调器是一个节点，充当客户端与键值存储之间的代理。
-Nodes are distributed on a ring using consistent hashing.
-节点通过一致哈希分布在环上。
-The system is completely decentralized so adding and moving nodes can be automatic.
-系统完全去中心化，因此新增和移动节点可以实现自动化。
-Data is replicated at multiple nodes.
-数据在多个节点上复制。
-There is no single point of failure as every node has the same set of responsibilities.
-没有单一故障点，因为每个节点都有相同的职责。
-As the design is decentralized, each node performs many tasks as presented in Figure 18.
-由于设计去中心化，每个节点执行许多任务，如图18所示。
-Figure 18 图18
-Write path 写入路径
-Figure 19 explains what happens after a write request is directed to a specific node. Please note the proposed designs for write/read paths are primary based on the architecture of Cassandra [8].
-图 19 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra [8] 的架构。
-Figure 19 图19
-1. The write request is persisted on a commit log file.
-1. 写入请求被持久化在提交日志文件上。
-2. Data is saved in the memory cache.
-2. 数据被保存在内存缓存中。
-3. When the memory cache is full or reaches a predefined threshold, data is flushed to SSTable [9] on disk. Note: A sorted-string table (SSTable) is a sorted list of &lt;key, value&gt; pairs. For readers interested in learning more about SStable, refer to the reference material [9].
-3. 当内存缓存满或达到预定义阈值时，数据会被刷新到磁盘上的可 SST 级[9]。注意：排序字符串表（SSTable）是包含&lt;键、值&gt;对的排序列表。对于有兴趣进一步了解 SStable 的读者，请参阅参考资料[9]。
-Read path 读取路径
-After a read request is directed to a specific node, it first checks if data is in the memory cache. If so, the data is returned to the client as shown in Figure 20.
-当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如图20所示返回给客户端。
-Figure 20 图20
-If the data is not in memory, it will be retrieved from the disk instead. We need an efficient way to find out which SSTable contains the key. Bloom filter [10] is commonly used to solve this problem.
-如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含密钥。布隆滤波器[10]常用于解决这个问题。
-The read path is shown in Figure 21 when data is not in memory.
-当数据不在内存中时，读取路径如图21所示。
-Figure 21 图21
-1. The system first checks if data is in memory. If not, go to step 2.
-1. 系统首先检查数据是否在内存中。如果没有，就进入第二步。
-2. If data is not in memory, the system checks the bloom filter.
-2. 如果数据不在内存中，系统会检查光晕过滤器。
-3. The bloom filter is used to figure out which SSTables might contain the key.
-3. 用于确定哪些 SSTable 可能包含密钥。
-4. SSTables return the result of the data set.
-4. SSTables 返回数据集的结果。
-5. The result of the data set is returned to the client.
-5. 数据集的结果返回给客户端。
-Summary 摘要
-This chapter covers many concepts and techniques. To refresh your memory, the following table summarizes features and corresponding techniques used for a distributed key-value store.
-本章涵盖许多概念和技巧。为了让你回忆一下，下表总结了分布式键值存储所采用的功能及其相应技术。
-Goal/Problems 目标/问题 Technique 技术 Ability to store big data 存储大数据的能力 Use consistent hashing to spread load across servers 使用一致的哈希在服务器间分摊负载 High availability reads 高可用性读取 Data replication 数据复制
-Multi-datacenter setup 多数据中心设置 Highly available writes 高可用写入 Versioning and conflict resolution with vector clocks 使用向量时钟进行版本控制与冲突解决 Dataset partition 数据集分区 Consistent Hashing 一致性哈希 Incremental scalability 增量可扩展性 Consistent Hashing 一致性哈希 Heterogeneity 异质性 Consistent Hashing 一致性哈希 Tunable consistency 可调一致性 Quorum consensus 谁的同意 Handling temporary failures 处理临时故障 Sloppy quorum and hinted handoff 法定人数疏漏与暗示交接 Handling permanent failures 处理永久性故障 Merkle tree 默克尔树 Handling data center outage 处理数据中心宕机 Cross-datacenter replication 跨数据中心复制 Table 2 表2
-Reference materials 参考材料
-[1] Amazon DynamoDB: https://aws.amazon.com/dynamodb/
-[1] Amazon DynamoDB：https://aws.amazon.com/dynamodb/
-[2] memcached: https://memcached.org/
-[2] memcached：https://memcached.org/
-[3] Redis: https://redis.io/
-[3] Redis：https://redis.io/
-[4] Dynamo: Amazon’s Highly Available Key-value Store:
-[4] Dynamo：亚马逊高可用性的关键值存储：
-https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
-[5] Cassandra: https://cassandra.apache.org/
-[5] 卡珊德拉：https://cassandra.apache.org/
-[6] Bigtable: A Distributed Storage System for Structured Data:
-[6] Bigtable：结构化数据分布式存储系统：
-https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf
-[7] Merkle tree: https://en.wikipedia.org/wiki/Merkle_tree
-[7] Merkle 树：https://en.wikipedia.org/wiki/Merkle_tree
-[8] Cassandra architecture: https://cassandra.apache.org/doc/latest/architecture/
-[8] Cassandra 建筑：https://cassandra.apache.org/doc/latest/architecture/
-[9] SStable: https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/
-[9] SStable：https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/
-[10] Bloom filter https://en.wikipedia.org/wiki/Bloom_filter
-[10] 布隆过滤器 https://en.wikipedia.org/wiki/Bloom_filter">
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Key-value Store\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。\nDesign A Key-value Store 设计一个关键值存储\nA key-value store, also referred to as a key-value database, is a non-relational database. Each unique identifier is stored as a key with its associated value. This data pairing is known as a “key-value” pair.\n键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。\nIn a key-value pair, the key must be unique, and the value associated with the key can be accessed through the key. Keys can be plain text or hashed values. For performance reasons, a short key works better. What do keys look like? Here are a few examples:\n在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：\nPlain text key: “last_logged_in_at”\n纯文本键：“last_logged_in_at”\nHashed key: 253DDEC4 哈希密钥：253DDEC4\nThe value in a key-value pair can be strings, lists, objects, etc. The value is usually treated as an opaque object in key-value stores, such as Amazon dynamo [1], Memcached [2], Redis [3], etc.\n键值对中的值可以是字符串、列表、对象等。在键值存储中，该值通常被视为不透明对象，例如 Amazon dynamo [1]、Memcached [2]、Redis [3] 等。\nHere is a data snippet in a key-value store:\n以下是键值存储中的一个数据片段：\nkey 关键 value 价值 145 john 147 bob 鲍勃 160 julia 朱莉娅 Table 1 表1\nIn this chapter, you are asked to design a key-value store that supports the following operations:\n在本章中，您将被要求设计一个支持以下操作的键值存储：\n- put(key, value) // insert “value” associated with “key”\n- put（key， value） // 插入与“key”相关的“value”\n- get(key) // get “value” associated with “key”\n- get（key） // 获取与“key”相关的“值”\nUnderstand the problem and establish design scope\n理解问题并确定设计范围\nThere is no perfect design. Each design achieves a specific balance regarding the tradeoffs of the read, write, and memory usage. Another tradeoff has to be made was between consistency and availability. In this chapter, we design a key-value store that comprises of the following characteristics:\n没有完美的设计。每种设计都在读、写和内存使用方面实现了特定的平衡。另一个必须在一致性和可用性之间做出权衡。在本章中，我们将设计一个包含以下特征的键值存储：\nThe size of a key-value pair is small: less than 10 KB.\n键值对的大小很小：小于 10 KB。\nAbility to store big data.\n存储大数据的能力。\nHigh availability: The system responds quickly, even during failures.\n高可用性：即使在故障发生时，系统也能迅速响应。\nHigh scalability: The system can be scaled to support large data set.\n高可扩展性：系统可扩展以支持大型数据集。\nAutomatic scaling: The addition/deletion of servers should be automatic based on traffic.\n自动扩展：服务器的添加/删除应根据流量自动进行。\nTunable consistency. 可调一致性。\nLow latency. 低延迟。\nSingle server key-value store\n单服务器键值存储\nDeveloping a key-value store that resides in a single server is easy. An intuitive approach is to store key-value pairs in a hash table, which keeps everything in memory. Even though memory access is fast, fitting everything in memory may be impossible due to the space constraint. Two optimizations can be done to fit more data in a single server:\n开发一个位于单台服务器上的键值存储非常简单。一种直观的方法是将键值对存储在哈希表中，这样所有内容都能保存在内存中。尽管内存访问很快，但由于空间限制，要将所有内容塞进内存中可能几乎不可能。可以进行两种优化，以便在单台服务器中容纳更多数据：\nData compression 数据压缩\nStore only frequently used data in memory and the rest on disk\n只将常用数据存储在内存中，其余存储在磁盘上\nEven with these optimizations, a single server can reach its capacity very quickly. A distributed key-value store is required to support big data.\n即便经过这些优化，单个服务器也能很快达到其容量。支持大数据需要分布式键值存储。\nDistributed key-value store\n分布式键值存储\nA distributed key-value store is also called a distributed hash table, which distributes key-value pairs across many servers. When designing a distributed system, it is important to understand CAP (Consistency, Availability, Partition Tolerance) theorem.\n分布式键值存储也称为分布式哈希表，它将键值对分配到多个服务器之间。在设计分布式系统时，理解 CAP（C 向量、A 可保性、P 构件容忍）定理非常重要。\nCAP theorem CAP 定理\nCAP theorem states it is impossible for a distributed system to simultaneously provide more than two of these three guarantees: consistency, availability, and partition tolerance. Let us establish a few definitions.\nCAP 定理指出，分布式系统不可能同时提供这三种保证中的超过两项：一致性、可用性和分区容忍度。让我们先确定几个定义。\nConsistency: consistency means all clients see the same data at the same time no matter which node they connect to.\n一致性 ：一致性意味着所有客户端无论连接到哪个节点，都能同时看到相同的数据。\nAvailability: availability means any client which requests data gets a response even if some of the nodes are down.\n可用性： 可用性意味着任何请求数据的客户端即使部分节点宕机，也会收到响应。\nPartition Tolerance: a partition indicates a communication break between two nodes. Partition tolerance means the system continues to operate despite network partitions.\n分区容忍： 分区表示两个节点之间的通信中断。分区容忍意味着系统在存在网络分区的情况下仍能继续运行。\nCAP theorem states that one of the three properties must be sacrificed to support 2 of the 3 properties as shown in Figure 1.\nCAP 定理指出，必须牺牲其中一个性质，以支持这三个性质中的两个，如图 1 所示。\nFigure 1 图1\nNowadays, key-value stores are classified based on the two CAP characteristics they support:\n如今，键值存储是根据它们支持的两个 CAP 特性进行分类的：\nCP (consistency and partition tolerance) systems: a CP key-value store supports consistency and partition tolerance while sacrificing availability.\nCP（一致性与分区容忍）系统 ：CP 键值存储支持一致性和分区容忍，同时牺牲可用性。\nAP (availability and partition tolerance) systems: an AP key-value store supports availability and partition tolerance while sacrificing consistency.\nAP（可用性与分区容忍）系统 ：AP 键值存储支持可用性和分区容忍，同时牺牲一致性。\nCA (consistency and availability) systems: a CA key-value store supports consistency and availability while sacrificing partition tolerance. Since network failure is unavoidable, a distributed system must tolerate network partition. Thus, a CA system cannot exist in real-world applications.\nCA（一致性与可用性）系统 ：CA 键值存储在牺牲分区容差的同时，支持一致性和可用性。由于网络故障不可避免，分布式系统必须容忍网络分区。因此，CA 系统无法在现实应用中存在。\nWhat you read above is mostly the definition part. To make it easier to understand, let us take a look at some concrete examples. In distributed systems, data is usually replicated multiple times. Assume data are replicated on three replica nodes, n1, n2 and n3 as shown in Figure 2.\n你上面看到的内容主要是定义部分。为了更容易理解，让我们看看一些具体例子。在分布式系统中，数据通常会被复制多次。假设数据复制到三个副本节点上，n1、n2 和 n3，如图 2 所示。\nIdeal situation 理想位置\nIn the ideal world, network partition never occurs. Data written to n1 is automatically replicated to n2 and n3. Both consistency and availability are achieved.\n在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。\nFigure 2 图2\nReal-world distributed systems\n现实世界的分布式系统\nIn a distributed system, partitions cannot be avoided, and when a partition occurs, we must choose between consistency and availability. In Figure 3, n3 goes down and cannot communicate with n1 and n2. If clients write data to n1 or n2, data cannot be propagated to n3. If data is written to n3 but not propagated to n1 and n2 yet, n1 and n2 would have stale data.\n在分布式系统中，分区无法避免，一旦出现分区，我们必须在一致性和可用性之间做出选择。在图 3 中，n3 下沉，无法与 n1 和 n2 通信。如果客户端将数据写入 n1 或 n2，则数据无法传播到 n3。如果数据写入 n3，但尚未传播到 n1 和 n2，n1 和 n2 的数据就会过时。\nFigure 3 图3\nIf we choose consistency over availability (CP system), we must block all write operations to n1 and n2 to avoid data inconsistency among these three servers, which makes the system unavailable. Bank systems usually have extremely high consistent requirements. For example, it is crucial for a bank system to display the most up-to-date balance info. If inconsistency occurs due to a network partition, the bank system returns an error before the inconsistency is resolved.\n如果我们选择一致性而非可用性（CP 系统），必须阻止对 n1 和 n2 的所有写入操作，以避免这三个服务器之间的数据不一致，从而导致系统无法使用。银行系统通常有非常高且一致的要求。例如，银行系统显示最新的余额信息至关重要。如果由于网络分区导致不一致，银行系统会在不一致问题解决前返回错误。\nHowever, if we choose availability over consistency (AP system), the system keeps accepting reads, even though it might return stale data. For writes, n1 and n2 will keep accepting writes, and data will be synced to n3 when the network partition is resolved.\n然而，如果我们选择可用性而非一致性（AP 系统），系统会持续接受读取，尽管它可能返回过时的数据。对于写入，n1 和 n2 会继续接受写入，当网络分区解析完成时，数据会同步到 n3。\nChoosing the right CAP guarantees that fit your use case is an important step in building a distributed key-value store. You can discuss this with your interviewer and design the system accordingly.\n选择适合您用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。\nSystem components 系统组件\nIn this section, we will discuss the following core components and techniques used to build a key-value store:\n在本节中，我们将讨论构建键值存储所使用的核心组件和技术：\nData partition 数据分区\nData replication 数据复制\nConsistency 一致性\nInconsistency resolution\n不一致解决\nHandling failures 处理故障\nSystem architecture diagram\n系统架构示意图\nWrite path 写入路径\nRead path 读取路径\nThe content below is largely based on three popular key-value store systems: Dynamo [4], Cassandra [5], and BigTable [6].\n以下内容主要基于三种流行的键值存储系统：Dynamo [4]、Cassandra [5]和 BigTable [6]。\nData partition 数据分区\nFor large applications, it is infeasible to fit the complete data set in a single server. The simplest way to accomplish this is to split the data into smaller partitions and store them in multiple servers. There are two challenges while partitioning the data:\n对于大型应用来说，无法将完整数据集装入单一服务器。实现这一点最简单的方法是将数据拆分成更小的分区，并存储在多个服务器中。在数据划分过程中存在两个挑战：\nDistribute data across multiple servers evenly.\n将数据均匀分布到多台服务器之间。\nMinimize data movement when nodes are added or removed.\n在添加或移除节点时，尽量减少数据流动。\nConsistent hashing discussed in the previous chapter is a great technique to solve these problems. Let us revisit how consistent hashing works at a high-level.\n前一章讨论的一致性哈希是解决这些问题的一种极佳方法。让我们重新探讨一下一致性哈希在高层次上是如何工作的。\nFirst, servers are placed on a hash ring. In Figure 4, eight servers, represented by s0, s1, …, s7, are placed on the hash ring.\n首先，服务器被放置在哈希环上。在图 4 中，八台服务器（由 s0、s1、...、s7 表示）放置在哈希环上。\nNext, a key is hashed onto the same ring, and it is stored on the first server encountered while moving in the clockwise direction. For instance, key0 is stored in s1 using this logic.\n接着，将密钥哈希到同一个环上，并在顺时针方向移动时存储在遇到的第一个服务器上。例如，key0 是用这个逻辑存储在 s1 中的。\nFigure 4 图4\nUsing consistent hashing to partition data has the following advantages:\n使用一致哈希来分区数据具有以下优势：\nAutomatic scaling: servers could be added and removed automatically depending on the load.\n自动扩展： 服务器可根据负载自动添加或移除。\nHeterogeneity: the number of virtual nodes for a server is proportional to the server capacity. For example, servers with higher capacity are assigned with more virtual nodes.\n异构性： 服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。\nData replication 数据复制\nTo achieve high availability and reliability, data must be replicated asynchronously over N servers, where N is a configurable parameter. These N servers are chosen using the following logic: after a key is mapped to a position on the hash ring, walk clockwise from that position and choose the first N servers on the ring to store data copies. In Figure 5 (N = 3), key0 is replicated at s1, s2, and s3.\n为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将密钥映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在图 5（N = 3）中，key0 在 s1、s2 和 s3 处被复制。\nFigure 5 图 5\nWith virtual nodes, the first N nodes on the ring may be owned by fewer than N physical servers. To avoid this issue, we only choose unique servers while performing the clockwise walk logic.\n对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。\nNodes in the same data center often fail at the same time due to power outages, network issues, natural disasters, etc. For better reliability, replicas are placed in distinct data centers, and data centers are connected through high-speed networks.\n同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。\nConsistency 一致性\nSince data is replicated at multiple nodes, it must be synchronized across replicas. Quorum consensus can guarantee consistency for both read and write operations. Let us establish a few definitions first.\n由于数据在多个节点上复制，因此必须在多个副本之间同步。法定人数共识可以保证读写操作的一致性。让我们先定义几个定义。\nN = The number of replicas\nN = 副本数量\nW = A write quorum of size W. For a write operation to be considered as successful, write operation must be acknowledged from W replicas.\nW = 写入法定人数为 W。要将写入操作视为成功，写入操作必须从 W 个副本获得确认。\nR = A read quorum of size R. For a read operation to be considered as successful, read operation must wait for responses from at least R replicas.\nR = 规模为 R 的读法定人数。要将读取操作视为成功，必须等待至少 R 个副本的响应。\nConsider the following example shown in Figure 6 with N = 3.\n考虑图 6 中 N=3 的示例。\nFigure 6 (ACK = acknowledgement)\n图 6（ACK = 确认）\nW = 1 does not mean data is written on one server. For instance, with the configuration in Figure 6, data is replicated at s0, s1, and s2. W = 1 means that the coordinator must receive at least one acknowledgment before the write operation is considered as successful. For instance, if we get an acknowledgment from s1, we no longer need to wait for acknowledgements from s0 and s2. A coordinator acts as a proxy between the client and the nodes.\nW = 1 并不意味着数据写入在同一台服务器上。例如，在图 6 中的配置中，数据在 s0、s1 和 s2 处被复制。W = 1 表示协调者必须至少收到一次确认，写入操作才被视为成功。例如，如果我们从 s1 收到确认，就不必再等待来自 s0 和 s2 的确认。协调者充当客户端与节点之间的代理角色。\nThe configuration of W, R and N is a typical tradeoff between latency and consistency. If W = 1 or R = 1, an operation is returned quickly because a coordinator only needs to wait for a response from any of the replicas. If W or R \u003e 1, the system offers better consistency; however, the query will be slower because the coordinator must wait for the response from the slowest replica.\nW、R 和 N 的配置是延迟与一致性之间的典型权衡。如果 W = 1 或 R = 1，则操作会很快返回，因为协调者只需等待任一副本的响应。如果 W 或 R \u003e 1，系统能提供更好的一致性;然而，查询速度会变慢，因为协调者必须等待最慢副本的响应。\nIf W + R \u003e N, strong consistency is guaranteed because there must be at least one overlapping node that has the latest data to ensure consistency.\n如果 W + R \u003e N，则强一致性是有保证的，因为必须至少存在一个重叠节点，并且拥有最新数据以确保一致性。\nHow to configure N, W, and R to fit our use cases? Here are some of the possible setups:\n如何配置 N、W 和 R 以适应我们的使用场景？以下是一些可能的设置：\nIf R = 1 and W = N, the system is optimized for a fast read.\n如果 R = 1 且 W = N，系统就优化为快速读取。\nIf W = 1 and R = N, the system is optimized for fast write.\n如果 W = 1 且 R = N，系统就为快速写入进行了优化。\nIf W + R \u003e N, strong consistency is guaranteed (Usually N = 3, W = R = 2).\n如果 W + R \u003e N，则保证强一致性（通常为 N = 3，W = R = 2）。\nIf W + R \u003c= N, strong consistency is not guaranteed.\n如果 W + R \u003c= N，则不保证强一致性。\nDepending on the requirement, we can tune the values of W, R, N to achieve the desired level of consistency.\n根据需求，我们可以调整 W、R、N 的数值，以达到所需的一致性水平。\nConsistency models 一致性模型\nConsistency model is other important factor to consider when designing a key-value store. A consistency model defines the degree of data consistency, and a wide spectrum of possible consistency models exist:\n一致性模型是设计关键值存储时需要考虑的另一个重要因素。一致性模型定义了数据一致性的程度，存在广泛的相容性模型：\nStrong consistency: any read operation returns a value corresponding to the result of the most updated write data item. A client never sees out-of-date data.\n强一致性：任何读取操作都会返回与最新写入数据项结果相对应的值。客户永远不会看到过时的数据。\nWeak consistency: subsequent read operations may not see the most updated value.\n一致性较弱：后续读取操作可能看不到最新值。\nEventual consistency: this is a specific form of weak consistency. Given enough time, all updates are propagated, and all replicas are consistent.\n最终一致性：这是一种弱一致性的具体形式。只要有足够时间，所有更新都会被传播，所有副本都是一致的。\nStrong consistency is usually achieved by forcing a replica not to accept new reads/writes until every replica has agreed on current write. This approach is not ideal for highly available systems because it could block new operations. Dynamo and Cassandra adopt eventual consistency, which is our recommended consistency model for our key-value store. From concurrent writes, eventual consistency allows inconsistent values to enter the system and force the client to read the values to reconcile. The next section explains how reconciliation works with versioning.\n强一致性通常通过强制副本在所有副本都同意当前写入前不接受新的读写来实现。这种方法对于高可用系统来说并不理想，因为它可能会阻断新的操作。Dynamo 和 Cassandra 采用了最终一致性模式，这是我们推荐的键值存储一致性模型。通过并发写入，最终一致性允许不一致的值进入系统，迫使客户端读取这些值进行对应。下一节将解释与版本控制相关的对账工作原理。\nInconsistency resolution: versioning\n不一致解决：版本控制\nReplication gives high availability but causes inconsistencies among replicas. Versioning and vector locks are used to solve inconsistency problems. Versioning means treating each data modification as a new immutable version of data. Before we talk about versioning, let us use an example to explain how inconsistency happens:\n复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：\nAs shown in Figure 7, both replica nodes n1 and n2 have the same value. Let us call this value the original value. Server 1 and server 2 get the same value for get(“name”) operation.\n如图 7 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。\nFigure 7 图7\nNext, server 1 changes the name to “johnSanFrancisco”, and server 2 changes the name to “johnNewYork” as shown in Figure 8. These two changes are performed simultaneously. Now, we have conflicting values, called versions v1 and v2.\n接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如图 8 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。\nFigure 8 图8\nIn this example, the original value could be ignored because the modifications were based on it. However, there is no clear way to resolve the conflict of the last two versions. To resolve this issue, we need a versioning system that can detect conflicts and reconcile conflicts. A vector clock is a common technique to solve this problem. Let us examine how vector clocks work.\n在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看矢量时钟是如何工作的。\nA vector clock is a [server, version] pair associated with a data item. It can be used to check if one version precedes, succeeds, or in conflict with others.\n矢量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。\nAssume a vector clock is represented by D([S1, v1], [S2, v2], …, [Sn, vn]), where D is a data item, v1 is a version counter, and s1 is a server number, etc. If data item D is written to server Si, the system must perform one of the following tasks.\n假设向量时钟由 D（[S1， v1]， [S2， v2]， ...， [Sn， vn]） 表示，其中 D 是一个数据项，v1 是一个版本计数器，而 s1 是一个服务器编号，依此类推。如果数据项 D 写入服务器 Si，系统必须执行以下任务之一。\nIncrement vi if [Si, vi] exists.\n如果存在 [Si， vi] 则增量 vi。\nOtherwise, create a new entry [Si, 1].\n否则，请创建新条目 [Si， 1]。\nThe above abstract logic is explained with a concrete example as shown in Figure 9.\n上述抽象逻辑通过图9所示的具体例子加以解释。\nFigure 9 图9\n1. A client writes a data item D1 to the system, and the write is handled by server Sx, which now has the vector clock D1[(Sx, 1)].\n1. 客户端向系统写入数据项 D1，写入由服务器 Sx 处理，Sx 现在拥有向量时钟 D1[（Sx， 1）]。\n2. Another client reads the latest D1, updates it to D2, and writes it back. D2 descends from D1 so it overwrites D1. Assume the write is handled by the same server Sx, which now has vector clock D2([Sx, 2]).\n2. 另一个客户端读取最新的 D1，将其更新为 D2，然后写回。D2 是从 D1 衍生出来的，所以它会覆盖 D1。假设写入由同一服务器 Sx 处理，该服务器现在拥有向量时钟 D2（[Sx， 2]））。\n3. Another client reads the latest D2, updates it to D3, and writes it back. Assume the write is handled by server Sy, which now has vector clock D3([Sx, 2], [Sy, 1])).\n3. 另一个客户端读取最新的 D2，更新为 D3，然后再写回。假设写入由服务器 Sy 处理，其向量时钟为 D3（[Sx， 2]， [Sy， 1]））。\n4. Another client reads the latest D2, updates it to D4, and writes it back. Assume the write is handled by server Sz, which now has D4([Sx, 2], [Sz, 1])).\n4. 另一个客户端读取最新的 D2，更新为 D4，然后写回它。假设写入由服务器 Sz 处理，该服务器现在有 D4（[Sx， 2]， [Sz， 1]））。\n5. When another client reads D3 and D4, it discovers a conflict, which is caused by data item D2 being modified by both Sy and Sz. The conflict is resolved by the client and updated data is sent to the server. Assume the write is handled by Sx, which now has D5([Sx, 3], [Sy, 1], [Sz, 1]). We will explain how to detect conflict shortly.\n5. 当另一个客户端读取 D3 和 D4 时，发现冲突，这是由于数据项 D2 同时被 Sy 和 Sz 修改引起的。冲突由客户端解决，更新后的数据会发送到服务器。假设写入由 Sx 处理，现在 Sx 具有 D5（[Sx， 3]， [Sy， 1]， [Sz， 1]）。 我们稍后会解释如何发现冲突。\nUsing vector clocks, it is easy to tell that a version X is an ancestor (i.e. no conflict) of version Y if the version counters for each participant in the vector clock of Y is greater than or equal to the ones in version X. For example, the vector clock D([s0, 1], [s1, 1])] is an ancestor of D([s0, 1], [s1, 2]). Therefore, no conflict is recorded.\n利用向量时钟，如果 Y 的向量时钟中每个参与者的版本计数器大于或等于版本 X 的计数器，那么就很容易判断版本 X 是版本 Y 的祖先（即无冲突）。 例如，向量时钟 D（[s0， 1]， [s1， 1]）] 是 D（[s0， 1]， [s1， 2]） 的祖先。因此，没有任何冲突记录。\nSimilarly, you can tell that a version X is a sibling (i.e., a conflict exists) of Y if there is any participant in Y's vector clock who has a counter that is less than its corresponding counter in X. For example, the following two vector clocks indicate there is a conflict: D([s0, 1], [s1, 2]) and D([s0, 2], [s1, 1]).\n同样，如果 Y 的向量时钟中存在任何一个计数器小于 X 中对应计数器的计数器，那么你就可以判断，版本 X 是 Y 的兄弟节点（即存在冲突）。例如，以下两个向量时钟表示存在冲突：D（[s0， 1]， [s1， 2]） 和 D（[s0， 2]， [s1， 1]）。\nEven though vector clocks can resolve conflicts, there are two notable downsides. First, vector clocks add complexity to the client because it needs to implement conflict resolution logic.\n尽管矢量时钟可以解决冲突，但仍有两个显著缺点。首先，向量时钟会给客户端带来复杂性，因为它需要实现冲突解决逻辑。\nSecond, the [server: version] pairs in the vector clock could grow rapidly. To fix this problem, we set a threshold for the length, and if it exceeds the limit, the oldest pairs are removed. This can lead to inefficiencies in reconciliation because the descendant relationship cannot be determined accurately. However, based on Dynamo paper [4], Amazon has not yet encountered this problem in production; therefore, it is probably an acceptable solution for most companies.\n其次，向量时钟中的 [服务器：版本] 对可能会快速增长。为解决这个问题，我们设定长度阈值，如果超过限制，则移除最早的对。这可能导致调和效率低下，因为无法准确确定后代关系。然而，根据 Dynamo 纸张[4]的数据，亚马逊在生产阶段尚未遇到过这一问题;因此，这对大多数公司来说可能是可接受的解决方案。\nHandling failures 处理故障\nAs with any large system at scale, failures are not only inevitable but common. Handling failure scenarios is very important. In this section, we first introduce techniques to detect failures. Then, we go over common failure resolution strategies.\n像任何大型大规模系统一样，故障不仅不可避免，而且很常见。处理失败情景非常重要。在本节中，我们首先介绍检测故障的技术。然后，我们会讨论共同的失败解决策略。\nFailure detection 故障检测\nIn a distributed system, it is insufficient to believe that a server is down because another server says so. Usually, it requires at least two independent sources of information to mark a server down.\n在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做标记，至少需要两个独立的信息来源。\nAs shown in Figure 10, all-to-all multicasting is a straightforward solution. However, this is inefficient when many servers are in the system.\n如图10所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。\nFigure 10 图10\nA better solution is to use decentralized failure detection methods like gossip protocol. Gossip protocol works as follows:\n更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：\nEach node maintains a node membership list, which contains member IDs and heartbeat counters.\n每个节点维护一个节点成员列表，其中包含成员 ID 和心跳计数器。\nEach node periodically increments its heartbeat counter.\n每个节点都会定期递增其心跳计数器。\nEach node periodically sends heartbeats to a set of random nodes, which in turn propagate to another set of nodes.\n每个节点定期向一组随机节点发送心跳，这些节点再传播到另一组节点。\nOnce nodes receive heartbeats, membership list is updated to the latest info.\n一旦节点收到心跳信号，成员列表就会更新为最新信息。\n•If the heartbeat has not increased for more than predefined periods, the member is considered as offline.\n•如果心跳未超过预先定义的时间增加，则该成员被视为离线。\nFigure 11 图11\nAs shown in Figure 11:\n如图11所示：\nNode s0 maintains a node membership list shown on the left side.\n节点 s0 维护一个节点成员列表，如左侧所示。\nNode s0 notices that node s2’s (member ID = 2) heartbeat counter has not increased for a long time.\n节点 s0 注意到节点 s2（成员 ID = 2）的心跳计数器长时间未增加。\nNode s0 sends heartbeats that include s2’s info to a set of random nodes. Once other nodes confirm that s2’s heartbeat counter has not been updated for a long time, node s2 is marked down, and this information is propagated to other nodes.\n节点 s0 会将包含 s2 信息的心跳发送给一组随机节点。一旦其他节点确认 s2 的心跳计数器长时间未更新，s2 就会被标记，并将该信息传播给其他节点。\nHandling temporary failures\n处理临时故障\nAfter failures have been detected through the gossip protocol, the system needs to deploy certain mechanisms to ensure availability. In the strict quorum approach, read and write operations could be blocked as illustrated in the quorum consensus section.\n在通过八卦协议检测到故障后，系统需要部署特定机制以确保可用性。在严格的法定人数方法中，读写操作可以被阻止，如法定人数共识部分所示。\nA technique called “sloppy quorum” [4] is used to improve availability. Instead of enforcing the quorum requirement, the system chooses the first W healthy servers for writes and first R healthy servers for reads on the hash ring. Offline servers are ignored.\n一种称为“马虎法定人数”[4]的技术用于提高可用性。系统不强制执行法定人数要求，而是选择前 W 个健康服务器进行写入，选择第一个 R 个健康服务器进行哈希环的读取。离线服务器被忽略。\nIf a server is unavailable due to network or server failures, another server will process requests temporarily. When the down server is up, changes will be pushed back to achieve data consistency. This process is called hinted handoff. Since s2 is unavailable in Figure 12, reads and writes will be handled by s3 temporarily. When s2 comes back online, s3 will hand the data back to s2.\n如果因网络或服务器故障导致服务器不可用，另一台服务器将临时处理请求。当服务器宕机时，更改会被推回以实现数据一致性。这一过程称为提示切换。由于图 12 中 s2 不可用，读写工作暂时由 s3 处理。当 s2 重新上线时，s3 会把数据交还给 s2。\nFigure 12 图12\nHandling permanent failures\n处理永久性故障\nHinted handoff is used to handle temporary failures. What if a replica is permanently unavailable? To handle such a situation, we implement an anti-entropy protocol to keep replicas in sync. Anti-entropy involves comparing each piece of data on replicas and updating each replica to the newest version. A Merkle tree is used for inconsistency detection and minimizing the amount of data transferred.\n提示切换用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。\nQuoted from Wikipedia [7]: “A hash tree or Merkle tree is a tree in which every non-leaf node is labeled with the hash of the labels or values (in case of leaves) of its child nodes. Hash trees allow efficient and secure verification of the contents of large data structures”.\n引用自维基百科[7]：“哈希树或默克尔树是一种树，其中每个非叶节点都以其子节点的标签或值（叶节点的例）的哈希值标记。哈希树允许高效且安全地验证大型数据结构的内容。”\nAssuming key space is from 1 to 12, the following steps show how to build a Merkle tree. Highlighted boxes indicate inconsistency.\n假设密钥空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。\nStep 1: Divide key space into buckets (4 in our example) as shown in Figure 13. A bucket is used as the root level node to maintain a limited depth of the tree.\n步骤 1：将密钥空间划分为桶（我们示例中为 4 个桶），如图 13 所示。使用桶作为根级节点，以维持树的有限深度。\nFigure 13 图13\nStep 2: Once the buckets are created, hash each key in a bucket using a uniform hashing method (Figure 14).\n步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见图 14）。\nFigure 14 图14\nStep 3: Create a single hash node per bucket (Figure 15).\n步骤 3：每个桶创建一个哈希节点（见图 15）。\nFigure 15 图15\nStep 4: Build the tree upwards till root by calculating hashes of children (Figure 16).\n步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见图 16）。\nFigure 16 图16\nTo compare two Merkle trees, start by comparing the root hashes. If root hashes match, both servers have the same data. If root hashes disagree, then the left child hashes are compared followed by right child hashes. You can traverse the tree to find which buckets are not synchronized and synchronize those buckets only.\n要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。您可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。\nUsing Merkle trees, the amount of data needed to be synchronized is proportional to the differences between the two replicas, and not the amount of data they contain. In real-world systems, the bucket size is quite big. For instance, a possible configuration is one million buckets per one billion keys, so each bucket only contains 1000 keys.\n使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个密钥有一百万个桶，因此每个桶只包含 1000 个密钥。\nHandling data center outage\n处理数据中心宕机\nData center outage could happen due to power outage, network outage, natural disaster, etc. To build a system capable of handling data center outage, it is important to replicate data across multiple data centers. Even if a data center is completely offline, users can still access data through the other data centers.\n数据中心宕机可能因停电、网络中断、自然灾害等原因而发生。为了构建一个能够应对数据中心宕机的系统，跨多个数据中心复制数据至关重要。即使某个数据中心完全离线，用户仍可通过其他数据中心访问数据。\nSystem architecture diagram\n系统架构示意图\nNow that we have discussed different technical considerations in designing a key-value store, we can shift our focus on the architecture diagram, shown in Figure 17.\n既然我们已经讨论了设计关键值存储时的不同技术考量，现在可以将注意力转向图17所示的架构图。\nFigure 17 图17\nMain features of the architecture are listed as follows:\n建筑的主要特点如下：\nClients communicate with the key-value store through simple APIs: get(key) and put(key, value).\n客户端通过简单的 API 与键值存储通信：get（key） 和 put（key， value）。\nA coordinator is a node that acts as a proxy between the client and the key-value store.\n协调器是一个节点，充当客户端与键值存储之间的代理。\nNodes are distributed on a ring using consistent hashing.\n节点通过一致哈希分布在环上。\nThe system is completely decentralized so adding and moving nodes can be automatic.\n系统完全去中心化，因此新增和移动节点可以实现自动化。\nData is replicated at multiple nodes.\n数据在多个节点上复制。\nThere is no single point of failure as every node has the same set of responsibilities.\n没有单一故障点，因为每个节点都有相同的职责。\nAs the design is decentralized, each node performs many tasks as presented in Figure 18.\n由于设计去中心化，每个节点执行许多任务，如图18所示。\nFigure 18 图18\nWrite path 写入路径\nFigure 19 explains what happens after a write request is directed to a specific node. Please note the proposed designs for write/read paths are primary based on the architecture of Cassandra [8].\n图 19 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra [8] 的架构。\nFigure 19 图19\n1. The write request is persisted on a commit log file.\n1. 写入请求被持久化在提交日志文件上。\n2. Data is saved in the memory cache.\n2. 数据被保存在内存缓存中。\n3. When the memory cache is full or reaches a predefined threshold, data is flushed to SSTable [9] on disk. Note: A sorted-string table (SSTable) is a sorted list of \u003ckey, value\u003e pairs. For readers interested in learning more about SStable, refer to the reference material [9].\n3. 当内存缓存满或达到预定义阈值时，数据会被刷新到磁盘上的可 SST 级[9]。注意：排序字符串表（SSTable）是包含\u003c键、值\u003e对的排序列表。对于有兴趣进一步了解 SStable 的读者，请参阅参考资料[9]。\nRead path 读取路径\nAfter a read request is directed to a specific node, it first checks if data is in the memory cache. If so, the data is returned to the client as shown in Figure 20.\n当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如图20所示返回给客户端。\nFigure 20 图20\nIf the data is not in memory, it will be retrieved from the disk instead. We need an efficient way to find out which SSTable contains the key. Bloom filter [10] is commonly used to solve this problem.\n如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含密钥。布隆滤波器[10]常用于解决这个问题。\nThe read path is shown in Figure 21 when data is not in memory.\n当数据不在内存中时，读取路径如图21所示。\nFigure 21 图21\n1. The system first checks if data is in memory. If not, go to step 2.\n1. 系统首先检查数据是否在内存中。如果没有，就进入第二步。\n2. If data is not in memory, the system checks the bloom filter.\n2. 如果数据不在内存中，系统会检查光晕过滤器。\n3. The bloom filter is used to figure out which SSTables might contain the key.\n3. 用于确定哪些 SSTable 可能包含密钥。\n4. SSTables return the result of the data set.\n4. SSTables 返回数据集的结果。\n5. The result of the data set is returned to the client.\n5. 数据集的结果返回给客户端。\nSummary 摘要\nThis chapter covers many concepts and techniques. To refresh your memory, the following table summarizes features and corresponding techniques used for a distributed key-value store.\n本章涵盖许多概念和技巧。为了让你回忆一下，下表总结了分布式键值存储所采用的功能及其相应技术。\nGoal/Problems 目标/问题 Technique 技术 Ability to store big data 存储大数据的能力 Use consistent hashing to spread load across servers 使用一致的哈希在服务器间分摊负载 High availability reads 高可用性读取 Data replication 数据复制\nMulti-datacenter setup 多数据中心设置 Highly available writes 高可用写入 Versioning and conflict resolution with vector clocks 使用向量时钟进行版本控制与冲突解决 Dataset partition 数据集分区 Consistent Hashing 一致性哈希 Incremental scalability 增量可扩展性 Consistent Hashing 一致性哈希 Heterogeneity 异质性 Consistent Hashing 一致性哈希 Tunable consistency 可调一致性 Quorum consensus 谁的同意 Handling temporary failures 处理临时故障 Sloppy quorum and hinted handoff 法定人数疏漏与暗示交接 Handling permanent failures 处理永久性故障 Merkle tree 默克尔树 Handling data center outage 处理数据中心宕机 Cross-datacenter replication 跨数据中心复制 Table 2 表2\nReference materials 参考材料\n[1] Amazon DynamoDB: https://aws.amazon.com/dynamodb/\n[1] Amazon DynamoDB：https://aws.amazon.com/dynamodb/\n[2] memcached: https://memcached.org/\n[2] memcached：https://memcached.org/\n[3] Redis: https://redis.io/\n[3] Redis：https://redis.io/\n[4] Dynamo: Amazon’s Highly Available Key-value Store:\n[4] Dynamo：亚马逊高可用性的关键值存储：\nhttps://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf\n[5] Cassandra: https://cassandra.apache.org/\n[5] 卡珊德拉：https://cassandra.apache.org/\n[6] Bigtable: A Distributed Storage System for Structured Data:\n[6] Bigtable：结构化数据分布式存储系统：\nhttps://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf\n[7] Merkle tree: https://en.wikipedia.org/wiki/Merkle_tree\n[7] Merkle 树：https://en.wikipedia.org/wiki/Merkle_tree\n[8] Cassandra architecture: https://cassandra.apache.org/doc/latest/architecture/\n[8] Cassandra 建筑：https://cassandra.apache.org/doc/latest/architecture/\n[9] SStable: https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/\n[9] SStable：https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/\n[10] Bloom filter https://en.wikipedia.org/wiki/Bloom_filter\n[10] 布隆过滤器 https://en.wikipedia.org/wiki/Bloom_filter","headline":"第 6 章 · 设计键值存储","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch6/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch6/","name":"第 6 章 · 设计键值存储","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Key-value Store\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。","headline":"第 6 章 · 设计键值存储","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch6/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch6/","name":"第 6 章 · 设计键值存储","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 6 章 · 设计键值存储">
 	<meta name="twitter:description" content="ByteByteGo · Design A Key-value Store
-Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
-Design A Key-value Store 设计一个关键值存储
-A key-value store, also referred to as a key-value database, is a non-relational database. Each unique identifier is stored as a key with its associated value. This data pairing is known as a “key-value” pair.
-键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。
-In a key-value pair, the key must be unique, and the value associated with the key can be accessed through the key. Keys can be plain text or hashed values. For performance reasons, a short key works better. What do keys look like? Here are a few examples:
-在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：
-Plain text key: “last_logged_in_at”
-纯文本键：“last_logged_in_at”
-Hashed key: 253DDEC4 哈希密钥：253DDEC4
-The value in a key-value pair can be strings, lists, objects, etc. The value is usually treated as an opaque object in key-value stores, such as Amazon dynamo [1], Memcached [2], Redis [3], etc.
-键值对中的值可以是字符串、列表、对象等。在键值存储中，该值通常被视为不透明对象，例如 Amazon dynamo [1]、Memcached [2]、Redis [3] 等。
-Here is a data snippet in a key-value store:
-以下是键值存储中的一个数据片段：
-key 关键 value 价值 145 john 147 bob 鲍勃 160 julia 朱莉娅 Table 1 表1
-In this chapter, you are asked to design a key-value store that supports the following operations:
-在本章中，您将被要求设计一个支持以下操作的键值存储：
-- put(key, value) // insert “value” associated with “key”
-- put（key， value） // 插入与“key”相关的“value”
-- get(key) // get “value” associated with “key”
-- get（key） // 获取与“key”相关的“值”
-Understand the problem and establish design scope
-理解问题并确定设计范围
-There is no perfect design. Each design achieves a specific balance regarding the tradeoffs of the read, write, and memory usage. Another tradeoff has to be made was between consistency and availability. In this chapter, we design a key-value store that comprises of the following characteristics:
-没有完美的设计。每种设计都在读、写和内存使用方面实现了特定的平衡。另一个必须在一致性和可用性之间做出权衡。在本章中，我们将设计一个包含以下特征的键值存储：
-The size of a key-value pair is small: less than 10 KB.
-键值对的大小很小：小于 10 KB。
-Ability to store big data.
-存储大数据的能力。
-High availability: The system responds quickly, even during failures.
-高可用性：即使在故障发生时，系统也能迅速响应。
-High scalability: The system can be scaled to support large data set.
-高可扩展性：系统可扩展以支持大型数据集。
-Automatic scaling: The addition/deletion of servers should be automatic based on traffic.
-自动扩展：服务器的添加/删除应根据流量自动进行。
-Tunable consistency. 可调一致性。
-Low latency. 低延迟。
-Single server key-value store
-单服务器键值存储
-Developing a key-value store that resides in a single server is easy. An intuitive approach is to store key-value pairs in a hash table, which keeps everything in memory. Even though memory access is fast, fitting everything in memory may be impossible due to the space constraint. Two optimizations can be done to fit more data in a single server:
-开发一个位于单台服务器上的键值存储非常简单。一种直观的方法是将键值对存储在哈希表中，这样所有内容都能保存在内存中。尽管内存访问很快，但由于空间限制，要将所有内容塞进内存中可能几乎不可能。可以进行两种优化，以便在单台服务器中容纳更多数据：
-Data compression 数据压缩
-Store only frequently used data in memory and the rest on disk
-只将常用数据存储在内存中，其余存储在磁盘上
-Even with these optimizations, a single server can reach its capacity very quickly. A distributed key-value store is required to support big data.
-即便经过这些优化，单个服务器也能很快达到其容量。支持大数据需要分布式键值存储。
-Distributed key-value store
-分布式键值存储
-A distributed key-value store is also called a distributed hash table, which distributes key-value pairs across many servers. When designing a distributed system, it is important to understand CAP (Consistency, Availability, Partition Tolerance) theorem.
-分布式键值存储也称为分布式哈希表，它将键值对分配到多个服务器之间。在设计分布式系统时，理解 CAP（C 向量、A 可保性、P 构件容忍）定理非常重要。
-CAP theorem CAP 定理
-CAP theorem states it is impossible for a distributed system to simultaneously provide more than two of these three guarantees: consistency, availability, and partition tolerance. Let us establish a few definitions.
-CAP 定理指出，分布式系统不可能同时提供这三种保证中的超过两项：一致性、可用性和分区容忍度。让我们先确定几个定义。
-Consistency: consistency means all clients see the same data at the same time no matter which node they connect to.
-一致性 ：一致性意味着所有客户端无论连接到哪个节点，都能同时看到相同的数据。
-Availability: availability means any client which requests data gets a response even if some of the nodes are down.
-可用性： 可用性意味着任何请求数据的客户端即使部分节点宕机，也会收到响应。
-Partition Tolerance: a partition indicates a communication break between two nodes. Partition tolerance means the system continues to operate despite network partitions.
-分区容忍： 分区表示两个节点之间的通信中断。分区容忍意味着系统在存在网络分区的情况下仍能继续运行。
-CAP theorem states that one of the three properties must be sacrificed to support 2 of the 3 properties as shown in Figure 1.
-CAP 定理指出，必须牺牲其中一个性质，以支持这三个性质中的两个，如图 1 所示。
-Figure 1 图1
-Nowadays, key-value stores are classified based on the two CAP characteristics they support:
-如今，键值存储是根据它们支持的两个 CAP 特性进行分类的：
-CP (consistency and partition tolerance) systems: a CP key-value store supports consistency and partition tolerance while sacrificing availability.
-CP（一致性与分区容忍）系统 ：CP 键值存储支持一致性和分区容忍，同时牺牲可用性。
-AP (availability and partition tolerance) systems: an AP key-value store supports availability and partition tolerance while sacrificing consistency.
-AP（可用性与分区容忍）系统 ：AP 键值存储支持可用性和分区容忍，同时牺牲一致性。
-CA (consistency and availability) systems: a CA key-value store supports consistency and availability while sacrificing partition tolerance. Since network failure is unavoidable, a distributed system must tolerate network partition. Thus, a CA system cannot exist in real-world applications.
-CA（一致性与可用性）系统 ：CA 键值存储在牺牲分区容差的同时，支持一致性和可用性。由于网络故障不可避免，分布式系统必须容忍网络分区。因此，CA 系统无法在现实应用中存在。
-What you read above is mostly the definition part. To make it easier to understand, let us take a look at some concrete examples. In distributed systems, data is usually replicated multiple times. Assume data are replicated on three replica nodes, n1, n2 and n3 as shown in Figure 2.
-你上面看到的内容主要是定义部分。为了更容易理解，让我们看看一些具体例子。在分布式系统中，数据通常会被复制多次。假设数据复制到三个副本节点上，n1、n2 和 n3，如图 2 所示。
-Ideal situation 理想位置
-In the ideal world, network partition never occurs. Data written to n1 is automatically replicated to n2 and n3. Both consistency and availability are achieved.
-在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。
-Figure 2 图2
-Real-world distributed systems
-现实世界的分布式系统
-In a distributed system, partitions cannot be avoided, and when a partition occurs, we must choose between consistency and availability. In Figure 3, n3 goes down and cannot communicate with n1 and n2. If clients write data to n1 or n2, data cannot be propagated to n3. If data is written to n3 but not propagated to n1 and n2 yet, n1 and n2 would have stale data.
-在分布式系统中，分区无法避免，一旦出现分区，我们必须在一致性和可用性之间做出选择。在图 3 中，n3 下沉，无法与 n1 和 n2 通信。如果客户端将数据写入 n1 或 n2，则数据无法传播到 n3。如果数据写入 n3，但尚未传播到 n1 和 n2，n1 和 n2 的数据就会过时。
-Figure 3 图3
-If we choose consistency over availability (CP system), we must block all write operations to n1 and n2 to avoid data inconsistency among these three servers, which makes the system unavailable. Bank systems usually have extremely high consistent requirements. For example, it is crucial for a bank system to display the most up-to-date balance info. If inconsistency occurs due to a network partition, the bank system returns an error before the inconsistency is resolved.
-如果我们选择一致性而非可用性（CP 系统），必须阻止对 n1 和 n2 的所有写入操作，以避免这三个服务器之间的数据不一致，从而导致系统无法使用。银行系统通常有非常高且一致的要求。例如，银行系统显示最新的余额信息至关重要。如果由于网络分区导致不一致，银行系统会在不一致问题解决前返回错误。
-However, if we choose availability over consistency (AP system), the system keeps accepting reads, even though it might return stale data. For writes, n1 and n2 will keep accepting writes, and data will be synced to n3 when the network partition is resolved.
-然而，如果我们选择可用性而非一致性（AP 系统），系统会持续接受读取，尽管它可能返回过时的数据。对于写入，n1 和 n2 会继续接受写入，当网络分区解析完成时，数据会同步到 n3。
-Choosing the right CAP guarantees that fit your use case is an important step in building a distributed key-value store. You can discuss this with your interviewer and design the system accordingly.
-选择适合您用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。
-System components 系统组件
-In this section, we will discuss the following core components and techniques used to build a key-value store:
-在本节中，我们将讨论构建键值存储所使用的核心组件和技术：
-Data partition 数据分区
-Data replication 数据复制
-Consistency 一致性
-Inconsistency resolution
-不一致解决
-Handling failures 处理故障
-System architecture diagram
-系统架构示意图
-Write path 写入路径
-Read path 读取路径
-The content below is largely based on three popular key-value store systems: Dynamo [4], Cassandra [5], and BigTable [6].
-以下内容主要基于三种流行的键值存储系统：Dynamo [4]、Cassandra [5]和 BigTable [6]。
-Data partition 数据分区
-For large applications, it is infeasible to fit the complete data set in a single server. The simplest way to accomplish this is to split the data into smaller partitions and store them in multiple servers. There are two challenges while partitioning the data:
-对于大型应用来说，无法将完整数据集装入单一服务器。实现这一点最简单的方法是将数据拆分成更小的分区，并存储在多个服务器中。在数据划分过程中存在两个挑战：
-Distribute data across multiple servers evenly.
-将数据均匀分布到多台服务器之间。
-Minimize data movement when nodes are added or removed.
-在添加或移除节点时，尽量减少数据流动。
-Consistent hashing discussed in the previous chapter is a great technique to solve these problems. Let us revisit how consistent hashing works at a high-level.
-前一章讨论的一致性哈希是解决这些问题的一种极佳方法。让我们重新探讨一下一致性哈希在高层次上是如何工作的。
-First, servers are placed on a hash ring. In Figure 4, eight servers, represented by s0, s1, …, s7, are placed on the hash ring.
-首先，服务器被放置在哈希环上。在图 4 中，八台服务器（由 s0、s1、...、s7 表示）放置在哈希环上。
-Next, a key is hashed onto the same ring, and it is stored on the first server encountered while moving in the clockwise direction. For instance, key0 is stored in s1 using this logic.
-接着，将密钥哈希到同一个环上，并在顺时针方向移动时存储在遇到的第一个服务器上。例如，key0 是用这个逻辑存储在 s1 中的。
-Figure 4 图4
-Using consistent hashing to partition data has the following advantages:
-使用一致哈希来分区数据具有以下优势：
-Automatic scaling: servers could be added and removed automatically depending on the load.
-自动扩展： 服务器可根据负载自动添加或移除。
-Heterogeneity: the number of virtual nodes for a server is proportional to the server capacity. For example, servers with higher capacity are assigned with more virtual nodes.
-异构性： 服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。
-Data replication 数据复制
-To achieve high availability and reliability, data must be replicated asynchronously over N servers, where N is a configurable parameter. These N servers are chosen using the following logic: after a key is mapped to a position on the hash ring, walk clockwise from that position and choose the first N servers on the ring to store data copies. In Figure 5 (N = 3), key0 is replicated at s1, s2, and s3.
-为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将密钥映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在图 5（N = 3）中，key0 在 s1、s2 和 s3 处被复制。
-Figure 5 图 5
-With virtual nodes, the first N nodes on the ring may be owned by fewer than N physical servers. To avoid this issue, we only choose unique servers while performing the clockwise walk logic.
-对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。
-Nodes in the same data center often fail at the same time due to power outages, network issues, natural disasters, etc. For better reliability, replicas are placed in distinct data centers, and data centers are connected through high-speed networks.
-同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。
-Consistency 一致性
-Since data is replicated at multiple nodes, it must be synchronized across replicas. Quorum consensus can guarantee consistency for both read and write operations. Let us establish a few definitions first.
-由于数据在多个节点上复制，因此必须在多个副本之间同步。法定人数共识可以保证读写操作的一致性。让我们先定义几个定义。
-N = The number of replicas
-N = 副本数量
-W = A write quorum of size W. For a write operation to be considered as successful, write operation must be acknowledged from W replicas.
-W = 写入法定人数为 W。要将写入操作视为成功，写入操作必须从 W 个副本获得确认。
-R = A read quorum of size R. For a read operation to be considered as successful, read operation must wait for responses from at least R replicas.
-R = 规模为 R 的读法定人数。要将读取操作视为成功，必须等待至少 R 个副本的响应。
-Consider the following example shown in Figure 6 with N = 3.
-考虑图 6 中 N=3 的示例。
-Figure 6 (ACK = acknowledgement)
-图 6（ACK = 确认）
-W = 1 does not mean data is written on one server. For instance, with the configuration in Figure 6, data is replicated at s0, s1, and s2. W = 1 means that the coordinator must receive at least one acknowledgment before the write operation is considered as successful. For instance, if we get an acknowledgment from s1, we no longer need to wait for acknowledgements from s0 and s2. A coordinator acts as a proxy between the client and the nodes.
-W = 1 并不意味着数据写入在同一台服务器上。例如，在图 6 中的配置中，数据在 s0、s1 和 s2 处被复制。W = 1 表示协调者必须至少收到一次确认，写入操作才被视为成功。例如，如果我们从 s1 收到确认，就不必再等待来自 s0 和 s2 的确认。协调者充当客户端与节点之间的代理角色。
-The configuration of W, R and N is a typical tradeoff between latency and consistency. If W = 1 or R = 1, an operation is returned quickly because a coordinator only needs to wait for a response from any of the replicas. If W or R &gt; 1, the system offers better consistency; however, the query will be slower because the coordinator must wait for the response from the slowest replica.
-W、R 和 N 的配置是延迟与一致性之间的典型权衡。如果 W = 1 或 R = 1，则操作会很快返回，因为协调者只需等待任一副本的响应。如果 W 或 R &gt; 1，系统能提供更好的一致性;然而，查询速度会变慢，因为协调者必须等待最慢副本的响应。
-If W &#43; R &gt; N, strong consistency is guaranteed because there must be at least one overlapping node that has the latest data to ensure consistency.
-如果 W &#43; R &gt; N，则强一致性是有保证的，因为必须至少存在一个重叠节点，并且拥有最新数据以确保一致性。
-How to configure N, W, and R to fit our use cases? Here are some of the possible setups:
-如何配置 N、W 和 R 以适应我们的使用场景？以下是一些可能的设置：
-If R = 1 and W = N, the system is optimized for a fast read.
-如果 R = 1 且 W = N，系统就优化为快速读取。
-If W = 1 and R = N, the system is optimized for fast write.
-如果 W = 1 且 R = N，系统就为快速写入进行了优化。
-If W &#43; R &gt; N, strong consistency is guaranteed (Usually N = 3, W = R = 2).
-如果 W &#43; R &gt; N，则保证强一致性（通常为 N = 3，W = R = 2）。
-If W &#43; R &lt;= N, strong consistency is not guaranteed.
-如果 W &#43; R &lt;= N，则不保证强一致性。
-Depending on the requirement, we can tune the values of W, R, N to achieve the desired level of consistency.
-根据需求，我们可以调整 W、R、N 的数值，以达到所需的一致性水平。
-Consistency models 一致性模型
-Consistency model is other important factor to consider when designing a key-value store. A consistency model defines the degree of data consistency, and a wide spectrum of possible consistency models exist:
-一致性模型是设计关键值存储时需要考虑的另一个重要因素。一致性模型定义了数据一致性的程度，存在广泛的相容性模型：
-Strong consistency: any read operation returns a value corresponding to the result of the most updated write data item. A client never sees out-of-date data.
-强一致性：任何读取操作都会返回与最新写入数据项结果相对应的值。客户永远不会看到过时的数据。
-Weak consistency: subsequent read operations may not see the most updated value.
-一致性较弱：后续读取操作可能看不到最新值。
-Eventual consistency: this is a specific form of weak consistency. Given enough time, all updates are propagated, and all replicas are consistent.
-最终一致性：这是一种弱一致性的具体形式。只要有足够时间，所有更新都会被传播，所有副本都是一致的。
-Strong consistency is usually achieved by forcing a replica not to accept new reads/writes until every replica has agreed on current write. This approach is not ideal for highly available systems because it could block new operations. Dynamo and Cassandra adopt eventual consistency, which is our recommended consistency model for our key-value store. From concurrent writes, eventual consistency allows inconsistent values to enter the system and force the client to read the values to reconcile. The next section explains how reconciliation works with versioning.
-强一致性通常通过强制副本在所有副本都同意当前写入前不接受新的读写来实现。这种方法对于高可用系统来说并不理想，因为它可能会阻断新的操作。Dynamo 和 Cassandra 采用了最终一致性模式，这是我们推荐的键值存储一致性模型。通过并发写入，最终一致性允许不一致的值进入系统，迫使客户端读取这些值进行对应。下一节将解释与版本控制相关的对账工作原理。
-Inconsistency resolution: versioning
-不一致解决：版本控制
-Replication gives high availability but causes inconsistencies among replicas. Versioning and vector locks are used to solve inconsistency problems. Versioning means treating each data modification as a new immutable version of data. Before we talk about versioning, let us use an example to explain how inconsistency happens:
-复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：
-As shown in Figure 7, both replica nodes n1 and n2 have the same value. Let us call this value the original value. Server 1 and server 2 get the same value for get(“name”) operation.
-如图 7 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。
-Figure 7 图7
-Next, server 1 changes the name to “johnSanFrancisco”, and server 2 changes the name to “johnNewYork” as shown in Figure 8. These two changes are performed simultaneously. Now, we have conflicting values, called versions v1 and v2.
-接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如图 8 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。
-Figure 8 图8
-In this example, the original value could be ignored because the modifications were based on it. However, there is no clear way to resolve the conflict of the last two versions. To resolve this issue, we need a versioning system that can detect conflicts and reconcile conflicts. A vector clock is a common technique to solve this problem. Let us examine how vector clocks work.
-在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看矢量时钟是如何工作的。
-A vector clock is a [server, version] pair associated with a data item. It can be used to check if one version precedes, succeeds, or in conflict with others.
-矢量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。
-Assume a vector clock is represented by D([S1, v1], [S2, v2], …, [Sn, vn]), where D is a data item, v1 is a version counter, and s1 is a server number, etc. If data item D is written to server Si, the system must perform one of the following tasks.
-假设向量时钟由 D（[S1， v1]， [S2， v2]， ...， [Sn， vn]） 表示，其中 D 是一个数据项，v1 是一个版本计数器，而 s1 是一个服务器编号，依此类推。如果数据项 D 写入服务器 Si，系统必须执行以下任务之一。
-Increment vi if [Si, vi] exists.
-如果存在 [Si， vi] 则增量 vi。
-Otherwise, create a new entry [Si, 1].
-否则，请创建新条目 [Si， 1]。
-The above abstract logic is explained with a concrete example as shown in Figure 9.
-上述抽象逻辑通过图9所示的具体例子加以解释。
-Figure 9 图9
-1. A client writes a data item D1 to the system, and the write is handled by server Sx, which now has the vector clock D1[(Sx, 1)].
-1. 客户端向系统写入数据项 D1，写入由服务器 Sx 处理，Sx 现在拥有向量时钟 D1[（Sx， 1）]。
-2. Another client reads the latest D1, updates it to D2, and writes it back. D2 descends from D1 so it overwrites D1. Assume the write is handled by the same server Sx, which now has vector clock D2([Sx, 2]).
-2. 另一个客户端读取最新的 D1，将其更新为 D2，然后写回。D2 是从 D1 衍生出来的，所以它会覆盖 D1。假设写入由同一服务器 Sx 处理，该服务器现在拥有向量时钟 D2（[Sx， 2]））。
-3. Another client reads the latest D2, updates it to D3, and writes it back. Assume the write is handled by server Sy, which now has vector clock D3([Sx, 2], [Sy, 1])).
-3. 另一个客户端读取最新的 D2，更新为 D3，然后再写回。假设写入由服务器 Sy 处理，其向量时钟为 D3（[Sx， 2]， [Sy， 1]））。
-4. Another client reads the latest D2, updates it to D4, and writes it back. Assume the write is handled by server Sz, which now has D4([Sx, 2], [Sz, 1])).
-4. 另一个客户端读取最新的 D2，更新为 D4，然后写回它。假设写入由服务器 Sz 处理，该服务器现在有 D4（[Sx， 2]， [Sz， 1]））。
-5. When another client reads D3 and D4, it discovers a conflict, which is caused by data item D2 being modified by both Sy and Sz. The conflict is resolved by the client and updated data is sent to the server. Assume the write is handled by Sx, which now has D5([Sx, 3], [Sy, 1], [Sz, 1]). We will explain how to detect conflict shortly.
-5. 当另一个客户端读取 D3 和 D4 时，发现冲突，这是由于数据项 D2 同时被 Sy 和 Sz 修改引起的。冲突由客户端解决，更新后的数据会发送到服务器。假设写入由 Sx 处理，现在 Sx 具有 D5（[Sx， 3]， [Sy， 1]， [Sz， 1]）。 我们稍后会解释如何发现冲突。
-Using vector clocks, it is easy to tell that a version X is an ancestor (i.e. no conflict) of version Y if the version counters for each participant in the vector clock of Y is greater than or equal to the ones in version X. For example, the vector clock D([s0, 1], [s1, 1])] is an ancestor of D([s0, 1], [s1, 2]). Therefore, no conflict is recorded.
-利用向量时钟，如果 Y 的向量时钟中每个参与者的版本计数器大于或等于版本 X 的计数器，那么就很容易判断版本 X 是版本 Y 的祖先（即无冲突）。 例如，向量时钟 D（[s0， 1]， [s1， 1]）] 是 D（[s0， 1]， [s1， 2]） 的祖先。因此，没有任何冲突记录。
-Similarly, you can tell that a version X is a sibling (i.e., a conflict exists) of Y if there is any participant in Y&#39;s vector clock who has a counter that is less than its corresponding counter in X. For example, the following two vector clocks indicate there is a conflict: D([s0, 1], [s1, 2]) and D([s0, 2], [s1, 1]).
-同样，如果 Y 的向量时钟中存在任何一个计数器小于 X 中对应计数器的计数器，那么你就可以判断，版本 X 是 Y 的兄弟节点（即存在冲突）。例如，以下两个向量时钟表示存在冲突：D（[s0， 1]， [s1， 2]） 和 D（[s0， 2]， [s1， 1]）。
-Even though vector clocks can resolve conflicts, there are two notable downsides. First, vector clocks add complexity to the client because it needs to implement conflict resolution logic.
-尽管矢量时钟可以解决冲突，但仍有两个显著缺点。首先，向量时钟会给客户端带来复杂性，因为它需要实现冲突解决逻辑。
-Second, the [server: version] pairs in the vector clock could grow rapidly. To fix this problem, we set a threshold for the length, and if it exceeds the limit, the oldest pairs are removed. This can lead to inefficiencies in reconciliation because the descendant relationship cannot be determined accurately. However, based on Dynamo paper [4], Amazon has not yet encountered this problem in production; therefore, it is probably an acceptable solution for most companies.
-其次，向量时钟中的 [服务器：版本] 对可能会快速增长。为解决这个问题，我们设定长度阈值，如果超过限制，则移除最早的对。这可能导致调和效率低下，因为无法准确确定后代关系。然而，根据 Dynamo 纸张[4]的数据，亚马逊在生产阶段尚未遇到过这一问题;因此，这对大多数公司来说可能是可接受的解决方案。
-Handling failures 处理故障
-As with any large system at scale, failures are not only inevitable but common. Handling failure scenarios is very important. In this section, we first introduce techniques to detect failures. Then, we go over common failure resolution strategies.
-像任何大型大规模系统一样，故障不仅不可避免，而且很常见。处理失败情景非常重要。在本节中，我们首先介绍检测故障的技术。然后，我们会讨论共同的失败解决策略。
-Failure detection 故障检测
-In a distributed system, it is insufficient to believe that a server is down because another server says so. Usually, it requires at least two independent sources of information to mark a server down.
-在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做标记，至少需要两个独立的信息来源。
-As shown in Figure 10, all-to-all multicasting is a straightforward solution. However, this is inefficient when many servers are in the system.
-如图10所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。
-Figure 10 图10
-A better solution is to use decentralized failure detection methods like gossip protocol. Gossip protocol works as follows:
-更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：
-Each node maintains a node membership list, which contains member IDs and heartbeat counters.
-每个节点维护一个节点成员列表，其中包含成员 ID 和心跳计数器。
-Each node periodically increments its heartbeat counter.
-每个节点都会定期递增其心跳计数器。
-Each node periodically sends heartbeats to a set of random nodes, which in turn propagate to another set of nodes.
-每个节点定期向一组随机节点发送心跳，这些节点再传播到另一组节点。
-Once nodes receive heartbeats, membership list is updated to the latest info.
-一旦节点收到心跳信号，成员列表就会更新为最新信息。
-•If the heartbeat has not increased for more than predefined periods, the member is considered as offline.
-•如果心跳未超过预先定义的时间增加，则该成员被视为离线。
-Figure 11 图11
-As shown in Figure 11:
-如图11所示：
-Node s0 maintains a node membership list shown on the left side.
-节点 s0 维护一个节点成员列表，如左侧所示。
-Node s0 notices that node s2’s (member ID = 2) heartbeat counter has not increased for a long time.
-节点 s0 注意到节点 s2（成员 ID = 2）的心跳计数器长时间未增加。
-Node s0 sends heartbeats that include s2’s info to a set of random nodes. Once other nodes confirm that s2’s heartbeat counter has not been updated for a long time, node s2 is marked down, and this information is propagated to other nodes.
-节点 s0 会将包含 s2 信息的心跳发送给一组随机节点。一旦其他节点确认 s2 的心跳计数器长时间未更新，s2 就会被标记，并将该信息传播给其他节点。
-Handling temporary failures
-处理临时故障
-After failures have been detected through the gossip protocol, the system needs to deploy certain mechanisms to ensure availability. In the strict quorum approach, read and write operations could be blocked as illustrated in the quorum consensus section.
-在通过八卦协议检测到故障后，系统需要部署特定机制以确保可用性。在严格的法定人数方法中，读写操作可以被阻止，如法定人数共识部分所示。
-A technique called “sloppy quorum” [4] is used to improve availability. Instead of enforcing the quorum requirement, the system chooses the first W healthy servers for writes and first R healthy servers for reads on the hash ring. Offline servers are ignored.
-一种称为“马虎法定人数”[4]的技术用于提高可用性。系统不强制执行法定人数要求，而是选择前 W 个健康服务器进行写入，选择第一个 R 个健康服务器进行哈希环的读取。离线服务器被忽略。
-If a server is unavailable due to network or server failures, another server will process requests temporarily. When the down server is up, changes will be pushed back to achieve data consistency. This process is called hinted handoff. Since s2 is unavailable in Figure 12, reads and writes will be handled by s3 temporarily. When s2 comes back online, s3 will hand the data back to s2.
-如果因网络或服务器故障导致服务器不可用，另一台服务器将临时处理请求。当服务器宕机时，更改会被推回以实现数据一致性。这一过程称为提示切换。由于图 12 中 s2 不可用，读写工作暂时由 s3 处理。当 s2 重新上线时，s3 会把数据交还给 s2。
-Figure 12 图12
-Handling permanent failures
-处理永久性故障
-Hinted handoff is used to handle temporary failures. What if a replica is permanently unavailable? To handle such a situation, we implement an anti-entropy protocol to keep replicas in sync. Anti-entropy involves comparing each piece of data on replicas and updating each replica to the newest version. A Merkle tree is used for inconsistency detection and minimizing the amount of data transferred.
-提示切换用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。
-Quoted from Wikipedia [7]: “A hash tree or Merkle tree is a tree in which every non-leaf node is labeled with the hash of the labels or values (in case of leaves) of its child nodes. Hash trees allow efficient and secure verification of the contents of large data structures”.
-引用自维基百科[7]：“哈希树或默克尔树是一种树，其中每个非叶节点都以其子节点的标签或值（叶节点的例）的哈希值标记。哈希树允许高效且安全地验证大型数据结构的内容。”
-Assuming key space is from 1 to 12, the following steps show how to build a Merkle tree. Highlighted boxes indicate inconsistency.
-假设密钥空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。
-Step 1: Divide key space into buckets (4 in our example) as shown in Figure 13. A bucket is used as the root level node to maintain a limited depth of the tree.
-步骤 1：将密钥空间划分为桶（我们示例中为 4 个桶），如图 13 所示。使用桶作为根级节点，以维持树的有限深度。
-Figure 13 图13
-Step 2: Once the buckets are created, hash each key in a bucket using a uniform hashing method (Figure 14).
-步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见图 14）。
-Figure 14 图14
-Step 3: Create a single hash node per bucket (Figure 15).
-步骤 3：每个桶创建一个哈希节点（见图 15）。
-Figure 15 图15
-Step 4: Build the tree upwards till root by calculating hashes of children (Figure 16).
-步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见图 16）。
-Figure 16 图16
-To compare two Merkle trees, start by comparing the root hashes. If root hashes match, both servers have the same data. If root hashes disagree, then the left child hashes are compared followed by right child hashes. You can traverse the tree to find which buckets are not synchronized and synchronize those buckets only.
-要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。您可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。
-Using Merkle trees, the amount of data needed to be synchronized is proportional to the differences between the two replicas, and not the amount of data they contain. In real-world systems, the bucket size is quite big. For instance, a possible configuration is one million buckets per one billion keys, so each bucket only contains 1000 keys.
-使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个密钥有一百万个桶，因此每个桶只包含 1000 个密钥。
-Handling data center outage
-处理数据中心宕机
-Data center outage could happen due to power outage, network outage, natural disaster, etc. To build a system capable of handling data center outage, it is important to replicate data across multiple data centers. Even if a data center is completely offline, users can still access data through the other data centers.
-数据中心宕机可能因停电、网络中断、自然灾害等原因而发生。为了构建一个能够应对数据中心宕机的系统，跨多个数据中心复制数据至关重要。即使某个数据中心完全离线，用户仍可通过其他数据中心访问数据。
-System architecture diagram
-系统架构示意图
-Now that we have discussed different technical considerations in designing a key-value store, we can shift our focus on the architecture diagram, shown in Figure 17.
-既然我们已经讨论了设计关键值存储时的不同技术考量，现在可以将注意力转向图17所示的架构图。
-Figure 17 图17
-Main features of the architecture are listed as follows:
-建筑的主要特点如下：
-Clients communicate with the key-value store through simple APIs: get(key) and put(key, value).
-客户端通过简单的 API 与键值存储通信：get（key） 和 put（key， value）。
-A coordinator is a node that acts as a proxy between the client and the key-value store.
-协调器是一个节点，充当客户端与键值存储之间的代理。
-Nodes are distributed on a ring using consistent hashing.
-节点通过一致哈希分布在环上。
-The system is completely decentralized so adding and moving nodes can be automatic.
-系统完全去中心化，因此新增和移动节点可以实现自动化。
-Data is replicated at multiple nodes.
-数据在多个节点上复制。
-There is no single point of failure as every node has the same set of responsibilities.
-没有单一故障点，因为每个节点都有相同的职责。
-As the design is decentralized, each node performs many tasks as presented in Figure 18.
-由于设计去中心化，每个节点执行许多任务，如图18所示。
-Figure 18 图18
-Write path 写入路径
-Figure 19 explains what happens after a write request is directed to a specific node. Please note the proposed designs for write/read paths are primary based on the architecture of Cassandra [8].
-图 19 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra [8] 的架构。
-Figure 19 图19
-1. The write request is persisted on a commit log file.
-1. 写入请求被持久化在提交日志文件上。
-2. Data is saved in the memory cache.
-2. 数据被保存在内存缓存中。
-3. When the memory cache is full or reaches a predefined threshold, data is flushed to SSTable [9] on disk. Note: A sorted-string table (SSTable) is a sorted list of &lt;key, value&gt; pairs. For readers interested in learning more about SStable, refer to the reference material [9].
-3. 当内存缓存满或达到预定义阈值时，数据会被刷新到磁盘上的可 SST 级[9]。注意：排序字符串表（SSTable）是包含&lt;键、值&gt;对的排序列表。对于有兴趣进一步了解 SStable 的读者，请参阅参考资料[9]。
-Read path 读取路径
-After a read request is directed to a specific node, it first checks if data is in the memory cache. If so, the data is returned to the client as shown in Figure 20.
-当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如图20所示返回给客户端。
-Figure 20 图20
-If the data is not in memory, it will be retrieved from the disk instead. We need an efficient way to find out which SSTable contains the key. Bloom filter [10] is commonly used to solve this problem.
-如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含密钥。布隆滤波器[10]常用于解决这个问题。
-The read path is shown in Figure 21 when data is not in memory.
-当数据不在内存中时，读取路径如图21所示。
-Figure 21 图21
-1. The system first checks if data is in memory. If not, go to step 2.
-1. 系统首先检查数据是否在内存中。如果没有，就进入第二步。
-2. If data is not in memory, the system checks the bloom filter.
-2. 如果数据不在内存中，系统会检查光晕过滤器。
-3. The bloom filter is used to figure out which SSTables might contain the key.
-3. 用于确定哪些 SSTable 可能包含密钥。
-4. SSTables return the result of the data set.
-4. SSTables 返回数据集的结果。
-5. The result of the data set is returned to the client.
-5. 数据集的结果返回给客户端。
-Summary 摘要
-This chapter covers many concepts and techniques. To refresh your memory, the following table summarizes features and corresponding techniques used for a distributed key-value store.
-本章涵盖许多概念和技巧。为了让你回忆一下，下表总结了分布式键值存储所采用的功能及其相应技术。
-Goal/Problems 目标/问题 Technique 技术 Ability to store big data 存储大数据的能力 Use consistent hashing to spread load across servers 使用一致的哈希在服务器间分摊负载 High availability reads 高可用性读取 Data replication 数据复制
-Multi-datacenter setup 多数据中心设置 Highly available writes 高可用写入 Versioning and conflict resolution with vector clocks 使用向量时钟进行版本控制与冲突解决 Dataset partition 数据集分区 Consistent Hashing 一致性哈希 Incremental scalability 增量可扩展性 Consistent Hashing 一致性哈希 Heterogeneity 异质性 Consistent Hashing 一致性哈希 Tunable consistency 可调一致性 Quorum consensus 谁的同意 Handling temporary failures 处理临时故障 Sloppy quorum and hinted handoff 法定人数疏漏与暗示交接 Handling permanent failures 处理永久性故障 Merkle tree 默克尔树 Handling data center outage 处理数据中心宕机 Cross-datacenter replication 跨数据中心复制 Table 2 表2
-Reference materials 参考材料
-[1] Amazon DynamoDB: https://aws.amazon.com/dynamodb/
-[1] Amazon DynamoDB：https://aws.amazon.com/dynamodb/
-[2] memcached: https://memcached.org/
-[2] memcached：https://memcached.org/
-[3] Redis: https://redis.io/
-[3] Redis：https://redis.io/
-[4] Dynamo: Amazon’s Highly Available Key-value Store:
-[4] Dynamo：亚马逊高可用性的关键值存储：
-https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
-[5] Cassandra: https://cassandra.apache.org/
-[5] 卡珊德拉：https://cassandra.apache.org/
-[6] Bigtable: A Distributed Storage System for Structured Data:
-[6] Bigtable：结构化数据分布式存储系统：
-https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf
-[7] Merkle tree: https://en.wikipedia.org/wiki/Merkle_tree
-[7] Merkle 树：https://en.wikipedia.org/wiki/Merkle_tree
-[8] Cassandra architecture: https://cassandra.apache.org/doc/latest/architecture/
-[8] Cassandra 建筑：https://cassandra.apache.org/doc/latest/architecture/
-[9] SStable: https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/
-[9] SStable：https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/
-[10] Bloom filter https://en.wikipedia.org/wiki/Bloom_filter
-[10] 布隆过滤器 https://en.wikipedia.org/wiki/Bloom_filter">
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+键值对与操作 键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -1206,7 +135,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=25d145d604"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=7502b3d0d2"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -1347,7 +276,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=25d145d604" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=7502b3d0d2" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -1360,7 +289,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=25d145d604" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=7502b3d0d2" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -1368,7 +297,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=25d145d604" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=7502b3d0d2" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -1376,7 +305,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=25d145d604" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=7502b3d0d2" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -1384,7 +313,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=25d145d604" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=7502b3d0d2" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -1392,7 +321,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=25d145d604" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=7502b3d0d2" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -1400,7 +329,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=25d145d604" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=7502b3d0d2" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -1408,7 +337,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=25d145d604" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=7502b3d0d2" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -1416,7 +345,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=25d145d604" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=7502b3d0d2" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -1424,7 +353,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=25d145d604" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=7502b3d0d2" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -1432,7 +361,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=25d145d604" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=7502b3d0d2" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -1440,7 +369,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=25d145d604" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=7502b3d0d2" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -1448,7 +377,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=25d145d604" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=7502b3d0d2" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -1456,7 +385,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=25d145d604" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=7502b3d0d2" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -1464,7 +393,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=25d145d604" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=7502b3d0d2" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -2045,441 +974,7 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
 		
 </header>
 	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-key-value-store">ByteByteGo · Design A Key-value Store</a></p>
-<p class="study-links"><a href="/design-notes/cases/ch6/#word-original">Word 正文</a> <a href="/design-notes/cases/ch6/#review">术语速查</a> <a href="/design-notes/cases/ch6/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch6/#study-points">知识点清单</a> <a href="/design-notes/cases/ch6/#relations">逻辑关系</a> <a href="/design-notes/cases/ch6/#mixups">易混淆点</a> <a href="/design-notes/cases/ch6/#takeaway">一句话总结</a></p>
-<h2 id="word-original">Word 正文完整对照<a class="td-heading-self-link" href="#word-original" aria-label="链接到此标题"></a>
-</h2>
-<div class="word-original">
-<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
-<p data-word-paragraph="1">Design A Key-value Store  设计一个关键值存储</p>
-<p data-word-paragraph="2">A key-value store, also referred to as a key-value database, is a non-relational database. Each unique identifier is stored as a key with its associated value. This data pairing is known as a “key-value” pair.<br>
-键值存储，也称为键值数据库，是一种非关系型数据库。每个唯一标识符都作为一个与其关联值的键存储。这种数据配对被称为“键值”对。</p>
-<p data-word-paragraph="3">In a key-value pair, the key must be unique, and the value associated with the key can be accessed through the key. Keys can be plain text or hashed values. For performance reasons, a short key works better. What do keys look like? Here are a few examples:<br>
-在键值对中，键必须唯一，且与键关联的值可以通过键访问。键可以是纯文本或哈希值。出于性能考虑，短键效果更好。钥匙长什么样？以下是一些例子：</p>
-<p data-word-paragraph="4">Plain text key: “last_logged_in_at”<br>
-纯文本键：“last_logged_in_at”</p>
-<p data-word-paragraph="5">Hashed key: 253DDEC4  哈希密钥：253DDEC4</p>
-<p data-word-paragraph="6">The value in a key-value pair can be strings, lists, objects, etc. The value is usually treated as an opaque object in key-value stores, such as Amazon dynamo [1], Memcached [2], Redis [3], etc.<br>
-键值对中的值可以是字符串、列表、对象等。在键值存储中，该值通常被视为不透明对象，例如 Amazon dynamo [1]、Memcached [2]、Redis [3] 等。</p>
-<p data-word-paragraph="7">Here is a data snippet in a key-value store:<br>
-以下是键值存储中的一个数据片段：</p>
-<table class="word-original-table">
-<tr>
-<td>key  关键</td>
-<td>value  价值</td>
-</tr>
-<tr>
-<td>145</td>
-<td>john</td>
-</tr>
-<tr>
-<td>147</td>
-<td>bob  鲍勃</td>
-</tr>
-<tr>
-<td>160</td>
-<td>julia  朱莉娅</td>
-</tr>
-</table>
-<p data-word-paragraph="8">Table 1  表1</p>
-<p data-word-paragraph="9">In this chapter, you are asked to design a key-value store that supports the following operations:<br>
-在本章中，您将被要求设计一个支持以下操作的键值存储：</p>
-<p data-word-paragraph="10">- put(key, value) // insert “value” associated with “key”<br>
-- put（key， value） // 插入与“key”相关的“value”</p>
-<p data-word-paragraph="11">- get(key) // get “value” associated with “key”<br>
-- get（key） // 获取与“key”相关的“值”</p>
-<p data-word-paragraph="12">Understand the problem and establish design scope<br>
-理解问题并确定设计范围</p>
-<p data-word-paragraph="13">There is no perfect design. Each design achieves a specific balance regarding the tradeoffs of the read, write, and memory usage. Another tradeoff has to be made was between consistency and availability. In this chapter, we design a key-value store that comprises of the following characteristics:<br>
-没有完美的设计。每种设计都在读、写和内存使用方面实现了特定的平衡。另一个必须在一致性和可用性之间做出权衡。在本章中，我们将设计一个包含以下特征的键值存储：</p>
-<p data-word-paragraph="14">The size of a key-value pair is small: less than 10 KB.<br>
-键值对的大小很小：小于 10 KB。</p>
-<p data-word-paragraph="15">Ability to store big data.<br>
-存储大数据的能力。</p>
-<p data-word-paragraph="16">High availability: The system responds quickly, even during failures.<br>
-高可用性：即使在故障发生时，系统也能迅速响应。</p>
-<p data-word-paragraph="17">High scalability: The system can be scaled to support large data set.<br>
-高可扩展性：系统可扩展以支持大型数据集。</p>
-<p data-word-paragraph="18">Automatic scaling: The addition/deletion of servers should be automatic based on traffic.<br>
-自动扩展：服务器的添加/删除应根据流量自动进行。</p>
-<p data-word-paragraph="19">Tunable consistency.  可调一致性。</p>
-<p data-word-paragraph="20">Low latency.  低延迟。</p>
-<p data-word-paragraph="21">Single server key-value store<br>
-单服务器键值存储</p>
-<p data-word-paragraph="22">Developing a key-value store that resides in a single server is easy. An intuitive approach is to store key-value pairs in a hash table, which keeps everything in memory. Even though memory access is fast, fitting everything in memory may be impossible due to the space constraint. Two optimizations can be done to fit more data in a single server:<br>
-开发一个位于单台服务器上的键值存储非常简单。一种直观的方法是将键值对存储在哈希表中，这样所有内容都能保存在内存中。尽管内存访问很快，但由于空间限制，要将所有内容塞进内存中可能几乎不可能。可以进行两种优化，以便在单台服务器中容纳更多数据：</p>
-<p data-word-paragraph="23">Data compression  数据压缩</p>
-<p data-word-paragraph="24">Store only frequently used data in memory and the rest on disk<br>
-只将常用数据存储在内存中，其余存储在磁盘上</p>
-<p data-word-paragraph="25">Even with these optimizations, a single server can reach its capacity very quickly. A distributed key-value store is required to support big data.<br>
-即便经过这些优化，单个服务器也能很快达到其容量。支持大数据需要分布式键值存储。</p>
-<p data-word-paragraph="26">Distributed key-value store<br>
-分布式键值存储</p>
-<p data-word-paragraph="27">A distributed key-value store is also called a distributed hash table, which distributes key-value pairs across many servers. When designing a distributed system, it is important to understand CAP (Consistency, Availability, Partition Tolerance) theorem.<br>
-分布式键值存储也称为分布式哈希表，它将键值对分配到多个服务器之间。在设计分布式系统时，理解 CAP（C 向量、A 可保性、P 构件容忍）定理非常重要。</p>
-<p data-word-paragraph="28">CAP theorem  CAP 定理</p>
-<p data-word-paragraph="29">CAP theorem states it is impossible for a distributed system to simultaneously provide more than two of these three guarantees: consistency, availability, and partition tolerance. Let us establish a few definitions.<br>
-CAP 定理指出，分布式系统不可能同时提供这三种保证中的超过两项：一致性、可用性和分区容忍度。让我们先确定几个定义。</p>
-<p data-word-paragraph="30">Consistency: consistency means all clients see the same data at the same time no matter which node they connect to.<br>
-一致性 ：一致性意味着所有客户端无论连接到哪个节点，都能同时看到相同的数据。</p>
-<p data-word-paragraph="31">Availability: availability means any client which requests data gets a response even if some of the nodes are down.<br>
-可用性： 可用性意味着任何请求数据的客户端即使部分节点宕机，也会收到响应。</p>
-<p data-word-paragraph="32">Partition Tolerance: a partition indicates a communication break between two nodes. Partition tolerance means the system continues to operate despite network partitions.<br>
-分区容忍： 分区表示两个节点之间的通信中断。分区容忍意味着系统在存在网络分区的情况下仍能继续运行。</p>
-<p data-word-paragraph="33">CAP theorem states that one of the three properties must be sacrificed to support 2 of the 3 properties as shown in Figure 1.<br>
-CAP 定理指出，必须牺牲其中一个性质，以支持这三个性质中的两个，如图 1 所示。</p>
-<p data-word-paragraph="34">Figure 1  图1</p>
-<p data-word-paragraph="35">Nowadays, key-value stores are classified based on the two CAP characteristics they support:<br>
-如今，键值存储是根据它们支持的两个 CAP 特性进行分类的：</p>
-<p data-word-paragraph="36">CP (consistency and partition tolerance) systems: a CP key-value store supports consistency and partition tolerance while sacrificing availability.<br>
-CP（一致性与分区容忍）系统 ：CP 键值存储支持一致性和分区容忍，同时牺牲可用性。</p>
-<p data-word-paragraph="37">AP (availability and partition tolerance) systems: an AP key-value store supports availability and partition tolerance while sacrificing consistency.<br>
-AP（可用性与分区容忍）系统 ：AP 键值存储支持可用性和分区容忍，同时牺牲一致性。</p>
-<p data-word-paragraph="38">CA (consistency and availability) systems: a CA key-value store supports consistency and availability while sacrificing partition tolerance. Since network failure is unavoidable, a distributed system must tolerate network partition. Thus, a CA system cannot exist in real-world applications.<br>
-CA（一致性与可用性）系统 ：CA 键值存储在牺牲分区容差的同时，支持一致性和可用性。由于网络故障不可避免，分布式系统必须容忍网络分区。因此，CA 系统无法在现实应用中存在。</p>
-<p data-word-paragraph="39">What you read above is mostly the definition part. To make it easier to understand, let us take a look at some concrete examples. In distributed systems, data is usually replicated multiple times. Assume data are replicated on three replica nodes, n1, n2 and n3 as shown in Figure 2.<br>
-你上面看到的内容主要是定义部分。为了更容易理解，让我们看看一些具体例子。在分布式系统中，数据通常会被复制多次。假设数据复制到三个副本节点上，n1、n2 和 n3，如图 2 所示。</p>
-<p data-word-paragraph="40">Ideal situation  理想位置</p>
-<p data-word-paragraph="41">In the ideal world, network partition never occurs. Data written to n1 is automatically replicated to n2 and n3. Both consistency and availability are achieved.<br>
-在理想情况下，网络分区永远不会发生。写入 n1 的数据会自动复制到 n2 和 n3。既实现了一致性，也实现了可用性。</p>
-<p data-word-paragraph="42">Figure 2  图2</p>
-<p data-word-paragraph="43">Real-world distributed systems<br>
-现实世界的分布式系统</p>
-<p data-word-paragraph="44">In a distributed system, partitions cannot be avoided, and when a partition occurs, we must choose between consistency and availability. In Figure 3, n3 goes down and cannot communicate with n1 and n2. If clients write data to n1 or n2, data cannot be propagated to n3. If data is written to n3 but not propagated to n1 and n2 yet, n1 and n2 would have stale data.<br>
-在分布式系统中，分区无法避免，一旦出现分区，我们必须在一致性和可用性之间做出选择。在图 3 中，n3 下沉，无法与 n1 和 n2 通信。如果客户端将数据写入 n1 或 n2，则数据无法传播到 n3。如果数据写入 n3，但尚未传播到 n1 和 n2，n1 和 n2 的数据就会过时。</p>
-<p data-word-paragraph="45">Figure 3  图3</p>
-<p data-word-paragraph="46">If we choose consistency over availability (CP system), we must block all write operations to n1 and n2 to avoid data inconsistency among these three servers, which makes the system unavailable. Bank systems usually have extremely high consistent requirements. For example, it is crucial for a bank system to display the most up-to-date balance info. If inconsistency occurs due to a network partition, the bank system returns an error before the inconsistency is resolved.<br>
-如果我们选择一致性而非可用性（CP 系统），必须阻止对 n1 和 n2 的所有写入操作，以避免这三个服务器之间的数据不一致，从而导致系统无法使用。银行系统通常有非常高且一致的要求。例如，银行系统显示最新的余额信息至关重要。如果由于网络分区导致不一致，银行系统会在不一致问题解决前返回错误。</p>
-<p data-word-paragraph="47">However, if we choose availability over consistency (AP system), the system keeps accepting reads, even though it might return stale data. For writes, n1 and n2 will keep accepting writes, and data will be synced to n3 when the network partition is resolved.<br>
-然而，如果我们选择可用性而非一致性（AP 系统），系统会持续接受读取，尽管它可能返回过时的数据。对于写入，n1 和 n2 会继续接受写入，当网络分区解析完成时，数据会同步到 n3。</p>
-<p data-word-paragraph="48">Choosing the right CAP guarantees that fit your use case is an important step in building a distributed key-value store. You can discuss this with your interviewer and design the system accordingly.<br>
-选择适合您用例的 CAP 保证，是构建分布式键值存储的重要一步。你可以和面试官讨论这个问题，并据此设计系统。</p>
-<p data-word-paragraph="49">System components  系统组件</p>
-<p data-word-paragraph="50">In this section, we will discuss the following core components and techniques used to build a key-value store:<br>
-在本节中，我们将讨论构建键值存储所使用的核心组件和技术：</p>
-<p data-word-paragraph="51">Data partition  数据分区</p>
-<p data-word-paragraph="52">Data replication  数据复制</p>
-<p data-word-paragraph="53">Consistency  一致性</p>
-<p data-word-paragraph="54">Inconsistency resolution<br>
-不一致解决</p>
-<p data-word-paragraph="55">Handling failures  处理故障</p>
-<p data-word-paragraph="56">System architecture diagram<br>
-系统架构示意图</p>
-<p data-word-paragraph="57">Write path  写入路径</p>
-<p data-word-paragraph="58">Read path  读取路径</p>
-<p data-word-paragraph="59">The content below is largely based on three popular key-value store systems: Dynamo [4], Cassandra [5], and BigTable [6].<br>
-以下内容主要基于三种流行的键值存储系统：Dynamo [4]、Cassandra [5]和 BigTable [6]。</p>
-<p data-word-paragraph="60">Data partition  数据分区</p>
-<p data-word-paragraph="61">For large applications, it is infeasible to fit the complete data set in a single server. The simplest way to accomplish this is to split the data into smaller partitions and store them in multiple servers. There are two challenges while partitioning the data:<br>
-对于大型应用来说，无法将完整数据集装入单一服务器。实现这一点最简单的方法是将数据拆分成更小的分区，并存储在多个服务器中。在数据划分过程中存在两个挑战：</p>
-<p data-word-paragraph="62">Distribute data across multiple servers evenly.<br>
-将数据均匀分布到多台服务器之间。</p>
-<p data-word-paragraph="63">Minimize data movement when nodes are added or removed.<br>
-在添加或移除节点时，尽量减少数据流动。</p>
-<p data-word-paragraph="64">Consistent hashing discussed in the previous chapter is a great technique to solve these problems. Let us revisit how consistent hashing works at a high-level.<br>
-前一章讨论的一致性哈希是解决这些问题的一种极佳方法。让我们重新探讨一下一致性哈希在高层次上是如何工作的。</p>
-<p data-word-paragraph="65">First, servers are placed on a hash ring. In Figure 4, eight servers, represented by s0, s1, …, s7, are placed on the hash ring.<br>
-首先，服务器被放置在哈希环上。在图 4 中，八台服务器（由 s0、s1、...、s7 表示）放置在哈希环上。</p>
-<p data-word-paragraph="66">Next, a key is hashed onto the same ring, and it is stored on the first server encountered while moving in the clockwise direction. For instance, key0 is stored in s1 using this logic.<br>
-接着，将密钥哈希到同一个环上，并在顺时针方向移动时存储在遇到的第一个服务器上。例如，key0 是用这个逻辑存储在 s1 中的。</p>
-<p data-word-paragraph="67">Figure 4  图4</p>
-<p data-word-paragraph="68">Using consistent hashing to partition data has the following advantages:<br>
-使用一致哈希来分区数据具有以下优势：</p>
-<p data-word-paragraph="69">Automatic scaling: servers could be added and removed automatically depending on the load.<br>
-自动扩展： 服务器可根据负载自动添加或移除。</p>
-<p data-word-paragraph="70">Heterogeneity: the number of virtual nodes for a server is proportional to the server capacity. For example, servers with higher capacity are assigned with more virtual nodes.<br>
-异构性： 服务器的虚拟节点数量与服务器容量成正比。例如，容量较高的服务器会被分配更多的虚拟节点。</p>
-<p data-word-paragraph="71">Data replication  数据复制</p>
-<p data-word-paragraph="72">To achieve high availability and reliability, data must be replicated asynchronously over N servers, where N is a configurable parameter. These N servers are chosen using the following logic: after a key is mapped to a position on the hash ring, walk clockwise from that position and choose the first N servers on the ring to store data copies. In Figure 5 (N = 3), key0 is replicated at s1, s2, and s3.<br>
-为了实现高可用性和可靠性，数据必须在 N 台服务器上异步复制，其中 N 是一个可配置参数。这些 N 台服务器的选择方式如下：在将密钥映射到哈希环上某一位置后，从该位置顺时针方向行进，并选择环上最早的 N 台服务器来存储数据副本。在图 5（N = 3）中，key0 在 s1、s2 和 s3 处被复制。</p>
-<p data-word-paragraph="73">Figure 5  图 5</p>
-<p data-word-paragraph="74">With virtual nodes, the first N nodes on the ring may be owned by fewer than N physical servers. To avoid this issue, we only choose unique servers while performing the clockwise walk logic.<br>
-对于虚拟节点，环上的前 N 个节点可能由少于 N 个物理服务器拥有。为避免此问题，我们仅在执行顺时针步道逻辑时选择唯一服务器。</p>
-<p data-word-paragraph="75">Nodes in the same data center often fail at the same time due to power outages, network issues, natural disasters, etc. For better reliability, replicas are placed in distinct data centers, and data centers are connected through high-speed networks.<br>
-同一数据中心中的节点经常因停电、网络问题、自然灾害等原因同时失效。为了提高可靠性，副本被放置在不同的数据中心，并通过高速网络连接数据中心。</p>
-<p data-word-paragraph="76">Consistency  一致性</p>
-<p data-word-paragraph="77">Since data is replicated at multiple nodes, it must be synchronized across replicas. Quorum consensus can guarantee consistency for both read and write operations. Let us establish a few definitions first.<br>
-由于数据在多个节点上复制，因此必须在多个副本之间同步。法定人数共识可以保证读写操作的一致性。让我们先定义几个定义。</p>
-<p data-word-paragraph="78">N = The number of replicas<br>
-N = 副本数量</p>
-<p data-word-paragraph="79">W = A write quorum of size W. For a write operation to be considered as successful, write operation must be acknowledged from W replicas.<br>
-W = 写入法定人数为 W。要将写入操作视为成功，写入操作必须从 W 个副本获得确认。</p>
-<p data-word-paragraph="80">R = A read quorum of size R. For a read operation to be considered as successful, read operation must wait for responses from at least R replicas.<br>
-R = 规模为 R 的读法定人数。要将读取操作视为成功，必须等待至少 R 个副本的响应。</p>
-<p data-word-paragraph="81">Consider the following example shown in Figure 6 with N = 3.<br>
-考虑图 6 中 N=3 的示例。</p>
-<p data-word-paragraph="82">Figure 6 (ACK = acknowledgement)<br>
-图 6（ACK = 确认）</p>
-<p data-word-paragraph="83">W = 1 does not mean data is written on one server. For instance, with the configuration in Figure 6, data is replicated at s0, s1, and s2. W = 1 means that the coordinator must receive at least one acknowledgment before the write operation is considered as successful. For instance, if we get an acknowledgment from s1, we no longer need to wait for acknowledgements from s0 and s2. A coordinator acts as a proxy between the client and the nodes.<br>
-W = 1 并不意味着数据写入在同一台服务器上。例如，在图 6 中的配置中，数据在 s0、s1 和 s2 处被复制。W = 1 表示协调者必须至少收到一次确认，写入操作才被视为成功。例如，如果我们从 s1 收到确认，就不必再等待来自 s0 和 s2 的确认。协调者充当客户端与节点之间的代理角色。</p>
-<p data-word-paragraph="84">The configuration of W, R and N is a typical tradeoff between latency and consistency. If W = 1 or R = 1, an operation is returned quickly because a coordinator only needs to wait for a response from any of the replicas. If W or R &gt; 1, the system offers better consistency; however, the query will be slower because the coordinator must wait for the response from the slowest replica.<br>
-W、R 和 N 的配置是延迟与一致性之间的典型权衡。如果 W = 1 或 R = 1，则操作会很快返回，因为协调者只需等待任一副本的响应。如果 W 或 R &gt; 1，系统能提供更好的一致性;然而，查询速度会变慢，因为协调者必须等待最慢副本的响应。</p>
-<p data-word-paragraph="85">If W + R &gt; N, strong consistency is guaranteed because there must be at least one overlapping node that has the latest data to ensure consistency.<br>
-如果 W + R &gt; N，则强一致性是有保证的，因为必须至少存在一个重叠节点，并且拥有最新数据以确保一致性。</p>
-<p data-word-paragraph="86">How to configure N, W, and R to fit our use cases? Here are some of the possible setups:<br>
-如何配置 N、W 和 R 以适应我们的使用场景？以下是一些可能的设置：</p>
-<p data-word-paragraph="87">If R = 1 and W = N, the system is optimized for a fast read.<br>
-如果 R = 1 且 W = N，系统就优化为快速读取。</p>
-<p data-word-paragraph="88">If W = 1 and R = N, the system is optimized for fast write.<br>
-如果 W = 1 且 R = N，系统就为快速写入进行了优化。</p>
-<p data-word-paragraph="89">If W + R &gt; N, strong consistency is guaranteed (Usually N = 3, W = R = 2).<br>
-如果 W + R &gt; N，则保证强一致性（通常为 N = 3，W = R = 2）。</p>
-<p data-word-paragraph="90">If W + R &lt;= N, strong consistency is not guaranteed.<br>
-如果 W + R &lt;= N，则不保证强一致性。</p>
-<p data-word-paragraph="91">Depending on the requirement, we can tune the values of W, R, N to achieve the desired level of consistency.<br>
-根据需求，我们可以调整 W、R、N 的数值，以达到所需的一致性水平。</p>
-<p data-word-paragraph="92">Consistency models  一致性模型</p>
-<p data-word-paragraph="93">Consistency model is other important factor to consider when designing a key-value store. A consistency model defines the degree of data consistency, and a wide spectrum of possible consistency models exist:<br>
-一致性模型是设计关键值存储时需要考虑的另一个重要因素。一致性模型定义了数据一致性的程度，存在广泛的相容性模型：</p>
-<p data-word-paragraph="94">Strong consistency: any read operation returns a value corresponding to the result of the most updated write data item. A client never sees out-of-date data.<br>
-强一致性：任何读取操作都会返回与最新写入数据项结果相对应的值。客户永远不会看到过时的数据。</p>
-<p data-word-paragraph="95">Weak consistency: subsequent read operations may not see the most updated value.<br>
-一致性较弱：后续读取操作可能看不到最新值。</p>
-<p data-word-paragraph="96">Eventual consistency: this is a specific form of weak consistency. Given enough time, all updates are propagated, and all replicas are consistent.<br>
-最终一致性：这是一种弱一致性的具体形式。只要有足够时间，所有更新都会被传播，所有副本都是一致的。</p>
-<p data-word-paragraph="97">Strong consistency is usually achieved by forcing a replica not to accept new reads/writes until every replica has agreed on current write. This approach is not ideal for highly available systems because it could block new operations. Dynamo and Cassandra adopt eventual consistency, which is our recommended consistency model for our key-value store. From concurrent writes, eventual consistency allows inconsistent values to enter the system and force the client to read the values to reconcile. The next section explains how reconciliation works with versioning.<br>
-强一致性通常通过强制副本在所有副本都同意当前写入前不接受新的读写来实现。这种方法对于高可用系统来说并不理想，因为它可能会阻断新的操作。Dynamo 和 Cassandra 采用了最终一致性模式，这是我们推荐的键值存储一致性模型。通过并发写入，最终一致性允许不一致的值进入系统，迫使客户端读取这些值进行对应。下一节将解释与版本控制相关的对账工作原理。</p>
-<p data-word-paragraph="98">Inconsistency resolution: versioning<br>
-不一致解决：版本控制</p>
-<p data-word-paragraph="99">Replication gives high availability but causes inconsistencies among replicas. Versioning and vector locks are used to solve inconsistency problems. Versioning means treating each data modification as a new immutable version of data. Before we talk about versioning, let us use an example to explain how inconsistency happens:<br>
-复制提供高可用性，但会导致副本之间的不一致。版本控制和矢量锁用于解决不一致问题。版本控制意味着将每一次数据修改视为一个新的不可变版本。在讨论版本控制之前，让我们用一个例子来解释不一致是如何发生的：</p>
-<p data-word-paragraph="100">As shown in Figure 7, both replica nodes n1 and n2 have the same value. Let us call this value the original value. Server 1 and server 2 get the same value for get(“name”) operation.<br>
-如图 7 所示，两个副本节点 n1 和 n2 具有相同的值。我们把这个值称为原始值。服务器 1 和服务器 2 在 get（“name”） 操作中获得相同的值。</p>
-<p data-word-paragraph="101">Figure 7  图7</p>
-<p data-word-paragraph="102">Next, server 1 changes the name to “johnSanFrancisco”, and server 2 changes the name to “johnNewYork” as shown in Figure 8. These two changes are performed simultaneously. Now, we have conflicting values, called versions v1 and v2.<br>
-接着， 服务器 1 将名称更改为“johnSanFrancisco”， 服务器 2 将名称更改为“johnNewYork”，如图 8 所示。这两种变化是同时进行的。现在，我们有冲突的值，分别称为版本 v1 和 v2。</p>
-<p data-word-paragraph="103">Figure 8  图8</p>
-<p data-word-paragraph="104">In this example, the original value could be ignored because the modifications were based on it. However, there is no clear way to resolve the conflict of the last two versions. To resolve this issue, we need a versioning system that can detect conflicts and reconcile conflicts. A vector clock is a common technique to solve this problem. Let us examine how vector clocks work.<br>
-在这个例子中，可以忽略原始值，因为修改是基于它进行的。然而，目前尚无明确方法解决后两个版本的冲突。为了解决这个问题，我们需要一个能够检测冲突并调和冲突的版本控制系统。向量时钟是解决这一问题的常用技术。让我们来看看矢量时钟是如何工作的。</p>
-<p data-word-paragraph="105">A vector clock is a [server, version] pair associated with a data item. It can be used to check if one version precedes, succeeds, or in conflict with others.<br>
-矢量时钟是与某个数据项关联的 [服务器，版本] 对。它可用于检查某个版本是否优先、成功或与其他版本冲突。</p>
-<p data-word-paragraph="106">Assume a vector clock is represented by D([S1, v1], [S2, v2], …, [Sn, vn]), where D is a data item, v1 is a version counter, and s1 is a server number, etc. If data item D is written to server Si, the system must perform one of the following tasks.<br>
-假设向量时钟由 D（[S1， v1]， [S2， v2]， ...， [Sn， vn]） 表示，其中 D 是一个数据项，v1 是一个版本计数器，而 s1 是一个服务器编号，依此类推。如果数据项 D 写入服务器 Si，系统必须执行以下任务之一。</p>
-<p data-word-paragraph="107">Increment vi if [Si, vi] exists.<br>
-如果存在 [Si， vi] 则增量 vi。</p>
-<p data-word-paragraph="108">Otherwise, create a new entry [Si, 1].<br>
-否则，请创建新条目 [Si， 1]。</p>
-<p data-word-paragraph="109">The above abstract logic is explained with a concrete example as shown in Figure 9.<br>
-上述抽象逻辑通过图9所示的具体例子加以解释。</p>
-<p data-word-paragraph="110">Figure 9  图9</p>
-<p data-word-paragraph="111">1. A client writes a data item D1 to the system, and the write is handled by server Sx, which now has the vector clock D1[(Sx, 1)].<br>
-1. 客户端向系统写入数据项 D1，写入由服务器 Sx 处理，Sx 现在拥有向量时钟 D1[（Sx， 1）]。</p>
-<p data-word-paragraph="112">2. Another client reads the latest D1, updates it to D2, and writes it back. D2 descends from D1 so it overwrites D1. Assume the write is handled by the same server Sx, which now has vector clock D2([Sx, 2]).<br>
-2. 另一个客户端读取最新的 D1，将其更新为 D2，然后写回。D2 是从 D1 衍生出来的，所以它会覆盖 D1。假设写入由同一服务器 Sx 处理，该服务器现在拥有向量时钟 D2（[Sx， 2]））。</p>
-<p data-word-paragraph="113">3. Another client reads the latest D2, updates it to D3, and writes it back. Assume the write is handled by server Sy, which now has vector clock D3([Sx, 2], [Sy, 1])).<br>
-3. 另一个客户端读取最新的 D2，更新为 D3，然后再写回。假设写入由服务器 Sy 处理，其向量时钟为 D3（[Sx， 2]， [Sy， 1]））。</p>
-<p data-word-paragraph="114">4. Another client reads the latest D2, updates it to D4, and writes it back. Assume the write is handled by server Sz, which now has D4([Sx, 2], [Sz, 1])).<br>
-4. 另一个客户端读取最新的 D2，更新为 D4，然后写回它。假设写入由服务器 Sz 处理，该服务器现在有 D4（[Sx， 2]， [Sz， 1]））。</p>
-<p data-word-paragraph="115">5. When another client reads D3 and D4, it discovers a conflict, which is caused by data item D2 being modified by both Sy and Sz. The conflict is resolved by the client and updated data is sent to the server. Assume the write is handled by Sx, which now has D5([Sx, 3], [Sy, 1], [Sz, 1]). We will explain how to detect conflict shortly.<br>
-5. 当另一个客户端读取 D3 和 D4 时，发现冲突，这是由于数据项 D2 同时被 Sy 和 Sz 修改引起的。冲突由客户端解决，更新后的数据会发送到服务器。假设写入由 Sx 处理，现在 Sx 具有 D5（[Sx， 3]， [Sy， 1]， [Sz， 1]）。 我们稍后会解释如何发现冲突。</p>
-<p data-word-paragraph="116">Using vector clocks, it is easy to tell that a version X is an ancestor (i.e. no conflict) of version Y if the version counters for each participant in the vector clock of Y is greater than or equal to the ones in version X. For example, the vector clock D([s0, 1], [s1, 1])] is an ancestor of D([s0, 1], [s1, 2]). Therefore, no conflict is recorded.<br>
-利用向量时钟，如果 Y 的向量时钟中每个参与者的版本计数器大于或等于版本 X 的计数器，那么就很容易判断版本 X 是版本 Y 的祖先（即无冲突）。 例如，向量时钟 D（[s0， 1]， [s1， 1]）] 是 D（[s0， 1]， [s1， 2]） 的祖先。因此，没有任何冲突记录。</p>
-<p data-word-paragraph="117">Similarly, you can tell that a version X is a sibling (i.e., a conflict exists) of Y if there is any participant in Y&#x27;s vector clock who has a counter that is less than its corresponding counter in X. For example, the following two vector clocks indicate there is a conflict: D([s0, 1], [s1, 2]) and D([s0, 2], [s1, 1]).<br>
-同样，如果 Y 的向量时钟中存在任何一个计数器小于 X 中对应计数器的计数器，那么你就可以判断，版本 X 是 Y 的兄弟节点（即存在冲突）。例如，以下两个向量时钟表示存在冲突：D（[s0， 1]， [s1， 2]） 和 D（[s0， 2]， [s1， 1]）。</p>
-<p data-word-paragraph="118">Even though vector clocks can resolve conflicts, there are two notable downsides. First, vector clocks add complexity to the client because it needs to implement conflict resolution logic.<br>
-尽管矢量时钟可以解决冲突，但仍有两个显著缺点。首先，向量时钟会给客户端带来复杂性，因为它需要实现冲突解决逻辑。</p>
-<p data-word-paragraph="119">Second, the [server: version] pairs in the vector clock could grow rapidly. To fix this problem, we set a threshold for the length, and if it exceeds the limit, the oldest pairs are removed. This can lead to inefficiencies in reconciliation because the descendant relationship cannot be determined accurately. However, based on Dynamo paper [4], Amazon has not yet encountered this problem in production; therefore, it is probably an acceptable solution for most companies.<br>
-其次，向量时钟中的 [服务器：版本] 对可能会快速增长。为解决这个问题，我们设定长度阈值，如果超过限制，则移除最早的对。这可能导致调和效率低下，因为无法准确确定后代关系。然而，根据 Dynamo 纸张[4]的数据，亚马逊在生产阶段尚未遇到过这一问题;因此，这对大多数公司来说可能是可接受的解决方案。</p>
-<p data-word-paragraph="120">Handling failures  处理故障</p>
-<p data-word-paragraph="121">As with any large system at scale, failures are not only inevitable but common. Handling failure scenarios is very important. In this section, we first introduce techniques to detect failures. Then, we go over common failure resolution strategies.<br>
-像任何大型大规模系统一样，故障不仅不可避免，而且很常见。处理失败情景非常重要。在本节中，我们首先介绍检测故障的技术。然后，我们会讨论共同的失败解决策略。</p>
-<p data-word-paragraph="122">Failure detection  故障检测</p>
-<p data-word-paragraph="123">In a distributed system, it is insufficient to believe that a server is down because another server says so. Usually, it requires at least two independent sources of information to mark a server down.<br>
-在分布式系统中，仅仅因为另一台服务器说某台服务器宕机，是不够的。通常，要给服务器做标记，至少需要两个独立的信息来源。</p>
-<p data-word-paragraph="124">As shown in Figure 10, all-to-all multicasting is a straightforward solution. However, this is inefficient when many servers are in the system.<br>
-如图10所示，全对全多播是一个简单的解决方案。然而，当系统中有许多服务器时，这样做效率较低。</p>
-<p data-word-paragraph="125">Figure 10  图10</p>
-<p data-word-paragraph="126">A better solution is to use decentralized failure detection methods like gossip protocol. Gossip protocol works as follows:<br>
-更好的解决方案是使用去中心化的故障检测方法，比如 gossip 协议。八卦协议的工作方式如下：</p>
-<p data-word-paragraph="127">Each node maintains a node membership list, which contains member IDs and heartbeat counters.<br>
-每个节点维护一个节点成员列表，其中包含成员 ID 和心跳计数器。</p>
-<p data-word-paragraph="128">Each node periodically increments its heartbeat counter.<br>
-每个节点都会定期递增其心跳计数器。</p>
-<p data-word-paragraph="129">Each node periodically sends heartbeats to a set of random nodes, which in turn propagate to another set of nodes.<br>
-每个节点定期向一组随机节点发送心跳，这些节点再传播到另一组节点。</p>
-<p data-word-paragraph="130">Once nodes receive heartbeats, membership list is updated to the latest info.<br>
-一旦节点收到心跳信号，成员列表就会更新为最新信息。</p>
-<p data-word-paragraph="131">•If the heartbeat has not increased for more than predefined periods, the member is considered as offline.<br>
-•如果心跳未超过预先定义的时间增加，则该成员被视为离线。</p>
-<p data-word-paragraph="132">Figure 11  图11</p>
-<p data-word-paragraph="133">As shown in Figure 11:<br>
-如图11所示：</p>
-<p data-word-paragraph="134">Node s0 maintains a node membership list shown on the left side.<br>
-节点 s0 维护一个节点成员列表，如左侧所示。</p>
-<p data-word-paragraph="135">Node s0 notices that node s2’s (member ID = 2) heartbeat counter has not increased for a long time.<br>
-节点 s0 注意到节点 s2（成员 ID = 2）的心跳计数器长时间未增加。</p>
-<p data-word-paragraph="136">Node s0 sends heartbeats that include s2’s info to a set of random nodes. Once other nodes confirm that s2’s heartbeat counter has not been updated for a long time, node s2 is marked down, and this information is propagated to other nodes.<br>
-节点 s0 会将包含 s2 信息的心跳发送给一组随机节点。一旦其他节点确认 s2 的心跳计数器长时间未更新，s2 就会被标记，并将该信息传播给其他节点。</p>
-<p data-word-paragraph="137">Handling temporary failures<br>
-处理临时故障</p>
-<p data-word-paragraph="138">After failures have been detected through the gossip protocol, the system needs to deploy certain mechanisms to ensure availability. In the strict quorum approach, read and write operations could be blocked as illustrated in the quorum consensus section.<br>
-在通过八卦协议检测到故障后，系统需要部署特定机制以确保可用性。在严格的法定人数方法中，读写操作可以被阻止，如法定人数共识部分所示。</p>
-<p data-word-paragraph="139">A technique called “sloppy quorum” [4] is used to improve availability. Instead of enforcing the quorum requirement, the system chooses the first W healthy servers for writes and first R healthy servers for reads on the hash ring. Offline servers are ignored.<br>
-一种称为“马虎法定人数”[4]的技术用于提高可用性。系统不强制执行法定人数要求，而是选择前 W 个健康服务器进行写入，选择第一个 R 个健康服务器进行哈希环的读取。离线服务器被忽略。</p>
-<p data-word-paragraph="140">If a server is unavailable due to network or server failures, another server will process requests temporarily. When the down server is up, changes will be pushed back to achieve data consistency. This process is called hinted handoff. Since s2 is unavailable in Figure 12, reads and writes will be handled by s3 temporarily. When s2 comes back online, s3 will hand the data back to s2.<br>
-如果因网络或服务器故障导致服务器不可用，另一台服务器将临时处理请求。当服务器宕机时，更改会被推回以实现数据一致性。这一过程称为提示切换。由于图 12 中 s2 不可用，读写工作暂时由 s3 处理。当 s2 重新上线时，s3 会把数据交还给 s2。</p>
-<p data-word-paragraph="141">Figure 12  图12</p>
-<p data-word-paragraph="142">Handling permanent failures<br>
-处理永久性故障</p>
-<p data-word-paragraph="143">Hinted handoff is used to handle temporary failures. What if a replica is permanently unavailable? To handle such a situation, we implement an anti-entropy protocol to keep replicas in sync. Anti-entropy involves comparing each piece of data on replicas and updating each replica to the newest version. A Merkle tree is used for inconsistency detection and minimizing the amount of data transferred.<br>
-提示切换用于处理临时故障。如果副本永久无法使用怎么办？为应对这种情况，我们实现了一种反熵协议，以保持副本的同步。反熵涉及比较副本上的每块数据，并将每个副本更新到最新版本。默克尔树用于不一致性检测和最小化传输的数据量。</p>
-<p data-word-paragraph="144">Quoted from Wikipedia [7]: “A hash tree or Merkle tree is a tree in which every non-leaf node is labeled with the hash of the labels or values (in case of leaves) of its child nodes. Hash trees allow efficient and secure verification of the contents of large data structures”.<br>
-引用自维基百科[7]：“哈希树或默克尔树是一种树，其中每个非叶节点都以其子节点的标签或值（叶节点的例）的哈希值标记。哈希树允许高效且安全地验证大型数据结构的内容。”</p>
-<p data-word-paragraph="145">Assuming key space is from 1 to 12, the following steps show how to build a Merkle tree. Highlighted boxes indicate inconsistency.<br>
-假设密钥空间为 1 到 12，以下步骤将展示如何构建 Merkle 树。高亮框表示不一致。</p>
-<p data-word-paragraph="146">Step 1: Divide key space into buckets (4 in our example) as shown in Figure 13. A bucket is used as the root level node to maintain a limited depth of the tree.<br>
-步骤 1：将密钥空间划分为桶（我们示例中为 4 个桶），如图 13 所示。使用桶作为根级节点，以维持树的有限深度。</p>
-<p data-word-paragraph="147">Figure 13  图13</p>
-<p data-word-paragraph="148">Step 2: Once the buckets are created, hash each key in a bucket using a uniform hashing method (Figure 14).<br>
-步骤 2：桶创建后，使用统一的哈希方法对桶中的每个键进行哈希（见图 14）。</p>
-<p data-word-paragraph="149">Figure 14  图14</p>
-<p data-word-paragraph="150">Step 3: Create a single hash node per bucket (Figure 15).<br>
-步骤 3：每个桶创建一个哈希节点（见图 15）。</p>
-<p data-word-paragraph="151">Figure 15  图15</p>
-<p data-word-paragraph="152">Step 4: Build the tree upwards till root by calculating hashes of children (Figure 16).<br>
-步骤 4：通过计算子节点的哈希值向上构建树直到根节点（见图 16）。</p>
-<p data-word-paragraph="153">Figure 16  图16</p>
-<p data-word-paragraph="154">To compare two Merkle trees, start by comparing the root hashes. If root hashes match, both servers have the same data. If root hashes disagree, then the left child hashes are compared followed by right child hashes. You can traverse the tree to find which buckets are not synchronized and synchronize those buckets only.<br>
-要比较两棵默克尔树，首先比较根哈希值。如果根哈希匹配，则两台服务器的数据相同。如果根哈希不一致，则先比较左子哈希，然后比较右子哈希。您可以遍历树状结构，找出哪些桶未同步，并仅同步这些桶。</p>
-<p data-word-paragraph="155">Using Merkle trees, the amount of data needed to be synchronized is proportional to the differences between the two replicas, and not the amount of data they contain. In real-world systems, the bucket size is quite big. For instance, a possible configuration is one million buckets per one billion keys, so each bucket only contains 1000 keys.<br>
-使用默克尔树，需要同步的数据量与两个副本之间的差异成正比，而非它们所包含的数据量。在现实系统中，铲斗尺寸相当大。例如，一种可能的配置是每十亿个密钥有一百万个桶，因此每个桶只包含 1000 个密钥。</p>
-<p data-word-paragraph="156">Handling data center outage<br>
-处理数据中心宕机</p>
-<p data-word-paragraph="157">Data center outage could happen due to power outage, network outage, natural disaster, etc. To build a system capable of handling data center outage, it is important to replicate data across multiple data centers. Even if a data center is completely offline, users can still access data through the other data centers.<br>
-数据中心宕机可能因停电、网络中断、自然灾害等原因而发生。为了构建一个能够应对数据中心宕机的系统，跨多个数据中心复制数据至关重要。即使某个数据中心完全离线，用户仍可通过其他数据中心访问数据。</p>
-<p data-word-paragraph="158">System architecture diagram<br>
-系统架构示意图</p>
-<p data-word-paragraph="159">Now that we have discussed different technical considerations in designing a key-value store, we can shift our focus on the architecture diagram, shown in Figure 17.<br>
-既然我们已经讨论了设计关键值存储时的不同技术考量，现在可以将注意力转向图17所示的架构图。</p>
-<p data-word-paragraph="160">Figure 17  图17</p>
-<p data-word-paragraph="161">Main features of the architecture are listed as follows:<br>
-建筑的主要特点如下：</p>
-<p data-word-paragraph="162">Clients communicate with the key-value store through simple APIs: get(key) and put(key, value).<br>
-客户端通过简单的 API 与键值存储通信：get（key） 和 put（key， value）。</p>
-<p data-word-paragraph="163">A coordinator is a node that acts as a proxy between the client and the key-value store.<br>
-协调器是一个节点，充当客户端与键值存储之间的代理。</p>
-<p data-word-paragraph="164">Nodes are distributed on a ring using consistent hashing.<br>
-节点通过一致哈希分布在环上。</p>
-<p data-word-paragraph="165">The system is completely decentralized so adding and moving nodes can be automatic.<br>
-系统完全去中心化，因此新增和移动节点可以实现自动化。</p>
-<p data-word-paragraph="166">Data is replicated at multiple nodes.<br>
-数据在多个节点上复制。</p>
-<p data-word-paragraph="167">There is no single point of failure as every node has the same set of responsibilities.<br>
-没有单一故障点，因为每个节点都有相同的职责。</p>
-<p data-word-paragraph="168">As the design is decentralized, each node performs many tasks as presented in Figure 18.<br>
-由于设计去中心化，每个节点执行许多任务，如图18所示。</p>
-<p data-word-paragraph="169">Figure 18  图18</p>
-<p data-word-paragraph="170">Write path  写入路径</p>
-<p data-word-paragraph="171">Figure 19 explains what happens after a write request is directed to a specific node. Please note the proposed designs for write/read paths are primary based on the architecture of Cassandra [8].<br>
-图 19 解释了写入请求被指向特定节点后会发生什么。请注意，所提议的写/读路径设计主要基于 Cassandra [8] 的架构。</p>
-<p data-word-paragraph="172">Figure 19  图19</p>
-<p data-word-paragraph="173">1. The write request is persisted on a commit log file.<br>
-1. 写入请求被持久化在提交日志文件上。</p>
-<p data-word-paragraph="174">2. Data is saved in the memory cache.<br>
-2. 数据被保存在内存缓存中。</p>
-<p data-word-paragraph="175">3. When the memory cache is full or reaches a predefined threshold, data is flushed to SSTable [9] on disk. Note: A sorted-string table (SSTable) is a sorted list of &lt;key, value&gt; pairs. For readers interested in learning more about SStable, refer to the reference material [9].<br>
-3. 当内存缓存满或达到预定义阈值时，数据会被刷新到磁盘上的可 SST 级[9]。注意：排序字符串表（SSTable）是包含&lt;键、值&gt;对的排序列表。对于有兴趣进一步了解 SStable 的读者，请参阅参考资料[9]。</p>
-<p data-word-paragraph="176">Read path  读取路径</p>
-<p data-word-paragraph="177">After a read request is directed to a specific node, it first checks if data is in the memory cache. If so, the data is returned to the client as shown in Figure 20.<br>
-当读取请求被指向某个特定节点后，它首先检查数据是否存在于内存缓存中。如果是这样，数据会如图20所示返回给客户端。</p>
-<p data-word-paragraph="178">Figure 20  图20</p>
-<p data-word-paragraph="179">If the data is not in memory, it will be retrieved from the disk instead. We need an efficient way to find out which SSTable contains the key. Bloom filter [10] is commonly used to solve this problem.<br>
-如果数据不在内存中，则会从磁盘中检索数据。我们需要一种高效的方法来查明哪个 SSTable 包含密钥。布隆滤波器[10]常用于解决这个问题。</p>
-<p data-word-paragraph="180">The read path is shown in Figure 21 when data is not in memory.<br>
-当数据不在内存中时，读取路径如图21所示。</p>
-<p data-word-paragraph="181">Figure 21  图21</p>
-<p data-word-paragraph="182">1. The system first checks if data is in memory. If not, go to step 2.<br>
-1. 系统首先检查数据是否在内存中。如果没有，就进入第二步。</p>
-<p data-word-paragraph="183">2. If data is not in memory, the system checks the bloom filter.<br>
-2. 如果数据不在内存中，系统会检查光晕过滤器。</p>
-<p data-word-paragraph="184">3. The bloom filter is used to figure out which SSTables might contain the key.<br>
-3. 用于确定哪些 SSTable 可能包含密钥。</p>
-<p data-word-paragraph="185">4. SSTables return the result of the data set.<br>
-4. SSTables 返回数据集的结果。</p>
-<p data-word-paragraph="186">5. The result of the data set is returned to the client.<br>
-5. 数据集的结果返回给客户端。</p>
-<p data-word-paragraph="187">Summary  摘要</p>
-<p data-word-paragraph="188">This chapter covers many concepts and techniques. To refresh your memory, the following table summarizes features and corresponding techniques used for a distributed key-value store.<br>
-本章涵盖许多概念和技巧。为了让你回忆一下，下表总结了分布式键值存储所采用的功能及其相应技术。</p>
-<table class="word-original-table">
-<tr>
-<td>Goal/Problems  目标/问题</td>
-<td>Technique  技术</td>
-</tr>
-<tr>
-<td>Ability to store big data
-存储大数据的能力</td>
-<td>Use consistent hashing to spread load across servers
-使用一致的哈希在服务器间分摊负载</td>
-</tr>
-<tr>
-<td>High availability reads  高可用性读取</td>
-<td>Data replication  数据复制<br>
-Multi-datacenter setup  多数据中心设置</td>
-</tr>
-<tr>
-<td>Highly available writes  高可用写入</td>
-<td>Versioning and conflict resolution with vector clocks
-使用向量时钟进行版本控制与冲突解决</td>
-</tr>
-<tr>
-<td>Dataset partition  数据集分区</td>
-<td>Consistent Hashing  一致性哈希</td>
-</tr>
-<tr>
-<td>Incremental scalability  增量可扩展性</td>
-<td>Consistent Hashing  一致性哈希</td>
-</tr>
-<tr>
-<td>Heterogeneity  异质性</td>
-<td>Consistent Hashing  一致性哈希</td>
-</tr>
-<tr>
-<td>Tunable consistency  可调一致性</td>
-<td>Quorum consensus  谁的同意</td>
-</tr>
-<tr>
-<td>Handling temporary failures
-处理临时故障</td>
-<td>Sloppy quorum and hinted handoff
-法定人数疏漏与暗示交接</td>
-</tr>
-<tr>
-<td>Handling permanent failures
-处理永久性故障</td>
-<td>Merkle tree  默克尔树</td>
-</tr>
-<tr>
-<td>Handling data center outage
-处理数据中心宕机</td>
-<td>Cross-datacenter replication
-跨数据中心复制</td>
-</tr>
-</table>
-<p data-word-paragraph="189">Table 2  表2</p>
-<p data-word-paragraph="190">Reference materials  参考材料</p>
-<p data-word-paragraph="191">[1] Amazon DynamoDB: https://aws.amazon.com/dynamodb/<br>
-[1] Amazon DynamoDB：https://aws.amazon.com/dynamodb/</p>
-<p data-word-paragraph="192">[2] memcached: https://memcached.org/<br>
-[2] memcached：https://memcached.org/</p>
-<p data-word-paragraph="193">[3] Redis: https://redis.io/<br>
-[3] Redis：https://redis.io/</p>
-<p data-word-paragraph="194">[4] Dynamo: Amazon’s Highly Available Key-value Store:<br>
-[4] Dynamo：亚马逊高可用性的关键值存储：<br>
-https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf</p>
-<p data-word-paragraph="195">[5] Cassandra: https://cassandra.apache.org/<br>
-[5] 卡珊德拉：https://cassandra.apache.org/</p>
-<p data-word-paragraph="196">[6] Bigtable: A Distributed Storage System for Structured Data:<br>
-[6] Bigtable：结构化数据分布式存储系统：<br>
-https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf</p>
-<p data-word-paragraph="197">[7] Merkle tree: https://en.wikipedia.org/wiki/Merkle_tree<br>
-[7] Merkle 树：https://en.wikipedia.org/wiki/Merkle_tree</p>
-<p data-word-paragraph="198">[8] Cassandra architecture: https://cassandra.apache.org/doc/latest/architecture/<br>
-[8] Cassandra 建筑：https://cassandra.apache.org/doc/latest/architecture/</p>
-<p data-word-paragraph="199">[9] SStable: https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/<br>
-[9] SStable：https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/</p>
-<p data-word-paragraph="200">[10] Bloom filter https://en.wikipedia.org/wiki/Bloom_filter<br>
-[10] 布隆过滤器 https://en.wikipedia.org/wiki/Bloom_filter</p>
-</div>
+<p class="study-links"><a href="/design-notes/cases/ch6/#review">术语速查</a> <a href="/design-notes/cases/ch6/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch6/#study-points">知识点清单</a> <a href="/design-notes/cases/ch6/#relations">逻辑关系</a> <a href="/design-notes/cases/ch6/#mixups">易混淆点</a> <a href="/design-notes/cases/ch6/#takeaway">一句话总结</a></p>
 <h2 id="part-1">键值对与操作<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
 </h2>
 <p>键值存储也叫键值数据库，是一种非关系型数据库。每条数据都有一个唯一的标识符，称为键。把键与对应的值放在一起，就得到一个键值对。知道键，就能查到它的值。</p>
@@ -3050,7 +1545,6 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#word-original">Word 正文完整对照</a></li>
     <li><a href="#part-1">键值对与操作</a></li>
     <li><a href="#part-2">理解问题并确定设计范围</a>
       <ul>
@@ -3329,8 +1823,8 @@ https://static.googleusercontent.com/media/research.google.com/en//archive/bigta
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5257c95cfd272c4e72c0a6bc6ab3443b.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.0f5c2a7444b6115b4632162f221640e3.json" data-td-body-bytes="3970586"
+     data-td-index-src="/design-notes/offline-search-index.zh.04d7eb10185b27964cbc21e881a3ddaf.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.ea7775a00ca37dca1d8ced73b7241625.json" data-td-body-bytes="3364465"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

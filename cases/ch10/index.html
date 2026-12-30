@@ -58,962 +58,26 @@
 
 <title>第 10 章 · 设计通知系统 | 设计笔记</title>
 <meta name="description" content="ByteByteGo · Design A Notification System
-Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
-Design A Notification System
-设计通知系统
-A notification system has already become a very popular feature for many applications in recent years. A notification alerts a user with important information like breaking news, product updates, events, offerings, etc. It has become an indispensable part of our daily life. In this chapter, you are asked to design a notification system.
-通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。
-A notification is more than just mobile push notification. Three types of notification formats are: mobile push notification, SMS message, and Email. Figure 1 shows an example of each of these notifications.
-通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。
-Figure 1 图1
-Step 1 - Understand the problem and establish design scope
-步骤 1 - 理解问题并确定设计范围
-Building a scalable system that sends out millions of notifications a day is not an easy task. It requires a deep understanding of the notification ecosystem. The interview question is purposely designed to be open-ended and ambiguous, and it is your responsibility to ask questions to clarify the requirements.
-构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。
-Candidate: What types of notifications does the system support?
-候选人 ：系统支持哪些类型的通知？
-Interviewer: Push notification, SMS message, and email.
-面试官：推送通知、短信和电子邮件。
-Candidate: Is it a real-time system?
-候选人： 这是一个实时系统吗？
-Interviewer: Let us say it is a soft real-time system. We want a user to receive notifications as soon as possible. However, if the system is under a high workload, a slight delay is acceptable.
-采访者： 假设这是一个软实时系统。我们希望用户能尽快收到通知。然而，如果系统负载较大，轻微延迟是可以接受的。
-Candidate: What are the supported devices?
-候选人： 支持哪些设备？
-Interviewer: iOS devices, android devices, and laptop/desktop.
-采访者：iOS 设备、安卓设备以及笔记本电脑/台式机。
-Candidate: What triggers notifications?
-候选人： 什么会触发通知？
-Interviewer: Notifications can be triggered by client applications. They can also be scheduled on the server-side.
-采访者： 通知可以由客户端应用程序触发。它们也可以在服务器端进行调度。
-Candidate: Will users be able to opt-out?
-候选人： 用户能否选择退出？
-Interviewer: Yes, users who choose to opt-out will no longer receive notifications.
-采访者： 是的，选择退出的用户将不再收到通知。
-Candidate: How many notifications are sent out each day?
-候选人： 每天会发送多少条通知？
-Interviewer: 10 million mobile push notifications, 1 million SMS messages, and 5 million emails.
-采访者：1000 万次移动推送通知、100 万条短信和 500 万封电子邮件。
-Step 2 - Propose high-level design and get buy-in
-步骤二——提出高层次设计并获得支持。
-This section shows the high-level design that supports various notification types: iOS push notification, Android push notification, SMS message, and Email. It is structured as follows:
-本节展示了支持多种通知类型的高层设计：iOS 推送通知、Android 推送通知、短信和电子邮件。其结构如下：
-Different types of notifications
-不同类型的通知
-Contact info gathering flow
-联系信息收集流程
-Notification sending/receiving flow
-通知发送/接收流程
-Different types of notifications
-不同类型的通知
-We start by looking at how each notification type works at a high level.
-我们首先从高层次来看每种通知类型是如何工作的。
-iOS push notification iOS 推送通知
-Figure 2 图2
-We primarily need three components to send an iOS push notification:
-发送 iOS 推送通知主要需要三个组件：
-Provider. A provider builds and sends notification requests to Apple Push Notification Service (APNS). To construct a push notification, the provider provides the following data:
-提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：
-Device token: This is a unique identifier used for sending push notifications.
-设备令牌：这是一个用于发送推送通知的唯一标识符。
-Payload: This is a JSON dictionary that contains a notification’s payload. Here is an example:
-负载：这是一个包含通知负载的 JSON 字典。这里有一个例子：
-{
-&#34;aps&#34;:{
-&#34;alert&#34;:{
-&#34;title&#34;:&#34;Game Request&#34;,
-&#34;body&#34;:&#34;Bob wants to play chess&#34;,
-&#34;action-loc-key&#34;:&#34;PLAY&#34;
-},
-&#34;badge&#34;:5
-}
-}
-APNS: This is a remote service provided by Apple to propagate push notifications to iOS devices.
-APNS：这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。
-iOS Device: It is the end client, which receives push notifications.
-iOS 设备：它是终端客户端，负责接收推送通知。
-Android push notification
-Android 推送通知
-Android adopts a similar notification flow. Instead of using APNs, Firebase Cloud Messaging (FCM) is commonly used to send push notifications to android devices.
-Android 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。
-Figure 3 图3
-SMS message 短信消息
-For SMS messages, third party SMS services like Twilio [1], Nexmo [2], and many others are commonly used. Most of them are commercial services.
-对于短信，第三方短信服务如 Twilio [1]、Nexmo [2] 以及许多其他服务被广泛使用。其中大多数是商业服务。
-Figure 4 图4
-Email 电子邮件
-Although companies can set up their own email servers, many of them opt for commercial email services. Sendgrid [3] and Mailchimp [4] are among the most popular email services, which offer a better delivery rate and data analytics.
-虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid [3] 和 Mailchimp [4] 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。
-Figure 5 图 5
-Figure 6 shows the design after including all the third-party services.
-图 6 显示了包含所有第三方服务后的设计。
-Figure 6 图6
-Contact info gathering flow
-联系信息收集流程
-To send notifications, we need to gather mobile device tokens, phone numbers, or email addresses. As shown in Figure 7, when a user installs our app or signs up for the first time, API servers collect user contact info and store it in the database.
-要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。
-Figure 7 图7
-Figure 8 shows simplified database tables to store contact info. Email addresses and phone numbers are stored in the user table, whereas device tokens are stored in the device table. A user can have multiple devices, indicating that a push notification can be sent to all the user devices.
-图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。
-Figure 8 图8
-Notification sending/receiving flow
-通知发送/接收流程
-We will first present the initial design; then, propose some optimizations.
-我们首先会展示初步设计;然后，提出一些优化方案。
-High-level design 高层次设计
-Figure 9 shows the design, and each system component is explained below.
-图9展示了该设计，下面对每个系统组件进行了说明。
-Figure 9 图9
-Service 1 to N: A service can be a micro-service, a cron job, or a distributed system that triggers notification sending events. For example, a billing service sends emails to remind customers of their due payment or a shopping website tells customers that their packages will be delivered tomorrow via SMS messages.
-服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。
-Notification system: The notification system is the centerpiece of sending/receiving notifications. Starting with something simple, only one notification server is used. It provides APIs for services 1 to N, and builds notification payloads for third party services.
-通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。
-Third-party services: Third party services are responsible for delivering notifications to users. While integrating with third-party services, we need to pay extra attention to extensibility. Good extensibility means a flexible system that can easily plugging or unplugging of a third-party service. Another important consideration is that a third-party service might be unavailable in new markets or in the future. For instance, FCM is unavailable in China. Thus, alternative third-party services such as Jpush, PushY, etc are used there.
-第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。
-iOS, Android, SMS, Email: Users receive notifications on their devices.
-iOS、Android、短信、电子邮件 ：用户会在设备上接收通知。
-Three problems are identified in this design:
-在这一设计中发现了三个问题：
-Single point of failure (SPOF): A single notification server means SPOF.
-单点故障（SPOF）：单一通知服务器指的是 SPOF。
-Hard to scale: The notification system handles everything related to push notifications in one server. It is challenging to scale databases, caches, and different notification processing components independently.
-难以扩展：通知系统在一台服务器上处理所有与推送通知相关的事务。独立扩展数据库、缓存和不同的通知处理组件具有挑战性。
-Performance bottleneck: Processing and sending notifications can be resource intensive. For example, constructing HTML pages and waiting for responses from third party services could take time. Handling everything in one system can result in the system overload, especially during peak hours.
-性能瓶颈：处理和发送通知可能占用大量资源。例如，构建 HTML 页面并等待第三方服务的回复可能需要时间。在一个系统中处理所有内容可能导致系统过载，尤其是在高峰时段。
-High-level design (improved)
-高级设计（改进版）
-After enumerating challenges in the initial design, we improve the design as listed below:
-在列举初始设计中的挑战后，我们会按照以下列出的改进改进：
-Move the database and cache out of the notification server.
-将数据库和缓存移出通知服务器。
-Add more notification servers and set up automatic horizontal scaling.
-添加更多通知服务器并设置自动水平缩放。
-Introduce message queues to decouple the system components.
-引入消息队列以解耦系统组件。
-Figure 10 shows the improved high-level design.
-图10展示了改进后的高级设计。
-Figure 10 图10
-The best way to go through the above diagram is from left to right:
-按照上面的图，最好的方法是从左到右：
-Service 1 to N: They represent different services that send notifications via APIs provided by notification servers.
-服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。
-Notification servers: They provide the following functionalities:
-通知服务器 ：它们提供以下功能：
-Provide APIs for services to send notifications. Those APIs are only accessible internally or by verified clients to prevent spams.
-为服务发送通知提供 API。这些 API 仅限内部访问或由经过验证的客户端访问，以防止垃圾邮件。
-Carry out basic validations to verify emails, phone numbers, etc.
-进行基本验证以验证电子邮件、电话号码等。
-Query the database or cache to fetch data needed to render a notification.
-查询数据库或缓存以获取呈现通知所需的数据。
-Put notification data to message queues for parallel processing.
-将通知数据放入消息队列以便并行处理。
-Here is an example of the API to send an email:
-以下是发送电子邮件的 API 示例：
-POST https://api.example.com/v/sms/send
-https://api.example.com/v/sms/send 后
-Request body 请求机构
-{
-&#34;to&#34;:[
-{
-&#34;user_id&#34;:123456
-}
-],
-&#34;from&#34;:{
-&#34;email&#34;:&#34;from_address@example.com&#34;
-},
-&#34;subject&#34;:&#34;Hello World!&#34;,
-&#34;content&#34;:[
-{
-&#34;type&#34;:&#34;text/plain&#34;,
-&#34;value&#34;:&#34;Hello, World!&#34;
-}
-]
-}
-Cache: User info, device info, notification templates are cached.
-缓存 ：用户信息、设备信息、通知模板都会被缓存。
-DB: It stores data about user, notification, settings, etc.
-DB：它存储关于用户、通知、设置等的数据。
-Message queues: They remove dependencies between components. Message queues serve as buffers when high volumes of notifications are to be sent out. Each notification type is assigned with a distinct message queue so an outage in one third-party service will not affect other notification types.
-消息队列 ：它们消除组件之间的依赖关系。消息队列在需要发送大量通知时充当缓冲区。每种通知类型都分配了独立的消息队列，因此某一第三方服务的故障不会影响其他通知类型。
-Workers: Workers are a list of servers that pull notification events from message queues and send them to the corresponding third-party services.
-工作者 ：工作者是一组服务器，它们会从消息队列中提取通知事件并将其发送到相应的第三方服务。
-Third-party services: Already explained in the initial design.
-第三方服务 ：在最初的设计中已经说明过。
-iOS, Android, SMS, Email: Already explained in the initial design.
-iOS、Android、短信、电子邮件 ：这些在最初的设计中已经说明过了。
-Next, let us examine how every component works together to send a notification:
-接下来，让我们来看看每个组件如何协同工作以发送通知：
-1. A service calls APIs provided by notification servers to send notifications.
-1. 服务调用通知服务器提供的 API 发送通知。
-2. Notification servers fetch metadata such as user info, device token, and notification setting from the cache or database.
-2. 通知服务器从缓存或数据库获取用户信息、设备令牌和通知设置等元数据。
-3. A notification event is sent to the corresponding queue for processing. For instance, an iOS push notification event is sent to the iOS PN queue.
-3. 通知事件被发送到相应的处理队列。例如，iOS 推送通知事件会发送到 iOS PN 队列。
-4. Workers pull notification events from message queues.
-4. 工作人员从消息队列中拉取通知事件。
-5. Workers send notifications to third party services.
-5. 工作人员向第三方服务机构发送通知。
-6. Third-party services send notifications to user devices.
-6. 第三方服务向用户设备发送通知。
-Step 3 - Design deep dive
-步骤3——设计深度探索
-In the high-level design, we discussed different types of notifications, contact info gathering flow, and notification sending/receiving flow. We will explore the following in deep dive:
-在高层设计中，我们讨论了不同类型的通知、联系人信息收集流程以及通知发送/接收流程。我们将深入探讨以下内容：
-Reliability. 可靠性。
-Additional component and considerations: notification template, notification settings, rate limiting, retry mechanism, security in push notifications, monitor queued notifications and event tracking.
-附加组件和注意事项：通知模板、通知设置、速率限制、重试机制、推送通知的安全性、监控排队通知以及事件跟踪。
-Updated design. 更新了设计。
-Reliability 可靠性
-We must answer a few important reliability questions when designing a notification system in distributed environments.
-在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。
-How to prevent data loss?
-如何防止数据丢失？
-One of the most important requirements in a notification system is that it cannot lose data. Notifications can usually be delayed or re-ordered, but never lost. To satisfy this requirement, the notification system persists notification data in a database and implements a retry mechanism. The notification log database is included for data persistence, as shown in Figure 11.
-通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。
-Figure 11 图11
-Will recipients receive a notification exactly once?
-收件人会只收到一次通知吗？
-The short answer is no. Although notification is delivered exactly once most of the time, the distributed nature could result in duplicate notifications. To reduce the duplication occurrence, we introduce a dedupe mechanism and handle each failure case carefully. Here is a simple dedupe logic:
-简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：
-When a notification event first arrives, we check if it is seen before by checking the event ID. If it is seen before, it is discarded. Otherwise, we will send out the notification. For interested readers to explore why we cannot have exactly once delivery, refer to the reference material [5].
-当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料[5]。
-Additional components and considerations
-附加组件和考虑因素
-We have discussed how to collect user contact info, send, and receive a notification. A notification system is a lot more than that. Here we discuss additional components including template reusing, notification settings, event tracking, system monitoring, rate limiting, etc.
-我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。
-Notification template 通知模板
-A large notification system sends out millions of notifications per day, and many of these notifications follow a similar format. Notification templates are introduced to avoid building every notification from scratch. A notification template is a preformatted notification to create your unique notification by customizing parameters, styling, tracking links, etc. Here is an example template of push notifications.
-大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。
-BODY:
-You dreamed of it. We dared it. [ITEM NAME] is back — only until [DATE].
-CTA:
-Order Now. Or, Save My [ITEM NAME]
-The benefits of using notification templates include maintaining a consistent format, reducing the margin error, and saving time.
-使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。
-Notification setting 通知设置
-Users generally receive way too many notifications daily and they can easily feel overwhelmed. Thus, many websites and apps give users fine-grained control over notification settings. This information is stored in the notification setting table, with the following fields:
-用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：
-user_id bigInt
-channel varchar # push notification, email or SMS
-频道 varchar # 推送通知、电子邮件或短信
-opt_in boolean # opt-in to receive notification
-opt_in 布尔 # 选择加入以接收通知
-Before any notification is sent to a user, we first check if a user is opted-in to receive this type of notification.
-在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。
-Rate limiting 速率限制
-To avoid overwhelming users with too many notifications, we can limit the number of notifications a user can receive. This is important because receivers could turn off notifications completely if we send too often.
-为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。
-Retry mechanism 重试机制
-When a third-party service fails to send a notification, the notification will be added to the message queue for retrying. If the problem persists, an alert will be sent out to developers.
-当第三方服务未能发送通知时，该通知将被添加到消息队列中以便重试。如果问题持续存在，系统将向开发人员发送警报。
-Security in push notifications
-推送通知中的安全性
-For iOS or Android apps, appKey and appSecret are used to secure push notification APIs [6]. Only authenticated or verified clients are allowed to send push notifications using our APIs. Interested users should refer to the reference material [6].
-对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API [6]。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料[6]。
-Monitor queued notifications
-监控排队通知
-A key metric to monitor is the total number of queued notifications. If the number is large, the notification events are not processed fast enough by workers. To avoid delay in the notification delivery, more workers are needed. Figure 12 (credit to [7]) shows an example of queued messages to be processed.
-一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自[7]）展示了待处理队列消息的示例。
-Figure 12 图12
-Events tracking 事件跟踪
-Notification metrics, such as open rate, click rate, and engagement are important in understanding customer behaviors. Analytics service implements events tracking. Integration between the notification system and the analytics service is usually required. Figure 13 shows an example of events that might be tracked for analytics purposes.
-通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。
-Figure 13 图13
-Updated design 更新设计
-Putting everything together, Figure 14 shows the updated notification system design.
-综合来看，图14展示了更新后的通知系统设计。
-Figure 14 图14
-In this design, many new components are added in comparison with the previous design.
-在这一设计中，与之前的设计相比，增加了许多新的组件。
-The notification servers are equipped with two more critical features: authentication and rate-limiting.
-通知服务器配备了两个关键功能：身份验证和速率限制。
-We also add a retry mechanism to handle notification failures. If the system fails to send notifications, they are put back in the messaging queue and the workers will retry for a predefined number of times.
-我们还增加了重试机制，用于处理通知失败。如果系统未能发送通知，它们会被重新放入消息队列，工作人员将按预先设定的次数重试。
-Furthermore, notification templates provide a consistent and efficient notification creation process.
-此外，通知模板还提供了一致且高效的通知创建流程。
-Finally, monitoring and tracking systems are added for system health checks and future improvements.
-最后，还增加了监控和跟踪系统，用于系统健康检查和未来改进。
-Step 4 - Wrap up
-步骤4——收尾
-Notifications are indispensable because they keep us posted with important information. It could be a push notification about your favorite movie on Netflix, an email about discounts on new products, or a message about your online shopping payment confirmation.
-通知不可或缺，因为它们能及时更新我们的重要信息。这可能是关于你在 Netflix 上最喜欢的电影的推送通知，一封关于新产品折扣的邮件，或者一封关于你在线购物付款确认的消息。
-In this chapter, we described the design of a scalable notification system that supports multiple notification formats: push notification, SMS message, and email. We adopted message queues to decouple system components.
-在本章中，我们介绍了支持多种通知格式的可扩展通知系统的设计：推送通知、短信和电子邮件。我们采用了消息队列来解耦系统组件。
-Besides the high-level design, we dug deep into more components and optimizations.
-除了高层设计，我们还深入挖掘了更多组件和优化。
-Reliability: We proposed a robust retry mechanism to minimize the failure rate.
-可靠性：我们提出了一种稳健的重试机制以降低失败率。
-Security: AppKey/appSecret pair is used to ensure only verified clients can send notifications.
-安全性：使用 AppKey/appSecret 配对确保只有经过验证的客户端才能发送通知。
-Tracking and monitoring: These are implemented in any stage of a notification flow to capture important stats.
-跟踪与监控：这些功能可在通知流程的任何阶段实施，以捕捉重要统计数据。
-Respect user settings: Users may opt-out of receiving notifications. Our system checks user settings first before sending notifications.
-尊重用户设置：用户可以选择不接收通知。我们的系统会先检查用户设置，然后才发送通知。
-Rate limiting: Users will appreciate a frequency capping on the number of notifications they receive.
-速率限制：用户会喜欢对收到通知数量设置频率上限。
-Congratulations on getting this far! Now give yourself a pat on the back. Good job!
-恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-Reference materials 参考材料
-[1] Twilio SMS: https://www.twilio.com/sms
-[1] Twilio 短信：https://www.twilio.com/sms
-[2] Nexmo SMS: https://www.nexmo.com/products/sms
-[2] Nexmo 短信：https://www.nexmo.com/products/sms
-[3] Sendgrid: https://sendgrid.com/
-[3] Sendgrid：https://sendgrid.com/
-[4] Mailchimp: https://mailchimp.com/
-[4] Mailchimp：https://mailchimp.com/
-[5] You Cannot Have Exactly-Once Delivery:
-[5] 您不能进行一次精确交付：
-https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/
-[6] Security in Push Notifications:
-[6] 推送通知中的安全性：
-https://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns
-[7] Key metrics for RabbitMQ monitoring:
-[7] RabbitMQ 监控的关键指标：
-https://www.datadoghq.com/blog/rabbitmq-monitoring/">
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+通知可以通过哪些渠道送达 突发新闻、产品更新、活动和商品信息都可以通过通知提醒用户。本章要设计一个通知系统，覆盖移动推送、短信和电子邮件三种形式。">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch10/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch10/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch10/">
 	<meta property="og:site_name" content="设计笔记">
 	<meta property="og:title" content="第 10 章 · 设计通知系统">
 	<meta property="og:description" content="ByteByteGo · Design A Notification System
-Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
-Design A Notification System
-设计通知系统
-A notification system has already become a very popular feature for many applications in recent years. A notification alerts a user with important information like breaking news, product updates, events, offerings, etc. It has become an indispensable part of our daily life. In this chapter, you are asked to design a notification system.
-通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。
-A notification is more than just mobile push notification. Three types of notification formats are: mobile push notification, SMS message, and Email. Figure 1 shows an example of each of these notifications.
-通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。
-Figure 1 图1
-Step 1 - Understand the problem and establish design scope
-步骤 1 - 理解问题并确定设计范围
-Building a scalable system that sends out millions of notifications a day is not an easy task. It requires a deep understanding of the notification ecosystem. The interview question is purposely designed to be open-ended and ambiguous, and it is your responsibility to ask questions to clarify the requirements.
-构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。
-Candidate: What types of notifications does the system support?
-候选人 ：系统支持哪些类型的通知？
-Interviewer: Push notification, SMS message, and email.
-面试官：推送通知、短信和电子邮件。
-Candidate: Is it a real-time system?
-候选人： 这是一个实时系统吗？
-Interviewer: Let us say it is a soft real-time system. We want a user to receive notifications as soon as possible. However, if the system is under a high workload, a slight delay is acceptable.
-采访者： 假设这是一个软实时系统。我们希望用户能尽快收到通知。然而，如果系统负载较大，轻微延迟是可以接受的。
-Candidate: What are the supported devices?
-候选人： 支持哪些设备？
-Interviewer: iOS devices, android devices, and laptop/desktop.
-采访者：iOS 设备、安卓设备以及笔记本电脑/台式机。
-Candidate: What triggers notifications?
-候选人： 什么会触发通知？
-Interviewer: Notifications can be triggered by client applications. They can also be scheduled on the server-side.
-采访者： 通知可以由客户端应用程序触发。它们也可以在服务器端进行调度。
-Candidate: Will users be able to opt-out?
-候选人： 用户能否选择退出？
-Interviewer: Yes, users who choose to opt-out will no longer receive notifications.
-采访者： 是的，选择退出的用户将不再收到通知。
-Candidate: How many notifications are sent out each day?
-候选人： 每天会发送多少条通知？
-Interviewer: 10 million mobile push notifications, 1 million SMS messages, and 5 million emails.
-采访者：1000 万次移动推送通知、100 万条短信和 500 万封电子邮件。
-Step 2 - Propose high-level design and get buy-in
-步骤二——提出高层次设计并获得支持。
-This section shows the high-level design that supports various notification types: iOS push notification, Android push notification, SMS message, and Email. It is structured as follows:
-本节展示了支持多种通知类型的高层设计：iOS 推送通知、Android 推送通知、短信和电子邮件。其结构如下：
-Different types of notifications
-不同类型的通知
-Contact info gathering flow
-联系信息收集流程
-Notification sending/receiving flow
-通知发送/接收流程
-Different types of notifications
-不同类型的通知
-We start by looking at how each notification type works at a high level.
-我们首先从高层次来看每种通知类型是如何工作的。
-iOS push notification iOS 推送通知
-Figure 2 图2
-We primarily need three components to send an iOS push notification:
-发送 iOS 推送通知主要需要三个组件：
-Provider. A provider builds and sends notification requests to Apple Push Notification Service (APNS). To construct a push notification, the provider provides the following data:
-提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：
-Device token: This is a unique identifier used for sending push notifications.
-设备令牌：这是一个用于发送推送通知的唯一标识符。
-Payload: This is a JSON dictionary that contains a notification’s payload. Here is an example:
-负载：这是一个包含通知负载的 JSON 字典。这里有一个例子：
-{
-&#34;aps&#34;:{
-&#34;alert&#34;:{
-&#34;title&#34;:&#34;Game Request&#34;,
-&#34;body&#34;:&#34;Bob wants to play chess&#34;,
-&#34;action-loc-key&#34;:&#34;PLAY&#34;
-},
-&#34;badge&#34;:5
-}
-}
-APNS: This is a remote service provided by Apple to propagate push notifications to iOS devices.
-APNS：这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。
-iOS Device: It is the end client, which receives push notifications.
-iOS 设备：它是终端客户端，负责接收推送通知。
-Android push notification
-Android 推送通知
-Android adopts a similar notification flow. Instead of using APNs, Firebase Cloud Messaging (FCM) is commonly used to send push notifications to android devices.
-Android 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。
-Figure 3 图3
-SMS message 短信消息
-For SMS messages, third party SMS services like Twilio [1], Nexmo [2], and many others are commonly used. Most of them are commercial services.
-对于短信，第三方短信服务如 Twilio [1]、Nexmo [2] 以及许多其他服务被广泛使用。其中大多数是商业服务。
-Figure 4 图4
-Email 电子邮件
-Although companies can set up their own email servers, many of them opt for commercial email services. Sendgrid [3] and Mailchimp [4] are among the most popular email services, which offer a better delivery rate and data analytics.
-虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid [3] 和 Mailchimp [4] 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。
-Figure 5 图 5
-Figure 6 shows the design after including all the third-party services.
-图 6 显示了包含所有第三方服务后的设计。
-Figure 6 图6
-Contact info gathering flow
-联系信息收集流程
-To send notifications, we need to gather mobile device tokens, phone numbers, or email addresses. As shown in Figure 7, when a user installs our app or signs up for the first time, API servers collect user contact info and store it in the database.
-要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。
-Figure 7 图7
-Figure 8 shows simplified database tables to store contact info. Email addresses and phone numbers are stored in the user table, whereas device tokens are stored in the device table. A user can have multiple devices, indicating that a push notification can be sent to all the user devices.
-图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。
-Figure 8 图8
-Notification sending/receiving flow
-通知发送/接收流程
-We will first present the initial design; then, propose some optimizations.
-我们首先会展示初步设计;然后，提出一些优化方案。
-High-level design 高层次设计
-Figure 9 shows the design, and each system component is explained below.
-图9展示了该设计，下面对每个系统组件进行了说明。
-Figure 9 图9
-Service 1 to N: A service can be a micro-service, a cron job, or a distributed system that triggers notification sending events. For example, a billing service sends emails to remind customers of their due payment or a shopping website tells customers that their packages will be delivered tomorrow via SMS messages.
-服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。
-Notification system: The notification system is the centerpiece of sending/receiving notifications. Starting with something simple, only one notification server is used. It provides APIs for services 1 to N, and builds notification payloads for third party services.
-通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。
-Third-party services: Third party services are responsible for delivering notifications to users. While integrating with third-party services, we need to pay extra attention to extensibility. Good extensibility means a flexible system that can easily plugging or unplugging of a third-party service. Another important consideration is that a third-party service might be unavailable in new markets or in the future. For instance, FCM is unavailable in China. Thus, alternative third-party services such as Jpush, PushY, etc are used there.
-第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。
-iOS, Android, SMS, Email: Users receive notifications on their devices.
-iOS、Android、短信、电子邮件 ：用户会在设备上接收通知。
-Three problems are identified in this design:
-在这一设计中发现了三个问题：
-Single point of failure (SPOF): A single notification server means SPOF.
-单点故障（SPOF）：单一通知服务器指的是 SPOF。
-Hard to scale: The notification system handles everything related to push notifications in one server. It is challenging to scale databases, caches, and different notification processing components independently.
-难以扩展：通知系统在一台服务器上处理所有与推送通知相关的事务。独立扩展数据库、缓存和不同的通知处理组件具有挑战性。
-Performance bottleneck: Processing and sending notifications can be resource intensive. For example, constructing HTML pages and waiting for responses from third party services could take time. Handling everything in one system can result in the system overload, especially during peak hours.
-性能瓶颈：处理和发送通知可能占用大量资源。例如，构建 HTML 页面并等待第三方服务的回复可能需要时间。在一个系统中处理所有内容可能导致系统过载，尤其是在高峰时段。
-High-level design (improved)
-高级设计（改进版）
-After enumerating challenges in the initial design, we improve the design as listed below:
-在列举初始设计中的挑战后，我们会按照以下列出的改进改进：
-Move the database and cache out of the notification server.
-将数据库和缓存移出通知服务器。
-Add more notification servers and set up automatic horizontal scaling.
-添加更多通知服务器并设置自动水平缩放。
-Introduce message queues to decouple the system components.
-引入消息队列以解耦系统组件。
-Figure 10 shows the improved high-level design.
-图10展示了改进后的高级设计。
-Figure 10 图10
-The best way to go through the above diagram is from left to right:
-按照上面的图，最好的方法是从左到右：
-Service 1 to N: They represent different services that send notifications via APIs provided by notification servers.
-服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。
-Notification servers: They provide the following functionalities:
-通知服务器 ：它们提供以下功能：
-Provide APIs for services to send notifications. Those APIs are only accessible internally or by verified clients to prevent spams.
-为服务发送通知提供 API。这些 API 仅限内部访问或由经过验证的客户端访问，以防止垃圾邮件。
-Carry out basic validations to verify emails, phone numbers, etc.
-进行基本验证以验证电子邮件、电话号码等。
-Query the database or cache to fetch data needed to render a notification.
-查询数据库或缓存以获取呈现通知所需的数据。
-Put notification data to message queues for parallel processing.
-将通知数据放入消息队列以便并行处理。
-Here is an example of the API to send an email:
-以下是发送电子邮件的 API 示例：
-POST https://api.example.com/v/sms/send
-https://api.example.com/v/sms/send 后
-Request body 请求机构
-{
-&#34;to&#34;:[
-{
-&#34;user_id&#34;:123456
-}
-],
-&#34;from&#34;:{
-&#34;email&#34;:&#34;from_address@example.com&#34;
-},
-&#34;subject&#34;:&#34;Hello World!&#34;,
-&#34;content&#34;:[
-{
-&#34;type&#34;:&#34;text/plain&#34;,
-&#34;value&#34;:&#34;Hello, World!&#34;
-}
-]
-}
-Cache: User info, device info, notification templates are cached.
-缓存 ：用户信息、设备信息、通知模板都会被缓存。
-DB: It stores data about user, notification, settings, etc.
-DB：它存储关于用户、通知、设置等的数据。
-Message queues: They remove dependencies between components. Message queues serve as buffers when high volumes of notifications are to be sent out. Each notification type is assigned with a distinct message queue so an outage in one third-party service will not affect other notification types.
-消息队列 ：它们消除组件之间的依赖关系。消息队列在需要发送大量通知时充当缓冲区。每种通知类型都分配了独立的消息队列，因此某一第三方服务的故障不会影响其他通知类型。
-Workers: Workers are a list of servers that pull notification events from message queues and send them to the corresponding third-party services.
-工作者 ：工作者是一组服务器，它们会从消息队列中提取通知事件并将其发送到相应的第三方服务。
-Third-party services: Already explained in the initial design.
-第三方服务 ：在最初的设计中已经说明过。
-iOS, Android, SMS, Email: Already explained in the initial design.
-iOS、Android、短信、电子邮件 ：这些在最初的设计中已经说明过了。
-Next, let us examine how every component works together to send a notification:
-接下来，让我们来看看每个组件如何协同工作以发送通知：
-1. A service calls APIs provided by notification servers to send notifications.
-1. 服务调用通知服务器提供的 API 发送通知。
-2. Notification servers fetch metadata such as user info, device token, and notification setting from the cache or database.
-2. 通知服务器从缓存或数据库获取用户信息、设备令牌和通知设置等元数据。
-3. A notification event is sent to the corresponding queue for processing. For instance, an iOS push notification event is sent to the iOS PN queue.
-3. 通知事件被发送到相应的处理队列。例如，iOS 推送通知事件会发送到 iOS PN 队列。
-4. Workers pull notification events from message queues.
-4. 工作人员从消息队列中拉取通知事件。
-5. Workers send notifications to third party services.
-5. 工作人员向第三方服务机构发送通知。
-6. Third-party services send notifications to user devices.
-6. 第三方服务向用户设备发送通知。
-Step 3 - Design deep dive
-步骤3——设计深度探索
-In the high-level design, we discussed different types of notifications, contact info gathering flow, and notification sending/receiving flow. We will explore the following in deep dive:
-在高层设计中，我们讨论了不同类型的通知、联系人信息收集流程以及通知发送/接收流程。我们将深入探讨以下内容：
-Reliability. 可靠性。
-Additional component and considerations: notification template, notification settings, rate limiting, retry mechanism, security in push notifications, monitor queued notifications and event tracking.
-附加组件和注意事项：通知模板、通知设置、速率限制、重试机制、推送通知的安全性、监控排队通知以及事件跟踪。
-Updated design. 更新了设计。
-Reliability 可靠性
-We must answer a few important reliability questions when designing a notification system in distributed environments.
-在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。
-How to prevent data loss?
-如何防止数据丢失？
-One of the most important requirements in a notification system is that it cannot lose data. Notifications can usually be delayed or re-ordered, but never lost. To satisfy this requirement, the notification system persists notification data in a database and implements a retry mechanism. The notification log database is included for data persistence, as shown in Figure 11.
-通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。
-Figure 11 图11
-Will recipients receive a notification exactly once?
-收件人会只收到一次通知吗？
-The short answer is no. Although notification is delivered exactly once most of the time, the distributed nature could result in duplicate notifications. To reduce the duplication occurrence, we introduce a dedupe mechanism and handle each failure case carefully. Here is a simple dedupe logic:
-简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：
-When a notification event first arrives, we check if it is seen before by checking the event ID. If it is seen before, it is discarded. Otherwise, we will send out the notification. For interested readers to explore why we cannot have exactly once delivery, refer to the reference material [5].
-当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料[5]。
-Additional components and considerations
-附加组件和考虑因素
-We have discussed how to collect user contact info, send, and receive a notification. A notification system is a lot more than that. Here we discuss additional components including template reusing, notification settings, event tracking, system monitoring, rate limiting, etc.
-我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。
-Notification template 通知模板
-A large notification system sends out millions of notifications per day, and many of these notifications follow a similar format. Notification templates are introduced to avoid building every notification from scratch. A notification template is a preformatted notification to create your unique notification by customizing parameters, styling, tracking links, etc. Here is an example template of push notifications.
-大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。
-BODY:
-You dreamed of it. We dared it. [ITEM NAME] is back — only until [DATE].
-CTA:
-Order Now. Or, Save My [ITEM NAME]
-The benefits of using notification templates include maintaining a consistent format, reducing the margin error, and saving time.
-使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。
-Notification setting 通知设置
-Users generally receive way too many notifications daily and they can easily feel overwhelmed. Thus, many websites and apps give users fine-grained control over notification settings. This information is stored in the notification setting table, with the following fields:
-用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：
-user_id bigInt
-channel varchar # push notification, email or SMS
-频道 varchar # 推送通知、电子邮件或短信
-opt_in boolean # opt-in to receive notification
-opt_in 布尔 # 选择加入以接收通知
-Before any notification is sent to a user, we first check if a user is opted-in to receive this type of notification.
-在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。
-Rate limiting 速率限制
-To avoid overwhelming users with too many notifications, we can limit the number of notifications a user can receive. This is important because receivers could turn off notifications completely if we send too often.
-为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。
-Retry mechanism 重试机制
-When a third-party service fails to send a notification, the notification will be added to the message queue for retrying. If the problem persists, an alert will be sent out to developers.
-当第三方服务未能发送通知时，该通知将被添加到消息队列中以便重试。如果问题持续存在，系统将向开发人员发送警报。
-Security in push notifications
-推送通知中的安全性
-For iOS or Android apps, appKey and appSecret are used to secure push notification APIs [6]. Only authenticated or verified clients are allowed to send push notifications using our APIs. Interested users should refer to the reference material [6].
-对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API [6]。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料[6]。
-Monitor queued notifications
-监控排队通知
-A key metric to monitor is the total number of queued notifications. If the number is large, the notification events are not processed fast enough by workers. To avoid delay in the notification delivery, more workers are needed. Figure 12 (credit to [7]) shows an example of queued messages to be processed.
-一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自[7]）展示了待处理队列消息的示例。
-Figure 12 图12
-Events tracking 事件跟踪
-Notification metrics, such as open rate, click rate, and engagement are important in understanding customer behaviors. Analytics service implements events tracking. Integration between the notification system and the analytics service is usually required. Figure 13 shows an example of events that might be tracked for analytics purposes.
-通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。
-Figure 13 图13
-Updated design 更新设计
-Putting everything together, Figure 14 shows the updated notification system design.
-综合来看，图14展示了更新后的通知系统设计。
-Figure 14 图14
-In this design, many new components are added in comparison with the previous design.
-在这一设计中，与之前的设计相比，增加了许多新的组件。
-The notification servers are equipped with two more critical features: authentication and rate-limiting.
-通知服务器配备了两个关键功能：身份验证和速率限制。
-We also add a retry mechanism to handle notification failures. If the system fails to send notifications, they are put back in the messaging queue and the workers will retry for a predefined number of times.
-我们还增加了重试机制，用于处理通知失败。如果系统未能发送通知，它们会被重新放入消息队列，工作人员将按预先设定的次数重试。
-Furthermore, notification templates provide a consistent and efficient notification creation process.
-此外，通知模板还提供了一致且高效的通知创建流程。
-Finally, monitoring and tracking systems are added for system health checks and future improvements.
-最后，还增加了监控和跟踪系统，用于系统健康检查和未来改进。
-Step 4 - Wrap up
-步骤4——收尾
-Notifications are indispensable because they keep us posted with important information. It could be a push notification about your favorite movie on Netflix, an email about discounts on new products, or a message about your online shopping payment confirmation.
-通知不可或缺，因为它们能及时更新我们的重要信息。这可能是关于你在 Netflix 上最喜欢的电影的推送通知，一封关于新产品折扣的邮件，或者一封关于你在线购物付款确认的消息。
-In this chapter, we described the design of a scalable notification system that supports multiple notification formats: push notification, SMS message, and email. We adopted message queues to decouple system components.
-在本章中，我们介绍了支持多种通知格式的可扩展通知系统的设计：推送通知、短信和电子邮件。我们采用了消息队列来解耦系统组件。
-Besides the high-level design, we dug deep into more components and optimizations.
-除了高层设计，我们还深入挖掘了更多组件和优化。
-Reliability: We proposed a robust retry mechanism to minimize the failure rate.
-可靠性：我们提出了一种稳健的重试机制以降低失败率。
-Security: AppKey/appSecret pair is used to ensure only verified clients can send notifications.
-安全性：使用 AppKey/appSecret 配对确保只有经过验证的客户端才能发送通知。
-Tracking and monitoring: These are implemented in any stage of a notification flow to capture important stats.
-跟踪与监控：这些功能可在通知流程的任何阶段实施，以捕捉重要统计数据。
-Respect user settings: Users may opt-out of receiving notifications. Our system checks user settings first before sending notifications.
-尊重用户设置：用户可以选择不接收通知。我们的系统会先检查用户设置，然后才发送通知。
-Rate limiting: Users will appreciate a frequency capping on the number of notifications they receive.
-速率限制：用户会喜欢对收到通知数量设置频率上限。
-Congratulations on getting this far! Now give yourself a pat on the back. Good job!
-恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-Reference materials 参考材料
-[1] Twilio SMS: https://www.twilio.com/sms
-[1] Twilio 短信：https://www.twilio.com/sms
-[2] Nexmo SMS: https://www.nexmo.com/products/sms
-[2] Nexmo 短信：https://www.nexmo.com/products/sms
-[3] Sendgrid: https://sendgrid.com/
-[3] Sendgrid：https://sendgrid.com/
-[4] Mailchimp: https://mailchimp.com/
-[4] Mailchimp：https://mailchimp.com/
-[5] You Cannot Have Exactly-Once Delivery:
-[5] 您不能进行一次精确交付：
-https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/
-[6] Security in Push Notifications:
-[6] 推送通知中的安全性：
-https://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns
-[7] Key metrics for RabbitMQ monitoring:
-[7] RabbitMQ 监控的关键指标：
-https://www.datadoghq.com/blog/rabbitmq-monitoring/">
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+通知可以通过哪些渠道送达 突发新闻、产品更新、活动和商品信息都可以通过通知提醒用户。本章要设计一个通知系统，覆盖移动推送、短信和电子邮件三种形式。">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Notification System\nWord 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\nWord 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。\nDesign A Notification System\n设计通知系统\nA notification system has already become a very popular feature for many applications in recent years. A notification alerts a user with important information like breaking news, product updates, events, offerings, etc. It has become an indispensable part of our daily life. In this chapter, you are asked to design a notification system.\n通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。\nA notification is more than just mobile push notification. Three types of notification formats are: mobile push notification, SMS message, and Email. Figure 1 shows an example of each of these notifications.\n通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。\nFigure 1 图1\nStep 1 - Understand the problem and establish design scope\n步骤 1 - 理解问题并确定设计范围\nBuilding a scalable system that sends out millions of notifications a day is not an easy task. It requires a deep understanding of the notification ecosystem. The interview question is purposely designed to be open-ended and ambiguous, and it is your responsibility to ask questions to clarify the requirements.\n构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。\nCandidate: What types of notifications does the system support?\n候选人 ：系统支持哪些类型的通知？\nInterviewer: Push notification, SMS message, and email.\n面试官：推送通知、短信和电子邮件。\nCandidate: Is it a real-time system?\n候选人： 这是一个实时系统吗？\nInterviewer: Let us say it is a soft real-time system. We want a user to receive notifications as soon as possible. However, if the system is under a high workload, a slight delay is acceptable.\n采访者： 假设这是一个软实时系统。我们希望用户能尽快收到通知。然而，如果系统负载较大，轻微延迟是可以接受的。\nCandidate: What are the supported devices?\n候选人： 支持哪些设备？\nInterviewer: iOS devices, android devices, and laptop/desktop.\n采访者：iOS 设备、安卓设备以及笔记本电脑/台式机。\nCandidate: What triggers notifications?\n候选人： 什么会触发通知？\nInterviewer: Notifications can be triggered by client applications. They can also be scheduled on the server-side.\n采访者： 通知可以由客户端应用程序触发。它们也可以在服务器端进行调度。\nCandidate: Will users be able to opt-out?\n候选人： 用户能否选择退出？\nInterviewer: Yes, users who choose to opt-out will no longer receive notifications.\n采访者： 是的，选择退出的用户将不再收到通知。\nCandidate: How many notifications are sent out each day?\n候选人： 每天会发送多少条通知？\nInterviewer: 10 million mobile push notifications, 1 million SMS messages, and 5 million emails.\n采访者：1000 万次移动推送通知、100 万条短信和 500 万封电子邮件。\nStep 2 - Propose high-level design and get buy-in\n步骤二——提出高层次设计并获得支持。\nThis section shows the high-level design that supports various notification types: iOS push notification, Android push notification, SMS message, and Email. It is structured as follows:\n本节展示了支持多种通知类型的高层设计：iOS 推送通知、Android 推送通知、短信和电子邮件。其结构如下：\nDifferent types of notifications\n不同类型的通知\nContact info gathering flow\n联系信息收集流程\nNotification sending/receiving flow\n通知发送/接收流程\nDifferent types of notifications\n不同类型的通知\nWe start by looking at how each notification type works at a high level.\n我们首先从高层次来看每种通知类型是如何工作的。\niOS push notification iOS 推送通知\nFigure 2 图2\nWe primarily need three components to send an iOS push notification:\n发送 iOS 推送通知主要需要三个组件：\nProvider. A provider builds and sends notification requests to Apple Push Notification Service (APNS). To construct a push notification, the provider provides the following data:\n提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：\nDevice token: This is a unique identifier used for sending push notifications.\n设备令牌：这是一个用于发送推送通知的唯一标识符。\nPayload: This is a JSON dictionary that contains a notification’s payload. Here is an example:\n负载：这是一个包含通知负载的 JSON 字典。这里有一个例子：\n{\n\"aps\":{\n\"alert\":{\n\"title\":\"Game Request\",\n\"body\":\"Bob wants to play chess\",\n\"action-loc-key\":\"PLAY\"\n},\n\"badge\":5\n}\n}\nAPNS: This is a remote service provided by Apple to propagate push notifications to iOS devices.\nAPNS：这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。\niOS Device: It is the end client, which receives push notifications.\niOS 设备：它是终端客户端，负责接收推送通知。\nAndroid push notification\nAndroid 推送通知\nAndroid adopts a similar notification flow. Instead of using APNs, Firebase Cloud Messaging (FCM) is commonly used to send push notifications to android devices.\nAndroid 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。\nFigure 3 图3\nSMS message 短信消息\nFor SMS messages, third party SMS services like Twilio [1], Nexmo [2], and many others are commonly used. Most of them are commercial services.\n对于短信，第三方短信服务如 Twilio [1]、Nexmo [2] 以及许多其他服务被广泛使用。其中大多数是商业服务。\nFigure 4 图4\nEmail 电子邮件\nAlthough companies can set up their own email servers, many of them opt for commercial email services. Sendgrid [3] and Mailchimp [4] are among the most popular email services, which offer a better delivery rate and data analytics.\n虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid [3] 和 Mailchimp [4] 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。\nFigure 5 图 5\nFigure 6 shows the design after including all the third-party services.\n图 6 显示了包含所有第三方服务后的设计。\nFigure 6 图6\nContact info gathering flow\n联系信息收集流程\nTo send notifications, we need to gather mobile device tokens, phone numbers, or email addresses. As shown in Figure 7, when a user installs our app or signs up for the first time, API servers collect user contact info and store it in the database.\n要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。\nFigure 7 图7\nFigure 8 shows simplified database tables to store contact info. Email addresses and phone numbers are stored in the user table, whereas device tokens are stored in the device table. A user can have multiple devices, indicating that a push notification can be sent to all the user devices.\n图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。\nFigure 8 图8\nNotification sending/receiving flow\n通知发送/接收流程\nWe will first present the initial design; then, propose some optimizations.\n我们首先会展示初步设计;然后，提出一些优化方案。\nHigh-level design 高层次设计\nFigure 9 shows the design, and each system component is explained below.\n图9展示了该设计，下面对每个系统组件进行了说明。\nFigure 9 图9\nService 1 to N: A service can be a micro-service, a cron job, or a distributed system that triggers notification sending events. For example, a billing service sends emails to remind customers of their due payment or a shopping website tells customers that their packages will be delivered tomorrow via SMS messages.\n服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。\nNotification system: The notification system is the centerpiece of sending/receiving notifications. Starting with something simple, only one notification server is used. It provides APIs for services 1 to N, and builds notification payloads for third party services.\n通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。\nThird-party services: Third party services are responsible for delivering notifications to users. While integrating with third-party services, we need to pay extra attention to extensibility. Good extensibility means a flexible system that can easily plugging or unplugging of a third-party service. Another important consideration is that a third-party service might be unavailable in new markets or in the future. For instance, FCM is unavailable in China. Thus, alternative third-party services such as Jpush, PushY, etc are used there.\n第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。\niOS, Android, SMS, Email: Users receive notifications on their devices.\niOS、Android、短信、电子邮件 ：用户会在设备上接收通知。\nThree problems are identified in this design:\n在这一设计中发现了三个问题：\nSingle point of failure (SPOF): A single notification server means SPOF.\n单点故障（SPOF）：单一通知服务器指的是 SPOF。\nHard to scale: The notification system handles everything related to push notifications in one server. It is challenging to scale databases, caches, and different notification processing components independently.\n难以扩展：通知系统在一台服务器上处理所有与推送通知相关的事务。独立扩展数据库、缓存和不同的通知处理组件具有挑战性。\nPerformance bottleneck: Processing and sending notifications can be resource intensive. For example, constructing HTML pages and waiting for responses from third party services could take time. Handling everything in one system can result in the system overload, especially during peak hours.\n性能瓶颈：处理和发送通知可能占用大量资源。例如，构建 HTML 页面并等待第三方服务的回复可能需要时间。在一个系统中处理所有内容可能导致系统过载，尤其是在高峰时段。\nHigh-level design (improved)\n高级设计（改进版）\nAfter enumerating challenges in the initial design, we improve the design as listed below:\n在列举初始设计中的挑战后，我们会按照以下列出的改进改进：\nMove the database and cache out of the notification server.\n将数据库和缓存移出通知服务器。\nAdd more notification servers and set up automatic horizontal scaling.\n添加更多通知服务器并设置自动水平缩放。\nIntroduce message queues to decouple the system components.\n引入消息队列以解耦系统组件。\nFigure 10 shows the improved high-level design.\n图10展示了改进后的高级设计。\nFigure 10 图10\nThe best way to go through the above diagram is from left to right:\n按照上面的图，最好的方法是从左到右：\nService 1 to N: They represent different services that send notifications via APIs provided by notification servers.\n服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。\nNotification servers: They provide the following functionalities:\n通知服务器 ：它们提供以下功能：\nProvide APIs for services to send notifications. Those APIs are only accessible internally or by verified clients to prevent spams.\n为服务发送通知提供 API。这些 API 仅限内部访问或由经过验证的客户端访问，以防止垃圾邮件。\nCarry out basic validations to verify emails, phone numbers, etc.\n进行基本验证以验证电子邮件、电话号码等。\nQuery the database or cache to fetch data needed to render a notification.\n查询数据库或缓存以获取呈现通知所需的数据。\nPut notification data to message queues for parallel processing.\n将通知数据放入消息队列以便并行处理。\nHere is an example of the API to send an email:\n以下是发送电子邮件的 API 示例：\nPOST https://api.example.com/v/sms/send\nhttps://api.example.com/v/sms/send 后\nRequest body 请求机构\n{\n\"to\":[\n{\n\"user_id\":123456\n}\n],\n\"from\":{\n\"email\":\"from_address@example.com\"\n},\n\"subject\":\"Hello World!\",\n\"content\":[\n{\n\"type\":\"text/plain\",\n\"value\":\"Hello, World!\"\n}\n]\n}\nCache: User info, device info, notification templates are cached.\n缓存 ：用户信息、设备信息、通知模板都会被缓存。\nDB: It stores data about user, notification, settings, etc.\nDB：它存储关于用户、通知、设置等的数据。\nMessage queues: They remove dependencies between components. Message queues serve as buffers when high volumes of notifications are to be sent out. Each notification type is assigned with a distinct message queue so an outage in one third-party service will not affect other notification types.\n消息队列 ：它们消除组件之间的依赖关系。消息队列在需要发送大量通知时充当缓冲区。每种通知类型都分配了独立的消息队列，因此某一第三方服务的故障不会影响其他通知类型。\nWorkers: Workers are a list of servers that pull notification events from message queues and send them to the corresponding third-party services.\n工作者 ：工作者是一组服务器，它们会从消息队列中提取通知事件并将其发送到相应的第三方服务。\nThird-party services: Already explained in the initial design.\n第三方服务 ：在最初的设计中已经说明过。\niOS, Android, SMS, Email: Already explained in the initial design.\niOS、Android、短信、电子邮件 ：这些在最初的设计中已经说明过了。\nNext, let us examine how every component works together to send a notification:\n接下来，让我们来看看每个组件如何协同工作以发送通知：\n1. A service calls APIs provided by notification servers to send notifications.\n1. 服务调用通知服务器提供的 API 发送通知。\n2. Notification servers fetch metadata such as user info, device token, and notification setting from the cache or database.\n2. 通知服务器从缓存或数据库获取用户信息、设备令牌和通知设置等元数据。\n3. A notification event is sent to the corresponding queue for processing. For instance, an iOS push notification event is sent to the iOS PN queue.\n3. 通知事件被发送到相应的处理队列。例如，iOS 推送通知事件会发送到 iOS PN 队列。\n4. Workers pull notification events from message queues.\n4. 工作人员从消息队列中拉取通知事件。\n5. Workers send notifications to third party services.\n5. 工作人员向第三方服务机构发送通知。\n6. Third-party services send notifications to user devices.\n6. 第三方服务向用户设备发送通知。\nStep 3 - Design deep dive\n步骤3——设计深度探索\nIn the high-level design, we discussed different types of notifications, contact info gathering flow, and notification sending/receiving flow. We will explore the following in deep dive:\n在高层设计中，我们讨论了不同类型的通知、联系人信息收集流程以及通知发送/接收流程。我们将深入探讨以下内容：\nReliability. 可靠性。\nAdditional component and considerations: notification template, notification settings, rate limiting, retry mechanism, security in push notifications, monitor queued notifications and event tracking.\n附加组件和注意事项：通知模板、通知设置、速率限制、重试机制、推送通知的安全性、监控排队通知以及事件跟踪。\nUpdated design. 更新了设计。\nReliability 可靠性\nWe must answer a few important reliability questions when designing a notification system in distributed environments.\n在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。\nHow to prevent data loss?\n如何防止数据丢失？\nOne of the most important requirements in a notification system is that it cannot lose data. Notifications can usually be delayed or re-ordered, but never lost. To satisfy this requirement, the notification system persists notification data in a database and implements a retry mechanism. The notification log database is included for data persistence, as shown in Figure 11.\n通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。\nFigure 11 图11\nWill recipients receive a notification exactly once?\n收件人会只收到一次通知吗？\nThe short answer is no. Although notification is delivered exactly once most of the time, the distributed nature could result in duplicate notifications. To reduce the duplication occurrence, we introduce a dedupe mechanism and handle each failure case carefully. Here is a simple dedupe logic:\n简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：\nWhen a notification event first arrives, we check if it is seen before by checking the event ID. If it is seen before, it is discarded. Otherwise, we will send out the notification. For interested readers to explore why we cannot have exactly once delivery, refer to the reference material [5].\n当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料[5]。\nAdditional components and considerations\n附加组件和考虑因素\nWe have discussed how to collect user contact info, send, and receive a notification. A notification system is a lot more than that. Here we discuss additional components including template reusing, notification settings, event tracking, system monitoring, rate limiting, etc.\n我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。\nNotification template 通知模板\nA large notification system sends out millions of notifications per day, and many of these notifications follow a similar format. Notification templates are introduced to avoid building every notification from scratch. A notification template is a preformatted notification to create your unique notification by customizing parameters, styling, tracking links, etc. Here is an example template of push notifications.\n大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。\nBODY:\nYou dreamed of it. We dared it. [ITEM NAME] is back — only until [DATE].\nCTA:\nOrder Now. Or, Save My [ITEM NAME]\nThe benefits of using notification templates include maintaining a consistent format, reducing the margin error, and saving time.\n使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。\nNotification setting 通知设置\nUsers generally receive way too many notifications daily and they can easily feel overwhelmed. Thus, many websites and apps give users fine-grained control over notification settings. This information is stored in the notification setting table, with the following fields:\n用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：\nuser_id bigInt\nchannel varchar # push notification, email or SMS\n频道 varchar # 推送通知、电子邮件或短信\nopt_in boolean # opt-in to receive notification\nopt_in 布尔 # 选择加入以接收通知\nBefore any notification is sent to a user, we first check if a user is opted-in to receive this type of notification.\n在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。\nRate limiting 速率限制\nTo avoid overwhelming users with too many notifications, we can limit the number of notifications a user can receive. This is important because receivers could turn off notifications completely if we send too often.\n为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。\nRetry mechanism 重试机制\nWhen a third-party service fails to send a notification, the notification will be added to the message queue for retrying. If the problem persists, an alert will be sent out to developers.\n当第三方服务未能发送通知时，该通知将被添加到消息队列中以便重试。如果问题持续存在，系统将向开发人员发送警报。\nSecurity in push notifications\n推送通知中的安全性\nFor iOS or Android apps, appKey and appSecret are used to secure push notification APIs [6]. Only authenticated or verified clients are allowed to send push notifications using our APIs. Interested users should refer to the reference material [6].\n对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API [6]。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料[6]。\nMonitor queued notifications\n监控排队通知\nA key metric to monitor is the total number of queued notifications. If the number is large, the notification events are not processed fast enough by workers. To avoid delay in the notification delivery, more workers are needed. Figure 12 (credit to [7]) shows an example of queued messages to be processed.\n一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自[7]）展示了待处理队列消息的示例。\nFigure 12 图12\nEvents tracking 事件跟踪\nNotification metrics, such as open rate, click rate, and engagement are important in understanding customer behaviors. Analytics service implements events tracking. Integration between the notification system and the analytics service is usually required. Figure 13 shows an example of events that might be tracked for analytics purposes.\n通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。\nFigure 13 图13\nUpdated design 更新设计\nPutting everything together, Figure 14 shows the updated notification system design.\n综合来看，图14展示了更新后的通知系统设计。\nFigure 14 图14\nIn this design, many new components are added in comparison with the previous design.\n在这一设计中，与之前的设计相比，增加了许多新的组件。\nThe notification servers are equipped with two more critical features: authentication and rate-limiting.\n通知服务器配备了两个关键功能：身份验证和速率限制。\nWe also add a retry mechanism to handle notification failures. If the system fails to send notifications, they are put back in the messaging queue and the workers will retry for a predefined number of times.\n我们还增加了重试机制，用于处理通知失败。如果系统未能发送通知，它们会被重新放入消息队列，工作人员将按预先设定的次数重试。\nFurthermore, notification templates provide a consistent and efficient notification creation process.\n此外，通知模板还提供了一致且高效的通知创建流程。\nFinally, monitoring and tracking systems are added for system health checks and future improvements.\n最后，还增加了监控和跟踪系统，用于系统健康检查和未来改进。\nStep 4 - Wrap up\n步骤4——收尾\nNotifications are indispensable because they keep us posted with important information. It could be a push notification about your favorite movie on Netflix, an email about discounts on new products, or a message about your online shopping payment confirmation.\n通知不可或缺，因为它们能及时更新我们的重要信息。这可能是关于你在 Netflix 上最喜欢的电影的推送通知，一封关于新产品折扣的邮件，或者一封关于你在线购物付款确认的消息。\nIn this chapter, we described the design of a scalable notification system that supports multiple notification formats: push notification, SMS message, and email. We adopted message queues to decouple system components.\n在本章中，我们介绍了支持多种通知格式的可扩展通知系统的设计：推送通知、短信和电子邮件。我们采用了消息队列来解耦系统组件。\nBesides the high-level design, we dug deep into more components and optimizations.\n除了高层设计，我们还深入挖掘了更多组件和优化。\nReliability: We proposed a robust retry mechanism to minimize the failure rate.\n可靠性：我们提出了一种稳健的重试机制以降低失败率。\nSecurity: AppKey/appSecret pair is used to ensure only verified clients can send notifications.\n安全性：使用 AppKey/appSecret 配对确保只有经过验证的客户端才能发送通知。\nTracking and monitoring: These are implemented in any stage of a notification flow to capture important stats.\n跟踪与监控：这些功能可在通知流程的任何阶段实施，以捕捉重要统计数据。\nRespect user settings: Users may opt-out of receiving notifications. Our system checks user settings first before sending notifications.\n尊重用户设置：用户可以选择不接收通知。我们的系统会先检查用户设置，然后才发送通知。\nRate limiting: Users will appreciate a frequency capping on the number of notifications they receive.\n速率限制：用户会喜欢对收到通知数量设置频率上限。\nCongratulations on getting this far! Now give yourself a pat on the back. Good job!\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\nReference materials 参考材料\n[1] Twilio SMS: https://www.twilio.com/sms\n[1] Twilio 短信：https://www.twilio.com/sms\n[2] Nexmo SMS: https://www.nexmo.com/products/sms\n[2] Nexmo 短信：https://www.nexmo.com/products/sms\n[3] Sendgrid: https://sendgrid.com/\n[3] Sendgrid：https://sendgrid.com/\n[4] Mailchimp: https://mailchimp.com/\n[4] Mailchimp：https://mailchimp.com/\n[5] You Cannot Have Exactly-Once Delivery:\n[5] 您不能进行一次精确交付：\nhttps://bravenewgeek.com/you-cannot-have-exactly-once-delivery/\n[6] Security in Push Notifications:\n[6] 推送通知中的安全性：\nhttps://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns\n[7] Key metrics for RabbitMQ monitoring:\n[7] RabbitMQ 监控的关键指标：\nhttps://www.datadoghq.com/blog/rabbitmq-monitoring/","headline":"第 10 章 · 设计通知系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch10/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch10/","name":"第 10 章 · 设计通知系统","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A Notification System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n通知可以通过哪些渠道送达 突发新闻、产品更新、活动和商品信息都可以通过通知提醒用户。本章要设计一个通知系统，覆盖移动推送、短信和电子邮件三种形式。","headline":"第 10 章 · 设计通知系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch10/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch10/","name":"第 10 章 · 设计通知系统","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 10 章 · 设计通知系统">
 	<meta name="twitter:description" content="ByteByteGo · Design A Notification System
-Word 正文 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-Word 正文完整对照 以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。
-Design A Notification System
-设计通知系统
-A notification system has already become a very popular feature for many applications in recent years. A notification alerts a user with important information like breaking news, product updates, events, offerings, etc. It has become an indispensable part of our daily life. In this chapter, you are asked to design a notification system.
-通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。
-A notification is more than just mobile push notification. Three types of notification formats are: mobile push notification, SMS message, and Email. Figure 1 shows an example of each of these notifications.
-通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。
-Figure 1 图1
-Step 1 - Understand the problem and establish design scope
-步骤 1 - 理解问题并确定设计范围
-Building a scalable system that sends out millions of notifications a day is not an easy task. It requires a deep understanding of the notification ecosystem. The interview question is purposely designed to be open-ended and ambiguous, and it is your responsibility to ask questions to clarify the requirements.
-构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。
-Candidate: What types of notifications does the system support?
-候选人 ：系统支持哪些类型的通知？
-Interviewer: Push notification, SMS message, and email.
-面试官：推送通知、短信和电子邮件。
-Candidate: Is it a real-time system?
-候选人： 这是一个实时系统吗？
-Interviewer: Let us say it is a soft real-time system. We want a user to receive notifications as soon as possible. However, if the system is under a high workload, a slight delay is acceptable.
-采访者： 假设这是一个软实时系统。我们希望用户能尽快收到通知。然而，如果系统负载较大，轻微延迟是可以接受的。
-Candidate: What are the supported devices?
-候选人： 支持哪些设备？
-Interviewer: iOS devices, android devices, and laptop/desktop.
-采访者：iOS 设备、安卓设备以及笔记本电脑/台式机。
-Candidate: What triggers notifications?
-候选人： 什么会触发通知？
-Interviewer: Notifications can be triggered by client applications. They can also be scheduled on the server-side.
-采访者： 通知可以由客户端应用程序触发。它们也可以在服务器端进行调度。
-Candidate: Will users be able to opt-out?
-候选人： 用户能否选择退出？
-Interviewer: Yes, users who choose to opt-out will no longer receive notifications.
-采访者： 是的，选择退出的用户将不再收到通知。
-Candidate: How many notifications are sent out each day?
-候选人： 每天会发送多少条通知？
-Interviewer: 10 million mobile push notifications, 1 million SMS messages, and 5 million emails.
-采访者：1000 万次移动推送通知、100 万条短信和 500 万封电子邮件。
-Step 2 - Propose high-level design and get buy-in
-步骤二——提出高层次设计并获得支持。
-This section shows the high-level design that supports various notification types: iOS push notification, Android push notification, SMS message, and Email. It is structured as follows:
-本节展示了支持多种通知类型的高层设计：iOS 推送通知、Android 推送通知、短信和电子邮件。其结构如下：
-Different types of notifications
-不同类型的通知
-Contact info gathering flow
-联系信息收集流程
-Notification sending/receiving flow
-通知发送/接收流程
-Different types of notifications
-不同类型的通知
-We start by looking at how each notification type works at a high level.
-我们首先从高层次来看每种通知类型是如何工作的。
-iOS push notification iOS 推送通知
-Figure 2 图2
-We primarily need three components to send an iOS push notification:
-发送 iOS 推送通知主要需要三个组件：
-Provider. A provider builds and sends notification requests to Apple Push Notification Service (APNS). To construct a push notification, the provider provides the following data:
-提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：
-Device token: This is a unique identifier used for sending push notifications.
-设备令牌：这是一个用于发送推送通知的唯一标识符。
-Payload: This is a JSON dictionary that contains a notification’s payload. Here is an example:
-负载：这是一个包含通知负载的 JSON 字典。这里有一个例子：
-{
-&#34;aps&#34;:{
-&#34;alert&#34;:{
-&#34;title&#34;:&#34;Game Request&#34;,
-&#34;body&#34;:&#34;Bob wants to play chess&#34;,
-&#34;action-loc-key&#34;:&#34;PLAY&#34;
-},
-&#34;badge&#34;:5
-}
-}
-APNS: This is a remote service provided by Apple to propagate push notifications to iOS devices.
-APNS：这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。
-iOS Device: It is the end client, which receives push notifications.
-iOS 设备：它是终端客户端，负责接收推送通知。
-Android push notification
-Android 推送通知
-Android adopts a similar notification flow. Instead of using APNs, Firebase Cloud Messaging (FCM) is commonly used to send push notifications to android devices.
-Android 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。
-Figure 3 图3
-SMS message 短信消息
-For SMS messages, third party SMS services like Twilio [1], Nexmo [2], and many others are commonly used. Most of them are commercial services.
-对于短信，第三方短信服务如 Twilio [1]、Nexmo [2] 以及许多其他服务被广泛使用。其中大多数是商业服务。
-Figure 4 图4
-Email 电子邮件
-Although companies can set up their own email servers, many of them opt for commercial email services. Sendgrid [3] and Mailchimp [4] are among the most popular email services, which offer a better delivery rate and data analytics.
-虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid [3] 和 Mailchimp [4] 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。
-Figure 5 图 5
-Figure 6 shows the design after including all the third-party services.
-图 6 显示了包含所有第三方服务后的设计。
-Figure 6 图6
-Contact info gathering flow
-联系信息收集流程
-To send notifications, we need to gather mobile device tokens, phone numbers, or email addresses. As shown in Figure 7, when a user installs our app or signs up for the first time, API servers collect user contact info and store it in the database.
-要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。
-Figure 7 图7
-Figure 8 shows simplified database tables to store contact info. Email addresses and phone numbers are stored in the user table, whereas device tokens are stored in the device table. A user can have multiple devices, indicating that a push notification can be sent to all the user devices.
-图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。
-Figure 8 图8
-Notification sending/receiving flow
-通知发送/接收流程
-We will first present the initial design; then, propose some optimizations.
-我们首先会展示初步设计;然后，提出一些优化方案。
-High-level design 高层次设计
-Figure 9 shows the design, and each system component is explained below.
-图9展示了该设计，下面对每个系统组件进行了说明。
-Figure 9 图9
-Service 1 to N: A service can be a micro-service, a cron job, or a distributed system that triggers notification sending events. For example, a billing service sends emails to remind customers of their due payment or a shopping website tells customers that their packages will be delivered tomorrow via SMS messages.
-服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。
-Notification system: The notification system is the centerpiece of sending/receiving notifications. Starting with something simple, only one notification server is used. It provides APIs for services 1 to N, and builds notification payloads for third party services.
-通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。
-Third-party services: Third party services are responsible for delivering notifications to users. While integrating with third-party services, we need to pay extra attention to extensibility. Good extensibility means a flexible system that can easily plugging or unplugging of a third-party service. Another important consideration is that a third-party service might be unavailable in new markets or in the future. For instance, FCM is unavailable in China. Thus, alternative third-party services such as Jpush, PushY, etc are used there.
-第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。
-iOS, Android, SMS, Email: Users receive notifications on their devices.
-iOS、Android、短信、电子邮件 ：用户会在设备上接收通知。
-Three problems are identified in this design:
-在这一设计中发现了三个问题：
-Single point of failure (SPOF): A single notification server means SPOF.
-单点故障（SPOF）：单一通知服务器指的是 SPOF。
-Hard to scale: The notification system handles everything related to push notifications in one server. It is challenging to scale databases, caches, and different notification processing components independently.
-难以扩展：通知系统在一台服务器上处理所有与推送通知相关的事务。独立扩展数据库、缓存和不同的通知处理组件具有挑战性。
-Performance bottleneck: Processing and sending notifications can be resource intensive. For example, constructing HTML pages and waiting for responses from third party services could take time. Handling everything in one system can result in the system overload, especially during peak hours.
-性能瓶颈：处理和发送通知可能占用大量资源。例如，构建 HTML 页面并等待第三方服务的回复可能需要时间。在一个系统中处理所有内容可能导致系统过载，尤其是在高峰时段。
-High-level design (improved)
-高级设计（改进版）
-After enumerating challenges in the initial design, we improve the design as listed below:
-在列举初始设计中的挑战后，我们会按照以下列出的改进改进：
-Move the database and cache out of the notification server.
-将数据库和缓存移出通知服务器。
-Add more notification servers and set up automatic horizontal scaling.
-添加更多通知服务器并设置自动水平缩放。
-Introduce message queues to decouple the system components.
-引入消息队列以解耦系统组件。
-Figure 10 shows the improved high-level design.
-图10展示了改进后的高级设计。
-Figure 10 图10
-The best way to go through the above diagram is from left to right:
-按照上面的图，最好的方法是从左到右：
-Service 1 to N: They represent different services that send notifications via APIs provided by notification servers.
-服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。
-Notification servers: They provide the following functionalities:
-通知服务器 ：它们提供以下功能：
-Provide APIs for services to send notifications. Those APIs are only accessible internally or by verified clients to prevent spams.
-为服务发送通知提供 API。这些 API 仅限内部访问或由经过验证的客户端访问，以防止垃圾邮件。
-Carry out basic validations to verify emails, phone numbers, etc.
-进行基本验证以验证电子邮件、电话号码等。
-Query the database or cache to fetch data needed to render a notification.
-查询数据库或缓存以获取呈现通知所需的数据。
-Put notification data to message queues for parallel processing.
-将通知数据放入消息队列以便并行处理。
-Here is an example of the API to send an email:
-以下是发送电子邮件的 API 示例：
-POST https://api.example.com/v/sms/send
-https://api.example.com/v/sms/send 后
-Request body 请求机构
-{
-&#34;to&#34;:[
-{
-&#34;user_id&#34;:123456
-}
-],
-&#34;from&#34;:{
-&#34;email&#34;:&#34;from_address@example.com&#34;
-},
-&#34;subject&#34;:&#34;Hello World!&#34;,
-&#34;content&#34;:[
-{
-&#34;type&#34;:&#34;text/plain&#34;,
-&#34;value&#34;:&#34;Hello, World!&#34;
-}
-]
-}
-Cache: User info, device info, notification templates are cached.
-缓存 ：用户信息、设备信息、通知模板都会被缓存。
-DB: It stores data about user, notification, settings, etc.
-DB：它存储关于用户、通知、设置等的数据。
-Message queues: They remove dependencies between components. Message queues serve as buffers when high volumes of notifications are to be sent out. Each notification type is assigned with a distinct message queue so an outage in one third-party service will not affect other notification types.
-消息队列 ：它们消除组件之间的依赖关系。消息队列在需要发送大量通知时充当缓冲区。每种通知类型都分配了独立的消息队列，因此某一第三方服务的故障不会影响其他通知类型。
-Workers: Workers are a list of servers that pull notification events from message queues and send them to the corresponding third-party services.
-工作者 ：工作者是一组服务器，它们会从消息队列中提取通知事件并将其发送到相应的第三方服务。
-Third-party services: Already explained in the initial design.
-第三方服务 ：在最初的设计中已经说明过。
-iOS, Android, SMS, Email: Already explained in the initial design.
-iOS、Android、短信、电子邮件 ：这些在最初的设计中已经说明过了。
-Next, let us examine how every component works together to send a notification:
-接下来，让我们来看看每个组件如何协同工作以发送通知：
-1. A service calls APIs provided by notification servers to send notifications.
-1. 服务调用通知服务器提供的 API 发送通知。
-2. Notification servers fetch metadata such as user info, device token, and notification setting from the cache or database.
-2. 通知服务器从缓存或数据库获取用户信息、设备令牌和通知设置等元数据。
-3. A notification event is sent to the corresponding queue for processing. For instance, an iOS push notification event is sent to the iOS PN queue.
-3. 通知事件被发送到相应的处理队列。例如，iOS 推送通知事件会发送到 iOS PN 队列。
-4. Workers pull notification events from message queues.
-4. 工作人员从消息队列中拉取通知事件。
-5. Workers send notifications to third party services.
-5. 工作人员向第三方服务机构发送通知。
-6. Third-party services send notifications to user devices.
-6. 第三方服务向用户设备发送通知。
-Step 3 - Design deep dive
-步骤3——设计深度探索
-In the high-level design, we discussed different types of notifications, contact info gathering flow, and notification sending/receiving flow. We will explore the following in deep dive:
-在高层设计中，我们讨论了不同类型的通知、联系人信息收集流程以及通知发送/接收流程。我们将深入探讨以下内容：
-Reliability. 可靠性。
-Additional component and considerations: notification template, notification settings, rate limiting, retry mechanism, security in push notifications, monitor queued notifications and event tracking.
-附加组件和注意事项：通知模板、通知设置、速率限制、重试机制、推送通知的安全性、监控排队通知以及事件跟踪。
-Updated design. 更新了设计。
-Reliability 可靠性
-We must answer a few important reliability questions when designing a notification system in distributed environments.
-在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。
-How to prevent data loss?
-如何防止数据丢失？
-One of the most important requirements in a notification system is that it cannot lose data. Notifications can usually be delayed or re-ordered, but never lost. To satisfy this requirement, the notification system persists notification data in a database and implements a retry mechanism. The notification log database is included for data persistence, as shown in Figure 11.
-通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。
-Figure 11 图11
-Will recipients receive a notification exactly once?
-收件人会只收到一次通知吗？
-The short answer is no. Although notification is delivered exactly once most of the time, the distributed nature could result in duplicate notifications. To reduce the duplication occurrence, we introduce a dedupe mechanism and handle each failure case carefully. Here is a simple dedupe logic:
-简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：
-When a notification event first arrives, we check if it is seen before by checking the event ID. If it is seen before, it is discarded. Otherwise, we will send out the notification. For interested readers to explore why we cannot have exactly once delivery, refer to the reference material [5].
-当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料[5]。
-Additional components and considerations
-附加组件和考虑因素
-We have discussed how to collect user contact info, send, and receive a notification. A notification system is a lot more than that. Here we discuss additional components including template reusing, notification settings, event tracking, system monitoring, rate limiting, etc.
-我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。
-Notification template 通知模板
-A large notification system sends out millions of notifications per day, and many of these notifications follow a similar format. Notification templates are introduced to avoid building every notification from scratch. A notification template is a preformatted notification to create your unique notification by customizing parameters, styling, tracking links, etc. Here is an example template of push notifications.
-大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。
-BODY:
-You dreamed of it. We dared it. [ITEM NAME] is back — only until [DATE].
-CTA:
-Order Now. Or, Save My [ITEM NAME]
-The benefits of using notification templates include maintaining a consistent format, reducing the margin error, and saving time.
-使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。
-Notification setting 通知设置
-Users generally receive way too many notifications daily and they can easily feel overwhelmed. Thus, many websites and apps give users fine-grained control over notification settings. This information is stored in the notification setting table, with the following fields:
-用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：
-user_id bigInt
-channel varchar # push notification, email or SMS
-频道 varchar # 推送通知、电子邮件或短信
-opt_in boolean # opt-in to receive notification
-opt_in 布尔 # 选择加入以接收通知
-Before any notification is sent to a user, we first check if a user is opted-in to receive this type of notification.
-在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。
-Rate limiting 速率限制
-To avoid overwhelming users with too many notifications, we can limit the number of notifications a user can receive. This is important because receivers could turn off notifications completely if we send too often.
-为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。
-Retry mechanism 重试机制
-When a third-party service fails to send a notification, the notification will be added to the message queue for retrying. If the problem persists, an alert will be sent out to developers.
-当第三方服务未能发送通知时，该通知将被添加到消息队列中以便重试。如果问题持续存在，系统将向开发人员发送警报。
-Security in push notifications
-推送通知中的安全性
-For iOS or Android apps, appKey and appSecret are used to secure push notification APIs [6]. Only authenticated or verified clients are allowed to send push notifications using our APIs. Interested users should refer to the reference material [6].
-对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API [6]。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料[6]。
-Monitor queued notifications
-监控排队通知
-A key metric to monitor is the total number of queued notifications. If the number is large, the notification events are not processed fast enough by workers. To avoid delay in the notification delivery, more workers are needed. Figure 12 (credit to [7]) shows an example of queued messages to be processed.
-一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自[7]）展示了待处理队列消息的示例。
-Figure 12 图12
-Events tracking 事件跟踪
-Notification metrics, such as open rate, click rate, and engagement are important in understanding customer behaviors. Analytics service implements events tracking. Integration between the notification system and the analytics service is usually required. Figure 13 shows an example of events that might be tracked for analytics purposes.
-通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。
-Figure 13 图13
-Updated design 更新设计
-Putting everything together, Figure 14 shows the updated notification system design.
-综合来看，图14展示了更新后的通知系统设计。
-Figure 14 图14
-In this design, many new components are added in comparison with the previous design.
-在这一设计中，与之前的设计相比，增加了许多新的组件。
-The notification servers are equipped with two more critical features: authentication and rate-limiting.
-通知服务器配备了两个关键功能：身份验证和速率限制。
-We also add a retry mechanism to handle notification failures. If the system fails to send notifications, they are put back in the messaging queue and the workers will retry for a predefined number of times.
-我们还增加了重试机制，用于处理通知失败。如果系统未能发送通知，它们会被重新放入消息队列，工作人员将按预先设定的次数重试。
-Furthermore, notification templates provide a consistent and efficient notification creation process.
-此外，通知模板还提供了一致且高效的通知创建流程。
-Finally, monitoring and tracking systems are added for system health checks and future improvements.
-最后，还增加了监控和跟踪系统，用于系统健康检查和未来改进。
-Step 4 - Wrap up
-步骤4——收尾
-Notifications are indispensable because they keep us posted with important information. It could be a push notification about your favorite movie on Netflix, an email about discounts on new products, or a message about your online shopping payment confirmation.
-通知不可或缺，因为它们能及时更新我们的重要信息。这可能是关于你在 Netflix 上最喜欢的电影的推送通知，一封关于新产品折扣的邮件，或者一封关于你在线购物付款确认的消息。
-In this chapter, we described the design of a scalable notification system that supports multiple notification formats: push notification, SMS message, and email. We adopted message queues to decouple system components.
-在本章中，我们介绍了支持多种通知格式的可扩展通知系统的设计：推送通知、短信和电子邮件。我们采用了消息队列来解耦系统组件。
-Besides the high-level design, we dug deep into more components and optimizations.
-除了高层设计，我们还深入挖掘了更多组件和优化。
-Reliability: We proposed a robust retry mechanism to minimize the failure rate.
-可靠性：我们提出了一种稳健的重试机制以降低失败率。
-Security: AppKey/appSecret pair is used to ensure only verified clients can send notifications.
-安全性：使用 AppKey/appSecret 配对确保只有经过验证的客户端才能发送通知。
-Tracking and monitoring: These are implemented in any stage of a notification flow to capture important stats.
-跟踪与监控：这些功能可在通知流程的任何阶段实施，以捕捉重要统计数据。
-Respect user settings: Users may opt-out of receiving notifications. Our system checks user settings first before sending notifications.
-尊重用户设置：用户可以选择不接收通知。我们的系统会先检查用户设置，然后才发送通知。
-Rate limiting: Users will appreciate a frequency capping on the number of notifications they receive.
-速率限制：用户会喜欢对收到通知数量设置频率上限。
-Congratulations on getting this far! Now give yourself a pat on the back. Good job!
-恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-Reference materials 参考材料
-[1] Twilio SMS: https://www.twilio.com/sms
-[1] Twilio 短信：https://www.twilio.com/sms
-[2] Nexmo SMS: https://www.nexmo.com/products/sms
-[2] Nexmo 短信：https://www.nexmo.com/products/sms
-[3] Sendgrid: https://sendgrid.com/
-[3] Sendgrid：https://sendgrid.com/
-[4] Mailchimp: https://mailchimp.com/
-[4] Mailchimp：https://mailchimp.com/
-[5] You Cannot Have Exactly-Once Delivery:
-[5] 您不能进行一次精确交付：
-https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/
-[6] Security in Push Notifications:
-[6] 推送通知中的安全性：
-https://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns
-[7] Key metrics for RabbitMQ monitoring:
-[7] RabbitMQ 监控的关键指标：
-https://www.datadoghq.com/blog/rabbitmq-monitoring/">
+术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
+通知可以通过哪些渠道送达 突发新闻、产品更新、活动和商品信息都可以通过通知提醒用户。本章要设计一个通知系统，覆盖移动推送、短信和电子邮件三种形式。">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -1071,7 +135,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=25d145d604"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=7502b3d0d2"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -1212,7 +276,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=25d145d604" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=7502b3d0d2" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -1225,7 +289,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=25d145d604" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=7502b3d0d2" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -1233,7 +297,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=25d145d604" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=7502b3d0d2" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -1241,7 +305,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=25d145d604" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=7502b3d0d2" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -1249,7 +313,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=25d145d604" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=7502b3d0d2" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -1257,7 +321,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=25d145d604" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=7502b3d0d2" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -1265,7 +329,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=25d145d604" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=7502b3d0d2" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -1273,7 +337,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=25d145d604" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=7502b3d0d2" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -1281,7 +345,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=25d145d604" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=7502b3d0d2" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -1289,7 +353,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=25d145d604" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=7502b3d0d2" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -1297,7 +361,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=25d145d604" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=7502b3d0d2" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -1305,7 +369,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=25d145d604" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=7502b3d0d2" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -1313,7 +377,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=25d145d604" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=7502b3d0d2" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -1321,7 +385,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=25d145d604" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=7502b3d0d2" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -1329,7 +393,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=25d145d604" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=7502b3d0d2" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -1910,324 +974,7 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/">
 		
 </header>
 	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-notification-system">ByteByteGo · Design A Notification System</a></p>
-<p class="study-links"><a href="/design-notes/cases/ch10/#word-original">Word 正文</a> <a href="/design-notes/cases/ch10/#review">术语速查</a> <a href="/design-notes/cases/ch10/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch10/#study-points">知识点清单</a> <a href="/design-notes/cases/ch10/#relations">逻辑关系</a> <a href="/design-notes/cases/ch10/#mixups">易混淆点</a> <a href="/design-notes/cases/ch10/#takeaway">一句话总结</a></p>
-<h2 id="word-original">Word 正文完整对照<a class="td-heading-self-link" href="#word-original" aria-label="链接到此标题"></a>
-</h2>
-<div class="word-original">
-<p class="word-original-notice">以下段落按对应 Word 文档的正文顺序完整保留。这里不做摘要，不删标题、列表、代码、表格或图注。图像使用本章对应的高清重绘图。</p>
-<p data-word-paragraph="1">Design A Notification System<br>
-设计通知系统</p>
-<p data-word-paragraph="2">A notification system has already become a very popular feature for many applications in recent years. A notification alerts a user with important information like breaking news, product updates, events, offerings, etc. It has become an indispensable part of our daily life. In this chapter, you are asked to design a notification system.<br>
-通知系统近年来已成为许多应用中非常流行的功能。通知会提醒用户，提供重要信息，如突发新闻、产品更新、活动、产品等。它已成为我们日常生活中不可或缺的一部分。在本章中，你被要求设计一个通知系统。</p>
-<p data-word-paragraph="3">A notification is more than just mobile push notification. Three types of notification formats are: mobile push notification, SMS message, and Email. Figure 1 shows an example of each of these notifications.<br>
-通知不仅仅是移动推送通知。通知形式有三种类型：移动推送通知、短信和电子邮件。图 1 展示了每种通知的示例。</p>
-<p data-word-paragraph="4">Figure 1  图1</p>
-<p data-word-paragraph="5">Step 1 - Understand the problem and establish design scope<br>
-步骤 1 - 理解问题并确定设计范围</p>
-<p data-word-paragraph="6">Building a scalable system that sends out millions of notifications a day is not an easy task. It requires a deep understanding of the notification ecosystem. The interview question is purposely designed to be open-ended and ambiguous, and it is your responsibility to ask questions to clarify the requirements.<br>
-构建一个每天发送数百万条通知的可扩展系统绝非易事。这需要对通知生态系统有深入的理解。面试问题刻意设计成开放式且含糊其辞，你有责任提出问题以澄清要求。</p>
-<p data-word-paragraph="7">Candidate: What types of notifications does the system support?<br>
-候选人 ：系统支持哪些类型的通知？<br>
-Interviewer: Push notification, SMS message, and email.<br>
-面试官：推送通知、短信和电子邮件。</p>
-<p data-word-paragraph="8">Candidate: Is it a real-time system?<br>
-候选人： 这是一个实时系统吗？<br>
-Interviewer: Let us say it is a soft real-time system. We want a user to receive notifications as soon as possible. However, if the system is under a high workload, a slight delay is acceptable.<br>
-采访者： 假设这是一个软实时系统。我们希望用户能尽快收到通知。然而，如果系统负载较大，轻微延迟是可以接受的。</p>
-<p data-word-paragraph="9">Candidate: What are the supported devices?<br>
-候选人： 支持哪些设备？<br>
-Interviewer: iOS devices, android devices, and laptop/desktop.<br>
-采访者：iOS 设备、安卓设备以及笔记本电脑/台式机。</p>
-<p data-word-paragraph="10">Candidate: What triggers notifications?<br>
-候选人： 什么会触发通知？<br>
-Interviewer: Notifications can be triggered by client applications. They can also be scheduled on the server-side.<br>
-采访者： 通知可以由客户端应用程序触发。它们也可以在服务器端进行调度。</p>
-<p data-word-paragraph="11">Candidate: Will users be able to opt-out?<br>
-候选人： 用户能否选择退出？<br>
-Interviewer: Yes, users who choose to opt-out will no longer receive notifications.<br>
-采访者： 是的，选择退出的用户将不再收到通知。</p>
-<p data-word-paragraph="12">Candidate: How many notifications are sent out each day?<br>
-候选人： 每天会发送多少条通知？<br>
-Interviewer: 10 million mobile push notifications, 1 million SMS messages, and 5 million emails.<br>
-采访者：1000 万次移动推送通知、100 万条短信和 500 万封电子邮件。</p>
-<p data-word-paragraph="13">Step 2 - Propose high-level design and get buy-in<br>
-步骤二——提出高层次设计并获得支持。</p>
-<p data-word-paragraph="14">This section shows the high-level design that supports various notification types: iOS push notification, Android push notification, SMS message, and Email. It is structured as follows:<br>
-本节展示了支持多种通知类型的高层设计：iOS 推送通知、Android 推送通知、短信和电子邮件。其结构如下：</p>
-<p data-word-paragraph="15">Different types of notifications<br>
-不同类型的通知</p>
-<p data-word-paragraph="16">Contact info gathering flow<br>
-联系信息收集流程</p>
-<p data-word-paragraph="17">Notification sending/receiving flow<br>
-通知发送/接收流程</p>
-<p data-word-paragraph="18">Different types of notifications<br>
-不同类型的通知</p>
-<p data-word-paragraph="19">We start by looking at how each notification type works at a high level.<br>
-我们首先从高层次来看每种通知类型是如何工作的。</p>
-<p data-word-paragraph="20">iOS push notification  iOS 推送通知</p>
-<p data-word-paragraph="21">Figure 2  图2</p>
-<p data-word-paragraph="22">We primarily need three components to send an iOS push notification:<br>
-发送 iOS 推送通知主要需要三个组件：</p>
-<p data-word-paragraph="23">Provider. A provider builds and sends notification requests to Apple Push Notification Service (APNS). To construct a push notification, the provider provides the following data:<br>
-提供者。服务提供商构建并发送通知请求给 Apple 推送通知服务（APNS）。要构建推送通知，提供者提供以下数据：</p>
-<p data-word-paragraph="24">Device token: This is a unique identifier used for sending push notifications.<br>
-设备令牌：这是一个用于发送推送通知的唯一标识符。</p>
-<p data-word-paragraph="25">Payload: This is a JSON dictionary that contains a notification’s payload. Here is an example:<br>
-负载：这是一个包含通知负载的 JSON 字典。这里有一个例子：</p>
-<p data-word-paragraph="26">{</p>
-<p data-word-paragraph="27">   &quot;aps&quot;:{</p>
-<p data-word-paragraph="28">      &quot;alert&quot;:{</p>
-<p data-word-paragraph="29">         &quot;title&quot;:&quot;Game Request&quot;,</p>
-<p data-word-paragraph="30">         &quot;body&quot;:&quot;Bob wants to play chess&quot;,</p>
-<p data-word-paragraph="31">         &quot;action-loc-key&quot;:&quot;PLAY&quot;</p>
-<p data-word-paragraph="32">      },</p>
-<p data-word-paragraph="33">      &quot;badge&quot;:5</p>
-<p data-word-paragraph="34">   }</p>
-<p data-word-paragraph="35">}</p>
-<p data-word-paragraph="36">APNS: This is a remote service provided by Apple to propagate push notifications to iOS devices.<br>
-APNS：这是苹果提供的一项远程服务，用于向 iOS 设备传播推送通知。</p>
-<p data-word-paragraph="37">iOS Device: It is the end client, which receives push notifications.<br>
-iOS 设备：它是终端客户端，负责接收推送通知。</p>
-<p data-word-paragraph="38">Android push notification<br>
-Android 推送通知</p>
-<p data-word-paragraph="39">Android adopts a similar notification flow. Instead of using APNs, Firebase Cloud Messaging (FCM) is commonly used to send push notifications to android devices.<br>
-Android 也采用类似的通知流程。Firebase 云消息（FCM）通常用于向安卓设备发送推送通知，而非使用 APN。</p>
-<p data-word-paragraph="40">Figure 3  图3</p>
-<p data-word-paragraph="41">SMS message  短信消息</p>
-<p data-word-paragraph="42">For SMS messages, third party SMS services like Twilio [1], Nexmo [2], and many others are commonly used. Most of them are commercial services.<br>
-对于短信，第三方短信服务如 Twilio [1]、Nexmo [2] 以及许多其他服务被广泛使用。其中大多数是商业服务。</p>
-<p data-word-paragraph="43">Figure 4  图4</p>
-<p data-word-paragraph="44">Email  电子邮件</p>
-<p data-word-paragraph="45">Although companies can set up their own email servers, many of them opt for commercial email services. Sendgrid [3] and Mailchimp [4] are among the most popular email services, which offer a better delivery rate and data analytics.<br>
-虽然公司可以自行搭建电子邮件服务器，但其中许多选择商业电子邮件服务。Sendgrid [3] 和 Mailchimp [4] 是最受欢迎的电子邮件服务之一，它们提供更好的投递率和数据分析。</p>
-<p data-word-paragraph="46">Figure 5  图 5</p>
-<p data-word-paragraph="47">Figure 6 shows the design after including all the third-party services.<br>
-图 6 显示了包含所有第三方服务后的设计。</p>
-<p data-word-paragraph="48">Figure 6  图6</p>
-<p data-word-paragraph="49">Contact info gathering flow<br>
-联系信息收集流程</p>
-<p data-word-paragraph="50">To send notifications, we need to gather mobile device tokens, phone numbers, or email addresses. As shown in Figure 7, when a user installs our app or signs up for the first time, API servers collect user contact info and store it in the database.<br>
-要发送通知，我们需要收集移动设备令牌、电话号码或电子邮件地址。如图 7 所示，当用户首次安装我们的应用或注册时，API 服务器会收集用户联系信息并将其存储在数据库中。</p>
-<p data-word-paragraph="51">Figure 7  图7</p>
-<p data-word-paragraph="52">Figure 8 shows simplified database tables to store contact info. Email addresses and phone numbers are stored in the user table, whereas device tokens are stored in the device table. A user can have multiple devices, indicating that a push notification can be sent to all the user devices.<br>
-图 8 显示了用于存储联系信息的简化数据库表。电子邮件地址和电话号码存储在用户表中，而设备令牌存储在设备表中。用户可以拥有多个设备，这表明推送通知可以发送到所有用户设备。</p>
-<p data-word-paragraph="53">Figure 8  图8</p>
-<p data-word-paragraph="54">Notification sending/receiving flow<br>
-通知发送/接收流程</p>
-<p data-word-paragraph="55">We will first present the initial design; then, propose some optimizations.<br>
-我们首先会展示初步设计;然后，提出一些优化方案。</p>
-<p data-word-paragraph="56">High-level design  高层次设计</p>
-<p data-word-paragraph="57">Figure 9 shows the design, and each system component is explained below.<br>
-图9展示了该设计，下面对每个系统组件进行了说明。</p>
-<p data-word-paragraph="58">Figure 9  图9</p>
-<p data-word-paragraph="59">Service 1 to N: A service can be a micro-service, a cron job, or a distributed system that triggers notification sending events. For example, a billing service sends emails to remind customers of their due payment or a shopping website tells customers that their packages will be delivered tomorrow via SMS messages.<br>
-服务 1 到 N：服务可以是一个微服务、定时任务，或一个触发通知发送事件的分布式系统。例如，账单服务会发送电子邮件提醒客户应付款项，或者购物网站通过短信告知客户包裹将于明天送达。</p>
-<p data-word-paragraph="60">Notification system: The notification system is the centerpiece of sending/receiving notifications. Starting with something simple, only one notification server is used. It provides APIs for services 1 to N, and builds notification payloads for third party services.<br>
-通知系统 ：通知系统是发送/接收通知的核心部分。先从简单开始，只使用一个通知服务器。它为服务 1 到 N 提供 API，并为第三方服务构建通知载荷。</p>
-<p data-word-paragraph="61">Third-party services: Third party services are responsible for delivering notifications to users. While integrating with third-party services, we need to pay extra attention to extensibility. Good extensibility means a flexible system that can easily plugging or unplugging of a third-party service. Another important consideration is that a third-party service might be unavailable in new markets or in the future. For instance, FCM is unavailable in China. Thus, alternative third-party services such as Jpush, PushY, etc are used there.<br>
-第三方服务： 第三方服务负责向用户发送通知。在与第三方服务集成时，我们需要格外关注可扩展性。良好的扩展性意味着系统灵活，能够轻松插入或断开第三方服务。另一个重要的考虑因素是，第三方服务可能在新市场或未来无法提供。例如，FCM 在中国无法使用。因此，Jpush、PushY 等第三方服务也被广泛使用。</p>
-<p data-word-paragraph="62">iOS, Android, SMS, Email: Users receive notifications on their devices.<br>
-iOS、Android、短信、电子邮件 ：用户会在设备上接收通知。</p>
-<p data-word-paragraph="63">Three problems are identified in this design:<br>
-在这一设计中发现了三个问题：</p>
-<p data-word-paragraph="64">Single point of failure (SPOF): A single notification server means SPOF.<br>
-单点故障（SPOF）：单一通知服务器指的是 SPOF。</p>
-<p data-word-paragraph="65">Hard to scale: The notification system handles everything related to push notifications in one server. It is challenging to scale databases, caches, and different notification processing components independently.<br>
-难以扩展：通知系统在一台服务器上处理所有与推送通知相关的事务。独立扩展数据库、缓存和不同的通知处理组件具有挑战性。</p>
-<p data-word-paragraph="66">Performance bottleneck: Processing and sending notifications can be resource intensive. For example, constructing HTML pages and waiting for responses from third party services could take time. Handling everything in one system can result in the system overload, especially during peak hours.<br>
-性能瓶颈：处理和发送通知可能占用大量资源。例如，构建 HTML 页面并等待第三方服务的回复可能需要时间。在一个系统中处理所有内容可能导致系统过载，尤其是在高峰时段。</p>
-<p data-word-paragraph="67">High-level design (improved)<br>
-高级设计（改进版）</p>
-<p data-word-paragraph="68">After enumerating challenges in the initial design, we improve the design as listed below:<br>
-在列举初始设计中的挑战后，我们会按照以下列出的改进改进：</p>
-<p data-word-paragraph="69">Move the database and cache out of the notification server.<br>
-将数据库和缓存移出通知服务器。</p>
-<p data-word-paragraph="70">Add more notification servers and set up automatic horizontal scaling.<br>
-添加更多通知服务器并设置自动水平缩放。</p>
-<p data-word-paragraph="71">Introduce message queues to decouple the system components.<br>
-引入消息队列以解耦系统组件。</p>
-<p data-word-paragraph="72">Figure 10 shows the improved high-level design.<br>
-图10展示了改进后的高级设计。</p>
-<p data-word-paragraph="73">Figure 10  图10</p>
-<p data-word-paragraph="74">The best way to go through the above diagram is from left to right:<br>
-按照上面的图，最好的方法是从左到右：</p>
-<p data-word-paragraph="75">Service 1 to N: They represent different services that send notifications via APIs provided by notification servers.<br>
-服务 1 到 N：它们代表通过通知服务器提供的 API 发送通知的不同服务。</p>
-<p data-word-paragraph="76">Notification servers: They provide the following functionalities:<br>
-通知服务器 ：它们提供以下功能：</p>
-<p data-word-paragraph="77">Provide APIs for services to send notifications. Those APIs are only accessible internally or by verified clients to prevent spams.<br>
-为服务发送通知提供 API。这些 API 仅限内部访问或由经过验证的客户端访问，以防止垃圾邮件。</p>
-<p data-word-paragraph="78">Carry out basic validations to verify emails, phone numbers, etc.<br>
-进行基本验证以验证电子邮件、电话号码等。</p>
-<p data-word-paragraph="79">Query the database or cache to fetch data needed to render a notification.<br>
-查询数据库或缓存以获取呈现通知所需的数据。</p>
-<p data-word-paragraph="80">Put notification data to message queues for parallel processing.<br>
-将通知数据放入消息队列以便并行处理。</p>
-<p data-word-paragraph="81">Here is an example of the API to send an email:<br>
-以下是发送电子邮件的 API 示例：</p>
-<p data-word-paragraph="82">POST https://api.example.com/v/sms/send<br>
-https://api.example.com/v/sms/send 后</p>
-<p data-word-paragraph="83">Request body  请求机构</p>
-<p data-word-paragraph="84">{</p>
-<p data-word-paragraph="85">   &quot;to&quot;:[</p>
-<p data-word-paragraph="86">      {</p>
-<p data-word-paragraph="87">         &quot;user_id&quot;:123456</p>
-<p data-word-paragraph="88">      }</p>
-<p data-word-paragraph="89">   ],</p>
-<p data-word-paragraph="90">   &quot;from&quot;:{</p>
-<p data-word-paragraph="91">      &quot;email&quot;:&quot;from_address@example.com&quot;</p>
-<p data-word-paragraph="92">   },</p>
-<p data-word-paragraph="93">   &quot;subject&quot;:&quot;Hello World!&quot;,</p>
-<p data-word-paragraph="94">   &quot;content&quot;:[</p>
-<p data-word-paragraph="95">      {</p>
-<p data-word-paragraph="96">         &quot;type&quot;:&quot;text/plain&quot;,</p>
-<p data-word-paragraph="97">         &quot;value&quot;:&quot;Hello, World!&quot;</p>
-<p data-word-paragraph="98">      }</p>
-<p data-word-paragraph="99">   ]</p>
-<p data-word-paragraph="100">}</p>
-<p data-word-paragraph="101">Cache: User info, device info, notification templates are cached.<br>
-缓存 ：用户信息、设备信息、通知模板都会被缓存。</p>
-<p data-word-paragraph="102">DB: It stores data about user, notification, settings, etc.<br>
-DB：它存储关于用户、通知、设置等的数据。</p>
-<p data-word-paragraph="103">Message queues: They remove dependencies between components. Message queues serve as buffers when high volumes of notifications are to be sent out. Each notification type is assigned with a distinct message queue so an outage in one third-party service will not affect other notification types.<br>
-消息队列 ：它们消除组件之间的依赖关系。消息队列在需要发送大量通知时充当缓冲区。每种通知类型都分配了独立的消息队列，因此某一第三方服务的故障不会影响其他通知类型。</p>
-<p data-word-paragraph="104">Workers: Workers are a list of servers that pull notification events from message queues and send them to the corresponding third-party services.<br>
-工作者 ：工作者是一组服务器，它们会从消息队列中提取通知事件并将其发送到相应的第三方服务。</p>
-<p data-word-paragraph="105">Third-party services: Already explained in the initial design.<br>
-第三方服务 ：在最初的设计中已经说明过。</p>
-<p data-word-paragraph="106">iOS, Android, SMS, Email: Already explained in the initial design.<br>
-iOS、Android、短信、电子邮件 ：这些在最初的设计中已经说明过了。</p>
-<p data-word-paragraph="107">Next, let us examine how every component works together to send a notification:<br>
-接下来，让我们来看看每个组件如何协同工作以发送通知：</p>
-<p data-word-paragraph="108">1. A service calls APIs provided by notification servers to send notifications.<br>
-1. 服务调用通知服务器提供的 API 发送通知。</p>
-<p data-word-paragraph="109">2. Notification servers fetch metadata such as user info, device token, and notification setting from the cache or database.<br>
-2. 通知服务器从缓存或数据库获取用户信息、设备令牌和通知设置等元数据。</p>
-<p data-word-paragraph="110">3. A notification event is sent to the corresponding queue for processing. For instance, an iOS push notification event is sent to the iOS PN queue.<br>
-3. 通知事件被发送到相应的处理队列。例如，iOS 推送通知事件会发送到 iOS PN 队列。</p>
-<p data-word-paragraph="111">4. Workers pull notification events from message queues.<br>
-4. 工作人员从消息队列中拉取通知事件。</p>
-<p data-word-paragraph="112">5. Workers send notifications to third party services.<br>
-5. 工作人员向第三方服务机构发送通知。</p>
-<p data-word-paragraph="113">6. Third-party services send notifications to user devices.<br>
-6. 第三方服务向用户设备发送通知。</p>
-<p data-word-paragraph="114">Step 3 - Design deep dive<br>
-步骤3——设计深度探索</p>
-<p data-word-paragraph="115">In the high-level design, we discussed different types of notifications, contact info gathering flow, and notification sending/receiving flow. We will explore the following in deep dive:<br>
-在高层设计中，我们讨论了不同类型的通知、联系人信息收集流程以及通知发送/接收流程。我们将深入探讨以下内容：</p>
-<p data-word-paragraph="116">Reliability.  可靠性。</p>
-<p data-word-paragraph="117">Additional component and considerations: notification template, notification settings, rate limiting, retry mechanism, security in push notifications, monitor queued notifications and event tracking.<br>
-附加组件和注意事项：通知模板、通知设置、速率限制、重试机制、推送通知的安全性、监控排队通知以及事件跟踪。</p>
-<p data-word-paragraph="118">Updated design.  更新了设计。</p>
-<p data-word-paragraph="119">Reliability  可靠性</p>
-<p data-word-paragraph="120">We must answer a few important reliability questions when designing a notification system in distributed environments.<br>
-在分布式环境中设计通知系统时，我们必须回答几个重要的可靠性问题。</p>
-<p data-word-paragraph="121">How to prevent data loss?<br>
-如何防止数据丢失？</p>
-<p data-word-paragraph="122">One of the most important requirements in a notification system is that it cannot lose data. Notifications can usually be delayed or re-ordered, but never lost. To satisfy this requirement, the notification system persists notification data in a database and implements a retry mechanism. The notification log database is included for data persistence, as shown in Figure 11.<br>
-通知系统最重要的要求之一是不能丢失数据。通知通常可以延迟或重新排序，但绝不会丢失。为满足这一要求，通知系统会在数据库中持久化通知数据，并实现重试机制。通知日志数据库被包含用于数据持久化，如图11所示。</p>
-<p data-word-paragraph="123">Figure 11  图11</p>
-<p data-word-paragraph="124">Will recipients receive a notification exactly once?<br>
-收件人会只收到一次通知吗？</p>
-<p data-word-paragraph="125">The short answer is no. Although notification is delivered exactly once most of the time, the distributed nature could result in duplicate notifications. To reduce the duplication occurrence, we introduce a dedupe mechanism and handle each failure case carefully. Here is a simple dedupe logic:<br>
-简短的回答是否定的。虽然通知大多数情况下只发送一次，但分散式的特性可能导致重复通知。为减少重复发生，我们引入了去重机制，并谨慎处理每一个故障案例。下面是一个简单的去重逻辑：</p>
-<p data-word-paragraph="126">When a notification event first arrives, we check if it is seen before by checking the event ID. If it is seen before, it is discarded. Otherwise, we will send out the notification. For interested readers to explore why we cannot have exactly once delivery, refer to the reference material [5].<br>
-当通知事件首次到达时，我们通过检查事件 ID 来检查它是否在此之前被看过。如果之前被发现，就会被丢弃。否则，我们将发出通知。对于感兴趣的读者，了解为何我们不能只实现一次交付，请参阅参考资料[5]。</p>
-<p data-word-paragraph="127">Additional components and considerations<br>
-附加组件和考虑因素</p>
-<p data-word-paragraph="128">We have discussed how to collect user contact info, send, and receive a notification. A notification system is a lot more than that. Here we discuss additional components including template reusing, notification settings, event tracking, system monitoring, rate limiting, etc.<br>
-我们已经讨论过如何收集用户联系信息、发送和接收通知。通知系统远不止于此。这里我们讨论了其他组件，包括模板重用、通知设置、事件跟踪、系统监控、速率限制等。</p>
-<p data-word-paragraph="129">Notification template  通知模板</p>
-<p data-word-paragraph="130">A large notification system sends out millions of notifications per day, and many of these notifications follow a similar format. Notification templates are introduced to avoid building every notification from scratch. A notification template is a preformatted notification to create your unique notification by customizing parameters, styling, tracking links, etc. Here is an example template of push notifications.<br>
-大型通知系统每天发送数百万条通知，其中许多通知遵循类似的格式。引入通知模板是为了避免从零开始构建每条通知。通知模板是一种预先格式化的通知，通过自定义参数、样式、跟踪链接等，创建属于您的独特通知。这里是一个推送通知的示例模板。</p>
-<p data-word-paragraph="131">BODY:</p>
-<p data-word-paragraph="132">You dreamed of it. We dared it. [ITEM NAME] is back — only until [DATE].</p>
-<p data-word-paragraph="133">CTA:</p>
-<p data-word-paragraph="134">Order Now. Or, Save My [ITEM NAME]</p>
-<p data-word-paragraph="135">The benefits of using notification templates include maintaining a consistent format, reducing the margin error, and saving time.<br>
-使用通知模板的好处包括保持格式一致、减少边距误差以及节省时间。</p>
-<p data-word-paragraph="136">Notification setting  通知设置</p>
-<p data-word-paragraph="137">Users generally receive way too many notifications daily and they can easily feel overwhelmed. Thus, many websites and apps give users fine-grained control over notification settings. This information is stored in the notification setting table, with the following fields:<br>
-用户每天收到的通知通常过多，很容易感到不知所措。因此，许多网站和应用都为用户提供对通知设置的细致控制。这些信息存储在通知设置表中，包含以下字段：</p>
-<p data-word-paragraph="138">user_id bigInt</p>
-<p data-word-paragraph="139">channel varchar # push notification, email or SMS<br>
-频道 varchar # 推送通知、电子邮件或短信</p>
-<p data-word-paragraph="140">opt_in boolean # opt-in to receive notification<br>
-opt_in 布尔 # 选择加入以接收通知</p>
-<p data-word-paragraph="141">Before any notification is sent to a user, we first check if a user is opted-in to receive this type of notification.<br>
-在向用户发送任何通知之前，我们首先会检查用户是否选择接收此类通知。</p>
-<p data-word-paragraph="142">Rate limiting  速率限制</p>
-<p data-word-paragraph="143">To avoid overwhelming users with too many notifications, we can limit the number of notifications a user can receive. This is important because receivers could turn off notifications completely if we send too often.<br>
-为了避免用户收到过多通知，我们可以限制用户可接收的通知数量。这很重要，因为如果我们发送过频繁，接收者可能会完全关闭通知。</p>
-<p data-word-paragraph="144">Retry mechanism  重试机制</p>
-<p data-word-paragraph="145">When a third-party service fails to send a notification, the notification will be added to the message queue for retrying. If the problem persists, an alert will be sent out to developers.<br>
-当第三方服务未能发送通知时，该通知将被添加到消息队列中以便重试。如果问题持续存在，系统将向开发人员发送警报。</p>
-<p data-word-paragraph="146">Security in push notifications<br>
-推送通知中的安全性</p>
-<p data-word-paragraph="147">For iOS or Android apps, appKey and appSecret are used to secure push notification APIs [6]. Only authenticated or verified clients are allowed to send push notifications using our APIs. Interested users should refer to the reference material [6].<br>
-对于 iOS 或 Android 应用，appKey 和 appSecret 用于保护推送通知 API [6]。只有经过认证或验证的客户端才允许使用我们的 API 发送推送通知。感兴趣的用户应参考参考资料[6]。</p>
-<p data-word-paragraph="148">Monitor queued notifications<br>
-监控排队通知</p>
-<p data-word-paragraph="149">A key metric to monitor is the total number of queued notifications. If the number is large, the notification events are not processed fast enough by workers. To avoid delay in the notification delivery, more workers are needed. Figure 12 (credit to [7]) shows an example of queued messages to be processed.<br>
-一个需要监控的关键指标是排队通知的总数。如果数量较大，说明通知事件无法被工作人员足够快地处理。为避免通知递送延迟，需要更多工作人员。图12（出自[7]）展示了待处理队列消息的示例。</p>
-<p data-word-paragraph="150">Figure 12  图12</p>
-<p data-word-paragraph="151">Events tracking  事件跟踪</p>
-<p data-word-paragraph="152">Notification metrics, such as open rate, click rate, and engagement are important in understanding customer behaviors. Analytics service implements events tracking. Integration between the notification system and the analytics service is usually required. Figure 13 shows an example of events that might be tracked for analytics purposes.<br>
-通知指标，如打开率、点击率和互动度，对于理解客户行为非常重要。分析服务实现事件跟踪功能。通常需要在通知系统与分析服务之间实现集成。图 13 展示了可能用于分析目的跟踪的事件示例。</p>
-<p data-word-paragraph="153">Figure 13  图13</p>
-<p data-word-paragraph="154">Updated design  更新设计</p>
-<p data-word-paragraph="155">Putting everything together, Figure 14 shows the updated notification system design.<br>
-综合来看，图14展示了更新后的通知系统设计。</p>
-<p data-word-paragraph="156">Figure 14  图14</p>
-<p data-word-paragraph="157">In this design, many new components are added in comparison with the previous design.<br>
-在这一设计中，与之前的设计相比，增加了许多新的组件。</p>
-<p data-word-paragraph="158">The notification servers are equipped with two more critical features: authentication and rate-limiting.<br>
-通知服务器配备了两个关键功能：身份验证和速率限制。</p>
-<p data-word-paragraph="159">We also add a retry mechanism to handle notification failures. If the system fails to send notifications, they are put back in the messaging queue and the workers will retry for a predefined number of times.<br>
-我们还增加了重试机制，用于处理通知失败。如果系统未能发送通知，它们会被重新放入消息队列，工作人员将按预先设定的次数重试。</p>
-<p data-word-paragraph="160">Furthermore, notification templates provide a consistent and efficient notification creation process.<br>
-此外，通知模板还提供了一致且高效的通知创建流程。</p>
-<p data-word-paragraph="161">Finally, monitoring and tracking systems are added for system health checks and future improvements.<br>
-最后，还增加了监控和跟踪系统，用于系统健康检查和未来改进。</p>
-<p data-word-paragraph="162">Step 4 - Wrap up<br>
-步骤4——收尾</p>
-<p data-word-paragraph="163">Notifications are indispensable because they keep us posted with important information. It could be a push notification about your favorite movie on Netflix, an email about discounts on new products, or a message about your online shopping payment confirmation.<br>
-通知不可或缺，因为它们能及时更新我们的重要信息。这可能是关于你在 Netflix 上最喜欢的电影的推送通知，一封关于新产品折扣的邮件，或者一封关于你在线购物付款确认的消息。</p>
-<p data-word-paragraph="164">In this chapter, we described the design of a scalable notification system that supports multiple notification formats: push notification, SMS message, and email. We adopted message queues to decouple system components.<br>
-在本章中，我们介绍了支持多种通知格式的可扩展通知系统的设计：推送通知、短信和电子邮件。我们采用了消息队列来解耦系统组件。</p>
-<p data-word-paragraph="165">Besides the high-level design, we dug deep into more components and optimizations.<br>
-除了高层设计，我们还深入挖掘了更多组件和优化。</p>
-<p data-word-paragraph="166">Reliability: We proposed a robust retry mechanism to minimize the failure rate.<br>
-可靠性：我们提出了一种稳健的重试机制以降低失败率。</p>
-<p data-word-paragraph="167">Security: AppKey/appSecret pair is used to ensure only verified clients can send notifications.<br>
-安全性：使用 AppKey/appSecret 配对确保只有经过验证的客户端才能发送通知。</p>
-<p data-word-paragraph="168">Tracking and monitoring: These are implemented in any stage of a notification flow to capture important stats.<br>
-跟踪与监控：这些功能可在通知流程的任何阶段实施，以捕捉重要统计数据。</p>
-<p data-word-paragraph="169">Respect user settings: Users may opt-out of receiving notifications. Our system checks user settings first before sending notifications.<br>
-尊重用户设置：用户可以选择不接收通知。我们的系统会先检查用户设置，然后才发送通知。</p>
-<p data-word-paragraph="170">Rate limiting: Users will appreciate a frequency capping on the number of notifications they receive.<br>
-速率限制：用户会喜欢对收到通知数量设置频率上限。</p>
-<p data-word-paragraph="171">Congratulations on getting this far! Now give yourself a pat on the back. Good job!<br>
-恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<p data-word-paragraph="172">Reference materials  参考材料</p>
-<p data-word-paragraph="173">[1] Twilio SMS: https://www.twilio.com/sms<br>
-[1] Twilio 短信：https://www.twilio.com/sms</p>
-<p data-word-paragraph="174">[2] Nexmo SMS: https://www.nexmo.com/products/sms<br>
-[2] Nexmo 短信：https://www.nexmo.com/products/sms</p>
-<p data-word-paragraph="175">[3] Sendgrid: https://sendgrid.com/<br>
-[3] Sendgrid：https://sendgrid.com/</p>
-<p data-word-paragraph="176">[4] Mailchimp: https://mailchimp.com/<br>
-[4] Mailchimp：https://mailchimp.com/</p>
-<p data-word-paragraph="177">[5] You Cannot Have Exactly-Once Delivery:<br>
-[5] 您不能进行一次精确交付：<br>
-https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/</p>
-<p data-word-paragraph="178">[6] Security in Push Notifications:<br>
-[6] 推送通知中的安全性：<br>
-https://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns</p>
-<p data-word-paragraph="179">[7] Key metrics for RabbitMQ monitoring:<br>
-[7] RabbitMQ 监控的关键指标：<br>
-https://www.datadoghq.com/blog/rabbitmq-monitoring/</p>
-</div>
+<p class="study-links"><a href="/design-notes/cases/ch10/#review">术语速查</a> <a href="/design-notes/cases/ch10/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch10/#study-points">知识点清单</a> <a href="/design-notes/cases/ch10/#relations">逻辑关系</a> <a href="/design-notes/cases/ch10/#mixups">易混淆点</a> <a href="/design-notes/cases/ch10/#takeaway">一句话总结</a></p>
 <h2 id="part-1">通知可以通过哪些渠道送达<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
 </h2>
 <p>突发新闻、产品更新、活动和商品信息都可以通过通知提醒用户。本章要设计一个通知系统，覆盖移动推送、短信和电子邮件三种形式。</p>
@@ -2644,7 +1391,6 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/</p>
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#word-original">Word 正文完整对照</a></li>
     <li><a href="#part-1">通知可以通过哪些渠道送达</a></li>
     <li><a href="#part-2">第一步　理解问题并确定设计范围</a></li>
     <li><a href="#part-3">第二步　提出总体设计并达成共识</a>
@@ -2904,8 +1650,8 @@ https://www.datadoghq.com/blog/rabbitmq-monitoring/</p>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.5257c95cfd272c4e72c0a6bc6ab3443b.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.0f5c2a7444b6115b4632162f221640e3.json" data-td-body-bytes="3970586"
+     data-td-index-src="/design-notes/offline-search-index.zh.04d7eb10185b27964cbc21e881a3ddaf.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.ea7775a00ca37dca1d8ced73b7241625.json" data-td-body-bytes="3364465"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
