@@ -296,18 +296,24 @@
 <p>在<a href="/design-notes/cases/ch1/#fig-1-23">图 1-23</a>中，我们对数据库做了分片，以应对快速增长的数据访问量。同时，把一部分不依赖关系模型的功能迁移到 NoSQL 存储，减轻数据库的负载。文献 <a href="/design-notes/cases/ch1/#ref-14">[14]</a> 介绍了许多使用 NoSQL 的场景。</p>
 <figure id="fig-1-23" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-23">
   <img src="/design-notes/cases/ch1/fig-1-23.svg" alt="数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23</span> <span class="td-fig-caption">数据库通过分片分担访问压力，部分功能迁移到 NoSQL 存储。</span></figcaption>
+</figure><p><strong>从浏览器看。</strong> 用户打开首页时，页面里的图片和登录后的个人信息往往一起出现。前者可以就近从 CDN 获取，后者要经负载均衡器交给 Web 服务器。</p>
+<figure id="fig-1-23a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-23a">
+  <img src="/design-notes/cases/ch1/fig-1-23a.svg" alt="打开同一个页面，静态文件和动态请求走不同的路径。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23a</span> <span class="td-fig-caption">打开同一个页面，静态文件和动态请求走不同的路径。</span></figcaption>
+</figure><p><strong>从数据层看。</strong> 假设 Web 服务器要查当前用户的资料。缓存命中时就可以返回，未命中时再用用户 ID 定位分片。图中还有一条通往 NoSQL 的路径，适合前面提到的不依赖关系模型的功能。</p>
+<figure id="fig-1-23b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="1-23b">
+  <img src="/design-notes/cases/ch1/fig-1-23b.svg" alt="一次动态查询先查缓存，未命中时再按键定位分片。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 1-23b</span> <span class="td-fig-caption">一次动态查询先查缓存，未命中时再按键定位分片。</span></figcaption>
 </figure><h2 id="millions-and-beyond">从数百万用户到更大规模<a class="td-heading-self-link" href="#millions-and-beyond" aria-label="链接到此标题"></a>
 </h2>
 <p>扩展系统是一个不断迭代的过程。反复运用本章介绍的方法，我们就能走得很远。要在数百万用户的基础上继续扩展，还需要更细致的调优和新的策略。例如，你可能需要进一步优化系统，把它拆成更小、彼此解耦的服务。本章介绍的技术能为应对这些新挑战打下良好的基础。最后，我们来回顾一下，怎样把系统一步步扩展到能服务数百万用户。</p>
 <ul>
-<li>让 Web 层保持无状态。</li>
-<li>在每一层都做好冗余。</li>
-<li>尽可能缓存数据。</li>
-<li>支持多个数据中心。</li>
-<li>把静态资源托管到 CDN 上。</li>
-<li>通过分片扩展数据层。</li>
-<li>将各层拆分成独立的服务。</li>
-<li>监控系统，使用自动化工具。</li>
+<li><strong>让 Web 层保持无状态。</strong> 这样，同一个用户的两次请求可以由不同机器处理，增加服务器就能分担流量。</li>
+<li><strong>在每一层都做好冗余。</strong> 如果只有 Web 服务器有备用节点，唯一的数据库一旦停机，请求依然无法完成。</li>
+<li><strong>尽可能复用缓存。</strong> 当许多人反复查看同一份数据时，先从缓存读取，可以减少对数据库的重复访问。</li>
+<li><strong>支持多个数据中心。</strong> 让不同地区的用户就近访问，也为数据中心故障时的流量切换留出余地。</li>
+<li><strong>把静态资源托管到 CDN。</strong> 图片等文件可由边缘节点直接返回，应用服务器便能把更多资源留给动态请求。</li>
+<li><strong>通过分片扩展数据层。</strong> 数据和访问量持续增加时，按分片键把负载分给多台数据库服务器。</li>
+<li><strong>把各层拆分成独立的服务。</strong> 这样就可以针对压力最大的环节单独扩容。</li>
+<li><strong>持续监控并使用自动化工具。</strong> 每次调整之后，再用指标和日志检查瓶颈是否已经转移，决定下一步该优化哪里。</li>
 </ul>
 <p>恭喜你读到了这里！给自己一点鼓励吧。干得好！</p>
 <h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>

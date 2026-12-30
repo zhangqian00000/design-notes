@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 540 180" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="name description">
+<title id="name">分发任务由后台执行，给每位接收者更新一份帖子索引。</title><desc id="description">**第二段，分发。** 例如小周和小陈都能看到小林的照片。工作进程会更新两份首页列表，但不必给每个人再存一次照片。</desc>
+<defs>
+<marker id="245d98" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#245d98"/></marker>
+<marker id="087362" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#087362"/></marker>
+<marker id="694493" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#694493"/></marker>
+<marker id="995916" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#995916"/></marker>
+<marker id="465f76" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#465f76"/></marker>
+</defs>
+<rect x="1" y="1" width="538" height="178" rx="14" fill="#ffffff" stroke="#dee8f0" stroke-width="1.25"/>
+<circle cx="91" cy="57" r="32" fill="#f2f6fa" stroke="#c8d6e0" stroke-width="1.35"/>
+<g transform="translate(91 57) scale(1) translate(-16 -16)" stroke="#465f76" stroke-width="2.35"><path d="M1 5h30M1 27h30"/><rect x="0" y="10" width="8" height="12" rx="1"/><rect x="12" y="10" width="8" height="12" rx="1"/><rect x="24" y="10" width="8" height="12" rx="1"/></g>
+<text x="91" y="114" dy=".35em" fill="#465f76" font-size="18" font-weight="650">消息队列</text>
+<text x="91" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">好友与帖子ID</text>
+<path d="M128 57h104" stroke="#087362" stroke-width="2" marker-end="url(#087362)"/>
+<text x="180.0" y="38" dy=".35em" fill="#087362" font-size="16" font-weight="400">领取任务</text>
+<circle cx="270" cy="57" r="32" fill="#e6f7f2" stroke="#a3d8cd" stroke-width="1.35"/>
+<g transform="translate(270 57) scale(1) translate(-16 -16)" stroke="#087362" stroke-width="2.35"><rect x="0" y="2" width="32" height="12" rx="3"/><rect x="0" y="19" width="32" height="12" rx="3"/><path d="M6 8h1m5 0h1m7 0h6M6 25h1m5 0h1m7 0h6"/></g>
+<text x="270" y="114" dy=".35em" fill="#087362" font-size="18" font-weight="650">工作进程</text>
+<text x="270" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">逐个更新</text>
+<path d="M307 57h104" stroke="#087362" stroke-width="2" marker-end="url(#087362)"/>
+<text x="359.0" y="38" dy=".35em" fill="#087362" font-size="16" font-weight="400">写入</text>
+<circle cx="449" cy="57" r="32" fill="#f2f6fa" stroke="#c8d6e0" stroke-width="1.35"/>
+<g transform="translate(449 57) scale(1) translate(-16 -16)" stroke="#465f76" stroke-width="2.35"><path d="M1 9l15-8 15 8-15 8zM1 16l15 8 15-8M1 23l15 8 15-8"/></g>
+<text x="449" y="114" dy=".35em" fill="#465f76" font-size="18" font-weight="650">动态流缓存</text>
+<text x="449" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">保存帖子ID</text>
+</svg>

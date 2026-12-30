@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="464" viewBox="0 0 540 232" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="name description">
+<title id="name">打开同一个页面，静态文件和动态请求走不同的路径。</title><desc id="description">**从浏览器看。** 用户打开首页时，页面里的图片和登录后的个人信息往往一起出现。前者可以就近从 CDN 获取，后者要经负载均衡器交给 Web 服务器。</desc>
+<defs>
+<marker id="245d98" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#245d98"/></marker>
+<marker id="087362" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#087362"/></marker>
+<marker id="694493" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#694493"/></marker>
+<marker id="995916" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#995916"/></marker>
+<marker id="465f76" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#465f76"/></marker>
+</defs>
+<rect x="1" y="1" width="538" height="230" rx="14" fill="#ffffff" stroke="#dee8f0" stroke-width="1.25"/>
+<circle cx="91" cy="86" r="32" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.35"/>
+<g transform="translate(91 86) scale(1) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><rect x="2" y="4" width="28" height="19" rx="2"/><path d="M-1 28h34M11 14l4 4 7-8"/></g>
+<text x="91" y="143" dy=".35em" fill="#245d98" font-size="18" font-weight="650">浏览器</text>
+<text x="91" y="176" dy=".35em" fill="#465f76" font-size="16" font-weight="400">打开首页</text>
+<path d="M126 86H175V60H289" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="234" y="42" dy=".35em" fill="#245d98" font-size="16" font-weight="400">图片等文件</text>
+<rect x="295" y="16" width="229" height="88" rx="12" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.25"/>
+<g transform="translate(324 60) scale(0.9) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><path d="M8 26a7 7 0 0 1-1-14 10 10 0 0 1 19-1 7.5 7.5 0 0 1 0 15ZM11 18l4 4 7-8"/></g>
+<text x="428" y="46" dy=".35em" fill="#245d98" font-size="18" font-weight="650">CDN</text>
+<text x="428" y="75" dy=".35em" fill="#465f76" font-size="16" font-weight="400">就近返回缓存内容</text>
+<path d="M126 86H175V172H289" stroke="#087362" stroke-width="2" marker-end="url(#087362)"/>
+<text x="234" y="154" dy=".35em" fill="#087362" font-size="16" font-weight="400">个人资料</text>
+<rect x="295" y="128" width="229" height="88" rx="12" fill="#e6f7f2" stroke="#a3d8cd" stroke-width="1.25"/>
+<g transform="translate(324 172) scale(0.9) translate(-16 -16)" stroke="#087362" stroke-width="2.35"><rect x="11" y="0" width="10" height="8" rx="2"/><path d="M16 8v7M4 23v-8h24v8M16 15v8"/><rect x="0" y="23" width="8" height="8" rx="2"/><rect x="12" y="23" width="8" height="8" rx="2"/><rect x="24" y="23" width="8" height="8" rx="2"/></g>
+<text x="428" y="158" dy=".35em" fill="#087362" font-size="18" font-weight="650">负载均衡器</text>
+<text x="428" y="187" dy=".35em" fill="#465f76" font-size="16" font-weight="400">选一台服务器</text>
+<text x="134" y="206" dy=".35em" fill="#245d98" font-size="15" font-weight="400">两类请求可以同时发出</text>
+</svg>

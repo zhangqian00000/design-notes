@@ -6,11 +6,12 @@
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
-<div class="case-article"><p>为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。</p>
+<div class="case-article"><h2 id="purpose">一致性哈希要解决什么问题？<a class="td-heading-self-link" href="#purpose" aria-label="链接到此标题"></a>
+</h2>
+<p>为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。</p>
 <h2 id="rehashing">重新哈希的问题<a class="td-heading-self-link" href="#rehashing" aria-label="链接到此标题"></a>
 </h2>
-<p>如果你有 n 个缓存服务器，一种常见的负载平衡方式是使用以下哈希方法：</p>
-<p>哈希（密钥）% N，其中 N 是服务器池的大小。</p>
+<p>假设缓存池里有 N 台服务器。一种常见的分配方法是先计算缓存键的哈希值，再用服务器数量 N 取模。算出的余数就是服务器的下标，写成公式就是 <code>hash(key) % N</code>。</p>
 <p>让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
@@ -66,11 +67,13 @@
 </table>
 </div>
 
-<p>表1</p>
-<p>要获取存储密钥的服务器，我们执行模块化操作 f（key） % 4。例如，hash（key0） % 4 = 1 表示客户端必须联系服务器 1 获取缓存数据。<a href="/design-notes/cases/ch5/#fig-5-1">图 5-1</a> 显示了基于表 1 的密钥分布情况。</p>
+<p id="tbl-5-1" class="guide-table-caption"><strong>表 5-1</strong>　四台服务器时的键分布</p>
+<p>表 1 给出了每个键的哈希值。现在有 4 台服务器，所以只要计算 <code>hash(key) % 4</code>，就能知道客户端应该去哪里读取缓存。例如，<code>hash(key0) % 4 = 1</code>，客户端就到服务器 1 查找 <code>key0</code>。<a href="/design-notes/cases/ch5/#fig-5-1">图 5-1</a> 展示了表中所有键的去向。</p>
 <figure id="fig-5-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-1">
   <img src="/design-notes/cases/ch5/fig-5-1.svg" alt="索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-1</span> <span class="td-fig-caption">索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。</span></figcaption>
-</figure><p>当服务器池大小固定且数据分布均匀时，这种方法效果良好。然而，当添加新服务器或移除现有服务器时，就会出现问题。例如，如果服务器 1 离线，服务器池的大小将变为 3。使用相同的哈希函数，我们得到的密钥哈希值相同。但应用模块化操作会让我们得到不同的服务器索引，因为服务器数量减少了 1。通过应用哈希 % 3，我们得到如表 2 所示的结果：</p>
+</figure><h3 id="pool-change">为什么一台机器下线，其他机器上的键也要搬家？<a class="td-heading-self-link" href="#pool-change" aria-label="链接到此标题"></a>
+</h3>
+<p>服务器数量固定、数据分布均匀时，取模的效果很好。现在让服务器 1 下线，池中还剩 3 台机器。键没有变，哈希函数也没有变，变化的只是除数。再算一遍 <code>hash(key) % 3</code>，许多键的余数都会跟着改变。表 2 列出了重新计算的结果。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -125,93 +128,104 @@
 </table>
 </div>
 
-<p>表2</p>
-<p><a href="/design-notes/cases/ch5/#fig-5-2">图 5-2</a> 显示了基于表 2 的新密钥分布情况。</p>
+<p id="tbl-5-2" class="guide-table-caption"><strong>表 5-2</strong>　服务器下线后重新取模</p>
+<p><a href="/design-notes/cases/ch5/#fig-5-2">图 5-2</a> 显示了基于表 2 的新键分布情况。</p>
 <figure id="fig-5-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-2">
   <img src="/design-notes/cases/ch5/fig-5-2.svg" alt="服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-2</span> <span class="td-fig-caption">服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。</span></figcaption>
-</figure><p>如<a href="/design-notes/cases/ch5/#fig-5-2">图 5-2</a>所示，大多数密钥会被重新分配，而不仅仅是最初存储在离线服务器（服务器1）中的密钥。这意味着当服务器1离线时，大多数缓存客户端会连接到错误的服务器来获取数据。这会导致一连串缓存未命中。一致的哈希是缓解这一问题的有效方法。</p>
-<p>Consistent hashing 一致哈希</p>
-<p>引用自维基百科：“一致性哈希是一种特殊类型的哈希，当哈希表重新调整大小并使用一致哈希时，平均仅需重新映射 k/n 键，其中 k 是键数，n 是槽数。相比之下，在大多数传统哈希表中，数组槽数的变化几乎会导致所有键被重新映射<a href="/design-notes/cases/ch5/#ref-1">[1]</a>。</p>
+</figure><p><a href="/design-notes/cases/ch5/#fig-5-2">图 5-2</a> 里，原本在服务器 1 上的键当然需要重新分配。麻烦在于，原本存放在其他机器上的大多数键也改了去向。数据还留在旧位置，客户端却已经按新的余数去另一台机器查找，于是短时间内就会出现大量缓存未命中。怎样才能只迁移真正受影响的那部分键？</p>
+<h2 id="consistent-hashing">一致性哈希怎样减少迁移量？<a class="td-heading-self-link" href="#consistent-hashing" aria-label="链接到此标题"></a>
+</h2>
+<p>维基百科 <a href="/design-notes/cases/ch5/#ref-1">[1]</a> 用重新映射的键数来说明这个区别。假设有 k 个键、n 个槽位，采用一致性哈希时，增减一个槽位平均只需重新映射约 <strong>k/n</strong> 个键。相比之下，许多传统哈希表一旦改变槽位数，几乎所有键都可能要重新映射。要理解为什么，先把哈希值排成一个环。</p>
 <h3 id="hash-ring">哈希空间与哈希环<a class="td-heading-self-link" href="#hash-ring" aria-label="链接到此标题"></a>
 </h3>
 <p>现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， &hellip;， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。<a href="/design-notes/cases/ch5/#fig-5-3">图 5-3</a> 显示了哈希空间。</p>
 <figure id="fig-5-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-3">
   <img src="/design-notes/cases/ch5/fig-5-3.svg" alt="从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-3</span> <span class="td-fig-caption">从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。</span></figcaption>
-</figure><p>通过收集两端，我们得到如<a href="/design-notes/cases/ch5/#fig-5-4">图 5-4</a>所示的哈希环：</p>
+</figure><p>把这段范围的首尾接起来，从最大哈希值往前走一步就回到最小值，这样就得到<a href="/design-notes/cases/ch5/#fig-5-4">图 5-4</a> 中的哈希环。</p>
 <figure id="fig-5-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-4">
   <img src="/design-notes/cases/ch5/fig-5-4.svg" alt="哈希空间首尾相接。从最大值再往前走，就回到最小值。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-4</span> <span class="td-fig-caption">哈希空间首尾相接。从最大值再往前走，就回到最小值。</span></figcaption>
-</figure><p>Hash servers 哈希服务器</p>
+</figure><h3 id="servers">先把服务器放到环上<a class="td-heading-self-link" href="#servers" aria-label="链接到此标题"></a>
+</h3>
 <p>使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。<a href="/design-notes/cases/ch5/#fig-5-5">图 5-5</a> 显示哈希环上映射了 4 台服务器。</p>
 <figure id="fig-5-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-5">
   <img src="/design-notes/cases/ch5/fig-5-5.svg" alt="用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-5</span> <span class="td-fig-caption">用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。</span></figcaption>
-</figure><p>Hash keys 哈希键</p>
-<p>值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有模块化操作。如<a href="/design-notes/cases/ch5/#fig-5-6">图 5-6</a> 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上</p>
+</figure><h3 id="keys">再把缓存键放到同一个环上<a class="td-heading-self-link" href="#keys" aria-label="链接到此标题"></a>
+</h3>
+<p>值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有取模运算。如<a href="/design-notes/cases/ch5/#fig-5-6">图 5-6</a> 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上</p>
 <figure id="fig-5-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-6">
   <img src="/design-notes/cases/ch5/fig-5-6.svg" alt="空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-6</span> <span class="td-fig-caption">空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。</span></figcaption>
-</figure><p>Server lookup 服务器查询</p>
-<p>为了确定密钥存储在哪个服务器上，我们从环上的密钥位置顺时针方向移动，直到找到服务器。<a href="/design-notes/cases/ch5/#fig-5-7">图 5-7</a> 解释了这一过程。顺时针方向，key0 存储在服务器 0 上;key1 存储在服务器 1 上; 密钥 2 存储在服务器 2 上， 密钥 3 存储在服务器 3 上。</p>
+</figure><h3 id="lookup">从键出发怎样找到服务器？<a class="td-heading-self-link" href="#lookup" aria-label="链接到此标题"></a>
+</h3>
+<p>在<a href="/design-notes/cases/ch5/#fig-5-7">图 5-7</a> 中找到 <code>key0</code>，从这里沿顺时针方向走，遇到的第一台服务器是服务器 0，所以这个键归它管理。对其他键重复同样的操作，<code>key1</code>、<code>key2</code>、<code>key3</code> 依次归服务器 1、2、3。记住“顺时针遇到的第一台”这条规则，就能判断增减机器时哪些键会受影响。</p>
 <figure id="fig-5-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-7">
   <img src="/design-notes/cases/ch5/fig-5-7.svg" alt="从每个键出发，沿箭头找到顺时针遇到的第一台服务器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-7</span> <span class="td-fig-caption">从每个键出发，沿箭头找到顺时针遇到的第一台服务器。</span></figcaption>
-</figure><p>添加服务器</p>
-<p>按照上述逻辑，添加新服务器只需重新分配部分密钥即可。</p>
-<p>在<a href="/design-notes/cases/ch5/#fig-5-8">图 5-8</a> 中，在新增一台服务器 4 之后，只需要重新分配密钥 0。K1、K2 和 K3 仍位于同一服务器上。让我们仔细看看其中的逻辑。在添加服务器 4 之前，key0 存储在服务器 0 上。现在，key0 会存储在服务器 4 上，因为服务器 4 是它从环上 key0 位置顺时针方向移动时遇到的第一个服务器。其他密钥则不基于一致的哈希算法进行重新分布。</p>
+</figure><h3 id="add-server">增加一台服务器后，谁接手哪些键？<a class="td-heading-self-link" href="#add-server" aria-label="链接到此标题"></a>
+</h3>
+<p>按照上述逻辑，添加新服务器只需重新分配部分键即可。</p>
+<p>先沿<a href="/design-notes/cases/ch5/#fig-5-8">图 5-8</a> 看看 <code>key0</code> 的去向。加入服务器 4 之前，从它出发最先遇到服务器 0。现在服务器 4 排在两者之间，所以只有 <code>key0</code> 改由服务器 4 管理。<code>key1</code>、<code>key2</code> 和 <code>key3</code> 顺时针遇到的第一台机器都没变，因而可以留在原处。</p>
+<p><span id="remove-server"></span></p>
 <figure id="fig-5-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-8">
   <img src="/design-notes/cases/ch5/fig-5-8.svg" alt="新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-8</span> <span class="td-fig-caption">新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。</span></figcaption>
 </figure><h3 id="affected-remove">移除服务器<a class="td-heading-self-link" href="#affected-remove" aria-label="链接到此标题"></a>
 </h3>
-<p>当服务器被移除时，只有极少数密钥需要通过一致的哈希进行重新分发。在<a href="/design-notes/cases/ch5/#fig-5-9">图 5-9</a> 中，当移除服务器 1 时，只需将密钥 1 重新映射到服务器 2。其余的密钥不受影响。</p>
+<p>当服务器被移除时，只有极少数键需要通过一致性哈希进行重新分发。在<a href="/design-notes/cases/ch5/#fig-5-9">图 5-9</a> 中，当移除服务器 1 时，只需将键 1 重新映射到服务器 2。其余的键不受影响。</p>
 <figure id="fig-5-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-9">
   <img src="/design-notes/cases/ch5/fig-5-9.svg" alt="s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-9</span> <span class="td-fig-caption">s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。</span></figcaption>
 </figure><h2 id="problems">基本方法中的两个问题<a class="td-heading-self-link" href="#problems" aria-label="链接到此标题"></a>
 </h2>
-<p>一致哈希算法由 Karger 等人在麻省理工学院（MIT）<a href="/design-notes/cases/ch5/#ref-1">[1]</a> 提出。基本步骤如下：</p>
+<p>一致性哈希算法由 Karger 等人在麻省理工学院（MIT）<a href="/design-notes/cases/ch5/#ref-1">[1]</a> 提出。基本步骤如下：</p>
 <ul>
 <li>
-<p>通过均匀分布的哈希函数将服务器和密钥映射到环上。</p>
+<p>通过均匀分布的哈希函数将服务器和键映射到环上。</p>
 </li>
 <li>
-<p>要确定密钥映射到哪台服务器，请从密钥位置顺时针方向移动，直到找到环上的第一个服务器。</p>
+<p>要确定键映射到哪台服务器，请从键位置顺时针方向移动，直到找到环上的第一个服务器。</p>
 </li>
 </ul>
-<p>这种方法发现了两个问题。首先，考虑到服务器可以新增或移除，环形上不可能保持相同的分区大小。分区是相邻服务器之间的哈希空间。环上分配给每个服务器的分区大小可能非常小或相当大。在<a href="/design-notes/cases/ch5/#fig-5-10">图 5-10</a> 中，如果移除 s1，则 s2 的划分（用双向箭头标示）的划分是 s0 和 s3 划分的两倍。</p>
+<h3 id="balance">分区大小和键的分布为什么会失衡？<a class="td-heading-self-link" href="#balance" aria-label="链接到此标题"></a>
+</h3>
+<p>第一个问题出在分区大小上。两个相邻服务器之间的哈希空间叫作一个分区。机器随时可能加入或退出，很难让所有分区一直等大。比如<a href="/design-notes/cases/ch5/#fig-5-10">图 5-10</a> 中移除 s1 后，s2 接管了原来属于 s1 的区间。双向箭头标出的这段范围就变成了 s0 或 s3 各自负责范围的两倍。</p>
 <figure id="fig-5-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-10">
   <img src="/design-notes/cases/ch5/fig-5-10.svg" alt="s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-10</span> <span class="td-fig-caption">s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。</span></figcaption>
-</figure><p>其次，环上的密钥分布可能不均匀。例如，如果服务器映射到<a href="/design-notes/cases/ch5/#fig-5-11">图 5-11</a> 中列出的位置，大部分密钥存储在服务器 2 上。然而， 服务器 1 和服务器 3 没有数据。</p>
+</figure><p>第二个问题是键未必均匀落在各个分区里。按<a href="/design-notes/cases/ch5/#fig-5-11">图 5-11</a> 中服务器和键的位置做一次顺时针查找，就会发现大多数键都归服务器 2，服务器 1 和服务器 3 却一个键也分不到。</p>
 <figure id="fig-5-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-11">
   <img src="/design-notes/cases/ch5/fig-5-11.svg" alt="圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-11</span> <span class="td-fig-caption">圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。</span></figcaption>
 </figure><p>一种称为虚拟节点或副本的技术用于解决这些问题。</p>
-<h2 id="virtual-nodes">Virtual nodes 虚拟节点<a class="td-heading-self-link" href="#virtual-nodes" aria-label="链接到此标题"></a>
+<h2 id="virtual-nodes">虚拟节点<a class="td-heading-self-link" href="#virtual-nodes" aria-label="链接到此标题"></a>
 </h2>
-<p>虚拟节点指的是真实节点，每个服务器由环上的多个虚拟节点表示。在<a href="/design-notes/cases/ch5/#fig-5-12">图 5-12</a> 中， 服务器 0 和服务器 1 各有 3 个虚拟节点。3 是任意选择的;而在现实系统中，虚拟节点的数量要多得多。我们不用 s0，而是用 s0_0、s0_1 和 s0_2 来表示环上的服务器 0。同样，s1_0、s1_1 和 s1_2 代表环形上的第一服务器。对于虚拟节点，每个服务器负责多个分区。标签为 s0 的分区（边）由服务器 0 管理。另一方面，标签为 s1 的分区由服务器 1 管理。</p>
+<p>一个<strong>虚拟节点</strong>代表一台真实服务器在环上的一个位置。同一台机器可以出现在多个位置，从而负责散落在环上不同地方的分区。</p>
+<p><a href="/design-notes/cases/ch5/#fig-5-12">图 5-12</a> 用 <code>s0_0</code>、<code>s0_1</code>、<code>s0_2</code> 代表服务器 0，用 <code>s1_0</code>、<code>s1_1</code>、<code>s1_2</code> 代表服务器 1。沿着标记为 s0 或 s1 的弧线，就能看出每个分区归哪台机器管理。这里为便于说明，每台只放 3 个虚拟节点，实际系统通常会放得多得多。</p>
 <figure id="fig-5-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-12">
   <img src="/design-notes/cases/ch5/fig-5-12.svg" alt="两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-12</span> <span class="td-fig-caption">两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。</span></figcaption>
-</figure><p>为了查找密钥存储在哪一台服务器上，我们从密钥所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在<a href="/design-notes/cases/ch5/#fig-5-13">图 5-13</a> 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。</p>
+</figure><p>为了查找键存储在哪一台服务器上，我们从键所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在<a href="/design-notes/cases/ch5/#fig-5-13">图 5-13</a> 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。</p>
 <figure id="fig-5-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-13">
   <img src="/design-notes/cases/ch5/fig-5-13.svg" alt="从 k0 先查到虚拟节点 s1\_1，再由它找到实际存储数据的服务器 1。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-13</span> <span class="td-fig-caption">从 k0 先查到虚拟节点 s1_1，再由它找到实际存储数据的服务器 1。</span></figcaption>
-</figure><p>随着虚拟节点数量的增加，密钥的分布变得更加均衡。这是因为随着虚拟节点的增加，标准差会变小，从而实现数据分布的平衡。标准差衡量的是数据的分布方式。一项通过在线研究<a href="/design-notes/cases/ch5/#ref-2">[2]</a>进行的实验结果显示，在拥有一两百个虚拟节点时，标准差在平均值的5%（200个虚拟节点）到10%（100个虚拟节点）之间。当虚拟节点数量增加时，标准差会更小。然而，存储虚拟节点数据需要更多空间。这是一个权衡，我们可以根据系统需求调整虚拟节点数量。</p>
-<p>查找受影响的密钥</p>
-<p>当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配密钥？</p>
-<p>在<a href="/design-notes/cases/ch5/#fig-5-14">图 5-14</a> 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的密钥需要重新分配到 s4。</p>
+</figure><p>怎样判断分配是否更均衡？可以比较各台机器承担的键数与平均值相差多远，用<strong>标准差</strong>衡量这种差异。标准差越小，说明负载越接近。</p>
+<p>一项实验 <a href="/design-notes/cases/ch5/#ref-2">[2]</a> 显示，每台机器使用 100 个虚拟节点时，标准差约为平均值的 10%，增加到 200 个时约为 5%。继续增加节点还能缩小差异，但也要花更多空间保存这些节点的信息，因此需要根据实际需求取舍。</p>
+<h3 id="affected-keys">逆时针找受影响的区间，顺时针找接手的机器<a class="td-heading-self-link" href="#affected-keys" aria-label="链接到此标题"></a>
+</h3>
+<p>当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配键？</p>
+<p>在<a href="/design-notes/cases/ch5/#fig-5-14">图 5-14</a> 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的键需要重新分配到 s4。</p>
 <figure id="fig-5-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-14">
   <img src="/design-notes/cases/ch5/fig-5-14.svg" alt="从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-14</span> <span class="td-fig-caption">从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。</span></figcaption>
 </figure><p>当服务器（s1）被移除时，如<a href="/design-notes/cases/ch5/#fig-5-15">图 5-15</a> 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。</p>
 <figure id="fig-5-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-15">
   <img src="/design-notes/cases/ch5/fig-5-15.svg" alt="从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 5-15</span> <span class="td-fig-caption">从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。</span></figcaption>
-</figure><h2 id="wrap-up">Wrap up 总结<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
+</figure><h2 id="wrap-up">总结<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
 </h2>
 <p>在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：</p>
 <ul>
 <li>
-<p>在新增或移除服务器时，最小化的密钥会重新分配。</p>
+<p>在新增或移除服务器时，最小化的键会重新分配。</p>
 </li>
 <li>
 <p>由于数据分布更均匀，横向扩展很容易。</p>
 </li>
 <li>
-<p>缓解热点密钥问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致的哈希有助于通过更均匀地分配数据来缓解这一问题。</p>
+<p>缓解热点键问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致性哈希有助于通过更均匀地分配数据来缓解这一问题。</p>
 </li>
 </ul>
-<p>一致哈希在现实系统中被广泛使用，包括一些著名系统：</p>
+<p>一致性哈希在现实系统中被广泛使用，包括一些著名系统：</p>
 <ul>
 <li>
 <p>亚马逊 Dynamo 数据库的分区组件 <a href="/design-notes/cases/ch5/#ref-3">[3]</a></p>
@@ -226,19 +240,19 @@
 <p>Akamai 内容分发网络 <a href="/design-notes/cases/ch5/#ref-6">[6]</a></p>
 </li>
 <li>
-<p>磁悬浮网络负载均衡器 <a href="/design-notes/cases/ch5/#ref-7">[7]</a></p>
+<p>Google 的 Maglev 网络负载均衡器 <a href="/design-notes/cases/ch5/#ref-7">[7]</a></p>
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
 <h2 id="references">参考材料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p>一致性哈希：</p>
-<p>一致性哈希：</p>
-<p>亚马逊高可用性键值存储：</p>
-<p>去中心化结构化存储系统：</p>
-<p>如何将 Elixir 扩展到 5,000,000 名同时用户：</p>
-<p>现代算法工具箱讲座 #1：导论与一致性哈希：</p>
-<p>磁悬浮：一款快速可靠的软件网络负载均衡器：</p>
+<p><span id="ref-1">[1]</span> <a href="https://en.wikipedia.org/wiki/Consistent_hashing">Consistent hashing</a></p>
+<p><span id="ref-2">[2]</span> <a href="https://tom-e-white.com/2007/11/consistent-hashing.html">Consistent Hashing</a></p>
+<p><span id="ref-3">[3]</span> <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Dynamo: Amazon’s Highly Available Key-value Store</a></p>
+<p><span id="ref-4">[4]</span> <a href="http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF">Cassandra - A Decentralized Structured Storage System</a></p>
+<p><span id="ref-5">[5]</span> <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">How Discord Scaled Elixir to 5,000,000 Concurrent Users</a></p>
+<p><span id="ref-6">[6]</span> <a href="http://theory.stanford.edu/~tim/s16/l/l1.pdf">CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing</a></p>
+<p><span id="ref-7">[7]</span> <a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf">Maglev: A Fast and Reliable Software Network Load Balancer</a></p>
 
 </div>
 

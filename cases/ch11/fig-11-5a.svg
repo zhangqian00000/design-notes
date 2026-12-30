@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="464" viewBox="0 0 540 232" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="name description">
+<title id="name">扇出服务先确定可见范围，再生成分发任务。</title><desc id="description">**第一段，选人。** 小林发帖后，好友关系决定初始名单，屏蔽和可见范围决定最后谁能收到。</desc>
+<defs>
+<marker id="245d98" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#245d98"/></marker>
+<marker id="087362" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#087362"/></marker>
+<marker id="694493" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#694493"/></marker>
+<marker id="995916" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#995916"/></marker>
+<marker id="465f76" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#465f76"/></marker>
+</defs>
+<rect x="1" y="1" width="538" height="230" rx="14" fill="#ffffff" stroke="#dee8f0" stroke-width="1.25"/>
+<circle cx="91" cy="86" r="32" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.35"/>
+<g transform="translate(91 86) scale(1) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><rect x="0" y="2" width="32" height="12" rx="3"/><rect x="0" y="19" width="32" height="12" rx="3"/><path d="M6 8h1m5 0h1m7 0h6M6 25h1m5 0h1m7 0h6"/></g>
+<text x="91" y="143" dy=".35em" fill="#245d98" font-size="18" font-weight="650">扇出服务</text>
+<text x="91" y="176" dy=".35em" fill="#465f76" font-size="16" font-weight="400">筛出可见好友</text>
+<path d="M126 86H175V60H289" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="234" y="42" dy=".35em" fill="#245d98" font-size="16" font-weight="400">好友关系</text>
+<rect x="295" y="16" width="229" height="88" rx="12" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.25"/>
+<g transform="translate(324 60) scale(0.9) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><ellipse cx="16" cy="6" rx="14" ry="5"/><path d="M2 6v20a14 5 0 0 0 28 0V6M2 16a14 5 0 0 0 28 0"/></g>
+<text x="428" y="46" dy=".35em" fill="#245d98" font-size="18" font-weight="650">图数据库</text>
+<text x="428" y="75" dy=".35em" fill="#465f76" font-size="16" font-weight="400">取候选好友名单</text>
+<path d="M126 86H175V172H289" stroke="#087362" stroke-width="2" marker-end="url(#087362)"/>
+<text x="234" y="154" dy=".35em" fill="#087362" font-size="16" font-weight="400">用户设置</text>
+<rect x="295" y="128" width="229" height="88" rx="12" fill="#e6f7f2" stroke="#a3d8cd" stroke-width="1.25"/>
+<g transform="translate(324 172) scale(0.9) translate(-16 -16)" stroke="#087362" stroke-width="2.35"><path d="M1 9l15-8 15 8-15 8zM1 16l15 8 15-8M1 23l15 8 15-8"/></g>
+<text x="428" y="158" dy=".35em" fill="#087362" font-size="18" font-weight="650">用户缓存</text>
+<text x="428" y="187" dy=".35em" fill="#465f76" font-size="16" font-weight="400">读取屏蔽等设置</text>
+<text x="134" y="206" dy=".35em" fill="#245d98" font-size="15" font-weight="400">两份信息合并判断</text>
+</svg>

@@ -6,16 +6,18 @@
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
-<div class="case-article"><p>在网络系统中，速率限制器用于控制客户端或服务发送的流量速率。在 HTTP 世界中，速率限制器限制在指定时间内允许发送的客户端请求数量。如果 API 请求次数超过速率限制器定义的阈值，所有多余调用都会被阻止。以下是一些例子：</p>
+<div class="case-article"><h2 id="purpose">怎样判断一个请求是否超额？<a class="td-heading-self-link" href="#purpose" aria-label="链接到此标题"></a>
+</h2>
+<p>在网络系统中，速率限制器用于控制客户端或服务发送的流量速率。在 HTTP 世界中，速率限制器限制在指定时间内允许发送的客户端请求数量。如果 API 请求次数超过速率限制器定义的阈值，所有多余调用都会被阻止。以下是一些例子：</p>
 <ul>
 <li>
 <p>用户每秒最多只能写 2 篇帖子。</p>
 </li>
 <li>
-<p>您每天最多可以从同一 IP 地址创建 10 个账户。</p>
+<p>你每天最多可以从同一 IP 地址创建 10 个账户。</p>
 </li>
 <li>
-<p>您每周最多只能在同一设备上领取5次奖励。</p>
+<p>你每周最多只能在同一设备上领取5次奖励。</p>
 </li>
 </ul>
 <p>在本章中，你被要求设计一个速率限制器。在开始设计之前，我们首先了解使用 API 速率限制器的好处：</p>
@@ -24,7 +26,7 @@
 <p>防止由拒绝服务（DoS）攻击引起的资源匮乏<a href="/design-notes/cases/ch4/#ref-1">[1]</a>。几乎所有大型科技公司发布的 API 都会强制执行某种形式的速率限制。例如，Twitter 将每 3 小时推文数量限制为 300 条<a href="/design-notes/cases/ch4/#ref-2">[2]</a>。Google 文档 API 的默认限制如下：每个用户每 60 秒读取请求 300 次 <a href="/design-notes/cases/ch4/#ref-3">[3]</a>。速率限制器通过阻止多余呼叫，防止有意或无意的 DoS 攻击。</p>
 </li>
 <li>
-<p>降低成本。限制超额请求意味着服务器数量减少，并为高优先级 API 分配更多资源。对于使用付费第三方 API 的公司来说，速率限制极为重要。例如，您会按每个调用按以下外部 API 付费：检查信用、付款、检索健康记录等。限制调用次数对于降低成本至关重要。</p>
+<p>降低成本。限制超额请求意味着服务器数量减少，并为高优先级 API 分配更多资源。对于使用付费第三方 API 的公司来说，速率限制极为重要。例如，你会按每个调用按以下外部 API 付费：检查信用、付款、检索健康记录等。限制调用次数对于降低成本至关重要。</p>
 </li>
 <li>
 <p>防止服务器过载。为了降低服务器负载，会使用速率限制器过滤因机器人或用户不当行为引起的超额请求。</p>
@@ -33,55 +35,41 @@
 <h2 id="scope">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#scope" aria-label="链接到此标题"></a>
 </h2>
 <p>速率限制可以通过不同的算法实现，每种算法都有其优缺点。面试官与候选人之间的互动有助于厘清我们想要构建的速率限制器的类型。</p>
-<blockquote>
-<p>候选人 ：我们打算设计什么样的速率限制器？它是客户端速率限制器还是服务器端 API 速率限制器？<br>
-面试官 ：好问题。我们专注于服务器端的 API 速率限制器。</p>
+<h4 id="限制谁的请求按什么规则计数">限制谁的请求，按什么规则计数？<a class="td-heading-self-link" href="#%e9%99%90%e5%88%b6%e8%b0%81%e7%9a%84%e8%af%b7%e6%b1%82%e6%8c%89%e4%bb%80%e4%b9%88%e8%a7%84%e5%88%99%e8%ae%a1%e6%95%b0" aria-label="链接到此标题"></a>
+</h4>
+<blockquote class="case-interview"><p><strong>候选人</strong>　我们要在客户端控制请求频率，还是在服务器端限制 API 请求？</p>
+<p><strong>面试官</strong>　这次关注服务器端的 API 限流。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：速率限制器是否会根据 IP、用户 ID 或其他属性来限制 API 请求？<br>
-面试官 ：速率限制器应足够灵活，以支持不同限流规则。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　按 IP 地址、用户 ID，还是其他属性来限流？</p>
+<p><strong>面试官</strong>　规则要足够灵活，能支持不同的限流条件。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：系统的规模如何？它是为初创公司打造的，还是为拥有庞大用户群的大公司打造的？<br>
-面试官：系统必须能够处理大量请求。</p>
+<p>假设同一用户连续发出两次请求，负载均衡器可能把它们送到不同的机器。这就需要先问清楚，限额到底在哪些机器之间共享。</p>
+<h4 id="多台机器如何执行同一份配额">多台机器如何执行同一份配额？<a class="td-heading-self-link" href="#%e5%a4%9a%e5%8f%b0%e6%9c%ba%e5%99%a8%e5%a6%82%e4%bd%95%e6%89%a7%e8%a1%8c%e5%90%8c%e4%b8%80%e4%bb%bd%e9%85%8d%e9%a2%9d" aria-label="链接到此标题"></a>
+</h4>
+<blockquote class="case-interview"><p><strong>候选人</strong>　系统面向刚起步的公司，还是已有大量用户的大型公司？</p>
+<p><strong>面试官</strong>　要能处理大量请求。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：系统能在分布式环境中运行吗？<br>
-面试官 ：是的。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　需要在分布式环境中工作吗？</p>
+<p><strong>面试官</strong>　需要。</p>
 </blockquote>
-<blockquote>
-<p>候选人：速率限制器是一个独立服务，还是应该在应用代码中实现？<br>
-面试官 ：这是设计上的决定，由你自己决定。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　限流器要单独部署成服务，还是放进应用代码里？</p>
+<p><strong>面试官</strong>　两种方式都可以，由你做设计决策。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：我们需要通知被限速的用户吗？<br>
-面试官 ：是的。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　用户的请求受到限制时，要告诉用户吗？</p>
+<p><strong>面试官</strong>　要让用户知道请求被限制了。</p>
 </blockquote>
-<p>Requirements 要求</p>
-<p>以下是系统要求的摘要：</p>
-<ul>
-<li>
-<p>准确限制过多的请求。</p>
-</li>
-<li>
-<p>低延迟。速率限制器不应拖慢 HTTP 响应时间。</p>
-</li>
-<li>
-<p>尽可能少使用内存。</p>
-</li>
-<li>
-<p>分布式速率限制。速率限制器可以在多个服务器或多个进程之间共享。</p>
-</li>
-<li>
-<p>例外处理。当用户请求被限速时，向用户显示明确的例外情况。</p>
-</li>
-<li>
-<p>高容错能力。如果速率限制器出现任何问题（例如缓存服务器离线），它不会影响整个系统。</p>
-</li>
-</ul>
-<p>第二步　提出总体设计并达成共识。</p>
+<p>因此，设计时既要说明多台服务器如何统计同一用户的请求，也要说明达到上限后，客户端会收到什么响应。</p>
+<p><span id="requirements"></span></p>
+<h3 id="一次限流决定要满足哪些要求">一次限流决定要满足哪些要求？<a class="td-heading-self-link" href="#%e4%b8%80%e6%ac%a1%e9%99%90%e6%b5%81%e5%86%b3%e5%ae%9a%e8%a6%81%e6%bb%a1%e8%b6%b3%e5%93%aa%e4%ba%9b%e8%a6%81%e6%b1%82" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>准确而快速。</strong> 限流器要拦住超额请求。由于每个 HTTP 请求都要经过它，判断过程应尽可能少占内存，也不能明显拖慢响应。</p>
+<p><strong>多台机器共用同一份额度。</strong> 同一用户换到另一台服务器或另一个进程时，之前消耗的额度仍然要算在内。</p>
+<p><strong>把正常拒绝和故障分开处理。</strong> 请求确实超额时，要向用户清楚说明原因。缓存服务器意外离线时，还要尽量控制故障的影响范围，避免整个系统随之不可用。</p>
+<h2 id="high-level">第二步　提出总体设计并达成共识<a class="td-heading-self-link" href="#high-level" aria-label="链接到此标题"></a>
+</h2>
 <p>让我们保持简单，使用基本的客户端和服务器模型进行沟通。</p>
-<p>速率限制器应该放在哪里？</p>
+<h3 id="placement">限流器应该放在请求路径的哪一段？<a class="td-heading-self-link" href="#placement" aria-label="链接到此标题"></a>
+</h3>
 <p>直观地说，你可以在客户端或服务器端实现速率限制器。</p>
 <ul>
 <li>
@@ -106,7 +94,7 @@
 <p>评估你当前的技术栈，比如编程语言、缓存服务等。确保你当前使用的编程语言在服务器端实现速率限制是高效的。</p>
 </li>
 <li>
-<p>确定适合您业务需求的限速算法。当你在服务器端实现所有功能时，你就能完全掌控算法。不过，如果你使用第三方网关，选择可能会受到限制。</p>
+<p>确定适合你业务需求的限速算法。当你在服务器端实现所有功能时，你就能完全掌控算法。不过，如果你使用第三方网关，选择可能会受到限制。</p>
 </li>
 <li>
 <p>如果你已经使用了微服务架构，并在设计中包含了用于身份验证、IP 白名单等的 API 网关，你可以在 API 网关中添加速率限制器。</p>
@@ -115,25 +103,9 @@
 <p>自己构建限速服务需要时间。如果你没有足够的工程资源来实现速率限制器，那么商业 API 网关是更好的选择。</p>
 </li>
 </ul>
-<p>速率限制算法</p>
-<p>速率限制可以用不同的算法实现，每种算法都有其独特的优缺点。尽管本章不专注于算法，但从高层次理解它们有助于选择适合我们用例的正确算法或算法组合。以下是一些流行算法的列表：</p>
-<ul>
-<li>
-<p>Token bucket 令牌桶</p>
-</li>
-<li>
-<p>Leaking bucket 漏桶</p>
-</li>
-<li>
-<p>固定窗口计数器</p>
-</li>
-<li>
-<p>滑动窗口日志</p>
-</li>
-<li>
-<p>滑动窗口计数器</p>
-</li>
-</ul>
+<h3 id="怎样选择限流算法">怎样选择限流算法？<a class="td-heading-self-link" href="#%e6%80%8e%e6%a0%b7%e9%80%89%e6%8b%a9%e9%99%90%e6%b5%81%e7%ae%97%e6%b3%95" aria-label="链接到此标题"></a>
+</h3>
+<p>不同算法的关键区别，在于系统怎样记住过去的请求。<strong>令牌桶</strong>和<strong>漏桶</strong>分别从可用额度和处理速度入手。<strong>固定窗口计数器</strong>按整段时间计数，而<strong>滑动窗口日志</strong>和<strong>滑动窗口计数器</strong>则试图回答更细的问题，比如从现在倒推一分钟，究竟进来了多少个请求？</p>
 <h3 id="token-bucket">令牌桶算法<a class="td-heading-self-link" href="#token-bucket" aria-label="链接到此标题"></a>
 </h3>
 <p>令牌桶算法被广泛用于速率限制。它简单、易于理解，并且被互联网公司广泛使用。Amazon <a href="/design-notes/cases/ch4/#ref-5">[5]</a> 和 Stripe <a href="/design-notes/cases/ch4/#ref-6">[6]</a> 都使用该算法来限速其 API 请求。</p>
@@ -143,77 +115,40 @@
 </ul>
 <figure id="fig-4-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-4">
   <img src="/design-notes/cases/ch4/fig-4-4.svg" alt="桶里最多保留 4 个令牌，每秒补充 2 个，多出的令牌不累积。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-4</span> <span class="td-fig-caption">桶里最多保留 4 个令牌，每秒补充 2 个，多出的令牌不累积。</span></figcaption>
-</figure><ul>
-<li>
-<p>每个请求消耗一个令牌。当请求到达时，我们会检查桶中是否有足够的令牌。<a href="/design-notes/cases/ch4/#fig-4-5">图 4-5</a>解释了其工作原理。</p>
-</li>
-<li>
-<p>如果令牌足够多，我们会为每个请求取出一个令牌，请求就会通过。</p>
-</li>
-<li>
-<p>如果令牌数量不足，请求将被放弃。</p>
-</li>
-</ul>
+</figure><p>请求到达时，限流器先看桶里有没有足够的令牌。有令牌就取走一个，放行请求。令牌不够时，当前请求就会被丢弃。于是，空闲时攒下的令牌可以用来应付下一波突发流量。</p>
+<p><a href="/design-notes/cases/ch4/#fig-4-5">图 4-5</a> 展示了请求到达时令牌数量的变化。</p>
 <figure id="fig-4-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-5">
   <img src="/design-notes/cases/ch4/fig-4-5.svg" alt="请求必须拿到一个令牌才能继续向后转发。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-5</span> <span class="td-fig-caption">请求必须拿到一个令牌才能继续向后转发。</span></figcaption>
 </figure><p><a href="/design-notes/cases/ch4/#fig-4-6">图 4-6</a> 展示了令牌消耗、充值和速率限制逻辑的工作原理。在此示例中，令牌桶大小为4，补充速率为每1分钟4个。</p>
 <figure id="fig-4-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-6">
   <img src="/design-notes/cases/ch4/fig-4-6.svg" alt="前两批请求用完了 4 个令牌。1\:00\:20 的请求被拒绝，1\:01\:00 再补充 4 个令牌。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-6</span> <span class="td-fig-caption">前两批请求用完了 4 个令牌。1:00:20 的请求被拒绝，1:01:00 再补充 4 个令牌。</span></figcaption>
-</figure><p>令牌桶算法需要两个参数：</p>
-<ul>
-<li>
-<p>桶大小：桶中允许的最大令牌数</p>
-</li>
-<li>
-<p>补充速率：每秒投入桶中的令牌数量</p>
-</li>
-</ul>
-<p>我们需要多少桶？这因价格限制而异，取决于具体的速率限制规则。以下是几个例子。</p>
-<ul>
-<li>
-<p>通常需要为不同的 API 端点设置不同的桶。比如，如果一个用户被允许每秒发 1 条帖子，每天添加 150 个好友，或者每秒 5 条帖子，那么每个用户需要 3 个桶。</p>
-</li>
-<li>
-<p>如果我们需要基于 IP 地址限制请求，每个 IP 地址都需要一个桶。</p>
-</li>
-<li>
-<p>如果系统允许每秒最多 10,000 次请求，那么为所有请求共享一个全局桶是合理的。</p>
-</li>
-</ul>
-<p>优点：</p>
+</figure><p>要描述一个令牌桶，必须同时给出两个参数。<strong>桶的容量</strong>决定最多能攒下多少枚令牌，进而限制一次能放行多大的突发流量。<strong>补充速率</strong>决定每秒放入几枚令牌，影响系统长期能够承受的请求速率。</p>
+<p><strong>到底要准备几个桶？</strong> 先看业务是否希望几类操作共享额度。假设同一个用户每秒最多发 1 条帖子、每天最多添加 150 位好友、每秒最多给 5 条帖子点赞。三种操作的上限各不相同，每位用户就需要 3 个桶。发帖耗掉的令牌不会占用点赞额度。</p>
+<p>如果规则按 IP 地址生效，每个 IP 地址就要单独维护一个桶。如果限制的是整个系统每秒最多接收 10,000 次请求，则可以让所有请求共享一个全局桶。</p>
+<p><strong>优点</strong></p>
 <ul>
 <li>
 <p>该算法易于实现。</p>
 </li>
 <li>
-<p>Memory efficient. 内存高效。</p>
+<p>只需保存少量状态，内存开销较小。</p>
 </li>
 <li>
 <p>令牌桶允许短时间内的流量突发。只要还有剩余的令牌，请求就可以通过。</p>
 </li>
 </ul>
-<p>缺点：</p>
+<p><strong>缺点</strong></p>
 <ul>
 <li>算法中的两个参数是桶大小和令牌填充率。不过，要把它们调得好可能会有挑战。</li>
 </ul>
-<h3 id="leaky-bucket">泄漏桶算法<a class="td-heading-self-link" href="#leaky-bucket" aria-label="链接到此标题"></a>
+<h3 id="leaky-bucket">漏桶算法<a class="td-heading-self-link" href="#leaky-bucket" aria-label="链接到此标题"></a>
 </h3>
 <p>漏桶算法类似于令牌桶，但请求的处理速率固定。它通常采用先进先出（FIFO）队列实现。该算法的工作原理如下：</p>
-<ul>
-<li>
-<p>当请求到达时，系统会检查队列是否已满。如果未满，请求会被添加到队列中。</p>
-</li>
-<li>
-<p>否则，请求将被放弃。</p>
-</li>
-<li>
-<p>请求会从队列中提取并定期处理。</p>
-</li>
-</ul>
+<p>新请求到达时，先检查队列有没有空位。有空位就把请求放到队尾，满了就丢弃。处理程序按固定节奏从队首取出请求。这样，即使请求是一批一批到达的，交给后端的流量仍然可以保持平稳。</p>
 <p><a href="/design-notes/cases/ch4/#fig-4-7">图 4-7</a>解释了该算法的工作原理。</p>
 <figure id="fig-4-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-7">
   <img src="/design-notes/cases/ch4/fig-4-7.svg" alt="队列接收等待处理的请求，系统按固定速率取出请求。队列满时，新请求被丢弃。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-7</span> <span class="td-fig-caption">队列接收等待处理的请求，系统按固定速率取出请求。队列满时，新请求被丢弃。</span></figcaption>
-</figure><p>泄漏桶算法需要以下两个参数：</p>
+</figure><p>漏桶算法需要以下两个参数：</p>
 <ul>
 <li>
 <p>桶大小：它等于队列大小。队列中保留以固定速率处理的请求。</p>
@@ -223,7 +158,7 @@
 </li>
 </ul>
 <p>Shopify 是一家电商公司，使用漏桶进行速率限制<a href="/design-notes/cases/ch4/#ref-7">[7]</a>。</p>
-<p>优点：</p>
+<p><strong>优点</strong></p>
 <ul>
 <li>
 <p>考虑到有限的队列大小，内存效率极高。</p>
@@ -232,7 +167,7 @@
 <p>请求以固定速率处理，因此适用于需要稳定出流速率的应用场景。</p>
 </li>
 </ul>
-<p>缺点：</p>
+<p><strong>缺点</strong></p>
 <ul>
 <li>
 <p>一波流量会用旧请求填满队列，如果这些请求未能及时处理，近期的请求将受到速率限制。</p>
@@ -243,29 +178,18 @@
 </ul>
 <h3 id="fixed-window">固定窗口计数算法<a class="td-heading-self-link" href="#fixed-window" aria-label="链接到此标题"></a>
 </h3>
-<p>固定窗口计数算法的工作原理如下：</p>
-<ul>
-<li>
-<p>该算法将时间轴划分为固定大小的时间窗口，并为每个窗口分配一个计数器。</p>
-</li>
-<li>
-<p>每个请求都会使计数器增加一个。</p>
-</li>
-<li>
-<p>一旦计数器达到预设阈值，新的请求就会被丢弃，直到新的时间窗口开始。</p>
-</li>
-</ul>
-<p>让我们用一个具体的例子来看看它是如何运作的。在<a href="/design-notes/cases/ch4/#fig-4-8">图 4-8</a> 中，时间单位为 1 秒，系统允许每秒最多 3 次请求。在每个第二个窗口中，如果收到超过 3 个请求，会像<a href="/design-notes/cases/ch4/#fig-4-8">图 4-8</a> 所示，会丢弃额外的请求。</p>
+<p>先把时间划成长度相等、互不重叠的窗口，每个窗口有一个独立的计数器。每收到一次请求，当前窗口的计数就加 1。一旦用完额度，后续请求都要等到下一个窗口开始、计数器重置后才能通过。</p>
+<p>例如<a href="/design-notes/cases/ch4/#fig-4-8">图 4-8</a> 中，每个窗口长 1 秒，系统允许每秒最多 3 次请求。只要同一个窗口里来了第 4 次请求，它和这个窗口内后续的请求都会被丢弃。等下一秒开始，计数器才重新归零。</p>
 <figure id="fig-4-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-8">
   <img src="/design-notes/cases/ch4/fig-4-8.svg" alt="五个窗口分别收到 3、6、4、2、5 次请求。带叉号的方块表示被限流的请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-8</span> <span class="td-fig-caption">五个窗口分别收到 3、6、4、2、5 次请求。带叉号的方块表示被限流的请求。</span></figcaption>
 </figure><p>该算法的一个主要问题是，在时间窗口边缘的流量爆发可能导致超过允许配额通过的请求数量。考虑以下情况：</p>
 <figure id="fig-4-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-9">
   <img src="/design-notes/cases/ch4/fig-4-9.svg" alt="以整分钟为界，两边各放行 5 次。把观察区间向后移半分钟，就能看到 10 次请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-9</span> <span class="td-fig-caption">以整分钟为界，两边各放行 5 次。把观察区间向后移半分钟，就能看到 10 次请求。</span></figcaption>
-</figure><p>在<a href="/design-notes/cases/ch4/#fig-4-9">图 4-9</a> 中，系统允许每分钟最多 5 次请求，可用配额在适合人类的轮分钟时重置。如图所示，2：00：00 到 2：01：00 之间有五个请求，2：01：00 到 2：02：00 之间又有五个请求。在2：00：30到2：01：30之间的一分钟窗口内，会有10个请求通过。这比允许的请求数量多了一倍。</p>
-<p>优点：</p>
+</figure><p><a href="/design-notes/cases/ch4/#fig-4-9">图 4-9</a> 中的额度是每分钟 5 次，逢整分钟重置。2:00:00 到 2:01:00 之间的 5 次请求集中在后半分钟，2:01:00 到 2:02:00 之间的另 5 次又集中在前半分钟。两个固定窗口都没有超限，可是从 2:00:30 数到 2:01:30，短短一分钟就放行了 10 次，恰好是限额的两倍。</p>
+<p><strong>优点</strong></p>
 <ul>
 <li>
-<p>Memory efficient. 内存高效。</p>
+<p>只需保存少量状态，内存开销较小。</p>
 </li>
 <li>
 <p>很容易理解。</p>
@@ -274,50 +198,57 @@
 <p>在单位时间窗口结束时重置可用配额符合某些使用场景。</p>
 </li>
 </ul>
-<p>缺点：</p>
+<p><strong>缺点</strong></p>
 <ul>
 <li>窗口边缘的流量激增可能导致请求超过允许通过的配额。</li>
 </ul>
 <h3 id="sliding-log">滑动窗口日志算法<a class="td-heading-self-link" href="#sliding-log" aria-label="链接到此标题"></a>
 </h3>
-<p>如前所述，固定窗口计数算法存在一个重大问题：它允许更多请求在窗口边缘通过。滑动窗口日志算法解决了这个问题。其工作原理如下：</p>
-<ul>
-<li>
-<p>该算法会记录请求的时间戳。时间戳数据通常保存在缓存中，例如已排序的 Redis 集合<a href="/design-notes/cases/ch4/#ref-8">[8]</a>。</p>
-</li>
-<li>
-<p>当有新请求出现时，请移除所有过时的时间戳。过时的时间戳定义为比当前时间窗口开始时间更早的时间戳。</p>
-</li>
-<li>
-<p>将新请求的时间戳添加到日志中。</p>
-</li>
-<li>
-<p>如果日志大小与允许的计数相同或更小，则请求被接受。否则，它将被否决。</p>
-</li>
-</ul>
+<p>要解决固定窗口交界处短时间放过太多请求的问题，可以把每次请求的时间戳记下来。滑动窗口日志通常用 Redis 有序集合 <a href="/design-notes/cases/ch4/#ref-8">[8]</a> 等结构按时间维护这些记录。</p>
+<p>每次新请求到达时，先移除窗口起点之前的旧记录，再把这次请求的时间戳写入日志。此时日志中剩下的条数，就是最近一个窗口的请求数。条数不超过上限就接受，超过就拒绝。</p>
 <p>我们用<a href="/design-notes/cases/ch4/#fig-4-10">图 4-10</a>所示的示例来解释该算法。</p>
 <figure id="fig-4-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-10">
   <img src="/design-notes/cases/ch4/fig-4-10.svg" alt="每分钟允许 2 次请求。第三次请求被拒绝，但它的时间戳仍然留在日志里。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-10</span> <span class="td-fig-caption">每分钟允许 2 次请求。第三次请求被拒绝，但它的时间戳仍然留在日志里。</span></figcaption>
-</figure><p>在这个例子中，速率限制器允许每分钟 2 次请求。通常，Linux 的时间戳会存储在日志中。不过，为了更易读，我们的例子采用了人类易读的时间表示方式。</p>
-<ul>
-<li>
-<p>当新请求在 1：00：01 到达时，日志为空。因此，请求被允许。</p>
-</li>
-<li>
-<p>新请求在 1：00：30 到达，时间戳 1：00：30入日志中。插入后，日志大小为 2，且不大于允许的计数。因此，请求被允许。</p>
-</li>
-<li>
-<p>新请求于 1：00：50 到达，并将时间戳插入日志中。插入后，日志大小为3，大于允许的2。因此，即使时间戳仍保留在日志中，此请求仍被拒绝。</p>
-</li>
-<li>
-<p>新的请求在1：01：40到达。范围为 [1：00：40， 1：01：40 的请求在最新时间框架内，但 1：00：40 之前发送的请求已经过时。日志中删除了两个过时的时间戳，1：00：01 和 1：00：30。移除操作结束后，日志大小变为 2;因此，请求被接受。</p>
-</li>
-</ul>
-<p>优点：</p>
+</figure><p>在这个例子中，每分钟最多允许 2 次请求。实际日志可以使用 Unix 时间戳，表中换成了容易读懂的时分秒。看最后一行时，要留意被拒绝的那次请求也保留在日志里。</p>
+<div class="td-table-scroll td-table-scroll--static">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">到达时间</th>
+      <th scope="col">此刻的日志变化</th>
+      <th scope="col">判断</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1:00:01</td>
+      <td>原来为空，写入第一条记录</td>
+      <td>1 次，放行</td>
+    </tr>
+    <tr>
+      <td>1:00:30</td>
+      <td>两次请求都在最近一分钟内</td>
+      <td>2 次，放行</td>
+    </tr>
+    <tr>
+      <td>1:00:50</td>
+      <td>加入第三条时间戳，超出配额</td>
+      <td>3 次，拒绝</td>
+    </tr>
+    <tr>
+      <td>1:01:40</td>
+      <td>窗口起点移到 1:00:40，删去 1:00:01 和 1:00:30，保留 1:00:50 并写入当前时间</td>
+      <td>2 次，放行</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>优点</strong></p>
 <ul>
 <li>该算法实现的速率限制非常准确。在任何滚动窗口中，请求都不会超过速率限制。</li>
 </ul>
-<p>缺点：</p>
+<p><strong>缺点</strong></p>
 <ul>
 <li>该算法占用大量内存，因为即使请求被拒绝，其时间戳仍可能存储在内存中。</li>
 </ul>
@@ -326,59 +257,32 @@
 <p>滑动窗口计数算法是一种混合方法，将固定窗口计数器和滑动窗口计数器结合起来。该算法可以通过两种不同的方法实现。我们将在本节中解释一种实现方式，并在本节末尾为另一种实现提供参考。<a href="/design-notes/cases/ch4/#fig-4-11">图 4-11</a>展示了该算法的工作原理。</p>
 <figure id="fig-4-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-11">
   <img src="/design-notes/cases/ch4/fig-4-11.svg" alt="当前分钟已过去 30\%，最近一分钟还覆盖了上一分钟的 70\%。原图右上角标出的限额与正文不同。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-11</span> <span class="td-fig-caption">当前分钟已过去 30%，最近一分钟还覆盖了上一分钟的 70%。原图右上角标出的限额与正文不同。</span></figcaption>
-</figure><p>假设速率限制器允许每分钟最多 7 次请求，而上一分钟内有 5 次请求，当前分钟内有 3 次请求。对于当前分钟内达到30%位置的新请求，滚动窗口内的请求数量通过以下公式计算：</p>
-<ul>
-<li>
-<p>当前窗口中的请求 + 上一个窗口的请求 * 滚动窗口与上一个窗口重叠的百分比</p>
-</li>
-<li>
-<p>使用该公式，我们得到 3 + 5 * 0.7% = 6.5 请求。根据使用场景，这个数字可以向上取整或向下取整。在我们的例子中，它被向下取整为6。</p>
-</li>
-</ul>
-<p>由于速率限制器允许每分钟最多 7 次请求，当前请求可以通过。不过，在收到最后一个请求后，上限将达到。</p>
+</figure><p>假设每分钟最多允许 7 次请求。上一分钟有 5 次，当前分钟已经有 3 次。一个新请求到来时，这一分钟才过去 30%，所以向前回看整整一分钟，还会覆盖上一分钟的 <strong>70%</strong>。</p>
+<p>滑动窗口里的估算请求数等于当前窗口的计数，加上上一窗口的计数乘以重叠比例。把数字代进去，就得到 <strong>3 + 5 × 70% = 6.5</strong>。</p>
+<p>根据业务要求，可以向上或向下取整。本例向下取整为 6，因此还能放行这次请求。放行之后计数达到 7，剩余配额就用完了。</p>
 <p>由于篇幅有限，我们不会在这里讨论另一种实现方式。感兴趣的读者应参考参考资料<a href="/design-notes/cases/ch4/#ref-9">[9]</a>。这个算法并不完美。它有利有弊。</p>
-<p>Pros 优点</p>
+<p><strong>优点</strong></p>
 <ul>
 <li>
 <p>它能平滑流量峰值，因为流量是基于上一个窗口的平均流量计算的。</p>
 </li>
 <li>
-<p>Memory efficient. 内存高效。</p>
+<p>只需保存少量状态，内存开销较小。</p>
 </li>
 </ul>
-<p>Cons 缺点</p>
+<p><strong>缺点</strong></p>
 <ul>
 <li>它只适用于不太严格的回望窗口。它对实际速率的近似，因为它假设前一个窗口的请求分布均匀。不过，这个问题可能没有看起来那么严重。根据 Cloudflare <a href="/design-notes/cases/ch4/#ref-10">[10]</a> 的实验，在 4 亿个请求中，只有 0.003% 的请求被错误允许或速率受限。</li>
 </ul>
-<h3 id="architecture">高级架构<a class="td-heading-self-link" href="#architecture" aria-label="链接到此标题"></a>
+<h3 id="architecture">限流器怎样和缓存配合？<a class="td-heading-self-link" href="#architecture" aria-label="链接到此标题"></a>
 </h3>
 <p>速率限制算法的基本思想很简单。在高层面，我们需要一个计数器来记录来自同一用户、IP 地址等的请求数量。如果计数器大于限制，请求将被拒绝。</p>
-<p>我们应该把柜台存放在哪里？由于磁盘访问速度较慢，使用数据库并不是好主意。选择内存缓存是因为它速度快且支持基于时间的过期策略。例如，Redis <a href="/design-notes/cases/ch4/#ref-11">[11]</a> 是一个流行的实现速率限制选项。它是一个内存存储，提供两个命令：INCR 和 EXPIRE。</p>
-<ul>
-<li>
-<p>它会将存储的计数器增加 1。</p>
-</li>
-<li>
-<p>过期：它为计数器设置超时。如果超时时间到期，计数器会自动被删除。</p>
-</li>
-</ul>
+<p>每次请求都要更新计数器，把计数放在哪里合适？频繁访问磁盘会增加延迟，内存缓存既快，又能按时间自动清理旧记录。Redis <a href="/design-notes/cases/ch4/#ref-11">[11]</a> 就是常见的选择。</p>
+<p>例如，可以用 <code>INCR</code> 把某个用户的计数加 1，再用 <code>EXPIRE</code> 为计数器设置过期时间。时间一到，Redis 会自动删除这个键。对于固定窗口，要让过期时间对准窗口结束的时刻，避免每次请求都把窗口往后推。</p>
 <p><a href="/design-notes/cases/ch4/#fig-4-12">图 4-12</a> 展示了速率限制的高级架构，其工作原理如下：</p>
 <figure id="fig-4-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-12">
   <img src="/design-notes/cases/ch4/fig-4-12.svg" alt="限流中间件从 Redis 读取计数，决定是否把请求转发给 API 服务器。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-12</span> <span class="td-fig-caption">限流中间件从 Redis 读取计数，决定是否把请求转发给 API 服务器。</span></figcaption>
-</figure><ul>
-<li>
-<p>客户端发送请求到速率限制中间件。</p>
-</li>
-<li>
-<p>速率限制中间件会从 Redis 对应的桶中获取计数器，并检查是否达到了限制。</p>
-</li>
-<li>
-<p>如果达到限制，请求将被拒绝。</p>
-</li>
-<li>
-<p>如果未达到限制，请求将发送到 API 服务器。与此同时，系统会递增计数器，并将其存回 Redis。</p>
-</li>
-</ul>
+</figure><p>客户端发来的请求先到达限流中间件。中间件从 Redis 读取计数，判断本次请求还有没有可用额度。额度用完就拒绝请求。还有额度时，更新计数并把请求转交给 API 服务器。</p>
 <h2 id="deep-dive">第三步　深入设计<a class="td-heading-self-link" href="#deep-dive" aria-label="链接到此标题"></a>
 </h2>
 <p><a href="/design-notes/cases/ch4/#fig-4-12">图 4-12</a>中的高层设计未回答以下问题：</p>
@@ -391,7 +295,8 @@
 </li>
 </ul>
 <p>在本节中，我们将先回答有关速率限制规则的问题，然后介绍处理速率限制请求的策略。最后，我们将讨论分布式环境中的速率限制、详细设计、性能优化和监控。</p>
-<p>速率限制规则</p>
+<h3 id="rules">限流规则怎样写，放在哪里？<a class="td-heading-self-link" href="#rules" aria-label="链接到此标题"></a>
+</h3>
 <p>Lyft 将其限速组件开源<a href="/design-notes/cases/ch4/#ref-12">[12]</a>。我们将深入组件内部，看看一些速率限制规则的示例：</p>
 <div class="td-code td-code--untitled" id="td-code-2a9f3ad9-fence-0" data-td-code data-td-code-auto-id
      data-td-language="yaml" data-td-line-count="7">
@@ -414,8 +319,9 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l">minute</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">requests_per_unit</span><span class="p">:</span><span class="w"> </span><span class="m">5</span></span></span></code></pre></div></div>
 </div>
-<p>该规则显示客户端在1分钟内登录次数不得超过5次。规则通常写入配置文件并保存在磁盘上。</p>
-<p>超过限流</p>
+<p>第二条规则限制登录操作，每位客户端 1 分钟内最多尝试 5 次。这样的规则通常写在配置文件里，保存在磁盘上，供后台进程加载。</p>
+<h3 id="exceeded">请求超出限额后怎么办？<a class="td-heading-self-link" href="#exceeded" aria-label="链接到此标题"></a>
+</h3>
 <p>如果请求有速率限制，API 会向客户端返回一个 HTTP 响应码 429（请求过多）。根据使用场景，我们可能会将速率限制的请求排队，以待后续处理。例如，如果某些订单因系统过载而被限流，我们可能会保留这些订单以待后续处理。</p>
 <h3 id="headers">限流器响应头<a class="td-heading-self-link" href="#headers" aria-label="链接到此标题"></a>
 </h3>
@@ -438,23 +344,15 @@
 <p><a href="/design-notes/cases/ch4/#fig-4-13">图 4-13</a>展示了系统的详细设计。</p>
 <figure id="fig-4-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-13">
   <img src="/design-notes/cases/ch4/fig-4-13.svg" alt="工作进程更新规则缓存。中间件结合规则和 Redis 中的请求记录，决定放行、丢弃或排队。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-13</span> <span class="td-fig-caption">工作进程更新规则缓存。中间件结合规则和 Redis 中的请求记录，决定放行、丢弃或排队。</span></figcaption>
-</figure><ul>
-<li>
-<p>规则存储在磁盘上。工作者经常从磁盘中提取规则并将其存储在缓存中。</p>
-</li>
-<li>
-<p>当客户端向服务器发送请求时，请求首先会发送到速率限制器中间件。</p>
-</li>
-<li>
-<p>速率限制中间件从缓存加载规则。它从 Redis 缓存中获取计数器和最后请求时间戳。根据响应，速率限制器会决定：</p>
-</li>
-<li>
-<p>如果请求没有速率限制，则会转发到 API 服务器。</p>
-</li>
-<li>
-<p>如果请求是速率限制的，速率限制器会向客户端返回 429 个请求多数错误。与此同时，请求要么被丢弃，要么转发到队列。</p>
-</li>
-</ul>
+</figure><p><strong>先准备规则。</strong> 以“每分钟允许多少次登录”为例，后台刷新的是所有请求共用的上限。</p>
+<figure id="fig-4-13a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-13a">
+  <img src="/design-notes/cases/ch4/fig-4-13a.svg" alt="规则更新路径，后台提前把磁盘上的规则加载到缓存。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-13a</span> <span class="td-fig-caption">规则更新路径，后台提前把磁盘上的规则加载到缓存。</span></figcaption>
+</figure><p><strong>再执行规则。</strong> 到了用户真正发起登录请求时，中间件才把规则和这个用户在 Redis 中的请求记录放到一起比较。</p>
+<figure id="fig-4-13b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-13b">
+  <img src="/design-notes/cases/ch4/fig-4-13b.svg" alt="在线判断路径，中间件对照规则和请求记录决定去向。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-13b</span> <span class="td-fig-caption">在线判断路径，中间件对照规则和请求记录决定去向。</span></figcaption>
+</figure><p>读这张图时，可以先把<strong>规则更新</strong>和<strong>请求处理</strong>分开。规则保存在磁盘上，后台进程定期读取并刷新缓存，因此每个请求都能直接使用已经加载的规则。</p>
+<p>客户端请求到达限流中间件后，中间件从缓存找出匹配的规则，再从 Redis 取得计数器和上次请求的时间戳。额度足够时，请求继续送往 API 服务器。</p>
+<p>如果已经超限，中间件会向客户端返回 <strong>HTTP 429（Too Many Requests，请求过多）</strong>。多出的请求是直接丢弃，还是先放进队列稍后处理，取决于具体业务。</p>
 <h3 id="distributed">分布式环境中的速率限制器<a class="td-heading-self-link" href="#distributed" aria-label="链接到此标题"></a>
 </h3>
 <p>构建一个在单一服务器环境中运行的速率限制器并不难。然而，要将系统扩展到支持多服务器和并发线程则是另一回事。面临两个挑战：</p>
@@ -468,22 +366,10 @@
 </ul>
 <h3 id="race">竞态条件<a class="td-heading-self-link" href="#race" aria-label="链接到此标题"></a>
 </h3>
-<p>如前所述，速率限制器在高层次上的工作方式如下：</p>
-<ul>
-<li>
-<p>读取 Redis 上的计数值。</p>
-</li>
-<li>
-<p>检查（ 计数器+1）是否超过阈值。</p>
-</li>
-<li>
-<p>如果没有，就在 Redis 里把计数器数值增加 1。</p>
-</li>
-</ul>
-<p>竞赛条件可以在高度并发的环境中发生，如<a href="/design-notes/cases/ch4/#fig-4-14">图 4-14</a>所示。</p>
+<p>一次判断可以拆成三步。先读取 Redis 中的计数，再检查“当前计数加 1”是否超过阈值。如果没有，就把新计数写回 Redis。单独看，每一步都很简单。但两个请求交错执行时，就可能出现<a href="/design-notes/cases/ch4/#fig-4-14">图 4-14</a> 所示的竞态条件。</p>
 <figure id="fig-4-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-14">
   <img src="/design-notes/cases/ch4/fig-4-14.svg" alt="两个请求先后读到 3，各自算出 4 并写回，结果少记了一次请求。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-14</span> <span class="td-fig-caption">两个请求先后读到 3，各自算出 4 并写回，结果少记了一次请求。</span></figcaption>
-</figure><p>假设 Redis 中的计数器值是 3。如果两个请求同时读取计数器值，然后再写回该值，则每个请求都会将计数器增加一个，然后不检查另一线程。这两个请求（线程）都认为它们拥有正确的计数器值 4。不过，正确的计数器值应为 5。</p>
+</figure><p>假设 Redis 里的初始值是 3。两个线程几乎同时读到 3，各自在本地加 1，又先后写回 4。后一次写入覆盖了前一次，结果两个请求都通过了，计数却只增加了 1。正确的结果应该是 5，这就是一次丢失更新。</p>
 <p>锁定是解决竞态条件最明显的解决方案。然而，锁会显著拖慢系统运行速度。常用两种策略来解决该问题：Lua 脚本 <a href="/design-notes/cases/ch4/#ref-13">[13]</a> 和 Redis <a href="/design-notes/cases/ch4/#ref-8">[8]</a> 中的排序集数据结构。对于对这些策略感兴趣的读者，请参阅相应的参考资料<a href="/design-notes/cases/ch4/#ref-8">[8]</a><a href="/design-notes/cases/ch4/#ref-13">[13]</a>。</p>
 <h3 id="synchronization">同步问题<a class="td-heading-self-link" href="#synchronization" aria-label="链接到此标题"></a>
 </h3>
@@ -499,88 +385,49 @@
 <p>首先，多数据中心的配置对于速率限制器至关重要，因为距离数据中心较远的用户延迟较高。大多数云服务提供商在全球范围内建设了许多边缘服务器站点。例如，截至 2020 年 5 月 20 日，Cloudflare 拥有 194 台分布在地理上的边缘服务器<a href="/design-notes/cases/ch4/#ref-14">[14]</a>。流量会自动路由到最近的边缘服务器以降低延迟。</p>
 <figure id="fig-4-17" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="4-17">
   <img src="/design-notes/cases/ch4/fig-4-17.svg" alt="用户的请求就近送到边缘服务器。示意图据原书所引文献 \[10\] 重绘。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 4-17</span> <span class="td-fig-caption">用户的请求就近送到边缘服务器。示意图据原书所引文献 <a href="#ref-10">[10]</a> 重绘。</span></figcaption>
-</figure><p>其次，将数据与最终一致性模型同步。如果您对最终的一致性模型不清楚，请参阅“设计键值存储”章节中的“一致性”部分。</p>
+</figure><p>其次，将数据与最终一致性模型同步。如果你对最终的一致性模型不清楚，请参阅“设计键值存储”章节中的“一致性”部分。</p>
 <h3 id="monitoring">监控<a class="td-heading-self-link" href="#monitoring" aria-label="链接到此标题"></a>
 </h3>
-<p>在速率限制器安装完成后，收集分析数据以检查速率限制器的有效性非常重要。首先，我们希望确保：</p>
-<ul>
-<li>
-<p>速率限制算法非常有效。</p>
-</li>
-<li>
-<p>速率限制规则是有效的。</p>
-</li>
-</ul>
+<p>上线以后，要用监控回答两个不同的问题。首先，限流算法能否处理实际到来的流量分布？其次，业务规则设定的额度是否合理？算法执行得很准确，依然可能因为规则过严而拒绝正常用户。</p>
 <p>例如，如果速率限制规则过于严格，许多有效请求会被丢弃。在这种情况下，我们想稍微放宽一些规则。另一个例子是，当流量突然增加，比如闪购时，我们的速率限制器会失效。在这种情况下，我们可能会替换算法以支持突发流量。令牌桶在这里很合适。</p>
 <h2 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
 </h2>
-<p>在本章中，我们讨论了不同的速率限制算法及其优缺点。讨论的算法包括：</p>
-<ul>
-<li>
-<p>Token bucket 令牌桶</p>
-</li>
-<li>
-<p>Leaking bucket 漏桶</p>
-</li>
-<li>
-<p>Fixed window 固定窗口</p>
-</li>
-<li>
-<p>滑动窗口日志</p>
-</li>
-<li>
-<p>滑动窗口计数器</p>
-</li>
-</ul>
+<p>五种限流办法各有侧重。令牌桶（Token Bucket）允许用积攒的额度吸收突发请求，漏桶（Leaky Bucket）控制流出的速度。固定窗口计数器实现简单，但要当心边界处的突发请求。滑动窗口日志保存逐次记录，滑动窗口计数器则用相邻窗口的计数估算流量，以更少的内存换取近似结果。</p>
 <p>随后，我们讨论了系统架构、分布式环境中的速率限制器、性能优化和监控。和任何系统设计面试问题类似，如果时间允许，还有其他谈话要点可以补充：</p>
+<h4 id="hard-soft">突发流量能不能临时突破上限？<a class="td-heading-self-link" href="#hard-soft" aria-label="链接到此标题"></a>
+</h4>
 <ul>
-<li>
-<p>硬速率限制与软速率限制。</p>
-</li>
-<li>
-<p>硬限流：请求数量不能超过阈值。</p>
-</li>
-<li>
-<p>软性：请求可能会在短时间内超过阈值。</p>
-</li>
-<li>
-<p>不同电平下的速率限制。在本章中，我们只讨论了应用层（HTTP：第 7 层）的速率限制。在其他层也可以应用速率限制。例如，您可以使用 Iptables <a href="/design-notes/cases/ch4/#ref-15">[15]</a>（IP：第 3 层）按 IP 地址进行速率限制。注：开放系统互联模型（OSI 模型）包含 7 层<a href="/design-notes/cases/ch4/#ref-16">[16]</a>：第 1 层：物理层，第 2 层：数据链路层，第 3 层：网络层，第 4 层：传输层，第 5 层：会话层，第 6 层：展示层，第 7 层：应用层。</p>
-</li>
-<li>
-<p>避免被限流。采用最佳实践设计您的客户：</p>
-</li>
-<li>
-<p>使用客户端缓存以避免频繁调用 API。</p>
-</li>
-<li>
-<p>了解限制，不要在短时间内发送过多请求。</p>
-</li>
-<li>
-<p>包含用于捕捉异常或错误的代码，以便您的客户端能够优雅地从异常中恢复。</p>
-</li>
-<li>
-<p>预留足够的退避时间来重试逻辑。</p>
-</li>
+<li><strong>限额能否临时突破？</strong> 硬限流要求请求数始终不超过阈值。软限流则允许短时间的超额，以容纳突发请求。</li>
+</ul>
+<h4 id="layers">在哪一层限制请求？<a class="td-heading-self-link" href="#layers" aria-label="链接到此标题"></a>
+</h4>
+<ul>
+<li>不同网络层的限流。在本章中，我们只讨论了应用层（HTTP：第 7 层）的速率限制。在其他层也可以应用速率限制。例如，你可以使用 Iptables <a href="/design-notes/cases/ch4/#ref-15">[15]</a>（IP：第 3 层）按 IP 地址进行速率限制。注：开放系统互联模型（OSI 模型）包含 7 层<a href="/design-notes/cases/ch4/#ref-16">[16]</a>：第 1 层：物理层，第 2 层：数据链路层，第 3 层：网络层，第 4 层：传输层，第 5 层：会话层，第 6 层：表示层，第 7 层：应用层。</li>
+</ul>
+<h4 id="client">客户端怎样减少重复的 API 请求？<a class="td-heading-self-link" href="#client" aria-label="链接到此标题"></a>
+</h4>
+<ul>
+<li><strong>客户端怎样减少被限流的机会？</strong> 先用本地缓存减少重复调用，再根据服务给出的配额控制发送速度。遇到异常时，客户端要能捕获错误、恢复运行。需要重试时，应留出足够的退避时间，避免刚被拒绝就立即重发。</li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
 <h2 id="references">参考材料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p>速率限制策略与技术：</p>
-<p>速率限制：https://developer.twitter.com/en/docs/basics/rate-limits</p>
-<p>文档使用限制：https://developers.google.com/docs/api/limits</p>
-<p>微服务：https://www.ibm.com/cloud/learn/microservices</p>
-<p>节流 API 请求以提升吞吐量：</p>
-<p>条纹速率限制器：https://stripe.com/blog/rate-limiters</p>
-<p>管理员 API 速率限制：</p>
-<p>通过 Redis 排序集合实现更好的速率限制：</p>
-<p>系统设计——速率限制器与数据建模：</p>
-<p><span id="ref-10">[10]</span> <a href="https://blog.cloudflare.com/counting-things-a-lot-of-different-things/">我们如何构建能够扩展到数百万域的速率限制</a></p>
-<p>网站：https://redis.io/</p>
-<p>限速：https://github.com/lyft/ratelimit</p>
-<p>使用速率限制器扩展您的 API：</p>
-<p>什么是边缘计算：</p>
-<p>带 iptables 的速率限制请求：https://blog.programster.org/rate-limit-requests-with-iptables</p>
-<p>模型：</p>
+<p><span id="ref-1">[1]</span> <a href="https://cloud.google.com/solutions/rate-limiting-strategies-techniques">Rate-limiting strategies and techniques</a></p>
+<p><span id="ref-2">[2]</span> <a href="https://developer.twitter.com/en/docs/basics/rate-limits">Twitter rate limits</a></p>
+<p><span id="ref-3">[3]</span> <a href="https://developers.google.com/docs/api/limits">Google docs usage limits</a></p>
+<p><span id="ref-4">[4]</span> <a href="https://www.ibm.com/cloud/learn/microservices">IBM microservices</a></p>
+<p><span id="ref-5">[5]</span> <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html">Throttle API requests for better throughput</a></p>
+<p><span id="ref-6">[6]</span> <a href="https://stripe.com/blog/rate-limiters">Stripe rate limiters</a></p>
+<p><span id="ref-7">[7]</span> <a href="https://help.shopify.com/en/api/reference/rest-admin-api-rate-limits">Shopify REST Admin API rate limits</a></p>
+<p><span id="ref-8">[8]</span> <a href="https://engineering.classdojo.com/blog/2015/02/06/rolling-rate-limiter/">Better Rate Limiting With Redis Sorted Sets</a></p>
+<p><span id="ref-9">[9]</span> <a href="https://medium.com/@saisandeepmopuri/system-design-rate-limiter-and-data-modelling-9304b0d18250">System Design — Rate limiter and Data modelling</a></p>
+<p><span id="ref-10">[10]</span> <a href="https://blog.cloudflare.com/counting-things-a-lot-of-different-things/">How we built rate limiting capable of scaling to millions of domains</a></p>
+<p><span id="ref-11">[11]</span> <a href="https://redis.io/">Redis website</a></p>
+<p><span id="ref-12">[12]</span> <a href="https://github.com/lyft/ratelimit">Lyft rate limiting</a></p>
+<p><span id="ref-13">[13]</span> <a href="https://gist.github.com/ptarjan/e38f45f2dfe601419ca3af937fff574d#request-rate-limiter">Scaling your API with rate limiters</a></p>
+<p><span id="ref-14">[14]</span> <a href="https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/">What is edge computing</a></p>
+<p><span id="ref-15">[15]</span> <a href="https://blog.programster.org/rate-limit-requests-with-iptables">Rate Limit Requests with Iptables</a></p>
+<p><span id="ref-16">[16]</span> <a href="https://en.wikipedia.org/wiki/OSI_model#Layer_architecture">OSI model</a></p>
 
 </div>
 

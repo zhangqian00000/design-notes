@@ -6,42 +6,44 @@
 [术语速查](#review) [章节主旨](#main-idea) [知识点清单](#study-points) [逻辑关系](#relations) [易混淆点](#mixups) [一句话总结](#takeaway)
 {.study-links}
 
-<div class="case-article"><p>在谷歌搜索或亚马逊购物时，当你在搜索框中输入时，系统会显示一个或多个匹配该搜索词的匹配对象。此功能被称为自动补全、提前输入、边输入边搜索或增量搜索。<a href="/design-notes/cases/ch13/#fig-13-1">图 13-1</a> 展示了 Google 搜索中当在搜索框中输入“dinner”时，显示自动填写结果列表的示例。搜索自动补全是许多产品的重要功能。这就引出了面试问题：设计一个搜索自动补全系统，也称为“设计前 k 条”或“设计最热门搜索查询”。</p>
+<div class="case-article"><h3 id="part-1">输入一个搜索词时会发生什么？<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
+</h3>
+<p>在谷歌搜索或到亚马逊购物时，往往还没把词打完，搜索框下方已经出现了几条建议。这种功能叫作自动补全，也叫输入提示、边输入边搜索或增量搜索。<a href="/design-notes/cases/ch13/#fig-13-1">图 13-1</a> 展示了在 Google 搜索框中输入 <code>dinner</code> 时出现的候选列表。</p>
+<p>许多产品都需要这项功能。面试中，除了“设计搜索自动补全系统”，你还可能遇到“怎样找出排名前 k 的结果”或“怎样返回最热门的搜索词”等问法。</p>
 <figure id="fig-13-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-1">
   <img src="/design-notes/cases/ch13/fig-13-1.svg" alt="输入 dinner 时搜索框显示的候选列表" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-1</span> <span class="td-fig-caption">输入 dinner 时搜索框显示的候选列表</span></figcaption>
 </figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
-<p>应对任何系统设计面试问题的第一步，就是问足够多的问题来澄清需求。以下是候选人与面试官互动的一个示例：</p>
-<blockquote>
-<p>候选人：匹配只支持在搜索查询开头，还是在搜索查询中间也支持？<br>
-面试官 ：仅在搜索查询开头。</p>
+<p>以用户在搜索框里刚输入的几个字母为例。什么样的历史搜索词有资格出现在下拉列表里？如果匹配的词太多，又该把哪几个放在前面？</p>
+<h4 id="哪些词算匹配按什么顺序展示">哪些词算匹配，按什么顺序展示？<a class="td-heading-self-link" href="#%e5%93%aa%e4%ba%9b%e8%af%8d%e7%ae%97%e5%8c%b9%e9%85%8d%e6%8c%89%e4%bb%80%e4%b9%88%e9%a1%ba%e5%ba%8f%e5%b1%95%e7%a4%ba" aria-label="链接到此标题"></a>
+</h4>
+<blockquote class="case-interview"><p><strong>候选人</strong>　只匹配搜索词的开头，还是中间出现输入内容也算匹配？</p>
+<p><strong>面试官</strong>　只匹配开头，也就是做前缀匹配。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：系统应返回多少个自动补全建议？<br>
-面试官 ：5</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　每次要返回多少条建议？</p>
+<p><strong>面试官</strong>　返回 5 条。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：系统如何判断要回复哪 5 个建议？<br>
-面试官：这取决于受欢迎程度，也取决于历史查询频率。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　如果符合条件的词超过 5 个，怎么挑？</p>
+<p><strong>面试官</strong>　按受欢迎程度排序，用过去的搜索频次衡量热度。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：系统支持拼写检查吗？<br>
-面试官 ：不支持拼写检查或自动更正。</p>
+<p>比如，输入 <code>ca</code> 可以匹配 <code>car</code> 和 <code>cat</code>。要决定谁排在前面，还得比较这两个完整搜索词出现过多少次。</p>
+<h4 id="输入有多复杂需要服务多少人">输入有多复杂，需要服务多少人？<a class="td-heading-self-link" href="#%e8%be%93%e5%85%a5%e6%9c%89%e5%a4%9a%e5%a4%8d%e6%9d%82%e9%9c%80%e8%a6%81%e6%9c%8d%e5%8a%a1%e5%a4%9a%e5%b0%91%e4%ba%ba" aria-label="链接到此标题"></a>
+</h4>
+<blockquote class="case-interview"><p><strong>候选人</strong>　需要拼写检查吗？</p>
+<p><strong>面试官</strong>　先不做拼写检查和自动纠错。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：搜索查询是用英语进行的吗？<br>
-面试官 ：是的。如果时间允许，最后我们可以讨论多语言支持。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　搜索词都是英文吗？</p>
+<p><strong>面试官</strong>　对。时间允许的话，最后再讨论怎样支持多语言。</p>
 </blockquote>
-<blockquote>
-<p>候选人 ：我们允许使用大写和特殊字符吗？<br>
-面试官 ：不，我们假设所有搜索查询都包含小写字母。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　允许大写字母和特殊字符吗？</p>
+<p><strong>面试官</strong>　先假定所有搜索词都只包含小写英文字母。</p>
 </blockquote>
-<blockquote>
-<p>候选人：有多少用户使用该产品？<br>
-面试官 ：1000 万 DAU。</p>
+<blockquote class="case-interview"><p><strong>候选人</strong>　产品有多少用户？</p>
+<p><strong>面试官</strong>　每天有 1,000 万活跃用户。</p>
 </blockquote>
-<p>Requirements 要求</p>
-<p>以下是要求的摘要：</p>
+<h4 id="系统需要满足什么条件">系统需要满足什么条件？<a class="td-heading-self-link" href="#%e7%b3%bb%e7%bb%9f%e9%9c%80%e8%a6%81%e6%bb%a1%e8%b6%b3%e4%bb%80%e4%b9%88%e6%9d%a1%e4%bb%b6" aria-label="链接到此标题"></a>
+</h4>
+<p>用户每多输入一个字母，候选列表就可能变化一次。因此，系统除了找对前缀、排好顺序，还要在下一次按键前尽快把结果送回来。</p>
 <ul>
 <li>
 <p>快速响应时间：当用户输入搜索查询时，自动补全建议必须足够快地显示。一篇关于 Facebook 自动补全系统的文章<a href="/design-notes/cases/ch13/#ref-1">[1]</a>显示，该系统需要在 100 毫秒内返回结果。否则会导致卡顿。</p>
@@ -61,42 +63,13 @@
 </ul>
 <h3 id="part-3">粗略估算<a class="td-heading-self-link" href="#part-3" aria-label="链接到此标题"></a>
 </h3>
-<ul>
-<li>
-<p>假设每日活跃用户（DAU）为 1000 万。</p>
-</li>
-<li>
-<p>普通人每天进行10次搜索。</p>
-</li>
-<li>
-<p>每个查询字符串 20 字节的数据：</p>
-</li>
-<li>
-<p>假设我们使用 ASCII 字符编码。1 个字符 = 1 字节</p>
-</li>
-<li>
-<p>假设查询包含 4 个单词，每个单词平均包含 5 个字符。</p>
-</li>
-<li>
-<p>也就是每查询 4 x 5 = 20 字节。</p>
-</li>
-<li>
-<p>对于搜索框中输入的每个字符，客户端都会向后台发送自动补全建议请求。平均每个搜索查询会发送20个请求。例如，当你输入“晚餐”时，接下来的 6 个请求都会被发送到后端。</p>
-</li>
-</ul>
-<p>搜索？q=dinner</p>
-<ul>
-<li>
-<p>每秒 24,000 次查询（QPS）= 10,000,000 名用户 * 10 次/天 * 20 个字符 / 24 小时 / 3600 秒。</p>
-</li>
-<li>
-<p>峰值 QPS = QPS * 2 = ~48,000</p>
-</li>
-<li>
-<p>假设每日查询中有 20%是新查询。1000 万次 * 10 次查询/天 * 每次查询 20 字节 * 20% = 0.4 GB。这意味着每天会新增 0.4GB 的数据到存储中。</p>
-</li>
-</ul>
-<p>第二步　提出总体设计并达成共识。</p>
+<p><strong>一次搜索会触发几次请求？</strong> 假设有 1,000 万日活跃用户，每人每天搜索 10 次。为了估算长度，按每个搜索词组平均 4 个单词、每个单词 5 个字符计算。采用 ASCII 编码，一个字符占 1 字节，忽略分隔符后，每次搜索约有 4 × 5 = 20 字节。</p>
+<p>如果每按一次键，客户端都向后台请求一次建议，那么一次完整搜索平均会产生 20 次请求。以 <code>dinner</code> 为例，用户只搜索了一次“晚餐”，后台却会依次收到六个前缀。</p>
+<p><code>search?q=d</code> → <code>search?q=di</code> → <code>search?q=din</code> → <code>search?q=dinn</code> → <code>search?q=dinne</code> → <code>search?q=dinner</code></p>
+<p><strong>服务器每秒要回答多少次？</strong> 平均 QPS 约为 1,000 万 × 10 × 20 ÷ 24 ÷ 3,600 ≈ <strong>24,000</strong>。假设峰值是平均值的两倍，就要按约 <strong>48,000 次/秒</strong> 准备。</p>
+<p><strong>每天新增多少数据？</strong> 这里统计的是第一次出现的完整搜索词，不能把每次按键都算作一个新词。假设 20% 的搜索词是新的，每天新增约 1,000 万 × 10 × 20 字节 × 20% = <strong>0.4 GB</strong>。</p>
+<h2 id="part-4">第二步　提出总体设计并达成共识<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
+</h2>
 <p>在高层面，系统分为两个部分：</p>
 <ul>
 <li>
@@ -106,12 +79,12 @@
 <p>查询服务：给定搜索查询或前缀，返回 5 个最常被搜索的词。</p>
 </li>
 </ul>
-<h2 id="part-11">数据收集服务<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
-</h2>
+<h3 id="part-5">先用一个小例子统计搜索频次<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
+</h3>
 <p>让我们用一个简化的例子来了解数据收集服务是如何运作的。假设我们有一个频率表，用于存储查询字符串及其频率，如<a href="/design-notes/cases/ch13/#fig-13-2">图 13-2</a> 所示。一开始，频率表是空的。之后，用户依次输入“twitch”、“twitter”、“twitter”和“twillo”等查询。<a href="/design-notes/cases/ch13/#fig-13-2">图 13-2</a> 显示了频率表的更新方式。</p>
 <figure id="fig-13-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-2">
   <img src="/design-notes/cases/ch13/fig-13-2.svg" alt="四次搜索后，twitter 出现两次，另外两个词各一次" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-2</span> <span class="td-fig-caption">四次搜索后，twitter 出现两次，另外两个词各一次</span></figcaption>
-</figure><h3 id="part-6">Query service 查询服务<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
+</figure><h3 id="part-6">查询服务<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
 <p>假设我们有一个频率表，如表1所示。它有两个字段。</p>
 <ul>
@@ -167,7 +140,7 @@
 </table>
 </div>
 
-<p>表1</p>
+<p id="tbl-13-1" class="guide-table-caption"><strong>表 13-1</strong>　搜索词与频次</p>
 <p>当用户在搜索框中输入“tw”时，会显示以下搜索前 5 条查询（见<a href="/design-notes/cases/ch13/#fig-13-3">图 13-3</a>），前提是频率表基于表 1。</p>
 <figure id="fig-13-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-3">
   <img src="/design-notes/cases/ch13/fig-13-3.svg" alt="前缀 tw 对应的五条热门建议" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-3</span> <span class="td-fig-caption">前缀 tw 对应的五条热门建议</span></figcaption>
@@ -177,42 +150,13 @@
 </figure><p>当数据集较小时，这是一种可接受的解决方案。当数据库规模较大时，访问数据库就成为瓶颈。我们将深入探讨优化方法。</p>
 <h2 id="part-7">第三步　深入设计<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
 </h2>
-<p>在高层设计中，我们讨论了数据采集服务和查询服务。高层设计并非最优，但作为一个不错的起点。在本节中，我们将深入探讨几个组件，并探讨以下优化方法：</p>
-<ul>
-<li>
-<p>数据结构</p>
-</li>
-<li>
-<p>数据收集服务</p>
-</li>
-<li>
-<p>Query service 查询服务</p>
-</li>
-<li>
-<p>扩展存储空间</p>
-</li>
-<li>
-<p>行动</p>
-</li>
-</ul>
-<p>数据结构</p>
+<p>先看怎样用前缀树高效地返回热门建议。随后把维护这棵树的工作拆成后台数据收集与在线查询两条路径，讨论树的创建、更新和删除，最后看数据多到一台机器存不下时怎样分片。</p>
+<h3 id="part-8">前缀树怎样存储搜索词？<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
+</h3>
 <p>在高层设计中，关系型数据库用于存储。然而，从关系型数据库中获取前 5 个搜索查询效率较低。数据结构 trie（前缀树）被用来克服这个问题。由于 trie 数据结构对系统至关重要，我们将投入大量时间设计一个定制化的 trie。请注意，部分观点来自文章<a href="/design-notes/cases/ch13/#ref-2">[2]</a>和<a href="/design-notes/cases/ch13/#ref-3">[3]</a>。</p>
 <p>理解基本的 trie 数据结构对于本面试问题至关重要。不过，这更多是数据结构问题，而非系统设计问题。此外，许多在线资料也解释了这一概念。在本章中，我们只会概述 trie 数据结构，并重点讨论如何优化基本 trie 以提升响应时间。</p>
-<p>（发音为“try”）是一种树状数据结构，能够紧凑地存储字符串。名称来源于单词 retrieval，表明它专为字符串检索操作设计。trie 的主要理念包括以下几点：</p>
-<ul>
-<li>
-<p>trie 是一种树状数据结构。</p>
-</li>
-<li>
-<p>根节点表示一个空字符串。</p>
-</li>
-<li>
-<p>每个节点存储一个字符，拥有26个子节点，每个子节点对应一个可能的字符。为了节省空间，我们不会画空链接。</p>
-</li>
-<li>
-<p>每个树节点代表一个单词或一个前缀字符串。</p>
-</li>
-</ul>
+<p><strong>Trie</strong> 读作 “try”，名称来自 retrieval（检索）。它是一种紧凑存放字符串的树形结构。多个单词开头相同时，可以共用同一条路径，直到字母不同的地方才分开。</p>
+<p>根节点代表空字符串。每向下走一条边，就读到下一个字符。从根到某个节点沿途读到的字符合在一起，可能是完整单词，也可能只是一个前缀。按照本题的小写英文限制，每个节点最多有 26 个子节点。为了节省空间，图中省略了没有使用的分支。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-5">图 13-5</a> 显示了一个带有搜索词“tree”、“try”、“true”、“toy”、“wish”、“win”的 trie。搜索查询会用更粗的边框突出显示。</p>
 <figure id="fig-13-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-5">
   <img src="/design-notes/cases/ch13/fig-13-5.svg" alt="共享前缀的词沿同一条路径向下延伸" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-5</span> <span class="td-fig-caption">共享前缀的词沿同一条路径向下延伸</span></figcaption>
@@ -254,73 +198,49 @@
 </table>
 </div>
 
-<p>表2</p>
+<p id="tbl-13-2" class="guide-table-caption"><strong>表 13-2</strong>　前缀树中的搜索词频次</p>
 <p>在向节点添加频率信息后，更新后的 trie 数据结构如<a href="/design-notes/cases/ch13/#fig-13-6">图 13-6</a> 所示。</p>
 <figure id="fig-13-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-6">
   <img src="/design-notes/cases/ch13/fig-13-6.svg" alt="在完整词的节点上标注搜索次数" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-6</span> <span class="td-fig-caption">在完整词的节点上标注搜索次数</span></figcaption>
-</figure><p>自动补全如何与 trie 一起工作？在深入算法之前，让我们先定义一些术语。</p>
-<ul>
-<li>
-<p>前缀长度</p>
-</li>
-<li>
-<p>内节点总数</p>
-</li>
-<li>
-<p>给定节点的子节点数量</p>
-</li>
-</ul>
-<p>以下是获取搜索次数最多的前 k 查询的步骤：</p>
-<p>找到前缀。时间复杂度：O（p）。</p>
-<p>从前缀节点遍历子树以获取所有有效子节点。如果子项能够构成有效的查询字符串，则该子节点为有效。时间复杂度：O（c）</p>
-<p>把孩子分好，排在前列。 时间复杂度：O（clogc）</p>
-<p>让我们用<a href="/design-notes/cases/ch13/#fig-13-7">图 13-7</a> 所示的例子来解释算法。假设 k 等于 2，用户在搜索框中输入“tr”。该算法的工作原理如下：</p>
-<ul>
-<li>
-<p>步骤 1：找到前缀节点“tr”。</p>
-</li>
-<li>
-<p>步骤 2：遍历子树以获取所有有效子节点。在这种情况下，节点 [tree： 10]、[true： 35]、[try： 29] 是有效的。</p>
-</li>
-<li>
-<p>步骤 3：把孩子分好，选出前两名。[true： 35] 和 [try： 29] 是前缀为“tr”的前两个查询。</p>
-</li>
-</ul>
+</figure><h3 id="part-9">怎样找出一个前缀下最热门的 k 项？<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
+</h3>
+<p>先约定几个记号。p 是用户已输入的前缀长度，n 是整棵树的节点总数，c 是定位前缀后还要遍历的子树节点数。只有标记为完整搜索词的节点才有资格参与排名。</p>
+<p>跟着<a href="/design-notes/cases/ch13/#fig-13-7">图 13-7</a> 做一次查询。用户输入 <code>tr</code>，这次只取前两项，即 k = 2。</p>
+<ol>
+<li><strong>找到起点。</strong> 从根依次走过 <code>t</code> 和 <code>r</code>，到达 <code>tr</code> 对应的节点。前缀有多长，就走多少步，耗时 O(p)。</li>
+<li><strong>收集候选词。</strong> 遍历这个节点下面的子树，找出完整的查询词和频次。这里有 <code>tree</code>（10 次）、<code>true</code>（35 次）、<code>try</code>（29 次），遍历耗时 O(c)。</li>
+<li><strong>按频次取前两项。</strong> 候选词从高到低排序，取出 <code>true</code> 和 <code>try</code>。把候选数按 c 估算，排序耗时至多为 O(c log c)。</li>
+</ol>
 <figure id="fig-13-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-7">
   <img src="/design-notes/cases/ch13/fig-13-7.svg" alt="沿 t、tr 定位，遍历子树后按频次选出前两项" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-7</span> <span class="td-fig-caption">沿 t、tr 定位，遍历子树后按频次选出前两项</span></figcaption>
 </figure><p>该算法的时间复杂度为上述每一步所花费时间的总和：O（p） + O（c） + O（clogc）</p>
-<p>上述算法很简单。不过，它太慢了，因为在最坏情况下，我们需要走遍整个尝试才能获得顶尖 k 的结果。以下是两个优化方案：</p>
-<p>限制前缀的最大长度</p>
-<p>在每个节点缓存顶级搜索查询</p>
-<p>让我们逐一来看这些优化。</p>
-<p>限制前缀的最大长度</p>
+<p>如果只输入一个很常见的字母，下面的子树可能非常大。为了避免每敲一次键都重新遍历和排序，可以分别减少查找前缀和挑选候选词的工作量。</p>
+<h3 id="part-10">如何缩短查找和排名的时间？<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
+</h3>
+<h4 id="给前缀长度设置上限">给前缀长度设置上限<a class="td-heading-self-link" href="#%e7%bb%99%e5%89%8d%e7%bc%80%e9%95%bf%e5%ba%a6%e8%ae%be%e7%bd%ae%e4%b8%8a%e9%99%90" aria-label="链接到此标题"></a>
+</h4>
 <p>用户很少在搜索框中输入长篇搜索查询。因此，可以安全地说 p 是一个小整数，比如 50。如果我们限制前缀的长度，“查找前缀”的时间复杂度可以从 O（p） 缩减到 O（小常数）， 也就是 O（1）。</p>
-<p>在每个节点缓存顶级搜索查询</p>
-<p>为了避免遍历整个 tri，我们在每个节点存储了最常用的前 k 个查询。由于 5 到 10 个自动补全建议对用户来说就足够了，k 是一个相对较小的数字。在我们的具体案例中，只有前 5 个搜索查询被缓存。</p>
-<p>通过在每个节点缓存顶级搜索查询，我们大大降低了检索前5条查询所需的时间复杂度。然而，这种设计需要大量空间来在每个节点存储顶级查询。用时间换取空间非常值得，因为快速响应时间非常重要。</p>
+<h4 id="在每个节点保存排好序的前-k-项">在每个节点保存排好序的前 k 项<a class="td-heading-self-link" href="#%e5%9c%a8%e6%af%8f%e4%b8%aa%e8%8a%82%e7%82%b9%e4%bf%9d%e5%ad%98%e6%8e%92%e5%a5%bd%e5%ba%8f%e7%9a%84%e5%89%8d-k-%e9%a1%b9" aria-label="链接到此标题"></a>
+</h4>
+<p>用户看到 5 到 10 条建议通常就够了，本题只要求 5 条。因此可以提前算出每个前缀下最热门的 5 个完整搜索词，把结果直接放在对应节点上。查到前缀后，系统就不用再遍历整棵子树。</p>
+<p>这样做需要给每个节点留出额外的存储空间。考虑到自动补全对响应速度非常敏感，用空间换取查询时间是值得的。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-8">图 13-8</a> 显示了更新后的 trie 数据结构。每个节点上存储了前 5 个查询。例如，前缀为“be”的节点存储以下内容：[best： 35， bet： 29， bee： 20， be： 15， beer： 10]。</p>
 <figure id="fig-13-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-8">
   <img src="/design-notes/cases/ch13/fig-13-8.svg" alt="为每个前缀保存一份候选榜单，读取时不再遍历全部后代" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-8</span> <span class="td-fig-caption">为每个前缀保存一份候选榜单，读取时不再遍历全部后代</span></figcaption>
-</figure><p>在应用上述两项优化后，让我们重新审视算法的时间复杂度：</p>
-<p>找到前缀节点。时间复杂度：O（1）</p>
-<p>返回顶部 k。由于顶 k 个查询被缓存，这一步的时间复杂度为 O（1）。</p>
-<p>由于每个步骤的时间复杂度被简化为 O（1）， 我们的算法只需 O（1） 就能获取顶 k 个查询。</p>
-<h3 id="part-5">数据收集服务<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
+</figure><p>再看一次查询的耗时。前缀长度最多取 50，寻找节点时最多走 50 步。找到节点后，只需读出已经缓存好的 5 条建议。<strong>在前缀长度和 k 都有固定上限的条件下</strong>，这两步相对于词库规模都可以看成 O(1)。如果放开这些限制，仍要计入读取前缀和输出结果的时间。</p>
+<h3 id="part-11">怎样在后台收集数据并构建前缀树？<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
 </h3>
-<p>在我们之前的设计中，每当用户输入搜索查询时，数据都会实时更新。这种方法并不实际，原因如下：</p>
-<ul>
-<li>
-<p>用户每天可能输入数十亿次查询。对每个查询更新试用会显著拖慢查询服务的速度。</p>
-</li>
-<li>
-<p>顶级推荐在构建后可能变化不大。因此，无需频繁更新 trie。</p>
-</li>
-</ul>
-<p>为了设计一个可扩展的数据收集服务，我们会考察数据的来源以及数据的使用方式。像 Twitter 这样的实时应用需要最新的自动补全建议。然而，许多谷歌关键词的自动补全建议在日常变化可能不大。</p>
-<p>尽管使用场景不同，数据收集服务的基本基础依然不变，因为构建数据数据通常来自分析或日志服务。</p>
+<p>初版方案在每次搜索后立即更新统计。可是当用户每天输入数十亿次查询时，逐次修改整条前缀路径会拖慢在线服务。况且，很多前缀的热门建议在一段时间内几乎不变，频繁重算的收益有限。</p>
+<p>更新多快取决于使用场景。Twitter 这类实时应用要尽快反映突发热点，许多谷歌搜索词的热门建议却可能好几天都差不多。不论选择哪种更新频率，构建前缀树的数据通常来自分析服务或日志服务。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-9">图 13-9</a>显示了重新设计的数据收集服务。每个组成部分都会逐一审视。</p>
 <figure id="fig-13-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-9">
   <img src="/design-notes/cases/ch13/fig-13-9.svg" alt="追加日志经过聚合和异步建树，生成持久快照并加载到缓存" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9</span> <span class="td-fig-caption">追加日志经过聚合和异步建树，生成持久快照并加载到缓存</span></figcaption>
+</figure><p><strong>从搜索记录到频次表。</strong> 假设许多人搜索同一个词，原始日志会留下多条记录。聚合后，这个词在一个统计周期内只需要一个计数。</p>
+<figure id="fig-13-9a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-9a">
+  <img src="/design-notes/cases/ch13/fig-13-9a.svg" alt="后台先合并重复搜索，得到每个词在统计周期内的频次。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9a</span> <span class="td-fig-caption">后台先合并重复搜索，得到每个词在统计周期内的频次。</span></figcaption>
+</figure><p><strong>从频次表到在线建议。</strong> 后台进程用这些频次算出各前缀的热门词，保存整棵树的快照。查询服务从内存读取，就不用在用户每次按键时重算一遍。</p>
+<figure id="fig-13-9b" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-9b">
+  <img src="/design-notes/cases/ch13/fig-13-9b.svg" alt="离线构建新树，在线查询复用已加载的快照。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-9b</span> <span class="td-fig-caption">离线构建新树，在线查询复用已加载的快照。</span></figcaption>
 </figure><p>分析日志。 它存储关于搜索查询的原始数据。日志仅为追加，不进行索引。表 3 展示了日志文件的一个示例。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
@@ -359,10 +279,10 @@
 </table>
 </div>
 
-<p>表3</p>
-<p>聚合器。 分析日志的大小通常非常庞大，而且数据格式不正确。我们需要汇总数据，以便系统能轻松处理。</p>
-<p>根据使用场景，我们可能会以不同的方式汇总数据。对于像 Twitter 这样的实时应用，我们会在更短的时间间隔内汇总数据，因为实时结果非常重要。另一方面，较少聚合数据，比如每周一次，对于许多应用场景来说可能已经足够。在面试过程中，核实实时结果是否重要。我们假设 trie 每周都会重建一次。</p>
-<p>Aggregated Data. 汇总数据。</p>
+<p id="tbl-13-3" class="guide-table-caption"><strong>表 13-3</strong>　搜索日志示例</p>
+<p><strong>聚合器</strong>负责把大量逐条追加的原始日志整理成便于统计的格式。统计周期取决于用户对时效性的要求。像 Twitter 这样关注热点的应用，需要频繁汇总新的搜索记录。对变化较少的词库，一周汇总一次可能就够了。面试时应先确认这个要求，本例假设每周重建一次前缀树。</p>
+<h4 id="聚合之后保留哪些数据">聚合之后保留哪些数据？<a class="td-heading-self-link" href="#%e8%81%9a%e5%90%88%e4%b9%8b%e5%90%8e%e4%bf%9d%e7%95%99%e5%93%aa%e4%ba%9b%e6%95%b0%e6%8d%ae" aria-label="链接到此标题"></a>
+</h4>
 <p>表4展示了汇总周数据的一个示例。“时间”字段表示一周的开始时间。“频率”字段是该周对应查询出现次数的总和。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
@@ -408,33 +328,23 @@
 </table>
 </div>
 
-<p>表4</p>
-<p>工人。 工作者是一组服务器，它们在固定时间间隔执行异步作业。他们构建 trie 数据结构并将其存储在 Trie DB 中。</p>
-<p>缓存是一种分布式缓存系统，将 trie 保存在内存中以实现快速读取。它每周都会对数据库进行快照。</p>
-<p>试着 DB。Trie DB 是持久存储。有两种存储方式用于存储数据：</p>
+<p id="tbl-13-4" class="guide-table-caption"><strong>表 13-4</strong>　按周汇总的搜索频次</p>
+<p><strong>后台工作进程</strong>按固定间隔运行异步任务，根据汇总的搜索频次构建前缀树，写入持久化存储 Trie DB。</p>
+<p><strong>前缀树缓存</strong>把树放进分布式内存缓存，供查询服务快速读取。本例每周从数据库取得新快照，刷新内存中的数据。</p>
+<p><strong>Trie DB</strong> 负责把计算结果长期保存下来。可以把整棵树序列化后存成文档，也可以把每个前缀拆成一个键值对，下面分别说明。</p>
 <p>文档存储：由于每周都会构建新 trie，我们可以定期对其进行快照，将其序列化，并将序列化的数据存储在数据库中。像 MongoDB <a href="/design-notes/cases/ch13/#ref-4">[4]</a> 这样的文档存储非常适合序列化数据。</p>
-<p>键值存储：通过应用以下逻辑，可以用哈希表形式<a href="/design-notes/cases/ch13/#ref-4">[4]</a>表示一个 trie：</p>
-<ul>
-<li>
-<p>tri 中的每个前缀都映射到哈希表中的一个键。</p>
-</li>
-<li>
-<p>每个 trie 节点上的数据都映射到哈希表中的某个值。</p>
-</li>
-</ul>
+<p><strong>键值存储</strong>提供了另一种表示方式。把每个前缀当作哈希表的键，把对应节点上的数据当作值，就可以逐条存放前缀树的内容。</p>
 <p><a href="/design-notes/cases/ch13/#fig-13-10">图 13-10</a> 显示了 trie 表与哈希表之间的映射。</p>
 <figure id="fig-13-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-10">
   <img src="/design-notes/cases/ch13/fig-13-10.svg" alt="前缀 b、be、bee 等分别对应自己的键值记录" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-10</span> <span class="td-fig-caption">前缀 b、be、bee 等分别对应自己的键值记录</span></figcaption>
-</figure><p>在<a href="/design-notes/cases/ch13/#fig-13-10">图 13-10</a> 中，左侧的每个 trie 节点映射到右侧的 &lt;key 值 &gt; 对。如果您不清楚键值存储的工作原理，请参阅“设计键值存储”章节。</p>
-<h2 id="part-12">Query service 查询服务<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
+</figure><p><a href="/design-notes/cases/ch13/#fig-13-10">图 13-10</a> 左边每个前缀树节点，都能在右边找到一个对应的键值对。关于键值存储怎样读写数据，可以回顾第 6 章。</p>
+<h2 id="part-12">查询服务<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h2>
 <p>在高层设计中，查询服务直接调用数据库以获取前 5 个结果。<a href="/design-notes/cases/ch13/#fig-13-11">图 13-11</a>显示了改进的设计，因为之前的设计效率低下。</p>
 <figure id="fig-13-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-11">
   <img src="/design-notes/cases/ch13/fig-13-11.svg" alt="请求经负载均衡器和 API 服务器到达缓存，未命中时回源" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-11</span> <span class="td-fig-caption">请求经负载均衡器和 API 服务器到达缓存，未命中时回源</span></figcaption>
-</figure><p>向负载均衡器发送搜索查询。</p>
-<p>负载均衡器将请求路由到 API 服务器。</p>
-<p>服务器从 Trie 缓存获取 trie 数据，并为客户端构建自动补全建议。</p>
-<p>如果数据不在 Trie 缓存中，我们会将数据补充回缓存。这样，所有此后对同一前缀的请求都会从缓存中返回。缓存未命中可能发生在缓存服务器内存不足或离线时。</p>
+</figure><p>用户输入前缀后，客户端先把查询发给负载均衡器，由它选出一台 API 服务器。API 服务器从前缀树缓存中读取匹配的数据，生成建议列表并返回给客户端。</p>
+<p>如果缓存节点离线或内存不足，所需数据可能已经不在缓存中。服务器就从持久化存储读取这部分数据并回填缓存。这样，下一个输入相同前缀的人便能直接从缓存得到结果。</p>
 <p>查询服务需要极其快速的速度。我们提出以下优化方案：</p>
 <ul>
 <li>
@@ -449,23 +359,27 @@
 </figure><ul>
 <li>数据采样：对于大型系统来说，记录每一个搜索查询都需要大量处理能力和存储空间。数据抽样很重要。例如，系统记录的只有每 N 个请求中只有 1 个。</li>
 </ul>
-<p>行动</p>
-<p>Trie 是自动补全系统的核心组件。让我们来看看 tri 操作（创建、更新和删除）是如何工作的。</p>
-<p>Create 创建</p>
-<p>Trie 由工作人员利用汇总数据创建。数据来源来自 Analytics Log/DB。</p>
-<p>Update 更新</p>
-<p>更新 tri 有两种方式。</p>
-<p>选项一：每周更新 trie。一旦新尝试创建，新的尝试就会取代旧的。</p>
-<p>选项二：直接更新单个 trie 节点。我们尽量避免这项行动，因为它很慢。然而，如果 tri 的大小较小，则这是一个可接受的解决方案。当我们更新一个 trie 节点时，必须更新其一直到根节点的祖先节点，因为祖节点会存储子节点的顶层查询。<a href="/design-notes/cases/ch13/#fig-13-13">图 13-13</a> 展示了更新操作的工作原理示例。在左侧，搜索查询“beer”的原始值为 10。右侧更新为 30。如你所见，该节点及其祖先节点的“啤酒”值更新为 30。</p>
+<h3 id="part-13">前缀树怎样创建、更新和删除？<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
+</h3>
+<p>Trie 是自动补全系统的核心组件。让我们来看看 Trie 操作（创建、更新和删除）是如何工作的。</p>
+<h4 id="创建一棵新树">创建一棵新树<a class="td-heading-self-link" href="#%e5%88%9b%e5%bb%ba%e4%b8%80%e6%a3%b5%e6%96%b0%e6%a0%91" aria-label="链接到此标题"></a>
+</h4>
+<p>后台工作进程读取汇总后的数据，按照前面介绍的步骤创建前缀树。</p>
+<h4 id="整体替换还是逐个节点更新">整体替换还是逐个节点更新？<a class="td-heading-self-link" href="#%e6%95%b4%e4%bd%93%e6%9b%bf%e6%8d%a2%e8%bf%98%e6%98%af%e9%80%90%e4%b8%aa%e8%8a%82%e7%82%b9%e6%9b%b4%e6%96%b0" aria-label="链接到此标题"></a>
+</h4>
+<p><strong>整体替换。</strong> 后台每周构建一棵新树，构建完成后再用新树替换旧树。这样，在线请求不必承担逐个修改节点的成本。</p>
+<p><strong>局部更新。</strong> 树比较小时，也可以直接修改单个节点。但更新一个完整单词的频次后，还要沿路径向上检查每个祖先节点，一直到根，因为这些节点也可能缓存了这个词。</p>
+<p>例如<a href="/design-notes/cases/ch13/#fig-13-13">图 13-13</a> 中，<code>beer</code> 的搜索次数从 10 增加到 30。如果只改最末端的节点，输入 <code>be</code> 的用户看到的排名仍然是旧的。因此，沿途各节点保存的热门列表也要相应调整。这就是局部更新可能很慢的原因。</p>
 <figure id="fig-13-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-13">
   <img src="/design-notes/cases/ch13/fig-13-13.svg" alt="beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-13</span> <span class="td-fig-caption">beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化</span></figcaption>
-</figure><p>Delete 删除</p>
-<p>我们必须删除充满仇恨、暴力、性露骨或危险的自动补全建议。我们在 Trie 缓存前添加一层过滤层（见<a href="/design-notes/cases/ch13/#fig-13-14">图 13-14</a>），以过滤不需要的建议。拥有滤波层让我们能够根据不同的过滤规则灵活地去除结果。不需要的建议会以异步方式从数据库中物理移除，以便使用正确的数据集在下一次更新周期中构建 trie。</p>
+</figure><h4 id="删除不合适的建议">删除不合适的建议<a class="td-heading-self-link" href="#%e5%88%a0%e9%99%a4%e4%b8%8d%e5%90%88%e9%80%82%e7%9a%84%e5%bb%ba%e8%ae%ae" aria-label="链接到此标题"></a>
+</h4>
+<p>我们必须删除充满仇恨、暴力、性露骨或危险的自动补全建议。我们在 Trie 缓存前添加一层过滤层（见<a href="/design-notes/cases/ch13/#fig-13-14">图 13-14</a>），以过滤不需要的建议。拥有过滤层让我们能够根据不同的过滤规则灵活地去除结果。不需要的建议会以异步方式从数据库中物理移除，以便使用正确的数据集在下一次更新周期中构建 trie。</p>
 <figure id="fig-13-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-14">
   <img src="/design-notes/cases/ch13/fig-13-14.svg" alt="过滤层在候选送达 API 服务器之前检查内容" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-14</span> <span class="td-fig-caption">过滤层在候选送达 API 服务器之前检查内容</span></figcaption>
 </figure><h2 id="part-14">扩展存储空间<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h2>
-<p>既然我们已经开发出一套系统，可以向用户提供自动补全查询，那么当 tri 变得过大无法容纳在一台服务器时，是时候解决可扩展性问题了。</p>
+<p>既然我们已经开发出一套系统，可以向用户提供自动补全查询，那么当 Trie 变得过大无法容纳在一台服务器时，是时候解决可扩展性问题了。</p>
 <p>由于英语是唯一支持的语言，简单的分片方式是基于第一个字符。以下是一些例子。</p>
 <ul>
 <li>
@@ -480,51 +394,36 @@
 <p>为缓解数据失衡问题，我们分析了历史数据分布模式，并应用更智能的分片逻辑，如<a href="/design-notes/cases/ch13/#fig-13-15">图 13-15</a> 所示。分片映射管理器维护一个查找数据库，用于识别行应存储的位置。例如，如果对“s”和“u”、“v”、“w”、“x”、“y”和“z”的历史查询数量相近，我们可以维护两个分片：一个用于“s”，一个用于“u”到“z”。</p>
 <figure id="fig-13-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="13-15">
   <img src="/design-notes/cases/ch13/fig-13-15.svg" alt="先查分片映射，再到对应数据库获取前缀数据" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 13-15</span> <span class="td-fig-caption">先查分片映射，再到对应数据库获取前缀数据</span></figcaption>
-</figure><p>第四步　收尾</p>
+</figure><h2 id="wrap-up">第四步　收尾<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
+</h2>
 <p>在你完成深度分析后，面试官可能会问你一些后续问题。</p>
-<blockquote>
-<p>面试官：你如何将设计扩展到支持多种语言？</p>
+<h4 id="多语言和地区差异会改变哪些设计">多语言和地区差异会改变哪些设计？<a class="td-heading-self-link" href="#%e5%a4%9a%e8%af%ad%e8%a8%80%e5%92%8c%e5%9c%b0%e5%8c%ba%e5%b7%ae%e5%bc%82%e4%bc%9a%e6%94%b9%e5%8f%98%e5%93%aa%e4%ba%9b%e8%ae%be%e8%ae%a1" aria-label="链接到此标题"></a>
+</h4>
+<blockquote class="case-interview"><p><strong>面试官</strong>　如果要支持多种语言，现有的设计怎样扩展？</p>
+<p><strong>候选人</strong>　节点里可以保存 Unicode 字符，分支就不再局限于 26 个小写英文字母。Unicode 是覆盖世界上各种现代和历史书写系统的字符编码标准 <a href="/design-notes/cases/ch13/#ref-5">[5]</a>。</p>
 </blockquote>
-<p>为了支持其他非英语查询，我们将 Unicode 字符存储在 trie 节点中。如果你不熟悉 Unicode，这里有定义：“编码标准涵盖了世界上所有书写系统的所有字符，无论现代还是古代”<a href="/design-notes/cases/ch13/#ref-5">[5]</a>。</p>
-<blockquote>
-<p>面试官：如果一个国家的热门搜索查询与其他国家不同，会怎样？</p>
+<blockquote class="case-interview"><p><strong>面试官</strong>　如果不同国家的热门搜索并不相同呢？</p>
+<p><strong>候选人</strong>　可以按国家或地区分别统计热度、构建前缀树。为了缩短访问距离，还可以通过 CDN 把各地需要的前缀树数据分发到离用户较近的位置。</p>
 </blockquote>
-<p>在这种情况下，我们可能会为不同国家构建不同的试球。为了提高响应速度，我们可以将尝试存储在 CDN 中。</p>
-<blockquote>
-<p>面试官：我们如何支持热门（实时）搜索查询？</p>
+<h4 id="如果一个词突然成了热搜呢">如果一个词突然成了热搜呢？<a class="td-heading-self-link" href="#%e5%a6%82%e6%9e%9c%e4%b8%80%e4%b8%aa%e8%af%8d%e7%aa%81%e7%84%b6%e6%88%90%e4%ba%86%e7%83%ad%e6%90%9c%e5%91%a2" aria-label="链接到此标题"></a>
+</h4>
+<blockquote class="case-interview"><p><strong>面试官</strong>　怎样支持实时热门搜索？</p>
+<p><strong>候选人</strong>　假设一条新闻刚刚爆发，相关搜索量突然上升。按周构建前缀树的后台任务可能还没到执行时间。即使马上启动，重建整棵树也会花太久，用户看到的建议就会落后于热点。</p>
 </blockquote>
-<p>假设有新闻事件爆发，某个搜索查询会突然变得流行起来。我们的原始设计无法奏效，因为：</p>
-<ul>
-<li>
-<p>离线工作者尚未安排更新 tri，因为该 tri 是按周运行的。</p>
-</li>
-<li>
-<p>即使已经排程了，构建试点也太耗时。</p>
-</li>
-</ul>
-<p>构建实时搜索自动补全很复杂，超出本课程的范围，因此我们只提供一些想法：</p>
-<ul>
-<li>
-<p>通过分片来减少工作数据集。</p>
-</li>
-<li>
-<p>更改排名模型，并为最近的搜索查询赋予更多权重。</p>
-</li>
-<li>
-<p>数据可能以流的形式出现，因此我们无法一次性访问所有数据。流式数据意味着数据是持续生成的。流处理需要另一套系统：Apache Hadoop MapReduce <a href="/design-notes/cases/ch13/#ref-6">[6]</a>、Apache Spark Streaming <a href="/design-notes/cases/ch13/#ref-7">[7]</a>、Apache Storm <a href="/design-notes/cases/ch13/#ref-8">[8]</a>、Apache Kafka <a href="/design-notes/cases/ch13/#ref-9">[9]</a>等。由于所有这些主题都需要特定的领域知识，我们在这里不展开详细讨论。</p>
-</li>
-</ul>
+<p>实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。</p>
+<p>新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce <a href="/design-notes/cases/ch13/#ref-6">[6]</a>、Spark Streaming <a href="/design-notes/cases/ch13/#ref-7">[7]</a>、Storm <a href="/design-notes/cases/ch13/#ref-8">[8]</a> 和 Kafka <a href="/design-notes/cases/ch13/#ref-9">[9]</a>。每一种都有专门的使用场景，这里不再展开。</p>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
 <h2 id="part-15">参考材料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
 </h2>
-<p>预打查询的生命周期：</p>
-<p>我们如何构建 Prefixy：一个用于驱动自动补全的可扩展前缀搜索服务：</p>
-<p>前缀哈希树：一种基于分布式哈希表的索引数据结构：</p>
-<p>维基百科：https://en.wikipedia.org/wiki/MongoDB</p>
-<p>常见问题：https://www.unicode.org/faq/basic_q.html</p>
-<p>流媒体：https://spark.apache.org/streaming/</p>
-<p>阿帕奇风暴：https://storm.apache.org/</p>
-<p>阿帕奇卡夫卡：https://kafka.apache.org/documentation/</p>
+<p><span id="ref-1">[1]</span> <a href="https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/">The Life of a Typeahead Query</a></p>
+<p><span id="ref-2">[2]</span> <a href="https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1">How We Built Prefixy: A Scalable Prefix Search Service for Powering Autocomplete</a></p>
+<p><span id="ref-3">[3]</span> <a href="https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf">Prefix Hash Tree An Indexing Data Structure over Distributed Hash Tables</a></p>
+<p><span id="ref-4">[4]</span> <a href="https://en.wikipedia.org/wiki/MongoDB">MongoDB wikipedia</a></p>
+<p><span id="ref-5">[5]</span> <a href="https://www.unicode.org/faq/basic_q.html">Unicode frequently asked questions</a></p>
+<p><span id="ref-6">[6]</span> <a href="https://hadoop.apache.org/">Apache hadoop</a></p>
+<p><span id="ref-7">[7]</span> <a href="https://spark.apache.org/streaming/">Spark streaming</a></p>
+<p><span id="ref-8">[8]</span> <a href="https://storm.apache.org/">Apache storm</a></p>
+<p><span id="ref-9">[9]</span> <a href="https://kafka.apache.org/documentation/">Apache kafka</a></p>
 
 </div>
 

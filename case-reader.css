@@ -91,6 +91,55 @@
   font-variant-numeric:tabular-nums;
 }
 .td-content a[href*="#fig-"]{white-space:nowrap}
+.td-content .case-article>blockquote.case-interview{
+  --interview-blue: #215b91;
+  --interview-teal: #11695d;
+  padding:.9rem 1.15rem;
+  background:color-mix(in srgb,#7eb4dc 9%,var(--bs-body-bg));
+  border:0;
+  border-inline-start:3px solid #90b8d7;
+  border-radius:0 .45rem .45rem 0;
+  margin:1.05rem 0;
+  color:var(--bs-body-color);
+  font-size:1em;line-height:1.8;
+}
+.td-content .case-article>.case-interview+.case-interview{
+  margin-top:-1.05rem;
+  border-top:1px solid color-mix(in srgb,#90b8d7 27%,transparent);
+  border-start-end-radius:0;
+}
+.td-content .case-article>.case-interview p{
+  padding-inline-start:4.15em;text-indent:-4.15em;
+  text-align:start;overflow-wrap:anywhere;margin:0;
+}
+.td-content .case-article>.case-interview p+p{margin-top:.45rem}
+.td-content .case-article>.case-interview p>strong:first-child{
+  display:inline-block;min-width:3.15em;
+  text-indent:0;color:var(--interview-blue);font-weight:650;
+}
+.td-content .case-article>.case-interview p+p>strong:first-child{color:var(--interview-teal)}
+.td-content .case-article>.case-interview code{white-space:normal;overflow-wrap:anywhere}
+[data-bs-theme=dark] .td-content .case-article>blockquote.case-interview{
+  --interview-blue:#9acaef;--interview-teal:#83d9c9;
+}
+.td-content .case-article>p.guide-table-caption{
+  text-indent:0;text-align:center;font-size:.92em;color:var(--bs-secondary-color);
+  margin:.6rem 0 1.4rem;line-height:1.6;
+}
+.td-content .case-article :is([id^=ref-],[id^=tbl-],[id^=part-],h2,h3,h4){scroll-margin-top:5rem}
+.td-content .case-article>p:has(>span[id^=ref-]){
+  text-indent:-2.55em;padding-inline-start:2.55em;line-height:1.65;
+  font-size:.93em;text-align:start;margin:.65rem 0;
+}
+.td-content .case-article span[id^=ref-]{display:inline-block;width:2.25em;text-indent:0;font-variant-numeric:tabular-nums}
+.td-content .case-article>h4+h4{margin-top:1rem}
+@media(max-width:680px){
+  .td-content .case-article>blockquote.case-interview{padding:.75rem .85rem}
+  .td-content .case-article>.case-interview p{padding:0;text-indent:0}
+  .td-content .case-article>h4{margin-top:1.75rem}
+  .td-content .case-article>h3{margin-top:2rem}
+  .td-content .case-article>p{line-height:1.9}
+}
 @media(max-width:680px){
   .td-content #practice + p + .td-table-scroll tr > :is(th,td) {
     padding:.65rem .55rem;

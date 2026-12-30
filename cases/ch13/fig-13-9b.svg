@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 540 180" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="name description">
+<title id="name">离线构建新树，在线查询复用已加载的快照。</title><desc id="description">**从频次表到在线建议。** 后台进程用这些频次算出各前缀的热门词，保存整棵树的快照。查询服务从内存读取，就不用在用户每次按键时重算一遍。</desc>
+<defs>
+<marker id="245d98" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#245d98"/></marker>
+<marker id="087362" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#087362"/></marker>
+<marker id="694493" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#694493"/></marker>
+<marker id="995916" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#995916"/></marker>
+<marker id="465f76" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#465f76"/></marker>
+</defs>
+<rect x="1" y="1" width="538" height="178" rx="14" fill="#ffffff" stroke="#dee8f0" stroke-width="1.25"/>
+<circle cx="91" cy="57" r="32" fill="#f2f6fa" stroke="#c8d6e0" stroke-width="1.35"/>
+<g transform="translate(91 57) scale(1) translate(-16 -16)" stroke="#465f76" stroke-width="2.35"><rect x="0" y="2" width="32" height="12" rx="3"/><rect x="0" y="19" width="32" height="12" rx="3"/><path d="M6 8h1m5 0h1m7 0h6M6 25h1m5 0h1m7 0h6"/></g>
+<text x="91" y="114" dy=".35em" fill="#465f76" font-size="18" font-weight="650">后台进程</text>
+<text x="91" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">计算热门建议</text>
+<path d="M128 57h104" stroke="#087362" stroke-width="2" marker-end="url(#087362)"/>
+<text x="180.0" y="38" dy=".35em" fill="#087362" font-size="16" font-weight="400">持久化</text>
+<circle cx="270" cy="57" r="32" fill="#e6f7f2" stroke="#a3d8cd" stroke-width="1.35"/>
+<g transform="translate(270 57) scale(1) translate(-16 -16)" stroke="#087362" stroke-width="2.35"><ellipse cx="16" cy="6" rx="14" ry="5"/><path d="M2 6v20a14 5 0 0 0 28 0V6M2 16a14 5 0 0 0 28 0"/></g>
+<text x="270" y="114" dy=".35em" fill="#087362" font-size="18" font-weight="650">前缀树数据库</text>
+<text x="270" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">保存完整快照</text>
+<path d="M307 57h104" stroke="#087362" stroke-width="2" marker-end="url(#087362)"/>
+<text x="359.0" y="38" dy=".35em" fill="#087362" font-size="16" font-weight="400">定期加载</text>
+<circle cx="449" cy="57" r="32" fill="#f2f6fa" stroke="#c8d6e0" stroke-width="1.35"/>
+<g transform="translate(449 57) scale(1) translate(-16 -16)" stroke="#465f76" stroke-width="2.35"><path d="M1 9l15-8 15 8-15 8zM1 16l15 8 15-8M1 23l15 8 15-8"/></g>
+<text x="449" y="114" dy=".35em" fill="#465f76" font-size="18" font-weight="650">前缀树缓存</text>
+<text x="449" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">响应在线查询</text>
+</svg>

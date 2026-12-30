@@ -12,7 +12,7 @@
 <h2 id="powers-of-two">2 的幂<a class="td-heading-self-link" href="#powers-of-two" aria-label="链接到此标题"></a>
 </h2>
 <p>分布式系统处理的数据量可能大得惊人，算起来却还是要从最基本的单位入手。要算对，关键是弄清楚数据量的单位和 2 的幂之间的关系。一个字节（byte）由 8 个比特（bit，位）组成。一个 ASCII 字符在内存中占一个字节，也就是 8 位。<a href="/design-notes/cases/ch2/#tbl-2-1">表 2-1</a>列出了常用的数据量单位。</p>
-<p><strong>表 2-1.</strong> 以 2 的幂表示常用的数据量单位。</p>
+<p id="tbl-2-1" class="guide-table-caption"><strong>表 2-1.</strong> 以 2 的幂表示常用的数据量单位。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -64,7 +64,7 @@
 <h2 id="latency">每个程序员都该知道的延迟数据<a class="td-heading-self-link" href="#latency" aria-label="链接到此标题"></a>
 </h2>
 <p>谷歌的迪恩博士在 2010 年列出了一些典型计算机操作的耗时 <a href="/design-notes/cases/ch2/#ref-1">[1]</a>，见<a href="/design-notes/cases/ch2/#tbl-2-2">表 2-2</a>。随着计算机性能不断提高，其中有些数字已经过时。不过，拿它们来比较各种操作的快慢，还是很有用的。</p>
-<p><strong>表 2-2.</strong> 常见计算机操作的耗时（2010 年）。</p>
+<p id="tbl-2-2" class="guide-table-caption"><strong>表 2-2.</strong> 常见计算机操作的耗时（2010 年）。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -139,20 +139,18 @@
 <p>谷歌的一位软件工程师做了一个工具，把迪恩博士列出的延迟数据画了出来。这个工具还考虑了各项操作的耗时如何随年份变化。<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>展示的是 2020 年的情况 <a href="/design-notes/cases/ch2/#ref-3">[3]</a>。</p>
 <figure id="fig-2-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="2-1">
   <img src="/design-notes/cases/ch2/fig-2-1.svg" alt="常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 2-1</span> <span class="td-fig-caption">常见操作的延迟（2020 年）。从左上到右下，黑、蓝、绿、红四组中，每个小方格分别代表 1 ns、100 ns、10 µs 和 1 ms。</span></figcaption>
-</figure><p>从<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>可以得出几点结论。</p>
-<ul>
-<li>内存快，磁盘慢。</li>
-<li>尽量避免磁盘寻道。</li>
-<li>简单的压缩算法运行得很快。</li>
-<li>条件允许时，先压缩数据，再通过互联网发送。</li>
-<li>数据中心通常分布在不同地区，数据在它们之间传输需要时间。</li>
-</ul>
+</figure><p>把<a href="/design-notes/cases/ch2/#fig-2-1">图 2-1</a>里的延迟数字放进一次真实请求中，就能看出它们怎样影响设计。假设要从磁盘读出一份数据，再把它发给另一个地区的用户，可以沿途问三个问题。</p>
+<ol>
+<li><strong>数据从哪里读？</strong> 访问内存比访问磁盘快得多，频繁的磁盘寻道尤其耗时。能复用内存中的数据，就少做一次磁盘访问。</li>
+<li><strong>发送前要不要压缩？</strong> 简单的压缩算法运行很快。如果少传一些字节节省的时间超过压缩和解压的耗时，就值得在通过互联网发送前先压缩数据。</li>
+<li><strong>数据要走多远？</strong> 数据中心往往分布在不同地区。即便两端的处理都很快，跨地区传输本身仍然要花时间。</li>
+</ol>
 <h2 id="availability">可用性指标<a class="td-heading-self-link" href="#availability" aria-label="链接到此标题"></a>
 </h2>
 <p><strong>高可用性</strong> 是指系统能在预期的很长一段时间里持续运行的能力。可用性用百分比表示，100% 意味着服务一次也没有停过。大多数服务的可用性介于 99% 和 100% 之间。</p>
 <p>服务提供商常用到一个术语，叫作 <strong>服务等级协议</strong>（Service Level Agreement，SLA）。这是你作为服务提供商与客户签订的协议，里面正式约定了你所提供的服务在多大比例的时间里能正常运行。亚马逊 <a href="/design-notes/cases/ch2/#ref-4">[4]</a>、谷歌 <a href="/design-notes/cases/ch2/#ref-5">[5]</a> 和微软 <a href="/design-notes/cases/ch2/#ref-6">[6]</a> 等云服务商在协议中承诺的可用性达到了 99.9% 或更高。</p>
 <p>人们习惯用“几个 9”来描述服务的可用性。9 越多，可用性越高。<a href="/design-notes/cases/ch2/#tbl-2-3">表 2-3</a>列出了不同可用性水平对应的预计停机时间。</p>
-<p><strong>表 2-3.</strong> 不同可用性水平对应的停机时间。</p>
+<p id="tbl-2-3" class="guide-table-caption"><strong>表 2-3.</strong> 不同可用性水平对应的停机时间。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -214,7 +212,7 @@
 </ul>
 <h3 id="qps">每秒要处理多少次发推请求？<a class="td-heading-self-link" href="#qps" aria-label="链接到此标题"></a>
 </h3>
-<p>先算出日活跃用户数（DAU），再估算每秒请求数（QPS）的平均值和峰值。</p>
+<p>先把月活跃用户数换算成日活跃用户数（DAU）。每位日活跃用户平均发 2 条推文，两者相乘就是一天的写入量。一天有 24 × 3,600 秒，把写入量均摊到每一秒，得到平均发推请求数（QPS）。为了给繁忙时段留出余量，这里假设峰值是平均值的两倍。</p>
 <ul>
 <li><strong>日活跃用户数</strong> = 3 亿 × 50% = 1.5 亿。</li>
 <li><strong>平均发推 QPS</strong> = 1.5 亿 × 2 ÷ 24 ÷ 3,600 ≈ 3,500 次/秒。</li>
@@ -228,7 +226,7 @@
 <li>正文占 140 字节。</li>
 <li>若附有媒体文件，媒体文件平均占 1 MB。</li>
 </ul>
-<p>据此可以估算出每天新增的媒体文件有多大，以及保留 5 年需要多少空间。</p>
+<p>每天约有 3 亿条新推文，其中只有十分之一带有媒体文件，也就是每天新增约 3,000 万份媒体内容。这里单独估算媒体存储，因此式子里只用到平均 1 MB 的媒体大小。标识符和正文需要的空间可以另算。</p>
 <ul>
 <li><strong>每天新增的媒体数据量</strong> = 1.5 亿 × 2 × 10% × 1 MB = 30 TB。</li>
 <li><strong>5 年的媒体存储量</strong> = 30 TB × 365 × 5 ≈ 55 PB。</li>

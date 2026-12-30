@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 540 180" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="name description">
+<title id="name">下载阶段，地址需要经过主机名解析才能变成网页。</title><desc id="description">**先跟着网址走。** 在发出下载请求之前，调度器处理的是地址。只有下载器取回页面，后面的组件才有正文可以分析。</desc>
+<defs>
+<marker id="245d98" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#245d98"/></marker>
+<marker id="087362" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#087362"/></marker>
+<marker id="694493" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#694493"/></marker>
+<marker id="995916" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#995916"/></marker>
+<marker id="465f76" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10L2.5 5Z" fill="#465f76"/></marker>
+</defs>
+<rect x="1" y="1" width="538" height="178" rx="14" fill="#ffffff" stroke="#dee8f0" stroke-width="1.25"/>
+<circle cx="91" cy="57" r="32" fill="#f2f6fa" stroke="#c8d6e0" stroke-width="1.35"/>
+<g transform="translate(91 57) scale(1) translate(-16 -16)" stroke="#465f76" stroke-width="2.35"><path d="M1 5h30M1 27h30"/><rect x="0" y="10" width="8" height="12" rx="1"/><rect x="12" y="10" width="8" height="12" rx="1"/><rect x="24" y="10" width="8" height="12" rx="1"/></g>
+<text x="91" y="114" dy=".35em" fill="#465f76" font-size="18" font-weight="650">待抓取队列</text>
+<text x="91" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">存放种子地址</text>
+<path d="M128 57h104" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="180.0" y="38" dy=".35em" fill="#245d98" font-size="16" font-weight="400">取出URL</text>
+<circle cx="270" cy="57" r="32" fill="#edf5ff" stroke="#b3cde9" stroke-width="1.35"/>
+<g transform="translate(270 57) scale(1) translate(-16 -16)" stroke="#245d98" stroke-width="2.35"><rect x="0" y="2" width="32" height="12" rx="3"/><rect x="0" y="19" width="32" height="12" rx="3"/><path d="M6 8h1m5 0h1m7 0h6M6 25h1m5 0h1m7 0h6"/></g>
+<text x="270" y="114" dy=".35em" fill="#245d98" font-size="18" font-weight="650">下载器</text>
+<text x="270" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">查询DNS</text>
+<path d="M307 57h104" stroke="#245d98" stroke-width="2" marker-end="url(#245d98)"/>
+<text x="359.0" y="38" dy=".35em" fill="#245d98" font-size="16" font-weight="400">下载</text>
+<circle cx="449" cy="57" r="32" fill="#f2f6fa" stroke="#c8d6e0" stroke-width="1.35"/>
+<g transform="translate(449 57) scale(1) translate(-16 -16)" stroke="#465f76" stroke-width="2.35"><rect x="1" y="1" width="12" height="12" rx="2"/><rect x="19" y="1" width="12" height="12" rx="2"/><rect x="1" y="19" width="12" height="12" rx="2"/><rect x="19" y="19" width="12" height="12" rx="2"/></g>
+<text x="449" y="114" dy=".35em" fill="#465f76" font-size="18" font-weight="650">HTML页面</text>
+<text x="449" y="145" dy=".35em" fill="#465f76" font-size="16" font-weight="400">准备解析正文</text>
+</svg>
