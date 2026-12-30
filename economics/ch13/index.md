@@ -97,6 +97,7 @@ Caroline的目标是使其企业的利润尽可能地多。
 {.econ-body}
 
 图13-1总结了这种差别。要注意的是，由于会计师忽略了隐性成本，所以，会计利润通常大于经济利润。从经济学家的角度看，要使企业有利可图，总收益必须弥补全部机会成本，包括显性成本与隐性成本。
+{.econ-body}
 
 
 
@@ -137,17 +138,18 @@ Caroline的目标是使其企业的利润尽可能地多。
 ### 13.2.1 生产函数
 
 表13-1显示了Caroline的工厂每小时生产的糕点量如何取决于工人的数量。正如你在前两列中看到的，如果工厂中没有工人，Caroline生产不出糕点；当有1个工人时，她生产50块糕点；当有2个工人时，她生产90块糕点，等等。图13-2（a）是根据这两列数字画出的图形。横轴是工人的数量，纵轴是所生产的糕点的数量。投入量（工人）与产量（糕点）之间的这种关系被称为生产函数（production function）。
+{.econ-body}
 
 
 
 
 <figure id="fig-a301-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a301-0.svg?v=b9b77320ae" target="_blank" rel="noopener" title="放大查看生产函数与总成本　·　PDF 301">
+  <a href="/design-notes/economics/ch13/a301-0.svg?v=04dd5e2eab" target="_blank" rel="noopener" title="放大查看表 13-1　生产函数与总成本：Caroline 的糕点厂　·　PDF 301">
     
-    <img src="/design-notes/economics/ch13/a301-0.svg?v=b9b77320ae" width="560" height="462" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与总成本　·　PDF 301">
+    <img src="/design-notes/economics/ch13/a301-0.svg?v=04dd5e2eab" width="560" height="462" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 13-1　生产函数与总成本：Caroline 的糕点厂　·　PDF 301">
     
   </a>
-  <figcaption>生产函数与总成本　·　PDF 301</figcaption>
+  <figcaption>表 13-1　生产函数与总成本：Caroline 的糕点厂　·　PDF 301</figcaption>
 </figure>
 
 
@@ -165,18 +167,18 @@ Caroline的目标是使其企业的利润尽可能地多。
 
 
 <figure id="fig-a302-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a302-0.svg?v=e8bff39b73" target="_blank" rel="noopener" title="放大查看生产函数与总成本曲线　·　PDF 302">
+  <a href="/design-notes/economics/ch13/a302-0.svg?v=e8bff39b73" target="_blank" rel="noopener" title="放大查看图 13-2　Caroline 的生产函数和总成本曲线　·　PDF 302">
     
-    <img src="/design-notes/economics/ch13/a302-0.svg?v=e8bff39b73" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="生产函数与总成本曲线　·　PDF 302">
+    <img src="/design-notes/economics/ch13/a302-0.svg?v=e8bff39b73" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 13-2　Caroline 的生产函数和总成本曲线　·　PDF 302">
     
   </a>
-  <figcaption>生产函数与总成本曲线　·　PDF 302</figcaption>
+  <figcaption>图 13-2　Caroline 的生产函数和总成本曲线　·　PDF 302</figcaption>
 </figure>
 
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 302 页</span></header>
-  <p>（a）幅中的生产函数表示所雇用的工人数量和产量之间的关系。这里雇用的工人数量（横轴）取自表13-1第一列，产量（纵轴）取自表13-1第二列。随着工人数量增加，生产函数变得平坦，这反映了边际产量递减。（b）幅中总成本曲线表示产量与生产总成本之间的关系。这里产量（横轴）取自表13q第二列，总成本（纵轴）取自第六列。由于边际产量递减，随着产量增加，总成本曲线变得越来越陡峭。</p>
+  <p>（a）幅中的生产函数表示所雇用的工人数量和产量之间的关系。这里雇用的工人数量（横轴）取自表13-1第一列，产量（纵轴）取自表13-1第二列。随着工人数量增加，生产函数变得平坦，这反映了边际产量递减。（b）幅中总成本曲线表示产量与生产总成本之间的关系。这里产量（横轴）取自表13-1第二列，总成本（纵轴）取自第六列。由于边际产量递减，随着产量增加，总成本曲线变得越来越陡峭。</p>
 
 </aside>
 
@@ -187,7 +189,7 @@ Caroline的目标是使其企业的利润尽可能地多。
 第1章的经济学十大原理之一是，理性人考虑边际量。正如我们将在以后几章中看到的，这个思想是理解企业决定雇用多少工人和生产多少产量的关键。为了理解这些决策，表13-1的第三列给出了一个工人的边际产量。生产过程中任何一种投入的边际产量（marginal product）是增加一单位投入所引起的产量增加。当工人数量从1个增加到2个时，糕点产量从50块增加到90块，因此，第二个工人的边际产量是40块糕点。而且，当工人数量从2个增加到3个时，糕点产量从90块增加到120块，因此，第三个工人的边际产量是30块糕点。在该表中，边际产量标在两行的中间，因为它代表当工人数量从一个水平增加到另一个水平时产量的变动。
 {.econ-body}
 
-要注意的是，随着工人数量的增加，工人的边际产量减少。第二个工人的边际产量是40块糕点，第三个工人的边际产量是30块糕点，而第四个工人的边际产量是20块糕点。这个特征被称为边际产量递减（dimini·shing marginal product）。开始当只雇用少数工人时，工人容易使用到Caroline厨房的设备。随着工人数量增加，增加的工人不得不与别人共同使用设备，而且在较为拥挤的条件下工作。最后，厨房非常拥挤，以至于工人开始相互妨碍。因此，当雇用的工人越来越多时，每个增加的工人对生产糕点的贡献就越来越小了。
+要注意的是，随着工人数量的增加，工人的边际产量减少。第二个工人的边际产量是40块糕点，第三个工人的边际产量是30块糕点，而第四个工人的边际产量是20块糕点。这个特征被称为边际产量递减（diminishing marginal product）。开始当只雇用少数工人时，工人容易使用到Caroline厨房的设备。随着工人数量增加，增加的工人不得不与别人共同使用设备，而且在较为拥挤的条件下工作。最后，厨房非常拥挤，以至于工人开始相互妨碍。因此，当雇用的工人越来越多时，每个增加的工人对生产糕点的贡献就越来越小了。
 {.econ-body}
 
 边际产量递减也反映在图13-2中。生产函数的斜率（“向上量比向前量”）告诉我们在每增加一个劳动投入（“向前量”）时，Caroline糕点产量的变动（“向上量”）。这就是说，生产函数的斜率衡量一个工人的边际产量。随着工人数量的增加，工人的边际产量减少了，生产函数变得越来越平坦。
@@ -196,6 +198,7 @@ Caroline的目标是使其企业的利润尽可能地多。
 ### 13.2.2 从生产函数到总成本曲线
 
 表13-1的最后三列表示Caroline生产糕点的成本。在这个例子中，Caroline工厂的成本是每小时30美元，工人的成本是每小时10美元。如果她雇用一个工人，她的总成本是每小时40美元；如果她雇用两个工人，她的总成本是每小时50美元；以此类推。该表用这种信息显示了Caroline雇用的工人数量如何与她生产的糕点量和她的生产总成本相关。
+{.econ-body}
 
 在以下几章中我们的目的是研究企业的生产和定价决策。对于这个目的来说，表13-1中最重要的关系是产量（第二列）和总成本（第六列）之间的关系。图13-2（b）以横轴表示产量，纵轴表示总成本，根据这两列数据画出了图形。这个图被称为总成本曲线。
 {.econ-body}
@@ -207,7 +210,7 @@ Caroline的目标是使其企业的利润尽可能地多。
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 303 页</span></header>
   <p><strong>边际产量</strong>　增加一单位投入所引起的产量增加。</p>
-<p><strong>边际产量递减</strong>　265一种投入的边际产量随着投入量增加而减少的特征。</p>
+<p><strong>边际产量递减</strong>　一种投入的边际产量随着投入量增加而减少的特征。</p>
 
 </aside>
 
@@ -221,12 +224,12 @@ Caroline的目标是使其企业的利润尽可能地多。
 
 
 <figure id="fig-a304-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a304-0.svg?v=5c3f289ed2" target="_blank" rel="noopener" title="放大查看成本的各种衡量指标　·　PDF 304">
+  <a href="/design-notes/economics/ch13/a304-0.svg?v=3f6e2946f3" target="_blank" rel="noopener" title="放大查看表 13-2　成本的各种衡量指标：Conrad 的咖啡店　·　PDF 304">
     
-    <img src="/design-notes/economics/ch13/a304-0.svg?v=5c3f289ed2" width="760" height="654" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成本的各种衡量指标　·　PDF 304">
+    <img src="/design-notes/economics/ch13/a304-0.svg?v=3f6e2946f3" width="760" height="654" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 13-2　成本的各种衡量指标：Conrad 的咖啡店　·　PDF 304">
     
   </a>
-  <figcaption>成本的各种衡量指标　·　PDF 304</figcaption>
+  <figcaption>表 13-2　成本的各种衡量指标：Conrad 的咖啡店　·　PDF 304</figcaption>
 </figure>
 
 
@@ -238,12 +241,12 @@ Caroline的总成本曲线的形状相似。具体而言就是，随着产量增
 
 
 <figure id="fig-a305-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a305-0.svg?v=4e3eceb660" target="_blank" rel="noopener" title="放大查看总成本曲线　·　PDF 305">
+  <a href="/design-notes/economics/ch13/a305-0.svg?v=1eb06aa773" target="_blank" rel="noopener" title="放大查看图 13-3　Conrad 的咖啡店的总成本曲线　·　PDF 305">
     
-    <img src="/design-notes/economics/ch13/a305-0.svg?v=4e3eceb660" width="710" height="485" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="总成本曲线　·　PDF 305">
+    <img src="/design-notes/economics/ch13/a305-0.svg?v=1eb06aa773" width="710" height="485" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 13-3　Conrad 的咖啡店的总成本曲线　·　PDF 305">
     
   </a>
-  <figcaption>总成本曲线　·　PDF 305</figcaption>
+  <figcaption>图 13-3　Conrad 的咖啡店的总成本曲线　·　PDF 305</figcaption>
 </figure>
 
 
@@ -252,7 +255,7 @@ Caroline的总成本曲线的形状相似。具体而言就是，随着产量增
 Conrad的总成本可以分为两类。一些成本不随着产量的变动而变动，称为固定成本（fixed costs）。固定成本是即使企业根本不生产也要发生的成本。Conrad的固定成本包括他所要支付的任何租金，因为无论Conrad生产多少咖啡，这种成本都是相同的。同样，如果Conrad需要雇用一个负责账目的簿记员，无论生产多少咖啡，这位簿记员的薪水也是固定成本。表13-2的第三列表示Conrad的固定成本，在这个例子中是每小时3美元。
 {.econ-body}
 
-企业的一些成本随着企业产量的变动而变动，称为可变成本（variablecosts）。Conrad的可变成本包括咖啡豆、牛奶、糖和纸杯的成本：Conrad制造的咖啡越多，他需要买的这些东西就越多。同样，如果Conrad必须多雇工人以便多生产咖啡，那么，这些工人的薪水也是可变成本。表的第四列表示Conrad的可变成本。如果他不生产，可变成本是零；如果生产1杯咖啡，可变成本是0.3美元；如果生产2杯咖啡，可变成本是0.8美元；以此类推。
+企业的一些成本随着企业产量的变动而变动，称为可变成本（variable costs）。Conrad的可变成本包括咖啡豆、牛奶、糖和纸杯的成本：Conrad制造的咖啡越多，他需要买的这些东西就越多。同样，如果Conrad必须多雇工人以便多生产咖啡，那么，这些工人的薪水也是可变成本。表的第四列表示Conrad的可变成本。如果他不生产，可变成本是零；如果生产1杯咖啡，可变成本是0.3美元；如果生产2杯咖啡，可变成本是0.8美元；以此类推。
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
@@ -275,17 +278,14 @@ Conrad的总成本可以分为两类。一些成本不随着产量的变动而�
 作为企业所有者，Conrad必须决定生产多少。这种决策的关键在于他的成本如何随着产量水平的变动而变动。在做出这种决策时，Conrad要问他的生产主管下面两个关于生产咖啡成本的问题：
 {.econ-body}
 
-·生产普通的一杯咖啡需要多少成本？
+- 生产普通的一杯咖啡需要多少成本？
 
-·多生产一杯咖啡需要多少成本？
+- 多生产一杯咖啡需要多少成本？
 
 虽然乍一看这两个问题似乎有相同的答案，但其实不然。这两个答案对于了解企业如何做出生产决策十分重要。
 {.econ-body}
 
-为了算出生产普通一单位产品的成本，我们用企业的成本除以产量。
-{.econ-body}
-
-例如，如果企业每小时生产2杯咖啡，它的总成本是3.8美元，则普通一杯咖啡的成本是3.8美元/2，即1.9美元。总成本除以产量称为平均总成本（average total cost）。由于总成本就是固定成本与可变成本之和，所以平均总成本可以表示为平均固定成本与平均可变成本之和。平均固定成本（average fixed cost）是固定成本除以产量，平均可变成本（average vari-able cost）是可变成本除以产量。
+为了算出生产普通一单位产品的成本，我们用企业的成本除以产量。例如，如果企业每小时生产2杯咖啡，它的总成本是3.8美元，则普通一杯咖啡的成本是3.8美元/2，即1.9美元。总成本除以产量称为平均总成本（average total cost）。由于总成本就是固定成本与可变成本之和，所以平均总成本可以表示为平均固定成本与平均可变成本之和。平均固定成本（average fixed cost）是固定成本除以产量，平均可变成本（average variable cost）是可变成本除以产量。
 {.econ-body}
 
 虽然平均总成本告诉了我们普通一单位产品的成本，但它没有告诉我们当企业改变其生产水平时总成本将如何变动。表13-2的最后一列表示当企业增加一单位产量时总成本的增加量。这个量称为边际成本（marginal cost）。例如，如果Conrad的产量从2杯增加到3杯，总成本从3.8美元增加到4.5美元，这样，第三杯咖啡的边际成本是4.5美元减去3.8美元，即0.7美元。在表13-2中，边际成本标在两行的中间，因为它代表随着产量从一个水平增加到另一个水平总成本的变动。
@@ -308,10 +308,6 @@ MC = ΔTC / ΔQ
 在这里，Δ 即希腊字母delta，代表变量的变动。这些公式表示如何从总成本中得出平均成本和边际成本。平均总成本告诉我们，如果总成本在所生产的所有单位中平均分摊，普通一单位产品的成本。边际成本告诉我们，多生产一单位产品引起的总成本增加。正如我们将在下一章中更充分地说明的，当决定向市场供给多少产品时，像Conrad这样的企业管理者需要记住平均总成本和边际成本的概念。
 {.econ-body}
 
-ATC = TC / Q
-
-MC = ΔTC / ΔQ
-
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 306 页</span></header>
   <p><strong>平均总成本</strong>　总成本除以产量。</p>
@@ -327,23 +323,26 @@ MC = ΔTC / ΔQ
 
 ### 13.3.3 成本曲线及其形状
 
-正如在前几章中我们在分析市场行为时发现供求图很有用一样，当分析企业行为时，我们将发现平均成本与边际成本图也是很有用的。图13-4用表13-2中的数据画出了Conrad的成本曲线。横轴代表企业产量，纵轴代表边际成本和平均成本。该图显示了四条曲线：平均总成本(ATC)、平均固定成本（AFC）、平均可变成本（AVC）以及边际成本（MC）。图中所示的Conrad的咖啡店的成本曲线与经济中许多企业的成本曲线有一些相同的特征。我们要特别考察其中三个特征：边际成本曲线的形状、平均总成本曲线的形状以及边际成本与平均总成本之间的关系。
+正如在前几章中我们在分析市场行为时发现供求图很有用一样，当分析企业行为时，我们将发现平均成本与边际成本图也是很有用的。图13-4用表13-2中的数据画出了Conrad的成本曲线。横轴代表企业产量，纵轴代表边际成本和平均成本。该图显示了四条曲线：平均总成本（ATC）、平均固定成本（AFC）、平均可变成本（AVC）以及边际成本（MC）。
+{.econ-body}
+
+图中所示的Conrad的咖啡店的成本曲线与经济中许多企业的成本曲线有一些相同的特征。我们要特别考察其中三个特征：边际成本曲线的形状、平均总成本曲线的形状以及边际成本与平均总成本之间的关系。
 {.econ-body}
 
 
 
 
 <figure id="fig-a307-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a307-0.svg?v=0154520c11" target="_blank" rel="noopener" title="放大查看平均成本与边际成本　·　PDF 307">
+  <a href="/design-notes/economics/ch13/a307-0.svg?v=0154520c11" target="_blank" rel="noopener" title="放大查看图 13-4　Conrad 的咖啡店的平均成本曲线和边际成本曲线　·　PDF 307">
     
-    <img src="/design-notes/economics/ch13/a307-0.svg?v=0154520c11" width="710" height="485" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="平均成本与边际成本　·　PDF 307">
+    <img src="/design-notes/economics/ch13/a307-0.svg?v=0154520c11" width="710" height="485" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 13-4　Conrad 的咖啡店的平均成本曲线和边际成本曲线　·　PDF 307">
     
   </a>
-  <figcaption>平均成本与边际成本　·　PDF 307</figcaption>
+  <figcaption>图 13-4　Conrad 的咖啡店的平均成本曲线和边际成本曲线　·　PDF 307</figcaption>
 </figure>
 
 
-递增的边际成本Conrad的边际成本随着产量的增加而上升。向上的斜率反映了边际产量递减的性质。当Conrad生产少量咖啡时，他的工人很少，许多设备没有得到利用。由于他可以轻而易举地把这些闲置的资源投入使用，额外增加一个工人的边际产量很大，而且额外增加一杯咖啡的边际成本很小。与此相反，当Conrad生产大量咖啡时，他的车间挤满了工人，而且大部分设备得到充分利用。Conrad可以增加工人来生产更多的咖啡，但新工人不得不在拥挤的条件下工作，而且可能不得不等待使用设备。因此，当咖啡产量已经相当高时，额外增加一个工人的边际产量很小，而且，额外增加一杯咖啡的边际成本很大。
+**递增的边际成本**　Conrad的边际成本随着产量的增加而上升。向上的斜率反映了边际产量递减的性质。当Conrad生产少量咖啡时，他的工人很少，许多设备没有得到利用。由于他可以轻而易举地把这些闲置的资源投入使用，额外增加一个工人的边际产量很大，而且额外增加一杯咖啡的边际成本很小。与此相反，当Conrad生产大量咖啡时，他的车间挤满了工人，而且大部分设备得到充分利用。Conrad可以增加工人来生产更多的咖啡，但新工人不得不在拥挤的条件下工作，而且可能不得不等待使用设备。因此，当咖啡产量已经相当高时，额外增加一个工人的边际产量很小，而且，额外增加一杯咖啡的边际成本很大。
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
@@ -356,7 +355,7 @@ MC = ΔTC / ΔQ
 <span id="page-a308" class="econ-anchor" aria-hidden="true"></span>
 
 
-U形平均总成本如图13-4所示，Conrad的平均总成本曲线是U形的。为了理解为什么是这样，要记住平均总成本是平均固定成本与平均可变成本之和。平均固定成本总是随着产量的增加而下降，因为固定成本被分摊到更多单位的产品上。由于边际产量递减，平均可变成本一般随着产量增加而增加。
+**U形平均总成本**　如图13-4所示，Conrad的平均总成本曲线是U形的。为了理解为什么是这样，要记住平均总成本是平均固定成本与平均可变成本之和。平均固定成本总是随着产量的增加而下降，因为固定成本被分摊到更多单位的产品上。由于边际产量递减，平均可变成本一般随着产量增加而增加。
 {.econ-body}
 
 平均总成本曲线反映了平均固定成本曲线和平均可变成本曲线的形状。在产量水平极低时，例如每小时生产1杯或2杯咖啡时，平均总成本很高，尽管平均可变成本低，但由于固定成本只分摊到少数几单位产品上，所以平均固定成本高。随着产量增加，固定成本分摊在越来越多的产品上。平均固定成本下降，开始下降得很快，以后越来越慢。结果，平均总成本也下降，直至企业产量达到每小时5杯咖啡为止，这时平均总成本下降到每杯1.3美元。但是，当企业每小时的产量超过6杯时，平均可变成本的增加开始起决定性作用，从而平均总成本开始上升。平均固定成本与平均可变成本之间的拉锯战使平均总成本曲线呈现为U形。
@@ -365,7 +364,7 @@ U形平均总成本如图13-4所示，Conrad的平均总成本曲线是U形的�
 U形曲线的底端对应着使平均总成本最小的产量。这种产量有时被称为企业的有效规模（efficient scale）。对Conrad来说，有效规模是每小时5杯或6杯咖啡。如果他的产量大于或小于这一数量，他的平均总成本就增加到1.3美元的最低值以上。在产量水平低于这一数量时，平均总成本高于1.3美元，因为固定成本分摊在少数产品上。在产量水平高于这一数量时，平均总成本高于1.3美元，因为投入品的边际产量大大递减了。在这一有效规模上，这两种力量的平衡使平均总成本达到最低。
 {.econ-body}
 
-边际成本和平均总成本之间的关系如果你看图13-4（或者回头看表13），你将发现乍一看会令人惊讶的东西。只要边际成本小于平均总成本，平均总成本就下降；只要边际成本大于平均总成本，平均总成本就上升。Conrad的成本曲线的这个特征不是由于该例中所用的特定数字产生的巧合：它对所有企业而言都是正确的。
+**边际成本和平均总成本之间的关系**　如果你看图13-4（或者回头看表13-2），你将发现乍一看会令人惊讶的东西。只要边际成本小于平均总成本，平均总成本就下降；只要边际成本大于平均总成本，平均总成本就上升。Conrad的成本曲线的这个特征不是由于该例中所用的特定数字产生的巧合：它对所有企业而言都是正确的。
 {.econ-body}
 
 为了说明其原因，考虑一个类比。平均总成本就像你的累积平均绩点，边际成本就像你下一门课将获得的成绩。如果你下一门课的成绩小于你的平均绩点，你的平均绩点就下降；如果你下一门课的成绩高于你的平均绩点，你的平均绩点就上升。平均成本与边际成本的数学关系和平均成绩与边际成绩的数学关系完全相同。
@@ -390,17 +389,18 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 {.econ-body}
 
 图13-5表示这种企业的成本曲线，包括平均总成本（ATC）、平均固定成本（AFC）、平均可变成本（AVC）和边际成本（MC）曲线。在产量水平较低时，企业经历了边际产量递增，而边际成本曲线下降。最后，企业开始经历边际产量递减，而边际成本曲线开始上升。边际产量的先递增与后递减的结合也使平均可变成本曲线呈现为U形。
+{.econ-body}
 
 
 
 
 <figure id="fig-a309-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a309-0.svg?v=9dfd7e840d" target="_blank" rel="noopener" title="放大查看典型的成本曲线　·　PDF 309">
+  <a href="/design-notes/economics/ch13/a309-0.svg?v=975cb8f044" target="_blank" rel="noopener" title="放大查看图 13-5　一个典型企业的成本曲线　·　PDF 309">
     
-    <img src="/design-notes/economics/ch13/a309-0.svg?v=9dfd7e840d" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="典型的成本曲线　·　PDF 309">
+    <img src="/design-notes/economics/ch13/a309-0.svg?v=975cb8f044" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 13-5　一个典型企业的成本曲线　·　PDF 309">
     
   </a>
-  <figcaption>典型的成本曲线　·　PDF 309</figcaption>
+  <figcaption>图 13-5　一个典型企业的成本曲线　·　PDF 309</figcaption>
 </figure>
 
 
@@ -441,12 +441,12 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 
 
 <figure id="fig-a310-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a310-0.svg?v=8d9ce1e4ea" target="_blank" rel="noopener" title="放大查看短期和长期平均总成本　·　PDF 310">
+  <a href="/design-notes/economics/ch13/a310-0.svg?v=3378b9921a" target="_blank" rel="noopener" title="放大查看图 13-6　短期与长期的平均总成本曲线　·　PDF 310">
     
-    <img src="/design-notes/economics/ch13/a310-0.svg?v=8d9ce1e4ea" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期和长期平均总成本　·　PDF 310">
+    <img src="/design-notes/economics/ch13/a310-0.svg?v=3378b9921a" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 13-6　短期与长期的平均总成本曲线　·　PDF 310">
     
   </a>
-  <figcaption>短期和长期平均总成本　·　PDF 310</figcaption>
+  <figcaption>图 13-6　短期与长期的平均总成本曲线　·　PDF 310</figcaption>
 </figure>
 
 
@@ -468,7 +468,7 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 
 ### 13.4.2 规模经济与规模不经济
 
-长期平均总成本曲线的形状传递了关于一个企业生产一种物品的生产过程的重要信息。具体而言，它告诉了我们成本如何随着一个企业的经营规模——即大小——而变动。当长期平均总成本随着产量增加而减少时，可以说存在规模经济（economies of scale）。当长期平均总成本随着产量增加而增加时，可以说存在规模不经济（diseconomies of scale）。当长期平均总成本不随产量变动而变动时，可以说存在规模收益不变（con-stant returns to scale)。正如我们在图13-6中看到的，福特公司在产量水平低时有规模经济，在产量处于中等水平时规模收益不变，在产量水平高时有规模不经济。
+长期平均总成本曲线的形状传递了关于一个企业生产一种物品的生产过程的重要信息。具体而言，它告诉了我们成本如何随着一个企业的经营规模——即大小——而变动。当长期平均总成本随着产量增加而减少时，可以说存在规模经济（economies of scale）。当长期平均总成本随着产量增加而增加时，可以说存在规模不经济（diseconomies of scale）。当长期平均总成本不随产量变动而变动时，可以说存在规模收益不变（constant returns to scale）。正如我们在图13-6中看到的，福特公司在产量水平低时有规模经济，在产量处于中等水平时规模收益不变，在产量水平高时有规模不经济。
 {.econ-body}
 
 什么会引起规模经济或规模不经济呢？规模经济的产生是因为较高的产量水平允许在工人中实现专业化，而专业化可以使工人更精通某一项工作。例如，如果福特公司雇用了大量工人并生产大量汽车，它就可以用现代化流水线生产来降低成本。规模不经济的产生可能由于任何一个大型组织中固有的协调问题。福特公司生产的汽车量越多，管理团队就变得越庞大，管理者在压低成本方面的效率就越低。
@@ -495,8 +495,7 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 亚当·斯密在其名著《国民财富的性质和原因的研究》中，描述了他参观一个针厂的情况。斯密所看到的工人之间的专业化及其引致的规模经济给他留下了深刻的印象。他写道：
 {.econ-body}
 
-一个人抽铁丝，另一个人拉直，第三个人截断，第四个人削尖，第五个人磨光顶端以便安装圆头；做圆头要求有两三道不同的工序；装圆头是一项专门的业务；把针涂白是另一项；甚至将针装进纸盒中也是一门手艺。
-{.econ-body}
+> 一个人抽铁丝，另一个人拉直，第三个人截断，第四个人削尖，第五个人磨光顶端以便安装圆头；做圆头要求有两三道不同的工序；装圆头是一项专门的业务；把针涂白是另一项；甚至将针装进纸盒中也是一门手艺。
 
 斯密说，由于这种专业化，针厂每个工人每天生产成千上万枚针。他得出的结论是，如果工人选择独立工作，而不是作为一个团队来工作，“那他们肯定不能每人每天制造出20枚针，或许连1枚也造不出来”。换句话说，由于专业化，大针厂可以比小针厂实现更高的人均产量和每枚针更低的平均成本。
 {.econ-body}
@@ -516,12 +515,12 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 
 
 <figure id="fig-a313-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch13/a313-0.svg?v=52c3ce633f" target="_blank" rel="noopener" title="放大查看成本概念汇总　·　PDF 313">
+  <a href="/design-notes/economics/ch13/a313-0.svg?v=e7b593f5b4" target="_blank" rel="noopener" title="放大查看表 13-3　成本的诸多类型的总结　·　PDF 313">
     
-    <img src="/design-notes/economics/ch13/a313-0.svg?v=52c3ce633f" width="830" height="510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="成本概念汇总　·　PDF 313">
+    <img src="/design-notes/economics/ch13/a313-0.svg?v=e7b593f5b4" width="830" height="510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 13-3　成本的诸多类型的总结　·　PDF 313">
     
   </a>
-  <figcaption>成本概念汇总　·　PDF 313</figcaption>
+  <figcaption>表 13-3　成本的诸多类型的总结　·　PDF 313</figcaption>
 </figure>
 
 
@@ -530,27 +529,20 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 
 ## 内容提要
 
-企业的目标是利润最大化，利润等于总收益减总成本。
-{.econ-body}
+- 企业的目标是利润最大化，利润等于总收益减总成本。
 
-分析企业的行为时，重要的是要包括生产的所有机会成本。一些机会成本是显性的，例如，企业支付给工人的工资。另一些则是隐性的，例如，企业所有者在其企业工作而不去找其他工作所放弃的工资。经济利润既考虑显性成本也考虑隐性成本，而会计利润只考虑显性成本。
-{.econ-body}
+- 分析企业的行为时，重要的是要包括生产的所有机会成本。一些机会成本是显性的，例如，企业支付给工人的工资。另一些则是隐性的，例如，企业所有者在其企业工作而不去找其他工作所放弃的工资。经济利润既考虑显性成本也考虑隐性成本，而会计利润只考虑显性成本。
 
-企业的成本反映其生产过程。随着投入量的增加，典型企业的生产函数变得更加平坦，这表现了边际产量递减的性质。因此，随着产量的增加，企业的总成本曲线变得更加陡峭。
-{.econ-body}
+- 企业的成本反映其生产过程。随着投入量的增加，典型企业的生产函数变得更加平坦，这表现了边际产量递减的性质。因此，随着产量的增加，企业的总成本曲线变得更加陡峭。
 
-企业的总成本可以分为固定成本和可变成本。固定成本是在企业改变产量时不变的成本。可变成本是在企业改变产量时改变的成本。
-{.econ-body}
+- 企业的总成本可以分为固定成本和可变成本。固定成本是在企业改变产量时不变的成本。可变成本是在企业改变产量时改变的成本。
 
-企业的总成本可以派生出成本的两种相关的衡量指标。平均总成本是总成本除<span id="page-a314" class="econ-anchor" aria-hidden="true"></span>
+- 企业的总成本可以派生出成本的两种相关的衡量指标。平均总成本是总成本除<span id="page-a314" class="econ-anchor" aria-hidden="true"></span>
 以产量。边际成本是产量增加一单位时总成本的增加量。
-{.econ-body}
 
-在分析企业行为时，画出平均总成本和边际成本的图形往往是有帮助的。对一个典型企业来说，边际成本随着产量增加而增加。平均总成本随着产量增加先下降，然后随着产量进一步增加而上升。边际成本曲线总是与平均总成本曲线相交于平均总成本的最低点。
-{.econ-body}
+- 在分析企业行为时，画出平均总成本和边际成本的图形往往是有帮助的。对一个典型企业来说，边际成本随着产量增加而增加。平均总成本随着产量增加先下降，然后随着产量进一步增加而上升。边际成本曲线总是与平均总成本曲线相交于平均总成本的最低点。
 
-一个企业的成本往往取决于所考虑的时间范围。特别是，许多成本在短期中是固定的，但在长期中是可变的。结果，当企业改变其产量水平时，短期中的平均总成本可以比长期中增加得更快。
-{.econ-body}
+- 一个企业的成本往往取决于所考虑的时间范围。特别是，许多成本在短期中是固定的，但在长期中是可变的。结果，当企业改变其产量水平时，短期中的平均总成本可以比长期中增加得更快。
 
 ## 关键概念
 
@@ -559,18 +551,29 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 ## 一、术语、人物与概念 {#review}
 
 <details class="recall">
-  <summary>本章术语速查 · 10 项</summary>
+  <summary>本章术语速查 · 21 项</summary>
   <div><ul>
 <li><a href="/design-notes/economics/ch13/#page-a298">总收益</a>　·　§ 13.1　·　PDF 298</li>
+<li><a href="/design-notes/economics/ch13/#page-a298">总成本</a>　·　§ 13.1　·　PDF 298</li>
+<li><a href="/design-notes/economics/ch13/#page-a298">利润</a>　·　§ 13.1　·　PDF 298</li>
+<li><a href="/design-notes/economics/ch13/#page-a299">显性成本</a>　·　§ 13.1　·　PDF 299</li>
 <li><a href="/design-notes/economics/ch13/#page-a299">隐性成本</a>　·　§ 13.1　·　PDF 299</li>
 <li><a href="/design-notes/economics/ch13/#page-a300">经济利润</a>　·　§ 13.1　·　PDF 300</li>
+<li><a href="/design-notes/economics/ch13/#page-a300">会计利润</a>　·　§ 13.1　·　PDF 300</li>
 <li><a href="/design-notes/economics/ch13/#page-a301">生产函数</a>　·　§ 13.2　·　PDF 301</li>
 <li><a href="/design-notes/economics/ch13/#page-a303">边际产量</a>　·　§ 13.2　·　PDF 303</li>
+<li><a href="/design-notes/economics/ch13/#page-a303">边际产量递减</a>　·　§ 13.2　·　PDF 303</li>
 <li><a href="/design-notes/economics/ch13/#page-a305">固定成本</a>　·　§ 13.3　·　PDF 305</li>
+<li><a href="/design-notes/economics/ch13/#page-a305">可变成本</a>　·　§ 13.3　·　PDF 305</li>
 <li><a href="/design-notes/economics/ch13/#page-a306">平均总成本</a>　·　§ 13.3　·　PDF 306</li>
+<li><a href="/design-notes/economics/ch13/#page-a306">平均固定成本</a>　·　§ 13.3　·　PDF 306</li>
+<li><a href="/design-notes/economics/ch13/#page-a306">平均可变成本</a>　·　§ 13.3　·　PDF 306</li>
 <li><a href="/design-notes/economics/ch13/#page-a306">边际成本</a>　·　§ 13.3　·　PDF 306</li>
-<li><a href="/design-notes/economics/ch13/#page-a304">平均与边际</a>　·　§ 13.3　·　PDF 304</li>
+<li><a href="/design-notes/economics/ch13/#page-a308">有效规模</a>　·　§ 13.3　·　PDF 308</li>
+<li><a href="/design-notes/economics/ch13/#page-a308">平均与边际</a>　·　§ 13.3　·　PDF 308</li>
 <li><a href="/design-notes/economics/ch13/#page-a311">规模经济</a>　·　§ 13.4　·　PDF 311</li>
+<li><a href="/design-notes/economics/ch13/#page-a311">规模不经济</a>　·　§ 13.4　·　PDF 311</li>
+<li><a href="/design-notes/economics/ch13/#page-a311">规模收益不变</a>　·　§ 13.4　·　PDF 311</li>
 </ul>
 </div>
 </details>
@@ -582,16 +585,27 @@ U形曲线的底端对应着使平均总成本最小的产量。这种产量有�
 
 ## 三、按原文顺序梳理的知识点 {#study-points}
 
-1. *核心* **总收益**　企业销售产出得到的金额。 [§ 13.1 · PDF 298](#page-a298)
-2. *核心* **隐性成本**　无需直接付款也会发生的机会成本。 [§ 13.1 · PDF 299](#page-a299)
-3. *核心* **经济利润**　总收益扣除显性成本与隐性成本。 [§ 13.1 · PDF 300](#page-a300)
-4. *核心* **生产函数**　描述投入数量与可生产的产量之间的关系。 [§ 13.2 · PDF 301](#page-a301)
-5. *核心* **边际产量**　增加一单位投入带来的额外产量。 [§ 13.2 · PDF 303](#page-a303)
-6. *核心* **固定成本**　产量变化时保持不变的成本。 [§ 13.3 · PDF 305](#page-a305)
-7. *核心* **平均总成本**　总成本除以产量，等于平均固定成本加平均可变成本。 [§ 13.3 · PDF 306](#page-a306)
-8. *核心* **边际成本**　增加一单位产量引起的成本增量。 [§ 13.3 · PDF 306](#page-a306)
-9. *核心* **平均与边际**　边际成本低于平均总成本时，平均总成本下降。 [§ 13.3 · PDF 304](#page-a304)
-10. *核心* **规模经济**　产量提高时，长期平均总成本下降。 [§ 13.4 · PDF 311](#page-a311)
+1. *核心* **总收益**　销售产品获得的金额，等于价格乘以销量。 [§ 13.1 · PDF 298](#page-a298)
+2. *核心* **总成本**　企业用于生产的投入品的市场价值。 [§ 13.1 · PDF 298](#page-a298)
+3. *核心* **利润**　总收益减去总成本。 [§ 13.1 · PDF 298](#page-a298)
+4. *核心* **显性成本**　需要企业支出货币的投入成本。 [§ 13.1 · PDF 299](#page-a299)
+5. *核心* **隐性成本**　不需要企业支出货币的投入成本。 [§ 13.1 · PDF 299](#page-a299)
+6. *核心* **经济利润**　总收益减总成本，包括显性成本与隐性成本。 [§ 13.1 · PDF 300](#page-a300)
+7. *核心* **会计利润**　总收益减总显性成本。 [§ 13.1 · PDF 300](#page-a300)
+8. *核心* **生产函数**　用于生产一种物品的投入量与该物品产量之间的关系。 [§ 13.2 · PDF 301](#page-a301)
+9. *核心* **边际产量**　增加一单位投入所引起的产量增加。 [§ 13.2 · PDF 303](#page-a303)
+10. *核心* **边际产量递减**　一种投入的边际产量随着投入量增加而减少的特征。 [§ 13.2 · PDF 303](#page-a303)
+11. *核心* **固定成本**　不随着产量变动而变动的成本。 [§ 13.3 · PDF 305](#page-a305)
+12. *核心* **可变成本**　随着产量变动而变动的成本。 [§ 13.3 · PDF 305](#page-a305)
+13. *核心* **平均总成本**　总成本除以产量，等于平均固定成本加平均可变成本。 [§ 13.3 · PDF 306](#page-a306)
+14. *核心* **平均固定成本**　固定成本除以产量。 [§ 13.3 · PDF 306](#page-a306)
+15. *核心* **平均可变成本**　可变成本除以产量。 [§ 13.3 · PDF 306](#page-a306)
+16. *核心* **边际成本**　每多生产一单位增加的成本，MC = ΔTC / ΔQ。 [§ 13.3 · PDF 306](#page-a306)
+17. *核心* **有效规模**　使平均总成本最小的产量。 [§ 13.3 · PDF 308](#page-a308)
+18. *核心* **平均与边际**　边际成本低于平均总成本时，平均总成本下降。高于它时，平均总成本上升。 [§ 13.3 · PDF 308](#page-a308)
+19. *核心* **规模经济**　长期平均总成本随产量增加而减少的特性。 [§ 13.4 · PDF 311](#page-a311)
+20. *核心* **规模不经济**　长期平均总成本随产量增加而增加的特性。 [§ 13.4 · PDF 311](#page-a311)
+21. *核心* **规模收益不变**　长期平均总成本在产量变动时保持不变的特性。 [§ 13.4 · PDF 311](#page-a311)
 
 <details class="recall">
   <summary>回到原书 · 小节、专栏与案例</summary>

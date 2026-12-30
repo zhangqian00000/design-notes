@@ -30,17 +30,20 @@
 竞争市场（competitive market）有时称为完全竞争市场，它有两个特征：
 {.econ-body}
 
-·市场上有许多买者和许多卖者。
+- 市场上有许多买者和许多卖者。
 
-·各个卖者提供的物品大体上是相同的。
+- 各个卖者提供的物品大体上是相同的。
 
-由于以上这些条件，市场上任何一个买者或卖者的行为对市场价格的影响都可以忽略不计。每一个买者和卖者都把市场价格作为既定的。例如，考虑牛奶市场。没有一个牛奶消费者可以影响牛奶价格，因为相对于市场规模，每个买者购买的量都很小。同样，每个牛奶场主对价格的控制都是有限的，因为有许多其他卖者在提供基本相同的牛奶。由于每个卖者都可以在现行价格时卖出他想卖的所有量，所以，他没有什么理由收取较低价格，而且，如果他收取较高价格，买者就会到其他地方购买。在竞争市场上，买者和卖者必须接受市场决定的价格，因而被称为价格接受者。
+由于以上这些条件，市场上任何一个买者或卖者的行为对市场价格的影响都可以忽略不计。每一个买者和卖者都把市场价格作为既定的。
+{.econ-body}
+
+例如，考虑牛奶市场。没有一个牛奶消费者可以影响牛奶价格，因为相对于市场规模，每个买者购买的量都很小。同样，每个牛奶场主对价格的控制都是有限的，因为有许多其他卖者在提供基本相同的牛奶。由于每个卖者都可以在现行价格时卖出他想卖的所有量，所以，他没有什么理由收取较低价格，而且，如果他收取较高价格，买者就会到其他地方购买。在竞争市场上，买者和卖者必须接受市场决定的价格，因而被称为价格接受者。
 {.econ-body}
 
 除了上述竞争的两个条件之外，有时也把下面的第三个条件作为完全竞争市场的特征：
 {.econ-body}
 
-·企业可以自由地进入或退出市场。
+- 企业可以自由地进入或退出市场。
 
 例如，如果任何一个人都可以决定开一个牛奶场，而且任何一个现有牛奶场主都可以决定离开牛奶行业，那么，牛奶行业就满足了这个条件。对竞争企业的许多分析并不需要自由进入和退出的假设，因为这个条件对企业成为价格接受者并不是必要的。但正如我们在本章后面要说明的，如果竞争市场上存在自由进入与退出，那么，这就是一种影响长期均衡的强大力量。
 {.econ-body}
@@ -65,29 +68,30 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 表14-1表示Vaca家庭牛奶场的收益。前两列表示牛奶场的产量和出售其产品的价格。第三列是牛奶场的总收益。该表假设牛奶的价格是每加仑6美元，因此，总收益就是6美元乘以加仑量。
+{.econ-body}
 
 
 
 
 <figure id="fig-a320-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a320-0.svg?v=da6fbac285" target="_blank" rel="noopener" title="放大查看竞争企业的总收益、平均收益和边际收益　·　PDF 320">
+  <a href="/design-notes/economics/ch14/a320-0.svg?v=21af662692" target="_blank" rel="noopener" title="放大查看表 14-1　竞争企业的总收益、平均收益和边际收益　·　PDF 320">
     
-    <img src="/design-notes/economics/ch14/a320-0.svg?v=da6fbac285" width="472" height="510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的总收益、平均收益和边际收益　·　PDF 320">
+    <img src="/design-notes/economics/ch14/a320-0.svg?v=21af662692" width="472" height="510" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 14-1　竞争企业的总收益、平均收益和边际收益　·　PDF 320">
     
   </a>
-  <figcaption>竞争企业的总收益、平均收益和边际收益　·　PDF 320</figcaption>
+  <figcaption>表 14-1　竞争企业的总收益、平均收益和边际收益　·　PDF 320</figcaption>
 </figure>
 
 
 正如我们在上一章中分析成本时平均与边际的概念很有用一样，在分析收益时，这些概念也是很有用的。为了说明这些概念告诉了我们什么，考虑以下两个问题：
 {.econ-body}
 
-．牛奶场从普通1加仑牛奶中得到了多少收益？
-{.econ-body}
+- 牛奶场从普通1加仑牛奶中得到了多少收益？
 
-·如果牛奶场多生产1加仑牛奶，它能得到多少额外收益？
+- 如果牛奶场多生产1加仑牛奶，它能得到多少额外收益？
 
 表14-1中的后两列回答了这两个问题。
+{.econ-body}
 
 表的第四列表示平均收益（average revenue），平均收益是总收益（第三列）除以产量（第一列）。平均收益告诉我们企业从销售的普通一单位中得到了多少收益。在表14-1中，你可以看出平均收益等于6美元，即1加仑牛奶的价格。这说明了一个不仅适用于竞争企业，而且也适用于其他企业的一般性结论：平均收益是总收益（P × Q）除以产量（Q）。因此，对所有企业而言，平均收益等于物品的价格。
 {.econ-body}
@@ -98,7 +102,7 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 320 页</span></header>
   <p><strong>平均收益</strong>　总收益除以销售量。</p>
-<p><strong>252边际收益</strong>　增加一单位销售量引起的总收益变动。</p>
+<p><strong>边际收益</strong>　增加一单位销售量引起的总收益变动。</p>
 
 </aside>
 
@@ -120,12 +124,12 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 <figure id="fig-a321-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a321-0.svg?v=5cac42ca35" target="_blank" rel="noopener" title="放大查看利润最大化的例子　·　PDF 321">
+  <a href="/design-notes/economics/ch14/a321-0.svg?v=344373b4a5" target="_blank" rel="noopener" title="放大查看表 14-2　利润最大化：一个数字实例　·　PDF 321">
     
-    <img src="/design-notes/economics/ch14/a321-0.svg?v=5cac42ca35" width="648" height="558" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="利润最大化的例子　·　PDF 321">
+    <img src="/design-notes/economics/ch14/a321-0.svg?v=344373b4a5" width="648" height="558" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="表 14-2　利润最大化：一个数字实例　·　PDF 321">
     
   </a>
-  <figcaption>利润最大化的例子　·　PDF 321</figcaption>
+  <figcaption>表 14-2　利润最大化：一个数字实例　·　PDF 321</figcaption>
 </figure>
 
 
@@ -133,53 +137,61 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 时，就实现了利润最大化，这时利润为7美元。
 {.econ-body}
 
-考察Vaca牛奶场决策的另一种方法是：Vaca可以通过比较每生产一单位牛奶的边际收益和边际成本来找出使利润最大化的产量。表14-2的第五列和第六列根据总收益和总成本的变动计算出了边际收益和边际成本，而且最后一列表示每多生产1加仑牛奶所引起的利润变动。牛奶场生产的第一加仑牛奶的边际收益为6美元，边际成本为2美元，因此，生产这1加仑牛奶增加了4美元利润（从一3美元到1美元）。生产的第二加仑的牛奶的边际收益为6美元，边际成本为3美元，因此，这1加仑牛奶增加了3美元利润（从1美元到4美元）。只要边际收益大于边际成本，增加产量就会增加利润。但是，一旦Vaca牛奶场的产量达到了5加仑牛奶，情况就改变了。第六加仑牛奶的边际收益为6美元，而边际成本为7美元，因此，生产这1加仑牛奶就会减少1美元利润（从7美元减少到6美元）。因此，Vaca牛奶场的产量不会超过5加仑。
+考察Vaca牛奶场决策的另一种方法是：Vaca可以通过比较每生产一单位牛奶的边际收益和边际成本来找出使利润最大化的产量。表14-2的第五列和第六列根据总收益和总成本的变动计算出了边际收益和边际成本，而且最后一列表示每多生产1加仑牛奶所引起的利润变动。牛奶场生产的第一加仑牛奶的边际收益为6美元，边际成本为2美元，因此，生产这1加仑牛奶增加了4美元利润（从−3美元到1美元）。生产的第二加仑的牛奶的边际收益为6美元，边际成本为3美元，因此，这1加仑牛奶增加了3美元利润（从1美元到4美元）。只要边际收益大于边际成本，增加产量就会增加利润。但是，一旦Vaca牛奶场的产量达到了5加仑牛奶，情况就改变了。第六加仑牛奶的边际收益为6美元，而边际成本为7美元，因此，生产这1加仑牛奶就会减少1美元利润（从7美元减少到6美元）。因此，Vaca牛奶场的产量不会超过5加仑。
 {.econ-body}
 
-第1章中的经济学十大原理之一是，理性人考虑边际量。现在我们来看Vaca家庭牛奶场如何运用这一原理。如果边际收益大于边际成本——当产量为1、2或3加仑时—Vaca家庭牛奶场就将增加牛奶生产，因为它装人口袋的货币（边际收益）大于从口袋中拿出来的货币（边际成本）。如果边际收益小于边际成本——当产量为6、7或8加仑时Vaca家庭牛奶场就将减少牛奶生产。如果Vaca考虑边际量并对产量水平进行增量调整，它就会自然而然地生产使利润最大化的产量。
+第1章中的经济学十大原理之一是，理性人考虑边际量。现在我们来看Vaca家庭牛奶场如何运用这一原理。如果边际收益大于边际成本——当产量为1、2或3加仑时——Vaca家庭牛奶场就将增加牛奶生产，因为它装入口袋的货币（边际收益）大于从口袋中拿出来的货币（边际成本）。如果边际收益小于边际成本——当产量为6、7或8加仑时——Vaca家庭牛奶场就将减少牛奶生产。如果Vaca考虑边际量并对产量水平进行增量调整，它就会自然而然地生产使利润最大化的产量。
 {.econ-body}
 
 ### 14.2.2 边际成本曲线和企业的供给决策
 
-为了将这种利润最大化的分析进行扩展，考虑图14-1中的成本曲线。正如我们在上一章中讨论的，这些成本曲线有三个可以描述大多数企业的特征：边际成本曲线（MC）向右上方倾斜；平均总成本曲线（ATC）是U形的；边际成本曲线与平均总成本曲线相交于平均总成本曲线的最低点。该图还显示了市场价格（P）是一条水平线。价格线是一条水平线是因为竞争企业是价格接受者：无论企业决定生产多少，企业产品的价格都是相同的。要记住，对一个竞争企业来说，企业产品的价格既等于其平均收益(AR），又等于其边际收益（MR）。
+为了将这种利润最大化的分析进行扩展，考虑图14-1中的成本曲线。正如我们在上一章中讨论的，这些成本曲线有三个可以描述大多数企业的特征：边际成本曲线（MC）向右上方倾斜；平均总成本曲线（ATC）是U形的；边际成本曲线与平均总成本曲线相交于平均总成本曲线的最低点。该图还显示了市场价格（P）是一条水平线。价格线是一条水平线是因为竞争企业是价格接受者：无论企业决定生产多少，企业产品的价格都是相同的。要记住，对一个竞争企业来说，企业产品的价格既等于其平均收益（AR），又等于其边际收益（MR）。
 {.econ-body}
 
-我们可以用图14-1找出使利润最大化的产量。设想企业的产量为Q1。在这种产量水平时，边际收益曲线在边际成本曲线之上，说明边际收益大于边际成本。这就是说，如果企业将其生产提高一个单位，增加的收益（MRI）将大于增加的成本（MCI）。利润，等于总收益减总成本，会增加。因此，如果边际收益大于边际成本，正如在QI时的情形，企业就可以通过增加产量来增加利润。
+我们可以用图14-1找出使利润最大化的产量。设想企业的产量为Q₁。在这种产量水平时，边际收益曲线在边际成本曲线之上，说明边际收益大于边际成本。这就是说，如果企业将其生产提高一个单位，增加的收益（MR₁）将大于增加的成本（MC₁）。利润，等于总收益减总成本，会增加。因此，如果边际收益大于边际成本，正如在Q₁时的情形，企业就可以通过增加产量来增加利润。
 {.econ-body}
 
-相似的推论适用于产量为02的情形。在这种情况下，边际成本曲线在边际收益曲线之上，说明边际成本大于边际收益。如果企业减少一单位的<span id="page-a323" class="econ-anchor" aria-hidden="true"></span>
-生产，节约的成本（MC2）将大于失去的收益（MR2）。因此，如果边际收益小于边际成本，正如在Q₂时的情形，企业就可以通过减少产量来增加利润。
+相似的推论适用于产量为Q₂的情形。在这种情况下，边际成本曲线在边际收益曲线之上，说明边际成本大于边际收益。如果企业减少一单位的<span id="page-a323" class="econ-anchor" aria-hidden="true"></span>
+生产，节约的成本（MC₂）将大于失去的收益（MR₂）。因此，如果边际收益小于边际成本，正如在Q₂时的情形，企业就可以通过减少产量来增加利润。
 {.econ-body}
 
 
 
 
 <figure id="fig-a323-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a323-0.svg?v=8e684b1153" target="_blank" rel="noopener" title="放大查看竞争企业的利润最大化　·　PDF 323">
+  <a href="/design-notes/economics/ch14/a323-0.svg?v=cbef2c57a5" target="_blank" rel="noopener" title="放大查看图 14-1　一个竞争企业的利润最大化　·　PDF 323">
     
-    <img src="/design-notes/economics/ch14/a323-0.svg?v=8e684b1153" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的利润最大化　·　PDF 323">
+    <img src="/design-notes/economics/ch14/a323-0.svg?v=cbef2c57a5" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-1　一个竞争企业的利润最大化　·　PDF 323">
     
   </a>
-  <figcaption>竞争企业的利润最大化　·　PDF 323</figcaption>
+  <figcaption>图 14-1　一个竞争企业的利润最大化　·　PDF 323</figcaption>
 </figure>
 
 
-对产量的边际调整到哪一点时结束呢？无论企业是从低产量水平（例如 Q₁）开始，还是从高产量水平（例如 Q₂）开始，企业最终都要调整到产量达到Qₘₐₓ为止。这种分析得出了利润最大化的三个一般性规律：·如果边际收益大于边际成本，企业应该增加其产量。
+对产量的边际调整到哪一点时结束呢？无论企业是从低产量水平（例如 Q₁）开始，还是从高产量水平（例如 Q₂）开始，企业最终都要调整到产量达到Qₘₐₓ为止。这种分析得出了利润最大化的三个一般性规律：
 {.econ-body}
 
-·如果边际成本大于边际收益，企业应该减少其产量。
+- 如果边际收益大于边际成本，企业应该增加其产量。
 
-·在利润最大化的产量水平时，边际收益和边际成本正好相等。
+- 如果边际成本大于边际收益，企业应该减少其产量。
+
+- 在利润最大化的产量水平时，边际收益和边际成本正好相等。
 
 这些规律是任何一个利润最大化企业做出理性决策的关键。它们不仅适用于竞争企业，而且，正如我们将在下一章中说明的，也适用于其他类型的企业。
 {.econ-body}
 
-现在我们可以说明竞争企业如何决定向市场供给的物品数量。由于一个竞争企业是价格接受者，所以，其产品的边际收益等于市场价格。对于任何一个既定价格来说，竞争企业可以通过观察价格与边际成本曲线的交点来找出使利润最大化的产量。在图14-1中，这一产量是 Qₘₐₓ。假设由于市场需求增加，这个市场上的现行价格上升了。图14-2表明了一个竞争企业如何对价格上升做出反应。当价格为 P₁ 时，企业的产量为 Q₁，Q₁ 是使边际成本等于价格的产量。当价格上升到P2时，企业发现，在以前的产量水平时现在边际收益大于边际成本，因此企业会增加生产。新的利润最大化产量是Q2，此时边际成本等于新的更高的价格。在本质上，由于企业的边际成本曲线决定了企业在任何一种价格时愿意供给的物品数量，因此，边际成本曲线也是竞争企业的供给曲线。但是，该结论也有一些限制，我们将在下面讨论。
+现在我们可以说明竞争企业如何决定向市场供给的物品数量。由于一个竞争企业是价格接受者，所以，其产品的边际收益等于市场价格。对于任何一个既定价格来说，竞争企业可以通过观察价格与边际成本曲线的交点来找出使利润最大化的产量。在图14-1中，这一产量是 Qₘₐₓ。
+{.econ-body}
+
+假设由于市场需求增加，这个市场上的现行价格上升了。图14-2表明了一个竞争企业如何对价格上升做出反应。当价格为 P₁ 时，企业的产量为 Q₁，Q₁ 是使边际成本等于价格的产量。当价格上升到P₂时，企业发现，在以前的产量水平时现在边际收益大于边际成本，因此企业会增加生产。新的利润最大化产量是Q₂，此时边际成本等于新的更高的价格。
+{.econ-body}
+
+在本质上，由于企业的边际成本曲线决定了企业在任何一种价格时愿意供给的物品数量，因此，边际成本曲线也是竞争企业的供给曲线。但是，该结论也有一些限制，我们将在下面讨论。
 {.econ-body}
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 323 页</span></header>
-  <p>这个图表示出了边际成本曲线（MC）、平均总成本曲线（ATC）和平均可变成本曲线（AVC）。它还表示出了市场价格（P），对一个竞争企业而言，市场价格等于边际收益（MR）和平均收益（AR）。在产量为 Q₁ 时，边际收益 MR₁ 大于边际成本 MC₁，因此，增加产量增加了利润。在产量为Q2时，边际成本MC2大于边际收益MR2，因此，减少产量增加了利润。使利润最大化的产量Qₘₐₓ是在水平价格线与边际成本曲线相交之处。</p>
+  <p>这个图表示出了边际成本曲线（MC）、平均总成本曲线（ATC）和平均可变成本曲线（AVC）。它还表示出了市场价格（P），对一个竞争企业而言，市场价格等于边际收益（MR）和平均收益（AR）。在产量为 Q₁ 时，边际收益 MR₁ 大于边际成本 MC₁，因此，增加产量增加了利润。在产量为Q₂时，边际成本MC₂大于边际收益MR₂，因此，减少产量增加了利润。使利润最大化的产量Qₘₐₓ是在水平价格线与边际成本曲线相交之处。</p>
 
 </aside>
 
@@ -191,12 +203,12 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 <figure id="fig-a324-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a324-0.svg?v=e3631e4567" target="_blank" rel="noopener" title="放大查看竞争企业的供给曲线　·　PDF 324">
+  <a href="/design-notes/economics/ch14/a324-0.svg?v=ae8c899601" target="_blank" rel="noopener" title="放大查看图 14-2　作为竞争企业供给曲线的边际成本曲线　·　PDF 324">
     
-    <img src="/design-notes/economics/ch14/a324-0.svg?v=e3631e4567" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的供给曲线　·　PDF 324">
+    <img src="/design-notes/economics/ch14/a324-0.svg?v=ae8c899601" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-2　作为竞争企业供给曲线的边际成本曲线　·　PDF 324">
     
   </a>
-  <figcaption>竞争企业的供给曲线　·　PDF 324</figcaption>
+  <figcaption>图 14-2　作为竞争企业供给曲线的边际成本曲线　·　PDF 324</figcaption>
 </figure>
 
 
@@ -247,12 +259,12 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 <figure id="fig-a325-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a325-0.svg?v=5a1f08da1c" target="_blank" rel="noopener" title="放大查看短期停止营业的决策　·　PDF 325">
+  <a href="/design-notes/economics/ch14/a325-0.svg?v=218f8db19d" target="_blank" rel="noopener" title="放大查看图 14-3　竞争企业的短期供给曲线　·　PDF 325">
     
-    <img src="/design-notes/economics/ch14/a325-0.svg?v=5a1f08da1c" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期停止营业的决策　·　PDF 325">
+    <img src="/design-notes/economics/ch14/a325-0.svg?v=218f8db19d" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-3　竞争企业的短期供给曲线　·　PDF 325">
     
   </a>
-  <figcaption>短期停止营业的决策　·　PDF 325</figcaption>
+  <figcaption>图 14-3　竞争企业的短期供给曲线　·　PDF 325</figcaption>
 </figure>
 
 
@@ -282,7 +294,7 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 你是否曾经走进一家餐馆吃午饭，发现里面几乎没人？你可能会问，为什么这种餐馆还要开门呢？因为看起来来自几个顾客的收入不可能弥补餐馆的经营成本。
 {.econ-body}
 
-在做出是否在午餐时营业的决策时，餐馆老板必须记住固定成本与可变成本的区别。餐馆的许多成本——租金、厨房设备、桌子、盘子、银器等、——都是固定的。在午餐时停止营业并不能减少这些成本。换句话说，在短期中，这些是沉没成本。当老板决定是否提供午餐时，只有可变成本——增加的食物价格和增加的店员工资——是与决策相关的。只有从吃午餐的顾客那里得到的收入少到不能弥补餐馆的可变成本时，老板才会在午餐时间关门。
+在做出是否在午餐时营业的决策时，餐馆老板必须记住固定成本与可变成本的区别。餐馆的许多成本——租金、厨房设备、桌子、盘子、银器等——都是固定的。在午餐时停止营业并不能减少这些成本。换句话说，在短期中，这些是沉没成本。当老板决定是否提供午餐时，只有可变成本——增加的食物价格和增加的店员工资——是与决策相关的。只有从吃午餐的顾客那里得到的收入少到不能弥补餐馆的可变成本时，老板才会在午餐时间关门。
 {.econ-body}
 
 夏季度假区小型高尔夫球场的经营者也面临着类似的决策。由于不同的季节收入变动很大，企业必须决定什么时候开门，什么时候关门。固定成本——购买土地和修建球场的成本——又是与决策无关的。只有在一年中收入大于可变成本的时间里，小型高尔夫球场才应开业经营。
@@ -292,6 +304,7 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
   <header>页边注<span>原书 PDF 第 326 页</span></header>
   <p><strong>沉没成本</strong>　已经发生而且无法收回的成本。</p>
 <p>即使许多桌子都空着，照常营业仍然是有利可图的。</p>
+<p>图片来源：© Alistair Heap/Alamy.</p>
 
 </aside>
 
@@ -355,12 +368,12 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 <figure id="fig-a328-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a328-0.svg?v=801ddc2294" target="_blank" rel="noopener" title="放大查看长期退出市场的决策　·　PDF 328">
+  <a href="/design-notes/economics/ch14/a328-0.svg?v=f852ed40b2" target="_blank" rel="noopener" title="放大查看图 14-4　竞争企业的长期供给曲线　·　PDF 328">
     
-    <img src="/design-notes/economics/ch14/a328-0.svg?v=801ddc2294" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期退出市场的决策　·　PDF 328">
+    <img src="/design-notes/economics/ch14/a328-0.svg?v=f852ed40b2" width="700" height="530" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-4　竞争企业的长期供给曲线　·　PDF 328">
     
   </a>
-  <figcaption>长期退出市场的决策　·　PDF 328</figcaption>
+  <figcaption>图 14-4　竞争企业的长期供给曲线　·　PDF 328</figcaption>
 </figure>
 
 
@@ -370,17 +383,18 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 图14-5（a）表示有正利润的企业。正如我们已经讨论过的，企业通过生产价格等于边际成本时的产量使利润最大化。现在看图中用阴影表示的矩形。矩形的高是 P − ATC，即价格与平均总成本之间的差额。矩形的宽是 Q，即产量。因此矩形的面积是（P − ATC）× Q，即企业的利润。
+{.econ-body}
 
 
 
 
 <figure id="fig-a328-1" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a328-1.svg?v=a86cf7cdb2" target="_blank" rel="noopener" title="放大查看竞争企业的利润与亏损　·　PDF 328">
+  <a href="/design-notes/economics/ch14/a328-1.svg?v=e63ea877bc" target="_blank" rel="noopener" title="放大查看图 14-5　用价格与平均总成本之间面积表示的利润　·　PDF 328">
     
-    <img src="/design-notes/economics/ch14/a328-1.svg?v=a86cf7cdb2" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="竞争企业的利润与亏损　·　PDF 328">
+    <img src="/design-notes/economics/ch14/a328-1.svg?v=e63ea877bc" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-5　用价格与平均总成本之间面积表示的利润　·　PDF 328">
     
   </a>
-  <figcaption>竞争企业的利润与亏损　·　PDF 328</figcaption>
+  <figcaption>图 14-5　用价格与平均总成本之间面积表示的利润　·　PDF 328</figcaption>
 </figure>
 
 
@@ -389,7 +403,7 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 <aside class="econ-note" aria-label="页边注">
   <header>页边注<span>原书 PDF 第 328 页</span></header>
-  <p>在长期中，竞争企业的供给曲线是其边际成本曲线(MC）位于平均总成本曲线（ATC）以上的部分。如果价格低于平均总成本，企业退出市场会好一些。</p>
+  <p>在长期中，竞争企业的供给曲线是其边际成本曲线（MC）位于平均总成本曲线（ATC）以上的部分。如果价格低于平均总成本，企业退出市场会好一些。</p>
 <p>价格和平均总成本之间阴影方框的面积代表企业的利润。这个方框的高是价格减平均总成本（P−ATC），而方框的宽是产量（Q）。在（a）幅中，价格高于平均总成本，因此，企业有正利润。在（b）幅中，价格低于平均总成本，因此，企业有亏损。</p>
 
 </aside>
@@ -412,12 +426,12 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 <figure id="fig-a329-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a329-0.svg?v=c6c3826695" target="_blank" rel="noopener" title="放大查看短期市场供给　·　PDF 329">
+  <a href="/design-notes/economics/ch14/a329-0.svg?v=15e8ff205b" target="_blank" rel="noopener" title="放大查看图 14-6　短期的市场供给曲线　·　PDF 329">
     
-    <img src="/design-notes/economics/ch14/a329-0.svg?v=c6c3826695" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="短期市场供给　·　PDF 329">
+    <img src="/design-notes/economics/ch14/a329-0.svg?v=15e8ff205b" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-6　短期的市场供给曲线　·　PDF 329">
     
   </a>
-  <figcaption>短期市场供给　·　PDF 329</figcaption>
+  <figcaption>图 14-6　短期的市场供给曲线　·　PDF 329</figcaption>
 </figure>
 
 
@@ -451,6 +465,7 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 {.econ-body}
 
 图14-7（a）表示一个处于这种长期均衡中的企业。在这幅图上，价格P等于边际成本MC，因此，该企业实现了利润最大化。价格还等于平均总成本 ATC，因此，利润是零。新企业没有进入市场的激励，现有企业也没有离开市场的激励。
+{.econ-body}
 
 根据对企业行为的这种分析，我们可以确定市场长期供给曲线。在一个可以自由进入与退出的市场上，只有一种价格与零利润一致，那就是等于最低平均总成本的价格。因此，长期市场供给曲线必然是这种价格的水平线，如图14-7（b）所示，是一条完全富有弹性的供给曲线。任何高于这种水平的价格都会引起利润，导致企业进入，并增加总供给量；任何低于这种水平的价格都会引起亏损，导致企业退出，并减少总供给量。最<span id="page-a331" class="econ-anchor" aria-hidden="true"></span>
 终，市场中的企业数量会自发调整，以使价格等于最低平均总成本，而且，在这种价格时，有足够的企业可以满足所有需求。
@@ -460,12 +475,12 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 <figure id="fig-a331-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a331-0.svg?v=e492ee760a" target="_blank" rel="noopener" title="放大查看长期市场供给　·　PDF 331">
+  <a href="/design-notes/economics/ch14/a331-0.svg?v=f63a51c4b3" target="_blank" rel="noopener" title="放大查看图 14-7　长期市场供给曲线　·　PDF 331">
     
-    <img src="/design-notes/economics/ch14/a331-0.svg?v=e492ee760a" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="长期市场供给　·　PDF 331">
+    <img src="/design-notes/economics/ch14/a331-0.svg?v=f63a51c4b3" width="700" height="1060" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-7　长期市场供给曲线　·　PDF 331">
     
   </a>
-  <figcaption>长期市场供给　·　PDF 331</figcaption>
+  <figcaption>图 14-7　长期市场供给曲线　·　PDF 331</figcaption>
 </figure>
 
 
@@ -487,6 +502,7 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
   <header>页边注<span>原书 PDF 第 331 页</span></header>
   <p>长期中，企业将进入或退出市场，直至利润变为零。因此，价格等于最低平均总成本，如（a）幅所示。企业数量自发调整，以保证在这种价格时所有需求都得到满足，长期市场供给曲线在这种价格时是水平的，如（b）幅所示。</p>
 <p>“我们是‘非营利’组织！我们无意为之，但我们确实是。”</p>
+<p>图片来源：GRIN &amp; BEAT IT © North America Syndicate.</p>
 
 </aside>
 
@@ -506,12 +522,12 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 
 <figure id="fig-a332-0" class="case-diagram econ-figure">
-  <a href="/design-notes/economics/ch14/a332-0.svg?v=63af3280ef" target="_blank" rel="noopener" title="放大查看需求增加的短期和长期影响　·　PDF 332">
+  <a href="/design-notes/economics/ch14/a332-0.svg?v=53a32b48f4" target="_blank" rel="noopener" title="放大查看图 14-8　短期和长期内的需求增加　·　PDF 332">
     
-    <img src="/design-notes/economics/ch14/a332-0.svg?v=63af3280ef" width="700" height="1590" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="需求增加的短期和长期影响　·　PDF 332">
+    <img src="/design-notes/economics/ch14/a332-0.svg?v=53a32b48f4" width="700" height="1590" style="max-width:100%;width:100%;height:auto;background:white" loading="lazy" decoding="async" alt="图 14-8　短期和长期内的需求增加　·　PDF 332">
     
   </a>
-  <figcaption>需求增加的短期和长期影响　·　PDF 332</figcaption>
+  <figcaption>图 14-8　短期和长期内的需求增加　·　PDF 332</figcaption>
 </figure>
 
 
@@ -539,7 +555,7 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 但是，有两个原因使长期市场供给曲线可能会向右上方倾斜。第一个原因是一些用于生产的资源数量可能是有限的。例如，考虑农产品市场。任何一个人都可以选择购买土地，从事农业，但土地的数量是有限的。随着越来越多的人成为农民，农业土地的价格急剧上升，这就增加了市场上所有农民的成本。因此，农产品需求增加不能在农民的成本不增加的情况下引起供给量的增加，这就意味着价格要上升。结果，甚至在农业可以自由进入的情况下，长期市场供给曲线也向右上方倾斜。
 {.econ-body}
 
-供给曲线向右上方倾斜的第二个原因是，不同企业可能有不同的成本。例如，考虑一个油漆工市场。任何一个人都可以进入油漆服务市场，但并不是每一个人都有相同的成本．&amp;成本之所以不同，部分是因为一些人干活比另一些人快，部分是因为有些人的时间比另一些人有更好的可供选择的用途。在任何一种既定价格时，那些成本低的人都比那些成本高的人更有可能进入市场。为了增加油漆服务的供给量，就必须鼓励额外的进入者进入市场。由于这些新进入者成本较高，要使市场进入对这些人来说有利可图，价格就必须上升。因此，甚至在市场可以自由进入的情况下，油漆服务的长期市场供给曲线也向右上方倾斜。
+供给曲线向右上方倾斜的第二个原因是，不同企业可能有不同的成本。例如，考虑一个油漆工市场。任何一个人都可以进入油漆服务市场，但并不是每一个人都有相同的成本。成本之所以不同，部分是因为一些人干活比另一些人快，部分是因为有些人的时间比另一些人有更好的可供选择的用途。在任何一种既定价格时，那些成本低的人都比那些成本高的人更有可能进入市场。为了增加油漆服务的供给量，就必须鼓励额外的进入者进入市场。由于这些新进入者成本较高，要使市场进入对这些人来说有利可图，价格就必须上升。因此，甚至在市场可以自由进入的情况下，油漆服务的长期市场供给曲线也向右上方倾斜。
 {.econ-body}
 
 <span id="page-a334" class="econ-anchor" aria-hidden="true"></span>
@@ -564,21 +580,16 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 ## 内容提要
 
-由于竞争企业是价格接受者，所以它的收益与产量是成比例的。物品的价格等于企业的平均收益和边际收益。
-{.econ-body}
+- 由于竞争企业是价格接受者，所以它的收益与产量是成比例的。物品的价格等于企业的平均收益和边际收益。
 
-为了使利润最大化，企业选择使边际收益等于边际成本的产量。由于竞争企业的边际收益等于市场价格，所以企业选<span id="page-a335" class="econ-anchor" aria-hidden="true"></span>
+- 为了使利润最大化，企业选择使边际收益等于边际成本的产量。由于竞争企业的边际收益等于市场价格，所以企业选<span id="page-a335" class="econ-anchor" aria-hidden="true"></span>
 择使价格等于边际成本的产量。因此，企业的边际成本曲线又是它的供给曲线。
-{.econ-body}
 
-在短期中，当企业不能收回其固定成本时，如果物品价格小于平均可变成本，企业将选择暂时停止营业。在长期中，当企业能收回其固定成本和可变成本时，如果价格小于平均总成本，企业将选择退出市场。
-{.econ-body}
+- 在短期中，当企业不能收回其固定成本时，如果物品价格小于平均可变成本，企业将选择暂时停止营业。在长期中，当企业能收回其固定成本和可变成本时，如果价格小于平均总成本，企业将选择退出市场。
 
-在可以自由进入与退出的市场上，长期中利润为零。在长期均衡时，所有企业都在有效规模上生产，价格等于最低平均总成本，而且，企业数量会自发调整，以满足在这种价格时的需求量。
-{.econ-body}
+- 在可以自由进入与退出的市场上，长期中利润为零。在长期均衡时，所有企业都在有效规模上生产，价格等于最低平均总成本，而且，企业数量会自发调整，以满足在这种价格时的需求量。
 
-需求变动在不同时间范围之内有不同影响。在短期中，需求增加引起价格上升，并带来利润，而需求减少引起价格下降，并带来亏损。但如果企业可以自由进入和退出市场，那么，在长期中企业数量将自发调整，使市场回到零利润均衡。
-{.econ-body}
+- 需求变动在不同时间范围之内有不同影响。在短期中，需求增加引起价格上升，并带来利润，而需求减少引起价格下降，并带来亏损。但如果企业可以自由进入和退出市场，那么，在长期中企业数量将自发调整，使市场回到零利润均衡。
 
 ## 关键概念
 
@@ -587,14 +598,16 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 ## 一、术语、人物与概念 {#review}
 
 <details class="recall">
-  <summary>本章术语速查 · 7 项</summary>
+  <summary>本章术语速查 · 9 项</summary>
   <div><ul>
+<li><a href="/design-notes/economics/ch14/#page-a319">竞争市场</a>　·　§ 14.1　·　PDF 319</li>
 <li><a href="/design-notes/economics/ch14/#page-a319">价格接受者</a>　·　§ 14.1　·　PDF 319</li>
+<li><a href="/design-notes/economics/ch14/#page-a320">平均收益</a>　·　§ 14.1　·　PDF 320</li>
 <li><a href="/design-notes/economics/ch14/#page-a320">边际收益</a>　·　§ 14.1　·　PDF 320</li>
-<li><a href="/design-notes/economics/ch14/#page-a321">最优产量</a>　·　§ 14.2　·　PDF 321</li>
-<li><a href="/design-notes/economics/ch14/#page-a324">停止营业</a>　·　§ 14.2　·　PDF 324</li>
-<li><a href="/design-notes/economics/ch14/#page-a324">沉没成本</a>　·　§ 14.2　·　PDF 324</li>
-<li><a href="/design-notes/economics/ch14/#page-a324">退出市场</a>　·　§ 14.2　·　PDF 324</li>
+<li><a href="/design-notes/economics/ch14/#page-a323">最优产量</a>　·　§ 14.2　·　PDF 323</li>
+<li><a href="/design-notes/economics/ch14/#page-a325">停止营业</a>　·　§ 14.2　·　PDF 325</li>
+<li><a href="/design-notes/economics/ch14/#page-a326">沉没成本</a>　·　§ 14.2　·　PDF 326</li>
+<li><a href="/design-notes/economics/ch14/#page-a327">退出市场</a>　·　§ 14.2　·　PDF 327</li>
 <li><a href="/design-notes/economics/ch14/#page-a330">长期均衡</a>　·　§ 14.3　·　PDF 330</li>
 </ul>
 </div>
@@ -607,13 +620,15 @@ Vaca牛奶场生产的牛奶量为 Q，并以市场价格P出售每单位牛奶�
 
 ## 三、按原文顺序梳理的知识点 {#study-points}
 
-1. *核心* **价格接受者**　企业面对给定的市场价格。 [§ 14.1 · PDF 319](#page-a319)
-2. *核心* **边际收益**　每多卖一单位增加的收益，竞争企业的边际收益等于价格。 [§ 14.1 · PDF 320](#page-a320)
-3. *核心* **最优产量**　在值得生产时，沿边际成本上升段比较价格与边际成本。 [§ 14.2 · PDF 321](#page-a321)
-4. *核心* **停止营业**　价格低于最低平均可变成本时，短期停产。 [§ 14.2 · PDF 324](#page-a324)
-5. *核心* **沉没成本**　已经付出且不能收回的成本。 [§ 14.2 · PDF 324](#page-a324)
-6. *核心* **退出市场**　价格持续低于最低平均总成本时，企业长期退出。 [§ 14.2 · PDF 324](#page-a324)
-7. *核心* **长期均衡**　自由进入且企业成本相同的情形下，进入退出使经济利润趋于零。 [§ 14.3 · PDF 330](#page-a330)
+1. *核心* **竞争市场**　许多买者和卖者交易相同的产品，单个参与者无法左右市价。 [§ 14.1 · PDF 319](#page-a319)
+2. *核心* **价格接受者**　企业面对给定的市场价格。 [§ 14.1 · PDF 319](#page-a319)
+3. *核心* **平均收益**　总收益除以销售量，等于价格。 [§ 14.1 · PDF 320](#page-a320)
+4. *核心* **边际收益**　每多卖一单位增加的收益，竞争企业的边际收益等于价格。 [§ 14.1 · PDF 320](#page-a320)
+5. *核心* **最优产量**　在值得生产时，沿边际成本上升段比较价格与边际成本。 [§ 14.2 · PDF 323](#page-a323)
+6. *核心* **停止营业**　价格低于最低平均可变成本时，短期停产。 [§ 14.2 · PDF 325](#page-a325)
+7. *核心* **沉没成本**　已经付出且不能收回的成本。 [§ 14.2 · PDF 326](#page-a326)
+8. *核心* **退出市场**　价格持续低于最低平均总成本时，企业长期退出。 [§ 14.2 · PDF 327](#page-a327)
+9. *核心* **长期均衡**　企业成本相同且可以自由进入和退出时，经济利润趋于零。 [§ 14.3 · PDF 330](#page-a330)
 
 <details class="recall">
   <summary>回到原书 · 小节、专栏与案例</summary>
