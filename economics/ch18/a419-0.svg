@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="414" viewBox="0 0 560 414" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="100%" height="100%" fill="white"/><title>企业的用工决策</title><defs><marker id="a1767aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1767aa"/></marker></defs><defs><marker id="a087c74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087c74"/></marker></defs><defs><marker id="a607d92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#607d92"/></marker></defs><rect x="16" y="14" width="528" height="48" rx="0" fill="#e2f1fc"/><text x="60.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">劳动量</text><text x="148.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">产量</text><text x="236.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="19.0" font-weight="650">边际产量</text><text x="324.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="15.2" font-weight="650">边际产量值</text><text x="412.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="21" font-weight="650">工资</text><text x="500.0" y="45.56" text-anchor="middle" fill="#1767aa" font-size="19.0" font-weight="650">边际利润</text><path d="M16 62L544 62" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="62" width="528" height="48" rx="0" fill="#f2f7fb"/><text x="60.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">0</text><text x="148.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">0</text><text x="236.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">—</text><text x="324.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">—</text><text x="412.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">—</text><text x="500.0" y="93.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">—</text><path d="M16 110L544 110" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="110" width="528" height="48" rx="0" fill="#fff"/><text x="60.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">1</text><text x="148.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">100</text><text x="236.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">100</text><text x="324.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">1000</text><text x="412.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">500</text><text x="500.0" y="141.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">500</text><path d="M16 158L544 158" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="158" width="528" height="48" rx="0" fill="#f2f7fb"/><text x="60.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">2</text><text x="148.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">180</text><text x="236.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">80</text><text x="324.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">800</text><text x="412.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">500</text><text x="500.0" y="189.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">300</text><path d="M16 206L544 206" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="206" width="528" height="48" rx="0" fill="#fff"/><text x="60.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">3</text><text x="148.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">240</text><text x="236.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">60</text><text x="324.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">600</text><text x="412.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">500</text><text x="500.0" y="237.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">100</text><path d="M16 254L544 254" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="254" width="528" height="48" rx="0" fill="#f2f7fb"/><text x="60.0" y="285.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">4</text><text x="148.0" y="285.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">280</text><text x="236.0" y="285.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">40</text><text x="324.0" y="285.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">400</text><text x="412.0" y="285.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">500</text><text x="500.0" y="285.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">-100</text><path d="M16 302L544 302" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><rect x="16" y="302" width="528" height="48" rx="0" fill="#fff"/><text x="60.0" y="333.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">5</text><text x="148.0" y="333.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">300</text><text x="236.0" y="333.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">20</text><text x="324.0" y="333.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">200</text><text x="412.0" y="333.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">500</text><text x="500.0" y="333.56" text-anchor="middle" fill="#18344a" font-size="21" font-weight="400">-300</text><path d="M16 350L544 350" stroke="#c5d9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" fill="none"/><text x="22" y="384" text-anchor="start" fill="#52677a" font-size="17.9" font-weight="400">产量单位为箱/周，苹果每箱 10 美元，工资与利润单位为美元。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="578" viewBox="0 0 850 578" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>表 18-1　竞争企业如何决定雇用的工人数量</title><rect width="100%" height="100%" fill="#fff"/>
+<rect x="6" y="8" width="838" height="168" rx="5" fill="#e4f2fd"/>
+<text x="69" y="63" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">劳动</text>
+<text x="69" y="90" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">（工人数量）</text>
+<text x="69" y="144" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">L</text>
+<text x="201" y="63" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">产量</text>
+<text x="201" y="90" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">（蒲式耳/周）</text>
+<text x="201" y="144" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">Q</text>
+<text x="345" y="36" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">劳动的</text>
+<text x="345" y="63" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">边际产量</text>
+<text x="345" y="90" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">（蒲式耳/周）</text>
+<text x="345" y="130" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">MPL =</text>
+<text x="345" y="157" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">ΔQ/ΔL</text>
+<text x="506" y="36" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">劳动的边际</text>
+<text x="506" y="63" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">产量值</text>
+<text x="506" y="90" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">（美元）</text>
+<text x="506" y="130" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">VMPL =</text>
+<text x="506" y="157" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">P × MPL</text>
+<text x="633" y="63" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">工资</text>
+<text x="633" y="90" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">（美元）</text>
+<text x="633" y="144" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">W</text>
+<text x="765" y="63" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">边际利润</text>
+<text x="765" y="90" text-anchor="middle" font-size="21" font-weight="650" fill="#1167ad">（美元）</text>
+<text x="765" y="130" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">Δ 利润 =</text>
+<text x="765" y="157" text-anchor="middle" font-size="21" font-weight="500" fill="#17334a">VMPL − W</text>
+<path d="M10 107 L840 107" stroke="#bdd8ec" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="6" y="184" width="838" height="34" rx="4" fill="#f3f8fd"/>
+<text x="69" y="208" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">0</text>
+<text x="201" y="208" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">0</text>
+<rect x="6" y="252" width="838" height="34" rx="4" fill="#f3f8fd"/>
+<text x="69" y="276" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">1</text>
+<text x="201" y="276" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">100</text>
+<text x="345" y="242" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">100</text>
+<text x="506" y="242" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">1000</text>
+<text x="633" y="242" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">500</text>
+<text x="765" y="242" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">500</text>
+<rect x="6" y="320" width="838" height="34" rx="4" fill="#f3f8fd"/>
+<text x="69" y="344" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">2</text>
+<text x="201" y="344" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">180</text>
+<text x="345" y="310" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">80</text>
+<text x="506" y="310" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">800</text>
+<text x="633" y="310" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">500</text>
+<text x="765" y="310" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">300</text>
+<rect x="6" y="388" width="838" height="34" rx="4" fill="#f3f8fd"/>
+<text x="69" y="412" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">3</text>
+<text x="201" y="412" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">240</text>
+<text x="345" y="378" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">60</text>
+<text x="506" y="378" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">600</text>
+<text x="633" y="378" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">500</text>
+<text x="765" y="378" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">100</text>
+<rect x="6" y="456" width="838" height="34" rx="4" fill="#f3f8fd"/>
+<text x="69" y="480" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">4</text>
+<text x="201" y="480" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">280</text>
+<text x="345" y="446" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">40</text>
+<text x="506" y="446" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">400</text>
+<text x="633" y="446" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">500</text>
+<text x="765" y="446" text-anchor="middle" font-size="24" font-weight="500" fill="#a54925">−100</text>
+<rect x="6" y="524" width="838" height="34" rx="4" fill="#f3f8fd"/>
+<text x="69" y="548" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">5</text>
+<text x="201" y="548" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">300</text>
+<text x="345" y="514" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">20</text>
+<text x="506" y="514" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">200</text>
+<text x="633" y="514" text-anchor="middle" font-size="24" font-weight="500" fill="#17334a">500</text>
+<text x="765" y="514" text-anchor="middle" font-size="24" font-weight="500" fill="#a54925">−300</text>
+</svg>
