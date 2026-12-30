@@ -31,16 +31,10 @@
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch04/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch4/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/encoding/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch05/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch5/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/replication/</loc>
@@ -49,19 +43,10 @@
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch06/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch6/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/partition/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch7/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch07/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch8/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/transactions/</loc>
@@ -73,9 +58,6 @@
       <loc>https://zhangqian00000.github.io/design-notes/ddia/distributed-systems/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch9/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch09/</loc>
     </url>
     <url>
@@ -83,9 +65,6 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/projects/oncall/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch10/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch10/</loc>
@@ -100,13 +79,7 @@
       <loc>https://zhangqian00000.github.io/design-notes/ddia/batch/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch11/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/streams/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch12/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch12/</loc>
@@ -115,16 +88,10 @@
       <loc>https://zhangqian00000.github.io/design-notes/ddia/streaming-systems/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch13/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch13/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch14/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch14/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/ethics/</loc>
@@ -133,13 +100,7 @@
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch15/</loc>
     </url>
     <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch15/</loc>
-    </url>
-    <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch16/</loc>
-    </url>
-    <url>
-      <loc>https://zhangqian00000.github.io/design-notes/cases/ch16/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch17/</loc>
@@ -224,6 +185,45 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/cases/ch1/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch10/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch11/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch12/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch13/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch14/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch15/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch16/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch4/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch5/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch6/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch7/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch8/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/cases/ch9/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/</loc>

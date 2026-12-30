@@ -56,28 +56,310 @@
 <link rel="next" href="/design-notes/cases/ch9/"><meta name="robots" content="index, follow">
 
 
-<title>第 8 章 · 设计短网址系统 | 设计笔记</title>
-<meta name="description" content="ByteByteGo · Design A URL Shortener
+<title>设计笔记</title>
+<meta name="description" content="第 8 章 · 设计短网址系统 ByteByteGo · Design A URL Shortener
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。">
+在本章中，我们将探讨一个有趣且经典的系统设计面试问题：设计一个类似 tinyurl 的 URL 缩短服务。
+第一步　理解问题，确定设计范围 系统设计面试问题故意保持开放式。要设计一个精心设计的系统，提出澄清性问题至关重要。
+候选人 ：你能举个例子说明 URL 缩短器是如何工作的吗？
+面试官：假设 URL https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long 是原始 URL。您的服务会创建一个长度较短的别名：https://tinyurl.com/y7keocwj。如果你点击别名，它会重定向你到原始 URL。
+候选人 ：流量是多少？
+面试官 ：每天生成 1 亿个 URL。
+候选人：缩短的 URL 有多长？
+面试官 ：尽可能简短。
+候选人 ：缩短 URL 允许哪些字符？
+面试官 ：缩短的 URL 可以由数字（0-9）和字符（a-z、A-Z）组合而成。
+候选人 ：缩短的网址可以被删除或更新吗？
+面试官 ：为了简化起见，我们假设缩短后的网址无法被删除或更新。
+以下是基本的使用场景：
+URL 缩短：给定一个较长的 URL =&gt;返回一个更短的 URL
+URL 重定向：给定较短的 URL =&gt; 重定向到原始 URL
+高可用性、可扩展性和容错性考量
+粗略估算 写入操作：每天生成 1 亿个 URL。
+每秒写入操作次数：1亿 / 24 /3600 = 1160
+读取操作：假设读操作与写操作的比例为10：1，每秒读取操作：1160 * 10 = 11,600
+假设 URL 缩短服务将运行 10 年，这意味着我们必须支持 1 亿条 * 365 * 10 = 3650 亿条记录。
+假设平均 URL 长度为 100。
+年存储需求：3650 亿 * 100 字节 = 36.5 TB
+你和面试官一起逐一梳理假设和计算，这样你们双方才能达成共识。
+第二步　提出总体设计并达成共识。
+在本节中，我们将讨论 API 端点、URL 重定向以及 URL 缩短流程。
+端点 API 端点促进客户端与服务器之间的通信。我们将以 REST 风格设计 API。如果您不熟悉 restful API，可以参考外部材料，例如参考材料 [1] 中的材料。URL 缩短器主用需要两个 API 端点。
+URL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样： POST api/v1/data/shorten URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样： GET api/v1/shortUrl 重定向 图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。
+客户端与服务器之间的详细通信如图 2 所示。
+这里值得讨论的是301重定向和302重定向。
+重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。
+重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。
+每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。
+实现 URL 重定向最直观的方式是使用哈希表。假设哈希表存储 &lt;shortURL、longURL&gt; 对，URL 重定向可以通过以下方式实现：
+获取 longURL： longURL = hashTable.get（shortURL）
+获取 longURL 后，执行 URL 重定向。
+缩短 假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 hashValue，如图 3 所示。
+哈希函数必须满足以下要求：
+每个 longURL 必须被哈希为一个 hashValue。
+每个 hashValue 都可以映射回 longURL。
+哈希函数的详细设计将在深度分析中进行讨论。
+第三步　深入设计 到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。
+Data model 数据模型 在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。
+Hash function 哈希函数
+哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。
+哈希值长度
+hashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 &#43; 26 &#43; 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。
+长度 n 容量 1 62 2 3,844 3 238,328 4 14,776,336 5 916,132,832 6 56,800,235,584 7 3,521,614,606,208，约 3.5 万亿 8 218,340,105,584,896 表1
+当 n = 7、62 ^ n = ~3.5 万亿时，3.5 万亿已经足够容纳 3650 亿个 URL，因此 hashValue 的长度为 7。
+我们将探讨两种用于 URL 缩短器的哈希函数。第一个是“哈希&#43;碰撞解析”，第二个是“62 基制转换”。让我们逐一看看。
+哈希 &#43; 碰撞分辨率
+要缩短一个较长的 URL，我们应该实现一个哈希函数，将一个较长的 URL 哈希成一个 7 字符的字符串。一个简单的解决方案是使用诸如 CRC32、MD5 或 SHA-1 等知名的哈希函数。下表比较了对该 URL 应用不同哈希函数后的哈希结果：
+函数 十六进制值 CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b 表2
+如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？
+第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。
+这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器[2]的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料[2]。
+改装
+基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。
+从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、…、9-9、10-a、11-b、…、35-z、36-A、…、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。
+在 62 进制表示中。图 6 显示了对话过程。
+因此，短 URL 为 https://tinyurl.com/ 2TX 两种方法的比较 表3展示了两种方法的差异。
+哈希加冲突处理 Base62 转换 短码长度固定 长度随 ID 增大而增长 无须唯一 ID 生成器 依赖唯一 ID 生成器 可能发生冲突，需要处理 只要 ID 唯一且保留完整编码，就不会重码 不依赖顺序 ID，难以推断下一个短码 若 ID 逐次加一，下一个短码容易预测，存在安全隐患 表3
+URL 缩短深度解析
+作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。
+LongURL 是输入。
+系统检查 longURL 是否在数据库中。
+如果是，说明 longURL 之前已经被转换成 shortURL。在这种情况下，从数据库获取 shortURL 并将其返回给客户端。
+如果没有，则 longURL 是新的。由唯一 ID 生成器生成一个新的唯一 ID（主键）。
+将 ID 转换为 shortURL，并采用 62 进制转换。
+创建一个包含 ID、shortURL 和 longURL 的新数据库行。
+为了让流程更容易理解，让我们来看一个具体例子。
+假设输入 longURL 为：https://en.wikipedia.org/wiki/Systems_design
+唯一 ID 生成器返回 ID： 2009215674938。
+使用基础 62 转换将 ID 转换为 shortURL。ID （2009215674938） 转换为“zn9edcu”。
+将 ID、shortURL 和 longURL 保存到数据库中，如表 4 所示。
+id shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design 表4
+值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。
+URL 重定向深度解析
+图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。
+URL 重定向的流程总结如下：
+用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu
+负载均衡器将请求转发到 Web 服务器。
+如果缓存中已有 shortURL，则直接返回 longURL。
+如果缓存中不存在 shortURL，请从数据库中获取 longURL。如果数据库中不存在，很可能是用户输入了无效的 shortURL。
+长 URL 会返回给用户。
+第四步　收尾
+在本章中，我们讨论了 API 设计、数据模型、哈希函数、URL 缩短和 URL 重定向。
+如果面试结束时还有额外时间，这里有几个额外的谈话要点。
+速率限制器：我们可能面临的一个潜在安全问题是，恶意用户会发送大量 URL 缩短请求。速率限制器有助于根据 IP 地址或其他过滤规则过滤请求。如果你想回顾一下关于速率限制的知识，请参阅“设计速率限制器”章节。
+Web 服务器扩展：由于 Web 层是无状态的，可以通过添加或移除 Web 服务器来轻松扩展 Web 层。
+数据库扩展：数据库复制和分片是常见技术。
+分析：数据对业务成功日益重要。将分析解决方案集成到 URL 缩短器中，可能有助于回答诸如有多少人点击一个链接等重要问题。他们什么时候点击链接？等等。
+可用性、一致性和可靠性。这些理念是任何大型系统成功的核心。我们在“从零到百万用户的规模”章节中详细讨论了这些内容，请大家回顾一下这些主题。
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+参考材料 一个 RESTful 教程：https://www.restapitutorial.com/index.html
+布隆过滤器：https://en.wikipedia.org/wiki/Bloom_filter">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch8/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch8/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch8/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="第 8 章 · 设计短网址系统">
-	<meta property="og:description" content="ByteByteGo · Design A URL Shortener
+	<meta property="og:title" content="设计笔记">
+	<meta property="og:description" content="第 8 章 · 设计短网址系统 ByteByteGo · Design A URL Shortener
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。">
+在本章中，我们将探讨一个有趣且经典的系统设计面试问题：设计一个类似 tinyurl 的 URL 缩短服务。
+第一步　理解问题，确定设计范围 系统设计面试问题故意保持开放式。要设计一个精心设计的系统，提出澄清性问题至关重要。
+候选人 ：你能举个例子说明 URL 缩短器是如何工作的吗？
+面试官：假设 URL https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long 是原始 URL。您的服务会创建一个长度较短的别名：https://tinyurl.com/y7keocwj。如果你点击别名，它会重定向你到原始 URL。
+候选人 ：流量是多少？
+面试官 ：每天生成 1 亿个 URL。
+候选人：缩短的 URL 有多长？
+面试官 ：尽可能简短。
+候选人 ：缩短 URL 允许哪些字符？
+面试官 ：缩短的 URL 可以由数字（0-9）和字符（a-z、A-Z）组合而成。
+候选人 ：缩短的网址可以被删除或更新吗？
+面试官 ：为了简化起见，我们假设缩短后的网址无法被删除或更新。
+以下是基本的使用场景：
+URL 缩短：给定一个较长的 URL =&gt;返回一个更短的 URL
+URL 重定向：给定较短的 URL =&gt; 重定向到原始 URL
+高可用性、可扩展性和容错性考量
+粗略估算 写入操作：每天生成 1 亿个 URL。
+每秒写入操作次数：1亿 / 24 /3600 = 1160
+读取操作：假设读操作与写操作的比例为10：1，每秒读取操作：1160 * 10 = 11,600
+假设 URL 缩短服务将运行 10 年，这意味着我们必须支持 1 亿条 * 365 * 10 = 3650 亿条记录。
+假设平均 URL 长度为 100。
+年存储需求：3650 亿 * 100 字节 = 36.5 TB
+你和面试官一起逐一梳理假设和计算，这样你们双方才能达成共识。
+第二步　提出总体设计并达成共识。
+在本节中，我们将讨论 API 端点、URL 重定向以及 URL 缩短流程。
+端点 API 端点促进客户端与服务器之间的通信。我们将以 REST 风格设计 API。如果您不熟悉 restful API，可以参考外部材料，例如参考材料 [1] 中的材料。URL 缩短器主用需要两个 API 端点。
+URL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样： POST api/v1/data/shorten URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样： GET api/v1/shortUrl 重定向 图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。
+客户端与服务器之间的详细通信如图 2 所示。
+这里值得讨论的是301重定向和302重定向。
+重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。
+重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。
+每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。
+实现 URL 重定向最直观的方式是使用哈希表。假设哈希表存储 &lt;shortURL、longURL&gt; 对，URL 重定向可以通过以下方式实现：
+获取 longURL： longURL = hashTable.get（shortURL）
+获取 longURL 后，执行 URL 重定向。
+缩短 假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 hashValue，如图 3 所示。
+哈希函数必须满足以下要求：
+每个 longURL 必须被哈希为一个 hashValue。
+每个 hashValue 都可以映射回 longURL。
+哈希函数的详细设计将在深度分析中进行讨论。
+第三步　深入设计 到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。
+Data model 数据模型 在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。
+Hash function 哈希函数
+哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。
+哈希值长度
+hashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 &#43; 26 &#43; 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。
+长度 n 容量 1 62 2 3,844 3 238,328 4 14,776,336 5 916,132,832 6 56,800,235,584 7 3,521,614,606,208，约 3.5 万亿 8 218,340,105,584,896 表1
+当 n = 7、62 ^ n = ~3.5 万亿时，3.5 万亿已经足够容纳 3650 亿个 URL，因此 hashValue 的长度为 7。
+我们将探讨两种用于 URL 缩短器的哈希函数。第一个是“哈希&#43;碰撞解析”，第二个是“62 基制转换”。让我们逐一看看。
+哈希 &#43; 碰撞分辨率
+要缩短一个较长的 URL，我们应该实现一个哈希函数，将一个较长的 URL 哈希成一个 7 字符的字符串。一个简单的解决方案是使用诸如 CRC32、MD5 或 SHA-1 等知名的哈希函数。下表比较了对该 URL 应用不同哈希函数后的哈希结果：
+函数 十六进制值 CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b 表2
+如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？
+第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。
+这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器[2]的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料[2]。
+改装
+基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。
+从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、…、9-9、10-a、11-b、…、35-z、36-A、…、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。
+在 62 进制表示中。图 6 显示了对话过程。
+因此，短 URL 为 https://tinyurl.com/ 2TX 两种方法的比较 表3展示了两种方法的差异。
+哈希加冲突处理 Base62 转换 短码长度固定 长度随 ID 增大而增长 无须唯一 ID 生成器 依赖唯一 ID 生成器 可能发生冲突，需要处理 只要 ID 唯一且保留完整编码，就不会重码 不依赖顺序 ID，难以推断下一个短码 若 ID 逐次加一，下一个短码容易预测，存在安全隐患 表3
+URL 缩短深度解析
+作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。
+LongURL 是输入。
+系统检查 longURL 是否在数据库中。
+如果是，说明 longURL 之前已经被转换成 shortURL。在这种情况下，从数据库获取 shortURL 并将其返回给客户端。
+如果没有，则 longURL 是新的。由唯一 ID 生成器生成一个新的唯一 ID（主键）。
+将 ID 转换为 shortURL，并采用 62 进制转换。
+创建一个包含 ID、shortURL 和 longURL 的新数据库行。
+为了让流程更容易理解，让我们来看一个具体例子。
+假设输入 longURL 为：https://en.wikipedia.org/wiki/Systems_design
+唯一 ID 生成器返回 ID： 2009215674938。
+使用基础 62 转换将 ID 转换为 shortURL。ID （2009215674938） 转换为“zn9edcu”。
+将 ID、shortURL 和 longURL 保存到数据库中，如表 4 所示。
+id shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design 表4
+值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。
+URL 重定向深度解析
+图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。
+URL 重定向的流程总结如下：
+用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu
+负载均衡器将请求转发到 Web 服务器。
+如果缓存中已有 shortURL，则直接返回 longURL。
+如果缓存中不存在 shortURL，请从数据库中获取 longURL。如果数据库中不存在，很可能是用户输入了无效的 shortURL。
+长 URL 会返回给用户。
+第四步　收尾
+在本章中，我们讨论了 API 设计、数据模型、哈希函数、URL 缩短和 URL 重定向。
+如果面试结束时还有额外时间，这里有几个额外的谈话要点。
+速率限制器：我们可能面临的一个潜在安全问题是，恶意用户会发送大量 URL 缩短请求。速率限制器有助于根据 IP 地址或其他过滤规则过滤请求。如果你想回顾一下关于速率限制的知识，请参阅“设计速率限制器”章节。
+Web 服务器扩展：由于 Web 层是无状态的，可以通过添加或移除 Web 服务器来轻松扩展 Web 层。
+数据库扩展：数据库复制和分片是常见技术。
+分析：数据对业务成功日益重要。将分析解决方案集成到 URL 缩短器中，可能有助于回答诸如有多少人点击一个链接等重要问题。他们什么时候点击链接？等等。
+可用性、一致性和可靠性。这些理念是任何大型系统成功的核心。我们在“从零到百万用户的规模”章节中详细讨论了这些内容，请大家回顾一下这些主题。
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+参考材料 一个 RESTful 教程：https://www.restapitutorial.com/index.html
+布隆过滤器：https://en.wikipedia.org/wiki/Bloom_filter">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design A URL Shortener\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。","headline":"第 8 章 · 设计短网址系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch8/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch8/","name":"第 8 章 · 设计短网址系统","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 8 章 · 设计短网址系统 ByteByteGo · Design A URL Shortener\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n在本章中，我们将探讨一个有趣且经典的系统设计面试问题：设计一个类似 tinyurl 的 URL 缩短服务。\n第一步　理解问题，确定设计范围 系统设计面试问题故意保持开放式。要设计一个精心设计的系统，提出澄清性问题至关重要。\n候选人 ：你能举个例子说明 URL 缩短器是如何工作的吗？\n面试官：假设 URL https://www.systeminterview.com/q=chatsystem\u0026c=loggedin\u0026v=v3\u0026l=long 是原始 URL。您的服务会创建一个长度较短的别名：https://tinyurl.com/y7keocwj。如果你点击别名，它会重定向你到原始 URL。\n候选人 ：流量是多少？\n面试官 ：每天生成 1 亿个 URL。\n候选人：缩短的 URL 有多长？\n面试官 ：尽可能简短。\n候选人 ：缩短 URL 允许哪些字符？\n面试官 ：缩短的 URL 可以由数字（0-9）和字符（a-z、A-Z）组合而成。\n候选人 ：缩短的网址可以被删除或更新吗？\n面试官 ：为了简化起见，我们假设缩短后的网址无法被删除或更新。\n以下是基本的使用场景：\nURL 缩短：给定一个较长的 URL =\u003e返回一个更短的 URL\nURL 重定向：给定较短的 URL =\u003e 重定向到原始 URL\n高可用性、可扩展性和容错性考量\n粗略估算 写入操作：每天生成 1 亿个 URL。\n每秒写入操作次数：1亿 / 24 /3600 = 1160\n读取操作：假设读操作与写操作的比例为10：1，每秒读取操作：1160 * 10 = 11,600\n假设 URL 缩短服务将运行 10 年，这意味着我们必须支持 1 亿条 * 365 * 10 = 3650 亿条记录。\n假设平均 URL 长度为 100。\n年存储需求：3650 亿 * 100 字节 = 36.5 TB\n你和面试官一起逐一梳理假设和计算，这样你们双方才能达成共识。\n第二步　提出总体设计并达成共识。\n在本节中，我们将讨论 API 端点、URL 重定向以及 URL 缩短流程。\n端点 API 端点促进客户端与服务器之间的通信。我们将以 REST 风格设计 API。如果您不熟悉 restful API，可以参考外部材料，例如参考材料 [1] 中的材料。URL 缩短器主用需要两个 API 端点。\nURL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样： POST api/v1/data/shorten URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样： GET api/v1/shortUrl 重定向 图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。\n客户端与服务器之间的详细通信如图 2 所示。\n这里值得讨论的是301重定向和302重定向。\n重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。\n重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。\n每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。\n实现 URL 重定向最直观的方式是使用哈希表。假设哈希表存储 \u003cshortURL、longURL\u003e 对，URL 重定向可以通过以下方式实现：\n获取 longURL： longURL = hashTable.get（shortURL）\n获取 longURL 后，执行 URL 重定向。\n缩短 假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 hashValue，如图 3 所示。\n哈希函数必须满足以下要求：\n每个 longURL 必须被哈希为一个 hashValue。\n每个 hashValue 都可以映射回 longURL。\n哈希函数的详细设计将在深度分析中进行讨论。\n第三步　深入设计 到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。\nData model 数据模型 在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 \u003cshortURL、longURL\u003e 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。\nHash function 哈希函数\n哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。\n哈希值长度\nhashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 + 26 + 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。\n长度 n 容量 1 62 2 3,844 3 238,328 4 14,776,336 5 916,132,832 6 56,800,235,584 7 3,521,614,606,208，约 3.5 万亿 8 218,340,105,584,896 表1\n当 n = 7、62 ^ n = ~3.5 万亿时，3.5 万亿已经足够容纳 3650 亿个 URL，因此 hashValue 的长度为 7。\n我们将探讨两种用于 URL 缩短器的哈希函数。第一个是“哈希+碰撞解析”，第二个是“62 基制转换”。让我们逐一看看。\n哈希 + 碰撞分辨率\n要缩短一个较长的 URL，我们应该实现一个哈希函数，将一个较长的 URL 哈希成一个 7 字符的字符串。一个简单的解决方案是使用诸如 CRC32、MD5 或 SHA-1 等知名的哈希函数。下表比较了对该 URL 应用不同哈希函数后的哈希结果：\n函数 十六进制值 CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b 表2\n如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？\n第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。\n这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器[2]的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料[2]。\n改装\n基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。\n从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、…、9-9、10-a、11-b、…、35-z、36-A、…、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。\n在 62 进制表示中。图 6 显示了对话过程。\n因此，短 URL 为 https://tinyurl.com/ 2TX 两种方法的比较 表3展示了两种方法的差异。\n哈希加冲突处理 Base62 转换 短码长度固定 长度随 ID 增大而增长 无须唯一 ID 生成器 依赖唯一 ID 生成器 可能发生冲突，需要处理 只要 ID 唯一且保留完整编码，就不会重码 不依赖顺序 ID，难以推断下一个短码 若 ID 逐次加一，下一个短码容易预测，存在安全隐患 表3\nURL 缩短深度解析\n作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。\nLongURL 是输入。\n系统检查 longURL 是否在数据库中。\n如果是，说明 longURL 之前已经被转换成 shortURL。在这种情况下，从数据库获取 shortURL 并将其返回给客户端。\n如果没有，则 longURL 是新的。由唯一 ID 生成器生成一个新的唯一 ID（主键）。\n将 ID 转换为 shortURL，并采用 62 进制转换。\n创建一个包含 ID、shortURL 和 longURL 的新数据库行。\n为了让流程更容易理解，让我们来看一个具体例子。\n假设输入 longURL 为：https://en.wikipedia.org/wiki/Systems_design\n唯一 ID 生成器返回 ID： 2009215674938。\n使用基础 62 转换将 ID 转换为 shortURL。ID （2009215674938） 转换为“zn9edcu”。\n将 ID、shortURL 和 longURL 保存到数据库中，如表 4 所示。\nid shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design 表4\n值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。\nURL 重定向深度解析\n图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，\u003cshortURL 和 longURL\u003e 映射会存储在缓存中以提升性能。\nURL 重定向的流程总结如下：\n用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu\n负载均衡器将请求转发到 Web 服务器。\n如果缓存中已有 shortURL，则直接返回 longURL。\n如果缓存中不存在 shortURL，请从数据库中获取 longURL。如果数据库中不存在，很可能是用户输入了无效的 shortURL。\n长 URL 会返回给用户。\n第四步　收尾\n在本章中，我们讨论了 API 设计、数据模型、哈希函数、URL 缩短和 URL 重定向。\n如果面试结束时还有额外时间，这里有几个额外的谈话要点。\n速率限制器：我们可能面临的一个潜在安全问题是，恶意用户会发送大量 URL 缩短请求。速率限制器有助于根据 IP 地址或其他过滤规则过滤请求。如果你想回顾一下关于速率限制的知识，请参阅“设计速率限制器”章节。\nWeb 服务器扩展：由于 Web 层是无状态的，可以通过添加或移除 Web 服务器来轻松扩展 Web 层。\n数据库扩展：数据库复制和分片是常见技术。\n分析：数据对业务成功日益重要。将分析解决方案集成到 URL 缩短器中，可能有助于回答诸如有多少人点击一个链接等重要问题。他们什么时候点击链接？等等。\n可用性、一致性和可靠性。这些理念是任何大型系统成功的核心。我们在“从零到百万用户的规模”章节中详细讨论了这些内容，请大家回顾一下这些主题。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 一个 RESTful 教程：https://www.restapitutorial.com/index.html\n布隆过滤器：https://en.wikipedia.org/wiki/Bloom_filter","headline":"设计笔记","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch8/"}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="第 8 章 · 设计短网址系统">
-	<meta name="twitter:description" content="ByteByteGo · Design A URL Shortener
+	<meta name="twitter:title" content="设计笔记">
+	<meta name="twitter:description" content="第 8 章 · 设计短网址系统 ByteByteGo · Design A URL Shortener
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-第一步　理解问题并确定设计范围 设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。">
+在本章中，我们将探讨一个有趣且经典的系统设计面试问题：设计一个类似 tinyurl 的 URL 缩短服务。
+第一步　理解问题，确定设计范围 系统设计面试问题故意保持开放式。要设计一个精心设计的系统，提出澄清性问题至关重要。
+候选人 ：你能举个例子说明 URL 缩短器是如何工作的吗？
+面试官：假设 URL https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long 是原始 URL。您的服务会创建一个长度较短的别名：https://tinyurl.com/y7keocwj。如果你点击别名，它会重定向你到原始 URL。
+候选人 ：流量是多少？
+面试官 ：每天生成 1 亿个 URL。
+候选人：缩短的 URL 有多长？
+面试官 ：尽可能简短。
+候选人 ：缩短 URL 允许哪些字符？
+面试官 ：缩短的 URL 可以由数字（0-9）和字符（a-z、A-Z）组合而成。
+候选人 ：缩短的网址可以被删除或更新吗？
+面试官 ：为了简化起见，我们假设缩短后的网址无法被删除或更新。
+以下是基本的使用场景：
+URL 缩短：给定一个较长的 URL =&gt;返回一个更短的 URL
+URL 重定向：给定较短的 URL =&gt; 重定向到原始 URL
+高可用性、可扩展性和容错性考量
+粗略估算 写入操作：每天生成 1 亿个 URL。
+每秒写入操作次数：1亿 / 24 /3600 = 1160
+读取操作：假设读操作与写操作的比例为10：1，每秒读取操作：1160 * 10 = 11,600
+假设 URL 缩短服务将运行 10 年，这意味着我们必须支持 1 亿条 * 365 * 10 = 3650 亿条记录。
+假设平均 URL 长度为 100。
+年存储需求：3650 亿 * 100 字节 = 36.5 TB
+你和面试官一起逐一梳理假设和计算，这样你们双方才能达成共识。
+第二步　提出总体设计并达成共识。
+在本节中，我们将讨论 API 端点、URL 重定向以及 URL 缩短流程。
+端点 API 端点促进客户端与服务器之间的通信。我们将以 REST 风格设计 API。如果您不熟悉 restful API，可以参考外部材料，例如参考材料 [1] 中的材料。URL 缩短器主用需要两个 API 端点。
+URL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样： POST api/v1/data/shorten URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样： GET api/v1/shortUrl 重定向 图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。
+客户端与服务器之间的详细通信如图 2 所示。
+这里值得讨论的是301重定向和302重定向。
+重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。
+重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。
+每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。
+实现 URL 重定向最直观的方式是使用哈希表。假设哈希表存储 &lt;shortURL、longURL&gt; 对，URL 重定向可以通过以下方式实现：
+获取 longURL： longURL = hashTable.get（shortURL）
+获取 longURL 后，执行 URL 重定向。
+缩短 假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 hashValue，如图 3 所示。
+哈希函数必须满足以下要求：
+每个 longURL 必须被哈希为一个 hashValue。
+每个 hashValue 都可以映射回 longURL。
+哈希函数的详细设计将在深度分析中进行讨论。
+第三步　深入设计 到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。
+Data model 数据模型 在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。
+Hash function 哈希函数
+哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。
+哈希值长度
+hashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 &#43; 26 &#43; 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。
+长度 n 容量 1 62 2 3,844 3 238,328 4 14,776,336 5 916,132,832 6 56,800,235,584 7 3,521,614,606,208，约 3.5 万亿 8 218,340,105,584,896 表1
+当 n = 7、62 ^ n = ~3.5 万亿时，3.5 万亿已经足够容纳 3650 亿个 URL，因此 hashValue 的长度为 7。
+我们将探讨两种用于 URL 缩短器的哈希函数。第一个是“哈希&#43;碰撞解析”，第二个是“62 基制转换”。让我们逐一看看。
+哈希 &#43; 碰撞分辨率
+要缩短一个较长的 URL，我们应该实现一个哈希函数，将一个较长的 URL 哈希成一个 7 字符的字符串。一个简单的解决方案是使用诸如 CRC32、MD5 或 SHA-1 等知名的哈希函数。下表比较了对该 URL 应用不同哈希函数后的哈希结果：
+函数 十六进制值 CRC32 5cb54054 MD5 5a62509a84df9ee03fe1230b9df8b84e SHA-1 0eeae7916c06853901d9ccbefbfcaf4de57ed85b 表2
+如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？
+第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。
+这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器[2]的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料[2]。
+改装
+基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。
+从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、…、9-9、10-a、11-b、…、35-z、36-A、…、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。
+在 62 进制表示中。图 6 显示了对话过程。
+因此，短 URL 为 https://tinyurl.com/ 2TX 两种方法的比较 表3展示了两种方法的差异。
+哈希加冲突处理 Base62 转换 短码长度固定 长度随 ID 增大而增长 无须唯一 ID 生成器 依赖唯一 ID 生成器 可能发生冲突，需要处理 只要 ID 唯一且保留完整编码，就不会重码 不依赖顺序 ID，难以推断下一个短码 若 ID 逐次加一，下一个短码容易预测，存在安全隐患 表3
+URL 缩短深度解析
+作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。
+LongURL 是输入。
+系统检查 longURL 是否在数据库中。
+如果是，说明 longURL 之前已经被转换成 shortURL。在这种情况下，从数据库获取 shortURL 并将其返回给客户端。
+如果没有，则 longURL 是新的。由唯一 ID 生成器生成一个新的唯一 ID（主键）。
+将 ID 转换为 shortURL，并采用 62 进制转换。
+创建一个包含 ID、shortURL 和 longURL 的新数据库行。
+为了让流程更容易理解，让我们来看一个具体例子。
+假设输入 longURL 为：https://en.wikipedia.org/wiki/Systems_design
+唯一 ID 生成器返回 ID： 2009215674938。
+使用基础 62 转换将 ID 转换为 shortURL。ID （2009215674938） 转换为“zn9edcu”。
+将 ID、shortURL 和 longURL 保存到数据库中，如表 4 所示。
+id shortURL longURL 2009215674938 zn9edcu https://en.wikipedia.org/wiki/Systems_design 表4
+值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。
+URL 重定向深度解析
+图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。
+URL 重定向的流程总结如下：
+用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu
+负载均衡器将请求转发到 Web 服务器。
+如果缓存中已有 shortURL，则直接返回 longURL。
+如果缓存中不存在 shortURL，请从数据库中获取 longURL。如果数据库中不存在，很可能是用户输入了无效的 shortURL。
+长 URL 会返回给用户。
+第四步　收尾
+在本章中，我们讨论了 API 设计、数据模型、哈希函数、URL 缩短和 URL 重定向。
+如果面试结束时还有额外时间，这里有几个额外的谈话要点。
+速率限制器：我们可能面临的一个潜在安全问题是，恶意用户会发送大量 URL 缩短请求。速率限制器有助于根据 IP 地址或其他过滤规则过滤请求。如果你想回顾一下关于速率限制的知识，请参阅“设计速率限制器”章节。
+Web 服务器扩展：由于 Web 层是无状态的，可以通过添加或移除 Web 服务器来轻松扩展 Web 层。
+数据库扩展：数据库复制和分片是常见技术。
+分析：数据对业务成功日益重要。将分析解决方案集成到 URL 缩短器中，可能有助于回答诸如有多少人点击一个链接等重要问题。他们什么时候点击链接？等等。
+可用性、一致性和可靠性。这些理念是任何大型系统成功的核心。我们在“从零到百万用户的规模”章节中详细讨论了这些内容，请大家回顾一下这些主题。
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+参考材料 一个 RESTful 教程：https://www.restapitutorial.com/index.html
+布隆过滤器：https://en.wikipedia.org/wiki/Bloom_filter">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -117,8 +399,6 @@
 <script defer src="/design-notes/case-reader.js"></script>
 
 
-<link rel="stylesheet" href="/design-notes/review.css">
-
 
 
 
@@ -135,7 +415,7 @@
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=c34b15dfe0"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4bd5ecc1e1"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -276,7 +556,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=c34b15dfe0" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=4bd5ecc1e1" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -289,7 +569,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=c34b15dfe0" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=4bd5ecc1e1" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -297,7 +577,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=c34b15dfe0" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=4bd5ecc1e1" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -305,7 +585,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=c34b15dfe0" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=4bd5ecc1e1" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -313,7 +593,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=c34b15dfe0" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=4bd5ecc1e1" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -321,7 +601,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=c34b15dfe0" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=4bd5ecc1e1" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -329,7 +609,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=c34b15dfe0" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=4bd5ecc1e1" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -337,7 +617,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=c34b15dfe0" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=4bd5ecc1e1" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -345,7 +625,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=c34b15dfe0" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=4bd5ecc1e1" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -353,7 +633,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=c34b15dfe0" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=4bd5ecc1e1" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -361,7 +641,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=c34b15dfe0" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=4bd5ecc1e1" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -369,7 +649,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=c34b15dfe0" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=4bd5ecc1e1" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -377,7 +657,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=c34b15dfe0" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=4bd5ecc1e1" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -385,7 +665,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=c34b15dfe0" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=4bd5ecc1e1" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -393,7 +673,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=c34b15dfe0" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=4bd5ecc1e1" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -431,115 +711,115 @@
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch4-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch5-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch5/" title="第 5 章 · 设计一致性哈希"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch6-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch6/" title="第 6 章 · 设计键值存储"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch6"><span>第 6 章 · 设计键值存储</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch7-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch7/" title="第 7 章 · 设计分布式唯一 ID 生成器"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch7"><span>第 7 章 · 设计分布式唯一 ID 生成器</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-design-notescasesch8-li">
-    <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/cases/ch8/" aria-current="page" title="第 8 章 · 设计短网址系统"
-        class="td-shell-tree__link active"
-        id="m-design-notescasesch8"><span>第 8 章 · 设计短网址系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch9-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch9/" title="第 9 章 · 设计网络爬虫"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch9"><span>第 9 章 · 设计网络爬虫</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch10-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch10/" title="第 10 章 · 设计通知系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch10"><span>第 10 章 · 设计通知系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch11-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch11/" title="第 11 章 · 设计新闻动态系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch11"><span>第 11 章 · 设计新闻动态系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch12-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch12/" title="第 12 章 · 设计聊天系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch12"><span>第 12 章 · 设计聊天系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch13-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch13/" title="第 13 章 · 设计搜索自动补全系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch13"><span>第 13 章 · 设计搜索自动补全系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch14-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch14/" title="第 14 章 · 设计 YouTube"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch14"><span>第 14 章 · 设计 YouTube</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch15-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch15/" title="第 15 章 · 设计 Google Drive"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch15"><span>第 15 章 · 设计 Google Drive</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch16-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch1-li">
     <div class="td-shell-tree__row">
       <a href="/design-notes/cases/ch1/" title=""
         class="td-shell-tree__link"
         id="m-design-notescasesch1"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch10/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch10"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch11/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch11"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch12/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch12"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch13/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch13"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch14/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch14"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch15/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch15"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch16/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch16"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch5/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch5"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch6-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch6/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch6"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch7-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch7/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch7"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-notescasesch8-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/cases/ch8/" aria-current="page" title=""
+        class="td-shell-tree__link active"
+        id="m-design-notescasesch8"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch9-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch9/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch9"><span></span></a>
       
     </div>
   </li></ul>
@@ -932,7 +1212,7 @@
       <li class="breadcrumb-item">
         <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        第 8 章 · 设计短网址系统</li>
+        </li>
   </ol>
 </nav>
 
@@ -966,46 +1246,87 @@
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1>第 8 章 · 设计短网址系统</h1>
+  <h1></h1>
 </div>
 
 	
 	<header class="td-article-meta">
 		
 </header>
-	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-url-shortener">ByteByteGo · Design A URL Shortener</a></p>
+	<h1 id="第-8-章--设计短网址系统">第 8 章 · 设计短网址系统<a class="td-heading-self-link" href="#%e7%ac%ac-8-%e7%ab%a0--%e8%ae%be%e8%ae%a1%e7%9f%ad%e7%bd%91%e5%9d%80%e7%b3%bb%e7%bb%9f" aria-label="链接到此标题"></a>
+</h1>
+<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-a-url-shortener">ByteByteGo · Design A URL Shortener</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch8/#review">术语速查</a> <a href="/design-notes/cases/ch8/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch8/#study-points">知识点清单</a> <a href="/design-notes/cases/ch8/#relations">逻辑关系</a> <a href="/design-notes/cases/ch8/#mixups">易混淆点</a> <a href="/design-notes/cases/ch8/#takeaway">一句话总结</a></p>
-<h2 id="part-1">第一步　理解问题并确定设计范围<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
+<div class="case-article">
+<p>在本章中，我们将探讨一个有趣且经典的系统设计面试问题：设计一个类似 tinyurl 的 URL 缩短服务。</p>
+<h2 id="part-1">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
 </h2>
-<p>设计一个类似 TinyURL 的短网址服务，是一道经典的系统设计面试题。这类问题有意留下了许多细节，先通过提问明确边界。</p>
-<p><strong>候选人</strong>　能举例说明它怎样工作吗？<br>
-<strong>面试官</strong>　原地址为 <code>https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long</code>，服务为它生成短别名 <code>https://tinyurl.com/y7keocwj</code>。点击别名就会跳到原地址。</p>
-<p><strong>候选人</strong>　流量有多大？<br>
-<strong>面试官</strong>　每天生成一亿条短网址。</p>
-<p><strong>候选人</strong>　短网址要多长？<br>
-<strong>面试官</strong>　越短越好。</p>
-<p><strong>候选人</strong>　短码能用哪些字符？<br>
-<strong>面试官</strong>　数字 0 到 9、英文小写字母 a 到 z 和大写字母 A 到 Z。</p>
-<p><strong>候选人</strong>　可以删除或修改吗？<br>
-<strong>面试官</strong>　为简化问题，先假设都不允许。</p>
-<p>基本用例是输入长网址得到短网址，以及访问短网址跳转到原网址。还要考虑高可用性、可扩展性和容错。</p>
+<p>系统设计面试问题故意保持开放式。要设计一个精心设计的系统，提出澄清性问题至关重要。</p>
+<blockquote>
+<p>候选人 ：你能举个例子说明 URL 缩短器是如何工作的吗？<br>
+面试官：假设 URL <a href="https://www.systeminterview.com/q=chatsystem&amp;c=loggedin&amp;v=v3&amp;l=long">https://www.systeminterview.com/q=chatsystem&c=loggedin&v=v3&l=long</a> 是原始 URL。您的服务会创建一个长度较短的别名：https://tinyurl.com/y7keocwj。如果你点击别名，它会重定向你到原始 URL。</p>
+</blockquote>
+<blockquote>
+<p>候选人 ：流量是多少？<br>
+面试官 ：每天生成 1 亿个 URL。</p>
+</blockquote>
+<blockquote>
+<p>候选人：缩短的 URL 有多长？<br>
+面试官 ：尽可能简短。</p>
+</blockquote>
+<blockquote>
+<p>候选人 ：缩短 URL 允许哪些字符？<br>
+面试官 ：缩短的 URL 可以由数字（0-9）和字符（a-z、A-Z）组合而成。</p>
+</blockquote>
+<blockquote>
+<p>候选人 ：缩短的网址可以被删除或更新吗？<br>
+面试官 ：为了简化起见，我们假设缩短后的网址无法被删除或更新。</p>
+</blockquote>
+<p>以下是基本的使用场景：</p>
+<ul>
+<li>
+<p>URL 缩短：给定一个较长的 URL =&gt;返回一个更短的 URL</p>
+</li>
+<li>
+<p>URL 重定向：给定较短的 URL =&gt; 重定向到原始 URL</p>
+</li>
+<li>
+<p>高可用性、可扩展性和容错性考量</p>
+</li>
+</ul>
 <h3 id="part-2">粗略估算<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h3>
 <ul>
-<li>每天写入一亿条，平均每秒写入 <code>100,000,000 ÷ 24 ÷ 3,600 ≈ 1,160</code> 条。</li>
-<li>假设读写比为 10∶1，每秒约读 <code>1,160 × 10 = 11,600</code> 次。</li>
-<li>按运行十年计算，累计 <code>1 亿 × 365 × 10 = 3,650 亿</code> 条。</li>
-<li>假设原网址平均长度为 100，按每条 100 字节估算，十年需要 <code>3,650 亿 × 100 字节 = 36.5 TB</code>。</li>
+<li>
+<p>写入操作：每天生成 1 亿个 URL。</p>
+</li>
+<li>
+<p>每秒写入操作次数：1亿 / 24 /3600 = 1160</p>
+</li>
+<li>
+<p>读取操作：假设读操作与写操作的比例为10：1，每秒读取操作：1160 * 10 = 11,600</p>
+</li>
+<li>
+<p>假设 URL 缩短服务将运行 10 年，这意味着我们必须支持 1 亿条 * 365 * 10 = 3650 亿条记录。</p>
+</li>
+<li>
+<p>假设平均 URL 长度为 100。</p>
+</li>
+<li>
+<p>年存储需求：3650 亿 * 100 字节 = 36.5 TB</p>
+</li>
 </ul>
-<p>把假设和计算过程讲给面试官听，确保双方使用同一套口径。</p>
-<h2 id="part-3">第二步　提出总体设计并达成共识<a class="td-heading-self-link" href="#part-3" aria-label="链接到此标题"></a>
-</h2>
-<p>先确定 API，再分别看访问与生成短网址的流程。</p>
-<h3 id="part-4">两个 API 端点<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
+<p>你和面试官一起逐一梳理假设和计算，这样你们双方才能达成共识。</p>
+<p>第二步　提出总体设计并达成共识。</p>
+<p>在本节中，我们将讨论 API 端点、URL 重定向以及 URL 缩短流程。</p>
+<h3 id="part-4">端点<a class="td-heading-self-link" href="#part-4" aria-label="链接到此标题"></a>
 </h3>
-<p>客户端通过 API 和服务器通信。这里采用 REST 风格 <a href="/design-notes/cases/ch8/#ref-1">[1]</a>，主要需要两个端点。创建时发送 POST 请求，唯一的参数是原来的长网址。</p>
+<p>API 端点促进客户端与服务器之间的通信。我们将以 REST 风格设计 API。如果您不熟悉 restful API，可以参考外部材料，例如参考材料 <a href="/design-notes/cases/ch8/#ref-1">[1]</a> 中的材料。URL 缩短器主用需要两个 API 端点。</p>
+<ul>
+<li>URL 缩短。 要创建新的短 URL，客户端发送一个 POST 请求，其中包含一个参数：原始的长 URL。API 长这样：</li>
+</ul>
 <div class="td-code td-code--untitled" id="td-code-de483337-fence-0" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="3"><div class="td-code__utilities td-code__utilities--compact">
+     data-td-language="text" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
   <button class="td-code__copy" type="button" hidden data-td-code-copy
           data-td-code-target="td-code-de483337-fence-0" data-td-copy-mode="all"
           data-td-label-copy="复制代码"
@@ -1015,14 +1336,14 @@
     <i class="fa-regular fa-copy" aria-hidden="true"></i>
   </button>
 </div>
-  <div class="td-code__viewport" id="td-code-de483337-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">POST api/v1/data/shorten
-</span></span><span class="line"><span class="cl">请求参数  {longUrl: longURLString}
-</span></span><span class="line"><span class="cl">返回      shortURL</span></span></code></pre></div></div>
+  <div class="td-code__viewport" id="td-code-de483337-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">POST api/v1/data/shorten</span></span></code></pre></div></div>
   <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
 </div>
-<p>跳转时，客户端发送 GET 请求。服务端查找长网址，用它构造 HTTP 重定向响应。</p>
+<ul>
+<li>URL 重定向。 要将短 URL 重定向到对应的长 URL，客户端会发送 GET 请求。API 长这样：</li>
+</ul>
 <div class="td-code td-code--untitled" id="td-code-de483337-fence-1" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="2"><div class="td-code__utilities td-code__utilities--compact">
+     data-td-language="text" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
   <button class="td-code__copy" type="button" hidden data-td-code-copy
           data-td-code-target="td-code-de483337-fence-1" data-td-copy-mode="all"
           data-td-label-copy="复制代码"
@@ -1032,45 +1353,50 @@
     <i class="fa-regular fa-copy" aria-hidden="true"></i>
   </button>
 </div>
-  <div class="td-code__viewport" id="td-code-de483337-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">GET api/v1/shortUrl
-</span></span><span class="line"><span class="cl">返回      用于 HTTP 重定向的 longURL</span></span></code></pre></div></div>
+  <div class="td-code__viewport" id="td-code-de483337-fence-1-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">GET api/v1/shortUrl</span></span></code></pre></div></div>
   <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
 </div>
-<h3 id="part-5">网址重定向<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
+<h3 id="part-5">重定向<a class="td-heading-self-link" href="#part-5" aria-label="链接到此标题"></a>
 </h3>
-<p>把 TinyURL 短网址输入浏览器后，服务器收到请求，通过 301 响应把浏览器引向长网址。</p>
-<figure id="fig-8-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-1"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-1.svg" alt="响应中的状态码和 Location 字段指明跳转方式与目标" width="1396" height="614" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-1</span> <span class="td-fig-caption">响应中的状态码和 Location 字段指明跳转方式与目标</span></figcaption>
-</figure>
-<p>客户端与两台服务器之间的交互见 <a class="td-book-xref td-book-xref--fig" href="#fig-8-2" data-td-book-kind="fig" data-td-book-num="8-2">图 8-2</a>。</p>
-<figure id="fig-8-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-2"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-2.svg" alt="浏览器先访问短网址服务，再请求目标站点" width="1512" height="632" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-2</span> <span class="td-fig-caption">浏览器先访问短网址服务，再请求目标站点</span></figcaption>
-</figure>
-<p>这里要比较两种重定向。</p>
-<p><strong>301 永久重定向</strong>表示资源已永久移到长网址。浏览器可以缓存响应，再次访问同一个短网址时就可能直接向原站发请求，减轻短网址服务器的负担。</p>
-<p><strong>302 临时重定向</strong>表示资源暂时移到长网址。按本例的缓存假设，下一次访问仍先到短网址服务，再去原站。需要统计点击次数和来源时，302 更便于观察每次访问。</p>
-<p>最简单的实现是用哈希表保存 <code>&lt;shortURL, longURL&gt;</code>。先执行 <code>longURL = hashTable.get(shortURL)</code>，取出原地址，再进行重定向。</p>
-<h3 id="part-6">缩短网址<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
+<p>图 1 显示了在浏览器中输入 tinyurl 时会发生什么。一旦服务器收到 tinyurl 请求，它会将短 URL 更改为带有 301 重定向的长 URL。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-1.svg" alt="响应中的状态码和 Location 字段指明跳转方式与目标" data-td-image-zoom loading="lazy" decoding="async"><p>客户端与服务器之间的详细通信如图 2 所示。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-2.svg" alt="浏览器先访问短网址服务，再请求目标站点" data-td-image-zoom loading="lazy" decoding="async"><p>这里值得讨论的是301重定向和302重定向。</p>
+<p>重定向 。301 重定向表示请求的 URL 被“永久”迁移到长 URL 上。由于该响应被永久重定向，浏览器会缓存响应，后续对同一 URL 的请求不会发送给 URL 缩短服务。相反，请求会直接重定向到长 URL 服务器。</p>
+<p>重定向 。302 重定向意味着 URL 会“暂时”移动到长 URL，这意味着后续对同一 URL 的请求将首先发送给 URL 缩短服务。然后，它们会被重定向到长 URL 服务器。</p>
+<p>每种重定向方法都有其优缺点。如果优先级是降低服务器负载，使用 301 重定向是合理的，因为只有对同一 URL 的首次请求才会发送给 URL 缩短服务器。不过，如果分析很重要，302 重定向是更好的选择，因为它能更轻松地追踪点击率和点击来源。</p>
+<p>实现 URL 重定向最直观的方式是使用哈希表。假设哈希表存储 &lt;shortURL、longURL&gt; 对，URL 重定向可以通过以下方式实现：</p>
+<ul>
+<li>
+<p>获取 longURL： longURL = hashTable.get（shortURL）</p>
+</li>
+<li>
+<p>获取 longURL 后，执行 URL 重定向。</p>
+</li>
+</ul>
+<h3 id="part-6">缩短<a class="td-heading-self-link" href="#part-6" aria-label="链接到此标题"></a>
 </h3>
-<p>假设短网址形如 <code>www.tinyurl.com/{hashValue}</code>。需要一个函数 fx，把长网址映射成其中的短码。</p>
-<figure id="fig-8-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-3"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-3.svg" alt="将长网址映射为短码，再拼接短域名" width="1188" height="224" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-3</span> <span class="td-fig-caption">将长网址映射为短码，再拼接短域名</span></figcaption>
-</figure>
-<p>每个长网址应当对应一个短码。给定短码，也必须能找到原地址。下一步讨论怎样实现这种映射。</p>
+<p>假设这个短 URL 长这样：www.tinyurl.com/{hashValue}。为了支持 URL 缩短的使用场景，我们必须找到一个哈希函数 fx，将一个长 URL 映射到 <em>hashValue</em>，如图 3 所示。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-3.svg" alt="将长网址映射为短码，再拼接短域名" data-td-image-zoom loading="lazy" decoding="async"><p>哈希函数必须满足以下要求：</p>
+<ul>
+<li>
+<p>每个 longURL 必须被哈希为一个 hashValue。</p>
+</li>
+<li>
+<p>每个 hashValue 都可以映射回 longURL。</p>
+</li>
+</ul>
+<p>哈希函数的详细设计将在深度分析中进行讨论。</p>
 <h2 id="part-7">第三步　深入设计<a class="td-heading-self-link" href="#part-7" aria-label="链接到此标题"></a>
 </h2>
-<p>接下来讨论数据模型、短码生成函数，以及创建和跳转的具体步骤。</p>
-<h3 id="part-8">数据模型<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
+<p>到目前为止，我们讨论过 URL 缩短和 URL 重定向的高级设计。在本节中，我们将深入探讨以下内容：数据模型、哈希函数、URL 缩短和 URL 重定向。</p>
+<h3 id="part-8">Data model 数据模型<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
 </h3>
-<p>全部数据都放在哈希表中容易理解，但内存容量有限且价格高。更实际的做法是把映射存入关系型数据库。简化后的表包含 id、shortURL、longURL 三列。</p>
-<figure id="fig-8-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-4"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-4.svg" alt="url 表以 id 为主键，另外两列保存短码和原地址" width="784" height="448" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-4</span> <span class="td-fig-caption">url 表以 id 为主键，另外两列保存短码和原地址</span></figcaption>
-</figure>
-<h3 id="part-9">短码需要多少位<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
-</h3>
-<p>短码共有 <code>10 + 26 + 26 = 62</code> 种字符。根据前面的十年估计，需要找到满足 <code>62ⁿ ≥ 3,650 亿</code> 的最小整数 n。</p>
-<figure id="tbl-8-1" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="8-1">
-  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<p>在高层设计中，所有内容都存储在哈希表中。这是一个很好的起点;然而，这种方法在现实系统中不可行，因为内存资源有限且成本高昂。更好的选择是将 &lt;shortURL、longURL&gt; 映射存储在关系型数据库中。图 4 展示了一个简单的数据库表设计。表格的简化版本包含 3 列：id、shortURL 和 longURL。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-4.svg" alt="url 表以 id 为主键，另外两列保存短码和原地址" data-td-image-zoom loading="lazy" decoding="async"><p>Hash function 哈希函数</p>
+<p>哈希函数用于将一个较长的 URL 哈希成一个短 URL，也称为 hashValue。</p>
+<p>哈希值长度</p>
+<p>hashValue 由 [0-9， a-z， A-Z] 中的字符组成，包含 10 + 26 + 26 = 62 个可能字符。要求出 hashValue 的长度，请求最小 n，使得 62^n ≥ 3650 亿 。系统必须支持多达 3650 亿个 URL，基于估计的实际规模。表 1 显示了 hashValue 的长度以及它可支持的最大 URL 数量。</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
   <thead>
     <tr>
@@ -1115,15 +1441,12 @@
 </table>
 </div>
 
-</div>
-  <figcaption><span class="td-tbl-label">表 8-1</span> <span class="td-tbl-caption">短码长度与最多可表示的网址数量</span></figcaption>
-</figure>
-<p>6 位不够，7 位约能表示 3.5 万亿种组合，已经足够。下面比较哈希加冲突处理与 Base62 进制转换两种做法。</p>
-<h3 id="part-10">哈希与冲突处理<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
-</h3>
-<p>要把长网址变成 7 个字符，可以先尝试 CRC32、MD5 或 SHA-1。以下是针对 <code>https://en.wikipedia.org/wiki/Systems_design</code> 的原文示例。</p>
-<figure id="tbl-8-2" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="8-2">
-  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<p>表1</p>
+<p>当 n = 7、62 ^ n = ~3.5 万亿时，3.5 万亿已经足够容纳 3650 亿个 URL，因此 hashValue 的长度为 7。</p>
+<p>我们将探讨两种用于 URL 缩短器的哈希函数。第一个是“哈希+碰撞解析”，第二个是“62 基制转换”。让我们逐一看看。</p>
+<p>哈希 + 碰撞分辨率</p>
+<p>要缩短一个较长的 URL，我们应该实现一个哈希函数，将一个较长的 URL 哈希成一个 7 字符的字符串。一个简单的解决方案是使用诸如 CRC32、MD5 或 SHA-1 等知名的哈希函数。下表比较了对该 URL 应用不同哈希函数后的哈希结果：</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
   <thead>
     <tr>
@@ -1148,26 +1471,27 @@
 </table>
 </div>
 
-</div>
-  <figcaption><span class="td-tbl-label">表 8-2</span> <span class="td-tbl-caption">不同函数输出的十六进制结果</span></figcaption>
-</figure>
-<p>连最短的 CRC32 结果也超过 7 个字符。截取前 7 个字符可以缩短结果，但不同网址可能得到同一短码。遇到冲突，就在输入后追加预先约定的字符串并重算，直到找到可用短码。</p>
-<figure id="fig-8-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-5"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-5.svg" alt="发现候选短码已占用时，修改输入并重新计算" width="1524" height="936" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-5</span> <span class="td-fig-caption">发现候选短码已占用时，修改输入并重新计算</span></figcaption>
-</figure>
-<p>每次请求都要访问数据库检查短码是否存在，成本很高。布隆过滤器 <a href="/design-notes/cases/ch8/#ref-2">[2]</a> 是一种节省空间的概率型集合查询结构，可以用来减少查询次数。</p>
-<h3 id="part-11">Base62 进制转换<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
-</h3>
-<p>进制转换改变同一个数的表示方式。这里有 62 种字符，所以采用 62 进制。字符表的顺序为 <code>0–9、a–z、A–Z</code>，其中 a 代表 10，b 代表 11，z 代表 35，A 代表 36，Z 代表 61。</p>
-<p>以十进制的 11157 为例，<code>11157 = 2 × 62² + 55 × 62¹ + 59 × 62⁰</code>。三个数位 2、55、59 分别对应 2、T、X。</p>
-<figure id="fig-8-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-6"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-6.svg" alt="连续除以 62，把余数从下往上读成 2TX" width="1188" height="672" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-6</span> <span class="td-fig-caption">连续除以 62，把余数从下往上读成 2TX</span></figcaption>
-</figure>
-<p>因此短网址为 <code>https://tinyurl.com/2TX</code>。</p>
+<p>表2</p>
+<p>如表 2 所示，即使是最短的哈希值（来自 CRC32）也过长（超过 7 个字符）。我们怎么才能把它缩短一点？</p>
+<p>第一种方法是收集哈希值的前7个字符;然而，这种方法可能导致哈希碰撞。为了解决哈希碰撞，我们可以递归地添加一个新的预定义字符串，直到发现没有新的碰撞。这一过程在图5中进行了说明。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-5.svg" alt="发现候选短码已占用时，修改输入并重新计算" data-td-image-zoom loading="lazy" decoding="async"><p>这种方法可以消除碰撞;然而，查询数据库以检查每个请求是否存在 shortURL 是成本高昂的。一种称为光晕滤波器<a href="/design-notes/cases/ch8/#ref-2">[2]</a>的技术可以提升性能。泛光滤波器是一种节省空间的概率技术，用于测试某个元素是否属于某个集合。更多详情请参阅参考资料<a href="/design-notes/cases/ch8/#ref-2">[2]</a>。</p>
+<p>改装</p>
+<p>基础转换是 URL 缩短器常用的另一种方法。基数转换有助于将同一数字在其不同的数字表示系统之间进行转换。由于 hashValue 有 62 个可能字符，因此采用 62 基制转换。让我们用一个例子来解释转换是如何进行的：将 11157 10 转换为 62 进制表示（在 10 进制系统中 10 ，11157 代表 11157）。</p>
+<ul>
+<li>
+<p>从名字来看，基数 62 是一种使用 62 字符进行编码的方式。映射方式为：0-0、&hellip;、9-9、10-a、11-b、&hellip;、35-z、36-A、&hellip;、61-Z，其中 “a”代表 10，“Z”代表 61，依此类推。</p>
+</li>
+<li>
+<p>在 62 进制表示中。图 6 显示了对话过程。</p>
+</li>
+</ul>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-6.svg" alt="连续除以 62，把余数从下往上读成 2TX" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<li>因此，短 URL 为 <a href="https://tinyurl.com/">https://tinyurl.com/</a> 2TX</li>
+</ul>
 <h3 id="part-12">两种方法的比较<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h3>
-<figure id="tbl-8-3" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="8-3">
-  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<p>表3展示了两种方法的差异。</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
   <thead>
     <tr>
@@ -1196,26 +1520,45 @@
 </table>
 </div>
 
-</div>
-  <figcaption><span class="td-tbl-label">表 8-3</span> <span class="td-tbl-caption">截断哈希与 Base62 的取舍</span></figcaption>
-</figure>
-<h3 id="part-13">创建短网址的完整流程<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
-</h3>
-<p>我们采用 Base62，尽量让创建流程保持简单。</p>
-<figure id="fig-8-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-7"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-7.svg" alt="先检查长网址是否已存在，只有新网址需要申请 ID" width="1188" height="896" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-7</span> <span class="td-fig-caption">先检查长网址是否已存在，只有新网址需要申请 ID</span></figcaption>
-</figure>
-<ul>
-<li>接收长网址。</li>
-<li>在数据库中查询该长网址。</li>
-<li>如果已有记录，取出原先的短网址返回。</li>
-<li>否则让唯一 ID 生成器分配一个新主键。</li>
-<li>把该 ID 编成 Base62 短码。</li>
-<li>将 ID、短码和长网址写入一行新记录。</li>
+<p>表3</p>
+<p>URL 缩短深度解析</p>
+<p>作为系统的核心部分之一，我们希望 URL 缩短流程在逻辑上简单且实用。我们的设计采用了 62 基数转换。我们绘制下图（图 7）以展示这一流动过程。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-7.svg" alt="先检查长网址是否已存在，只有新网址需要申请 ID" data-td-image-zoom loading="lazy" decoding="async"><ul>
+<li>
+<p>LongURL 是输入。</p>
+</li>
+<li>
+<p>系统检查 longURL 是否在数据库中。</p>
+</li>
+<li>
+<p>如果是，说明 longURL 之前已经被转换成 shortURL。在这种情况下，从数据库获取 shortURL 并将其返回给客户端。</p>
+</li>
+<li>
+<p>如果没有，则 longURL 是新的。由唯一 ID 生成器生成一个新的唯一 ID（主键）。</p>
+</li>
+<li>
+<p>将 ID 转换为 shortURL，并采用 62 进制转换。</p>
+</li>
+<li>
+<p>创建一个包含 ID、shortURL 和 longURL 的新数据库行。</p>
+</li>
 </ul>
-<p>例如，输入 <code>https://en.wikipedia.org/wiki/Systems_design</code>，生成器返回 <code>2009215674938</code>，转成 Base62 得到 <code>zn9edcu</code>。数据库保存如下记录。</p>
-<figure id="tbl-8-4" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="8-4">
-  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<p>为了让流程更容易理解，让我们来看一个具体例子。</p>
+<ul>
+<li>
+<p>假设输入 longURL 为：https://en.wikipedia.org/wiki/Systems_design</p>
+</li>
+<li>
+<p>唯一 ID 生成器返回 ID： 2009215674938。</p>
+</li>
+<li>
+<p>使用基础 62 转换将 ID 转换为 shortURL。ID （2009215674938） 转换为“zn9edcu”。</p>
+</li>
+<li>
+<p>将 ID、shortURL 和 longURL 保存到数据库中，如表 4 所示。</p>
+</li>
+</ul>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
   <thead>
     <tr>
@@ -1234,39 +1577,55 @@
 </table>
 </div>
 
+<p>表4</p>
+<p>值得一提的是分布式唯一 ID 生成器。其主要功能是生成全球唯一的 ID，用于创建 shortURLs。在高度分布的环境中，实现唯一 ID 生成器具有挑战性。幸运的是，我们已经在“分布式系统中设计唯一 ID 生成器”章节中讨论了几个解决方案。你可以回头看它来回忆。</p>
+<p>URL 重定向深度解析</p>
+<p>图 8 展示了 URL 重定向的详细设计。由于读取次数多于写值，&lt;shortURL 和 longURL&gt; 映射会存储在缓存中以提升性能。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch8/fig-8-8.svg" alt="负载均衡器转发请求，Web 服务器先查缓存，再查数据库" data-td-image-zoom loading="lazy" decoding="async"><p>URL 重定向的流程总结如下：</p>
+<ul>
+<li>
+<p>用户点击一个短的 URL 链接：https://tinyurl.com/zn9edcu</p>
+</li>
+<li>
+<p>负载均衡器将请求转发到 Web 服务器。</p>
+</li>
+<li>
+<p>如果缓存中已有 shortURL，则直接返回 longURL。</p>
+</li>
+<li>
+<p>如果缓存中不存在 shortURL，请从数据库中获取 longURL。如果数据库中不存在，很可能是用户输入了无效的 shortURL。</p>
+</li>
+<li>
+<p>长 URL 会返回给用户。</p>
+</li>
+</ul>
+<p>第四步　收尾</p>
+<p>在本章中，我们讨论了 API 设计、数据模型、哈希函数、URL 缩短和 URL 重定向。</p>
+<p>如果面试结束时还有额外时间，这里有几个额外的谈话要点。</p>
+<ul>
+<li>
+<p>速率限制器：我们可能面临的一个潜在安全问题是，恶意用户会发送大量 URL 缩短请求。速率限制器有助于根据 IP 地址或其他过滤规则过滤请求。如果你想回顾一下关于速率限制的知识，请参阅“设计速率限制器”章节。</p>
+</li>
+<li>
+<p>Web 服务器扩展：由于 Web 层是无状态的，可以通过添加或移除 Web 服务器来轻松扩展 Web 层。</p>
+</li>
+<li>
+<p>数据库扩展：数据库复制和分片是常见技术。</p>
+</li>
+<li>
+<p>分析：数据对业务成功日益重要。将分析解决方案集成到 URL 缩短器中，可能有助于回答诸如有多少人点击一个链接等重要问题。他们什么时候点击链接？等等。</p>
+</li>
+<li>
+<p>可用性、一致性和可靠性。这些理念是任何大型系统成功的核心。我们在“从零到百万用户的规模”章节中详细讨论了这些内容，请大家回顾一下这些主题。</p>
+</li>
+</ul>
+<p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<h2 id="part-15">参考材料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
+</h2>
+<p>一个 RESTful 教程：https://www.restapitutorial.com/index.html</p>
+<p>布隆过滤器：https://en.wikipedia.org/wiki/Bloom_filter</p>
 </div>
-  <figcaption><span class="td-tbl-label">表 8-4</span> <span class="td-tbl-caption">一次创建得到的持久化记录</span></figcaption>
-</figure>
-<p>生成器负责提供全局唯一 ID。在高度分布式的环境中实现这一点并不容易，可以回看<a href="/design-notes/cases/ch7/">第 7 章</a>中比较过的几种方案。</p>
-<h3 id="part-14">访问短网址的完整流程<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
-</h3>
-<p>读流量远大于写流量，适合把短网址到长网址的映射放入缓存。</p>
-<figure id="fig-8-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="8-8"><img class="td-book-figure__image" src="/design-notes/cases/ch8/fig-8-8.svg" alt="负载均衡器转发请求，Web 服务器先查缓存，再查数据库" width="1452" height="616" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 8-8</span> <span class="td-fig-caption">负载均衡器转发请求，Web 服务器先查缓存，再查数据库</span></figcaption>
-</figure>
-<ul>
-<li>用户点击 <code>https://tinyurl.com/zn9edcu</code>。</li>
-<li>负载均衡器把请求转给 Web 服务器。</li>
-<li>缓存命中就直接取得长网址。</li>
-<li>未命中则查数据库。如果库里也没有，用户很可能输入了无效短网址。</li>
-<li>把长网址作为跳转目标返回给用户。</li>
-</ul>
-<h2 id="part-15">第四步　总结<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
-</h2>
-<p>本章讨论了接口、数据模型、短码生成、创建和重定向。面试还有时间时，可以继续讨论以下问题。</p>
-<ul>
-<li><strong>限流</strong>　按 IP 或其他规则过滤大量恶意创建请求，见<a href="/design-notes/cases/ch4/">第 4 章</a>。</li>
-<li><strong>Web 层扩展</strong>　服务器无状态，可以按需增减。</li>
-<li><strong>数据库扩展</strong>　常用手段包括复制与分片。</li>
-<li><strong>访问分析</strong>　记录有多少人点击链接、何时点击等信息。</li>
-<li><strong>可用性、一致性与可靠性</strong>　这些问题贯穿大型系统设计，参见<a href="/design-notes/cases/ch1/">第 1 章</a>。</li>
-</ul>
-<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
-</h2>
-<p id="ref-1" class="case-source"><strong>[1]</strong> <a href="https://www.restapitutorial.com/index.html">A RESTful Tutorial</a></p>
-<p id="ref-2" class="case-source"><strong>[2]</strong> <a href="https://en.wikipedia.org/wiki/Bloom_filter">Bloom filter</a></p>
-<h2 id="review">一、术语、人物与事件<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
-</h2>
+## 一、术语、人物与事件 {#review}
 <details class="recall">
   <summary>网址与响应 · 5 组</summary>
   <div><ul>
@@ -1278,7 +1637,6 @@
 </ul>
 </div>
 </details>
-
 <details class="recall">
   <summary>生成与存储 · 6 组</summary>
   <div><ul>
@@ -1291,7 +1649,6 @@
 </ul>
 </div>
 </details>
-
 <h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
 </h2>
 <p>短网址系统要完成两个方向的转换，创建时把长地址映射到短码，访问时根据短码找回原地址。先用十年的记录数确定编码空间，再比较截断哈希与整数转 Base62 的取舍。本章采用全局唯一 ID 和 Base62，并把常用映射放入缓存。重定向状态码还会影响服务端负载和点击统计。</p>
@@ -1429,12 +1786,12 @@
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
   <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch7/"
-    aria-label="上一页 - 第 7 章 · 设计分布式唯一 ID 生成器" title="第 7 章 · 设计分布式唯一 ID 生成器" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 7 章 · 设计分布式唯一 ID 生成器</span>
+    aria-label="上一页 - " title="" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto"></span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/ch9/"
-    aria-label="下一页 - 第 9 章 · 设计网络爬虫" title="第 9 章 · 设计网络爬虫" data-td-pager-next>
-    <span class="td-pager__title" dir="auto">第 9 章 · 设计网络爬虫</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - " title="" data-td-pager-next>
+    <span class="td-pager__title" dir="auto"></span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -1468,32 +1825,21 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#part-1">第一步　理解问题并确定设计范围</a>
+    <li><a href="#part-1">第一步　理解问题，确定设计范围</a>
       <ul>
         <li><a href="#part-2">粗略估算</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-3">第二步　提出总体设计并达成共识</a>
-      <ul>
-        <li><a href="#part-4">两个 API 端点</a></li>
-        <li><a href="#part-5">网址重定向</a></li>
-        <li><a href="#part-6">缩短网址</a></li>
+        <li><a href="#part-4">端点</a></li>
+        <li><a href="#part-5">重定向</a></li>
+        <li><a href="#part-6">缩短</a></li>
       </ul>
     </li>
     <li><a href="#part-7">第三步　深入设计</a>
       <ul>
-        <li><a href="#part-8">数据模型</a></li>
-        <li><a href="#part-9">短码需要多少位</a></li>
-        <li><a href="#part-10">哈希与冲突处理</a></li>
-        <li><a href="#part-11">Base62 进制转换</a></li>
+        <li><a href="#part-8">Data model 数据模型</a></li>
         <li><a href="#part-12">两种方法的比较</a></li>
-        <li><a href="#part-13">创建短网址的完整流程</a></li>
-        <li><a href="#part-14">访问短网址的完整流程</a></li>
       </ul>
     </li>
-    <li><a href="#part-15">第四步　总结</a></li>
-    <li><a href="#references">参考资料</a></li>
-    <li><a href="#review">一、术语、人物与事件</a></li>
+    <li><a href="#part-15">参考材料</a></li>
     <li><a href="#main-idea">二、章节主旨</a></li>
     <li><a href="#study-points">三、按原文顺序梳理的 36 个知识点</a>
       <ul>
@@ -1731,8 +2077,8 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.200e8cf847b6ffe67b452c69f927573b.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.42879b62367070482655b7a9163d3782.json" data-td-body-bytes="3364458"
+     data-td-index-src="/design-notes/offline-search-index.zh.ffcb3ec79d89ddf1f2bfb7fe9c7b89da.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.343357f0468dff2101cd54e521467e47.json" data-td-body-bytes="3450623"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
@@ -1829,18 +2175,6 @@
     </div>
   </div>
 </div>
-<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
-        aria-label="图片预览"
-        data-td-open-label="打开图片预览">
-  <div class="td-image-zoom__surface">
-    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
-    </button>
-    <figure class="td-image-zoom__figure">
-      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
-      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
-    </figure>
-  </div>
-</dialog>
-<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
   </body>
 </html>

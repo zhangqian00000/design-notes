@@ -56,31 +56,190 @@
 <link rel="next" href="/design-notes/cases/ch6/"><meta name="robots" content="index, follow">
 
 
-<title>第 5 章 · 设计一致性哈希 | 设计笔记</title>
-<meta name="description" content="ByteByteGo · Design Consistent Hashing
+<title>设计笔记</title>
+<meta name="description" content="第 5 章 · 设计一致性哈希 ByteByteGo · Design Consistent Hashing
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。
-重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。">
+为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。
+重新哈希的问题 如果你有 n 个缓存服务器，一种常见的负载平衡方式是使用以下哈希方法：
+哈希（密钥）% N，其中 N 是服务器池的大小。
+让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。
+键 哈希值 哈希值 % 4 key0 18358617 1 key1 26143584 0 key2 18131146 2 key3 35863496 0 key4 34085809 1 key5 27581703 3 key6 38164978 2 key7 22530351 3 表1
+要获取存储密钥的服务器，我们执行模块化操作 f（key） % 4。例如，hash（key0） % 4 = 1 表示客户端必须联系服务器 1 获取缓存数据。图 1 显示了基于表 1 的密钥分布情况。
+当服务器池大小固定且数据分布均匀时，这种方法效果良好。然而，当添加新服务器或移除现有服务器时，就会出现问题。例如，如果服务器 1 离线，服务器池的大小将变为 3。使用相同的哈希函数，我们得到的密钥哈希值相同。但应用模块化操作会让我们得到不同的服务器索引，因为服务器数量减少了 1。通过应用哈希 % 3，我们得到如表 2 所示的结果：
+键 哈希值 哈希值 % 3 key0 18358617 0 key1 26143584 0 key2 18131146 1 key3 35863496 2 key4 34085809 1 key5 27581703 0 key6 38164978 1 key7 22530351 0 表2
+图 2 显示了基于表 2 的新密钥分布情况。
+如图2所示，大多数密钥会被重新分配，而不仅仅是最初存储在离线服务器（服务器1）中的密钥。这意味着当服务器1离线时，大多数缓存客户端会连接到错误的服务器来获取数据。这会导致一连串缓存未命中。一致的哈希是缓解这一问题的有效方法。
+Consistent hashing 一致哈希
+引用自维基百科：“一致性哈希是一种特殊类型的哈希，当哈希表重新调整大小并使用一致哈希时，平均仅需重新映射 k/n 键，其中 k 是键数，n 是槽数。相比之下，在大多数传统哈希表中，数组槽数的变化几乎会导致所有键被重新映射[1]。
+哈希空间与哈希环 现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， …， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 3 显示了哈希空间。
+通过收集两端，我们得到如图4所示的哈希环：
+Hash servers 哈希服务器
+使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5 显示哈希环上映射了 4 台服务器。
+Hash keys 哈希键
+值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有模块化操作。如图 6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上
+Server lookup 服务器查询
+为了确定密钥存储在哪个服务器上，我们从环上的密钥位置顺时针方向移动，直到找到服务器。图 7 解释了这一过程。顺时针方向，key0 存储在服务器 0 上;key1 存储在服务器 1 上; 密钥 2 存储在服务器 2 上， 密钥 3 存储在服务器 3 上。
+添加服务器
+按照上述逻辑，添加新服务器只需重新分配部分密钥即可。
+在图 8 中，在新增一台服务器 4 之后，只需要重新分配密钥 0。K1、K2 和 K3 仍位于同一服务器上。让我们仔细看看其中的逻辑。在添加服务器 4 之前，key0 存储在服务器 0 上。现在，key0 会存储在服务器 4 上，因为服务器 4 是它从环上 key0 位置顺时针方向移动时遇到的第一个服务器。其他密钥则不基于一致的哈希算法进行重新分布。
+移除服务器 当服务器被移除时，只有极少数密钥需要通过一致的哈希进行重新分发。在图 9 中，当移除服务器 1 时，只需将密钥 1 重新映射到服务器 2。其余的密钥不受影响。
+基本方法中的两个问题 一致哈希算法由 Karger 等人在麻省理工学院（MIT）[1] 提出。基本步骤如下：
+通过均匀分布的哈希函数将服务器和密钥映射到环上。
+要确定密钥映射到哪台服务器，请从密钥位置顺时针方向移动，直到找到环上的第一个服务器。
+这种方法发现了两个问题。首先，考虑到服务器可以新增或移除，环形上不可能保持相同的分区大小。分区是相邻服务器之间的哈希空间。环上分配给每个服务器的分区大小可能非常小或相当大。在图 10 中，如果移除 s1，则 s2 的划分（用双向箭头标示）的划分是 s0 和 s3 划分的两倍。
+其次，环上的密钥分布可能不均匀。例如，如果服务器映射到图 11 中列出的位置，大部分密钥存储在服务器 2 上。然而， 服务器 1 和服务器 3 没有数据。
+一种称为虚拟节点或副本的技术用于解决这些问题。
+Virtual nodes 虚拟节点 虚拟节点指的是真实节点，每个服务器由环上的多个虚拟节点表示。在图 12 中， 服务器 0 和服务器 1 各有 3 个虚拟节点。3 是任意选择的;而在现实系统中，虚拟节点的数量要多得多。我们不用 s0，而是用 s0_0、s0_1 和 s0_2 来表示环上的服务器 0。同样，s1_0、s1_1 和 s1_2 代表环形上的第一服务器。对于虚拟节点，每个服务器负责多个分区。标签为 s0 的分区（边）由服务器 0 管理。另一方面，标签为 s1 的分区由服务器 1 管理。
+为了查找密钥存储在哪一台服务器上，我们从密钥所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。
+随着虚拟节点数量的增加，密钥的分布变得更加均衡。这是因为随着虚拟节点的增加，标准差会变小，从而实现数据分布的平衡。标准差衡量的是数据的分布方式。一项通过在线研究[2]进行的实验结果显示，在拥有一两百个虚拟节点时，标准差在平均值的5%（200个虚拟节点）到10%（100个虚拟节点）之间。当虚拟节点数量增加时，标准差会更小。然而，存储虚拟节点数据需要更多空间。这是一个权衡，我们可以根据系统需求调整虚拟节点数量。
+查找受影响的密钥
+当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配密钥？
+在图 14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的密钥需要重新分配到 s4。
+当服务器（s1）被移除时，如图 15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。
+Wrap up 总结 在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：
+在新增或移除服务器时，最小化的密钥会重新分配。
+由于数据分布更均匀，横向扩展很容易。
+缓解热点密钥问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致的哈希有助于通过更均匀地分配数据来缓解这一问题。
+一致哈希在现实系统中被广泛使用，包括一些著名系统：
+亚马逊 Dynamo 数据库的分区组件 [3]
+Apache Cassandra [4] 中集群间的数据分区
+Discord 聊天应用 [5]
+Akamai 内容分发网络 [6]
+磁悬浮网络负载均衡器 [7]
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+参考材料 一致性哈希：
+一致性哈希：
+亚马逊高可用性键值存储：
+去中心化结构化存储系统：
+如何将 Elixir 扩展到 5,000,000 名同时用户：
+现代算法工具箱讲座 #1：导论与一致性哈希：
+磁悬浮：一款快速可靠的软件网络负载均衡器：">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 	<meta property="og:site_name" content="设计笔记">
-	<meta property="og:title" content="第 5 章 · 设计一致性哈希">
-	<meta property="og:description" content="ByteByteGo · Design Consistent Hashing
+	<meta property="og:title" content="设计笔记">
+	<meta property="og:description" content="第 5 章 · 设计一致性哈希 ByteByteGo · Design Consistent Hashing
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。
-重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。">
+为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。
+重新哈希的问题 如果你有 n 个缓存服务器，一种常见的负载平衡方式是使用以下哈希方法：
+哈希（密钥）% N，其中 N 是服务器池的大小。
+让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。
+键 哈希值 哈希值 % 4 key0 18358617 1 key1 26143584 0 key2 18131146 2 key3 35863496 0 key4 34085809 1 key5 27581703 3 key6 38164978 2 key7 22530351 3 表1
+要获取存储密钥的服务器，我们执行模块化操作 f（key） % 4。例如，hash（key0） % 4 = 1 表示客户端必须联系服务器 1 获取缓存数据。图 1 显示了基于表 1 的密钥分布情况。
+当服务器池大小固定且数据分布均匀时，这种方法效果良好。然而，当添加新服务器或移除现有服务器时，就会出现问题。例如，如果服务器 1 离线，服务器池的大小将变为 3。使用相同的哈希函数，我们得到的密钥哈希值相同。但应用模块化操作会让我们得到不同的服务器索引，因为服务器数量减少了 1。通过应用哈希 % 3，我们得到如表 2 所示的结果：
+键 哈希值 哈希值 % 3 key0 18358617 0 key1 26143584 0 key2 18131146 1 key3 35863496 2 key4 34085809 1 key5 27581703 0 key6 38164978 1 key7 22530351 0 表2
+图 2 显示了基于表 2 的新密钥分布情况。
+如图2所示，大多数密钥会被重新分配，而不仅仅是最初存储在离线服务器（服务器1）中的密钥。这意味着当服务器1离线时，大多数缓存客户端会连接到错误的服务器来获取数据。这会导致一连串缓存未命中。一致的哈希是缓解这一问题的有效方法。
+Consistent hashing 一致哈希
+引用自维基百科：“一致性哈希是一种特殊类型的哈希，当哈希表重新调整大小并使用一致哈希时，平均仅需重新映射 k/n 键，其中 k 是键数，n 是槽数。相比之下，在大多数传统哈希表中，数组槽数的变化几乎会导致所有键被重新映射[1]。
+哈希空间与哈希环 现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， …， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 3 显示了哈希空间。
+通过收集两端，我们得到如图4所示的哈希环：
+Hash servers 哈希服务器
+使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5 显示哈希环上映射了 4 台服务器。
+Hash keys 哈希键
+值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有模块化操作。如图 6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上
+Server lookup 服务器查询
+为了确定密钥存储在哪个服务器上，我们从环上的密钥位置顺时针方向移动，直到找到服务器。图 7 解释了这一过程。顺时针方向，key0 存储在服务器 0 上;key1 存储在服务器 1 上; 密钥 2 存储在服务器 2 上， 密钥 3 存储在服务器 3 上。
+添加服务器
+按照上述逻辑，添加新服务器只需重新分配部分密钥即可。
+在图 8 中，在新增一台服务器 4 之后，只需要重新分配密钥 0。K1、K2 和 K3 仍位于同一服务器上。让我们仔细看看其中的逻辑。在添加服务器 4 之前，key0 存储在服务器 0 上。现在，key0 会存储在服务器 4 上，因为服务器 4 是它从环上 key0 位置顺时针方向移动时遇到的第一个服务器。其他密钥则不基于一致的哈希算法进行重新分布。
+移除服务器 当服务器被移除时，只有极少数密钥需要通过一致的哈希进行重新分发。在图 9 中，当移除服务器 1 时，只需将密钥 1 重新映射到服务器 2。其余的密钥不受影响。
+基本方法中的两个问题 一致哈希算法由 Karger 等人在麻省理工学院（MIT）[1] 提出。基本步骤如下：
+通过均匀分布的哈希函数将服务器和密钥映射到环上。
+要确定密钥映射到哪台服务器，请从密钥位置顺时针方向移动，直到找到环上的第一个服务器。
+这种方法发现了两个问题。首先，考虑到服务器可以新增或移除，环形上不可能保持相同的分区大小。分区是相邻服务器之间的哈希空间。环上分配给每个服务器的分区大小可能非常小或相当大。在图 10 中，如果移除 s1，则 s2 的划分（用双向箭头标示）的划分是 s0 和 s3 划分的两倍。
+其次，环上的密钥分布可能不均匀。例如，如果服务器映射到图 11 中列出的位置，大部分密钥存储在服务器 2 上。然而， 服务器 1 和服务器 3 没有数据。
+一种称为虚拟节点或副本的技术用于解决这些问题。
+Virtual nodes 虚拟节点 虚拟节点指的是真实节点，每个服务器由环上的多个虚拟节点表示。在图 12 中， 服务器 0 和服务器 1 各有 3 个虚拟节点。3 是任意选择的;而在现实系统中，虚拟节点的数量要多得多。我们不用 s0，而是用 s0_0、s0_1 和 s0_2 来表示环上的服务器 0。同样，s1_0、s1_1 和 s1_2 代表环形上的第一服务器。对于虚拟节点，每个服务器负责多个分区。标签为 s0 的分区（边）由服务器 0 管理。另一方面，标签为 s1 的分区由服务器 1 管理。
+为了查找密钥存储在哪一台服务器上，我们从密钥所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。
+随着虚拟节点数量的增加，密钥的分布变得更加均衡。这是因为随着虚拟节点的增加，标准差会变小，从而实现数据分布的平衡。标准差衡量的是数据的分布方式。一项通过在线研究[2]进行的实验结果显示，在拥有一两百个虚拟节点时，标准差在平均值的5%（200个虚拟节点）到10%（100个虚拟节点）之间。当虚拟节点数量增加时，标准差会更小。然而，存储虚拟节点数据需要更多空间。这是一个权衡，我们可以根据系统需求调整虚拟节点数量。
+查找受影响的密钥
+当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配密钥？
+在图 14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的密钥需要重新分配到 s4。
+当服务器（s1）被移除时，如图 15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。
+Wrap up 总结 在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：
+在新增或移除服务器时，最小化的密钥会重新分配。
+由于数据分布更均匀，横向扩展很容易。
+缓解热点密钥问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致的哈希有助于通过更均匀地分配数据来缓解这一问题。
+一致哈希在现实系统中被广泛使用，包括一些著名系统：
+亚马逊 Dynamo 数据库的分区组件 [3]
+Apache Cassandra [4] 中集群间的数据分区
+Discord 聊天应用 [5]
+Akamai 内容分发网络 [6]
+磁悬浮网络负载均衡器 [7]
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+参考材料 一致性哈希：
+一致性哈希：
+亚马逊高可用性键值存储：
+去中心化结构化存储系统：
+如何将 Elixir 扩展到 5,000,000 名同时用户：
+现代算法工具箱讲座 #1：导论与一致性哈希：
+磁悬浮：一款快速可靠的软件网络负载均衡器：">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"ByteByteGo · Design Consistent Hashing\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。\n重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。","headline":"第 5 章 · 设计一致性哈希","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch5/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch5/","name":"第 5 章 · 设计一致性哈希","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 5 章 · 设计一致性哈希 ByteByteGo · Design Consistent Hashing\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。\n重新哈希的问题 如果你有 n 个缓存服务器，一种常见的负载平衡方式是使用以下哈希方法：\n哈希（密钥）% N，其中 N 是服务器池的大小。\n让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。\n键 哈希值 哈希值 % 4 key0 18358617 1 key1 26143584 0 key2 18131146 2 key3 35863496 0 key4 34085809 1 key5 27581703 3 key6 38164978 2 key7 22530351 3 表1\n要获取存储密钥的服务器，我们执行模块化操作 f（key） % 4。例如，hash（key0） % 4 = 1 表示客户端必须联系服务器 1 获取缓存数据。图 1 显示了基于表 1 的密钥分布情况。\n当服务器池大小固定且数据分布均匀时，这种方法效果良好。然而，当添加新服务器或移除现有服务器时，就会出现问题。例如，如果服务器 1 离线，服务器池的大小将变为 3。使用相同的哈希函数，我们得到的密钥哈希值相同。但应用模块化操作会让我们得到不同的服务器索引，因为服务器数量减少了 1。通过应用哈希 % 3，我们得到如表 2 所示的结果：\n键 哈希值 哈希值 % 3 key0 18358617 0 key1 26143584 0 key2 18131146 1 key3 35863496 2 key4 34085809 1 key5 27581703 0 key6 38164978 1 key7 22530351 0 表2\n图 2 显示了基于表 2 的新密钥分布情况。\n如图2所示，大多数密钥会被重新分配，而不仅仅是最初存储在离线服务器（服务器1）中的密钥。这意味着当服务器1离线时，大多数缓存客户端会连接到错误的服务器来获取数据。这会导致一连串缓存未命中。一致的哈希是缓解这一问题的有效方法。\nConsistent hashing 一致哈希\n引用自维基百科：“一致性哈希是一种特殊类型的哈希，当哈希表重新调整大小并使用一致哈希时，平均仅需重新映射 k/n 键，其中 k 是键数，n 是槽数。相比之下，在大多数传统哈希表中，数组槽数的变化几乎会导致所有键被重新映射[1]。\n哈希空间与哈希环 现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， …， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 3 显示了哈希空间。\n通过收集两端，我们得到如图4所示的哈希环：\nHash servers 哈希服务器\n使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5 显示哈希环上映射了 4 台服务器。\nHash keys 哈希键\n值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有模块化操作。如图 6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上\nServer lookup 服务器查询\n为了确定密钥存储在哪个服务器上，我们从环上的密钥位置顺时针方向移动，直到找到服务器。图 7 解释了这一过程。顺时针方向，key0 存储在服务器 0 上;key1 存储在服务器 1 上; 密钥 2 存储在服务器 2 上， 密钥 3 存储在服务器 3 上。\n添加服务器\n按照上述逻辑，添加新服务器只需重新分配部分密钥即可。\n在图 8 中，在新增一台服务器 4 之后，只需要重新分配密钥 0。K1、K2 和 K3 仍位于同一服务器上。让我们仔细看看其中的逻辑。在添加服务器 4 之前，key0 存储在服务器 0 上。现在，key0 会存储在服务器 4 上，因为服务器 4 是它从环上 key0 位置顺时针方向移动时遇到的第一个服务器。其他密钥则不基于一致的哈希算法进行重新分布。\n移除服务器 当服务器被移除时，只有极少数密钥需要通过一致的哈希进行重新分发。在图 9 中，当移除服务器 1 时，只需将密钥 1 重新映射到服务器 2。其余的密钥不受影响。\n基本方法中的两个问题 一致哈希算法由 Karger 等人在麻省理工学院（MIT）[1] 提出。基本步骤如下：\n通过均匀分布的哈希函数将服务器和密钥映射到环上。\n要确定密钥映射到哪台服务器，请从密钥位置顺时针方向移动，直到找到环上的第一个服务器。\n这种方法发现了两个问题。首先，考虑到服务器可以新增或移除，环形上不可能保持相同的分区大小。分区是相邻服务器之间的哈希空间。环上分配给每个服务器的分区大小可能非常小或相当大。在图 10 中，如果移除 s1，则 s2 的划分（用双向箭头标示）的划分是 s0 和 s3 划分的两倍。\n其次，环上的密钥分布可能不均匀。例如，如果服务器映射到图 11 中列出的位置，大部分密钥存储在服务器 2 上。然而， 服务器 1 和服务器 3 没有数据。\n一种称为虚拟节点或副本的技术用于解决这些问题。\nVirtual nodes 虚拟节点 虚拟节点指的是真实节点，每个服务器由环上的多个虚拟节点表示。在图 12 中， 服务器 0 和服务器 1 各有 3 个虚拟节点。3 是任意选择的;而在现实系统中，虚拟节点的数量要多得多。我们不用 s0，而是用 s0_0、s0_1 和 s0_2 来表示环上的服务器 0。同样，s1_0、s1_1 和 s1_2 代表环形上的第一服务器。对于虚拟节点，每个服务器负责多个分区。标签为 s0 的分区（边）由服务器 0 管理。另一方面，标签为 s1 的分区由服务器 1 管理。\n为了查找密钥存储在哪一台服务器上，我们从密钥所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。\n随着虚拟节点数量的增加，密钥的分布变得更加均衡。这是因为随着虚拟节点的增加，标准差会变小，从而实现数据分布的平衡。标准差衡量的是数据的分布方式。一项通过在线研究[2]进行的实验结果显示，在拥有一两百个虚拟节点时，标准差在平均值的5%（200个虚拟节点）到10%（100个虚拟节点）之间。当虚拟节点数量增加时，标准差会更小。然而，存储虚拟节点数据需要更多空间。这是一个权衡，我们可以根据系统需求调整虚拟节点数量。\n查找受影响的密钥\n当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配密钥？\n在图 14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的密钥需要重新分配到 s4。\n当服务器（s1）被移除时，如图 15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。\nWrap up 总结 在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：\n在新增或移除服务器时，最小化的密钥会重新分配。\n由于数据分布更均匀，横向扩展很容易。\n缓解热点密钥问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致的哈希有助于通过更均匀地分配数据来缓解这一问题。\n一致哈希在现实系统中被广泛使用，包括一些著名系统：\n亚马逊 Dynamo 数据库的分区组件 [3]\nApache Cassandra [4] 中集群间的数据分区\nDiscord 聊天应用 [5]\nAkamai 内容分发网络 [6]\n磁悬浮网络负载均衡器 [7]\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 一致性哈希：\n一致性哈希：\n亚马逊高可用性键值存储：\n去中心化结构化存储系统：\n如何将 Elixir 扩展到 5,000,000 名同时用户：\n现代算法工具箱讲座 #1：导论与一致性哈希：\n磁悬浮：一款快速可靠的软件网络负载均衡器：","headline":"设计笔记","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch5/"}]}</script>
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="第 5 章 · 设计一致性哈希">
-	<meta name="twitter:description" content="ByteByteGo · Design Consistent Hashing
+	<meta name="twitter:title" content="设计笔记">
+	<meta name="twitter:description" content="第 5 章 · 设计一致性哈希 ByteByteGo · Design Consistent Hashing
 术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结
-要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。一致性哈希（consistent hashing） 是一种常用的办法。我们先仔细看看它要解决什么问题。
-重新哈希的问题 假设你有 N 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。">
+为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。
+重新哈希的问题 如果你有 n 个缓存服务器，一种常见的负载平衡方式是使用以下哈希方法：
+哈希（密钥）% N，其中 N 是服务器池的大小。
+让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。
+键 哈希值 哈希值 % 4 key0 18358617 1 key1 26143584 0 key2 18131146 2 key3 35863496 0 key4 34085809 1 key5 27581703 3 key6 38164978 2 key7 22530351 3 表1
+要获取存储密钥的服务器，我们执行模块化操作 f（key） % 4。例如，hash（key0） % 4 = 1 表示客户端必须联系服务器 1 获取缓存数据。图 1 显示了基于表 1 的密钥分布情况。
+当服务器池大小固定且数据分布均匀时，这种方法效果良好。然而，当添加新服务器或移除现有服务器时，就会出现问题。例如，如果服务器 1 离线，服务器池的大小将变为 3。使用相同的哈希函数，我们得到的密钥哈希值相同。但应用模块化操作会让我们得到不同的服务器索引，因为服务器数量减少了 1。通过应用哈希 % 3，我们得到如表 2 所示的结果：
+键 哈希值 哈希值 % 3 key0 18358617 0 key1 26143584 0 key2 18131146 1 key3 35863496 2 key4 34085809 1 key5 27581703 0 key6 38164978 1 key7 22530351 0 表2
+图 2 显示了基于表 2 的新密钥分布情况。
+如图2所示，大多数密钥会被重新分配，而不仅仅是最初存储在离线服务器（服务器1）中的密钥。这意味着当服务器1离线时，大多数缓存客户端会连接到错误的服务器来获取数据。这会导致一连串缓存未命中。一致的哈希是缓解这一问题的有效方法。
+Consistent hashing 一致哈希
+引用自维基百科：“一致性哈希是一种特殊类型的哈希，当哈希表重新调整大小并使用一致哈希时，平均仅需重新映射 k/n 键，其中 k 是键数，n 是槽数。相比之下，在大多数传统哈希表中，数组槽数的变化几乎会导致所有键被重新映射[1]。
+哈希空间与哈希环 现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， …， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 3 显示了哈希空间。
+通过收集两端，我们得到如图4所示的哈希环：
+Hash servers 哈希服务器
+使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5 显示哈希环上映射了 4 台服务器。
+Hash keys 哈希键
+值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有模块化操作。如图 6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上
+Server lookup 服务器查询
+为了确定密钥存储在哪个服务器上，我们从环上的密钥位置顺时针方向移动，直到找到服务器。图 7 解释了这一过程。顺时针方向，key0 存储在服务器 0 上;key1 存储在服务器 1 上; 密钥 2 存储在服务器 2 上， 密钥 3 存储在服务器 3 上。
+添加服务器
+按照上述逻辑，添加新服务器只需重新分配部分密钥即可。
+在图 8 中，在新增一台服务器 4 之后，只需要重新分配密钥 0。K1、K2 和 K3 仍位于同一服务器上。让我们仔细看看其中的逻辑。在添加服务器 4 之前，key0 存储在服务器 0 上。现在，key0 会存储在服务器 4 上，因为服务器 4 是它从环上 key0 位置顺时针方向移动时遇到的第一个服务器。其他密钥则不基于一致的哈希算法进行重新分布。
+移除服务器 当服务器被移除时，只有极少数密钥需要通过一致的哈希进行重新分发。在图 9 中，当移除服务器 1 时，只需将密钥 1 重新映射到服务器 2。其余的密钥不受影响。
+基本方法中的两个问题 一致哈希算法由 Karger 等人在麻省理工学院（MIT）[1] 提出。基本步骤如下：
+通过均匀分布的哈希函数将服务器和密钥映射到环上。
+要确定密钥映射到哪台服务器，请从密钥位置顺时针方向移动，直到找到环上的第一个服务器。
+这种方法发现了两个问题。首先，考虑到服务器可以新增或移除，环形上不可能保持相同的分区大小。分区是相邻服务器之间的哈希空间。环上分配给每个服务器的分区大小可能非常小或相当大。在图 10 中，如果移除 s1，则 s2 的划分（用双向箭头标示）的划分是 s0 和 s3 划分的两倍。
+其次，环上的密钥分布可能不均匀。例如，如果服务器映射到图 11 中列出的位置，大部分密钥存储在服务器 2 上。然而， 服务器 1 和服务器 3 没有数据。
+一种称为虚拟节点或副本的技术用于解决这些问题。
+Virtual nodes 虚拟节点 虚拟节点指的是真实节点，每个服务器由环上的多个虚拟节点表示。在图 12 中， 服务器 0 和服务器 1 各有 3 个虚拟节点。3 是任意选择的;而在现实系统中，虚拟节点的数量要多得多。我们不用 s0，而是用 s0_0、s0_1 和 s0_2 来表示环上的服务器 0。同样，s1_0、s1_1 和 s1_2 代表环形上的第一服务器。对于虚拟节点，每个服务器负责多个分区。标签为 s0 的分区（边）由服务器 0 管理。另一方面，标签为 s1 的分区由服务器 1 管理。
+为了查找密钥存储在哪一台服务器上，我们从密钥所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。
+随着虚拟节点数量的增加，密钥的分布变得更加均衡。这是因为随着虚拟节点的增加，标准差会变小，从而实现数据分布的平衡。标准差衡量的是数据的分布方式。一项通过在线研究[2]进行的实验结果显示，在拥有一两百个虚拟节点时，标准差在平均值的5%（200个虚拟节点）到10%（100个虚拟节点）之间。当虚拟节点数量增加时，标准差会更小。然而，存储虚拟节点数据需要更多空间。这是一个权衡，我们可以根据系统需求调整虚拟节点数量。
+查找受影响的密钥
+当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配密钥？
+在图 14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的密钥需要重新分配到 s4。
+当服务器（s1）被移除时，如图 15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。
+Wrap up 总结 在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：
+在新增或移除服务器时，最小化的密钥会重新分配。
+由于数据分布更均匀，横向扩展很容易。
+缓解热点密钥问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致的哈希有助于通过更均匀地分配数据来缓解这一问题。
+一致哈希在现实系统中被广泛使用，包括一些著名系统：
+亚马逊 Dynamo 数据库的分区组件 [3]
+Apache Cassandra [4] 中集群间的数据分区
+Discord 聊天应用 [5]
+Akamai 内容分发网络 [6]
+磁悬浮网络负载均衡器 [7]
+恭喜你走到这一步！现在给自己一个掌声吧。干得好！
+参考材料 一致性哈希：
+一致性哈希：
+亚马逊高可用性键值存储：
+去中心化结构化存储系统：
+如何将 Elixir 扩展到 5,000,000 名同时用户：
+现代算法工具箱讲座 #1：导论与一致性哈希：
+磁悬浮：一款快速可靠的软件网络负载均衡器：">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -120,8 +279,6 @@
 <script defer src="/design-notes/case-reader.js"></script>
 
 
-<link rel="stylesheet" href="/design-notes/review.css">
-
 
 
 
@@ -138,7 +295,7 @@
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=c34b15dfe0"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=4bd5ecc1e1"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -279,7 +436,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=c34b15dfe0" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=4bd5ecc1e1" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -292,7 +449,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=c34b15dfe0" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=4bd5ecc1e1" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -300,7 +457,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=c34b15dfe0" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=4bd5ecc1e1" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -308,7 +465,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=c34b15dfe0" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=4bd5ecc1e1" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -316,7 +473,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=c34b15dfe0" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=4bd5ecc1e1" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -324,7 +481,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=c34b15dfe0" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=4bd5ecc1e1" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -332,7 +489,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=c34b15dfe0" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=4bd5ecc1e1" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -340,7 +497,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=c34b15dfe0" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=4bd5ecc1e1" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -348,7 +505,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=c34b15dfe0" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=4bd5ecc1e1" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -356,7 +513,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=c34b15dfe0" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=4bd5ecc1e1" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -364,7 +521,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=c34b15dfe0" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=4bd5ecc1e1" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -372,7 +529,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=c34b15dfe0" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=4bd5ecc1e1" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -380,7 +537,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=c34b15dfe0" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=4bd5ecc1e1" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -388,7 +545,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=c34b15dfe0" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=4bd5ecc1e1" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -396,7 +553,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=c34b15dfe0" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=4bd5ecc1e1" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -434,115 +591,115 @@
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch4-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch4/" title="第 4 章 · 设计限流器"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch4"><span>第 4 章 · 设计限流器</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-design-notescasesch5-li">
-    <div class="td-shell-tree__row td-shell-active">
-      <a href="/design-notes/cases/ch5/" aria-current="page" title="第 5 章 · 设计一致性哈希"
-        class="td-shell-tree__link active"
-        id="m-design-notescasesch5"><span>第 5 章 · 设计一致性哈希</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch6-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch6/" title="第 6 章 · 设计键值存储"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch6"><span>第 6 章 · 设计键值存储</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch7-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch7/" title="第 7 章 · 设计分布式唯一 ID 生成器"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch7"><span>第 7 章 · 设计分布式唯一 ID 生成器</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch8-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch8/" title="第 8 章 · 设计短网址系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch8"><span>第 8 章 · 设计短网址系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch9-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch9/" title="第 9 章 · 设计网络爬虫"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch9"><span>第 9 章 · 设计网络爬虫</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch10-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch10/" title="第 10 章 · 设计通知系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch10"><span>第 10 章 · 设计通知系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch11-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch11/" title="第 11 章 · 设计新闻动态系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch11"><span>第 11 章 · 设计新闻动态系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch12-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch12/" title="第 12 章 · 设计聊天系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch12"><span>第 12 章 · 设计聊天系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch13-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch13/" title="第 13 章 · 设计搜索自动补全系统"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch13"><span>第 13 章 · 设计搜索自动补全系统</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch14-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch14/" title="第 14 章 · 设计 YouTube"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch14"><span>第 14 章 · 设计 YouTube</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch15-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch15/" title="第 15 章 · 设计 Google Drive"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch15"><span>第 15 章 · 设计 Google Drive</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
-      id="m-design-notescasesch16-li">
-    <div class="td-shell-tree__row">
-      <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
-        class="td-shell-tree__link"
-        id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
-      
-    </div>
-  </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notescasesch1-li">
     <div class="td-shell-tree__row">
       <a href="/design-notes/cases/ch1/" title=""
         class="td-shell-tree__link"
         id="m-design-notescasesch1"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch10-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch10/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch10"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch11-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch11/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch11"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch12-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch12/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch12"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch13-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch13/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch13"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch14-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch14/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch14"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch15-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch15/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch15"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch16-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch16/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch16"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch4-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch4/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch4"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-design-notescasesch5-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/design-notes/cases/ch5/" aria-current="page" title=""
+        class="td-shell-tree__link active"
+        id="m-design-notescasesch5"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch6-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch6/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch6"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch7-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch7/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch7"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch8-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch8/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch8"><span></span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch9-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch9/" title=""
+        class="td-shell-tree__link"
+        id="m-design-notescasesch9"><span></span></a>
       
     </div>
   </li></ul>
@@ -935,7 +1092,7 @@
       <li class="breadcrumb-item">
         <a href="/design-notes/cases/">ByteByteGo · 架构案例</a></li>
       <li class="breadcrumb-item active" aria-current="page">
-        第 5 章 · 设计一致性哈希</li>
+        </li>
   </ol>
 </nav>
 
@@ -969,37 +1126,25 @@
             
 <div class="td-content">
 	<div class="td-page-heading">
-  <h1>第 5 章 · 设计一致性哈希</h1>
+  <h1></h1>
 </div>
 
 	
 	<header class="td-article-meta">
 		
 </header>
-	<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-consistent-hashing">ByteByteGo · Design Consistent Hashing</a></p>
+	<h1 id="第-5-章--设计一致性哈希">第 5 章 · 设计一致性哈希<a class="td-heading-self-link" href="#%e7%ac%ac-5-%e7%ab%a0--%e8%ae%be%e8%ae%a1%e4%b8%80%e8%87%b4%e6%80%a7%e5%93%88%e5%b8%8c" aria-label="链接到此标题"></a>
+</h1>
+<p class="case-original"><a href="https://bytebytego.com/courses/system-design-interview/design-consistent-hashing">ByteByteGo · Design Consistent Hashing</a></p>
 <p class="study-links"><a href="/design-notes/cases/ch5/#review">术语速查</a> <a href="/design-notes/cases/ch5/#main-idea">章节主旨</a> <a href="/design-notes/cases/ch5/#study-points">知识点清单</a> <a href="/design-notes/cases/ch5/#relations">逻辑关系</a> <a href="/design-notes/cases/ch5/#mixups">易混淆点</a> <a href="/design-notes/cases/ch5/#takeaway">一句话总结</a></p>
-<p id="purpose">要实现横向扩展，关键是把请求和数据高效、均匀地分配到各台服务器上。<strong>一致性哈希（consistent hashing）</strong> 是一种常用的办法。我们先仔细看看它要解决什么问题。</p>
+<div class="case-article">
+<p>为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。</p>
 <h2 id="rehashing">重新哈希的问题<a class="td-heading-self-link" href="#rehashing" aria-label="链接到此标题"></a>
 </h2>
-<p>假设你有 <code>N</code> 台缓存服务器，一种常见的负载均衡方法是按下面的公式选择服务器。</p>
-<div class="td-code td-code--untitled" id="td-code-db27e356-fence-0" data-td-code data-td-code-auto-id
-     data-td-language="text" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
-  <button class="td-code__copy" type="button" hidden data-td-code-copy
-          data-td-code-target="td-code-db27e356-fence-0" data-td-copy-mode="all"
-          data-td-label-copy="复制代码"
-          data-td-label-copied="已复制"
-          data-td-label-error="复制失败"
-          aria-label="复制代码" title="复制代码">
-    <i class="fa-regular fa-copy" aria-hidden="true"></i>
-  </button>
-</div>
-  <div class="td-code__viewport" id="td-code-db27e356-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">serverIndex = hash(key) % N</span></span></code></pre></div></div>
-  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
-</div>
-<p>其中，<code>N</code> 是服务器池里的服务器数量。</p>
-<p>举个例子。假设有 4 台服务器和 8 个字符串键。<a class="td-book-xref td-book-xref--tbl" href="#tbl-5-1" data-td-book-kind="tbl" data-td-book-num="5-1">表 5-1</a>列出了各个键的哈希值和对应的服务器索引。</p>
-<figure id="tbl-5-1" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="5-1">
-  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<p>如果你有 n 个缓存服务器，一种常见的负载平衡方式是使用以下哈希方法：</p>
+<p>哈希（密钥）% N，其中 N 是服务器池的大小。</p>
+<p>让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
   <thead>
     <tr>
@@ -1053,17 +1198,10 @@
 </table>
 </div>
 
-</div>
-  <figcaption><span class="td-tbl-label">表 5-1</span> <span class="td-tbl-caption">服务器池中有 4 台机器，哈希值除以 4 的余数就是服务器索引。</span></figcaption>
-</figure>
-<p>用 <code>f</code> 表示哈希函数。想知道某个键存在哪台服务器上，就计算 <code>f(key) % 4</code>。例如，<code>hash(key0) % 4 = 1</code>，所以客户端要联系服务器 1 才能取到缓存数据。<a class="td-book-xref td-book-xref--fig" href="#fig-5-1" data-td-book-kind="fig" data-td-book-num="5-1">图 5-1</a>展示了根据<a class="td-book-xref td-book-xref--tbl" href="#tbl-5-1" data-td-book-kind="tbl" data-td-book-num="5-1">表 5-1</a>得到的键分布。</p>
-<figure id="fig-5-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-1"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-1.svg" alt="索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。" width="1596" height="700" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-1</span> <span class="td-fig-caption">索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。</span></figcaption>
-</figure>
-<p>只要服务器池大小固定、数据分布均匀，这种方法就很管用。但一旦加入新服务器，或者移走现有的服务器，问题就来了。</p>
-<p id="pool-change">假设服务器 1 下线，服务器池就只剩下 3 台机器。哈希函数没变，同一个键算出的哈希值也没变。但服务器数量少了 1，用它做除数，取余得到的服务器索引就可能改变。<a class="td-book-xref td-book-xref--tbl" href="#tbl-5-2" data-td-book-kind="tbl" data-td-book-num="5-2">表 5-2</a>列出了对 3 取余的结果。</p>
-<figure id="tbl-5-2" class="td-book-figure td-book-figure--tbl case-table" data-td-book-kind="tbl" data-td-book-num="5-2">
-  <div class="td-book-figure__body"><div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
+<p>表1</p>
+<p>要获取存储密钥的服务器，我们执行模块化操作 f（key） % 4。例如，hash（key0） % 4 = 1 表示客户端必须联系服务器 1 获取缓存数据。图 1 显示了基于表 1 的密钥分布情况。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-1.svg" alt="索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。" data-td-image-zoom loading="lazy" decoding="async"><p>当服务器池大小固定且数据分布均匀时，这种方法效果良好。然而，当添加新服务器或移除现有服务器时，就会出现问题。例如，如果服务器 1 离线，服务器池的大小将变为 3。使用相同的哈希函数，我们得到的密钥哈希值相同。但应用模块化操作会让我们得到不同的服务器索引，因为服务器数量减少了 1。通过应用哈希 % 3，我们得到如表 2 所示的结果：</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格">
 <table>
   <thead>
     <tr>
@@ -1117,141 +1255,94 @@
 </table>
 </div>
 
-</div>
-  <figcaption><span class="td-tbl-label">表 5-2</span> <span class="td-tbl-caption">服务器 1 下线后，对原来的哈希值重新取余，得到 3 台在用服务器的索引。</span></figcaption>
-</figure>
-<p><a class="td-book-xref td-book-xref--fig" href="#fig-5-2" data-td-book-kind="fig" data-td-book-num="5-2">图 5-2</a>展示了根据<a class="td-book-xref td-book-xref--tbl" href="#tbl-5-2" data-td-book-kind="tbl" data-td-book-num="5-2">表 5-2</a>得到的新分布。</p>
-<figure id="fig-5-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-2"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-2.svg" alt="服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。" width="1596" height="938" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-2</span> <span class="td-fig-caption">服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。</span></figcaption>
-</figure>
-<p>从<a class="td-book-xref td-book-xref--fig" href="#fig-5-2" data-td-book-kind="fig" data-td-book-num="5-2">图 5-2</a>可以看到，多数键都被重新分配了，受影响的范围远远超出原来存放在下线服务器 1 上的那些键。这意味着服务器 1 一下线，大量缓存客户端就会到错误的服务器上取数据，引发大规模的缓存未命中。要缓解这个问题，一致性哈希很有效。</p>
-<blockquote>
-<p><strong>译注</strong>　表里的索引是当前服务器列表中的位置。以 <code>key4</code> 为例，两张表算出的索引都是 1，但这个位置原来是服务器 1，现在是服务器 2。反过来，<code>key2</code> 的索引从 2 变成 1，实际负责它的始终是服务器 2。</p>
-</blockquote>
-<h2 id="consistent-hashing">一致性哈希<a class="td-heading-self-link" href="#consistent-hashing" aria-label="链接到此标题"></a>
-</h2>
-<p>维基百科给出了这样的定义 <a href="/design-notes/cases/ch5/#ref-1">[1]</a>。</p>
-<blockquote>
-<p>一致性哈希是一种特殊的哈希方法。使用这种方法时，调整哈希表大小，平均只需要重新映射 <code>k/n</code> 个键，其中 <code>k</code> 是键的数量，
-` 是槽位数。作为对照，在大多数传统哈希表中，数组槽位数一变动，几乎所有键都要重新映射。</p>
-</blockquote>
+<p>表2</p>
+<p>图 2 显示了基于表 2 的新密钥分布情况。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-2.svg" alt="服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。" data-td-image-zoom loading="lazy" decoding="async"><p>如图2所示，大多数密钥会被重新分配，而不仅仅是最初存储在离线服务器（服务器1）中的密钥。这意味着当服务器1离线时，大多数缓存客户端会连接到错误的服务器来获取数据。这会导致一连串缓存未命中。一致的哈希是缓解这一问题的有效方法。</p>
+<p>Consistent hashing 一致哈希</p>
+<p>引用自维基百科：“一致性哈希是一种特殊类型的哈希，当哈希表重新调整大小并使用一致哈希时，平均仅需重新映射 k/n 键，其中 k 是键数，n 是槽数。相比之下，在大多数传统哈希表中，数组槽数的变化几乎会导致所有键被重新映射<a href="/design-notes/cases/ch5/#ref-1">[1]</a>。</p>
 <h3 id="hash-ring">哈希空间与哈希环<a class="td-heading-self-link" href="#hash-ring" aria-label="链接到此标题"></a>
 </h3>
-<p>了解了定义，我们再来看它是怎样工作的。假设使用 SHA-1 作为哈希函数 <code>f</code>，把可能的输出依次记作 x₀、x₁、x₂、x₃、…、xₙ。SHA-1 的哈希空间从 0 到 2¹⁶⁰ − 1。也就是说，x₀ 对应 0，xₙ 对应 2¹⁶⁰ − 1，其他所有哈希值都在两者之间。<a class="td-book-xref td-book-xref--fig" href="#fig-5-3" data-td-book-kind="fig" data-td-book-num="5-3">图 5-3</a>展示了这段哈希空间。</p>
-<figure id="fig-5-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-3"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-3.svg" alt="从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。" width="1536" height="402" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-3</span> <span class="td-fig-caption">从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。</span></figcaption>
-</figure>
-<p>把两端首尾相接，就得到<a class="td-book-xref td-book-xref--fig" href="#fig-5-4" data-td-book-kind="fig" data-td-book-num="5-4">图 5-4</a>所示的哈希环。</p>
-<figure id="fig-5-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-4"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-4.svg" alt="哈希空间首尾相接。从最大值再往前走，就回到最小值。" width="1224" height="1060" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-4</span> <span class="td-fig-caption">哈希空间首尾相接。从最大值再往前走，就回到最小值。</span></figcaption>
-</figure>
-<h3 id="servers">把服务器映射到环上<a class="td-heading-self-link" href="#servers" aria-label="链接到此标题"></a>
+<p>现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， &hellip;， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 3 显示了哈希空间。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-3.svg" alt="从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。" data-td-image-zoom loading="lazy" decoding="async"><p>通过收集两端，我们得到如图4所示的哈希环：</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-4.svg" alt="哈希空间首尾相接。从最大值再往前走，就回到最小值。" data-td-image-zoom loading="lazy" decoding="async"><p>Hash servers 哈希服务器</p>
+<p>使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5 显示哈希环上映射了 4 台服务器。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-5.svg" alt="用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。" data-td-image-zoom loading="lazy" decoding="async"><p>Hash keys 哈希键</p>
+<p>值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有模块化操作。如图 6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-6.svg" alt="空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。" data-td-image-zoom loading="lazy" decoding="async"><p>Server lookup 服务器查询</p>
+<p>为了确定密钥存储在哪个服务器上，我们从环上的密钥位置顺时针方向移动，直到找到服务器。图 7 解释了这一过程。顺时针方向，key0 存储在服务器 0 上;key1 存储在服务器 1 上; 密钥 2 存储在服务器 2 上， 密钥 3 存储在服务器 3 上。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-7.svg" alt="从每个键出发，沿箭头找到顺时针遇到的第一台服务器。" data-td-image-zoom loading="lazy" decoding="async"><p>添加服务器</p>
+<p>按照上述逻辑，添加新服务器只需重新分配部分密钥即可。</p>
+<p>在图 8 中，在新增一台服务器 4 之后，只需要重新分配密钥 0。K1、K2 和 K3 仍位于同一服务器上。让我们仔细看看其中的逻辑。在添加服务器 4 之前，key0 存储在服务器 0 上。现在，key0 会存储在服务器 4 上，因为服务器 4 是它从环上 key0 位置顺时针方向移动时遇到的第一个服务器。其他密钥则不基于一致的哈希算法进行重新分布。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-8.svg" alt="新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。" data-td-image-zoom loading="lazy" decoding="async"><h3 id="affected-remove">移除服务器<a class="td-heading-self-link" href="#affected-remove" aria-label="链接到此标题"></a>
 </h3>
-<p>使用同一个哈希函数 <code>f</code>，根据服务器的 IP 地址或名称，把服务器映射到环上。<a class="td-book-xref td-book-xref--fig" href="#fig-5-5" data-td-book-kind="fig" data-td-book-num="5-5">图 5-5</a>展示了 4 台服务器在哈希环上的位置。</p>
-<figure id="fig-5-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-5"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-5.svg" alt="用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-5</span> <span class="td-fig-caption">用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。</span></figcaption>
-</figure>
-<h3 id="keys">把键映射到环上<a class="td-heading-self-link" href="#keys" aria-label="链接到此标题"></a>
-</h3>
-<p>值得注意的是，这里使用的哈希函数和<a href="/design-notes/cases/ch5/#rehashing">重新哈希的问题</a>一节中的函数不同，也没有按服务器数量取模这一步。<a class="td-book-xref td-book-xref--fig" href="#fig-5-6" data-td-book-kind="fig" data-td-book-num="5-6">图 5-6</a>把 4 个缓存键 <code>key0</code>、<code>key1</code>、<code>key2</code> 和 <code>key3</code> 映射到了哈希环上。</p>
-<figure id="fig-5-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-6"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-6.svg" alt="空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-6</span> <span class="td-fig-caption">空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。</span></figcaption>
-</figure>
-<h3 id="lookup">查找服务器<a class="td-heading-self-link" href="#lookup" aria-label="链接到此标题"></a>
-</h3>
-<p>要确定一个键存在哪台服务器上，从这个键在环上的位置出发，沿<strong>顺时针</strong>方向走，直到遇到第一台服务器。<a class="td-book-xref td-book-xref--fig" href="#fig-5-7" data-td-book-kind="fig" data-td-book-num="5-7">图 5-7</a>展示了查找过程。顺时针看过去，<code>key0</code> 存在服务器 0 上，<code>key1</code> 存在服务器 1 上，<code>key2</code> 存在服务器 2 上，<code>key3</code> 存在服务器 3 上。</p>
-<figure id="fig-5-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-7"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-7.svg" alt="从每个键出发，沿箭头找到顺时针遇到的第一台服务器。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-7</span> <span class="td-fig-caption">从每个键出发，沿箭头找到顺时针遇到的第一台服务器。</span></figcaption>
-</figure>
-<h3 id="add-server">增加一台服务器<a class="td-heading-self-link" href="#add-server" aria-label="链接到此标题"></a>
-</h3>
-<p>按刚才的查找规则，新增一台服务器只需要重新分配一部分键。</p>
-<p>在<a class="td-book-xref td-book-xref--fig" href="#fig-5-8" data-td-book-kind="fig" data-td-book-num="5-8">图 5-8</a>中，加入服务器 4 后，只有 <code>key0</code> 需要重新分配。<code>k1</code>、<code>k2</code> 和 <code>k3</code> 仍然留在原来的服务器上。仔细看一下，加入服务器 4 之前，<code>key0</code> 存放在服务器 0 上。现在从 <code>key0</code> 的位置沿顺时针走，首先遇到的是服务器 4，所以 <code>key0</code> 改由服务器 4 存储。按一致性哈希算法，其他键的归属都不变。</p>
-<figure id="fig-5-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-8"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-8.svg" alt="新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-8</span> <span class="td-fig-caption">新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。</span></figcaption>
-</figure>
-<h3 id="remove-server">移除一台服务器<a class="td-heading-self-link" href="#remove-server" aria-label="链接到此标题"></a>
-</h3>
-<p>同样，使用一致性哈希时，移除一台服务器也只需要重新分配少量键。<a class="td-book-xref td-book-xref--fig" href="#fig-5-9" data-td-book-kind="fig" data-td-book-num="5-9">图 5-9</a>中，移除服务器 1 后，只有 <code>key1</code> 必须重新映射到服务器 2，其余键都不受影响。</p>
-<figure id="fig-5-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-9"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-9.svg" alt="s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-9</span> <span class="td-fig-caption">s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。</span></figcaption>
-</figure>
-<h2 id="problems">基本方案的两个问题<a class="td-heading-self-link" href="#problems" aria-label="链接到此标题"></a>
+<p>当服务器被移除时，只有极少数密钥需要通过一致的哈希进行重新分发。在图 9 中，当移除服务器 1 时，只需将密钥 1 重新映射到服务器 2。其余的密钥不受影响。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-9.svg" alt="s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。" data-td-image-zoom loading="lazy" decoding="async"><h2 id="problems">基本方法中的两个问题<a class="td-heading-self-link" href="#problems" aria-label="链接到此标题"></a>
 </h2>
-<p>一致性哈希算法由麻省理工学院（MIT）的卡格尔（Karger）等人提出 <a href="/design-notes/cases/ch5/#ref-1">[1]</a>。基本步骤如下。</p>
-<ol>
-<li>选用输出分布均匀的哈希函数，把服务器和键都映射到环上。</li>
-<li>要找出某个键归哪台服务器，就从键的位置顺时针走，找到环上的第一台服务器。</li>
-</ol>
-<p>这种做法有两个问题。</p>
-<p><strong>第一，服务器随时可能增减，很难让所有服务器的分区始终一样大。</strong> 分区（partition）就是环上两台相邻服务器之间的那段哈希空间。一台服务器分到的区间可能很小，也可能相当大。在<a class="td-book-xref td-book-xref--fig" href="#fig-5-10" data-td-book-kind="fig" data-td-book-num="5-10">图 5-10</a>中，移除 <code>s1</code> 后，<code>s2</code> 的分区（双向箭头所标的范围）就变成了 <code>s0</code> 或 <code>s3</code> 分区的两倍大。</p>
-<figure id="fig-5-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-10"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-10.svg" alt="s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-10</span> <span class="td-fig-caption">s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。</span></figcaption>
-</figure>
-<p><strong>第二，键在环上的分布可能不均匀。</strong> 例如，如果服务器落在<a class="td-book-xref td-book-xref--fig" href="#fig-5-11" data-td-book-kind="fig" data-td-book-num="5-11">图 5-11</a>所示的位置，大多数键就会存在服务器 2 上，而服务器 1 和服务器 3 上一条数据也没有。</p>
-<figure id="fig-5-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-11"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-11.svg" alt="圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-11</span> <span class="td-fig-caption">圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。</span></figcaption>
-</figure>
-<p>为了解决这两个问题，可以引入一种叫作<strong>虚拟节点（virtual nodes）</strong> 的技术，原文也称其为副本（replicas）。</p>
-<h2 id="virtual-nodes">虚拟节点<a class="td-heading-self-link" href="#virtual-nodes" aria-label="链接到此标题"></a>
-</h2>
-<p>虚拟节点指向一个真实节点，每台服务器在环上由多个虚拟节点代表。<a class="td-book-xref td-book-xref--fig" href="#fig-5-12" data-td-book-kind="fig" data-td-book-num="5-12">图 5-12</a>中的服务器 0 和服务器 1 各有 3 个虚拟节点。这里随手选了 3 这个数，现实系统中虚拟节点的数量要多得多。</p>
-<p>现在，服务器 0 在环上有了 <code>s0_0</code>、<code>s0_1</code> 和 <code>s0_2</code> 三个位置，取代了原来单独的 <code>s0</code>。同理，<code>s1_0</code>、<code>s1_1</code> 和 <code>s1_2</code> 代表服务器 1。有了虚拟节点，每台服务器就能负责多个分区。标着 <code>s0</code> 的弧段由服务器 0 管理，标着 <code>s1</code> 的弧段由服务器 1 管理。</p>
-<figure id="fig-5-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-12"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-12.svg" alt="两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-12</span> <span class="td-fig-caption">两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。</span></figcaption>
-</figure>
-<p>要查找一个键存在哪台服务器上，从键的位置出发，沿顺时针找到遇到的第一个虚拟节点。以<a class="td-book-xref td-book-xref--fig" href="#fig-5-13" data-td-book-kind="fig" data-td-book-num="5-13">图 5-13</a>为例，从 <code>k0</code> 顺时针出发，先遇到 <code>s1_1</code>。它指向服务器 1，因此 <code>k0</code> 存在服务器 1 上。</p>
-<figure id="fig-5-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-13"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-13.svg" alt="从 k0 先查到虚拟节点 s1_1，再由它找到实际存储数据的服务器 1。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-13</span> <span class="td-fig-caption">从 k0 先查到虚拟节点 s1_1，再由它找到实际存储数据的服务器 1。</span></figcaption>
-</figure>
-<p id="balance">随着虚拟节点增多，键的分布趋于均衡。这是因为虚拟节点越多，标准差通常越小，数据分配也就越均衡。标准差衡量的是数据的离散程度。</p>
-<p>一项公开实验 <a href="/design-notes/cases/ch5/#ref-2">[2]</a> 表明，设置 100 到 200 个虚拟节点时，标准差大约为均值的 5% 到 10%。其中，100 个虚拟节点时约为 10%，200 个时约为 5%。继续增加虚拟节点，标准差还会下降。不过，存储虚拟节点的信息也需要更多空间。两者之间有取舍，可以根据系统需求来调整虚拟节点的数量。</p>
-<h2 id="affected-keys">找出受影响的键<a class="td-heading-self-link" href="#affected-keys" aria-label="链接到此标题"></a>
-</h2>
-<p>增加或移除服务器时，有一部分数据要重新分配。怎样确定哪些键落在需要重新分配的范围内？</p>
-<h3 id="affected-add">新增服务器时<a class="td-heading-self-link" href="#affected-add" aria-label="链接到此标题"></a>
-</h3>
-<p>如<a class="td-book-xref td-book-xref--fig" href="#fig-5-14" data-td-book-kind="fig" data-td-book-num="5-14">图 5-14</a>所示，服务器 4 加入了哈希环。从新节点 <code>s4</code> 出发，沿<strong>逆时针</strong>方向走，直到找到一台服务器，也就是 <code>s3</code>。因此，位于 <code>s3</code> 和 <code>s4</code> 之间的键要重新分配给 <code>s4</code>。</p>
-<figure id="fig-5-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-14"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-14.svg" alt="从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-14</span> <span class="td-fig-caption">从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。</span></figcaption>
-</figure>
-<h3 id="affected-remove">移除服务器时<a class="td-heading-self-link" href="#affected-remove" aria-label="链接到此标题"></a>
-</h3>
-<p>在<a class="td-book-xref td-book-xref--fig" href="#fig-5-15" data-td-book-kind="fig" data-td-book-num="5-15">图 5-15</a>中，服务器 <code>s1</code> 被移除了。从 <code>s1</code> 原来的位置逆时针走，直到遇到一台服务器，也就是 <code>s0</code>。因此，位于 <code>s0</code> 和 <code>s1</code> 之间的键必须重新分配给 <code>s2</code>。</p>
-<figure id="fig-5-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="5-15"><img class="td-book-figure__image" src="/design-notes/cases/ch5/fig-5-15.svg" alt="从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。" width="1660" height="1116" data-td-image-zoom loading="lazy" decoding="async">
-  <figcaption><span class="td-fig-label">图 5-15</span> <span class="td-fig-caption">从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。</span></figcaption>
-</figure>
-<h2 id="wrap-up">总结<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
-</h2>
-<p>本章深入讨论了一致性哈希，解释了为什么需要它，以及它怎样工作。它有以下好处。</p>
+<p>一致哈希算法由 Karger 等人在麻省理工学院（MIT）<a href="/design-notes/cases/ch5/#ref-1">[1]</a> 提出。基本步骤如下：</p>
 <ul>
-<li>服务器增加或移除时，尽量减少需要重新分配的键。</li>
-<li>数据分布更加均匀，系统更容易横向扩展。</li>
-<li>缓解热点键问题。对某个分片的访问过于集中，可能使服务器过载。想象一下，如果凯蒂·佩里（Katy Perry）、贾斯汀·比伯（Justin Bieber）和 Lady Gaga 的数据都落在同一个分片上，会发生什么？一致性哈希通过让数据分布得更均匀，帮助缓解这个问题。</li>
+<li>
+<p>通过均匀分布的哈希函数将服务器和密钥映射到环上。</p>
+</li>
+<li>
+<p>要确定密钥映射到哪台服务器，请从密钥位置顺时针方向移动，直到找到环上的第一个服务器。</p>
+</li>
 </ul>
-<blockquote>
-<p><strong>译注</strong>　这个例子中有多个热门用户，各自对应不同的键。把它们分散开能减轻单个分片的压力。若所有请求都访问同一个键，按本章的查找规则，它们仍会找到同一台服务器。</p>
-</blockquote>
-<p>一致性哈希在实际系统中应用广泛。几个知名的例子包括以下系统。</p>
+<p>这种方法发现了两个问题。首先，考虑到服务器可以新增或移除，环形上不可能保持相同的分区大小。分区是相邻服务器之间的哈希空间。环上分配给每个服务器的分区大小可能非常小或相当大。在图 10 中，如果移除 s1，则 s2 的划分（用双向箭头标示）的划分是 s0 和 s3 划分的两倍。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-10.svg" alt="s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。" data-td-image-zoom loading="lazy" decoding="async"><p>其次，环上的密钥分布可能不均匀。例如，如果服务器映射到图 11 中列出的位置，大部分密钥存储在服务器 2 上。然而， 服务器 1 和服务器 3 没有数据。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-11.svg" alt="圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。" data-td-image-zoom loading="lazy" decoding="async"><p>一种称为虚拟节点或副本的技术用于解决这些问题。</p>
+<h2 id="virtual-nodes">Virtual nodes 虚拟节点<a class="td-heading-self-link" href="#virtual-nodes" aria-label="链接到此标题"></a>
+</h2>
+<p>虚拟节点指的是真实节点，每个服务器由环上的多个虚拟节点表示。在图 12 中， 服务器 0 和服务器 1 各有 3 个虚拟节点。3 是任意选择的;而在现实系统中，虚拟节点的数量要多得多。我们不用 s0，而是用 s0_0、s0_1 和 s0_2 来表示环上的服务器 0。同样，s1_0、s1_1 和 s1_2 代表环形上的第一服务器。对于虚拟节点，每个服务器负责多个分区。标签为 s0 的分区（边）由服务器 0 管理。另一方面，标签为 s1 的分区由服务器 1 管理。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-12.svg" alt="两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。" data-td-image-zoom loading="lazy" decoding="async"><p>为了查找密钥存储在哪一台服务器上，我们从密钥所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-13.svg" alt="从 k0 先查到虚拟节点 s1\_1，再由它找到实际存储数据的服务器 1。" data-td-image-zoom loading="lazy" decoding="async"><p>随着虚拟节点数量的增加，密钥的分布变得更加均衡。这是因为随着虚拟节点的增加，标准差会变小，从而实现数据分布的平衡。标准差衡量的是数据的分布方式。一项通过在线研究<a href="/design-notes/cases/ch5/#ref-2">[2]</a>进行的实验结果显示，在拥有一两百个虚拟节点时，标准差在平均值的5%（200个虚拟节点）到10%（100个虚拟节点）之间。当虚拟节点数量增加时，标准差会更小。然而，存储虚拟节点数据需要更多空间。这是一个权衡，我们可以根据系统需求调整虚拟节点数量。</p>
+<p>查找受影响的密钥</p>
+<p>当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配密钥？</p>
+<p>在图 14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的密钥需要重新分配到 s4。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-14.svg" alt="从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。" data-td-image-zoom loading="lazy" decoding="async"><p>当服务器（s1）被移除时，如图 15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。</p>
+<img class="td-image" src="/design-notes/design-notes/cases/ch5/fig-5-15.svg" alt="从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。" data-td-image-zoom loading="lazy" decoding="async"><h2 id="wrap-up">Wrap up 总结<a class="td-heading-self-link" href="#wrap-up" aria-label="链接到此标题"></a>
+</h2>
+<p>在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：</p>
 <ul>
-<li>亚马逊 Dynamo 数据库的分区组件 <a href="/design-notes/cases/ch5/#ref-3">[3]</a></li>
-<li>Apache Cassandra 集群中的数据分区 <a href="/design-notes/cases/ch5/#ref-4">[4]</a></li>
-<li>聊天应用 Discord <a href="/design-notes/cases/ch5/#ref-5">[5]</a></li>
-<li>Akamai 内容分发网络 <a href="/design-notes/cases/ch5/#ref-6">[6]</a></li>
-<li>Maglev 网络负载均衡器 <a href="/design-notes/cases/ch5/#ref-7">[7]</a></li>
+<li>
+<p>在新增或移除服务器时，最小化的密钥会重新分配。</p>
+</li>
+<li>
+<p>由于数据分布更均匀，横向扩展很容易。</p>
+</li>
+<li>
+<p>缓解热点密钥问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致的哈希有助于通过更均匀地分配数据来缓解这一问题。</p>
+</li>
 </ul>
-<p>恭喜你读到这里！给自己一点掌声吧，干得好！</p>
-<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+<p>一致哈希在现实系统中被广泛使用，包括一些著名系统：</p>
+<ul>
+<li>
+<p>亚马逊 Dynamo 数据库的分区组件 <a href="/design-notes/cases/ch5/#ref-3">[3]</a></p>
+</li>
+<li>
+<p>Apache Cassandra <a href="/design-notes/cases/ch5/#ref-4">[4]</a> 中集群间的数据分区</p>
+</li>
+<li>
+<p>Discord 聊天应用 <a href="/design-notes/cases/ch5/#ref-5">[5]</a></p>
+</li>
+<li>
+<p>Akamai 内容分发网络 <a href="/design-notes/cases/ch5/#ref-6">[6]</a></p>
+</li>
+<li>
+<p>磁悬浮网络负载均衡器 <a href="/design-notes/cases/ch5/#ref-7">[7]</a></p>
+</li>
+</ul>
+<p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
+<h2 id="references">参考材料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p id="ref-1" class="case-source"><strong>[1]</strong> <a href="https://en.wikipedia.org/wiki/Consistent_hashing">Consistent hashing</a></p>
-<p id="ref-2" class="case-source"><strong>[2]</strong> <a href="https://tom-e-white.com/2007/11/consistent-hashing.html">Consistent Hashing</a></p>
-<p id="ref-3" class="case-source"><strong>[3]</strong> <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Dynamo: Amazon’s Highly Available Key-value Store</a></p>
-<p id="ref-4" class="case-source"><strong>[4]</strong> <a href="http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF">Cassandra - A Decentralized Structured Storage System</a></p>
-<p id="ref-5" class="case-source"><strong>[5]</strong> <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">How Discord Scaled Elixir to 5,000,000 Concurrent Users</a></p>
-<p id="ref-6" class="case-source"><strong>[6]</strong> <a href="http://theory.stanford.edu/~tim/s16/l/l1.pdf">CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing</a></p>
-<p id="ref-7" class="case-source"><strong>[7]</strong> <a href="https://static.googleusercontent.com/media/research.google.com/en/pubs/archive/44824.pdf">Maglev: A Fast and Reliable Software Network Load Balancer</a></p>
-<h2 id="review">一、术语、人物与事件<a class="td-heading-self-link" href="#review" aria-label="链接到此标题"></a>
-</h2>
+<p>一致性哈希：</p>
+<p>一致性哈希：</p>
+<p>亚马逊高可用性键值存储：</p>
+<p>去中心化结构化存储系统：</p>
+<p>如何将 Elixir 扩展到 5,000,000 名同时用户：</p>
+<p>现代算法工具箱讲座 #1：导论与一致性哈希：</p>
+<p>磁悬浮：一款快速可靠的软件网络负载均衡器：</p>
+</div>
+## 一、术语、人物与事件 {#review}
 <p>共 53 组词条。按主题展开查阅，标有【补充】的内容解释原文没有展开的基础概念。</p>
 <details class="recall">
   <summary>从键到服务器 · 16 组</summary>
@@ -1275,7 +1366,6 @@
 </ul>
 </div>
 </details>
-
 <details class="recall">
   <summary>哈希空间、环和查找方向 · 16 组</summary>
   <div><ul>
@@ -1300,7 +1390,6 @@
 </ul>
 </div>
 </details>
-
 <details class="recall">
   <summary>虚拟节点与均衡程度 · 12 组</summary>
   <div><ul>
@@ -1319,7 +1408,6 @@
 </ul>
 </div>
 </details>
-
 <details class="recall">
   <summary>人物、实验与应用 · 9 组</summary>
   <div><ul>
@@ -1335,7 +1423,6 @@
 </ul>
 </div>
 </details>
-
 <h2 id="main-idea">二、章节主旨<a class="td-heading-self-link" href="#main-idea" aria-label="链接到此标题"></a>
 </h2>
 <p>按服务器数量取余时，移除一台机器就可能改变大量键的归属，引发集中的缓存未命中。一致性哈希把服务器和键放在同一个环上，从键出发顺时针查找第一台服务器。这样，增减节点时只有局部区间内的键需要重新分配。让每台真实服务器在环上占多个位置，可以改善分布，但也要为这些虚拟节点保留更多信息。</p>
@@ -1568,12 +1655,12 @@
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="上一页 / 下一页">
   <a class="td-pager__link td-pager__link--prev" href="/design-notes/cases/ch4/"
-    aria-label="上一页 - 第 4 章 · 设计限流器" title="第 4 章 · 设计限流器" data-td-pager-prev>
-    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">第 4 章 · 设计限流器</span>
+    aria-label="上一页 - " title="" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto"></span>
   </a>
   <a class="td-pager__link td-pager__link--next" href="/design-notes/cases/ch6/"
-    aria-label="下一页 - 第 6 章 · 设计键值存储" title="第 6 章 · 设计键值存储" data-td-pager-next>
-    <span class="td-pager__title" dir="auto">第 6 章 · 设计键值存储</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+    aria-label="下一页 - " title="" data-td-pager-next>
+    <span class="td-pager__title" dir="auto"></span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
 </nav>
   
@@ -1607,28 +1694,16 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#rehashing">重新哈希的问题</a></li>
-    <li><a href="#consistent-hashing">一致性哈希</a>
+    <li><a href="#rehashing">重新哈希的问题</a>
       <ul>
         <li><a href="#hash-ring">哈希空间与哈希环</a></li>
-        <li><a href="#servers">把服务器映射到环上</a></li>
-        <li><a href="#keys">把键映射到环上</a></li>
-        <li><a href="#lookup">查找服务器</a></li>
-        <li><a href="#add-server">增加一台服务器</a></li>
-        <li><a href="#remove-server">移除一台服务器</a></li>
+        <li><a href="#affected-remove">移除服务器</a></li>
       </ul>
     </li>
-    <li><a href="#problems">基本方案的两个问题</a></li>
-    <li><a href="#virtual-nodes">虚拟节点</a></li>
-    <li><a href="#affected-keys">找出受影响的键</a>
-      <ul>
-        <li><a href="#affected-add">新增服务器时</a></li>
-        <li><a href="#affected-remove">移除服务器时</a></li>
-      </ul>
-    </li>
-    <li><a href="#wrap-up">总结</a></li>
-    <li><a href="#references">参考资料</a></li>
-    <li><a href="#review">一、术语、人物与事件</a></li>
+    <li><a href="#problems">基本方法中的两个问题</a></li>
+    <li><a href="#virtual-nodes">Virtual nodes 虚拟节点</a></li>
+    <li><a href="#wrap-up">Wrap up 总结</a></li>
+    <li><a href="#references">参考材料</a></li>
     <li><a href="#main-idea">二、章节主旨</a></li>
     <li><a href="#study-points">三、按原文顺序梳理的 94 个知识点</a>
       <ul>
@@ -1877,8 +1952,8 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.200e8cf847b6ffe67b452c69f927573b.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.42879b62367070482655b7a9163d3782.json" data-td-body-bytes="3364458"
+     data-td-index-src="/design-notes/offline-search-index.zh.ffcb3ec79d89ddf1f2bfb7fe9c7b89da.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.343357f0468dff2101cd54e521467e47.json" data-td-body-bytes="3450623"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
@@ -1975,18 +2050,6 @@
     </div>
   </div>
 </div>
-<dialog class="td-image-zoom d-print-none" data-td-image-zoom-dialog
-        aria-label="图片预览"
-        data-td-open-label="打开图片预览">
-  <div class="td-image-zoom__surface">
-    <button class="td-image-zoom__close" type="button" data-td-image-zoom-close><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i><span class="visually-hidden">关闭图片预览</span>
-    </button>
-    <figure class="td-image-zoom__figure">
-      <img class="td-image-zoom__image" data-td-image-zoom-image alt="">
-      <figcaption class="td-image-zoom__caption" data-td-image-zoom-caption hidden></figcaption>
-    </figure>
-  </div>
-</dialog>
-<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/code-block.min.f49bda4770b9dca1314110972f3853cb0e16b8d167f03ec4741e6adf981c4f62.js" integrity="sha256-9JvaR3C53KExQRCXLzhTyw4WuNFn8D7EdB5q35gcT2I=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/image-zoom.min.766d966cb802c7b34f352850c9986ef0f6aa9afc8ddacd7591407dfd97f0df38.js" integrity="sha256-dm2WbLgCx7NPNShQyZhu8PaqmvyN2s11kUB9/Zfw3zg=" crossorigin="anonymous"></script>
+<script defer src="/design-notes/js/chunks/shell.min.d0afab1ee29928a39db37aa57be778a9336e19340b5e5000335f70571b2b63c6.js" integrity="sha256-0K&#43;rHuKZKKOds3qle&#43;d4qTNuGTQLXlAAM19wVxsrY8Y=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/keyboard.min.2c0a4d45afacf6a4700cf3da93ef0768ecd4d7b9ec5ecf57bcdaefcd496b9d2e.js" integrity="sha256-LApNRa&#43;s9qRwDPPak&#43;8HaOzU17nsXs9XvNrvzUlrnS4=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/local-search.min.1c8ff522143c6e60ffccf60b6783137fd17c7a0098a563b333af733fdf4e1bdb.js" integrity="sha256-HI/1IhQ8bmD/zPYLZ4MTf9F8egCYpWOzM69zP99OG9s=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/dark-mode.min.03933fe70bc729aaf63fee5da18d963969b67a103059041ca2354d47b6d17f31.js" integrity="sha256-A5M/5wvHKar2P&#43;5doY2WOWm2ehAwWQQcojVNR7bRfzE=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script defer src="/design-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script>
   </body>
 </html>
