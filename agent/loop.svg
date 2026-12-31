@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="174" viewBox="0 0 216 174">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path fill="#407698" d="M0 0 6 3 0 6Z"/></marker></defs>
+<g fill="none" stroke="#407698" stroke-width="1.7" marker-end="url(#tip)"><path d="M113 28 Q192 25 182 114"/><path d="M144 140 H72"/><path d="M34 115 Q20 25 97 28"/></g>
+<g fill="#e1effc" stroke="#6b99b9" stroke-width="1.5"><rect x="69" y="7" width="78" height="42" rx="12"/><rect x="147" y="119" width="66" height="42" rx="12" fill="#d9f1eb"/><rect x="3" y="119" width="66" height="42" rx="12" fill="#fff"/></g>
+<g fill="#1c4560" font-family="system-ui,sans-serif" font-weight="600" font-size="15" text-anchor="middle"><text x="108" y="34">决策</text><text x="179" y="146">动作</text><text x="36" y="146">观测</text></g>
+<g fill="none" stroke="#507e9d" stroke-width="1.6"><path d="m93 81 15-9 15 9v17l-15 9-15-9zM93 81l15 9 15-9m-15 9v17"/></g></svg>

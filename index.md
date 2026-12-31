@@ -19,6 +19,14 @@
 <div class="chapters"><a href="/design-notes/cases/ch1/">第 1 章 · 从零扩展到数百万用户<b>↗</b></a><a href="/design-notes/cases/ch2/">第 2 章 · 粗略估算<b>↗</b></a><a href="/design-notes/cases/ch3/">第 3 章 · 系统设计面试框架<b>↗</b></a><a href="/design-notes/cases/ch4/">第 4 章 · 设计限流器<b>↗</b></a><a href="/design-notes/cases/ch5/">第 5 章 · 设计一致性哈希<b>↗</b></a><a href="/design-notes/cases/ch6/">第 6 章 · 设计键值存储<b>↗</b></a><a href="/design-notes/cases/ch7/">第 7 章 · 设计分布式唯一 ID 生成器<b>↗</b></a><a href="/design-notes/cases/ch8/">第 8 章 · 设计短网址系统<b>↗</b></a><a href="/design-notes/cases/ch9/">第 9 章 · 设计网络爬虫<b>↗</b></a><a href="/design-notes/cases/ch10/">第 10 章 · 设计通知系统<b>↗</b></a><a href="/design-notes/cases/ch11/">第 11 章 · 设计新闻动态系统<b>↗</b></a><a href="/design-notes/cases/ch12/">第 12 章 · 设计聊天系统<b>↗</b></a><a href="/design-notes/cases/ch13/">第 13 章 · 设计搜索自动补全系统<b>↗</b></a><a href="/design-notes/cases/ch14/">第 14 章 · 设计 YouTube<b>↗</b></a><a href="/design-notes/cases/ch15/">第 15 章 · 设计 Google Drive<b>↗</b></a><a href="/design-notes/cases/ch16/">第 16 章 · 设计附近地点搜索服务<b>↗</b></a><a href="/design-notes/cases/ch17/">第 17 章 · 设计附近的朋友功能<b>↗</b></a><a href="/design-notes/cases/ch18/">第 18 章 · 设计 Google 地图<b>↗</b></a><a href="/design-notes/cases/ch19/">第 19 章 · 设计分布式消息队列<b>↗</b></a></div>
 
 
+## AI Agent · 设计原理与工程实践
+
+[全书目录 →](/design-notes/agent/)　李博杰著，中文版 3.0。10 章正文，附实验索引、思考题解答与逐章梳理。
+
+
+<div class="chapters"><a href="/design-notes/agent/intro/">前言<b>↗</b></a><a href="/design-notes/agent/ch1/">第 1 章 · AI Agent 入门<b>↗</b></a><a href="/design-notes/agent/ch2/">第 2 章 · 上下文工程<b>↗</b></a><a href="/design-notes/agent/ch3/">第 3 章 · 用户记忆和知识库<b>↗</b></a><a href="/design-notes/agent/ch4/">第 4 章 · 工具<b>↗</b></a><a href="/design-notes/agent/ch5/">第 5 章 · Coding Agent 与通用 Agent<b>↗</b></a><a href="/design-notes/agent/ch6/">第 6 章 · 交互：观测与动作空间的扩展<b>↗</b></a><a href="/design-notes/agent/ch7/">第 7 章 · Agent 的评估<b>↗</b></a><a href="/design-notes/agent/ch8/">第 8 章 · 模型后训练<b>↗</b></a><a href="/design-notes/agent/ch9/">第 9 章 · Agent 的持续进化<b>↗</b></a><a href="/design-notes/agent/ch10/">第 10 章 · 多 Agent 协作<b>↗</b></a><a href="/design-notes/agent/afterword/">后记：回到 Agent = LLM &#43; 上下文 &#43; 工具<b>↗</b></a></div>
+
+
 ## 经济学原理
 
 [全书目录 →](/design-notes/economics/)　[微观经济学 · 第 1 至 22 章](/design-notes/economics/#micro)　[宏观经济学 · 第 23 至 36 章](/design-notes/economics/#macro)
@@ -42,6 +50,7 @@
 
 - [DDIA · 数据系统原理](/design-notes/ddia/): 《设计数据密集型应用》第二版全书导读与中文原文索引
 - [ByteByteGo · 架构案例](/design-notes/cases/)
+- [深入理解 AI Agent](/design-notes/agent/)
 - [经济学原理](/design-notes/economics/)
 - [项目设计与复盘](/design-notes/projects/)
 - [面经八股](/design-notes/interview/)

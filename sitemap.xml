@@ -10,6 +10,12 @@
       <loc>https://zhangqian00000.github.io/design-notes/ddia/tradeoffs/</loc>
     </url>
     <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/intro/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch1/</loc>
+    </url>
+    <url>
       <loc>https://zhangqian00000.github.io/design-notes/cases/ch2/</loc>
     </url>
     <url>
@@ -17,6 +23,9 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch02/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch2/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/data-models/</loc>
@@ -28,6 +37,9 @@
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch03/</loc>
     </url>
     <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch3/</loc>
+    </url>
+    <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/storage/</loc>
     </url>
     <url>
@@ -35,6 +47,9 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/cases/ch4/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch4/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/encoding/</loc>
@@ -46,6 +61,9 @@
       <loc>https://zhangqian00000.github.io/design-notes/cases/ch5/</loc>
     </url>
     <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch5/</loc>
+    </url>
+    <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/replication/</loc>
     </url>
     <url>
@@ -53,6 +71,9 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/cases/ch6/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch6/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/partition/</loc>
@@ -64,6 +85,9 @@
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch07/</loc>
     </url>
     <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch7/</loc>
+    </url>
+    <url>
       <loc>https://zhangqian00000.github.io/design-notes/cases/ch8/</loc>
     </url>
     <url>
@@ -71,6 +95,9 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch08/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch8/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/distributed-systems/</loc>
@@ -97,6 +124,12 @@
       <loc>https://zhangqian00000.github.io/design-notes/ddia/consistency/</loc>
     </url>
     <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch9/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/ch10/</loc>
+    </url>
+    <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch11/</loc>
     </url>
     <url>
@@ -113,6 +146,9 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch12/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/afterword/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/ddia/streaming-systems/</loc>
@@ -173,6 +209,9 @@
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch21/</loc>
+    </url>
+    <url>
+      <loc>https://zhangqian00000.github.io/design-notes/agent/</loc>
     </url>
     <url>
       <loc>https://zhangqian00000.github.io/design-notes/economics/ch22/</loc>
