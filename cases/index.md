@@ -17,3 +17,6 @@
 - [第 14 章 · 设计 YouTube](/design-notes/cases/ch14/)
 - [第 15 章 · 设计 Google Drive](/design-notes/cases/ch15/)
 - [第 16 章 · 设计附近地点搜索服务](/design-notes/cases/ch16/)
+- [第 17 章 · 设计附近的朋友功能](/design-notes/cases/ch17/)
+- [第 18 章 · 设计 Google 地图](/design-notes/cases/ch18/)
+- [第 19 章 · 设计分布式消息队列](/design-notes/cases/ch19/)

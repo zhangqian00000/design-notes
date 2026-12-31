@@ -106,10 +106,7 @@
 调整各字段的位数。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。
 高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] Universally unique identifier
-[2] Ticket Servers: Distributed Unique Primary Keys on the Cheap
-[3] Announcing Snowflake
-[4] Network time protocol">
+参考资料 [1] 通用唯一标识符 UUIDhttps://en.wikipedia.org/wiki/Universally_unique_identifier[2] Flickr 用发号服务器生成分布式主键https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/[3] Twitter 发布 Snowflake ID 生成器https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html[4] 网络时间协议 NTPhttps://en.wikipedia.org/wiki/Network_Time_Protocol">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch7/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch7/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch7/">
@@ -164,14 +161,11 @@
 调整各字段的位数。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。
 高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] Universally unique identifier
-[2] Ticket Servers: Distributed Unique Primary Keys on the Cheap
-[3] Announcing Snowflake
-[4] Network time protocol">
+参考资料 [1] 通用唯一标识符 UUIDhttps://en.wikipedia.org/wiki/Universally_unique_identifier[2] Flickr 用发号服务器生成分布式主键https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/[3] Twitter 发布 Snowflake ID 生成器https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html[4] 网络时间协议 NTPhttps://en.wikipedia.org/wiki/Network_Time_Protocol">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 7 章 · 设计分布式唯一 ID 生成器 ByteByteGo · Design A Unique ID Generator In Distributed Systems\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n为什么不直接用数据库自增主键？ 在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。\n以下是一些唯一 ID 的示例：\n图 7-1 用户表中的五个唯一标识符 第一步　理解问题，确定设计范围 拿到“生成唯一 ID”这道题，先确认“有序”的含义。连续编号和按时间排序看起来很像，对多台机器之间的协调要求却相差很大。\n编号必须连续吗？ 候选人　生成的 ID 必须具备哪些特性？\n面试官　每个 ID 都必须唯一，而且能够排序。\n候选人　是不是每新增一条记录，ID 都要恰好加 1？\n面试官　只要求 ID 随时间增大，允许中间有空缺。比如，同一天晚上生成的 ID 应该大于早上生成的 ID。\n既然允许跳号，不同服务器就有机会独立生成编号。接下来还得确认一条记录能给 ID 留多少空间。\n一个 ID 能用多少位？ 候选人　ID 只能是数字吗？\n面试官　对，只使用数值。\n候选人　长度有什么限制？\n面试官　一个 ID 必须能放进 64 位整数里。\n候选人　系统每秒要生成多少个 ID？\n面试官　至少要能做到每秒 10,000 个。\n把这些条件放在一起，就能列出下面的筛选标准。比较方案时，既要看能否生成足够多的编号，也要看编号能否按要求存储和排序。\n标识和格式。 每个 ID 必须唯一，只包含数值，并且能用 64 位整数表示。 排序和吞吐量。 ID 应大体按生成时间递增，发号能力要能超过每秒 10,000 个。 第二步　提出总体设计并达成共识 分布式系统里常见的办法有四种。先看怎样让多个数据库各自递增，再看完全由应用独立生成的 UUID。如果仍想使用数字主键，可以集中到发号服务器，或者像 Twitter 的 Snowflake 一样，把时间、机器和序列号组合起来。下面逐个对照前面的要求。\n多主复制 如图 7-2所示，第一种方法是多主复制。\n图 7-2 两台 MySQL 服务器分别生成奇数和偶数 这种方法利用了数据库的 auto_increment 功能。我们不是将下一个 ID 增加 1，而是增加 k，其中 k 是正在使用的数据库服务器数量。如图 7-2 所示，下一个要生成的 ID 等于同一服务器上一个 ID 加 2。这解决了一些可扩展性问题，因为 ID 可以随数据库服务器数量扩展。然而，这种策略存在一些主要缺点：\n例如，两台机器可以分别产生奇数和偶数。它们不会发出相同的号码，可是忙碌的机器可能已经发到 101，另一台稍后才发出 20。跨服务器的编号就无法保证随时间增长。此外，增减服务器时还要重新安排步长和起点，扩展到多个数据中心也很困难。\n能满足这道题吗？ 通用唯一标识符（UUID）用 128 位数值标识计算机系统中的信息。随机 UUID 发生碰撞的概率很低。维基百科 [1] 举例说，按每秒生成 10 亿个的速度持续约 100 年，至少出现一次重复的概率才达到约 50%。\n这里有一个 UUID 的示例：09c93e62-50b4-468d-bf8a-c07e1040bfb2。UUID 可以在服务器之间无需协调的情况下独立生成。图 7-3 展示了 UUID 的设计。\n图 7-3 每台 Web 服务器都有自己的 ID 生成器 在这种设计中，每个 Web 服务器都包含一个 ID 生成器，而 Web 服务器负责独立生成 ID。\n优点在于每台 Web 服务器都可以独立生成 UUID，彼此无须协调。因此系统易于实现，也容易随 Web 服务器的增加而扩展。\n不过，本例中的随机 UUID 占 128 位，超过题目要求的 64 位。常用的文本表示还会包含数字以外的字符，而且这种随机编号不会随时间递增。碰撞概率很低，依然不足以让它满足本题的全部要求。\n把编号交给专门的发号服务器 如果应用都需要数字主键，可不可以让它们向同一个地方取号？Flickr 为生成分布式唯一主键开发了发号服务器（Ticket Server）[2]。先看各个应用怎样向它申请编号。\n图 7-4 四台 Web 服务器向同一个发号服务申请 ID 发号服务器把数据库的 auto_increment 功能集中到一处。各个应用都来这里申请下一个数字 ID，具体做法见 Flickr 工程博客 [2]。这种方案实现简单，适合中小型应用。\n代价是多了一个单点故障。一旦唯一的发号服务器停机，所有依赖它的应用都会受到影响。如果再部署多台发号服务器，又得解决它们之间的数据同步问题。\n的 Snowflake 怎样分配 64 位？ 上述方法为我们提供了一些关于不同 ID 生成系统如何工作的概念。然而，没有一个符合我们的具体要求;因此，我们需要另一种方法。Twitter 独特的 ID 生成系统“snowflake”[3] 令人鼓舞，能够满足我们的需求。\n一个 64 位整数怎样同时体现生成时间、机器来源和同一毫秒内的先后次序？可以把它拆成几段，每段承担一项职责。图 7-5 展示了这些字段从高位到低位的排列方式。\n图 7-5 64 位 ID 从高位到低位的五个字段 每个部分将在下面进行说明。\n符号位：1位。它永远都是 0。这保留给未来用途。它有可能用于区分带符号和无符号数字。\n时间戳占 41 位。 存储从选定起点到生成 ID 时经过的毫秒数。这个起点称为纪元，可以自行指定。Twitter Snowflake 的默认起点为 1288834974657，对应 2010 年 11 月 4 日 01:42:54.657 UTC。\n数据中心 ID：5 位，这意味着 2 ^ 5 = 32 个数据中心。\n机器 ID：5 位，这意味着每个数据中心有 2 ^ 5 = 32 台机器。\n序列号：12 位。对于该机器/进程生成的每一个 ID，序列号都会增加 1。该数字每毫秒被重置为 0。\n第三步　深入设计 在高层设计中，我们讨论了在分布式系统中设计唯一 ID 生成器的多种方案。我们最终采用了基于 Twitter 雪花 ID 生成器的方法。让我们深入探讨设计。为了让我们回忆一下，下面重新列出了设计图。\n图 7-6 启动时配置位置字段，运行时更新时间和序列 数据中心 ID 和机器 ID 在启动时选择，通常在系统运行后固定。数据中心 ID 和机器 ID 的任何更改都需要仔细审查，因为这些值的意外更改可能导致 ID 冲突。时间戳和序列号在 ID 生成器运行时生成。\n时间戳 最重要的 41 位组成了时间戳部分。随着时间戳的增长，ID 可以按时间排序。图 7-7 展示了二进制表示如何转换为 UTC 的示例。你也可以用类似的方法将 UTC 转换回二进制表示。\n图 7-7 提取时间字段，转成十进制后加上纪元，得到 UTC 时间 41 位能表示的最大时间差为 2⁴¹ − 1 = 2,199,023,255,551 毫秒。依次除以 1,000、3,600、24 和 365，就能把毫秒换成大约 69 年。\n这段时间从选定的纪元开始算。把自定义纪元设在接近系统启用的日期，就能尽量用足这段范围。时间戳耗尽之前，需要规划新的纪元或其他 ID 迁移办法，并避免与旧编号重复。\n序列号 同一台机器在同一毫秒内生成多个 ID 时，时间戳、数据中心和机器编号完全相同，最后的 12 位序列号就用来区分它们。第一个取 0，后面依次加 1，直到 4,095。因此每台机器每毫秒理论上有 2¹² = 4,096 个可用编号。进入下一毫秒，序列号又可以从 0 开始。\n第四步　收尾 在本章中，我们讨论了设计唯一 ID 生成器的不同方法：多主复制、UUID、发号服务器，以及类似 Twitter 的“雪花”式唯一 ID 生成器。我们选择 snowflake，因为它支持我们所有的使用场景，并且在分布式环境中具有可扩展性。\n如果面试还有时间，可以从机器之间的时钟误差谈起，再说明当系统规模和预期寿命发生变化时，各字段的位数应该怎样调整。\n时钟同步。在我们的设计中，我们假设 ID 生成服务器的时钟相同。当服务器运行在多个核心上时，这一假设可能不成立。在多机场景中同样存在同样的挑战。时钟同步的解决方案不在本课程范围内;然而，重要的是要理解问题的存在。网络时间协议是解决这一问题的最流行的方案。对感兴趣的读者，请参阅参考资料[4]。\n调整各字段的位数。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。\n高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 [1] Universally unique identifier\n[2] Ticket Servers: Distributed Unique Primary Keys on the Cheap\n[3] Announcing Snowflake\n[4] Network time protocol","headline":"第 7 章 · 设计分布式唯一 ID 生成器","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch7/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch7/","name":"第 7 章 · 设计分布式唯一 ID 生成器","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 7 章 · 设计分布式唯一 ID 生成器 ByteByteGo · Design A Unique ID Generator In Distributed Systems\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n为什么不直接用数据库自增主键？ 在本章中，你被要求在分布式系统中设计一个唯一的 ID 生成器。你可能首先想到的是，在传统数据库中使用带有 auto_increment 属性的主键。然而，auto_increment 在分布式环境中无法运行，因为单个数据库服务器规模不足，且在多个数据库中以最小延迟生成唯一 ID 具有挑战性。\n以下是一些唯一 ID 的示例：\n图 7-1 用户表中的五个唯一标识符 第一步　理解问题，确定设计范围 拿到“生成唯一 ID”这道题，先确认“有序”的含义。连续编号和按时间排序看起来很像，对多台机器之间的协调要求却相差很大。\n编号必须连续吗？ 候选人　生成的 ID 必须具备哪些特性？\n面试官　每个 ID 都必须唯一，而且能够排序。\n候选人　是不是每新增一条记录，ID 都要恰好加 1？\n面试官　只要求 ID 随时间增大，允许中间有空缺。比如，同一天晚上生成的 ID 应该大于早上生成的 ID。\n既然允许跳号，不同服务器就有机会独立生成编号。接下来还得确认一条记录能给 ID 留多少空间。\n一个 ID 能用多少位？ 候选人　ID 只能是数字吗？\n面试官　对，只使用数值。\n候选人　长度有什么限制？\n面试官　一个 ID 必须能放进 64 位整数里。\n候选人　系统每秒要生成多少个 ID？\n面试官　至少要能做到每秒 10,000 个。\n把这些条件放在一起，就能列出下面的筛选标准。比较方案时，既要看能否生成足够多的编号，也要看编号能否按要求存储和排序。\n标识和格式。 每个 ID 必须唯一，只包含数值，并且能用 64 位整数表示。 排序和吞吐量。 ID 应大体按生成时间递增，发号能力要能超过每秒 10,000 个。 第二步　提出总体设计并达成共识 分布式系统里常见的办法有四种。先看怎样让多个数据库各自递增，再看完全由应用独立生成的 UUID。如果仍想使用数字主键，可以集中到发号服务器，或者像 Twitter 的 Snowflake 一样，把时间、机器和序列号组合起来。下面逐个对照前面的要求。\n多主复制 如图 7-2所示，第一种方法是多主复制。\n图 7-2 两台 MySQL 服务器分别生成奇数和偶数 这种方法利用了数据库的 auto_increment 功能。我们不是将下一个 ID 增加 1，而是增加 k，其中 k 是正在使用的数据库服务器数量。如图 7-2 所示，下一个要生成的 ID 等于同一服务器上一个 ID 加 2。这解决了一些可扩展性问题，因为 ID 可以随数据库服务器数量扩展。然而，这种策略存在一些主要缺点：\n例如，两台机器可以分别产生奇数和偶数。它们不会发出相同的号码，可是忙碌的机器可能已经发到 101，另一台稍后才发出 20。跨服务器的编号就无法保证随时间增长。此外，增减服务器时还要重新安排步长和起点，扩展到多个数据中心也很困难。\n能满足这道题吗？ 通用唯一标识符（UUID）用 128 位数值标识计算机系统中的信息。随机 UUID 发生碰撞的概率很低。维基百科 [1] 举例说，按每秒生成 10 亿个的速度持续约 100 年，至少出现一次重复的概率才达到约 50%。\n这里有一个 UUID 的示例：09c93e62-50b4-468d-bf8a-c07e1040bfb2。UUID 可以在服务器之间无需协调的情况下独立生成。图 7-3 展示了 UUID 的设计。\n图 7-3 每台 Web 服务器都有自己的 ID 生成器 在这种设计中，每个 Web 服务器都包含一个 ID 生成器，而 Web 服务器负责独立生成 ID。\n优点在于每台 Web 服务器都可以独立生成 UUID，彼此无须协调。因此系统易于实现，也容易随 Web 服务器的增加而扩展。\n不过，本例中的随机 UUID 占 128 位，超过题目要求的 64 位。常用的文本表示还会包含数字以外的字符，而且这种随机编号不会随时间递增。碰撞概率很低，依然不足以让它满足本题的全部要求。\n把编号交给专门的发号服务器 如果应用都需要数字主键，可不可以让它们向同一个地方取号？Flickr 为生成分布式唯一主键开发了发号服务器（Ticket Server）[2]。先看各个应用怎样向它申请编号。\n图 7-4 四台 Web 服务器向同一个发号服务申请 ID 发号服务器把数据库的 auto_increment 功能集中到一处。各个应用都来这里申请下一个数字 ID，具体做法见 Flickr 工程博客 [2]。这种方案实现简单，适合中小型应用。\n代价是多了一个单点故障。一旦唯一的发号服务器停机，所有依赖它的应用都会受到影响。如果再部署多台发号服务器，又得解决它们之间的数据同步问题。\n的 Snowflake 怎样分配 64 位？ 上述方法为我们提供了一些关于不同 ID 生成系统如何工作的概念。然而，没有一个符合我们的具体要求;因此，我们需要另一种方法。Twitter 独特的 ID 生成系统“snowflake”[3] 令人鼓舞，能够满足我们的需求。\n一个 64 位整数怎样同时体现生成时间、机器来源和同一毫秒内的先后次序？可以把它拆成几段，每段承担一项职责。图 7-5 展示了这些字段从高位到低位的排列方式。\n图 7-5 64 位 ID 从高位到低位的五个字段 每个部分将在下面进行说明。\n符号位：1位。它永远都是 0。这保留给未来用途。它有可能用于区分带符号和无符号数字。\n时间戳占 41 位。 存储从选定起点到生成 ID 时经过的毫秒数。这个起点称为纪元，可以自行指定。Twitter Snowflake 的默认起点为 1288834974657，对应 2010 年 11 月 4 日 01:42:54.657 UTC。\n数据中心 ID：5 位，这意味着 2 ^ 5 = 32 个数据中心。\n机器 ID：5 位，这意味着每个数据中心有 2 ^ 5 = 32 台机器。\n序列号：12 位。对于该机器/进程生成的每一个 ID，序列号都会增加 1。该数字每毫秒被重置为 0。\n第三步　深入设计 在高层设计中，我们讨论了在分布式系统中设计唯一 ID 生成器的多种方案。我们最终采用了基于 Twitter 雪花 ID 生成器的方法。让我们深入探讨设计。为了让我们回忆一下，下面重新列出了设计图。\n图 7-6 启动时配置位置字段，运行时更新时间和序列 数据中心 ID 和机器 ID 在启动时选择，通常在系统运行后固定。数据中心 ID 和机器 ID 的任何更改都需要仔细审查，因为这些值的意外更改可能导致 ID 冲突。时间戳和序列号在 ID 生成器运行时生成。\n时间戳 最重要的 41 位组成了时间戳部分。随着时间戳的增长，ID 可以按时间排序。图 7-7 展示了二进制表示如何转换为 UTC 的示例。你也可以用类似的方法将 UTC 转换回二进制表示。\n图 7-7 提取时间字段，转成十进制后加上纪元，得到 UTC 时间 41 位能表示的最大时间差为 2⁴¹ − 1 = 2,199,023,255,551 毫秒。依次除以 1,000、3,600、24 和 365，就能把毫秒换成大约 69 年。\n这段时间从选定的纪元开始算。把自定义纪元设在接近系统启用的日期，就能尽量用足这段范围。时间戳耗尽之前，需要规划新的纪元或其他 ID 迁移办法，并避免与旧编号重复。\n序列号 同一台机器在同一毫秒内生成多个 ID 时，时间戳、数据中心和机器编号完全相同，最后的 12 位序列号就用来区分它们。第一个取 0，后面依次加 1，直到 4,095。因此每台机器每毫秒理论上有 2¹² = 4,096 个可用编号。进入下一毫秒，序列号又可以从 0 开始。\n第四步　收尾 在本章中，我们讨论了设计唯一 ID 生成器的不同方法：多主复制、UUID、发号服务器，以及类似 Twitter 的“雪花”式唯一 ID 生成器。我们选择 snowflake，因为它支持我们所有的使用场景，并且在分布式环境中具有可扩展性。\n如果面试还有时间，可以从机器之间的时钟误差谈起，再说明当系统规模和预期寿命发生变化时，各字段的位数应该怎样调整。\n时钟同步。在我们的设计中，我们假设 ID 生成服务器的时钟相同。当服务器运行在多个核心上时，这一假设可能不成立。在多机场景中同样存在同样的挑战。时钟同步的解决方案不在本课程范围内;然而，重要的是要理解问题的存在。网络时间协议是解决这一问题的最流行的方案。对感兴趣的读者，请参阅参考资料[4]。\n调整各字段的位数。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。\n高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考资料 [1] 通用唯一标识符 UUIDhttps://en.wikipedia.org/wiki/Universally_unique_identifier\r[2] Flickr 用发号服务器生成分布式主键https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/\r[3] Twitter 发布 Snowflake ID 生成器https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html\r[4] 网络时间协议 NTPhttps://en.wikipedia.org/wiki/Network_Time_Protocol","headline":"第 7 章 · 设计分布式唯一 ID 生成器","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch7/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch7/","name":"第 7 章 · 设计分布式唯一 ID 生成器","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 7 章 · 设计分布式唯一 ID 生成器">
@@ -224,10 +218,7 @@
 调整各字段的位数。例如，更少的序列号但更多的时间戳位对于低并发和长期应用来说更为有效。
 高可用性。由于 ID 生成器是一个关键任务系统，必须保持高度可用。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] Universally unique identifier
-[2] Ticket Servers: Distributed Unique Primary Keys on the Cheap
-[3] Announcing Snowflake
-[4] Network time protocol">
+参考资料 [1] 通用唯一标识符 UUIDhttps://en.wikipedia.org/wiki/Universally_unique_identifier[2] Flickr 用发号服务器生成分布式主键https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/[3] Twitter 发布 Snowflake ID 生成器https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html[4] 网络时间协议 NTPhttps://en.wikipedia.org/wiki/Network_Time_Protocol">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -263,7 +254,7 @@
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
-<link rel="stylesheet" href="/design-notes/case-reader.css?v=ac9f9b8824">
+<link rel="stylesheet" href="/design-notes/case-reader.css?v=40384cdb06">
 <script defer src="/design-notes/case-reader.js"></script>
 
 
@@ -285,7 +276,7 @@
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=cb165068c6"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=9147ef428a"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -426,7 +417,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=cb165068c6" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=9147ef428a" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -439,7 +430,7 @@
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=cb165068c6" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=9147ef428a" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -447,7 +438,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=cb165068c6" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=9147ef428a" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -455,7 +446,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=cb165068c6" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=9147ef428a" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -463,7 +454,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=cb165068c6" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=9147ef428a" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -471,7 +462,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=cb165068c6" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=9147ef428a" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -479,7 +470,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=cb165068c6" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=9147ef428a" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -487,7 +478,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=cb165068c6" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=9147ef428a" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -495,7 +486,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=cb165068c6" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=9147ef428a" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -503,7 +494,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=cb165068c6" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=9147ef428a" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -511,7 +502,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=cb165068c6" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=9147ef428a" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -519,7 +510,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=cb165068c6" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=9147ef428a" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -527,7 +518,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=cb165068c6" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=9147ef428a" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -535,7 +526,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=cb165068c6" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=9147ef428a" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -543,7 +534,7 @@
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=cb165068c6" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=9147ef428a" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -690,6 +681,30 @@
       <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
         class="td-shell-tree__link"
         id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch17/" title="第 17 章 · 设计附近的朋友功能"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch17"><span>第 17 章 · 设计附近的朋友功能</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch18/" title="第 18 章 · 设计 Google 地图"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch18"><span>第 18 章 · 设计 Google 地图</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch19/" title="第 19 章 · 设计分布式消息队列"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch19"><span>第 19 章 · 设计分布式消息队列</span></a>
       
     </div>
   </li></ul>
@@ -1243,12 +1258,14 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-11">参考材料<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
+<h2 id="part-11">参考资料<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://en.wikipedia.org/wiki/Universally_unique_identifier">Universally unique identifier</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/">Ticket Servers: Distributed Unique Primary Keys on the Cheap</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html">Announcing Snowflake</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://en.wikipedia.org/wiki/Network_Time_Protocol">Network time protocol</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>通用唯一标识符 UUID<a href="https://en.wikipedia.org/wiki/Universally_unique_identifier" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Universally_unique_identifier</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Flickr 用发号服务器生成分布式主键<a href="https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/" target="_blank" rel="noopener noreferrer">https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Twitter 发布 Snowflake ID 生成器<a href="https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html" target="_blank" rel="noopener noreferrer">https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html</a></div></li>
+<li id="ref-4"><span>[4]</span><div>网络时间协议 NTP<a href="https://en.wikipedia.org/wiki/Network_Time_Protocol" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Network_Time_Protocol</a></div></li>
+</ol>
 
 </div>
 
@@ -1667,8 +1684,8 @@
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.a94aa307857c1e4652cea5e4ebd4e475.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.68688e71ffeba6f7f9f841fab7fedd4f.json" data-td-body-bytes="3488364"
+     data-td-index-src="/design-notes/offline-search-index.zh.66142914c277cd533d2b4b8fc1255f2f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3eb0e8177ea9566939c61ffa9e92e99b.json" data-td-body-bytes="3646050"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

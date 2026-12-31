@@ -245,15 +245,17 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-15">参考材料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
+<h2 id="part-15">参考资料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.twilio.com/sms">Twilio SMS</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://www.nexmo.com/products/sms">Nexmo SMS</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://sendgrid.com/">Sendgrid</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://mailchimp.com/">Mailchimp</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/">You Cannot Have Exactly-Once Delivery</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns">Security in Push Notifications</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://www.datadoghq.com/blog/rabbitmq-monitoring/">Key metrics for RabbitMQ monitoring</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Twilio 短信服务<a href="https://www.twilio.com/sms" target="_blank" rel="noopener noreferrer">https://www.twilio.com/sms</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Nexmo 短信服务<a href="https://www.nexmo.com/products/sms" target="_blank" rel="noopener noreferrer">https://www.nexmo.com/products/sms</a></div></li>
+<li id="ref-3"><span>[3]</span><div>SendGrid 邮件服务<a href="https://sendgrid.com/" target="_blank" rel="noopener noreferrer">https://sendgrid.com/</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Mailchimp 邮件服务<a href="https://mailchimp.com/" target="_blank" rel="noopener noreferrer">https://mailchimp.com/</a></div></li>
+<li id="ref-5"><span>[5]</span><div>消息恰好投递一次的局限<a href="https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/" target="_blank" rel="noopener noreferrer">https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/</a></div></li>
+<li id="ref-6"><span>[6]</span><div>推送通知的安全性<a href="https://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns" target="_blank" rel="noopener noreferrer">https://cloud.ibm.com/docs/event-notifications?topic=event-notifications-en-push-apns</a></div></li>
+<li id="ref-7"><span>[7]</span><div>RabbitMQ 的关键监控指标<a href="https://www.datadoghq.com/blog/rabbitmq-monitoring/" target="_blank" rel="noopener noreferrer">https://www.datadoghq.com/blog/rabbitmq-monitoring/</a></div></li>
+</ol>
 
 </div>
 

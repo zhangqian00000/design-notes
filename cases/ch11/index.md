@@ -241,10 +241,12 @@
 <p><strong>先讨论数据库怎样扩展。</strong> 单机配置还能提升多少，什么时候需要横向扩展？关系型数据库和 NoSQL 各自适合哪些数据？采用主从复制和只读副本后，读取新动态时能接受多大的不一致？如果继续分片，又该用什么键分区？</p>
 <p><strong>再讨论整个系统的运行。</strong> 让 Web 层保持无状态，尽可能复用缓存，通过消息队列降低组件之间的依赖，并考虑跨数据中心部署。要判断这些改动有没有帮助，尤其值得跟踪高峰时段的 QPS，以及用户刷新首页后的等待时间。</p>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-13">参考材料<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
+<h2 id="part-13">参考资料<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.facebook.com/help/327131014036297/">How News Feed Works</a></p>
-<p><span id="ref-2">[2]</span> <a href="http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">Friend of Friend recommendations Neo4j and SQL Sever</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Facebook 动态消息的工作方式<a href="https://www.facebook.com/help/327131014036297/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/help/327131014036297/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Neo4j 如何推荐朋友的朋友<a href="http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx" target="_blank" rel="noopener noreferrer">http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx</a></div></li>
+</ol>
 
 </div>
 

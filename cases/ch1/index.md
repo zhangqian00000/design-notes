@@ -318,20 +318,22 @@
 <p>恭喜你读到了这里！给自己一点鼓励吧。干得好！</p>
 <h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p id="ref-1" class="case-source"><strong>[1]</strong> <a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol">Hypertext Transfer Protocol</a></p>
-<p id="ref-2" class="case-source"><strong>[2]</strong> <a href="https://blog.teamtreehouse.com/should-you-go-beyond-relational-databases">Should you go Beyond Relational Databases?</a></p>
-<p id="ref-3" class="case-source"><strong>[3]</strong> <a href="https://en.wikipedia.org/wiki/Replication_%28computing%29">Replication</a></p>
-<p id="ref-4" class="case-source"><strong>[4]</strong> <a href="https://en.wikipedia.org/wiki/Multi-master_replication">Multi-master replication</a></p>
-<p id="ref-5" class="case-source"><strong>[5]</strong> <a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-cluster-replication-multi-source.html">NDB Cluster Replication: Bidirectional and Circular Replication</a></p>
-<p id="ref-6" class="case-source"><strong>[6]</strong> <a href="https://codeahoy.com/2017/08/11/caching-strategies-and-how-to-choose-the-right-one/">Caching Strategies and How to Choose the Right One</a></p>
-<p id="ref-7" class="case-source"><strong>[7]</strong> <a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">R. Nishtala etc. al., &ldquo;Scaling Memcache at Facebook,&rdquo; 10th USENIX Symposium on Networked Systems Design and Implementation (NSDI ’13)</a></p>
-<p id="ref-8" class="case-source"><strong>[8]</strong> <a href="https://en.wikipedia.org/wiki/Single_point_of_failure">Single point of failure</a></p>
-<p id="ref-9" class="case-source"><strong>[9]</strong> <a href="https://aws.amazon.com/cloudfront/dynamic-content/">Amazon CloudFront Dynamic Content Delivery</a></p>
-<p id="ref-10" class="case-source"><strong>[10]</strong> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html">Configure Sticky Sessions for Your Classic Load Balancer</a></p>
-<p id="ref-11" class="case-source"><strong>[11]</strong> <a href="https://netflixtechblog.com/active-active-for-multi-regional-resiliency-c47719f6685b">Active-Active for Multi-Regional Resiliency</a></p>
-<p id="ref-12" class="case-source"><strong>[12]</strong> <a href="https://aws.amazon.com/ec2/instance-types/high-memory/">Amazon EC2 High Memory Instances</a></p>
-<p id="ref-13" class="case-source"><strong>[13]</strong> <a href="http://nickcraver.com/blog/2013/11/22/what-it-takes-to-run-stack-overflow">What it takes to run Stack Overflow</a></p>
-<p id="ref-14" class="case-source"><strong>[14]</strong> <a href="http://highscalability.com/blog/2010/12/6/what-the-heck-are-you-actually-using-nosql-for.html">What The Heck Are You Actually Using NoSQL For</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>超文本传输协议 HTTP<a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol</a></div></li>
+<li id="ref-2"><span>[2]</span><div>何时考虑关系型数据库以外的方案<a href="https://blog.teamtreehouse.com/should-you-go-beyond-relational-databases" target="_blank" rel="noopener noreferrer">https://blog.teamtreehouse.com/should-you-go-beyond-relational-databases</a></div></li>
+<li id="ref-3"><span>[3]</span><div>数据库复制<a href="https://en.wikipedia.org/wiki/Replication_(computing)" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Replication_(computing)</a></div></li>
+<li id="ref-4"><span>[4]</span><div>多主复制<a href="https://en.wikipedia.org/wiki/Multi-master_replication" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Multi-master_replication</a></div></li>
+<li id="ref-5"><span>[5]</span><div>MySQL NDB 集群中的双向复制与环形复制<a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-cluster-replication-multi-source.html" target="_blank" rel="noopener noreferrer">https://dev.mysql.com/doc/refman/8.4/en/mysql-cluster-replication-multi-source.html</a></div></li>
+<li id="ref-6"><span>[6]</span><div>如何为应用选择缓存策略<a href="https://codeahoy.com/2017/08/11/caching-strategies-and-how-to-choose-the-right-one/" target="_blank" rel="noopener noreferrer">https://codeahoy.com/2017/08/11/caching-strategies-and-how-to-choose-the-right-one/</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Facebook 的 Memcache 扩展实践<a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf" target="_blank" rel="noopener noreferrer">https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf</a></div></li>
+<li id="ref-8"><span>[8]</span><div>单点故障<a href="https://en.wikipedia.org/wiki/Single_point_of_failure" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Single_point_of_failure</a></div></li>
+<li id="ref-9"><span>[9]</span><div>Amazon CloudFront 如何分发动态内容<a href="https://aws.amazon.com/cloudfront/dynamic-content/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/cloudfront/dynamic-content/</a></div></li>
+<li id="ref-10"><span>[10]</span><div>为经典负载均衡器配置会话粘滞<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html" target="_blank" rel="noopener noreferrer">https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html</a></div></li>
+<li id="ref-11"><span>[11]</span><div>用跨区域双活提高容错能力<a href="https://netflixtechblog.com/active-active-for-multi-regional-resiliency-c47719f6685b" target="_blank" rel="noopener noreferrer">https://netflixtechblog.com/active-active-for-multi-regional-resiliency-c47719f6685b</a></div></li>
+<li id="ref-12"><span>[12]</span><div>Amazon EC2 高内存实例<a href="https://aws.amazon.com/ec2/instance-types/high-memory/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/ec2/instance-types/high-memory/</a></div></li>
+<li id="ref-13"><span>[13]</span><div>Stack Overflow 的运行架构<a href="http://nickcraver.com/blog/2013/11/22/what-it-takes-to-run-stack-overflow" target="_blank" rel="noopener noreferrer">http://nickcraver.com/blog/2013/11/22/what-it-takes-to-run-stack-overflow</a></div></li>
+<li id="ref-14"><span>[14]</span><div>NoSQL 的实际应用场景<a href="http://highscalability.com/blog/2010/12/6/what-the-heck-are-you-actually-using-nosql-for.html" target="_blank" rel="noopener noreferrer">http://highscalability.com/blog/2010/12/6/what-the-heck-are-you-actually-using-nosql-for.html</a></div></li>
+</ol>
 
 </div>
 

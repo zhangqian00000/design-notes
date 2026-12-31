@@ -410,24 +410,26 @@
 <li><strong>客户端怎样减少被限流的机会？</strong> 先用本地缓存减少重复调用，再根据服务给出的配额控制发送速度。遇到异常时，客户端要能捕获错误、恢复运行。需要重试时，应留出足够的退避时间，避免刚被拒绝就立即重发。</li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="references">参考材料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://cloud.google.com/solutions/rate-limiting-strategies-techniques">Rate-limiting strategies and techniques</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://developer.twitter.com/en/docs/basics/rate-limits">Twitter rate limits</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://developers.google.com/docs/api/limits">Google docs usage limits</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://www.ibm.com/cloud/learn/microservices">IBM microservices</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html">Throttle API requests for better throughput</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://stripe.com/blog/rate-limiters">Stripe rate limiters</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://help.shopify.com/en/api/reference/rest-admin-api-rate-limits">Shopify REST Admin API rate limits</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://engineering.classdojo.com/blog/2015/02/06/rolling-rate-limiter/">Better Rate Limiting With Redis Sorted Sets</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://medium.com/@saisandeepmopuri/system-design-rate-limiter-and-data-modelling-9304b0d18250">System Design — Rate limiter and Data modelling</a></p>
-<p><span id="ref-10">[10]</span> <a href="https://blog.cloudflare.com/counting-things-a-lot-of-different-things/">How we built rate limiting capable of scaling to millions of domains</a></p>
-<p><span id="ref-11">[11]</span> <a href="https://redis.io/">Redis website</a></p>
-<p><span id="ref-12">[12]</span> <a href="https://github.com/lyft/ratelimit">Lyft rate limiting</a></p>
-<p><span id="ref-13">[13]</span> <a href="https://gist.github.com/ptarjan/e38f45f2dfe601419ca3af937fff574d#request-rate-limiter">Scaling your API with rate limiters</a></p>
-<p><span id="ref-14">[14]</span> <a href="https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/">What is edge computing</a></p>
-<p><span id="ref-15">[15]</span> <a href="https://blog.programster.org/rate-limit-requests-with-iptables">Rate Limit Requests with Iptables</a></p>
-<p><span id="ref-16">[16]</span> <a href="https://en.wikipedia.org/wiki/OSI_model#Layer_architecture">OSI model</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Google Cloud 的限流策略与实现方法<a href="https://cloud.google.com/solutions/rate-limiting-strategies-techniques" target="_blank" rel="noopener noreferrer">https://cloud.google.com/solutions/rate-limiting-strategies-techniques</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Twitter API 请求频率限制<a href="https://developer.twitter.com/en/docs/basics/rate-limits" target="_blank" rel="noopener noreferrer">https://developer.twitter.com/en/docs/basics/rate-limits</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Google 文档 API 的用量限制<a href="https://developers.google.com/docs/api/limits" target="_blank" rel="noopener noreferrer">https://developers.google.com/docs/api/limits</a></div></li>
+<li id="ref-4"><span>[4]</span><div>IBM 对微服务架构的介绍<a href="https://www.ibm.com/cloud/learn/microservices" target="_blank" rel="noopener noreferrer">https://www.ibm.com/cloud/learn/microservices</a></div></li>
+<li id="ref-5"><span>[5]</span><div>在 API 网关中限制请求速率<a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html" target="_blank" rel="noopener noreferrer">https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Stripe 的限流器实践<a href="https://stripe.com/blog/rate-limiters" target="_blank" rel="noopener noreferrer">https://stripe.com/blog/rate-limiters</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Shopify 后台 REST API 的调用限制<a href="https://help.shopify.com/en/api/reference/rest-admin-api-rate-limits" target="_blank" rel="noopener noreferrer">https://help.shopify.com/en/api/reference/rest-admin-api-rate-limits</a></div></li>
+<li id="ref-8"><span>[8]</span><div>用 Redis 有序集合实现限流<a href="https://engineering.classdojo.com/blog/2015/02/06/rolling-rate-limiter/" target="_blank" rel="noopener noreferrer">https://engineering.classdojo.com/blog/2015/02/06/rolling-rate-limiter/</a></div></li>
+<li id="ref-9"><span>[9]</span><div>限流器设计与数据建模<a href="https://medium.com/@saisandeepmopuri/system-design-rate-limiter-and-data-modelling-9304b0d18250" target="_blank" rel="noopener noreferrer">https://medium.com/@saisandeepmopuri/system-design-rate-limiter-and-data-modelling-9304b0d18250</a></div></li>
+<li id="ref-10"><span>[10]</span><div>Cloudflare 如何为数百万个域名限流<a href="https://blog.cloudflare.com/counting-things-a-lot-of-different-things/" target="_blank" rel="noopener noreferrer">https://blog.cloudflare.com/counting-things-a-lot-of-different-things/</a></div></li>
+<li id="ref-11"><span>[11]</span><div>Redis 官方网站<a href="https://redis.io/" target="_blank" rel="noopener noreferrer">https://redis.io/</a></div></li>
+<li id="ref-12"><span>[12]</span><div>Lyft 的分布式限流服务<a href="https://github.com/lyft/ratelimit" target="_blank" rel="noopener noreferrer">https://github.com/lyft/ratelimit</a></div></li>
+<li id="ref-13"><span>[13]</span><div>用限流器扩展 API<a href="https://gist.github.com/ptarjan/e38f45f2dfe601419ca3af937fff574d#request-rate-limiter" target="_blank" rel="noopener noreferrer">https://gist.github.com/ptarjan/e38f45f2dfe601419ca3af937fff574d#request-rate-limiter</a></div></li>
+<li id="ref-14"><span>[14]</span><div>边缘计算的工作方式<a href="https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/</a></div></li>
+<li id="ref-15"><span>[15]</span><div>用 iptables 限制请求频率<a href="https://blog.programster.org/rate-limit-requests-with-iptables" target="_blank" rel="noopener noreferrer">https://blog.programster.org/rate-limit-requests-with-iptables</a></div></li>
+<li id="ref-16"><span>[16]</span><div>OSI 七层网络模型<a href="https://en.wikipedia.org/wiki/OSI_model#Layer_architecture" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/OSI_model#Layer_architecture</a></div></li>
+</ol>
 
 </div>
 

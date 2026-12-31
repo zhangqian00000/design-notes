@@ -122,12 +122,14 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-11">参考材料<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
+<h2 id="part-11">参考资料<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://en.wikipedia.org/wiki/Universally_unique_identifier">Universally unique identifier</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/">Ticket Servers: Distributed Unique Primary Keys on the Cheap</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html">Announcing Snowflake</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://en.wikipedia.org/wiki/Network_Time_Protocol">Network time protocol</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>通用唯一标识符 UUID<a href="https://en.wikipedia.org/wiki/Universally_unique_identifier" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Universally_unique_identifier</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Flickr 用发号服务器生成分布式主键<a href="https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/" target="_blank" rel="noopener noreferrer">https://code.flickr.net/2010/02/08/ticket-servers-distributed-unique-primary-keys-on-the-cheap/</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Twitter 发布 Snowflake ID 生成器<a href="https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html" target="_blank" rel="noopener noreferrer">https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html</a></div></li>
+<li id="ref-4"><span>[4]</span><div>网络时间协议 NTP<a href="https://en.wikipedia.org/wiki/Network_Time_Protocol" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Network_Time_Protocol</a></div></li>
+</ol>
 
 </div>
 

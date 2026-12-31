@@ -9,9 +9,8 @@
 <div class="case-article"><h3 id="part-1">怎样找出用户附近的商家？<a class="td-heading-self-link" href="#part-1" aria-label="链接到此标题"></a>
 </h3>
 <p>打开 Yelp 寻找周围评分最高的餐馆，或者用 Google 地图找距离最近的 k 个加油站，都需要用到附近搜索服务。酒店、剧院和博物馆也可以用同样的方法查找。<a href="/design-notes/cases/ch16/#fig-16-1">图 16-1</a> 展示了 Yelp <a href="/design-notes/cases/ch16/#ref-1">[1]</a> 的餐馆搜索界面。本章的地图瓦片由 Stamen Design <a href="/design-notes/cases/ch16/#ref-2">[2]</a> 提供，地图数据来自 OpenStreetMap <a href="/design-notes/cases/ch16/#ref-3">[3]</a>。</p>
-<figure id="fig-16-1" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-1">
-  <img src="/design-notes/cases/ch16/fig-16-1.svg" style="aspect-ratio:auto 800 / 362" alt="按距离筛选附近商家，列表与地图标记一一对应" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-1</span> <span class="td-fig-caption">Yelp 上的附近搜索（来源：<a href="#ref-1">[1]</a>）</span></figcaption>
-</figure><h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-1" data-td-book-kind="fig" data-td-book-num="16-1"><img src="./fig-16-1.webp" alt="Yelp 的附近商家列表与地图标记 [1]" width="1215" height="637" style="width:min(100%,1215px);aspect-ratio:1215/637" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-1</span> <span class="td-fig-caption">Yelp 的附近商家列表与地图标记 <a href="#ref-1">[1]</a></span></figcaption></figure>
+<h2 id="part-2">第一步　理解问题，确定设计范围<a class="td-heading-self-link" href="#part-2" aria-label="链接到此标题"></a>
 </h2>
 <p>Yelp 支持许多功能，在一次面试中设计所有功能并不现实，因此通过提问来缩小范围非常重要。面试官与候选人之间的互动可能如下：</p>
 <h4 id="用户说的附近有多远">用户说的“附近”有多远？<a class="td-heading-self-link" href="#%e7%94%a8%e6%88%b7%e8%af%b4%e7%9a%84%e9%99%84%e8%bf%91%e6%9c%89%e5%a4%9a%e8%bf%9c" aria-label="链接到此标题"></a>
@@ -172,9 +171,8 @@
 <h3 id="design">一次搜索会经过哪些服务？<a class="td-heading-self-link" href="#design" aria-label="链接到此标题"></a>
 </h3>
 <p>高层设计图如<a href="/design-notes/cases/ch16/#fig-16-2">图 16-2</a> 所示。该系统由两部分组成：基于位置的服务（LBS）和业务相关服务。让我们来看看系统的每个组成部分。</p>
-<figure id="fig-16-2" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-2">
-  <img src="/design-notes/cases/ch16/fig-16-2.svg" style="aspect-ratio:auto 684 / 508" alt="负载均衡器按路径分发请求，位置服务读副本，商家服务向主库写入" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-2</span> <span class="td-fig-caption">高层设计</span></figcaption>
-</figure><h4 id="负载均衡器">负载均衡器<a class="td-heading-self-link" href="#%e8%b4%9f%e8%bd%bd%e5%9d%87%e8%a1%a1%e5%99%a8" aria-label="链接到此标题"></a>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-2" data-td-book-kind="fig" data-td-book-num="16-2"><img src="./fig-16-2.webp" alt="搜索请求与商家资料请求的读写路径" width="946" height="781" style="width:min(100%,946px);aspect-ratio:946/781" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-2</span> <span class="td-fig-caption">搜索请求与商家资料请求的读写路径</span></figcaption></figure>
+<h4 id="负载均衡器">负载均衡器<a class="td-heading-self-link" href="#%e8%b4%9f%e8%bd%bd%e5%9d%87%e8%a1%a1%e5%99%a8" aria-label="链接到此标题"></a>
 </h4>
 <p>负载均衡器会自动将入站流量分配到多个服务之间。通常，公司会提供单一的 DNS 入口点，并根据 URL 路径在内部将 API 调用路由到相应的服务。</p>
 <h4 id="基于位置的服务lbs">基于位置的服务（LBS）<a class="td-heading-self-link" href="#%e5%9f%ba%e4%ba%8e%e4%bd%8d%e7%bd%ae%e7%9a%84%e6%9c%8d%e5%8a%a1lbs" aria-label="链接到此标题"></a>
@@ -196,9 +194,8 @@
 <h3 id="part-8">方案一　直接按经纬度范围查找<a class="td-heading-self-link" href="#part-8" aria-label="链接到此标题"></a>
 </h3>
 <p>最直观但最天真地查找附近商家的方法，是画一个预设半径的圆，然后找到圆圈内的所有商家，如<a href="/design-notes/cases/ch16/#fig-16-3">图 16-3</a>所示。</p>
-<figure id="fig-16-3" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-3">
-  <img src="/design-notes/cases/ch16/fig-16-3.svg" style="aspect-ratio:auto 560 / 423" alt="圆心是用户位置，圆内的点是距离符合条件的商家" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-3</span> <span class="td-fig-caption">二维搜索</span></figcaption>
-</figure><p>此过程可以转换为以下伪 SQL 查询：</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-3" data-td-book-kind="fig" data-td-book-num="16-3"><img src="./fig-16-3.webp" alt="以用户为圆心，查找半径内的商家" width="1005" height="942" style="width:min(100%,1005px);aspect-ratio:1005/942" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-3</span> <span class="td-fig-caption">以用户为圆心，查找半径内的商家</span></figcaption></figure>
+<p>此过程可以转换为以下伪 SQL 查询：</p>
 <div class="td-code td-code--untitled" id="td-code-613357ce-fence-2" data-td-code data-td-code-auto-id
      data-td-language="text" data-td-line-count="4">
   <div class="td-code__viewport" id="td-code-613357ce-fence-2-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">SELECT business_id, latitude, longitude,
@@ -207,17 +204,15 @@
 </span></span><span class="line"><span class="cl">(longitude BETWEEN {:my_long} - radius AND {:my_long} + radius)</span></span></code></pre></div></div>
 </div>
 <p>这个查询效率不高，因为我们需要扫描整个表。如果我们基于经纬度栏建立索引会怎样？这会提升效率吗？答案其实差不多。问题在于我们拥有的是二维数据，而每个维度返回的数据集仍然可能非常庞大。例如，如<a href="/design-notes/cases/ch16/#fig-16-4">图 16-4</a>所示，借助经纬度列的索引，我们可以快速检索数据集1和数据集2。但要在半径范围内获取商家，我们需要对这两个数据集进行交叉运算。这效率不高，因为每个数据集都包含大量数据。</p>
-<figure id="fig-16-4" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-4">
-  <img src="/design-notes/cases/ch16/fig-16-4.svg" style="aspect-ratio:auto 726 / 400" alt="纬度带和经度带各包含大量候选，交集只是其中一小部分" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-4</span> <span class="td-fig-caption">交叉两个数据集</span></figcaption>
-</figure><p>前述方法的问题在于，数据库索引只能在一个维度上提升搜索速度。所以，很自然地，后续的问题是，我们能不能把二维数据映射到一维数据上？答案是肯定的。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-4" data-td-book-kind="fig" data-td-book-num="16-4"><img src="./fig-16-4.webp" alt="经度带与纬度带的交集才是候选区域" width="2238" height="2175" style="width:min(100%,2238px);aspect-ratio:2238/2175" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-4</span> <span class="td-fig-caption">经度带与纬度带的交集才是候选区域</span></figcaption></figure>
+<p>前述方法的问题在于，数据库索引只能在一个维度上提升搜索速度。所以，很自然地，后续的问题是，我们能不能把二维数据映射到一维数据上？答案是肯定的。</p>
 <p>在深入回答之前，让我们先看看不同类型的索引方法。广义上，地理空间索引方法有两种类型，如<a href="/design-notes/cases/ch16/#fig-16-5">图 16-5</a>所示。重点介绍的算法是我们详细讨论的，因为它们在业内广泛使用。</p>
 <ul>
 <li><strong>基于网格或编码的方法</strong>包括等大小网格、Geohash 和笛卡尔分层（Cartesian tiers）<a href="/design-notes/cases/ch16/#ref-12">[12]</a>。</li>
 <li><strong>具有层级结构的方法</strong>包括四叉树、Google S2 和 R 树 <a href="/design-notes/cases/ch16/#ref-13">[13]</a>。</li>
 </ul>
-<figure id="fig-16-5" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-5">
-  <img src="/design-notes/cases/ch16/fig-16-5.svg" style="aspect-ratio:auto 978 / 399" alt="原文列出的两类空间索引方法" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-5</span> <span class="td-fig-caption">不同类型的地理空间索引</span></figcaption>
-</figure><p>尽管这些方法的底层实现不同，但其高层思路是相同的，即将地图划分为更小的区域，并构建索引以实现快速搜索 。其中，geohash、quadtree 和 Google S2 在实际应用中最为广泛使用。让我们逐一看看。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-5" data-td-book-kind="fig" data-td-book-num="16-5"><img src="./fig-16-5.webp" alt="地理空间索引的两类思路及其分支" width="1228" height="412" style="width:min(100%,1228px);aspect-ratio:1228/412" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-5</span> <span class="td-fig-caption">地理空间索引的两类思路及其分支</span></figcaption></figure>
+<p>尽管这些方法的底层实现不同，但其高层思路是相同的，即将地图划分为更小的区域，并构建索引以实现快速搜索 。其中，geohash、quadtree 和 Google S2 在实际应用中最为广泛使用。让我们逐一看看。</p>
 <div class="td-table-scroll td-table-scroll--static">
 <table>
   <thead>
@@ -236,19 +231,16 @@
 <h3 id="part-9">方案二　将地图均匀切成网格<a class="td-heading-self-link" href="#part-9" aria-label="链接到此标题"></a>
 </h3>
 <p>一种简单的方法是将世界均匀划分为小网格（见<a href="/design-notes/cases/ch16/#fig-16-6">图 16-6</a>）。这样一来，一个网格可以包含多个商家，而地图上的每个商家都属于同一个网格。</p>
-<figure id="fig-16-6" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-6">
-  <img src="/design-notes/cases/ch16/fig-16-6.svg" style="aspect-ratio:auto 726 / 400" alt="在经纬坐标系中划分规则网格" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-6</span> <span class="td-fig-caption">全球地图（来源：<a href="#ref-14">[14]</a>）</span></figcaption>
-</figure><p>这种方法在一定程度上有效，但有一个主要问题：商家分布不均。纽约市中心可能有很多商家，而沙漠或海洋中的其他网格则毫无存在感。通过将世界划分为均匀的网格，我们产生了非常不均衡的数据分布。理想情况下，我们希望在密集区域使用更细粒度的网格，在稀疏区域使用大型网格。另一个潜在挑战是寻找固定网格的相邻网格。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-6" data-td-book-kind="fig" data-td-book-num="16-6"><img src="./fig-16-6.webp" alt="地理坐标系下的世界地图 [14]" width="906" height="470" style="width:min(100%,906px);aspect-ratio:906/470" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-6</span> <span class="td-fig-caption">地理坐标系下的世界地图 <a href="#ref-14">[14]</a></span></figcaption></figure>
+<p>这种方法在一定程度上有效，但有一个主要问题：商家分布不均。纽约市中心可能有很多商家，而沙漠或海洋中的其他网格则毫无存在感。通过将世界划分为均匀的网格，我们产生了非常不均衡的数据分布。理想情况下，我们希望在密集区域使用更细粒度的网格，在稀疏区域使用大型网格。另一个潜在挑战是寻找固定网格的相邻网格。</p>
 <h3 id="part-10">方案三　用 Geohash 表示地图网格<a class="td-heading-self-link" href="#part-10" aria-label="链接到此标题"></a>
 </h3>
 <p>经纬度是两个数，Geohash 把它们编码成一串数字和字母。为了理解一个字符怎么代表一块区域，可以先把地球表面的经纬度范围展开成一张地图。用本初子午线把它分成东西两半，再用赤道把每一半分成南北两块，就得到了四个象限。</p>
-<figure id="fig-16-7" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-7">
-  <img src="/design-notes/cases/ch16/fig-16-7.svg" style="aspect-ratio:auto 704 / 424" alt="先写经度位，再写纬度位，得到四个二进制象限" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-7</span> <span class="td-fig-caption">Geohash</span></figcaption>
-</figure><p><strong>第一位记录经度。</strong> 从西经 180° 到本初子午线的西半部记作 0，东半部直到东经 180° 记作 1。<strong>第二位记录纬度。</strong> 南纬 90° 到赤道的南半部记作 0，赤道以北直到北纬 90° 记作 1。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-7" data-td-book-kind="fig" data-td-book-num="16-7"><img src="./fig-16-7.webp" alt="用两位二进制数标记四个象限" width="1048" height="780" style="width:min(100%,1048px);aspect-ratio:1048/780" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-7</span> <span class="td-fig-caption">用两位二进制数标记四个象限</span></figcaption></figure>
+<p><strong>第一位记录经度。</strong> 从西经 180° 到本初子午线的西半部记作 0，东半部直到东经 180° 记作 1。<strong>第二位记录纬度。</strong> 南纬 90° 到赤道的南半部记作 0，赤道以北直到北纬 90° 记作 1。</p>
 <p>例如，一个点在东半球、北半球，这两位就依次写成 <code>11</code>。接着只在选中的象限内重复刚才的操作，继续交替记录经度位和纬度位。每增加两位，当前网格就被划分成四个更小的网格。</p>
-<figure id="fig-16-8" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-8">
-  <img src="/design-notes/cases/ch16/fig-16-8.svg" style="aspect-ratio:auto 704 / 424" alt="西北象限继续细分，原有前缀保持不变" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-8</span> <span class="td-fig-caption">网格细分</span></figcaption>
-</figure><p>重复此细分，直到网格大小达到所需的精度。Geohash 通常使用 base32 表示法<a href="/design-notes/cases/ch16/#ref-15">[15]</a>。让我们来看两个例子。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-8" data-td-book-kind="fig" data-td-book-num="16-8"><img src="./fig-16-8.webp" alt="在原有前缀后追加两位，继续细分网格" width="775" height="906" style="width:min(100%,775px);aspect-ratio:775/906" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-8</span> <span class="td-fig-caption">在原有前缀后追加两位，继续细分网格</span></figcaption></figure>
+<p>重复此细分，直到网格大小达到所需的精度。Geohash 通常使用 base32 表示法<a href="/design-notes/cases/ch16/#ref-15">[15]</a>。让我们来看两个例子。</p>
 <ul>
 <li>
 <p>谷歌总部的Geohash（长度=6）：</p>
@@ -361,14 +353,12 @@
 <h4 id="只查一个前缀会漏掉哪些商家">只查一个前缀会漏掉哪些商家？<a class="td-heading-self-link" href="#%e5%8f%aa%e6%9f%a5%e4%b8%80%e4%b8%aa%e5%89%8d%e7%bc%80%e4%bc%9a%e6%bc%8f%e6%8e%89%e5%93%aa%e4%ba%9b%e5%95%86%e5%ae%b6" aria-label="链接到此标题"></a>
 </h4>
 <p>两个 Geohash 的共同前缀越长，表示它们所在的共同网格越小，位置之间可能相隔的最大距离也就越短。<a href="/design-notes/cases/ch16/#fig-16-9">图 16-9</a> 中的网格都属于同一个较大的区域，所以编码都以 <code>9q8zn</code> 开头。</p>
-<figure id="fig-16-9" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-9">
-  <img src="/design-notes/cases/ch16/fig-16-9.svg" style="aspect-ratio:auto 734 / 401" alt="九个网格共享 9q8zn 前缀" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-9</span> <span class="td-fig-caption">共享前缀</span></figcaption>
-</figure><h3 id="part-11">边界问题一　距离很近，前缀却可能完全不同<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-9" data-td-book-kind="fig" data-td-book-num="16-9"><img src="./fig-16-9.webp" alt="地理位置相近的网格可以共享编码前缀" width="828" height="477" style="width:min(100%,828px);aspect-ratio:828/477" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-9</span> <span class="td-fig-caption">地理位置相近的网格可以共享编码前缀</span></figcaption></figure>
+<h3 id="part-11">边界问题一　距离很近，前缀却可能完全不同<a class="td-heading-self-link" href="#part-11" aria-label="链接到此标题"></a>
 </h3>
 <p>反过来说，地理位置接近的两个点未必共享前缀。只要分处赤道或本初子午线的两侧，它们就可能在第一轮划分时进入不同象限。例如，法国的拉罗什沙莱（<code>u000</code>）和波美侯（<code>ezzz</code>）相距约 30 公里，两个 Geohash 却连第一个字符都不相同 <a href="/design-notes/cases/ch16/#ref-17">[17]</a>。</p>
-<figure id="fig-16-10" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-10">
-  <img src="/design-notes/cases/ch16/fig-16-10.svg" style="aspect-ratio:auto 696 / 324" alt="相距约 30 公里的两地，编码没有公共前缀" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-10</span> <span class="td-fig-caption">无共享前缀</span></figcaption>
-</figure><p>由于这一边界问题，下面简单的前缀 SQL 查询无法获取所有附近的商家。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-10" data-td-book-kind="fig" data-td-book-num="16-10"><img src="./fig-16-10.webp" alt="相距仅约 30 公里的两地，Geohash 却没有共同前缀" width="1678" height="1782" style="width:min(100%,1678px);aspect-ratio:1678/1782" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-10</span> <span class="td-fig-caption">相距仅约 30 公里的两地，Geohash 却没有共同前缀</span></figcaption></figure>
+<p>由于这一边界问题，下面简单的前缀 SQL 查询无法获取所有附近的商家。</p>
 <div class="td-code td-code--untitled" id="td-code-613357ce-fence-3" data-td-code data-td-code-auto-id
      data-td-language="text" data-td-line-count="1">
   <div class="td-code__viewport" id="td-code-613357ce-fence-3-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">SELECT * FROM geohash_index WHERE geohash LIKE `9q8zn%`</span></span></code></pre></div></div>
@@ -376,26 +366,22 @@
 <h4 id="边界问题二同一个搜索圆跨过多个网格">边界问题二　同一个搜索圆跨过多个网格<a class="td-heading-self-link" href="#%e8%be%b9%e7%95%8c%e9%97%ae%e9%a2%98%e4%ba%8c%e5%90%8c%e4%b8%80%e4%b8%aa%e6%90%9c%e7%b4%a2%e5%9c%86%e8%b7%a8%e8%bf%87%e5%a4%9a%e4%b8%aa%e7%bd%91%e6%a0%bc" aria-label="链接到此标题"></a>
 </h4>
 <p>另一个边界问题是，两个位置可以有一个长共享前缀，但它们属于不同的地理哈希，如<a href="/design-notes/cases/ch16/#fig-16-11">图 16-11</a>所示。</p>
-<figure id="fig-16-11" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-11">
-  <img src="/design-notes/cases/ch16/fig-16-11.svg" style="aspect-ratio:auto 734 / 401" alt="两个点紧靠同一条边界，却属于上下两个网格" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-11</span> <span class="td-fig-caption">边界问题</span></figcaption>
-</figure><p>常见做法是先取出用户所在网格的商家，再把周围 8 个相邻网格的商家也纳入候选集。邻格编码可在常数时间内计算 <a href="/design-notes/cases/ch16/#ref-17">[17]</a>。最后按真实距离筛选，才能把圆外的商家排除掉。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-11" data-td-book-kind="fig" data-td-book-num="16-11"><img src="./fig-16-11.webp" alt="搜索圆跨过网格边界时，单查一个前缀会漏掉商家" width="823" height="485" style="width:min(100%,823px);aspect-ratio:823/485" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-11</span> <span class="td-fig-caption">搜索圆跨过网格边界时，单查一个前缀会漏掉商家</span></figcaption></figure>
+<p>常见做法是先取出用户所在网格的商家，再把周围 8 个相邻网格的商家也纳入候选集。邻格编码可在常数时间内计算 <a href="/design-notes/cases/ch16/#ref-17">[17]</a>。最后按真实距离筛选，才能把圆外的商家排除掉。</p>
 <h4 id="半径内的商家太少怎么办">半径内的商家太少怎么办？<a class="td-heading-self-link" href="#%e5%8d%8a%e5%be%84%e5%86%85%e7%9a%84%e5%95%86%e5%ae%b6%e5%a4%aa%e5%b0%91%e6%80%8e%e4%b9%88%e5%8a%9e" aria-label="链接到此标题"></a>
 </h4>
 <p>现在让我们来回答额外问题。如果现有网格和所有邻居加起来回流的商家数量不足，我们该怎么办？</p>
 <p><strong>保持指定半径。</strong> 严格返回半径以内的商家，逻辑简单，也符合前面约定的需求。代价是在地广人稀的地方，用户可能只看到很少的结果。</p>
 <p><strong>允许扩大范围。</strong> 如果产品允许搜索更远的地方，可以去掉 Geohash 的最后一个字符，改查上一级更大的网格。候选数量仍然不够，就再缩短一位，逐步扩大范围，直到找到足够多的结果。<a href="/design-notes/cases/ch16/#fig-16-12">图 16-12</a> 展示了这个过程。</p>
-<figure id="fig-16-12" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-12">
-  <img src="/design-notes/cases/ch16/fig-16-12.svg" style="aspect-ratio:auto 895 / 285" alt="缩短前缀后，候选网格覆盖的范围逐步扩大" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-12</span> <span class="td-fig-caption">扩展搜索过程</span></figcaption>
-</figure><h3 id="part-12">方案四　用四叉树细分商家密集的区域<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
+<figure class="case-diagram word-group triptych" id="fig-16-12" data-td-book-kind="fig" data-td-book-num="16-12"><div class="word-parts"><figure class="case-diagram word-panel" id="fig-16-12a"><img src="./fig-16-12a.webp" alt="先查中心网格" width="671" height="684" style="width:min(100%,671px);aspect-ratio:671/684" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-12a</span> <span class="td-fig-caption">先查中心网格</span></figcaption></figure><figure class="case-diagram word-panel" id="fig-16-12b"><img src="./fig-16-12b.webp" alt="向外扩展一圈" width="665" height="684" style="width:min(100%,665px);aspect-ratio:665/684" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-12b</span> <span class="td-fig-caption">向外扩展一圈</span></figcaption></figure><figure class="case-diagram word-panel" id="fig-16-12c"><img src="./fig-16-12c.webp" alt="继续扩大候选区域" width="670" height="684" style="width:min(100%,670px);aspect-ratio:670/684" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-12c</span> <span class="td-fig-caption">继续扩大候选区域</span></figcaption></figure></div><figcaption><span class="td-fig-label">图 16-12</span> <span class="td-fig-caption">商家不足时，逐圈扩大搜索范围</span></figcaption><a class="word-whole" href="./fig-16-12.webp" target="_blank" rel="noopener">查看完整原图</a></figure>
+<h3 id="part-12">方案四　用四叉树细分商家密集的区域<a class="td-heading-self-link" href="#part-12" aria-label="链接到此标题"></a>
 </h3>
 <p>另一个流行的解决方案是四叉树。四叉树<a href="/design-notes/cases/ch16/#ref-18">[18]</a>是一种数据结构，通常用于通过递归地将二维空间划分为四个象限（网格），直到网格内容满足某些条件。例如，标准可以是不断细分，直到网格中的商家数量不超过 100 家为止。这个数字是任意的，因为实际数字可以根据业务需求来确定。使用四叉树，我们构建内存中的树结构来回答查询。请注意，quadtree 是一种内存数据结构，它不是数据库解决方案 。它运行在每台 LBS 服务器上，数据结构是在服务器启动时构建的。</p>
 <p>下图直观地展示了将世界细分为四叉树的概念过程。假设世界上有2亿（百万）家商家。</p>
-<figure id="fig-16-13" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-13">
-  <img src="/design-notes/cases/ch16/fig-16-13.svg" style="aspect-ratio:auto 906 / 305" alt="两亿家商户所在的空间先分成四份，密集区域继续细分" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-13</span> <span class="td-fig-caption">四叉树</span></figcaption>
-</figure><p><a href="/design-notes/cases/ch16/#fig-16-14">图 16-14</a>更详细地解释了四叉树构建过程。根节点代表整个世界地图。根节点会递归地被细分为4个象限，直到没有节点剩下超过100家商家。</p>
-<figure id="fig-16-14" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-14">
-  <img src="/design-notes/cases/ch16/fig-16-14.svg" style="aspect-ratio:auto 863 / 650" alt="沿一条分支展开，方框代表叶节点，圆形代表内部节点" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-14</span> <span class="td-fig-caption">构建四叉树</span></figcaption>
-</figure><p>构建四叉树的伪代码如下所示：</p>
+<figure class="case-diagram word-group triptych" id="fig-16-13" data-td-book-kind="fig" data-td-book-num="16-13"><div class="word-parts"><figure class="case-diagram word-panel" id="fig-16-13a"><img src="./fig-16-13a.webp" alt="根节点包含两亿家商户" width="332" height="335" style="width:min(100%,332px);aspect-ratio:332/335" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-13a</span> <span class="td-fig-caption">根节点包含两亿家商户</span></figcaption></figure><figure class="case-diagram word-panel" id="fig-16-13b"><img src="./fig-16-13b.webp" alt="按四个象限拆分" width="317" height="335" style="width:min(100%,317px);aspect-ratio:317/335" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-13b</span> <span class="td-fig-caption">按四个象限拆分</span></figcaption></figure><figure class="case-diagram word-panel" id="fig-16-13c"><img src="./fig-16-13c.webp" alt="继续细分东北象限" width="333" height="335" style="width:min(100%,333px);aspect-ratio:333/335" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-13c</span> <span class="td-fig-caption">继续细分东北象限</span></figcaption></figure></div><figcaption><span class="td-fig-label">图 16-13</span> <span class="td-fig-caption">四叉树如何按商家密度逐层细分地图</span></figcaption><a class="word-whole" href="./fig-16-13.webp" target="_blank" rel="noopener">查看完整原图</a></figure>
+<p><a href="/design-notes/cases/ch16/#fig-16-14">图 16-14</a>更详细地解释了四叉树构建过程。根节点代表整个世界地图。根节点会递归地被细分为4个象限，直到没有节点剩下超过100家商家。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-14" data-td-book-kind="fig" data-td-book-num="16-14"><img src="./fig-16-14.webp" alt="从全球商家总数到四叉树叶节点" width="1156" height="731" style="width:min(100%,1156px);aspect-ratio:1156/731" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-14</span> <span class="td-fig-caption">从全球商家总数到四叉树叶节点</span></figcaption></figure>
+<p>构建四叉树的伪代码如下所示：</p>
 <div class="td-code td-code--untitled" id="td-code-613357ce-fence-4" data-td-code data-td-code-auto-id
      data-td-language="java" data-td-line-count="8">
   <div class="td-code__viewport" id="td-code-613357ce-fence-4-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">buildQuadtree</span><span class="p">(</span><span class="n">TreeNode</span><span class="w"> </span><span class="n">node</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -484,20 +470,17 @@
 <h4 id="现实中的四叉树">现实中的四叉树<a class="td-heading-self-link" href="#%e7%8e%b0%e5%ae%9e%e4%b8%ad%e7%9a%84%e5%9b%9b%e5%8f%89%e6%a0%91" aria-label="链接到此标题"></a>
 </h4>
 <p>Yext 提供了一张图像（见<a href="/design-notes/cases/ch16/#fig-16-15">图 16-15</a>），显示丹佛附近一条人工四叉树。我们希望在密集区域使用更小、更细粒度的网格，而在稀疏区域则用更大的网格。</p>
-<figure id="fig-16-15" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-15">
-  <img src="/design-notes/cases/ch16/fig-16-15.svg" style="aspect-ratio:auto 746 / 420" alt="丹佛案例的示意重绘，密集区域对应更小的网格" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-15</span> <span class="td-fig-caption">四叉树的真实示例</span></figcaption>
-</figure><h3 id="part-14">选项 5：Google S2<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-15" data-td-book-kind="fig" data-td-book-num="16-15"><img src="./fig-16-15.webp" alt="丹佛市中心与郊区的四叉树网格密度" width="832" height="535" style="width:min(100%,832px);aspect-ratio:832/535" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-15</span> <span class="td-fig-caption">丹佛市中心与郊区的四叉树网格密度</span></figcaption></figure>
+<h3 id="part-14">选项 5：Google S2<a class="td-heading-self-link" href="#part-14" aria-label="链接到此标题"></a>
 </h3>
 <p>Google S2 几何库 <a href="/design-notes/cases/ch16/#ref-22">[22]</a> 是该领域的另一大玩家。与四叉树类似，它是一种内存内解决方案。它基于希尔伯特曲线（一种填充空间曲线）将球面映射到一维指标<a href="/design-notes/cases/ch16/#ref-23">[23]</a>。希尔伯特曲线有一个非常重要的性质：在希尔伯特曲线上彼此接近的两个点在一维空间中也非常接近（见<a href="/design-notes/cases/ch16/#fig-16-16">图 16-16</a>）。在一维空间上的搜索比在二维空间上高效得多。感兴趣的读者可以使用一个关于希尔伯特曲线的在线工具<a href="/design-notes/cases/ch16/#ref-24">[24]</a>。</p>
-<figure id="fig-16-16" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-16">
-  <img src="/design-notes/cases/ch16/fig-16-16.svg" style="aspect-ratio:auto 580 / 539" alt="希尔伯特曲线将网格按连续路径连接起来" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-16</span> <span class="td-fig-caption">希尔伯特曲线（来源：<a href="#ref-24">[24]</a>）</span></figcaption>
-</figure><p>S2 是一个复杂的库，面试时你不被要求解释它的内部结构。但由于它在谷歌、Tinder 等公司广泛使用，我们将简要介绍其优势。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-16" data-td-book-kind="fig" data-td-book-num="16-16"><img src="./fig-16-16.webp" alt="希尔伯特曲线将平面位置映射到一维序列 [24]" width="892" height="862" style="width:min(100%,892px);aspect-ratio:892/862" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-16</span> <span class="td-fig-caption">希尔伯特曲线将平面位置映射到一维序列 <a href="#ref-24">[24]</a></span></figcaption></figure>
+<p>S2 是一个复杂的库，面试时你不被要求解释它的内部结构。但由于它在谷歌、Tinder 等公司广泛使用，我们将简要介绍其优势。</p>
 <ul>
 <li>S2 非常适合地理围栏，因为它可以覆盖不同高度的任意区域（见<a href="/design-notes/cases/ch16/#fig-16-17">图 16-17</a>）。根据维基百科，“地理围栏是现实世界中地理区域的虚拟边界。地理围栏可以是动态生成的——比如围绕某个点位置形成半径，或者地理围栏可以是一组预先定义的边界（例如学区或社区边界）<a href="/design-notes/cases/ch16/#ref-25">[25]</a>。</li>
 </ul>
-<figure id="fig-16-17" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-17">
-  <img src="/design-notes/cases/ch16/fig-16-17.svg" style="aspect-ratio:auto 712 / 384" alt="用多边形表示关注区域的地理围栏" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-17</span> <span class="td-fig-caption">地理围栏</span></figcaption>
-</figure><p>地理围栏技术允许我们定义围绕感兴趣区域的边界，并向不在区域内的用户发送通知。这比单纯回访附近商家能提供更丰富的功能。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-17" data-td-book-kind="fig" data-td-book-num="16-17"><img src="./fig-16-17.webp" alt="用多边形地理围栏界定服务区域" width="807" height="537" style="width:min(100%,807px);aspect-ratio:807/537" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-17</span> <span class="td-fig-caption">用多边形地理围栏界定服务区域</span></figcaption></figure>
+<p>地理围栏技术允许我们定义围绕感兴趣区域的边界，并向不在区域内的用户发送通知。这比单纯回访附近商家能提供更丰富的功能。</p>
 <ul>
 <li>S2 的另一个优势是其区域覆盖算法<a href="/design-notes/cases/ch16/#ref-26">[26]</a>。与Geohash中固定的级别（精度）不同，我们可以在 S2 中指定最小级别、最大级别和最大单元格。S2 返回的结果更为细粒度，因为单元大小具有弹性。如果你想了解更多，可以看看 S2 工具 <a href="/design-notes/cases/ch16/#ref-26">[26]</a>。</li>
 </ul>
@@ -539,16 +522,14 @@
 </h4>
 <p>Geohash 实现简单，无须首先构建整棵树。指定精度后，对地图的划分也随之确定，无法直接根据商家密度改变网格大小。如果需要这种能力，就要增加额外的逻辑。</p>
 <p>它的另一个优势是更新直观。比如<a href="/design-notes/cases/ch16/#fig-16-18">图 16-18</a> 中，找到与目标 <code>geohash</code> 和 <code>business_id</code> 同时匹配的那一行，删除这条记录，就可以从索引中移除该商家。</p>
-<figure id="fig-16-18" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-18">
-  <img src="/design-notes/cases/ch16/fig-16-18.svg" style="aspect-ratio:auto 500 / 277" alt="从网格 9q8zn 中删除编号为 8 的商家" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-18</span> <span class="td-fig-caption">移除商家</span></figcaption>
-</figure><h4 id="不限定半径找出最近的-k-家店">不限定半径，找出最近的 k 家店<a class="td-heading-self-link" href="#%e4%b8%8d%e9%99%90%e5%ae%9a%e5%8d%8a%e5%be%84%e6%89%be%e5%87%ba%e6%9c%80%e8%bf%91%e7%9a%84-k-%e5%ae%b6%e5%ba%97" aria-label="链接到此标题"></a>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-18" data-td-book-kind="fig" data-td-book-num="16-18"><img src="./fig-16-18.webp" alt="从网格索引中移除一家商户" width="517" height="285" style="width:min(100%,517px);aspect-ratio:517/285" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-18</span> <span class="td-fig-caption">从网格索引中移除一家商户</span></figcaption></figure>
+<h4 id="不限定半径找出最近的-k-家店">不限定半径，找出最近的 k 家店<a class="td-heading-self-link" href="#%e4%b8%8d%e9%99%90%e5%ae%9a%e5%8d%8a%e5%be%84%e6%89%be%e5%87%ba%e6%9c%80%e8%bf%91%e7%9a%84-k-%e5%ae%b6%e5%ba%97" aria-label="链接到此标题"></a>
 </h4>
 <p>假设你在旅行途中发现油量不足。你想知道最近的 k 个加油站在哪儿，即使最近的一家也在几公里外，应用仍然应该给你结果。四叉树可以从用户所在的小格开始，逐步扩大查找范围，结合距离比较选出最近的 k 家。</p>
 <p>四叉树需要先建树，实现起来稍复杂，但可以随商家密度调整网格大小。<a href="/design-notes/cases/ch16/#fig-16-15">图 16-15</a> 中丹佛的例子就体现了这种差异。</p>
 <p>更新也比 Geohash 麻烦。删除编号为 2 的商家时，要像<a href="/design-notes/cases/ch16/#fig-16-19">图 16-19</a> 那样，从根一直走到对应的叶节点。树较均衡时，定位的代价约为 O(log n)。多线程同时访问时还要考虑加锁。新商户加入时，如果叶节点已经没有空间，就可能需要继续拆分或重新平衡。预留一些额外空间能减少这类调整。</p>
-<figure id="fig-16-19" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-19">
-  <img src="/design-notes/cases/ch16/fig-16-19.svg" style="aspect-ratio:auto 863 / 650" alt="四叉树更新沿目标分支定位到保存商家 ID 的叶节点" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-19</span> <span class="td-fig-caption">更新四叉树</span></figcaption>
-</figure><h2 id="part-16">第三步　深入设计<a class="td-heading-self-link" href="#part-16" aria-label="链接到此标题"></a>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-19" data-td-book-kind="fig" data-td-book-num="16-19"><img src="./fig-16-19.webp" alt="沿四叉树定位并更新商户所在的叶节点" width="1065" height="709" style="width:min(100%,1065px);aspect-ratio:1065/709" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-19</span> <span class="td-fig-caption">沿四叉树定位并更新商户所在的叶节点</span></figcaption></figure>
+<h2 id="part-16">第三步　深入设计<a class="td-heading-self-link" href="#part-16" aria-label="链接到此标题"></a>
 </h2>
 <p>到这里，我们已经知道怎样缩小候选范围。下面把空间索引放进真正的查询流程里。先讨论数据库扩展和缓存，再看多区域部署，以及怎样按营业时间或商家类型筛选结果，最后沿着完整架构走一遍。</p>
 <h3 id="part-17">扩展数据库<a class="td-heading-self-link" href="#part-17" aria-label="链接到此标题"></a>
@@ -684,9 +665,8 @@
 <li><strong>按人口和流量分配容量。</strong> 日本和韩国等地区人口密度高，可分别部署服务，并在一个区域内使用多个可用区分散高峰压力。</li>
 <li><strong>满足数据隐私要求。</strong> 当当地法规要求在境内存储和处理数据时，可以在当地部署区域，并通过 DNS 路由把相应请求送到这个区域。</li>
 </ol>
-<figure id="fig-16-20" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-20">
-  <img src="/design-notes/cases/ch16/fig-16-20.svg" style="aspect-ratio:auto 864 / 316" alt="近端访问与跨洲访问的延迟示例" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-20</span> <span class="td-fig-caption">将 LBS 部署得更靠近用户</span></figcaption>
-</figure><h4 id="怎样筛选营业中的餐馆">怎样筛选营业中的餐馆？<a class="td-heading-self-link" href="#%e6%80%8e%e6%a0%b7%e7%ad%9b%e9%80%89%e8%90%a5%e4%b8%9a%e4%b8%ad%e7%9a%84%e9%a4%90%e9%a6%86" aria-label="链接到此标题"></a>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-20" data-td-book-kind="fig" data-td-book-num="16-20"><img src="./fig-16-20.webp" alt="把附近搜索服务部署到靠近用户的区域" width="1201" height="633" style="width:min(100%,1201px);aspect-ratio:1201/633" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-20</span> <span class="td-fig-caption">把附近搜索服务部署到靠近用户的区域</span></figcaption></figure>
+<h4 id="怎样筛选营业中的餐馆">怎样筛选营业中的餐馆？<a class="td-heading-self-link" href="#%e6%80%8e%e6%a0%b7%e7%ad%9b%e9%80%89%e8%90%a5%e4%b8%9a%e4%b8%ad%e7%9a%84%e9%a4%90%e9%a6%86" aria-label="链接到此标题"></a>
 </h4>
 <blockquote class="case-interview"><p><strong>面试官</strong>　如果只看正在营业的商家，或者只看餐馆，应该在哪里筛选？</p>
 <p><strong>候选人</strong>　可以先通过 Geohash 或四叉树把搜索范围缩小到几个网格，拿到候选商家 ID，然后用 ID 查出完整资料。假设商家表中保存了营业时间和商家类型，就可以用这些字段判断哪些店现在开门、哪些属于餐馆。</p>
@@ -695,9 +675,8 @@
 <h3 id="part-20">完整架构中，两条查询路径怎样配合？<a class="td-heading-self-link" href="#part-20" aria-label="链接到此标题"></a>
 </h3>
 <p>将所有内容整合起来，我们得出以下设计图。</p>
-<figure id="fig-16-21" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-21">
-  <img src="/design-notes/cases/ch16/fig-16-21.svg" style="aspect-ratio:auto 750 / 630" alt="附近查询读两类 Redis 缓存，商家服务维护详情和数据库" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-21</span> <span class="td-fig-caption">设计示意图</span></figcaption>
-</figure><p><strong>先在地图上缩小范围。</strong> 一次半径搜索会查多个网格，网格缓存只交回商家 ID。此时还不确定店铺是否真的在 500 米以内。</p>
+<figure class="td-figure td-book-figure case-diagram word-figure" id="fig-16-21" data-td-book-kind="fig" data-td-book-num="16-21"><img src="./fig-16-21.webp" alt="从检索网格、读取商家资料到返回搜索结果" width="2313" height="1641" style="width:min(100%,2313px);aspect-ratio:2313/1641" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-21</span> <span class="td-fig-caption">从检索网格、读取商家资料到返回搜索结果</span></figcaption></figure>
+<p><strong>先在地图上缩小范围。</strong> 一次半径搜索会查多个网格，网格缓存只交回商家 ID。此时还不确定店铺是否真的在 500 米以内。</p>
 <figure id="fig-16-21a" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-21a">
   <img src="/design-notes/cases/ch16/fig-16-21a.svg" style="aspect-ratio:auto 540 / 180" alt="第一轮按网格找候选，只取商家 ID。" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-21a</span> <span class="td-fig-caption">第一轮按网格找候选，只取商家 ID。</span></figcaption>
 </figure><p><strong>再把候选变成结果。</strong> 拿到坐标、营业时间和商家类型后，LBS 才能判断哪些店符合条件。列表页只显示筛选和排序后的商家。</p>
@@ -720,42 +699,43 @@
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
 <h2 id="part-21">章节概要<a class="td-heading-self-link" href="#part-21" aria-label="链接到此标题"></a>
 </h2>
-<figure id="fig-16-22" class="td-figure td-book-figure td-book-figure--fig case-diagram" data-td-book-kind="fig" data-td-book-num="16-22">
-  <img src="/design-notes/cases/ch16/fig-16-22.svg" style="aspect-ratio:auto 770 / 488" alt="从需求、索引选型到分布式部署的章节概要" loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-22</span> <span class="td-fig-caption">章节概要（原文未编号）</span></figcaption>
-</figure><h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+<figure class="case-diagram word-group branches" id="fig-16-22" data-td-book-kind="fig" data-td-book-num="16-22"><div class="tree-master"><img src="./fig-16-22.webp" alt="附近地点搜索的设计树，从查询范围到多区域部署" width="564" height="859" style="width:min(100%,564px);aspect-ratio:564/859" data-td-image-zoom loading="lazy" decoding="async"></div><div class="word-parts"><figure class="case-diagram word-panel" id="fig-16-22a"><img src="./fig-16-22a.webp" alt="第一步　界定附近搜索的范围" width="391" height="215" style="width:min(100%,391px);aspect-ratio:391/215" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-22a</span> <span class="td-fig-caption">第一步　界定附近搜索的范围</span></figcaption><p>用户需要搜索附近商家、查看详情，商家还要能增删改资料。搜索设计要同时满足低延迟、位置隐私和约每秒 5,000 次查询的要求。</p></figure><figure class="case-diagram word-panel" id="fig-16-22b"><img src="./fig-16-22b.webp" alt="第二步　从接口走向空间索引" width="391" height="411" style="width:min(100%,391px);aspect-ratio:391/411" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-22b</span> <span class="td-fig-caption">第二步　从接口走向空间索引</span></figcaption><p>先定搜索接口、商家接口和分页方式，再按读写比例设计表结构和服务分工。沿算法分支依次看二维搜索、均匀网格、Geohash、四叉树与 Google S2，最后比较 Geohash 和四叉树。</p></figure><figure class="case-diagram word-panel" id="fig-16-22c"><img src="./fig-16-22c.webp" alt="第三步　让查询路径适应请求量" width="391" height="247" style="width:min(100%,391px);aspect-ratio:391/247" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-22c</span> <span class="td-fig-caption">第三步　让查询路径适应请求量</span></figcaption><p>分别扩展商家表和地理空间索引表，再决定缓存键与缓存内容。将服务放到多个区域和可用区，按真实距离过滤候选商家，对照最终架构走完一次查询。</p></figure><figure class="case-diagram word-panel" id="fig-16-22d"><img src="./fig-16-22d.webp" alt="第四步　回顾设计取舍" width="141" height="42" style="width:min(100%,141px);aspect-ratio:141/42" data-td-image-zoom loading="lazy" decoding="async"><figcaption><span class="td-fig-label">图 16-22d</span> <span class="td-fig-caption">第四步　回顾设计取舍</span></figcaption><p>从用户位置出发，说明为什么要先缩小候选范围，再读取详情并做精确过滤。</p></figure></div><figcaption><span class="td-fig-label">图 16-22</span> <span class="td-fig-caption">附近地点搜索的设计树，从查询范围到多区域部署</span></figcaption></figure>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.yelp.com/">Yelp</a></p>
-<p><span id="ref-2">[2]</span> <a href="http://maps.stamen.com/">Map tiles by Stamen Design</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://www.openstreetmap.org">OpenStreetMap</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://en.wikipedia.org/wiki/General_Data_Protection_Regulation">GDPR</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act">CCPA</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://developer.atlassian.com/server/confluence/pagination-in-the-rest-api/">Pagination in the REST API</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://developers.google.com/maps/documentation/places/web-service/search">Google places API</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://docs.developer.yelp.com/docs/reservation">Yelp reservation API</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html">Regions and Zones</a></p>
-<p><span id="ref-10">[10]</span> <a href="https://redis.io/commands/GEOHASH">Redis GEOHASH</a></p>
-<p><span id="ref-11">[11]</span> <a href="https://postgis.net/">POSTGIS</a></p>
-<p><span id="ref-12">[12]</span> <a href="http://www.nsshutdown.com/projects/lucene/whitepaper/locallucene_v2.html">Cartesian tiers</a></p>
-<p><span id="ref-13">[13]</span> <a href="https://en.wikipedia.org/wiki/R-tree">R-tree</a></p>
-<p><span id="ref-14">[14]</span> <a href="https://bit.ly/3DsjAwg">Global map in a Geographic Coordinate Reference System</a></p>
-<p><span id="ref-15">[15]</span> <a href="https://en.wikipedia.org/wiki/Base32">Base32</a></p>
-<p><span id="ref-16">[16]</span> <a href="https://bit.ly/3kKl4e6">Geohash grid aggregation</a></p>
-<p><span id="ref-17">[17]</span> <a href="https://www.movable-type.co.uk/scripts/geohash.html">Geohash</a></p>
-<p><span id="ref-18">[18]</span> <a href="https://en.wikipedia.org/wiki/Quadtree">Quadtree</a></p>
-<p><span id="ref-19">[19]</span> <a href="https://stackoverflow.com/questions/35976444/how-many-leaves-has-a-quadtree">How many leaves has a quadtree</a></p>
-<p><span id="ref-20">[20]</span> <a href="https://martinfowler.com/bliki/BlueGreenDeployment.html">Blue green deployment</a></p>
-<p><span id="ref-21">[21]</span> <a href="https://www.yext.com/platform/features/maps-and-location-support">Yext: Maps and Location Support</a></p>
-<p><span id="ref-22">[22]</span> <a href="http://s2geometry.io/">S2</a></p>
-<p><span id="ref-23">[23]</span> <a href="https://en.wikipedia.org/wiki/Hilbert_curve">Hilbert curve</a></p>
-<p><span id="ref-24">[24]</span> <a href="http://bit-player.org/extras/hilbert/hilbert-mapping.html">Hilbert mapping</a></p>
-<p><span id="ref-25">[25]</span> <a href="https://en.wikipedia.org/wiki/Geo-fence">Geo-fence</a></p>
-<p><span id="ref-26">[26]</span> <a href="http://s2geometry.io/devguide/s2cell_hierarchy">Region cover</a></p>
-<p><span id="ref-27">[27]</span> <a href="https://bit.ly/30ytSfG">Bing map</a></p>
-<p><span id="ref-28">[28]</span> <a href="https://docs.mongodb.com/manual/tutorial/build-a-2d-index/">MongoDB</a></p>
-<p><span id="ref-29">[29]</span> <a href="https://www.youtube.com/watch?v=cSFWlF96Sds&amp;t=2155s">Geospatial Indexing: The 10 Million QPS Redis Architecture Powering Lyft</a></p>
-<p><span id="ref-30">[30]</span> <a href="https://www.elastic.co/guide/en/elasticsearch/reference/1.6/mapping-geo-shape-type.html">Geo Shape Type</a></p>
-<p><span id="ref-31">[31]</span> <a href="https://medium.com/tinder-engineering/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a">Geosharded Recommendations Part 1: Sharding Approach</a></p>
-<p><span id="ref-32">[32]</span> <a href="https://developer.android.com/training/location/retrieve-current#Challenges">Get the last known location</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Yelp 本地商家搜索<a href="https://www.yelp.com/" target="_blank" rel="noopener noreferrer">https://www.yelp.com/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Stamen Design 地图瓦片<a href="http://maps.stamen.com/" target="_blank" rel="noopener noreferrer">http://maps.stamen.com/</a></div></li>
+<li id="ref-3"><span>[3]</span><div>OpenStreetMap 开放地图数据<a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">https://www.openstreetmap.org</a></div></li>
+<li id="ref-4"><span>[4]</span><div>欧盟《通用数据保护条例》<a href="https://en.wikipedia.org/wiki/General_Data_Protection_Regulation" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/General_Data_Protection_Regulation</a></div></li>
+<li id="ref-5"><span>[5]</span><div>《加州消费者隐私法》<a href="https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act</a></div></li>
+<li id="ref-6"><span>[6]</span><div>REST API 中的分页<a href="https://developer.atlassian.com/server/confluence/pagination-in-the-rest-api/" target="_blank" rel="noopener noreferrer">https://developer.atlassian.com/server/confluence/pagination-in-the-rest-api/</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Google Places 地点搜索接口<a href="https://developers.google.com/maps/documentation/places/web-service/search" target="_blank" rel="noopener noreferrer">https://developers.google.com/maps/documentation/places/web-service/search</a></div></li>
+<li id="ref-8"><span>[8]</span><div>Yelp 预订接口<a href="https://docs.developer.yelp.com/docs/reservation" target="_blank" rel="noopener noreferrer">https://docs.developer.yelp.com/docs/reservation</a></div></li>
+<li id="ref-9"><span>[9]</span><div>AWS 区域和可用区<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html" target="_blank" rel="noopener noreferrer">https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html</a></div></li>
+<li id="ref-10"><span>[10]</span><div>Redis GEOHASH 命令<a href="https://redis.io/commands/GEOHASH" target="_blank" rel="noopener noreferrer">https://redis.io/commands/GEOHASH</a></div></li>
+<li id="ref-11"><span>[11]</span><div>PostGIS 空间数据库扩展<a href="https://postgis.net/" target="_blank" rel="noopener noreferrer">https://postgis.net/</a></div></li>
+<li id="ref-12"><span>[12]</span><div>按笛卡尔坐标分层建立空间索引<a href="http://www.nsshutdown.com/projects/lucene/whitepaper/locallucene_v2.html" target="_blank" rel="noopener noreferrer">http://www.nsshutdown.com/projects/lucene/whitepaper/locallucene_v2.html</a></div></li>
+<li id="ref-13"><span>[13]</span><div>R 树空间索引<a href="https://en.wikipedia.org/wiki/R-tree" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/R-tree</a></div></li>
+<li id="ref-14"><span>[14]</span><div>地理坐标系下的世界地图<a href="https://bit.ly/3DsjAwg" target="_blank" rel="noopener noreferrer">https://bit.ly/3DsjAwg</a></div></li>
+<li id="ref-15"><span>[15]</span><div>Base32 编码<a href="https://en.wikipedia.org/wiki/Base32" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Base32</a></div></li>
+<li id="ref-16"><span>[16]</span><div>Geohash 网格聚合<a href="https://bit.ly/3kKl4e6" target="_blank" rel="noopener noreferrer">https://bit.ly/3kKl4e6</a></div></li>
+<li id="ref-17"><span>[17]</span><div>Geohash 地理编码<a href="https://www.movable-type.co.uk/scripts/geohash.html" target="_blank" rel="noopener noreferrer">https://www.movable-type.co.uk/scripts/geohash.html</a></div></li>
+<li id="ref-18"><span>[18]</span><div>四叉树的基本结构<a href="https://en.wikipedia.org/wiki/Quadtree" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Quadtree</a></div></li>
+<li id="ref-19"><span>[19]</span><div>树中叶节点数量的计算<a href="https://stackoverflow.com/questions/35976444/how-many-leaves-has-a-quadtree" target="_blank" rel="noopener noreferrer">https://stackoverflow.com/questions/35976444/how-many-leaves-has-a-quadtree</a></div></li>
+<li id="ref-20"><span>[20]</span><div>蓝绿部署<a href="https://martinfowler.com/bliki/BlueGreenDeployment.html" target="_blank" rel="noopener noreferrer">https://martinfowler.com/bliki/BlueGreenDeployment.html</a></div></li>
+<li id="ref-21"><span>[21]</span><div>Yext 的地图与位置搜索<a href="https://www.yext.com/platform/features/maps-and-location-support" target="_blank" rel="noopener noreferrer">https://www.yext.com/platform/features/maps-and-location-support</a></div></li>
+<li id="ref-22"><span>[22]</span><div>Google S2 几何库<a href="http://s2geometry.io/" target="_blank" rel="noopener noreferrer">http://s2geometry.io/</a></div></li>
+<li id="ref-23"><span>[23]</span><div>希尔伯特曲线<a href="https://en.wikipedia.org/wiki/Hilbert_curve" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Hilbert_curve</a></div></li>
+<li id="ref-24"><span>[24]</span><div>希尔伯特曲线的映射演示<a href="http://bit-player.org/extras/hilbert/hilbert-mapping.html" target="_blank" rel="noopener noreferrer">http://bit-player.org/extras/hilbert/hilbert-mapping.html</a></div></li>
+<li id="ref-25"><span>[25]</span><div>地理围栏<a href="https://en.wikipedia.org/wiki/Geo-fence" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Geo-fence</a></div></li>
+<li id="ref-26"><span>[26]</span><div>用网格覆盖指定区域<a href="http://s2geometry.io/devguide/s2cell_hierarchy" target="_blank" rel="noopener noreferrer">http://s2geometry.io/devguide/s2cell_hierarchy</a></div></li>
+<li id="ref-27"><span>[27]</span><div>Bing 地图<a href="https://bit.ly/30ytSfG" target="_blank" rel="noopener noreferrer">https://bit.ly/30ytSfG</a></div></li>
+<li id="ref-28"><span>[28]</span><div>MongoDB 地理空间查询<a href="https://docs.mongodb.com/manual/tutorial/build-a-2d-index/" target="_blank" rel="noopener noreferrer">https://docs.mongodb.com/manual/tutorial/build-a-2d-index/</a></div></li>
+<li id="ref-29"><span>[29]</span><div>地理空间索引的实现<a href="https://www.youtube.com/watch?v=cSFWlF96Sds&amp;t=2155s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=cSFWlF96Sds&amp;t=2155s</a></div></li>
+<li id="ref-30"><span>[30]</span><div>地理形状数据类型<a href="https://www.elastic.co/guide/en/elasticsearch/reference/1.6/mapping-geo-shape-type.html" target="_blank" rel="noopener noreferrer">https://www.elastic.co/guide/en/elasticsearch/reference/1.6/mapping-geo-shape-type.html</a></div></li>
+<li id="ref-31"><span>[31]</span><div>按地理区域分片的推荐系统<a href="https://medium.com/tinder-engineering/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a" target="_blank" rel="noopener noreferrer">https://medium.com/tinder-engineering/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a</a></div></li>
+<li id="ref-32"><span>[32]</span><div>Android 获取最近一次已知位置<a href="https://developer.android.com/training/location/retrieve-current#Challenges" target="_blank" rel="noopener noreferrer">https://developer.android.com/training/location/retrieve-current#Challenges</a></div></li>
+</ol>
 
 </div>
 

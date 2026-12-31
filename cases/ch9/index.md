@@ -311,22 +311,24 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-13">参考材料<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
+<h2 id="part-13">参考资料<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.loc.gov/websites/">US Library of Congress</a></p>
-<p><span id="ref-2">[2]</span> <a href="http://data.europa.eu/webarchive">EU Web Archive</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://www.digimarc.com/products/digimarc-services/piracy-intelligence">Digimarc</a></p>
-<p><span id="ref-4">[4]</span> Heydon A., Najork M. Mercator: A scalable, extensible web crawler World Wide Web, 2 (4) (1999), pp. 219-229</p>
-<p><span id="ref-5">[5]</span> <a href="http://infolab.stanford.edu/~olston/publications/crawling_survey.pdf">By Christopher Olston, Marc Najork: Web Crawling.</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://tinyurl.com/y6tmh55y">29% Of Sites Face Duplicate Content Issues</a></p>
-<p><span id="ref-7">[7]</span> Rabin M.O., et al. Fingerprinting by random polynomials Center for Research in Computing Techn., Aiken Computation Laboratory, Univ. (1981)</p>
-<p><span id="ref-8">[8]</span> B. H. Bloom, “Space/time trade-offs in hash coding with allowable errors,” Communications of the ACM, vol. 13, no. 7, pp. 422–426, 1970.</p>
-<p><span id="ref-9">[9]</span> <a href="https://www.ics.uci.edu/~lopes/teaching/cs221W12/slides/Lecture05.pdf">Donald J. Patterson, Web Crawling</a></p>
-<p><span id="ref-10">[10]</span> L. Page, S. Brin, R. Motwani, and T. Winograd, “The PageRank citation ranking: Bringing order to the web,” Technical Report, Stanford University, 1998.</p>
-<p><span id="ref-11">[11]</span> Burton Bloom. Space/time trade-offs in hash coding with allowable errors. Communications of the ACM, 13(7), pages 422&ndash;426, July 1970.</p>
-<p><span id="ref-12">[12]</span> <a href="https://developers.google.com/search/docs/guides/dynamic-rendering">Google Dynamic Rendering</a></p>
-<p><span id="ref-13">[13]</span> T. Urvoy, T. Lavergne, and P. Filoche, “Tracking web spam with hidden style similarity,” in Proceedings of the 2nd International Workshop on Adversarial Information Retrieval on the Web, 2006.</p>
-<p><span id="ref-14">[14]</span> H.-T. Lee, D. Leonard, X. Wang, and D. Loguinov, “IRLbot: Scaling to 6 billion pages and beyond,” in Proceedings of the 17th International World Wide Web Conference, 2008.</p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>美国国会图书馆的网站档案<a href="https://www.loc.gov/websites/" target="_blank" rel="noopener noreferrer">https://www.loc.gov/websites/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>欧盟网页档案馆<a href="http://data.europa.eu/webarchive" target="_blank" rel="noopener noreferrer">http://data.europa.eu/webarchive</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Digimarc 数字内容识别<a href="https://www.digimarc.com/products/digimarc-services/piracy-intelligence" target="_blank" rel="noopener noreferrer">https://www.digimarc.com/products/digimarc-services/piracy-intelligence</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Heydon 与 Najork 的可扩展网络爬虫 Mercator</div></li>
+<li id="ref-5"><span>[5]</span><div>Olston 与 Najork 的网络爬虫综述<a href="http://infolab.stanford.edu/~olston/publications/crawling_survey.pdf" target="_blank" rel="noopener noreferrer">http://infolab.stanford.edu/~olston/publications/crawling_survey.pdf</a></div></li>
+<li id="ref-6"><span>[6]</span><div>网站重复内容问题调查<a href="https://tinyurl.com/y6tmh55y" target="_blank" rel="noopener noreferrer">https://tinyurl.com/y6tmh55y</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Rabin 等人的随机多项式指纹算法</div></li>
+<li id="ref-8"><span>[8]</span><div>Bloom 关于允许误判的哈希编码与时空权衡的论文</div></li>
+<li id="ref-9"><span>[9]</span><div>Donald J. Patterson 的网页抓取课程<a href="https://www.ics.uci.edu/~lopes/teaching/cs221W12/slides/Lecture05.pdf" target="_blank" rel="noopener noreferrer">https://www.ics.uci.edu/~lopes/teaching/cs221W12/slides/Lecture05.pdf</a></div></li>
+<li id="ref-10"><span>[10]</span><div>Page 等人的 PageRank 引文排序论文</div></li>
+<li id="ref-11"><span>[11]</span><div>Burton Bloom 关于哈希编码时空权衡的论文</div></li>
+<li id="ref-12"><span>[12]</span><div>Google 搜索的动态渲染指南<a href="https://developers.google.com/search/docs/guides/dynamic-rendering" target="_blank" rel="noopener noreferrer">https://developers.google.com/search/docs/guides/dynamic-rendering</a></div></li>
+<li id="ref-13"><span>[13]</span><div>利用隐藏的样式相似性追踪垃圾网页</div></li>
+<li id="ref-14"><span>[14]</span><div>IRLbot 抓取六十亿个网页的扩展实践</div></li>
+</ol>
 
 </div>
 

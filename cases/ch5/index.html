@@ -102,13 +102,7 @@ Discord 聊天应用 [5]
 Akamai 内容分发网络 [6]
 Google 的 Maglev 网络负载均衡器 [7]
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] Consistent hashing
-[2] Consistent Hashing
-[3] Dynamo: Amazon’s Highly Available Key-value Store
-[4] Cassandra - A Decentralized Structured Storage System
-[5] How Discord Scaled Elixir to 5,000,000 Concurrent Users
-[6] CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing
-[7] Maglev: A Fast and Reliable Software Network Load Balancer">
+参考资料 [1] 一致性哈希的定义https://en.wikipedia.org/wiki/Consistent_hashing[2] 一致性哈希的工作原理https://tom-e-white.com/2007/11/consistent-hashing.html[3] Amazon Dynamo 高可用键值存储论文https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf[4] Cassandra 分布式结构化存储论文http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF[5] Discord 的扩展实践https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users[6] 斯坦福 CS168 现代算法课程http://theory.stanford.edu/~tim/s16/l/l1.pdf[7] Google Maglev 软件负载均衡器https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch5/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch5/">
@@ -159,17 +153,11 @@ Discord 聊天应用 [5]
 Akamai 内容分发网络 [6]
 Google 的 Maglev 网络负载均衡器 [7]
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] Consistent hashing
-[2] Consistent Hashing
-[3] Dynamo: Amazon’s Highly Available Key-value Store
-[4] Cassandra - A Decentralized Structured Storage System
-[5] How Discord Scaled Elixir to 5,000,000 Concurrent Users
-[6] CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing
-[7] Maglev: A Fast and Reliable Software Network Load Balancer">
+参考资料 [1] 一致性哈希的定义https://en.wikipedia.org/wiki/Consistent_hashing[2] 一致性哈希的工作原理https://tom-e-white.com/2007/11/consistent-hashing.html[3] Amazon Dynamo 高可用键值存储论文https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf[4] Cassandra 分布式结构化存储论文http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF[5] Discord 的扩展实践https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users[6] 斯坦福 CS168 现代算法课程http://theory.stanford.edu/~tim/s16/l/l1.pdf[7] Google Maglev 软件负载均衡器https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 5 章 · 设计一致性哈希 ByteByteGo · Design Consistent Hashing\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n一致性哈希要解决什么问题？ 为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。\n重新哈希的问题 假设缓存池里有 N 台服务器。一种常见的分配方法是先计算缓存键的哈希值，再用服务器数量 N 取模。算出的余数就是服务器的下标，写成公式就是 hash(key) % N。\n让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。\n键 哈希值 哈希值 % 4 key0 18358617 1 key1 26143584 0 key2 18131146 2 key3 35863496 0 key4 34085809 1 key5 27581703 3 key6 38164978 2 key7 22530351 3 表 5-1　四台服务器时的键分布\n表 1 给出了每个键的哈希值。现在有 4 台服务器，所以只要计算 hash(key) % 4，就能知道客户端应该去哪里读取缓存。例如，hash(key0) % 4 = 1，客户端就到服务器 1 查找 key0。图 5-1 展示了表中所有键的去向。\n图 5-1 索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。 为什么一台机器下线，其他机器上的键也要搬家？ 服务器数量固定、数据分布均匀时，取模的效果很好。现在让服务器 1 下线，池中还剩 3 台机器。键没有变，哈希函数也没有变，变化的只是除数。再算一遍 hash(key) % 3，许多键的余数都会跟着改变。表 2 列出了重新计算的结果。\n键 哈希值 哈希值 % 3 key0 18358617 0 key1 26143584 0 key2 18131146 1 key3 35863496 2 key4 34085809 1 key5 27581703 0 key6 38164978 1 key7 22530351 0 表 5-2　服务器下线后重新取模\n图 5-2 显示了基于表 2 的新键分布情况。\n图 5-2 服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。 图 5-2 里，原本在服务器 1 上的键当然需要重新分配。麻烦在于，原本存放在其他机器上的大多数键也改了去向。数据还留在旧位置，客户端却已经按新的余数去另一台机器查找，于是短时间内就会出现大量缓存未命中。怎样才能只迁移真正受影响的那部分键？\n一致性哈希怎样减少迁移量？ 维基百科 [1] 用重新映射的键数来说明这个区别。假设有 k 个键、n 个槽位，采用一致性哈希时，增减一个槽位平均只需重新映射约 k/n 个键。相比之下，许多传统哈希表一旦改变槽位数，几乎所有键都可能要重新映射。要理解为什么，先把哈希值排成一个环。\n哈希空间与哈希环 现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， …， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 5-3 显示了哈希空间。\n图 5-3 从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。 把这段范围的首尾接起来，从最大哈希值往前走一步就回到最小值，这样就得到图 5-4 中的哈希环。\n图 5-4 哈希空间首尾相接。从最大值再往前走，就回到最小值。 先把服务器放到环上 使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5-5 显示哈希环上映射了 4 台服务器。\n图 5-5 用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。 再把缓存键放到同一个环上 值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有取模运算。如图 5-6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上\n图 5-6 空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。 从键出发怎样找到服务器？ 在图 5-7 中找到 key0，从这里沿顺时针方向走，遇到的第一台服务器是服务器 0，所以这个键归它管理。对其他键重复同样的操作，key1、key2、key3 依次归服务器 1、2、3。记住“顺时针遇到的第一台”这条规则，就能判断增减机器时哪些键会受影响。\n图 5-7 从每个键出发，沿箭头找到顺时针遇到的第一台服务器。 增加一台服务器后，谁接手哪些键？ 按照上述逻辑，添加新服务器只需重新分配部分键即可。\n先沿图 5-8 看看 key0 的去向。加入服务器 4 之前，从它出发最先遇到服务器 0。现在服务器 4 排在两者之间，所以只有 key0 改由服务器 4 管理。key1、key2 和 key3 顺时针遇到的第一台机器都没变，因而可以留在原处。\n图 5-8 新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。 移除服务器 当服务器被移除时，只有极少数键需要通过一致性哈希进行重新分发。在图 5-9 中，当移除服务器 1 时，只需将键 1 重新映射到服务器 2。其余的键不受影响。\n图 5-9 s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。 基本方法中的两个问题 一致性哈希算法由 Karger 等人在麻省理工学院（MIT）[1] 提出。基本步骤如下：\n通过均匀分布的哈希函数将服务器和键映射到环上。\n要确定键映射到哪台服务器，请从键位置顺时针方向移动，直到找到环上的第一个服务器。\n分区大小和键的分布为什么会失衡？ 第一个问题出在分区大小上。两个相邻服务器之间的哈希空间叫作一个分区。机器随时可能加入或退出，很难让所有分区一直等大。比如图 5-10 中移除 s1 后，s2 接管了原来属于 s1 的区间。双向箭头标出的这段范围就变成了 s0 或 s3 各自负责范围的两倍。\n图 5-10 s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。 第二个问题是键未必均匀落在各个分区里。按图 5-11 中服务器和键的位置做一次顺时针查找，就会发现大多数键都归服务器 2，服务器 1 和服务器 3 却一个键也分不到。\n图 5-11 圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。 一种称为虚拟节点或副本的技术用于解决这些问题。\n虚拟节点 一个虚拟节点代表一台真实服务器在环上的一个位置。同一台机器可以出现在多个位置，从而负责散落在环上不同地方的分区。\n图 5-12 用 s0_0、s0_1、s0_2 代表服务器 0，用 s1_0、s1_1、s1_2 代表服务器 1。沿着标记为 s0 或 s1 的弧线，就能看出每个分区归哪台机器管理。这里为便于说明，每台只放 3 个虚拟节点，实际系统通常会放得多得多。\n图 5-12 两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。 为了查找键存储在哪一台服务器上，我们从键所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 5-13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。\n图 5-13 从 k0 先查到虚拟节点 s1_1，再由它找到实际存储数据的服务器 1。 怎样判断分配是否更均衡？可以比较各台机器承担的键数与平均值相差多远，用标准差衡量这种差异。标准差越小，说明负载越接近。\n一项实验 [2] 显示，每台机器使用 100 个虚拟节点时，标准差约为平均值的 10%，增加到 200 个时约为 5%。继续增加节点还能缩小差异，但也要花更多空间保存这些节点的信息，因此需要根据实际需求取舍。\n逆时针找受影响的区间，顺时针找接手的机器 当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配键？\n在图 5-14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的键需要重新分配到 s4。\n图 5-14 从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。 当服务器（s1）被移除时，如图 5-15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。\n图 5-15 从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。 总结 在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：\n在新增或移除服务器时，最小化的键会重新分配。\n由于数据分布更均匀，横向扩展很容易。\n缓解热点键问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致性哈希有助于通过更均匀地分配数据来缓解这一问题。\n一致性哈希在现实系统中被广泛使用，包括一些著名系统：\n亚马逊 Dynamo 数据库的分区组件 [3]\nApache Cassandra [4] 中集群间的数据分区\nDiscord 聊天应用 [5]\nAkamai 内容分发网络 [6]\nGoogle 的 Maglev 网络负载均衡器 [7]\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 [1] Consistent hashing\n[2] Consistent Hashing\n[3] Dynamo: Amazon’s Highly Available Key-value Store\n[4] Cassandra - A Decentralized Structured Storage System\n[5] How Discord Scaled Elixir to 5,000,000 Concurrent Users\n[6] CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing\n[7] Maglev: A Fast and Reliable Software Network Load Balancer","headline":"第 5 章 · 设计一致性哈希","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch5/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch5/","name":"第 5 章 · 设计一致性哈希","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 5 章 · 设计一致性哈希 ByteByteGo · Design Consistent Hashing\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n一致性哈希要解决什么问题？ 为了实现横向扩展，重要的是要高效且均匀地在服务器间分发请求/数据。一致性哈希是实现这一目标的常用技术。但首先，让我们深入探讨这个问题。\n重新哈希的问题 假设缓存池里有 N 台服务器。一种常见的分配方法是先计算缓存键的哈希值，再用服务器数量 N 取模。算出的余数就是服务器的下标，写成公式就是 hash(key) % N。\n让我们用一个例子来说明它是如何运作的。如表1所示，我们有4台服务器和8个字符串键及其哈希值。\n键 哈希值 哈希值 % 4 key0 18358617 1 key1 26143584 0 key2 18131146 2 key3 35863496 0 key4 34085809 1 key5 27581703 3 key6 38164978 2 key7 22530351 3 表 5-1　四台服务器时的键分布\n表 1 给出了每个键的哈希值。现在有 4 台服务器，所以只要计算 hash(key) % 4，就能知道客户端应该去哪里读取缓存。例如，hash(key0) % 4 = 1，客户端就到服务器 1 查找 key0。图 5-1 展示了表中所有键的去向。\n图 5-1 索引 0 到 3 分别对应服务器 0 到 3，每台服务器分到两个键。 为什么一台机器下线，其他机器上的键也要搬家？ 服务器数量固定、数据分布均匀时，取模的效果很好。现在让服务器 1 下线，池中还剩 3 台机器。键没有变，哈希函数也没有变，变化的只是除数。再算一遍 hash(key) % 3，许多键的余数都会跟着改变。表 2 列出了重新计算的结果。\n键 哈希值 哈希值 % 3 key0 18358617 0 key1 26143584 0 key2 18131146 1 key3 35863496 2 key4 34085809 1 key5 27581703 0 key6 38164978 1 key7 22530351 0 表 5-2　服务器下线后重新取模\n图 5-2 显示了基于表 2 的新键分布情况。\n图 5-2 服务器 1 下线后，索引 0、1、2 分别指向服务器 0、2、3。红色标出了换了服务器的键。 图 5-2 里，原本在服务器 1 上的键当然需要重新分配。麻烦在于，原本存放在其他机器上的大多数键也改了去向。数据还留在旧位置，客户端却已经按新的余数去另一台机器查找，于是短时间内就会出现大量缓存未命中。怎样才能只迁移真正受影响的那部分键？\n一致性哈希怎样减少迁移量？ 维基百科 [1] 用重新映射的键数来说明这个区别。假设有 k 个键、n 个槽位，采用一致性哈希时，增减一个槽位平均只需重新映射约 k/n 个键。相比之下，许多传统哈希表一旦改变槽位数，几乎所有键都可能要重新映射。要理解为什么，先把哈希值排成一个环。\n哈希空间与哈希环 现在我们已经了解了一致性哈希的定义，让我们来了解一下它是如何工作的。假设 SHA-1 作为哈希函数 f，哈希函数的输出范围为：x0， x1， x2， x3， …， xn。在密码学中，SHA-1 的哈希空间范围从 0 到 2^160 - 1。这意味着 x0 对应于 0，xn 对应于 2^160 – 1，而中间的其他哈希值则落在 0 到 2^160 - 1 之间。图 5-3 显示了哈希空间。\n图 5-3 从 x₀ 到 xₙ，哈希值按从小到大的顺序排列。 把这段范围的首尾接起来，从最大哈希值往前走一步就回到最小值，这样就得到图 5-4 中的哈希环。\n图 5-4 哈希空间首尾相接。从最大值再往前走，就回到最小值。 先把服务器放到环上 使用相同的哈希函数 f，我们根据服务器 IP 或名称将服务器映射到环上。图 5-5 显示哈希环上映射了 4 台服务器。\n图 5-5 用服务器标识计算位置。图中的 s0 到 s3 分别代表服务器 0 到 3。 再把缓存键放到同一个环上 值得一提的是，这里使用的哈希函数与“重哈希问题”中的函数不同，且没有取模运算。如图 5-6 所示，4 个缓存键（key0、key1、key2 和 key3）被哈希到哈希环上\n图 5-6 空心圆表示键，实心圆表示服务器。两者落在同一个哈希空间里。 从键出发怎样找到服务器？ 在图 5-7 中找到 key0，从这里沿顺时针方向走，遇到的第一台服务器是服务器 0，所以这个键归它管理。对其他键重复同样的操作，key1、key2、key3 依次归服务器 1、2、3。记住“顺时针遇到的第一台”这条规则，就能判断增减机器时哪些键会受影响。\n图 5-7 从每个键出发，沿箭头找到顺时针遇到的第一台服务器。 增加一台服务器后，谁接手哪些键？ 按照上述逻辑，添加新服务器只需重新分配部分键即可。\n先沿图 5-8 看看 key0 的去向。加入服务器 4 之前，从它出发最先遇到服务器 0。现在服务器 4 排在两者之间，所以只有 key0 改由服务器 4 管理。key1、key2 和 key3 顺时针遇到的第一台机器都没变，因而可以留在原处。\n图 5-8 新增 s4 后，k0 顺时针先遇到 s4。虚线表示原来通往 s0 的路径。 移除服务器 当服务器被移除时，只有极少数键需要通过一致性哈希进行重新分发。在图 5-9 中，当移除服务器 1 时，只需将键 1 重新映射到服务器 2。其余的键不受影响。\n图 5-9 s1 下线后，k1 沿顺时针继续查找，遇到的第一台在用服务器是 s2。 基本方法中的两个问题 一致性哈希算法由 Karger 等人在麻省理工学院（MIT）[1] 提出。基本步骤如下：\n通过均匀分布的哈希函数将服务器和键映射到环上。\n要确定键映射到哪台服务器，请从键位置顺时针方向移动，直到找到环上的第一个服务器。\n分区大小和键的分布为什么会失衡？ 第一个问题出在分区大小上。两个相邻服务器之间的哈希空间叫作一个分区。机器随时可能加入或退出，很难让所有分区一直等大。比如图 5-10 中移除 s1 后，s2 接管了原来属于 s1 的区间。双向箭头标出的这段范围就变成了 s0 或 s3 各自负责范围的两倍。\n图 5-10 s1 原先负责的区间并入 s2。现在 s2 管半圈，s0 和 s3 各管四分之一圈。 第二个问题是键未必均匀落在各个分区里。按图 5-11 中服务器和键的位置做一次顺时针查找，就会发现大多数键都归服务器 2，服务器 1 和服务器 3 却一个键也分不到。\n图 5-11 圆环上共有 5 个键，其中 4 个由 s2 负责，s1 和 s3 没有分到键。 一种称为虚拟节点或副本的技术用于解决这些问题。\n虚拟节点 一个虚拟节点代表一台真实服务器在环上的一个位置。同一台机器可以出现在多个位置，从而负责散落在环上不同地方的分区。\n图 5-12 用 s0_0、s0_1、s0_2 代表服务器 0，用 s1_0、s1_1、s1_2 代表服务器 1。沿着标记为 s0 或 s1 的弧线，就能看出每个分区归哪台机器管理。这里为便于说明，每台只放 3 个虚拟节点，实际系统通常会放得多得多。\n图 5-12 两台物理服务器各占据三个位置，每台服务器负责分散在环上的多段区间。 为了查找键存储在哪一台服务器上，我们从键所在的位置顺时针方向移动，找到环上遇到的第一个虚拟节点。在图 5-13 中，为了确定存储在哪台服务器 k0 上，我们从 k0 的位置顺时针方向移动，找到虚拟节点 s1_1，它指的是服务器 1。\n图 5-13 从 k0 先查到虚拟节点 s1_1，再由它找到实际存储数据的服务器 1。 怎样判断分配是否更均衡？可以比较各台机器承担的键数与平均值相差多远，用标准差衡量这种差异。标准差越小，说明负载越接近。\n一项实验 [2] 显示，每台机器使用 100 个虚拟节点时，标准差约为平均值的 10%，增加到 200 个时约为 5%。继续增加节点还能缩小差异，但也要花更多空间保存这些节点的信息，因此需要根据实际需求取舍。\n逆时针找受影响的区间，顺时针找接手的机器 当服务器被添加或移除时，需要重新分发一部分数据。我们如何找到受影响的范围来重新分配键？\n在图 5-14 中， 服务器 4 被添加到环上。受影响的范围从 s4（新添加节点）开始，逆时针绕环方向移动，直到找到服务器（s3）。因此，位于 s3 和 s4 之间的键需要重新分配到 s4。\n图 5-14 从新增的 s4 逆时针找到 s3。高亮弧段里的键原归 s0，现在交给 s4。 当服务器（s1）被移除时，如图 5-15 所示，受影响的范围从 s1（已移除的节点）开始，逆时针绕环移动，直到找到服务器（s0）。因此，位于 s0 和 s1 之间的键必须重新分配到 s2。\n图 5-15 从 s1 原来的位置逆时针找到 s0，确定受影响的区间。顺时针方向的 s2 接管这段区间。 总结 在本章中，我们深入讨论了一致性哈希，包括为什么需要它以及它是如何工作的。一致性哈希的好处包括：\n在新增或移除服务器时，最小化的键会重新分配。\n由于数据分布更均匀，横向扩展很容易。\n缓解热点键问题。对特定分片的过度访问可能导致服务器过载。想象一下，凯蒂·佩里、贾斯汀·比伯和 Lady Gaga 的数据都集中在同一个分片上。一致性哈希有助于通过更均匀地分配数据来缓解这一问题。\n一致性哈希在现实系统中被广泛使用，包括一些著名系统：\n亚马逊 Dynamo 数据库的分区组件 [3]\nApache Cassandra [4] 中集群间的数据分区\nDiscord 聊天应用 [5]\nAkamai 内容分发网络 [6]\nGoogle 的 Maglev 网络负载均衡器 [7]\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考资料 [1] 一致性哈希的定义https://en.wikipedia.org/wiki/Consistent_hashing\r[2] 一致性哈希的工作原理https://tom-e-white.com/2007/11/consistent-hashing.html\r[3] Amazon Dynamo 高可用键值存储论文https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf\r[4] Cassandra 分布式结构化存储论文http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF\r[5] Discord 的扩展实践https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users\r[6] 斯坦福 CS168 现代算法课程http://theory.stanford.edu/~tim/s16/l/l1.pdf\r[7] Google Maglev 软件负载均衡器https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf","headline":"第 5 章 · 设计一致性哈希","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch5/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch5/","name":"第 5 章 · 设计一致性哈希","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 5 章 · 设计一致性哈希">
@@ -218,13 +206,7 @@ Discord 聊天应用 [5]
 Akamai 内容分发网络 [6]
 Google 的 Maglev 网络负载均衡器 [7]
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] Consistent hashing
-[2] Consistent Hashing
-[3] Dynamo: Amazon’s Highly Available Key-value Store
-[4] Cassandra - A Decentralized Structured Storage System
-[5] How Discord Scaled Elixir to 5,000,000 Concurrent Users
-[6] CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing
-[7] Maglev: A Fast and Reliable Software Network Load Balancer">
+参考资料 [1] 一致性哈希的定义https://en.wikipedia.org/wiki/Consistent_hashing[2] 一致性哈希的工作原理https://tom-e-white.com/2007/11/consistent-hashing.html[3] Amazon Dynamo 高可用键值存储论文https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf[4] Cassandra 分布式结构化存储论文http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF[5] Discord 的扩展实践https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users[6] 斯坦福 CS168 现代算法课程http://theory.stanford.edu/~tim/s16/l/l1.pdf[7] Google Maglev 软件负载均衡器https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -260,7 +242,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
-<link rel="stylesheet" href="/design-notes/case-reader.css?v=ac9f9b8824">
+<link rel="stylesheet" href="/design-notes/case-reader.css?v=40384cdb06">
 <script defer src="/design-notes/case-reader.js"></script>
 
 
@@ -282,7 +264,7 @@ Google 的 Maglev 网络负载均衡器 [7]
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=cb165068c6"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=9147ef428a"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -423,7 +405,7 @@ Google 的 Maglev 网络负载均衡器 [7]
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=cb165068c6" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=9147ef428a" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -436,7 +418,7 @@ Google 的 Maglev 网络负载均衡器 [7]
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=cb165068c6" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=9147ef428a" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -444,7 +426,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=cb165068c6" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=9147ef428a" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -452,7 +434,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=cb165068c6" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=9147ef428a" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -460,7 +442,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=cb165068c6" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=9147ef428a" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -468,7 +450,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=cb165068c6" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=9147ef428a" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -476,7 +458,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=cb165068c6" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=9147ef428a" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -484,7 +466,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=cb165068c6" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=9147ef428a" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -492,7 +474,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=cb165068c6" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=9147ef428a" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -500,7 +482,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=cb165068c6" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=9147ef428a" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -508,7 +490,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=cb165068c6" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=9147ef428a" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -516,7 +498,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=cb165068c6" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=9147ef428a" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -524,7 +506,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=cb165068c6" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=9147ef428a" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -532,7 +514,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=cb165068c6" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=9147ef428a" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -540,7 +522,7 @@ Google 的 Maglev 网络负载均衡器 [7]
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=cb165068c6" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=9147ef428a" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -687,6 +669,30 @@ Google 的 Maglev 网络负载均衡器 [7]
       <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
         class="td-shell-tree__link"
         id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch17/" title="第 17 章 · 设计附近的朋友功能"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch17"><span>第 17 章 · 设计附近的朋友功能</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch18/" title="第 18 章 · 设计 Google 地图"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch18"><span>第 18 章 · 设计 Google 地图</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch19/" title="第 19 章 · 设计分布式消息队列"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch19"><span>第 19 章 · 设计分布式消息队列</span></a>
       
     </div>
   </li></ul>
@@ -1362,15 +1368,17 @@ Google 的 Maglev 网络负载均衡器 [7]
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="references">参考材料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://en.wikipedia.org/wiki/Consistent_hashing">Consistent hashing</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://tom-e-white.com/2007/11/consistent-hashing.html">Consistent Hashing</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Dynamo: Amazon’s Highly Available Key-value Store</a></p>
-<p><span id="ref-4">[4]</span> <a href="http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF">Cassandra - A Decentralized Structured Storage System</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">How Discord Scaled Elixir to 5,000,000 Concurrent Users</a></p>
-<p><span id="ref-6">[6]</span> <a href="http://theory.stanford.edu/~tim/s16/l/l1.pdf">CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf">Maglev: A Fast and Reliable Software Network Load Balancer</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>一致性哈希的定义<a href="https://en.wikipedia.org/wiki/Consistent_hashing" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Consistent_hashing</a></div></li>
+<li id="ref-2"><span>[2]</span><div>一致性哈希的工作原理<a href="https://tom-e-white.com/2007/11/consistent-hashing.html" target="_blank" rel="noopener noreferrer">https://tom-e-white.com/2007/11/consistent-hashing.html</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Amazon Dynamo 高可用键值存储论文<a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener noreferrer">https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Cassandra 分布式结构化存储论文<a href="http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF" target="_blank" rel="noopener noreferrer">http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Discord 的扩展实践<a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users" target="_blank" rel="noopener noreferrer">https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users</a></div></li>
+<li id="ref-6"><span>[6]</span><div>斯坦福 CS168 现代算法课程<a href="http://theory.stanford.edu/~tim/s16/l/l1.pdf" target="_blank" rel="noopener noreferrer">http://theory.stanford.edu/~tim/s16/l/l1.pdf</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Google Maglev 软件负载均衡器<a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf" target="_blank" rel="noopener noreferrer">https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf</a></div></li>
+</ol>
 
 </div>
 
@@ -1976,8 +1984,8 @@ Google 的 Maglev 网络负载均衡器 [7]
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.a94aa307857c1e4652cea5e4ebd4e475.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.68688e71ffeba6f7f9f841fab7fedd4f.json" data-td-body-bytes="3488364"
+     data-td-index-src="/design-notes/offline-search-index.zh.66142914c277cd533d2b4b8fc1255f2f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3eb0e8177ea9566939c61ffa9e92e99b.json" data-td-body-bytes="3646050"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

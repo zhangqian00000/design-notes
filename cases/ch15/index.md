@@ -281,19 +281,21 @@
 <p><strong>能否让客户端直接把文件传到云存储？</strong> 目前的方案要先把文件传给分块服务器，再由它写入云存储。改成客户端直传，文件只需经过一次到云存储的传输，上传速度可能更快。代价是 iOS、Android 和 Web 端都要各自实现分块、压缩和加密逻辑，既增加开发和维护工作，也更容易出现各平台处理不一致的问题。客户端还可能被篡改，因此把加密逻辑完全交给客户端，也会带来新的安全顾虑。集中在分块服务器上处理，可以让各个平台共用同一套实现。</p>
 <p><strong>设备是否在线，一定要由通知服务判断吗？</strong> 如果只有通知服务关心设备状态，把这项功能放在一起很自然。等到其他服务也需要知道用户是否在线时，就可以把这部分逻辑独立成<strong>在线状态服务（presence service）</strong>。以后其他服务也能直接查询在线状态，无须各自再维护一套判断逻辑。</p>
 <p>走到这里，恭喜你完成了这一章的设计。试着合上时序图，想一想，为什么电脑上已经能看见文件名，却还要再等一次通知才能下载？如果你能把两个请求、一次完成回调和两次通知连起来讲清楚，就已经能解释这套云盘设计的核心流程了。</p>
-<h2 id="references">参考材料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.google.com/drive/">Google Drive</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://developers.google.com/drive/api/v2/manage-uploads">Google Drive API · 上传文件数据</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://aws.amazon.com/s3">Amazon S3</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://neil.fraser.name/writing/sync/">差分同步（Differential Synchronization）</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://www.youtube.com/watch?v=S2Hp_1jqpY8">差分同步 · YouTube 演讲</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://youtu.be/PE4gwstWhmc">我们如何扩展 Dropbox 的规模</a></p>
-<p><span id="ref-7">[7]</span> Tridgell, A. 与 Mackerras, P.（1996）。<em>The rsync algorithm</em>（rsync 算法）。</p>
-<p><span id="ref-8">[8]</span> <a href="https://github.com/librsync/librsync">Librsync</a>（无日期），原文检索于 2015 年 4 月 18 日。</p>
-<p><span id="ref-9">[9]</span> <a href="https://en.wikipedia.org/wiki/ACID">数据库事务的 ACID 特性</a></p>
-<p><span id="ref-10">[10]</span> <a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf">Dropbox 安全白皮书</a></p>
-<p><span id="ref-11">[11]</span> <a href="https://aws.amazon.com/glacier/faqs/">Amazon S3 Glacier</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Google 云端硬盘<a href="https://www.google.com/drive/" target="_blank" rel="noopener noreferrer">https://www.google.com/drive/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Google Drive API 文件上传指南<a href="https://developers.google.com/drive/api/v2/manage-uploads" target="_blank" rel="noopener noreferrer">https://developers.google.com/drive/api/v2/manage-uploads</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Amazon S3 对象存储<a href="https://aws.amazon.com/s3" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/s3</a></div></li>
+<li id="ref-4"><span>[4]</span><div>差分同步的原理<a href="https://neil.fraser.name/writing/sync/" target="_blank" rel="noopener noreferrer">https://neil.fraser.name/writing/sync/</a></div></li>
+<li id="ref-5"><span>[5]</span><div>差分同步演讲视频<a href="https://www.youtube.com/watch?v=S2Hp_1jqpY8" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=S2Hp_1jqpY8</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Dropbox 如何扩展系统规模<a href="https://youtu.be/PE4gwstWhmc" target="_blank" rel="noopener noreferrer">https://youtu.be/PE4gwstWhmc</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Tridgell 与 Mackerras 的 rsync 算法论文（1996 年）</div></li>
+<li id="ref-8"><span>[8]</span><div>Librsync 增量同步库<a href="https://github.com/librsync/librsync" target="_blank" rel="noopener noreferrer">https://github.com/librsync/librsync</a></div></li>
+<li id="ref-9"><span>[9]</span><div>数据库事务的 ACID 特性<a href="https://en.wikipedia.org/wiki/ACID" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/ACID</a></div></li>
+<li id="ref-10"><span>[10]</span><div>Dropbox 安全白皮书<a href="https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf" target="_blank" rel="noopener noreferrer">https://assets.dropbox.com/www/en-us/business/solutions/solutions/dfb_security_whitepaper.pdf</a></div></li>
+<li id="ref-11"><span>[11]</span><div>Amazon S3 Glacier 归档存储<a href="https://aws.amazon.com/glacier/faqs/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/glacier/faqs/</a></div></li>
+</ol>
 
 </div>
 

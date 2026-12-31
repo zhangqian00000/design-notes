@@ -413,17 +413,19 @@
 <p>实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。</p>
 <p>新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce <a href="/design-notes/cases/ch13/#ref-6">[6]</a>、Spark Streaming <a href="/design-notes/cases/ch13/#ref-7">[7]</a>、Storm <a href="/design-notes/cases/ch13/#ref-8">[8]</a> 和 Kafka <a href="/design-notes/cases/ch13/#ref-9">[9]</a>。每一种都有专门的使用场景，这里不再展开。</p>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-15">参考材料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
+<h2 id="part-15">参考资料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/">The Life of a Typeahead Query</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1">How We Built Prefixy: A Scalable Prefix Search Service for Powering Autocomplete</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf">Prefix Hash Tree An Indexing Data Structure over Distributed Hash Tables</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://en.wikipedia.org/wiki/MongoDB">MongoDB wikipedia</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://www.unicode.org/faq/basic_q.html">Unicode frequently asked questions</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://hadoop.apache.org/">Apache hadoop</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://spark.apache.org/streaming/">Spark streaming</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://storm.apache.org/">Apache storm</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://kafka.apache.org/documentation/">Apache kafka</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Facebook 一次输入提示查询的处理过程<a href="https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Prefixy 前缀搜索的实现<a href="https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1" target="_blank" rel="noopener noreferrer">https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1</a></div></li>
+<li id="ref-3"><span>[3]</span><div>前缀哈希树<a href="https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf" target="_blank" rel="noopener noreferrer">https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf</a></div></li>
+<li id="ref-4"><span>[4]</span><div>MongoDB 数据库介绍<a href="https://en.wikipedia.org/wiki/MongoDB" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/MongoDB</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Unicode 常见问题<a href="https://www.unicode.org/faq/basic_q.html" target="_blank" rel="noopener noreferrer">https://www.unicode.org/faq/basic_q.html</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Apache Hadoop 批处理框架<a href="https://hadoop.apache.org/" target="_blank" rel="noopener noreferrer">https://hadoop.apache.org/</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Spark Streaming 流处理<a href="https://spark.apache.org/streaming/" target="_blank" rel="noopener noreferrer">https://spark.apache.org/streaming/</a></div></li>
+<li id="ref-8"><span>[8]</span><div>Apache Storm 实时计算<a href="https://storm.apache.org/" target="_blank" rel="noopener noreferrer">https://storm.apache.org/</a></div></li>
+<li id="ref-9"><span>[9]</span><div>Apache Kafka 事件流平台<a href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener noreferrer">https://kafka.apache.org/documentation/</a></div></li>
+</ol>
 
 </div>
 

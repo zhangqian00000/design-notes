@@ -396,21 +396,23 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-26">参考材料<a class="td-heading-self-link" href="#part-26" aria-label="链接到此标题"></a>
+<h2 id="part-26">参考资料<a class="td-heading-self-link" href="#part-26" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.omnicoreagency.com/youtube-statistics/">YouTube by the numbers</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://blog.hubspot.com/marketing/youtube-demographics">2019 YouTube Demographics</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://aws.amazon.com/cloudfront/pricing/">Cloudfront Pricing</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://aws.amazon.com/solutions/case-studies/netflix/">Netflix on AWS</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://www.akamai.com/">Akamai homepage</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://en.wikipedia.org/wiki/Binary_large_object">Binary large object</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://www.dacast.com/blog/streaming-protocols/">Here’s What You Need to Know About Streaming Protocols</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf">SVE: Distributed Video Processing at Facebook Scale</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://www.upyun.com/opentalk/399.html">Weibo video processing architecture (in Chinese)</a></p>
-<p><span id="ref-10">[10]</span> <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature">Delegate access with a shared access signature</a></p>
-<p><span id="ref-11">[11]</span> <a href="https://www.youtube.com/watch?v=w5WVu624fY8">YouTube scalability talk by early YouTube employee</a></p>
-<p><span id="ref-12">[12]</span> <a href="https://arxiv.org/pdf/0707.3670.pdf">Understanding the characteristics of internet short video sharing: A youtube-based measurement study.</a></p>
-<p><span id="ref-13">[13]</span> <a href="https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b">Content Popularity for Open Connect</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>YouTube 的用户和使用量统计<a href="https://www.omnicoreagency.com/youtube-statistics/" target="_blank" rel="noopener noreferrer">https://www.omnicoreagency.com/youtube-statistics/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>YouTube 2019 年用户画像<a href="https://blog.hubspot.com/marketing/youtube-demographics" target="_blank" rel="noopener noreferrer">https://blog.hubspot.com/marketing/youtube-demographics</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Amazon CloudFront 定价<a href="https://aws.amazon.com/cloudfront/pricing/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/cloudfront/pricing/</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Netflix 在 AWS 上的架构实践<a href="https://aws.amazon.com/solutions/case-studies/netflix/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/solutions/case-studies/netflix/</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Akamai 内容分发网络<a href="https://www.akamai.com/" target="_blank" rel="noopener noreferrer">https://www.akamai.com/</a></div></li>
+<li id="ref-6"><span>[6]</span><div>二进制大对象 BLOB<a href="https://en.wikipedia.org/wiki/Binary_large_object" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Binary_large_object</a></div></li>
+<li id="ref-7"><span>[7]</span><div>流媒体传输协议概览<a href="https://www.dacast.com/blog/streaming-protocols/" target="_blank" rel="noopener noreferrer">https://www.dacast.com/blog/streaming-protocols/</a></div></li>
+<li id="ref-8"><span>[8]</span><div>Facebook 的分布式视频处理系统 SVE<a href="https://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf" target="_blank" rel="noopener noreferrer">https://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf</a></div></li>
+<li id="ref-9"><span>[9]</span><div>微博视频处理架构<a href="https://www.upyun.com/opentalk/399.html" target="_blank" rel="noopener noreferrer">https://www.upyun.com/opentalk/399.html</a></div></li>
+<li id="ref-10"><span>[10]</span><div>通过共享访问签名委派访问权限<a href="https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature" target="_blank" rel="noopener noreferrer">https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature</a></div></li>
+<li id="ref-11"><span>[11]</span><div>YouTube 早期工程师谈系统扩展<a href="https://www.youtube.com/watch?v=w5WVu624fY8" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=w5WVu624fY8</a></div></li>
+<li id="ref-12"><span>[12]</span><div>基于 YouTube 测量的短视频分享特征研究<a href="https://arxiv.org/pdf/0707.3670.pdf" target="_blank" rel="noopener noreferrer">https://arxiv.org/pdf/0707.3670.pdf</a></div></li>
+<li id="ref-13"><span>[13]</span><div>Netflix Open Connect 如何衡量内容热度<a href="https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b" target="_blank" rel="noopener noreferrer">https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b</a></div></li>
+</ol>
 
 </div>
 

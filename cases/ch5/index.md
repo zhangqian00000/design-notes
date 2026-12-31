@@ -244,15 +244,17 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="references">参考材料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
+<h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://en.wikipedia.org/wiki/Consistent_hashing">Consistent hashing</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://tom-e-white.com/2007/11/consistent-hashing.html">Consistent Hashing</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Dynamo: Amazon’s Highly Available Key-value Store</a></p>
-<p><span id="ref-4">[4]</span> <a href="http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF">Cassandra - A Decentralized Structured Storage System</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users">How Discord Scaled Elixir to 5,000,000 Concurrent Users</a></p>
-<p><span id="ref-6">[6]</span> <a href="http://theory.stanford.edu/~tim/s16/l/l1.pdf">CS168: The Modern Algorithmic Toolbox Lecture #1: Introduction and Consistent Hashing</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf">Maglev: A Fast and Reliable Software Network Load Balancer</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>一致性哈希的定义<a href="https://en.wikipedia.org/wiki/Consistent_hashing" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Consistent_hashing</a></div></li>
+<li id="ref-2"><span>[2]</span><div>一致性哈希的工作原理<a href="https://tom-e-white.com/2007/11/consistent-hashing.html" target="_blank" rel="noopener noreferrer">https://tom-e-white.com/2007/11/consistent-hashing.html</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Amazon Dynamo 高可用键值存储论文<a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener noreferrer">https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Cassandra 分布式结构化存储论文<a href="http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF" target="_blank" rel="noopener noreferrer">http://www.cs.cornell.edu/Projects/ladis2009/papers/Lakshman-ladis2009.PDF</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Discord 的扩展实践<a href="https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users" target="_blank" rel="noopener noreferrer">https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users</a></div></li>
+<li id="ref-6"><span>[6]</span><div>斯坦福 CS168 现代算法课程<a href="http://theory.stanford.edu/~tim/s16/l/l1.pdf" target="_blank" rel="noopener noreferrer">http://theory.stanford.edu/~tim/s16/l/l1.pdf</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Google Maglev 软件负载均衡器<a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf" target="_blank" rel="noopener noreferrer">https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf</a></div></li>
+</ol>
 
 </div>
 

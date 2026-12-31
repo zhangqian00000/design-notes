@@ -283,10 +283,12 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-15">参考材料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
+<h2 id="part-15">参考资料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.restapitutorial.com/index.html">A RESTful Tutorial</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://en.wikipedia.org/wiki/Bloom_filter">Bloom filter</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>RESTful API 设计教程<a href="https://www.restapitutorial.com/index.html" target="_blank" rel="noopener noreferrer">https://www.restapitutorial.com/index.html</a></div></li>
+<li id="ref-2"><span>[2]</span><div>布隆过滤器的原理与用途<a href="https://en.wikipedia.org/wiki/Bloom_filter" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Bloom_filter</a></div></li>
+</ol>
 
 </div>
 

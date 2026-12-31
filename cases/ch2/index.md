@@ -243,12 +243,14 @@
 <p>恭喜你读到这里！给自己鼓鼓掌吧，干得好！</p>
 <h2 id="references">参考资料<a class="td-heading-self-link" href="#references" aria-label="链接到此标题"></a>
 </h2>
-<p id="ref-1" class="case-source"><strong>[1]</strong> <a href="http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html">J. Dean. Google Pro Tip: Use Back-Of-The-Envelope-Calculations To Choose The Best Design</a></p>
-<p id="ref-2" class="case-source"><strong>[2]</strong> <a href="https://github.com/donnemartin/system-design-primer">System Design Primer</a></p>
-<p id="ref-3" class="case-source"><strong>[3]</strong> <a href="https://colin-scott.github.io/personal_website/research/interactive_latency.html">Latency Numbers Every Programmer Should Know</a></p>
-<p id="ref-4" class="case-source"><strong>[4]</strong> <a href="https://aws.amazon.com/compute/sla/">Amazon Compute Service Level Agreement</a></p>
-<p id="ref-5" class="case-source"><strong>[5]</strong> <a href="https://cloud.google.com/compute/sla">Compute Engine Service Level Agreement (SLA)</a></p>
-<p id="ref-6" class="case-source"><strong>[6]</strong> <a href="https://azure.microsoft.com/en-us/support/legal/sla/summary/">SLA Summary for Azure Services</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Jeff Dean 谈如何用粗略估算选择设计方案<a href="http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html" target="_blank" rel="noopener noreferrer">http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html</a></div></li>
+<li id="ref-2"><span>[2]</span><div>系统设计入门指南<a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener noreferrer">https://github.com/donnemartin/system-design-primer</a></div></li>
+<li id="ref-3"><span>[3]</span><div>程序员应了解的常见操作延迟<a href="https://colin-scott.github.io/personal_website/research/interactive_latency.html" target="_blank" rel="noopener noreferrer">https://colin-scott.github.io/personal_website/research/interactive_latency.html</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Amazon 计算服务的服务等级协议<a href="https://aws.amazon.com/compute/sla/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/compute/sla/</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Google Compute Engine 的服务等级协议<a href="https://cloud.google.com/compute/sla" target="_blank" rel="noopener noreferrer">https://cloud.google.com/compute/sla</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Microsoft Azure 各项服务的可用性承诺<a href="https://azure.microsoft.com/en-us/support/legal/sla/summary/" target="_blank" rel="noopener noreferrer">https://azure.microsoft.com/en-us/support/legal/sla/summary/</a></div></li>
+</ol>
 
 </div>
 

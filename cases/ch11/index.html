@@ -106,7 +106,7 @@ auth_token：它用于验证 API 请求。 发布动态时，哪些服务会收�
 图 11-5b 分发任务由后台执行，给每位接收者更新一份帖子索引。 先找出哪些好友可以看。 扇出服务从图数据库取出好友 ID。图数据库擅长表示好友关系，也适合做好友推荐，详见参考资料 [2]。再从用户缓存取出资料和设置，筛掉不该收到帖子的人。比如，小周把小林设为静音，或小林只向指定好友分享、对部分人隐藏了这条动态，都会影响最终名单。
 再把分发任务交给后台。 服务把筛选后的好友列表和新帖子的 ID 一同放入消息队列。工作进程取走任务，为每位接收者把新记录追加到动态流缓存。图 11-6 用 post_id 和 user_id 展示了这些对应关系。
 为什么表里只有 ID？ 如果每个好友的缓存都复制一份完整的作者资料和帖子正文，内存很快就会用完。这里只保留标识符，还可以配置每个用户最多保留多少条。多数人只看最近的更新，很少向下翻几千条，所以即使设了上限，缓存未命中的情况也相对少。
-post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID 读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。
+post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。
 图 11-7 读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供 如图 11-7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取动态流。
 第 1–3 步，把请求送到动态流服务。 小周刷新首页，客户端请求 /v1/me/feed。负载均衡器选出一台 Web 服务器，再由它调用动态流服务。
 第 4–5 步，让每条记录都有可显示的内容。 服务先从小周的动态流缓存中取出按顺序排列的帖子 ID，再去用户缓存和帖子缓存找用户名、头像、正文和配图等信息。把只有 ID 的记录补成完整对象，这个过程也叫数据填充（hydration）。
@@ -118,8 +118,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
 先讨论数据库怎样扩展。 单机配置还能提升多少，什么时候需要横向扩展？关系型数据库和 NoSQL 各自适合哪些数据？采用主从复制和只读副本后，读取新动态时能接受多大的不一致？如果继续分片，又该用什么键分区？
 再讨论整个系统的运行。 让 Web 层保持无状态，尽可能复用缓存，通过消息队列降低组件之间的依赖，并考虑跨数据中心部署。要判断这些改动有没有帮助，尤其值得跟踪高峰时段的 QPS，以及用户刷新首页后的等待时间。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] How News Feed Works
-[2] Friend of Friend recommendations Neo4j and SQL Sever">
+参考资料 [1] Facebook 动态消息的工作方式https://www.facebook.com/help/327131014036297/[2] Neo4j 如何推荐朋友的朋友http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch11/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch11/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch11/">
@@ -174,7 +173,7 @@ auth_token：它用于验证 API 请求。 发布动态时，哪些服务会收�
 图 11-5b 分发任务由后台执行，给每位接收者更新一份帖子索引。 先找出哪些好友可以看。 扇出服务从图数据库取出好友 ID。图数据库擅长表示好友关系，也适合做好友推荐，详见参考资料 [2]。再从用户缓存取出资料和设置，筛掉不该收到帖子的人。比如，小周把小林设为静音，或小林只向指定好友分享、对部分人隐藏了这条动态，都会影响最终名单。
 再把分发任务交给后台。 服务把筛选后的好友列表和新帖子的 ID 一同放入消息队列。工作进程取走任务，为每位接收者把新记录追加到动态流缓存。图 11-6 用 post_id 和 user_id 展示了这些对应关系。
 为什么表里只有 ID？ 如果每个好友的缓存都复制一份完整的作者资料和帖子正文，内存很快就会用完。这里只保留标识符，还可以配置每个用户最多保留多少条。多数人只看最近的更新，很少向下翻几千条，所以即使设了上限，缓存未命中的情况也相对少。
-post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID 读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。
+post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。
 图 11-7 读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供 如图 11-7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取动态流。
 第 1–3 步，把请求送到动态流服务。 小周刷新首页，客户端请求 /v1/me/feed。负载均衡器选出一台 Web 服务器，再由它调用动态流服务。
 第 4–5 步，让每条记录都有可显示的内容。 服务先从小周的动态流缓存中取出按顺序排列的帖子 ID，再去用户缓存和帖子缓存找用户名、头像、正文和配图等信息。把只有 ID 的记录补成完整对象，这个过程也叫数据填充（hydration）。
@@ -186,12 +185,11 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
 先讨论数据库怎样扩展。 单机配置还能提升多少，什么时候需要横向扩展？关系型数据库和 NoSQL 各自适合哪些数据？采用主从复制和只读副本后，读取新动态时能接受多大的不一致？如果继续分片，又该用什么键分区？
 再讨论整个系统的运行。 让 Web 层保持无状态，尽可能复用缓存，通过消息队列降低组件之间的依赖，并考虑跨数据中心部署。要判断这些改动有没有帮助，尤其值得跟踪高峰时段的 QPS，以及用户刷新首页后的等待时间。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] How News Feed Works
-[2] Friend of Friend recommendations Neo4j and SQL Sever">
+参考资料 [1] Facebook 动态消息的工作方式https://www.facebook.com/help/327131014036297/[2] Neo4j 如何推荐朋友的朋友http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 11 章 · 设计新闻动态系统 ByteByteGo · Design A News Feed System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n什么是好友动态流？ 打开 Facebook 首页时，中间不断更新的那列内容就是动态流（News Feed）。按照 Facebook 帮助页的说明 [1]，里面既有状态更新、照片、视频和链接，也有应用活动，以及你关注的人、主页和群组的点赞动态。\n设计动态流是很常见的系统设计面试题。题目可能要求你设计 Facebook 的新闻动态、Instagram 的动态页，或者 Twitter 的时间线。下面先看用户打开首页时究竟想看到什么。\n图 11-1 移动端信息流中的文字、图片和视频帖子 第一步　理解问题，确定设计范围 “动态流”可能指按时间排列的好友更新，也可能指挑选出来的热门内容。先请面试官描述一次典型的使用过程，弄清用户发什么、读什么，再决定后台要做多少工作。\n打开首页时，哪些帖子排在前面？ 候选人　要支持移动应用还是网页应用？\n面试官　两种客户端都要支持。\n候选人　最重要的功能是什么？\n面试官　用户能发布帖子，也能在自己的动态流里看到好友的帖子。\n候选人　帖子按发布时间倒序排列，还是按主题得分等规则排序？比如，亲密好友的帖子能否获得更高的分数？\n面试官　先按时间倒序排列，越新的帖子越靠前。\n这样就能暂时放下复杂的打分算法，集中考虑一条新帖子如何出现在每位好友的页面上。\n一条帖子可能影响多少个首页？ 候选人　一个用户最多可以有多少位好友？\n面试官　5,000 位。\n候选人　访问规模有多大？\n面试官　每天有 1,000 万活跃用户，即 1,000 万 DAU。\n候选人　帖子只有文字，还是也允许图片和视频？\n面试官　可以包含图片和视频等媒体文件。\n假设小林发了一张照片，小周稍后刷新首页。这两次操作给出了系统的两条主线。沿着小林的请求看，系统要保存帖子，并确定该把更新发给谁。沿着小周的请求看，系统得找到最新的帖子，再把作者信息和照片交给客户端。\n第二步　提出总体设计并达成共识 发布时，帖子写入缓存和数据库，同时进入可见好友的动态流。读取时，系统把来自不同好友的帖子汇集起来，按发布时间倒序展示。先确定这两种操作的接口，再分别看它们经过哪些组件。\n发帖和读取动态分别调用哪个接口？ 客户端通过 HTTP 接口发布状态、获取动态、添加好友。下面先看与这两条流程直接相关的两个接口。它们的路径相同，区别在于 HTTP 方法和请求参数。\n发布一条动态 要发布帖子，将向服务器发送一个 HTTP POST 请求。API 如下所示：\nPOST /v1/me/feed 参数：\ncontent：内容是帖子的文本。\nauth_token：它用于验证 API 请求。\n读取自己的动态流 用于检索动态流的 API 如下所示：\nGET /v1/me/feed 参数：\nauth_token：它用于验证 API 请求。 发布动态时，哪些服务会收到请求？ 图 11-2展示了发布动态流程的宏观设计。\n图 11-2 Web 服务器将发帖请求交给帖子、扇出与通知服务 用户：用户可以在浏览器或移动应用上查看动态流。用户通过 API 发布了内容为“Hello”的帖子：\n/v1/me/feed?content=Hello\u0026auth_token={auth_token} 负载均衡器选出一台 Web 服务器。它收到这条 Hello 后，把不同的工作交给三个内部服务。\n帖子服务负责保存原始内容，把帖子写进数据库和缓存。扇出服务负责让有权查看的好友在自己的动态流里找到这条帖子，并把结果放进缓存，方便以后读取。通知服务则负责提醒好友有新内容可看。即使好友关闭了推送通知，打开首页时依然可以查看动态。\n打开首页时，动态流怎样生成？ 在本节中，我们将讨论动态流在幕后是如何构建的。图 11-3展示了高层设计：\n图 11-3 获取信息流时，动态服务先读取缓存中的帖子 ID 用户打开首页，客户端就会请求 /v1/me/feed。负载均衡器先选一台 Web 服务器，Web 服务器再把请求交给动态流服务。\n动态流服务从缓存里取出这个用户应该看到的帖子 ID。这些 ID 像一份按时间排好的目录，告诉系统接下来要加载哪些内容。至于头像、正文和图片怎样补齐，后面会沿读取路径展开。\n第三步　深入设计 总体设计把发布和读取分成了两条路径。现在先从发帖时的权限检查讲起，看看新内容怎样进入好友的动态流，再回到读取时的缓存设计。\n发帖前怎样鉴权和限流？ 图 11-4 展示了发帖时的详细设计。图中许多组件已经介绍过，下面重点看 Web 服务器和扇出服务（Fanout Service）。\n图 11-4 在发布入口验证身份、限制频率，再分发给可见的好友 为什么要先检查发帖者？ 除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。\n一条帖子怎样分发给多位好友？ 扇出（fanout）描述的是从一个来源到多个接收者的分发过程。小林发一条帖子，小周和另外几百位好友都可能在各自首页看到它。系统究竟是在小林发帖时就把这些首页准备好，还是等每位好友打开首页时再去查？\n写时扇出，先准备好好友的动态流 写时扇出也叫推送模型。新帖子发布后，系统立即把它的 ID 加到各位好友的动态流缓存中。这样一来，好友几乎马上就能看到更新，读取时直接取出预先算好的结果，速度很快。\n代价集中在发帖的那一刻。好友很多时，光是查出好友列表、逐个更新缓存就要耗费大量时间和资源。一位热门作者的更新会引发集中的访问压力，这就是这里说的热点问题。还有一些好友很少登录，为他们提前准备的内容可能一次也用不上。\n读时扇出，等好友打开首页再汇总 读时扇出也叫拉取模型。小林发布后，系统先保存帖子。等小周打开首页时，服务才去取他关注的作者最近发布的内容，并汇集成一份动态流。\n这样既省去了给不活跃用户预计算的工作，也避免了热门作者一次发帖引起的大批缓存写入。代价是小周必须在刷新页面时等待系统完成汇总，读取会慢一些。\n哪些人适合推，哪些人适合拉？ 为了让大多数人的首页尽快打开，我们采用混合方式。普通用户发布时，系统主动把更新推到好友的动态流缓存。对于好友或关注者特别多的作者，等关注者刷新时再按需拉取，避免一次发帖拖垮系统。一致性哈希还可以把不同键的请求和数据分散到多台机器，缓解负载集中。\n一个扇出任务怎样执行？ 图 11-5 展示了推送模型的完整分工。接下来把好友名单和动态流缓存分开看，弄清为什么两者之间要加一条消息队列。\n图 11-5 从图数据库获取好友，再通过队列异步更新动态缓存 第一段，选人。 小林发帖后，好友关系决定初始名单，屏蔽和可见范围决定最后谁能收到。\n图 11-5a 扇出服务先确定可见范围，再生成分发任务。 第二段，分发。 例如小周和小陈都能看到小林的照片。工作进程会更新两份首页列表，但不必给每个人再存一次照片。\n图 11-5b 分发任务由后台执行，给每位接收者更新一份帖子索引。 先找出哪些好友可以看。 扇出服务从图数据库取出好友 ID。图数据库擅长表示好友关系，也适合做好友推荐，详见参考资料 [2]。再从用户缓存取出资料和设置，筛掉不该收到帖子的人。比如，小周把小林设为静音，或小林只向指定好友分享、对部分人隐藏了这条动态，都会影响最终名单。\n再把分发任务交给后台。 服务把筛选后的好友列表和新帖子的 ID 一同放入消息队列。工作进程取走任务，为每位接收者把新记录追加到动态流缓存。图 11-6 用 post_id 和 user_id 展示了这些对应关系。\n为什么表里只有 ID？ 如果每个好友的缓存都复制一份完整的作者资料和帖子正文，内存很快就会用完。这里只保留标识符，还可以配置每个用户最多保留多少条。多数人只看最近的更新，很少向下翻几千条，所以即使设了上限，缓存未命中的情况也相对少。\npost_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID 读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。\n图 11-7 读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供 如图 11-7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取动态流。\n第 1–3 步，把请求送到动态流服务。 小周刷新首页，客户端请求 /v1/me/feed。负载均衡器选出一台 Web 服务器，再由它调用动态流服务。\n第 4–5 步，让每条记录都有可显示的内容。 服务先从小周的动态流缓存中取出按顺序排列的帖子 ID，再去用户缓存和帖子缓存找用户名、头像、正文和配图等信息。把只有 ID 的记录补成完整对象，这个过程也叫数据填充（hydration）。\n第 6 步，交给客户端展示。 服务把组装好的动态流序列化成 JSON 返回。客户端据此排版，并从 CDN 加载图片和视频。此时，小周才真正看到了小林发的照片。\n五类缓存分别存什么？ 缓存对动态流系统来说极其重要。我们将缓存层分为5个图层，如图 11-8所示。\n图 11-8 信息流、内容、社交图谱、行为和计数分别缓存 缓存 它回答的问题 存放的数据 动态流 这个首页要显示哪些帖子？ 按顺序排列的帖子 ID 内容 每条帖子具体写了什么？ 帖子数据，热门内容另放在热点缓存中 社交图谱 谁和谁是好友？ 关注和好友关系 用户操作 我给这条帖子点过赞吗？ 点赞、回复等行为记录 计数器 一共有多少人点赞？ 点赞数、回复数、关注数和粉丝数 最后两类容易混淆。按钮是否高亮取决于当前用户的操作记录，按钮旁边的数字则来自汇总计数。两者显示在同一处，回答的却是两个问题。\n第四步　收尾 回到开头的例子，小林发出照片时，系统保存了帖子，并把更新送到允许查看的好友那里。小周刷新首页时，系统再查出帖子 ID，补齐内容并返回页面。这两条路径合起来，就是完整的动态流系统。\n就像任何系统设计面试问题一样，没有完美的系统设计方式。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。理解设计和技术选择的权衡非常重要。如果剩下几分钟，你们可以讨论可扩展性的问题。为避免重复讨论，以下仅列出高层次的谈话要点。\n先讨论数据库怎样扩展。 单机配置还能提升多少，什么时候需要横向扩展？关系型数据库和 NoSQL 各自适合哪些数据？采用主从复制和只读副本后，读取新动态时能接受多大的不一致？如果继续分片，又该用什么键分区？\n再讨论整个系统的运行。 让 Web 层保持无状态，尽可能复用缓存，通过消息队列降低组件之间的依赖，并考虑跨数据中心部署。要判断这些改动有没有帮助，尤其值得跟踪高峰时段的 QPS，以及用户刷新首页后的等待时间。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 [1] How News Feed Works\n[2] Friend of Friend recommendations Neo4j and SQL Sever","headline":"第 11 章 · 设计新闻动态系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch11/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch11/","name":"第 11 章 · 设计新闻动态系统","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 11 章 · 设计新闻动态系统 ByteByteGo · Design A News Feed System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n什么是好友动态流？ 打开 Facebook 首页时，中间不断更新的那列内容就是动态流（News Feed）。按照 Facebook 帮助页的说明 [1]，里面既有状态更新、照片、视频和链接，也有应用活动，以及你关注的人、主页和群组的点赞动态。\n设计动态流是很常见的系统设计面试题。题目可能要求你设计 Facebook 的新闻动态、Instagram 的动态页，或者 Twitter 的时间线。下面先看用户打开首页时究竟想看到什么。\n图 11-1 移动端信息流中的文字、图片和视频帖子 第一步　理解问题，确定设计范围 “动态流”可能指按时间排列的好友更新，也可能指挑选出来的热门内容。先请面试官描述一次典型的使用过程，弄清用户发什么、读什么，再决定后台要做多少工作。\n打开首页时，哪些帖子排在前面？ 候选人　要支持移动应用还是网页应用？\n面试官　两种客户端都要支持。\n候选人　最重要的功能是什么？\n面试官　用户能发布帖子，也能在自己的动态流里看到好友的帖子。\n候选人　帖子按发布时间倒序排列，还是按主题得分等规则排序？比如，亲密好友的帖子能否获得更高的分数？\n面试官　先按时间倒序排列，越新的帖子越靠前。\n这样就能暂时放下复杂的打分算法，集中考虑一条新帖子如何出现在每位好友的页面上。\n一条帖子可能影响多少个首页？ 候选人　一个用户最多可以有多少位好友？\n面试官　5,000 位。\n候选人　访问规模有多大？\n面试官　每天有 1,000 万活跃用户，即 1,000 万 DAU。\n候选人　帖子只有文字，还是也允许图片和视频？\n面试官　可以包含图片和视频等媒体文件。\n假设小林发了一张照片，小周稍后刷新首页。这两次操作给出了系统的两条主线。沿着小林的请求看，系统要保存帖子，并确定该把更新发给谁。沿着小周的请求看，系统得找到最新的帖子，再把作者信息和照片交给客户端。\n第二步　提出总体设计并达成共识 发布时，帖子写入缓存和数据库，同时进入可见好友的动态流。读取时，系统把来自不同好友的帖子汇集起来，按发布时间倒序展示。先确定这两种操作的接口，再分别看它们经过哪些组件。\n发帖和读取动态分别调用哪个接口？ 客户端通过 HTTP 接口发布状态、获取动态、添加好友。下面先看与这两条流程直接相关的两个接口。它们的路径相同，区别在于 HTTP 方法和请求参数。\n发布一条动态 要发布帖子，将向服务器发送一个 HTTP POST 请求。API 如下所示：\nPOST /v1/me/feed 参数：\ncontent：内容是帖子的文本。\nauth_token：它用于验证 API 请求。\n读取自己的动态流 用于检索动态流的 API 如下所示：\nGET /v1/me/feed 参数：\nauth_token：它用于验证 API 请求。 发布动态时，哪些服务会收到请求？ 图 11-2展示了发布动态流程的宏观设计。\n图 11-2 Web 服务器将发帖请求交给帖子、扇出与通知服务 用户：用户可以在浏览器或移动应用上查看动态流。用户通过 API 发布了内容为“Hello”的帖子：\n/v1/me/feed?content=Hello\u0026auth_token={auth_token} 负载均衡器选出一台 Web 服务器。它收到这条 Hello 后，把不同的工作交给三个内部服务。\n帖子服务负责保存原始内容，把帖子写进数据库和缓存。扇出服务负责让有权查看的好友在自己的动态流里找到这条帖子，并把结果放进缓存，方便以后读取。通知服务则负责提醒好友有新内容可看。即使好友关闭了推送通知，打开首页时依然可以查看动态。\n打开首页时，动态流怎样生成？ 在本节中，我们将讨论动态流在幕后是如何构建的。图 11-3展示了高层设计：\n图 11-3 获取信息流时，动态服务先读取缓存中的帖子 ID 用户打开首页，客户端就会请求 /v1/me/feed。负载均衡器先选一台 Web 服务器，Web 服务器再把请求交给动态流服务。\n动态流服务从缓存里取出这个用户应该看到的帖子 ID。这些 ID 像一份按时间排好的目录，告诉系统接下来要加载哪些内容。至于头像、正文和图片怎样补齐，后面会沿读取路径展开。\n第三步　深入设计 总体设计把发布和读取分成了两条路径。现在先从发帖时的权限检查讲起，看看新内容怎样进入好友的动态流，再回到读取时的缓存设计。\n发帖前怎样鉴权和限流？ 图 11-4 展示了发帖时的详细设计。图中许多组件已经介绍过，下面重点看 Web 服务器和扇出服务（Fanout Service）。\n图 11-4 在发布入口验证身份、限制频率，再分发给可见的好友 为什么要先检查发帖者？ 除了与客户端通信外，Web 服务器还执行身份验证和速率限制。只有使用有效 auth_token 登录的用户才被允许发帖。该系统限制用户在一定时间内发布的帖子数量，这对于防止垃圾信息和辱骂内容至关重要。\n一条帖子怎样分发给多位好友？ 扇出（fanout）描述的是从一个来源到多个接收者的分发过程。小林发一条帖子，小周和另外几百位好友都可能在各自首页看到它。系统究竟是在小林发帖时就把这些首页准备好，还是等每位好友打开首页时再去查？\n写时扇出，先准备好好友的动态流 写时扇出也叫推送模型。新帖子发布后，系统立即把它的 ID 加到各位好友的动态流缓存中。这样一来，好友几乎马上就能看到更新，读取时直接取出预先算好的结果，速度很快。\n代价集中在发帖的那一刻。好友很多时，光是查出好友列表、逐个更新缓存就要耗费大量时间和资源。一位热门作者的更新会引发集中的访问压力，这就是这里说的热点问题。还有一些好友很少登录，为他们提前准备的内容可能一次也用不上。\n读时扇出，等好友打开首页再汇总 读时扇出也叫拉取模型。小林发布后，系统先保存帖子。等小周打开首页时，服务才去取他关注的作者最近发布的内容，并汇集成一份动态流。\n这样既省去了给不活跃用户预计算的工作，也避免了热门作者一次发帖引起的大批缓存写入。代价是小周必须在刷新页面时等待系统完成汇总，读取会慢一些。\n哪些人适合推，哪些人适合拉？ 为了让大多数人的首页尽快打开，我们采用混合方式。普通用户发布时，系统主动把更新推到好友的动态流缓存。对于好友或关注者特别多的作者，等关注者刷新时再按需拉取，避免一次发帖拖垮系统。一致性哈希还可以把不同键的请求和数据分散到多台机器，缓解负载集中。\n一个扇出任务怎样执行？ 图 11-5 展示了推送模型的完整分工。接下来把好友名单和动态流缓存分开看，弄清为什么两者之间要加一条消息队列。\n图 11-5 从图数据库获取好友，再通过队列异步更新动态缓存 第一段，选人。 小林发帖后，好友关系决定初始名单，屏蔽和可见范围决定最后谁能收到。\n图 11-5a 扇出服务先确定可见范围，再生成分发任务。 第二段，分发。 例如小周和小陈都能看到小林的照片。工作进程会更新两份首页列表，但不必给每个人再存一次照片。\n图 11-5b 分发任务由后台执行，给每位接收者更新一份帖子索引。 先找出哪些好友可以看。 扇出服务从图数据库取出好友 ID。图数据库擅长表示好友关系，也适合做好友推荐，详见参考资料 [2]。再从用户缓存取出资料和设置，筛掉不该收到帖子的人。比如，小周把小林设为静音，或小林只向指定好友分享、对部分人隐藏了这条动态，都会影响最终名单。\n再把分发任务交给后台。 服务把筛选后的好友列表和新帖子的 ID 一同放入消息队列。工作进程取走任务，为每位接收者把新记录追加到动态流缓存。图 11-6 用 post_id 和 user_id 展示了这些对应关系。\n为什么表里只有 ID？ 如果每个好友的缓存都复制一份完整的作者资料和帖子正文，内存很快就会用完。这里只保留标识符，还可以配置每个用户最多保留多少条。多数人只看最近的更新，很少向下翻几千条，所以即使设了上限，缓存未命中的情况也相对少。\npost_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID\r读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。\n图 11-7 读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供 如图 11-7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取动态流。\n第 1–3 步，把请求送到动态流服务。 小周刷新首页，客户端请求 /v1/me/feed。负载均衡器选出一台 Web 服务器，再由它调用动态流服务。\n第 4–5 步，让每条记录都有可显示的内容。 服务先从小周的动态流缓存中取出按顺序排列的帖子 ID，再去用户缓存和帖子缓存找用户名、头像、正文和配图等信息。把只有 ID 的记录补成完整对象，这个过程也叫数据填充（hydration）。\n第 6 步，交给客户端展示。 服务把组装好的动态流序列化成 JSON 返回。客户端据此排版，并从 CDN 加载图片和视频。此时，小周才真正看到了小林发的照片。\n五类缓存分别存什么？ 缓存对动态流系统来说极其重要。我们将缓存层分为5个图层，如图 11-8所示。\n图 11-8 信息流、内容、社交图谱、行为和计数分别缓存 缓存 它回答的问题 存放的数据 动态流 这个首页要显示哪些帖子？ 按顺序排列的帖子 ID 内容 每条帖子具体写了什么？ 帖子数据，热门内容另放在热点缓存中 社交图谱 谁和谁是好友？ 关注和好友关系 用户操作 我给这条帖子点过赞吗？ 点赞、回复等行为记录 计数器 一共有多少人点赞？ 点赞数、回复数、关注数和粉丝数 最后两类容易混淆。按钮是否高亮取决于当前用户的操作记录，按钮旁边的数字则来自汇总计数。两者显示在同一处，回答的却是两个问题。\n第四步　收尾 回到开头的例子，小林发出照片时，系统保存了帖子，并把更新送到允许查看的好友那里。小周刷新首页时，系统再查出帖子 ID，补齐内容并返回页面。这两条路径合起来，就是完整的动态流系统。\n就像任何系统设计面试问题一样，没有完美的系统设计方式。每家公司都有其独特的限制，你必须设计一套符合这些限制的系统。理解设计和技术选择的权衡非常重要。如果剩下几分钟，你们可以讨论可扩展性的问题。为避免重复讨论，以下仅列出高层次的谈话要点。\n先讨论数据库怎样扩展。 单机配置还能提升多少，什么时候需要横向扩展？关系型数据库和 NoSQL 各自适合哪些数据？采用主从复制和只读副本后，读取新动态时能接受多大的不一致？如果继续分片，又该用什么键分区？\n再讨论整个系统的运行。 让 Web 层保持无状态，尽可能复用缓存，通过消息队列降低组件之间的依赖，并考虑跨数据中心部署。要判断这些改动有没有帮助，尤其值得跟踪高峰时段的 QPS，以及用户刷新首页后的等待时间。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考资料 [1] Facebook 动态消息的工作方式https://www.facebook.com/help/327131014036297/\r[2] Neo4j 如何推荐朋友的朋友http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx","headline":"第 11 章 · 设计新闻动态系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch11/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch11/","name":"第 11 章 · 设计新闻动态系统","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 11 章 · 设计新闻动态系统">
@@ -244,7 +242,7 @@ auth_token：它用于验证 API 请求。 发布动态时，哪些服务会收�
 图 11-5b 分发任务由后台执行，给每位接收者更新一份帖子索引。 先找出哪些好友可以看。 扇出服务从图数据库取出好友 ID。图数据库擅长表示好友关系，也适合做好友推荐，详见参考资料 [2]。再从用户缓存取出资料和设置，筛掉不该收到帖子的人。比如，小周把小林设为静音，或小林只向指定好友分享、对部分人隐藏了这条动态，都会影响最终名单。
 再把分发任务交给后台。 服务把筛选后的好友列表和新帖子的 ID 一同放入消息队列。工作进程取走任务，为每位接收者把新记录追加到动态流缓存。图 11-6 用 post_id 和 user_id 展示了这些对应关系。
 为什么表里只有 ID？ 如果每个好友的缓存都复制一份完整的作者资料和帖子正文，内存很快就会用完。这里只保留标识符，还可以配置每个用户最多保留多少条。多数人只看最近的更新，很少向下翻几千条，所以即使设了上限，缓存未命中的情况也相对少。
-post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID 读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。
+post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 图 11-6 信息流缓存中的帖子 ID 与用户 ID读取动态流时，怎样从一串 ID 拼出完整页面？ 图 11-7 展示了动态流检索的详细设计。
 图 11-7 读取列表后补齐用户和帖子信息，媒体资源由 CDN 提供 如图 11-7 所示，媒体内容（图片、视频等）存储在 CDN 中以实现快速检索。让我们看看客户如何获取动态流。
 第 1–3 步，把请求送到动态流服务。 小周刷新首页，客户端请求 /v1/me/feed。负载均衡器选出一台 Web 服务器，再由它调用动态流服务。
 第 4–5 步，让每条记录都有可显示的内容。 服务先从小周的动态流缓存中取出按顺序排列的帖子 ID，再去用户缓存和帖子缓存找用户名、头像、正文和配图等信息。把只有 ID 的记录补成完整对象，这个过程也叫数据填充（hydration）。
@@ -256,8 +254,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
 先讨论数据库怎样扩展。 单机配置还能提升多少，什么时候需要横向扩展？关系型数据库和 NoSQL 各自适合哪些数据？采用主从复制和只读副本后，读取新动态时能接受多大的不一致？如果继续分片，又该用什么键分区？
 再讨论整个系统的运行。 让 Web 层保持无状态，尽可能复用缓存，通过消息队列降低组件之间的依赖，并考虑跨数据中心部署。要判断这些改动有没有帮助，尤其值得跟踪高峰时段的 QPS，以及用户刷新首页后的等待时间。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] How News Feed Works
-[2] Friend of Friend recommendations Neo4j and SQL Sever">
+参考资料 [1] Facebook 动态消息的工作方式https://www.facebook.com/help/327131014036297/[2] Neo4j 如何推荐朋友的朋友http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -293,7 +290,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
-<link rel="stylesheet" href="/design-notes/case-reader.css?v=ac9f9b8824">
+<link rel="stylesheet" href="/design-notes/case-reader.css?v=40384cdb06">
 <script defer src="/design-notes/case-reader.js"></script>
 
 
@@ -315,7 +312,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=cb165068c6"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=9147ef428a"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -456,7 +453,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=cb165068c6" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=9147ef428a" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -469,7 +466,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=cb165068c6" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=9147ef428a" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -477,7 +474,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=cb165068c6" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=9147ef428a" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -485,7 +482,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=cb165068c6" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=9147ef428a" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -493,7 +490,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=cb165068c6" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=9147ef428a" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -501,7 +498,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=cb165068c6" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=9147ef428a" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -509,7 +506,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=cb165068c6" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=9147ef428a" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -517,7 +514,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=cb165068c6" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=9147ef428a" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -525,7 +522,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=cb165068c6" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=9147ef428a" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -533,7 +530,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=cb165068c6" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=9147ef428a" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -541,7 +538,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=cb165068c6" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=9147ef428a" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -549,7 +546,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=cb165068c6" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=9147ef428a" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -557,7 +554,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=cb165068c6" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=9147ef428a" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -565,7 +562,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=cb165068c6" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=9147ef428a" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -573,7 +570,7 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=cb165068c6" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=9147ef428a" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -720,6 +717,30 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
       <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
         class="td-shell-tree__link"
         id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch17/" title="第 17 章 · 设计附近的朋友功能"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch17"><span>第 17 章 · 设计附近的朋友功能</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch18/" title="第 18 章 · 设计 Google 地图"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch18"><span>第 18 章 · 设计 Google 地图</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch19/" title="第 19 章 · 设计分布式消息队列"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch19"><span>第 19 章 · 设计分布式消息队列</span></a>
       
     </div>
   </li></ul>
@@ -1422,10 +1443,12 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
 <p><strong>先讨论数据库怎样扩展。</strong> 单机配置还能提升多少，什么时候需要横向扩展？关系型数据库和 NoSQL 各自适合哪些数据？采用主从复制和只读副本后，读取新动态时能接受多大的不一致？如果继续分片，又该用什么键分区？</p>
 <p><strong>再讨论整个系统的运行。</strong> 让 Web 层保持无状态，尽可能复用缓存，通过消息队列降低组件之间的依赖，并考虑跨数据中心部署。要判断这些改动有没有帮助，尤其值得跟踪高峰时段的 QPS，以及用户刷新首页后的等待时间。</p>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-13">参考材料<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
+<h2 id="part-13">参考资料<a class="td-heading-self-link" href="#part-13" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.facebook.com/help/327131014036297/">How News Feed Works</a></p>
-<p><span id="ref-2">[2]</span> <a href="http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx">Friend of Friend recommendations Neo4j and SQL Sever</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Facebook 动态消息的工作方式<a href="https://www.facebook.com/help/327131014036297/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/help/327131014036297/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Neo4j 如何推荐朋友的朋友<a href="http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx" target="_blank" rel="noopener noreferrer">http://geekswithblogs.net/brendonpage/archive/2015/10/26/friend-of-friend-recommendations-with-neo4j.aspx</a></div></li>
+</ol>
 
 </div>
 
@@ -1852,8 +1875,8 @@ post_id user_id post_id user_id post_id user_id post_id user_id post_id user_id 
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.a94aa307857c1e4652cea5e4ebd4e475.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.68688e71ffeba6f7f9f841fab7fedd4f.json" data-td-body-bytes="3488364"
+     data-td-index-src="/design-notes/offline-search-index.zh.66142914c277cd533d2b4b8fc1255f2f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3eb0e8177ea9566939c61ffa9e92e99b.json" data-td-body-bytes="3646050"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

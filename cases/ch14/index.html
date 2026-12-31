@@ -187,19 +187,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 如果改做直播呢？ 直播一边录制一边播放，同样需要上传、编码和分发，但观众对延迟更敏感，因而可能需要不同的播放协议。数据本来就以小片段实时到达，对整段文件并行处理的需求相对较低。故障处理也要跟上直播节奏，不能让观众一直等着耗时的恢复操作。
 视频下架：侵犯版权、色情或其他非法行为的视频将被删除。有些可以被系统在上传过程中发现，而另一些则可能通过用户令牌发现。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] YouTube by the numbers
-[2] 2019 YouTube Demographics
-[3] Cloudfront Pricing
-[4] Netflix on AWS
-[5] Akamai homepage
-[6] Binary large object
-[7] Here’s What You Need to Know About Streaming Protocols
-[8] SVE: Distributed Video Processing at Facebook Scale
-[9] Weibo video processing architecture (in Chinese)
-[10] Delegate access with a shared access signature
-[11] YouTube scalability talk by early YouTube employee
-[12] Understanding the characteristics of internet short video sharing: A youtube-based measurement study.
-[13] Content Popularity for Open Connect">
+参考资料 [1] YouTube 的用户和使用量统计https://www.omnicoreagency.com/youtube-statistics/[2] YouTube 2019 年用户画像https://blog.hubspot.com/marketing/youtube-demographics[3] Amazon CloudFront 定价https://aws.amazon.com/cloudfront/pricing/[4] Netflix 在 AWS 上的架构实践https://aws.amazon.com/solutions/case-studies/netflix/[5] Akamai 内容分发网络https://www.akamai.com/[6] 二进制大对象 BLOBhttps://en.wikipedia.org/wiki/Binary_large_object[7] 流媒体传输协议概览https://www.dacast.com/blog/streaming-protocols/[8] Facebook 的分布式视频处理系统 SVEhttps://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf[9] 微博视频处理架构https://www.upyun.com/opentalk/399.html[10] 通过共享访问签名委派访问权限https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature[11] YouTube 早期工程师谈系统扩展https://www.youtube.com/watch?v=w5WVu624fY8[12] 基于 YouTube 测量的短视频分享特征研究https://arxiv.org/pdf/0707.3670.pdf[13] Netflix Open Connect 如何衡量内容热度https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch14/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch14/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch14/">
@@ -335,23 +323,11 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 如果改做直播呢？ 直播一边录制一边播放，同样需要上传、编码和分发，但观众对延迟更敏感，因而可能需要不同的播放协议。数据本来就以小片段实时到达，对整段文件并行处理的需求相对较低。故障处理也要跟上直播节奏，不能让观众一直等着耗时的恢复操作。
 视频下架：侵犯版权、色情或其他非法行为的视频将被删除。有些可以被系统在上传过程中发现，而另一些则可能通过用户令牌发现。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] YouTube by the numbers
-[2] 2019 YouTube Demographics
-[3] Cloudfront Pricing
-[4] Netflix on AWS
-[5] Akamai homepage
-[6] Binary large object
-[7] Here’s What You Need to Know About Streaming Protocols
-[8] SVE: Distributed Video Processing at Facebook Scale
-[9] Weibo video processing architecture (in Chinese)
-[10] Delegate access with a shared access signature
-[11] YouTube scalability talk by early YouTube employee
-[12] Understanding the characteristics of internet short video sharing: A youtube-based measurement study.
-[13] Content Popularity for Open Connect">
+参考资料 [1] YouTube 的用户和使用量统计https://www.omnicoreagency.com/youtube-statistics/[2] YouTube 2019 年用户画像https://blog.hubspot.com/marketing/youtube-demographics[3] Amazon CloudFront 定价https://aws.amazon.com/cloudfront/pricing/[4] Netflix 在 AWS 上的架构实践https://aws.amazon.com/solutions/case-studies/netflix/[5] Akamai 内容分发网络https://www.akamai.com/[6] 二进制大对象 BLOBhttps://en.wikipedia.org/wiki/Binary_large_object[7] 流媒体传输协议概览https://www.dacast.com/blog/streaming-protocols/[8] Facebook 的分布式视频处理系统 SVEhttps://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf[9] 微博视频处理架构https://www.upyun.com/opentalk/399.html[10] 通过共享访问签名委派访问权限https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature[11] YouTube 早期工程师谈系统扩展https://www.youtube.com/watch?v=w5WVu624fY8[12] 基于 YouTube 测量的短视频分享特征研究https://arxiv.org/pdf/0707.3670.pdf[13] Netflix Open Connect 如何衡量内容热度https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 14 章 · 设计 YouTube ByteByteGo · Design YouTube\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n从创作者上传到观众播放 在本章中，你被要求设计 YouTube。这个问题的答案也可以应用到其他面试问题上，比如设计像 Netflix 和 Hulu 这样的视频分享平台。图 14-1 显示了 YouTube 主页。\n图 14-1 视频首页中的搜索、推荐和播放入口示意 YouTube 看起来很简单：内容创作者上传视频，观众点击播放。真的有那么简单吗？其实没有。在这种简单之下，隐藏着许多复杂的技术。让我们来看看 2020 年 YouTube 的一些令人印象深刻的统计数据、人口统计和趣闻 [1] [2]。\n从用户和创作者的规模来看，YouTube 当时有 20 亿月活跃用户和 5,000 万名创作者，每天的视频观看量达到 50 亿次。在美国，73% 的成年人使用 YouTube。平台还提供 80 种语言版本。\n再看流量和收入。YouTube 占当时全球移动互联网流量的 37%。仅 2019 年全年，广告收入就达到 151 亿美元，比 2018 年增长 36%。\n从这些统计数据来看，我们知道 YouTube 庞大、全球化，并且赚了很多钱。\n第一步　理解问题，确定设计范围 如图 14-1 所示，除了观看视频之外，你还可以在 YouTube 上做更多事情。例如，评论、分享或点赞视频，将视频保存到播放列表，订阅频道等。在 45 或 60 分钟的面试中设计所有内容是不可能的。因此，提出问题以缩小适用范围非常重要。\n谁在看视频，每天看多久？ 候选人　最重要的功能是什么？\n面试官　用户可以上传视频，也可以观看视频。\n候选人　要支持哪些客户端？\n面试官　移动应用、网页浏览器和智能电视。\n候选人　每天有多少活跃用户？\n面试官　500 万人。\n候选人　平均每位用户每天使用多长时间？\n面试官　30 分钟。\n候选人　需要覆盖海外用户吗？\n面试官　需要，相当一部分用户分布在其他国家和地区。\n观看时长决定了要传输多少视频，观众的位置又决定了这些数据要传多远。再从上传者的角度看，同一段视频还可能要在好几种设备上播放。\n允许上传什么，哪些能力可以复用？ 候选人　要接受哪些分辨率的视频？\n面试官　大多数常见分辨率和格式都要支持。\n候选人　视频需要加密吗？\n面试官　需要。\n候选人　单个视频文件有没有大小限制？\n面试官　平台主要面向中小型视频，每个文件最大 1 GB。\n候选人　可以使用亚马逊、谷歌或微软现有的云基础设施吗？\n面试官　可以。对大多数公司来说，从头自建所有基础设施都不现实，建议优先利用已有的云服务。\n因此，后面会把上传和播放分开设计。上传者关心文件能多快传完，观众关心不同网络和设备上的播放体验。把双方的需求放在一起，就得到以下设计目标。\n对上传者，视频要尽快传完。对观众，移动应用、浏览器和智能电视都要能流畅播放，并允许调整画质。支撑这两条路径的基础设施还要尽可能节省成本，同时满足高可用性、可扩展性和可靠性要求。\n粗略估算 以下估算依赖一组简化假设，开始计算前应先和面试官确认。尤其要把每天新增的视频量和每天播放的视频量分开。\n上传占用多少空间？ 假设每天有 500 万活跃用户，其中 10% 的人每天上传 1 个视频，每个视频平均 300 MB。一天就新增 50 万个视频，原始文件约占 500 万 × 10% × 300 MB = 150 TB。\n分发要花多少钱？ 再假设每人每天观看 5 个视频，平均每个传输 0.3 GB。即使同一份视频被反复播放，每次分发仍会产生传输费用。按图 14-2 的 Amazon CloudFront 示例 [3]，假设全部流量都在美国，平均每 GB 收费 0.02 美元。\n一天播放约 2,500 万次，传输量约 750 万 GB。只计算播放流量，费用就达到 500 万 × 5 × 0.3 GB × 0.02 美元/GB = 150,000 美元/天。这里用的是例题的价格假设，实际账单还取决于地区和用量。\n从粗略的成本估算来看，我们知道从 CDN 提供视频费用很高。尽管云服务提供商愿意大幅降低大客户的 CDN 成本，但成本仍然相当可观。我们将深入探讨降低加元成本的方法。\n图 14-2 原文中的 CloudFront 月流量分档，每格为当时的美元每 GB 价格 第二步　提出总体设计并达成共识 正如之前所讨论的，面试官建议利用现有的云服务，而不是从零开始构建一切。CDN 和 blob 存储是我们将利用的云服务。有些读者可能会问，为什么不自己动手建造一切呢？原因如下：\n系统设计面试并不是从零开始构建一切。在有限的时间内，选择合适的技术来正确完成工作比详细解释技术如何工作更重要。比如，提到用来存储源视频的 blob 存储就足够了。谈论 blob 存储的详细设计可能有点过头了。\n自建能大规模扩展的对象存储和内容分发网络（CDN），成本都很高。前者负责保存文件，后者负责把内容分发到靠近观众的位置。即使是大公司，也经常复用现有基础设施。书中举的例子是 Netflix 使用亚马逊云服务 [4]，Facebook 使用 Akamai 的 CDN [5]。\n在高层面上，系统由三个组成部分组成（见图 14-3）。\n图 14-3 客户端向 CDN 请求视频，其他业务请求交给 API 层 用户可以从电脑、手机或智能电视打开 YouTube。浏览推荐、注册账号、申请上传地址，以及更新数据库和缓存里的视频资料，这些请求都由 API 服务器处理。等到用户按下播放键，大量的视频数据则从 CDN 直接流向设备。\n结合前面确定的需求，我们依次看两条流程。先跟着创作者上传一段视频，看看系统怎样把它处理成可播放的版本。然后换到观众一侧，看看视频怎样通过网络连续播放。\n视频上传流程 图 14-4 展示了视频上传的高级设计。\n图 14-4 原片、转码产物与元数据分别存储，通过完成事件联系起来 它由以下组成部分组成：\n用户：用户在电脑、手机或智能电视等设备上观看 YouTube。\n负载均衡器：负载均衡器在 API 服务器之间均匀分配请求。\nAPI 服务器：所有用户请求都通过 API 服务器，视频流除外。\n元数据库：视频元数据存储在元数据库中。它被分片并复制，以满足性能和高可用性需求。\n元数据缓存：为提升性能，视频元数据和用户对象被缓存。\n原始存储：blob 存储系统用于存储原始视频。维基百科中关于 blob 存储的一段引文显示：“二进制大型对象（BLOB）是作为单一实体存储在数据库管理系统中的二进制数据集合”[6]。\n转码服务器根据目标设备和可用带宽，把原始视频处理成不同编码、分辨率和码率的版本，再按播放协议的要求组织视频片段。\n转码存储：这是一种存储转码视频文件的 blob 存储。\n视频缓存在 CDN 中。当你点击播放按钮时，视频会从 CDN 中流式传输。\n完成队列：这是一个消息队列，用于存储有关视频转码完成事件的信息。\n完成处理程序：由一组工作程序组成，用于从完成队列中提取事件数据并更新元数据缓存和数据库。\n现在假设你刚选好一个视频，按下了“上传”。客户端有两件可以同时推进的工作。路径 A 上传实际的视频文件，路径 B 提交描述这个视频的元数据，包括视频 URL、大小、分辨率、格式和上传者信息等。\n路径 A　视频文件怎样变成可播放的内容？ 图 14-5 转码结束后，一路分发文件，另一路处理完成事件 跟着视频文件看。 从转码服务器出来的是多个画质版本。观众切换清晰度时，实际取回的是相应版本的视频片段。\n图 14-5a 文件路径，转码结果通过存储和 CDN 到达播放设备。 跟着完成事件看。 事件只需要告诉后台哪项转码已经结束。工作进程据此更新播放状态，这条路径不需要再次搬运大文件。\n图 14-5b 完成事件路径，工作进程将可播放状态同步到数据库和缓存。 图 14-5 的起点是原始存储。视频上传到这里以后，转码服务器取回原文件，开始生成适配不同设备的版本。转码完成时，流程分成两条可以并行推进的分支。\n一条分支搬运视频。 转码后的文件先进入专门的存储，再分发到 CDN。观众点击播放时，设备就可以从离自己较近的节点读取视频。\n另一条分支更新状态。 转码服务把完成事件放进完成队列。完成处理程序由一组工作进程组成，它们不断从队列领取事件，把最新状态写入元数据库并同步更新缓存。\n最后，服务器通知上传者的客户端，视频已成功上传并准备好播放。这里区分了两个时刻，原文件上传结束时转码可能还在进行，只有后续处理完成，才可以告诉用户视频已经就绪。\n路径 B　视频资料怎样与文件上传同步进行？ 在文件上传到原始存储时，客户端并行发送请求以更新视频元数据，如图 14-6 所示。请求包含视频元数据，包括文件名、大小、格式等。API 服务器会更新元数据缓存和数据库。\n图 14-6 用户提交元数据，API 层更新缓存和数据库 视频流式播放 每当你在 YouTube 上观看视频时，它通常会立即开始流媒体播放，你不必等到整个视频下载完毕。下载意味着整个视频被复制到你的设备，而流媒体则意味着你的设备持续接收来自远程源视频的视频流。当你观看流媒体视频时，客户端会一次加载少量数据，这样你可以立即且持续地观看视频。\n在讨论视频流流之前，让我们先看看一个重要概念：流媒体协议。这是一种标准化的方式，用于控制视频流数据传输。流行的流媒体协议包括：\nMPEG-DASH 中，MPEG 指动态图像专家组，DASH 指基于 HTTP 的动态自适应流媒体传输。 HLS 是 HTTP Live Streaming 的缩写，也通过 HTTP 传输媒体片段。 HDS 是 Adobe 提出的 HTTP Dynamic Streaming，即 HTTP 动态流媒体技术。 你不需要完全理解甚至记住那些流式协议名称，因为它们是低层次细节，需要特定的领域知识。这里重要的是要明白，不同的流媒体协议支持不同的视频编码和播放播放器。当我们设计视频流媒体服务时，必须选择合适的流媒体协议来支持我们的使用场景。想了解更多关于流式协议的信息，这里有一篇非常优秀的文章[7]。\n视频直接从 CDN 进行流媒体传输。离你最近的边缘服务器将传输视频。因此，延迟非常低。图 14-7 展示了视频流媒体的高水平设计。\n图 14-7 手机、电脑或电视向附近的 CDN 节点请求媒体流 第三步　深入设计 在高层设计中，整个系统被分为两部分：视频上传流程和视频流流程。在本节中，我们将通过重要优化对这两种流程进行优化，并介绍错误处理机制。\n为什么上传后还需要转码？ 当你录制视频时，设备（通常是手机或相机）会给视频文件赋予特定的格式。如果你希望视频在其他设备上流畅播放，必须将视频编码为兼容的比特率和格式。比特率是比特随时间被处理的速率。更高的码率通常意味着更高的视频质量。高码率流需要更多的处理能力和快速的互联网速度。\n视频转码之所以重要，有以下原因：\n原始视频会占用大量存储空间。一段长达一小时、以每秒 60 帧录制的高清视频可能占用几百 GB 的空间。\n许多设备和浏览器只支持特定类型的视频格式。因此，出于兼容性考虑，将视频编码成不同格式非常重要。\n为了确保用户在保持流畅播放的同时观看高质量视频，建议向网络带宽较高的用户提供高分辨率视频，向带宽较低的用户提供低分辨率视频。\n网络状况可能会变化，尤其是在移动设备上。为了确保视频能够连续播放，根据网络状况自动或手动切换视频质量对于流畅的用户体验至关重要。\n目前有多种编码格式可供选择;然而，大多数都包含两个部分：\n容器：这就像一个篮子，里面装着视频文件、音频和元数据。你可以通过文件扩展名（如 .avi、.mov 或 .mp4）来判断容器格式。\n编解码器：这些是压缩和解压算法，旨在缩小视频大小同时保持视频质量。最常用的视频编解码器是 H.264、VP9 和 HEVC。\n用有向无环图组织转码任务 转码视频计算量高且耗时。此外，不同的内容创作者可能有不同的视频处理需求。例如，有些内容创作者要求在视频顶部加水印，有些则自行提供缩略图，有些上传高清视频，而另一些则不要求。\n为了支持不同的视频处理流水线并保持高度并行性，重要的是增加一定程度的抽象，并让客户端程序员自行定义要执行哪些任务。例如，Facebook 的流媒体视频引擎采用了有向无环图（DAG）编程模型，该模型将任务分阶段定义，以便它们可以顺序或并行执行 [8]。在我们的设计中，我们采用类似的 DAG 模型以实现灵活性和并行性。图 14-8 表示用于视频转码的 DAG。\n图 14-8 将原片拆为视频、音频与元数据，处理后再合成 在图 14-8 中，原始视频被分为视频、音频和元数据。以下是一些可以应用于视频文件的任务：\n检查：确保视频质量良好且无畸形。\n视频编码：视频会被转换以支持不同的分辨率、编码格式、码率等。图 14-9 展示了视频编码文件的示例。\n缩略图。缩略图可以由用户上传，也可以由系统自动生成。\n水印：覆盖在视频顶部的图像叠加层包含关于你视频的识别信息。\n图 14-9 同一原片可生成从 360p 到 4K 的多个输出版本 视频转码架构 利用云服务的拟议视频转码架构如图 14-10 所示。\n图 14-10 云端转码流程中的六个主要组件 该架构包含六个主要组件：预处理器、DAG 调度器、资源管理器、工作进程、临时存储以及作为输出的编码视频。让我们仔细看看每个组成部分。\n预处理器 图 14-11 预处理器位于整个转码流程的起点 预处理器先处理视频分段，再根据配置生成任务依赖图，同时还要缓存分段并保存可供重试的数据。\n按画面组分段。 一组按特定顺序排列的视频帧称为画面组（GOP）。切分时要让片段边界与 GOP 对齐，这样，通常只有几秒钟的片段就能作为独立单元处理。部分旧版移动设备或浏览器无法自行分段，预处理器就要在服务端替它们完成这一步。\n生成任务依赖图。 预处理器读取客户端开发者编写的配置文件，生成 DAG。图 14-12 把它简化成两个节点和一条边，用来说明一项任务怎样依赖另一项任务。\n图 14-12 下载任务完成后，转码任务才能取得输入 此 DAG 表示由以下两个配置文件生成（见图 14-13）：\n图 14-13 两个任务的配置及输入输出关系，依据文献 [9] 重绘 缓存分段并保留重试数据。 预处理器缓存分段后的视频，同时把 GOP 和元数据写入临时存储。这样，即使一次编码失败，系统也能利用已保存的输入重新执行，无须从头上传整段视频。\n调度器 图 14-14 DAG 调度器读取任务依赖，准备可执行阶段 DAG 调度器将 DAG 图拆分为任务阶段，并将其放入资源管理器中的任务队列中。图 14-15 展示了 DAG 调度器工作原理的示例。\n图 14-15 视频和音频分支各自展开，视频编码与缩略图可以并行 沿图 14-15 从左向右看，第一阶段先分离出视频、音频和元数据三路内容。到了第二阶段，视频分支又拆成视频编码和生成缩略图两项任务，音频分支则可以同时进行音频编码。只要各自依赖的输入已经准备好，这些任务就能并行执行。\n资源管理器 图 14-16 资源管理器为就绪任务匹配合适的工作进程 图 14-17 里的资源管理器要同时回答三个问题。还有什么工作没做？谁有能力接手？哪些任务正在运行？为此，它维护三个队列和一个任务调度器。\n任务队列按优先级保存待执行的任务。 工作进程队列按优先级记录各个工作进程的资源使用情况，供调度器挑选。 运行队列记录已经开始的任务，以及每个任务目前由哪个进程执行。 任务调度器根据前两个队列选出合适的任务和进程，安排执行后，再用第三个队列跟踪进展。\n图 14-17 调度器从两个优先队列选取任务与执行者，并维护运行记录 调度器先从任务队列挑出优先级最高的任务，再到工作进程队列中寻找最适合执行它的空闲进程。选定之后，调度器通知这个进程开始工作。\n任务一旦启动，调度器就把任务与执行它的进程配成一对，记录在运行队列里。这样，资源管理器随时能查到“哪台机器正在处理哪一段视频”。等任务完成，再把这条运行记录移除。\n谁来执行具体的处理任务？ 图 14-18 工作进程实际执行 DAG 定义的任务 工作进程运行 DAG 中定义的任务。不同的工作进程可能执行不同的任务，如图 14-19 所示。\n图 14-19 水印、编码、缩略图和合成各有专门的处理进程 中间结果和最终视频放在哪里？ 图 14-20 预处理器和工作进程共享中间结果 这里使用多个存储系统。存储系统的选择取决于数据类型、数据大小、访问频率、数据寿命等因素。例如，元数据经常被工作进程访问，且数据大小通常较小。因此，将元数据缓存在内存中是个好主意。对于视频或音频数据，我们会将它们存放在 blob 存储中。在相应的视频处理完成后，临时存储中的数据会被释放出来。\n输出编码后的视频 图 14-21 编码完成后生成可供分发的视频文件 编码视频是编码流程的最终输出。这里有一个输出示例：funny_720p.mp4。\n系统优化 此时，你应该对视频上传流程、视频流流程和视频转码有充分了解。接下来，我们将通过优化系统进行优化，包括速度、安全性和成本节约。\n把视频切成小段并行上传 把整个视频作为一个整体上传效率很低。我们可以按共和党阵营将视频拆分成更小的部分，如图 14-22 所示。\n图 14-22 沿 GOP 边界将原片拆成多个片段 这使得上一次上传失败时可以快速恢复上传。客户端可以实现由 GOP 分割视频文件的工作，以提升上传速度，如图 14-23 所示。\n图 14-23 客户端同时把多个图像组传给原始存储 让上传中心靠近用户 提升上传速度的另一种方法是在全球各地设立多个上传中心（见图 14-24）。美国用户可以向北美上传中心上传视频，中国用户则可以向亚洲上传中心上传视频。为此，我们使用 CDN 作为上传中心。\n图 14-24 北美、南美、欧洲和亚洲各自提供就近上传入口 让不同处理阶段同时工作 实现低延迟需要大量努力。另一种优化是构建松耦合系统并实现高并行性。\n我们的设计需要一些修改以实现高并行度。让我们聚焦一下视频从原始存储传输到 CDN 的流程。流量如图 14-25 所示，显示输出依赖于前一步的输入。这种依赖使得并行处理变得困难。\n图 14-25 下载、编码、上传三个模块直接相连 图 14-26 在处理阶段之间加入了消息队列。以前，编码模块要同步等待下载模块交出结果。现在，每下载好一个片段，下载模块就可以把就绪事件放入队列，编码进程则从中领取已经准备好的任务。\n同一个片段仍然要先下载才能编码。并行发生在不同片段之间，例如第二段还在下载时，第一段已经可以开始编码。只要队列里有足够多的就绪任务，多个编码进程也能同时工作。\n图 14-26 队列连接各处理模块，让不同片段在不同阶段同时推进 用预签名 URL 控制上传权限 安全性是任何产品最重要的方面之一。为确保只有授权用户将视频上传到正确的位置，我们引入了预签名的 URL，如图 14-27 所示。\n图 14-27 先向 API 申请指定位置的上传地址，再向对象存储发送文件 客户端先向 API 服务器发送 HTTP 请求，申请上传指定对象的权限。服务器把授权写进一个有时效的地址，作为响应返回给客户端。客户端拿到地址以后，就可以直接把视频上传到指定的存储位置。\nAmazon S3 把这样的地址叫作预签名 URL。其他云厂商也提供类似能力，例如 Microsoft Azure Blob 存储使用的名称是共享访问签名 [10]。\n如何保护创作者的视频内容？ 许多内容创作者不愿意在网上发布视频，因为他们担心自己的原创视频会被盗用。为了保护受版权保护的视频，我们可以采取以下三种安全措施之一：\n数字版权管理（DRM）系统：三大主要 DRM 系统是 Apple FairPlay、Google Widevine 和 Microsoft PlayReady。\nAES 加密：你可以对视频进行加密并配置授权策略。加密后的视频将在播放时被解密。这确保只有授权用户才能观看加密视频。\n视觉水印：这是覆盖在视频上方的图像叠加层，包含视频的识别信息。它可以是你的公司标志或公司名称。\n怎样控制视频分发成本？ CDN 是我们系统中至关重要的组成部分。它确保全球范围内的快速视频传输。然而，从初步计算来看，我们知道 CDN 成本很高，尤其是在数据量较大的情况下。我们如何降低成本？\n以往研究表明，YouTube 视频流遵循长尾分布[11][12]。这意味着少数热门视频被频繁访问，但许多视频几乎没有观众。基于这一观察，我们实施了一些优化：\n图 14-28 给出了一种按热度分配存储和流量的办法。最热门的视频由 CDN 就近分发，其他访问量较小的视频则直接从大容量视频存储服务器提供。\n图 14-28 热门视频从 CDN 分发，长尾内容从视频服务器读取 对于较不热门的内容，我们可能不需要存储许多编码版本的视频。短视频可以按需编码。\n有些视频仅在某些地区受欢迎。无需将这些视频分发到其他地区。\n像 Netflix 一样搭建自己的 CDN，并与互联网服务提供商（ISP）合作。构建你的 CDN 是一个庞大的项目;不过，这对大型流媒体公司来说可能有道理。ISP 可以是 Comcast、AT\u0026T、Verizon 或其他互联网服务提供商。ISP 遍布全球，且与用户距离很近。通过与 ISP 合作，你可以提升观看体验并降低带宽费用。\n所有这些优化都是基于内容受欢迎程度、用户访问模式、视频尺寸等。在进行任何优化之前，分析历史浏览模式非常重要。以下是关于这个话题的一些有趣文章：[12] [13]。\n错误处理 对于大型系统来说，系统错误是不可避免的。要构建高度容错的系统，我们必须优雅地处理错误并迅速恢复。存在两种类型的错误：\n可恢复错误。对于可恢复的错误，比如视频片段未能转码，一般思路是重复尝试该操作几次。如果任务持续失败且系统认为无法恢复，则会向客户端返回一个正确的错误代码。\n无法恢复的错误。对于无法恢复的错误，例如视频格式畸形，系统会停止与视频相关的运行任务，并将正确的错误代码返回给客户端。\n每个系统组件的典型错误由以下操作手册涵盖：\n出现问题的环节 怎样继续处理 上传或转码暂时失败 上传失败时先做有限次数的重试，转码失败则重新执行相应任务。 客户端无法分段 旧客户端如果不能按 GOP 边界切分，就上传整个文件，让服务器完成分段。 预处理器或 DAG 调度器出错 预处理器失败时重新生成 DAG，调度器失败时重新调度任务。 资源管理器队列或工作进程不可用 队列故障时启用副本。进程故障时，把任务交给新的工作进程重试。 API 服务器下线 API 层无状态，请求可以改由另一台服务器接手。 元数据缓存节点下线 从其他副本读取，并启动新节点替换故障节点。 元数据库主节点故障 从副本中选出新的主节点，恢复写入。 元数据库从节点故障 先改从其他副本读取，再启动一台数据库服务器替换故障节点。 第四步　收尾 在本章中，我们介绍了像 YouTube 这样的视频流媒体服务的架构设计。如果面试结束时有额外时间，以下是一些补充点：\n扩展 API 层：由于 API 服务器是无状态的，可以轻松地横向扩展 API 层。\n扩展数据库：你可以讨论数据库复制和分片。\n如果改做直播呢？ 直播一边录制一边播放，同样需要上传、编码和分发，但观众对延迟更敏感，因而可能需要不同的播放协议。数据本来就以小片段实时到达，对整段文件并行处理的需求相对较低。故障处理也要跟上直播节奏，不能让观众一直等着耗时的恢复操作。\n视频下架：侵犯版权、色情或其他非法行为的视频将被删除。有些可以被系统在上传过程中发现，而另一些则可能通过用户令牌发现。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 [1] YouTube by the numbers\n[2] 2019 YouTube Demographics\n[3] Cloudfront Pricing\n[4] Netflix on AWS\n[5] Akamai homepage\n[6] Binary large object\n[7] Here’s What You Need to Know About Streaming Protocols\n[8] SVE: Distributed Video Processing at Facebook Scale\n[9] Weibo video processing architecture (in Chinese)\n[10] Delegate access with a shared access signature\n[11] YouTube scalability talk by early YouTube employee\n[12] Understanding the characteristics of internet short video sharing: A youtube-based measurement study.\n[13] Content Popularity for Open Connect","headline":"第 14 章 · 设计 YouTube","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch14/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch14/","name":"第 14 章 · 设计 YouTube","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 14 章 · 设计 YouTube ByteByteGo · Design YouTube\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n从创作者上传到观众播放 在本章中，你被要求设计 YouTube。这个问题的答案也可以应用到其他面试问题上，比如设计像 Netflix 和 Hulu 这样的视频分享平台。图 14-1 显示了 YouTube 主页。\n图 14-1 视频首页中的搜索、推荐和播放入口示意 YouTube 看起来很简单：内容创作者上传视频，观众点击播放。真的有那么简单吗？其实没有。在这种简单之下，隐藏着许多复杂的技术。让我们来看看 2020 年 YouTube 的一些令人印象深刻的统计数据、人口统计和趣闻 [1] [2]。\n从用户和创作者的规模来看，YouTube 当时有 20 亿月活跃用户和 5,000 万名创作者，每天的视频观看量达到 50 亿次。在美国，73% 的成年人使用 YouTube。平台还提供 80 种语言版本。\n再看流量和收入。YouTube 占当时全球移动互联网流量的 37%。仅 2019 年全年，广告收入就达到 151 亿美元，比 2018 年增长 36%。\n从这些统计数据来看，我们知道 YouTube 庞大、全球化，并且赚了很多钱。\n第一步　理解问题，确定设计范围 如图 14-1 所示，除了观看视频之外，你还可以在 YouTube 上做更多事情。例如，评论、分享或点赞视频，将视频保存到播放列表，订阅频道等。在 45 或 60 分钟的面试中设计所有内容是不可能的。因此，提出问题以缩小适用范围非常重要。\n谁在看视频，每天看多久？ 候选人　最重要的功能是什么？\n面试官　用户可以上传视频，也可以观看视频。\n候选人　要支持哪些客户端？\n面试官　移动应用、网页浏览器和智能电视。\n候选人　每天有多少活跃用户？\n面试官　500 万人。\n候选人　平均每位用户每天使用多长时间？\n面试官　30 分钟。\n候选人　需要覆盖海外用户吗？\n面试官　需要，相当一部分用户分布在其他国家和地区。\n观看时长决定了要传输多少视频，观众的位置又决定了这些数据要传多远。再从上传者的角度看，同一段视频还可能要在好几种设备上播放。\n允许上传什么，哪些能力可以复用？ 候选人　要接受哪些分辨率的视频？\n面试官　大多数常见分辨率和格式都要支持。\n候选人　视频需要加密吗？\n面试官　需要。\n候选人　单个视频文件有没有大小限制？\n面试官　平台主要面向中小型视频，每个文件最大 1 GB。\n候选人　可以使用亚马逊、谷歌或微软现有的云基础设施吗？\n面试官　可以。对大多数公司来说，从头自建所有基础设施都不现实，建议优先利用已有的云服务。\n因此，后面会把上传和播放分开设计。上传者关心文件能多快传完，观众关心不同网络和设备上的播放体验。把双方的需求放在一起，就得到以下设计目标。\n对上传者，视频要尽快传完。对观众，移动应用、浏览器和智能电视都要能流畅播放，并允许调整画质。支撑这两条路径的基础设施还要尽可能节省成本，同时满足高可用性、可扩展性和可靠性要求。\n粗略估算 以下估算依赖一组简化假设，开始计算前应先和面试官确认。尤其要把每天新增的视频量和每天播放的视频量分开。\n上传占用多少空间？ 假设每天有 500 万活跃用户，其中 10% 的人每天上传 1 个视频，每个视频平均 300 MB。一天就新增 50 万个视频，原始文件约占 500 万 × 10% × 300 MB = 150 TB。\n分发要花多少钱？ 再假设每人每天观看 5 个视频，平均每个传输 0.3 GB。即使同一份视频被反复播放，每次分发仍会产生传输费用。按图 14-2 的 Amazon CloudFront 示例 [3]，假设全部流量都在美国，平均每 GB 收费 0.02 美元。\n一天播放约 2,500 万次，传输量约 750 万 GB。只计算播放流量，费用就达到 500 万 × 5 × 0.3 GB × 0.02 美元/GB = 150,000 美元/天。这里用的是例题的价格假设，实际账单还取决于地区和用量。\n从粗略的成本估算来看，我们知道从 CDN 提供视频费用很高。尽管云服务提供商愿意大幅降低大客户的 CDN 成本，但成本仍然相当可观。我们将深入探讨降低加元成本的方法。\n图 14-2 原文中的 CloudFront 月流量分档，每格为当时的美元每 GB 价格 第二步　提出总体设计并达成共识 正如之前所讨论的，面试官建议利用现有的云服务，而不是从零开始构建一切。CDN 和 blob 存储是我们将利用的云服务。有些读者可能会问，为什么不自己动手建造一切呢？原因如下：\n系统设计面试并不是从零开始构建一切。在有限的时间内，选择合适的技术来正确完成工作比详细解释技术如何工作更重要。比如，提到用来存储源视频的 blob 存储就足够了。谈论 blob 存储的详细设计可能有点过头了。\n自建能大规模扩展的对象存储和内容分发网络（CDN），成本都很高。前者负责保存文件，后者负责把内容分发到靠近观众的位置。即使是大公司，也经常复用现有基础设施。书中举的例子是 Netflix 使用亚马逊云服务 [4]，Facebook 使用 Akamai 的 CDN [5]。\n在高层面上，系统由三个组成部分组成（见图 14-3）。\n图 14-3 客户端向 CDN 请求视频，其他业务请求交给 API 层 用户可以从电脑、手机或智能电视打开 YouTube。浏览推荐、注册账号、申请上传地址，以及更新数据库和缓存里的视频资料，这些请求都由 API 服务器处理。等到用户按下播放键，大量的视频数据则从 CDN 直接流向设备。\n结合前面确定的需求，我们依次看两条流程。先跟着创作者上传一段视频，看看系统怎样把它处理成可播放的版本。然后换到观众一侧，看看视频怎样通过网络连续播放。\n视频上传流程 图 14-4 展示了视频上传的高级设计。\n图 14-4 原片、转码产物与元数据分别存储，通过完成事件联系起来 它由以下组成部分组成：\n用户：用户在电脑、手机或智能电视等设备上观看 YouTube。\n负载均衡器：负载均衡器在 API 服务器之间均匀分配请求。\nAPI 服务器：所有用户请求都通过 API 服务器，视频流除外。\n元数据库：视频元数据存储在元数据库中。它被分片并复制，以满足性能和高可用性需求。\n元数据缓存：为提升性能，视频元数据和用户对象被缓存。\n原始存储：blob 存储系统用于存储原始视频。维基百科中关于 blob 存储的一段引文显示：“二进制大型对象（BLOB）是作为单一实体存储在数据库管理系统中的二进制数据集合”[6]。\n转码服务器根据目标设备和可用带宽，把原始视频处理成不同编码、分辨率和码率的版本，再按播放协议的要求组织视频片段。\n转码存储：这是一种存储转码视频文件的 blob 存储。\n视频缓存在 CDN 中。当你点击播放按钮时，视频会从 CDN 中流式传输。\n完成队列：这是一个消息队列，用于存储有关视频转码完成事件的信息。\n完成处理程序：由一组工作程序组成，用于从完成队列中提取事件数据并更新元数据缓存和数据库。\n现在假设你刚选好一个视频，按下了“上传”。客户端有两件可以同时推进的工作。路径 A 上传实际的视频文件，路径 B 提交描述这个视频的元数据，包括视频 URL、大小、分辨率、格式和上传者信息等。\n路径 A　视频文件怎样变成可播放的内容？ 图 14-5 转码结束后，一路分发文件，另一路处理完成事件 跟着视频文件看。 从转码服务器出来的是多个画质版本。观众切换清晰度时，实际取回的是相应版本的视频片段。\n图 14-5a 文件路径，转码结果通过存储和 CDN 到达播放设备。 跟着完成事件看。 事件只需要告诉后台哪项转码已经结束。工作进程据此更新播放状态，这条路径不需要再次搬运大文件。\n图 14-5b 完成事件路径，工作进程将可播放状态同步到数据库和缓存。 图 14-5 的起点是原始存储。视频上传到这里以后，转码服务器取回原文件，开始生成适配不同设备的版本。转码完成时，流程分成两条可以并行推进的分支。\n一条分支搬运视频。 转码后的文件先进入专门的存储，再分发到 CDN。观众点击播放时，设备就可以从离自己较近的节点读取视频。\n另一条分支更新状态。 转码服务把完成事件放进完成队列。完成处理程序由一组工作进程组成，它们不断从队列领取事件，把最新状态写入元数据库并同步更新缓存。\n最后，服务器通知上传者的客户端，视频已成功上传并准备好播放。这里区分了两个时刻，原文件上传结束时转码可能还在进行，只有后续处理完成，才可以告诉用户视频已经就绪。\n路径 B　视频资料怎样与文件上传同步进行？ 在文件上传到原始存储时，客户端并行发送请求以更新视频元数据，如图 14-6 所示。请求包含视频元数据，包括文件名、大小、格式等。API 服务器会更新元数据缓存和数据库。\n图 14-6 用户提交元数据，API 层更新缓存和数据库 视频流式播放 每当你在 YouTube 上观看视频时，它通常会立即开始流媒体播放，你不必等到整个视频下载完毕。下载意味着整个视频被复制到你的设备，而流媒体则意味着你的设备持续接收来自远程源视频的视频流。当你观看流媒体视频时，客户端会一次加载少量数据，这样你可以立即且持续地观看视频。\n在讨论视频流流之前，让我们先看看一个重要概念：流媒体协议。这是一种标准化的方式，用于控制视频流数据传输。流行的流媒体协议包括：\nMPEG-DASH 中，MPEG 指动态图像专家组，DASH 指基于 HTTP 的动态自适应流媒体传输。 HLS 是 HTTP Live Streaming 的缩写，也通过 HTTP 传输媒体片段。 HDS 是 Adobe 提出的 HTTP Dynamic Streaming，即 HTTP 动态流媒体技术。 你不需要完全理解甚至记住那些流式协议名称，因为它们是低层次细节，需要特定的领域知识。这里重要的是要明白，不同的流媒体协议支持不同的视频编码和播放播放器。当我们设计视频流媒体服务时，必须选择合适的流媒体协议来支持我们的使用场景。想了解更多关于流式协议的信息，这里有一篇非常优秀的文章[7]。\n视频直接从 CDN 进行流媒体传输。离你最近的边缘服务器将传输视频。因此，延迟非常低。图 14-7 展示了视频流媒体的高水平设计。\n图 14-7 手机、电脑或电视向附近的 CDN 节点请求媒体流 第三步　深入设计 在高层设计中，整个系统被分为两部分：视频上传流程和视频流流程。在本节中，我们将通过重要优化对这两种流程进行优化，并介绍错误处理机制。\n为什么上传后还需要转码？ 当你录制视频时，设备（通常是手机或相机）会给视频文件赋予特定的格式。如果你希望视频在其他设备上流畅播放，必须将视频编码为兼容的比特率和格式。比特率是比特随时间被处理的速率。更高的码率通常意味着更高的视频质量。高码率流需要更多的处理能力和快速的互联网速度。\n视频转码之所以重要，有以下原因：\n原始视频会占用大量存储空间。一段长达一小时、以每秒 60 帧录制的高清视频可能占用几百 GB 的空间。\n许多设备和浏览器只支持特定类型的视频格式。因此，出于兼容性考虑，将视频编码成不同格式非常重要。\n为了确保用户在保持流畅播放的同时观看高质量视频，建议向网络带宽较高的用户提供高分辨率视频，向带宽较低的用户提供低分辨率视频。\n网络状况可能会变化，尤其是在移动设备上。为了确保视频能够连续播放，根据网络状况自动或手动切换视频质量对于流畅的用户体验至关重要。\n目前有多种编码格式可供选择;然而，大多数都包含两个部分：\n容器：这就像一个篮子，里面装着视频文件、音频和元数据。你可以通过文件扩展名（如 .avi、.mov 或 .mp4）来判断容器格式。\n编解码器：这些是压缩和解压算法，旨在缩小视频大小同时保持视频质量。最常用的视频编解码器是 H.264、VP9 和 HEVC。\n用有向无环图组织转码任务 转码视频计算量高且耗时。此外，不同的内容创作者可能有不同的视频处理需求。例如，有些内容创作者要求在视频顶部加水印，有些则自行提供缩略图，有些上传高清视频，而另一些则不要求。\n为了支持不同的视频处理流水线并保持高度并行性，重要的是增加一定程度的抽象，并让客户端程序员自行定义要执行哪些任务。例如，Facebook 的流媒体视频引擎采用了有向无环图（DAG）编程模型，该模型将任务分阶段定义，以便它们可以顺序或并行执行 [8]。在我们的设计中，我们采用类似的 DAG 模型以实现灵活性和并行性。图 14-8 表示用于视频转码的 DAG。\n图 14-8 将原片拆为视频、音频与元数据，处理后再合成 在图 14-8 中，原始视频被分为视频、音频和元数据。以下是一些可以应用于视频文件的任务：\n检查：确保视频质量良好且无畸形。\n视频编码：视频会被转换以支持不同的分辨率、编码格式、码率等。图 14-9 展示了视频编码文件的示例。\n缩略图。缩略图可以由用户上传，也可以由系统自动生成。\n水印：覆盖在视频顶部的图像叠加层包含关于你视频的识别信息。\n图 14-9 同一原片可生成从 360p 到 4K 的多个输出版本 视频转码架构 利用云服务的拟议视频转码架构如图 14-10 所示。\n图 14-10 云端转码流程中的六个主要组件 该架构包含六个主要组件：预处理器、DAG 调度器、资源管理器、工作进程、临时存储以及作为输出的编码视频。让我们仔细看看每个组成部分。\n预处理器 图 14-11 预处理器位于整个转码流程的起点 预处理器先处理视频分段，再根据配置生成任务依赖图，同时还要缓存分段并保存可供重试的数据。\n按画面组分段。 一组按特定顺序排列的视频帧称为画面组（GOP）。切分时要让片段边界与 GOP 对齐，这样，通常只有几秒钟的片段就能作为独立单元处理。部分旧版移动设备或浏览器无法自行分段，预处理器就要在服务端替它们完成这一步。\n生成任务依赖图。 预处理器读取客户端开发者编写的配置文件，生成 DAG。图 14-12 把它简化成两个节点和一条边，用来说明一项任务怎样依赖另一项任务。\n图 14-12 下载任务完成后，转码任务才能取得输入 此 DAG 表示由以下两个配置文件生成（见图 14-13）：\n图 14-13 两个任务的配置及输入输出关系，依据文献 [9] 重绘 缓存分段并保留重试数据。 预处理器缓存分段后的视频，同时把 GOP 和元数据写入临时存储。这样，即使一次编码失败，系统也能利用已保存的输入重新执行，无须从头上传整段视频。\n调度器 图 14-14 DAG 调度器读取任务依赖，准备可执行阶段 DAG 调度器将 DAG 图拆分为任务阶段，并将其放入资源管理器中的任务队列中。图 14-15 展示了 DAG 调度器工作原理的示例。\n图 14-15 视频和音频分支各自展开，视频编码与缩略图可以并行 沿图 14-15 从左向右看，第一阶段先分离出视频、音频和元数据三路内容。到了第二阶段，视频分支又拆成视频编码和生成缩略图两项任务，音频分支则可以同时进行音频编码。只要各自依赖的输入已经准备好，这些任务就能并行执行。\n资源管理器 图 14-16 资源管理器为就绪任务匹配合适的工作进程 图 14-17 里的资源管理器要同时回答三个问题。还有什么工作没做？谁有能力接手？哪些任务正在运行？为此，它维护三个队列和一个任务调度器。\n任务队列按优先级保存待执行的任务。 工作进程队列按优先级记录各个工作进程的资源使用情况，供调度器挑选。 运行队列记录已经开始的任务，以及每个任务目前由哪个进程执行。 任务调度器根据前两个队列选出合适的任务和进程，安排执行后，再用第三个队列跟踪进展。\n图 14-17 调度器从两个优先队列选取任务与执行者，并维护运行记录 调度器先从任务队列挑出优先级最高的任务，再到工作进程队列中寻找最适合执行它的空闲进程。选定之后，调度器通知这个进程开始工作。\n任务一旦启动，调度器就把任务与执行它的进程配成一对，记录在运行队列里。这样，资源管理器随时能查到“哪台机器正在处理哪一段视频”。等任务完成，再把这条运行记录移除。\n谁来执行具体的处理任务？ 图 14-18 工作进程实际执行 DAG 定义的任务 工作进程运行 DAG 中定义的任务。不同的工作进程可能执行不同的任务，如图 14-19 所示。\n图 14-19 水印、编码、缩略图和合成各有专门的处理进程 中间结果和最终视频放在哪里？ 图 14-20 预处理器和工作进程共享中间结果 这里使用多个存储系统。存储系统的选择取决于数据类型、数据大小、访问频率、数据寿命等因素。例如，元数据经常被工作进程访问，且数据大小通常较小。因此，将元数据缓存在内存中是个好主意。对于视频或音频数据，我们会将它们存放在 blob 存储中。在相应的视频处理完成后，临时存储中的数据会被释放出来。\n输出编码后的视频 图 14-21 编码完成后生成可供分发的视频文件 编码视频是编码流程的最终输出。这里有一个输出示例：funny_720p.mp4。\n系统优化 此时，你应该对视频上传流程、视频流流程和视频转码有充分了解。接下来，我们将通过优化系统进行优化，包括速度、安全性和成本节约。\n把视频切成小段并行上传 把整个视频作为一个整体上传效率很低。我们可以按共和党阵营将视频拆分成更小的部分，如图 14-22 所示。\n图 14-22 沿 GOP 边界将原片拆成多个片段 这使得上一次上传失败时可以快速恢复上传。客户端可以实现由 GOP 分割视频文件的工作，以提升上传速度，如图 14-23 所示。\n图 14-23 客户端同时把多个图像组传给原始存储 让上传中心靠近用户 提升上传速度的另一种方法是在全球各地设立多个上传中心（见图 14-24）。美国用户可以向北美上传中心上传视频，中国用户则可以向亚洲上传中心上传视频。为此，我们使用 CDN 作为上传中心。\n图 14-24 北美、南美、欧洲和亚洲各自提供就近上传入口 让不同处理阶段同时工作 实现低延迟需要大量努力。另一种优化是构建松耦合系统并实现高并行性。\n我们的设计需要一些修改以实现高并行度。让我们聚焦一下视频从原始存储传输到 CDN 的流程。流量如图 14-25 所示，显示输出依赖于前一步的输入。这种依赖使得并行处理变得困难。\n图 14-25 下载、编码、上传三个模块直接相连 图 14-26 在处理阶段之间加入了消息队列。以前，编码模块要同步等待下载模块交出结果。现在，每下载好一个片段，下载模块就可以把就绪事件放入队列，编码进程则从中领取已经准备好的任务。\n同一个片段仍然要先下载才能编码。并行发生在不同片段之间，例如第二段还在下载时，第一段已经可以开始编码。只要队列里有足够多的就绪任务，多个编码进程也能同时工作。\n图 14-26 队列连接各处理模块，让不同片段在不同阶段同时推进 用预签名 URL 控制上传权限 安全性是任何产品最重要的方面之一。为确保只有授权用户将视频上传到正确的位置，我们引入了预签名的 URL，如图 14-27 所示。\n图 14-27 先向 API 申请指定位置的上传地址，再向对象存储发送文件 客户端先向 API 服务器发送 HTTP 请求，申请上传指定对象的权限。服务器把授权写进一个有时效的地址，作为响应返回给客户端。客户端拿到地址以后，就可以直接把视频上传到指定的存储位置。\nAmazon S3 把这样的地址叫作预签名 URL。其他云厂商也提供类似能力，例如 Microsoft Azure Blob 存储使用的名称是共享访问签名 [10]。\n如何保护创作者的视频内容？ 许多内容创作者不愿意在网上发布视频，因为他们担心自己的原创视频会被盗用。为了保护受版权保护的视频，我们可以采取以下三种安全措施之一：\n数字版权管理（DRM）系统：三大主要 DRM 系统是 Apple FairPlay、Google Widevine 和 Microsoft PlayReady。\nAES 加密：你可以对视频进行加密并配置授权策略。加密后的视频将在播放时被解密。这确保只有授权用户才能观看加密视频。\n视觉水印：这是覆盖在视频上方的图像叠加层，包含视频的识别信息。它可以是你的公司标志或公司名称。\n怎样控制视频分发成本？ CDN 是我们系统中至关重要的组成部分。它确保全球范围内的快速视频传输。然而，从初步计算来看，我们知道 CDN 成本很高，尤其是在数据量较大的情况下。我们如何降低成本？\n以往研究表明，YouTube 视频流遵循长尾分布[11][12]。这意味着少数热门视频被频繁访问，但许多视频几乎没有观众。基于这一观察，我们实施了一些优化：\n图 14-28 给出了一种按热度分配存储和流量的办法。最热门的视频由 CDN 就近分发，其他访问量较小的视频则直接从大容量视频存储服务器提供。\n图 14-28 热门视频从 CDN 分发，长尾内容从视频服务器读取 对于较不热门的内容，我们可能不需要存储许多编码版本的视频。短视频可以按需编码。\n有些视频仅在某些地区受欢迎。无需将这些视频分发到其他地区。\n像 Netflix 一样搭建自己的 CDN，并与互联网服务提供商（ISP）合作。构建你的 CDN 是一个庞大的项目;不过，这对大型流媒体公司来说可能有道理。ISP 可以是 Comcast、AT\u0026T、Verizon 或其他互联网服务提供商。ISP 遍布全球，且与用户距离很近。通过与 ISP 合作，你可以提升观看体验并降低带宽费用。\n所有这些优化都是基于内容受欢迎程度、用户访问模式、视频尺寸等。在进行任何优化之前，分析历史浏览模式非常重要。以下是关于这个话题的一些有趣文章：[12] [13]。\n错误处理 对于大型系统来说，系统错误是不可避免的。要构建高度容错的系统，我们必须优雅地处理错误并迅速恢复。存在两种类型的错误：\n可恢复错误。对于可恢复的错误，比如视频片段未能转码，一般思路是重复尝试该操作几次。如果任务持续失败且系统认为无法恢复，则会向客户端返回一个正确的错误代码。\n无法恢复的错误。对于无法恢复的错误，例如视频格式畸形，系统会停止与视频相关的运行任务，并将正确的错误代码返回给客户端。\n每个系统组件的典型错误由以下操作手册涵盖：\n出现问题的环节 怎样继续处理 上传或转码暂时失败 上传失败时先做有限次数的重试，转码失败则重新执行相应任务。 客户端无法分段 旧客户端如果不能按 GOP 边界切分，就上传整个文件，让服务器完成分段。 预处理器或 DAG 调度器出错 预处理器失败时重新生成 DAG，调度器失败时重新调度任务。 资源管理器队列或工作进程不可用 队列故障时启用副本。进程故障时，把任务交给新的工作进程重试。 API 服务器下线 API 层无状态，请求可以改由另一台服务器接手。 元数据缓存节点下线 从其他副本读取，并启动新节点替换故障节点。 元数据库主节点故障 从副本中选出新的主节点，恢复写入。 元数据库从节点故障 先改从其他副本读取，再启动一台数据库服务器替换故障节点。 第四步　收尾 在本章中，我们介绍了像 YouTube 这样的视频流媒体服务的架构设计。如果面试结束时有额外时间，以下是一些补充点：\n扩展 API 层：由于 API 服务器是无状态的，可以轻松地横向扩展 API 层。\n扩展数据库：你可以讨论数据库复制和分片。\n如果改做直播呢？ 直播一边录制一边播放，同样需要上传、编码和分发，但观众对延迟更敏感，因而可能需要不同的播放协议。数据本来就以小片段实时到达，对整段文件并行处理的需求相对较低。故障处理也要跟上直播节奏，不能让观众一直等着耗时的恢复操作。\n视频下架：侵犯版权、色情或其他非法行为的视频将被删除。有些可以被系统在上传过程中发现，而另一些则可能通过用户令牌发现。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考资料 [1] YouTube 的用户和使用量统计https://www.omnicoreagency.com/youtube-statistics/\r[2] YouTube 2019 年用户画像https://blog.hubspot.com/marketing/youtube-demographics\r[3] Amazon CloudFront 定价https://aws.amazon.com/cloudfront/pricing/\r[4] Netflix 在 AWS 上的架构实践https://aws.amazon.com/solutions/case-studies/netflix/\r[5] Akamai 内容分发网络https://www.akamai.com/\r[6] 二进制大对象 BLOBhttps://en.wikipedia.org/wiki/Binary_large_object\r[7] 流媒体传输协议概览https://www.dacast.com/blog/streaming-protocols/\r[8] Facebook 的分布式视频处理系统 SVEhttps://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf\r[9] 微博视频处理架构https://www.upyun.com/opentalk/399.html\r[10] 通过共享访问签名委派访问权限https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature\r[11] YouTube 早期工程师谈系统扩展https://www.youtube.com/watch?v=w5WVu624fY8\r[12] 基于 YouTube 测量的短视频分享特征研究https://arxiv.org/pdf/0707.3670.pdf\r[13] Netflix Open Connect 如何衡量内容热度https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b","headline":"第 14 章 · 设计 YouTube","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch14/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch14/","name":"第 14 章 · 设计 YouTube","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 14 章 · 设计 YouTube">
@@ -485,19 +461,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 如果改做直播呢？ 直播一边录制一边播放，同样需要上传、编码和分发，但观众对延迟更敏感，因而可能需要不同的播放协议。数据本来就以小片段实时到达，对整段文件并行处理的需求相对较低。故障处理也要跟上直播节奏，不能让观众一直等着耗时的恢复操作。
 视频下架：侵犯版权、色情或其他非法行为的视频将被删除。有些可以被系统在上传过程中发现，而另一些则可能通过用户令牌发现。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] YouTube by the numbers
-[2] 2019 YouTube Demographics
-[3] Cloudfront Pricing
-[4] Netflix on AWS
-[5] Akamai homepage
-[6] Binary large object
-[7] Here’s What You Need to Know About Streaming Protocols
-[8] SVE: Distributed Video Processing at Facebook Scale
-[9] Weibo video processing architecture (in Chinese)
-[10] Delegate access with a shared access signature
-[11] YouTube scalability talk by early YouTube employee
-[12] Understanding the characteristics of internet short video sharing: A youtube-based measurement study.
-[13] Content Popularity for Open Connect">
+参考资料 [1] YouTube 的用户和使用量统计https://www.omnicoreagency.com/youtube-statistics/[2] YouTube 2019 年用户画像https://blog.hubspot.com/marketing/youtube-demographics[3] Amazon CloudFront 定价https://aws.amazon.com/cloudfront/pricing/[4] Netflix 在 AWS 上的架构实践https://aws.amazon.com/solutions/case-studies/netflix/[5] Akamai 内容分发网络https://www.akamai.com/[6] 二进制大对象 BLOBhttps://en.wikipedia.org/wiki/Binary_large_object[7] 流媒体传输协议概览https://www.dacast.com/blog/streaming-protocols/[8] Facebook 的分布式视频处理系统 SVEhttps://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf[9] 微博视频处理架构https://www.upyun.com/opentalk/399.html[10] 通过共享访问签名委派访问权限https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature[11] YouTube 早期工程师谈系统扩展https://www.youtube.com/watch?v=w5WVu624fY8[12] 基于 YouTube 测量的短视频分享特征研究https://arxiv.org/pdf/0707.3670.pdf[13] Netflix Open Connect 如何衡量内容热度https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -533,7 +497,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
-<link rel="stylesheet" href="/design-notes/case-reader.css?v=ac9f9b8824">
+<link rel="stylesheet" href="/design-notes/case-reader.css?v=40384cdb06">
 <script defer src="/design-notes/case-reader.js"></script>
 
 
@@ -555,7 +519,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=cb165068c6"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=9147ef428a"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -696,7 +660,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=cb165068c6" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=9147ef428a" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -709,7 +673,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=cb165068c6" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=9147ef428a" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -717,7 +681,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=cb165068c6" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=9147ef428a" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -725,7 +689,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=cb165068c6" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=9147ef428a" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -733,7 +697,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=cb165068c6" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=9147ef428a" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -741,7 +705,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=cb165068c6" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=9147ef428a" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -749,7 +713,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=cb165068c6" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=9147ef428a" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -757,7 +721,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=cb165068c6" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=9147ef428a" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -765,7 +729,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=cb165068c6" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=9147ef428a" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -773,7 +737,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=cb165068c6" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=9147ef428a" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -781,7 +745,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=cb165068c6" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=9147ef428a" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -789,7 +753,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=cb165068c6" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=9147ef428a" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -797,7 +761,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=cb165068c6" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=9147ef428a" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -805,7 +769,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=cb165068c6" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=9147ef428a" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -813,7 +777,7 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=cb165068c6" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=9147ef428a" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -960,6 +924,30 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
       <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
         class="td-shell-tree__link"
         id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch17/" title="第 17 章 · 设计附近的朋友功能"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch17"><span>第 17 章 · 设计附近的朋友功能</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch18/" title="第 18 章 · 设计 Google 地图"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch18"><span>第 18 章 · 设计 Google 地图</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch19/" title="第 19 章 · 设计分布式消息队列"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch19"><span>第 19 章 · 设计分布式消息队列</span></a>
       
     </div>
   </li></ul>
@@ -1787,21 +1775,23 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-26">参考材料<a class="td-heading-self-link" href="#part-26" aria-label="链接到此标题"></a>
+<h2 id="part-26">参考资料<a class="td-heading-self-link" href="#part-26" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.omnicoreagency.com/youtube-statistics/">YouTube by the numbers</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://blog.hubspot.com/marketing/youtube-demographics">2019 YouTube Demographics</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://aws.amazon.com/cloudfront/pricing/">Cloudfront Pricing</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://aws.amazon.com/solutions/case-studies/netflix/">Netflix on AWS</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://www.akamai.com/">Akamai homepage</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://en.wikipedia.org/wiki/Binary_large_object">Binary large object</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://www.dacast.com/blog/streaming-protocols/">Here’s What You Need to Know About Streaming Protocols</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf">SVE: Distributed Video Processing at Facebook Scale</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://www.upyun.com/opentalk/399.html">Weibo video processing architecture (in Chinese)</a></p>
-<p><span id="ref-10">[10]</span> <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature">Delegate access with a shared access signature</a></p>
-<p><span id="ref-11">[11]</span> <a href="https://www.youtube.com/watch?v=w5WVu624fY8">YouTube scalability talk by early YouTube employee</a></p>
-<p><span id="ref-12">[12]</span> <a href="https://arxiv.org/pdf/0707.3670.pdf">Understanding the characteristics of internet short video sharing: A youtube-based measurement study.</a></p>
-<p><span id="ref-13">[13]</span> <a href="https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b">Content Popularity for Open Connect</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>YouTube 的用户和使用量统计<a href="https://www.omnicoreagency.com/youtube-statistics/" target="_blank" rel="noopener noreferrer">https://www.omnicoreagency.com/youtube-statistics/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>YouTube 2019 年用户画像<a href="https://blog.hubspot.com/marketing/youtube-demographics" target="_blank" rel="noopener noreferrer">https://blog.hubspot.com/marketing/youtube-demographics</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Amazon CloudFront 定价<a href="https://aws.amazon.com/cloudfront/pricing/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/cloudfront/pricing/</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Netflix 在 AWS 上的架构实践<a href="https://aws.amazon.com/solutions/case-studies/netflix/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/solutions/case-studies/netflix/</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Akamai 内容分发网络<a href="https://www.akamai.com/" target="_blank" rel="noopener noreferrer">https://www.akamai.com/</a></div></li>
+<li id="ref-6"><span>[6]</span><div>二进制大对象 BLOB<a href="https://en.wikipedia.org/wiki/Binary_large_object" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Binary_large_object</a></div></li>
+<li id="ref-7"><span>[7]</span><div>流媒体传输协议概览<a href="https://www.dacast.com/blog/streaming-protocols/" target="_blank" rel="noopener noreferrer">https://www.dacast.com/blog/streaming-protocols/</a></div></li>
+<li id="ref-8"><span>[8]</span><div>Facebook 的分布式视频处理系统 SVE<a href="https://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf" target="_blank" rel="noopener noreferrer">https://www.cs.princeton.edu/~wlloyd/papers/sve-sosp17.pdf</a></div></li>
+<li id="ref-9"><span>[9]</span><div>微博视频处理架构<a href="https://www.upyun.com/opentalk/399.html" target="_blank" rel="noopener noreferrer">https://www.upyun.com/opentalk/399.html</a></div></li>
+<li id="ref-10"><span>[10]</span><div>通过共享访问签名委派访问权限<a href="https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature" target="_blank" rel="noopener noreferrer">https://docs.microsoft.com/en-us/rest/api/storageservices/delegate-access-with-shared-access-signature</a></div></li>
+<li id="ref-11"><span>[11]</span><div>YouTube 早期工程师谈系统扩展<a href="https://www.youtube.com/watch?v=w5WVu624fY8" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=w5WVu624fY8</a></div></li>
+<li id="ref-12"><span>[12]</span><div>基于 YouTube 测量的短视频分享特征研究<a href="https://arxiv.org/pdf/0707.3670.pdf" target="_blank" rel="noopener noreferrer">https://arxiv.org/pdf/0707.3670.pdf</a></div></li>
+<li id="ref-13"><span>[13]</span><div>Netflix Open Connect 如何衡量内容热度<a href="https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b" target="_blank" rel="noopener noreferrer">https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b</a></div></li>
+</ol>
 
 </div>
 
@@ -2339,8 +2329,8 @@ AES 加密：你可以对视频进行加密并配置授权策略。加密后的�
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.a94aa307857c1e4652cea5e4ebd4e475.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.68688e71ffeba6f7f9f841fab7fedd4f.json" data-td-body-bytes="3488364"
+     data-td-index-src="/design-notes/offline-search-index.zh.66142914c277cd533d2b4b8fc1255f2f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3eb0e8177ea9566939c61ffa9e92e99b.json" data-td-body-bytes="3646050"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"

@@ -370,18 +370,20 @@
 </div>
 
 <p id="tbl-6-2" class="guide-table-caption"><strong>表 6-2</strong>　设计问题与应对方法</p>
-<h2 id="bibliography">参考材料<a class="td-heading-self-link" href="#bibliography" aria-label="链接到此标题"></a>
+<h2 id="bibliography">参考资料<a class="td-heading-self-link" href="#bibliography" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://aws.amazon.com/dynamodb/">Amazon DynamoDB</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://memcached.org/">memcached</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://redis.io/">Redis</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Dynamo: Amazon’s Highly Available Key-value Store</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://cassandra.apache.org/">Cassandra</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf">Bigtable: A Distributed Storage System for Structured Data</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://en.wikipedia.org/wiki/Merkle_tree">Merkle tree</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://cassandra.apache.org/doc/latest/architecture/">Cassandra architecture</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/">SStable</a></p>
-<p><span id="ref-10">[10]</span> <a href="https://en.wikipedia.org/wiki/Bloom_filter">Bloom filter</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Amazon DynamoDB 数据库<a href="https://aws.amazon.com/dynamodb/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/dynamodb/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Memcached 分布式缓存<a href="https://memcached.org/" target="_blank" rel="noopener noreferrer">https://memcached.org/</a></div></li>
+<li id="ref-3"><span>[3]</span><div>Redis 数据存储<a href="https://redis.io/" target="_blank" rel="noopener noreferrer">https://redis.io/</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Amazon Dynamo 高可用键值存储论文<a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener noreferrer">https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Apache Cassandra 数据库<a href="https://cassandra.apache.org/" target="_blank" rel="noopener noreferrer">https://cassandra.apache.org/</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Google Bigtable 分布式结构化存储论文<a href="https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf" target="_blank" rel="noopener noreferrer">https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf</a></div></li>
+<li id="ref-7"><span>[7]</span><div>默克尔树的原理<a href="https://en.wikipedia.org/wiki/Merkle_tree" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Merkle_tree</a></div></li>
+<li id="ref-8"><span>[8]</span><div>Cassandra 架构<a href="https://cassandra.apache.org/doc/latest/architecture/" target="_blank" rel="noopener noreferrer">https://cassandra.apache.org/doc/latest/architecture/</a></div></li>
+<li id="ref-9"><span>[9]</span><div>有序字符串表 SSTable<a href="https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/" target="_blank" rel="noopener noreferrer">https://www.igvita.com/2012/02/06/sstable-and-log-structured-storage-leveldb/</a></div></li>
+<li id="ref-10"><span>[10]</span><div>布隆过滤器<a href="https://en.wikipedia.org/wiki/Bloom_filter" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Bloom_filter</a></div></li>
+</ol>
 
 </div>
 

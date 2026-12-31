@@ -277,18 +277,20 @@
 </li>
 </ul>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-20">参考材料<a class="td-heading-self-link" href="#part-20" aria-label="链接到此标题"></a>
+<h2 id="part-20">参考资料<a class="td-heading-self-link" href="#part-20" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.erlang-factory.com/upload/presentations/31/EugeneLetuchy-ErlangatFacebook.pdf">Erlang at Facebook</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://www.theverge.com/2016/4/12/11415198/facebook-messenger-whatsapp-number-messages-vs-sms-f8-2016">Messenger and WhatsApp process 60 billion messages a day</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://en.wikipedia.org/wiki/Long_tail">Long tail</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://www.facebook.com/notes/facebook-engineering/the-underlying-technology-of-messages/454991608919/">The Underlying Technology of Messages</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://discord.com/blog/how-discord-stores-billions-of-messages">How Discord Stores Billions of Messages</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html">Announcing Snowflake</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://zookeeper.apache.org/">Apache ZooKeeper</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://www.infoq.cn/article/the-road-of-the-growth-weixin-background">From nothing: the evolution of WeChat background system (Article in Chinese)</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://faq.whatsapp.com/en/android/28030015/">End-to-end encryption</a></p>
-<p><span id="ref-10">[10]</span> <a href="https://slack.engineering/flannel-an-application-level-edge-cache-to-make-slack-scale-b8a6400e2f6b">Flannel: An Application-Level Edge Cache to Make Slack Scale</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Facebook 对 Erlang 的使用<a href="https://www.erlang-factory.com/upload/presentations/31/EugeneLetuchy-ErlangatFacebook.pdf" target="_blank" rel="noopener noreferrer">https://www.erlang-factory.com/upload/presentations/31/EugeneLetuchy-ErlangatFacebook.pdf</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Messenger 与 WhatsApp 每天处理六百亿条消息的报道<a href="https://www.theverge.com/2016/4/12/11415198/facebook-messenger-whatsapp-number-messages-vs-sms-f8-2016" target="_blank" rel="noopener noreferrer">https://www.theverge.com/2016/4/12/11415198/facebook-messenger-whatsapp-number-messages-vs-sms-f8-2016</a></div></li>
+<li id="ref-3"><span>[3]</span><div>长尾现象<a href="https://en.wikipedia.org/wiki/Long_tail" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Long_tail</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Facebook 消息系统的底层技术<a href="https://www.facebook.com/notes/facebook-engineering/the-underlying-technology-of-messages/454991608919/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/notes/facebook-engineering/the-underlying-technology-of-messages/454991608919/</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Discord 如何存储数十亿条消息<a href="https://discord.com/blog/how-discord-stores-billions-of-messages" target="_blank" rel="noopener noreferrer">https://discord.com/blog/how-discord-stores-billions-of-messages</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Twitter 的 Snowflake ID 生成器<a href="https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html" target="_blank" rel="noopener noreferrer">https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Apache ZooKeeper 协调服务<a href="https://zookeeper.apache.org/" target="_blank" rel="noopener noreferrer">https://zookeeper.apache.org/</a></div></li>
+<li id="ref-8"><span>[8]</span><div>微信后台系统的演进<a href="https://www.infoq.cn/article/the-road-of-the-growth-weixin-background" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/the-road-of-the-growth-weixin-background</a></div></li>
+<li id="ref-9"><span>[9]</span><div>端到端加密的原理<a href="https://faq.whatsapp.com/en/android/28030015/" target="_blank" rel="noopener noreferrer">https://faq.whatsapp.com/en/android/28030015/</a></div></li>
+<li id="ref-10"><span>[10]</span><div>Slack 的应用层边缘缓存 Flannel<a href="https://slack.engineering/flannel-an-application-level-edge-cache-to-make-slack-scale-b8a6400e2f6b" target="_blank" rel="noopener noreferrer">https://slack.engineering/flannel-an-application-level-edge-cache-to-make-slack-scale-b8a6400e2f6b</a></div></li>
+</ol>
 
 </div>
 

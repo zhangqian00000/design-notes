@@ -163,15 +163,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。
 新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce [6]、Spark Streaming [7]、Storm [8] 和 Kafka [9]。每一种都有专门的使用场景，这里不再展开。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] The Life of a Typeahead Query
-[2] How We Built Prefixy: A Scalable Prefix Search Service for Powering Autocomplete
-[3] Prefix Hash Tree An Indexing Data Structure over Distributed Hash Tables
-[4] MongoDB wikipedia
-[5] Unicode frequently asked questions
-[6] Apache hadoop
-[7] Spark streaming
-[8] Apache storm
-[9] Apache kafka">
+参考资料 [1] Facebook 一次输入提示查询的处理过程https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/[2] Prefixy 前缀搜索的实现https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1[3] 前缀哈希树https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf[4] MongoDB 数据库介绍https://en.wikipedia.org/wiki/MongoDB[5] Unicode 常见问题https://www.unicode.org/faq/basic_q.html[6] Apache Hadoop 批处理框架https://hadoop.apache.org/[7] Spark Streaming 流处理https://spark.apache.org/streaming/[8] Apache Storm 实时计算https://storm.apache.org/[9] Apache Kafka 事件流平台https://kafka.apache.org/documentation/">
 <link rel="canonical" href="https://zhangqian00000.github.io/design-notes/cases/ch13/">
 <link rel="alternate" hreflang="zh-CN" href="https://zhangqian00000.github.io/design-notes/cases/ch13/">
 <meta property="og:url" content="https://zhangqian00000.github.io/design-notes/cases/ch13/">
@@ -283,19 +275,11 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。
 新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce [6]、Spark Streaming [7]、Storm [8] 和 Kafka [9]。每一种都有专门的使用场景，这里不再展开。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] The Life of a Typeahead Query
-[2] How We Built Prefixy: A Scalable Prefix Search Service for Powering Autocomplete
-[3] Prefix Hash Tree An Indexing Data Structure over Distributed Hash Tables
-[4] MongoDB wikipedia
-[5] Unicode frequently asked questions
-[6] Apache hadoop
-[7] Spark streaming
-[8] Apache storm
-[9] Apache kafka">
+参考资料 [1] Facebook 一次输入提示查询的处理过程https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/[2] Prefixy 前缀搜索的实现https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1[3] 前缀哈希树https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf[4] MongoDB 数据库介绍https://en.wikipedia.org/wiki/MongoDB[5] Unicode 常见问题https://www.unicode.org/faq/basic_q.html[6] Apache Hadoop 批处理框架https://hadoop.apache.org/[7] Spark Streaming 流处理https://spark.apache.org/streaming/[8] Apache Storm 实时计算https://storm.apache.org/[9] Apache Kafka 事件流平台https://kafka.apache.org/documentation/">
 	<meta property="og:locale" content="zh_CN">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="cases">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 13 章 · 设计搜索自动补全系统 ByteByteGo · Design A Search Autocomplete System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n输入一个搜索词时会发生什么？ 在谷歌搜索或到亚马逊购物时，往往还没把词打完，搜索框下方已经出现了几条建议。这种功能叫作自动补全，也叫输入提示、边输入边搜索或增量搜索。图 13-1 展示了在 Google 搜索框中输入 dinner 时出现的候选列表。\n许多产品都需要这项功能。面试中，除了“设计搜索自动补全系统”，你还可能遇到“怎样找出排名前 k 的结果”或“怎样返回最热门的搜索词”等问法。\n图 13-1 输入 dinner 时搜索框显示的候选列表 第一步　理解问题，确定设计范围 以用户在搜索框里刚输入的几个字母为例。什么样的历史搜索词有资格出现在下拉列表里？如果匹配的词太多，又该把哪几个放在前面？\n哪些词算匹配，按什么顺序展示？ 候选人　只匹配搜索词的开头，还是中间出现输入内容也算匹配？\n面试官　只匹配开头，也就是做前缀匹配。\n候选人　每次要返回多少条建议？\n面试官　返回 5 条。\n候选人　如果符合条件的词超过 5 个，怎么挑？\n面试官　按受欢迎程度排序，用过去的搜索频次衡量热度。\n比如，输入 ca 可以匹配 car 和 cat。要决定谁排在前面，还得比较这两个完整搜索词出现过多少次。\n输入有多复杂，需要服务多少人？ 候选人　需要拼写检查吗？\n面试官　先不做拼写检查和自动纠错。\n候选人　搜索词都是英文吗？\n面试官　对。时间允许的话，最后再讨论怎样支持多语言。\n候选人　允许大写字母和特殊字符吗？\n面试官　先假定所有搜索词都只包含小写英文字母。\n候选人　产品有多少用户？\n面试官　每天有 1,000 万活跃用户。\n系统需要满足什么条件？ 用户每多输入一个字母，候选列表就可能变化一次。因此，系统除了找对前缀、排好顺序，还要在下一次按键前尽快把结果送回来。\n快速响应时间：当用户输入搜索查询时，自动补全建议必须足够快地显示。一篇关于 Facebook 自动补全系统的文章[1]显示，该系统需要在 100 毫秒内返回结果。否则会导致卡顿。\n相关性：自动补全建议应与搜索词相关。\n已排序：系统返回的结果必须按受欢迎程度或其他排名模型进行排序。\n可扩展性：系统能够处理高流量。\n高可用：当系统部分离线、运行速度变慢或出现意外网络错误时，系统应保持可用和可访问性。\n粗略估算 一次搜索会触发几次请求？ 假设有 1,000 万日活跃用户，每人每天搜索 10 次。为了估算长度，按每个搜索词组平均 4 个单词、每个单词 5 个字符计算。采用 ASCII 编码，一个字符占 1 字节，忽略分隔符后，每次搜索约有 4 × 5 = 20 字节。\n如果每按一次键，客户端都向后台请求一次建议，那么一次完整搜索平均会产生 20 次请求。以 dinner 为例，用户只搜索了一次“晚餐”，后台却会依次收到六个前缀。\nsearch?q=d → search?q=di → search?q=din → search?q=dinn → search?q=dinne → search?q=dinner\n服务器每秒要回答多少次？ 平均 QPS 约为 1,000 万 × 10 × 20 ÷ 24 ÷ 3,600 ≈ 24,000。假设峰值是平均值的两倍，就要按约 48,000 次/秒 准备。\n每天新增多少数据？ 这里统计的是第一次出现的完整搜索词，不能把每次按键都算作一个新词。假设 20% 的搜索词是新的，每天新增约 1,000 万 × 10 × 20 字节 × 20% = 0.4 GB。\n第二步　提出总体设计并达成共识 在高层面，系统分为两个部分：\n数据收集服务：它收集用户输入的查询并实时汇总。对于大型数据集，实时处理并不实用;不过，这是一个不错的起点。我们将深入探讨一个更现实的解决方案。\n查询服务：给定搜索查询或前缀，返回 5 个最常被搜索的词。\n先用一个小例子统计搜索频次 让我们用一个简化的例子来了解数据收集服务是如何运作的。假设我们有一个频率表，用于存储查询字符串及其频率，如图 13-2 所示。一开始，频率表是空的。之后，用户依次输入“twitch”、“twitter”、“twitter”和“twillo”等查询。图 13-2 显示了频率表的更新方式。\n图 13-2 四次搜索后，twitter 出现两次，另外两个词各一次 查询服务 假设我们有一个频率表，如表1所示。它有两个字段。\n查询：它存储查询字符串。\n频率：表示查询被搜索的次数。\nQuery Frequency twitter 35 twitch 29 twilight 25 twin peak 21 twitch prime 18 twitter search 14 twillo 10 twin peak sf 8 表 13-1　搜索词与频次\n当用户在搜索框中输入“tw”时，会显示以下搜索前 5 条查询（见图 13-3），前提是频率表基于表 1。\n图 13-3 前缀 tw 对应的五条热门建议 要获取前 5 个最常被搜索的查询，请执行以下 SQL 查询：\n图 13-4 通过前缀匹配、频次降序和 LIMIT 5 得到建议 当数据集较小时，这是一种可接受的解决方案。当数据库规模较大时，访问数据库就成为瓶颈。我们将深入探讨优化方法。\n第三步　深入设计 先看怎样用前缀树高效地返回热门建议。随后把维护这棵树的工作拆成后台数据收集与在线查询两条路径，讨论树的创建、更新和删除，最后看数据多到一台机器存不下时怎样分片。\n前缀树怎样存储搜索词？ 在高层设计中，关系型数据库用于存储。然而，从关系型数据库中获取前 5 个搜索查询效率较低。数据结构 trie（前缀树）被用来克服这个问题。由于 trie 数据结构对系统至关重要，我们将投入大量时间设计一个定制化的 trie。请注意，部分观点来自文章[2]和[3]。\n理解基本的 trie 数据结构对于本面试问题至关重要。不过，这更多是数据结构问题，而非系统设计问题。此外，许多在线资料也解释了这一概念。在本章中，我们只会概述 trie 数据结构，并重点讨论如何优化基本 trie 以提升响应时间。\nTrie 读作 “try”，名称来自 retrieval（检索）。它是一种紧凑存放字符串的树形结构。多个单词开头相同时，可以共用同一条路径，直到字母不同的地方才分开。\n根节点代表空字符串。每向下走一条边，就读到下一个字符。从根到某个节点沿途读到的字符合在一起，可能是完整单词，也可能只是一个前缀。按照本题的小写英文限制，每个节点最多有 26 个子节点。为了节省空间，图中省略了没有使用的分支。\n图 13-5 显示了一个带有搜索词“tree”、“try”、“true”、“toy”、“wish”、“win”的 trie。搜索查询会用更粗的边框突出显示。\n图 13-5 共享前缀的词沿同一条路径向下延伸 基本的 trie 数据结构将字符存储在节点中。为了支持按频率排序，需要在节点中包含频率信息。假设我们有以下频率表。\nQuery Frequency tree 10 try 29 true 35 toy 14 wish 25 win 50 表 13-2　前缀树中的搜索词频次\n在向节点添加频率信息后，更新后的 trie 数据结构如图 13-6 所示。\n图 13-6 在完整词的节点上标注搜索次数 怎样找出一个前缀下最热门的 k 项？ 先约定几个记号。p 是用户已输入的前缀长度，n 是整棵树的节点总数，c 是定位前缀后还要遍历的子树节点数。只有标记为完整搜索词的节点才有资格参与排名。\n跟着图 13-7 做一次查询。用户输入 tr，这次只取前两项，即 k = 2。\n找到起点。 从根依次走过 t 和 r，到达 tr 对应的节点。前缀有多长，就走多少步，耗时 O(p)。 收集候选词。 遍历这个节点下面的子树，找出完整的查询词和频次。这里有 tree（10 次）、true（35 次）、try（29 次），遍历耗时 O(c)。 按频次取前两项。 候选词从高到低排序，取出 true 和 try。把候选数按 c 估算，排序耗时至多为 O(c log c)。 图 13-7 沿 t、tr 定位，遍历子树后按频次选出前两项 该算法的时间复杂度为上述每一步所花费时间的总和：O（p） + O（c） + O（clogc）\n如果只输入一个很常见的字母，下面的子树可能非常大。为了避免每敲一次键都重新遍历和排序，可以分别减少查找前缀和挑选候选词的工作量。\n如何缩短查找和排名的时间？ 给前缀长度设置上限 用户很少在搜索框中输入长篇搜索查询。因此，可以安全地说 p 是一个小整数，比如 50。如果我们限制前缀的长度，“查找前缀”的时间复杂度可以从 O（p） 缩减到 O（小常数）， 也就是 O（1）。\n在每个节点保存排好序的前 k 项 用户看到 5 到 10 条建议通常就够了，本题只要求 5 条。因此可以提前算出每个前缀下最热门的 5 个完整搜索词，把结果直接放在对应节点上。查到前缀后，系统就不用再遍历整棵子树。\n这样做需要给每个节点留出额外的存储空间。考虑到自动补全对响应速度非常敏感，用空间换取查询时间是值得的。\n图 13-8 显示了更新后的 trie 数据结构。每个节点上存储了前 5 个查询。例如，前缀为“be”的节点存储以下内容：[best： 35， bet： 29， bee： 20， be： 15， beer： 10]。\n图 13-8 为每个前缀保存一份候选榜单，读取时不再遍历全部后代 再看一次查询的耗时。前缀长度最多取 50，寻找节点时最多走 50 步。找到节点后，只需读出已经缓存好的 5 条建议。在前缀长度和 k 都有固定上限的条件下，这两步相对于词库规模都可以看成 O(1)。如果放开这些限制，仍要计入读取前缀和输出结果的时间。\n怎样在后台收集数据并构建前缀树？ 初版方案在每次搜索后立即更新统计。可是当用户每天输入数十亿次查询时，逐次修改整条前缀路径会拖慢在线服务。况且，很多前缀的热门建议在一段时间内几乎不变，频繁重算的收益有限。\n更新多快取决于使用场景。Twitter 这类实时应用要尽快反映突发热点，许多谷歌搜索词的热门建议却可能好几天都差不多。不论选择哪种更新频率，构建前缀树的数据通常来自分析服务或日志服务。\n图 13-9显示了重新设计的数据收集服务。每个组成部分都会逐一审视。\n图 13-9 追加日志经过聚合和异步建树，生成持久快照并加载到缓存 从搜索记录到频次表。 假设许多人搜索同一个词，原始日志会留下多条记录。聚合后，这个词在一个统计周期内只需要一个计数。\n图 13-9a 后台先合并重复搜索，得到每个词在统计周期内的频次。 从频次表到在线建议。 后台进程用这些频次算出各前缀的热门词，保存整棵树的快照。查询服务从内存读取，就不用在用户每次按键时重算一遍。\n图 13-9b 离线构建新树，在线查询复用已加载的快照。 分析日志。 它存储关于搜索查询的原始数据。日志仅为追加，不进行索引。表 3 展示了日志文件的一个示例。\nquery time tree 2019-10-01 22:01:01 try 2019-10-01 22:01:05 tree 2019-10-01 22:01:30 toy 2019-10-01 22:02:22 tree 2019-10-02 22:02:42 try 2019-10-03 22:03:03 表 13-3　搜索日志示例\n聚合器负责把大量逐条追加的原始日志整理成便于统计的格式。统计周期取决于用户对时效性的要求。像 Twitter 这样关注热点的应用，需要频繁汇总新的搜索记录。对变化较少的词库，一周汇总一次可能就够了。面试时应先确认这个要求，本例假设每周重建一次前缀树。\n聚合之后保留哪些数据？ 表4展示了汇总周数据的一个示例。“时间”字段表示一周的开始时间。“频率”字段是该周对应查询出现次数的总和。\nquery time frequency tree 2019-10-01 12000 tree 2019-10-08 15000 tree 2019-10-15 9000 toy 2019-10-01 8500 toy 2019-10-08 6256 toy 2019-10-15 8866 表 13-4　按周汇总的搜索频次\n后台工作进程按固定间隔运行异步任务，根据汇总的搜索频次构建前缀树，写入持久化存储 Trie DB。\n前缀树缓存把树放进分布式内存缓存，供查询服务快速读取。本例每周从数据库取得新快照，刷新内存中的数据。\nTrie DB 负责把计算结果长期保存下来。可以把整棵树序列化后存成文档，也可以把每个前缀拆成一个键值对，下面分别说明。\n文档存储：由于每周都会构建新 trie，我们可以定期对其进行快照，将其序列化，并将序列化的数据存储在数据库中。像 MongoDB [4] 这样的文档存储非常适合序列化数据。\n键值存储提供了另一种表示方式。把每个前缀当作哈希表的键，把对应节点上的数据当作值，就可以逐条存放前缀树的内容。\n图 13-10 显示了 trie 表与哈希表之间的映射。\n图 13-10 前缀 b、be、bee 等分别对应自己的键值记录 图 13-10 左边每个前缀树节点，都能在右边找到一个对应的键值对。关于键值存储怎样读写数据，可以回顾第 6 章。\n查询服务 在高层设计中，查询服务直接调用数据库以获取前 5 个结果。图 13-11显示了改进的设计，因为之前的设计效率低下。\n图 13-11 请求经负载均衡器和 API 服务器到达缓存，未命中时回源 用户输入前缀后，客户端先把查询发给负载均衡器，由它选出一台 API 服务器。API 服务器从前缀树缓存中读取匹配的数据，生成建议列表并返回给客户端。\n如果缓存节点离线或内存不足，所需数据可能已经不在缓存中。服务器就从持久化存储读取这部分数据并回填缓存。这样，下一个输入相同前缀的人便能直接从缓存得到结果。\n查询服务需要极其快速的速度。我们提出以下优化方案：\nAJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以获取自动补全结果。AJAX 的主要优势在于发送/接收请求/响应不会刷新整个网页。\n浏览器缓存。对于许多应用程序来说，自动补全搜索建议在短时间内可能变化不大。因此，自动补全建议可以保存在浏览器缓存中，以便后续请求直接从缓存获取结果。谷歌搜索引擎使用相同的缓存机制。图 13-12 显示了在谷歌搜索引擎输入“system design interview”时的响应头。如你所见，谷歌会在浏览器中缓存结果 1 小时。请注意：“cache-control”中的“私有”意味着结果仅供单个用户使用，不得通过共享缓存缓存。“max-age=3600”表示缓存有效期为 3600 秒，即一小时。\n图 13-12 private 限制共享缓存，max-age 为 3600 秒 数据采样：对于大型系统来说，记录每一个搜索查询都需要大量处理能力和存储空间。数据抽样很重要。例如，系统记录的只有每 N 个请求中只有 1 个。 前缀树怎样创建、更新和删除？ Trie 是自动补全系统的核心组件。让我们来看看 Trie 操作（创建、更新和删除）是如何工作的。\n创建一棵新树 后台工作进程读取汇总后的数据，按照前面介绍的步骤创建前缀树。\n整体替换还是逐个节点更新？ 整体替换。 后台每周构建一棵新树，构建完成后再用新树替换旧树。这样，在线请求不必承担逐个修改节点的成本。\n局部更新。 树比较小时，也可以直接修改单个节点。但更新一个完整单词的频次后，还要沿路径向上检查每个祖先节点，一直到根，因为这些节点也可能缓存了这个词。\n例如图 13-13 中，beer 的搜索次数从 10 增加到 30。如果只改最末端的节点，输入 be 的用户看到的排名仍然是旧的。因此，沿途各节点保存的热门列表也要相应调整。这就是局部更新可能很慢的原因。\n图 13-13 beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化 删除不合适的建议 我们必须删除充满仇恨、暴力、性露骨或危险的自动补全建议。我们在 Trie 缓存前添加一层过滤层（见图 13-14），以过滤不需要的建议。拥有过滤层让我们能够根据不同的过滤规则灵活地去除结果。不需要的建议会以异步方式从数据库中物理移除，以便使用正确的数据集在下一次更新周期中构建 trie。\n图 13-14 过滤层在候选送达 API 服务器之前检查内容 扩展存储空间 既然我们已经开发出一套系统，可以向用户提供自动补全查询，那么当 Trie 变得过大无法容纳在一台服务器时，是时候解决可扩展性问题了。\n由于英语是唯一支持的语言，简单的分片方式是基于第一个字符。以下是一些例子。\n如果需要两台服务器作为存储，我们可以在第一台服务器上存储以“a”到“m”开头的查询，在第二台服务器上存储“n”到“z”的查询。\n如果需要三台服务器，可以将查询拆分为“a”到“’’、‘‘到 ‘r’和’s’到 ‘z’。\n按照这个逻辑，我们可以将查询分割到最多 26 个服务器，因为英文中有 26 个字母字符。我们先把基于第一个角色的分片定义为一级分片。为了存储超过 26 台服务器的数据，我们可以在第二层甚至第三层分片。例如，以 ‘a’ 开头的数据查询可以被拆分为 4 个服务器：‘aa-ag’、‘ah-an’、‘ao-au’ 和 ‘av-az’。\n乍一看，这种做法似乎合理，但你会发现以字母“c”开头的词远多于“x”。这造成了不均匀的分布。\n为缓解数据失衡问题，我们分析了历史数据分布模式，并应用更智能的分片逻辑，如图 13-15 所示。分片映射管理器维护一个查找数据库，用于识别行应存储的位置。例如，如果对“s”和“u”、“v”、“w”、“x”、“y”和“z”的历史查询数量相近，我们可以维护两个分片：一个用于“s”，一个用于“u”到“z”。\n图 13-15 先查分片映射，再到对应数据库获取前缀数据 第四步　收尾 在你完成深度分析后，面试官可能会问你一些后续问题。\n多语言和地区差异会改变哪些设计？ 面试官　如果要支持多种语言，现有的设计怎样扩展？\n候选人　节点里可以保存 Unicode 字符，分支就不再局限于 26 个小写英文字母。Unicode 是覆盖世界上各种现代和历史书写系统的字符编码标准 [5]。\n面试官　如果不同国家的热门搜索并不相同呢？\n候选人　可以按国家或地区分别统计热度、构建前缀树。为了缩短访问距离，还可以通过 CDN 把各地需要的前缀树数据分发到离用户较近的位置。\n如果一个词突然成了热搜呢？ 面试官　怎样支持实时热门搜索？\n候选人　假设一条新闻刚刚爆发，相关搜索量突然上升。按周构建前缀树的后台任务可能还没到执行时间。即使马上启动，重建整棵树也会花太久，用户看到的建议就会落后于热点。\n实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。\n新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce [6]、Spark Streaming [7]、Storm [8] 和 Kafka [9]。每一种都有专门的使用场景，这里不再展开。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考材料 [1] The Life of a Typeahead Query\n[2] How We Built Prefixy: A Scalable Prefix Search Service for Powering Autocomplete\n[3] Prefix Hash Tree An Indexing Data Structure over Distributed Hash Tables\n[4] MongoDB wikipedia\n[5] Unicode frequently asked questions\n[6] Apache hadoop\n[7] Spark streaming\n[8] Apache storm\n[9] Apache kafka","headline":"第 13 章 · 设计搜索自动补全系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch13/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch13/","name":"第 13 章 · 设计搜索自动补全系统","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"第 13 章 · 设计搜索自动补全系统 ByteByteGo · Design A Search Autocomplete System\n术语速查 章节主旨 知识点清单 逻辑关系 易混淆点 一句话总结\n输入一个搜索词时会发生什么？ 在谷歌搜索或到亚马逊购物时，往往还没把词打完，搜索框下方已经出现了几条建议。这种功能叫作自动补全，也叫输入提示、边输入边搜索或增量搜索。图 13-1 展示了在 Google 搜索框中输入 dinner 时出现的候选列表。\n许多产品都需要这项功能。面试中，除了“设计搜索自动补全系统”，你还可能遇到“怎样找出排名前 k 的结果”或“怎样返回最热门的搜索词”等问法。\n图 13-1 输入 dinner 时搜索框显示的候选列表 第一步　理解问题，确定设计范围 以用户在搜索框里刚输入的几个字母为例。什么样的历史搜索词有资格出现在下拉列表里？如果匹配的词太多，又该把哪几个放在前面？\n哪些词算匹配，按什么顺序展示？ 候选人　只匹配搜索词的开头，还是中间出现输入内容也算匹配？\n面试官　只匹配开头，也就是做前缀匹配。\n候选人　每次要返回多少条建议？\n面试官　返回 5 条。\n候选人　如果符合条件的词超过 5 个，怎么挑？\n面试官　按受欢迎程度排序，用过去的搜索频次衡量热度。\n比如，输入 ca 可以匹配 car 和 cat。要决定谁排在前面，还得比较这两个完整搜索词出现过多少次。\n输入有多复杂，需要服务多少人？ 候选人　需要拼写检查吗？\n面试官　先不做拼写检查和自动纠错。\n候选人　搜索词都是英文吗？\n面试官　对。时间允许的话，最后再讨论怎样支持多语言。\n候选人　允许大写字母和特殊字符吗？\n面试官　先假定所有搜索词都只包含小写英文字母。\n候选人　产品有多少用户？\n面试官　每天有 1,000 万活跃用户。\n系统需要满足什么条件？ 用户每多输入一个字母，候选列表就可能变化一次。因此，系统除了找对前缀、排好顺序，还要在下一次按键前尽快把结果送回来。\n快速响应时间：当用户输入搜索查询时，自动补全建议必须足够快地显示。一篇关于 Facebook 自动补全系统的文章[1]显示，该系统需要在 100 毫秒内返回结果。否则会导致卡顿。\n相关性：自动补全建议应与搜索词相关。\n已排序：系统返回的结果必须按受欢迎程度或其他排名模型进行排序。\n可扩展性：系统能够处理高流量。\n高可用：当系统部分离线、运行速度变慢或出现意外网络错误时，系统应保持可用和可访问性。\n粗略估算 一次搜索会触发几次请求？ 假设有 1,000 万日活跃用户，每人每天搜索 10 次。为了估算长度，按每个搜索词组平均 4 个单词、每个单词 5 个字符计算。采用 ASCII 编码，一个字符占 1 字节，忽略分隔符后，每次搜索约有 4 × 5 = 20 字节。\n如果每按一次键，客户端都向后台请求一次建议，那么一次完整搜索平均会产生 20 次请求。以 dinner 为例，用户只搜索了一次“晚餐”，后台却会依次收到六个前缀。\nsearch?q=d → search?q=di → search?q=din → search?q=dinn → search?q=dinne → search?q=dinner\n服务器每秒要回答多少次？ 平均 QPS 约为 1,000 万 × 10 × 20 ÷ 24 ÷ 3,600 ≈ 24,000。假设峰值是平均值的两倍，就要按约 48,000 次/秒 准备。\n每天新增多少数据？ 这里统计的是第一次出现的完整搜索词，不能把每次按键都算作一个新词。假设 20% 的搜索词是新的，每天新增约 1,000 万 × 10 × 20 字节 × 20% = 0.4 GB。\n第二步　提出总体设计并达成共识 在高层面，系统分为两个部分：\n数据收集服务：它收集用户输入的查询并实时汇总。对于大型数据集，实时处理并不实用;不过，这是一个不错的起点。我们将深入探讨一个更现实的解决方案。\n查询服务：给定搜索查询或前缀，返回 5 个最常被搜索的词。\n先用一个小例子统计搜索频次 让我们用一个简化的例子来了解数据收集服务是如何运作的。假设我们有一个频率表，用于存储查询字符串及其频率，如图 13-2 所示。一开始，频率表是空的。之后，用户依次输入“twitch”、“twitter”、“twitter”和“twillo”等查询。图 13-2 显示了频率表的更新方式。\n图 13-2 四次搜索后，twitter 出现两次，另外两个词各一次 查询服务 假设我们有一个频率表，如表1所示。它有两个字段。\n查询：它存储查询字符串。\n频率：表示查询被搜索的次数。\nQuery Frequency twitter 35 twitch 29 twilight 25 twin peak 21 twitch prime 18 twitter search 14 twillo 10 twin peak sf 8 表 13-1　搜索词与频次\n当用户在搜索框中输入“tw”时，会显示以下搜索前 5 条查询（见图 13-3），前提是频率表基于表 1。\n图 13-3 前缀 tw 对应的五条热门建议 要获取前 5 个最常被搜索的查询，请执行以下 SQL 查询：\n图 13-4 通过前缀匹配、频次降序和 LIMIT 5 得到建议 当数据集较小时，这是一种可接受的解决方案。当数据库规模较大时，访问数据库就成为瓶颈。我们将深入探讨优化方法。\n第三步　深入设计 先看怎样用前缀树高效地返回热门建议。随后把维护这棵树的工作拆成后台数据收集与在线查询两条路径，讨论树的创建、更新和删除，最后看数据多到一台机器存不下时怎样分片。\n前缀树怎样存储搜索词？ 在高层设计中，关系型数据库用于存储。然而，从关系型数据库中获取前 5 个搜索查询效率较低。数据结构 trie（前缀树）被用来克服这个问题。由于 trie 数据结构对系统至关重要，我们将投入大量时间设计一个定制化的 trie。请注意，部分观点来自文章[2]和[3]。\n理解基本的 trie 数据结构对于本面试问题至关重要。不过，这更多是数据结构问题，而非系统设计问题。此外，许多在线资料也解释了这一概念。在本章中，我们只会概述 trie 数据结构，并重点讨论如何优化基本 trie 以提升响应时间。\nTrie 读作 “try”，名称来自 retrieval（检索）。它是一种紧凑存放字符串的树形结构。多个单词开头相同时，可以共用同一条路径，直到字母不同的地方才分开。\n根节点代表空字符串。每向下走一条边，就读到下一个字符。从根到某个节点沿途读到的字符合在一起，可能是完整单词，也可能只是一个前缀。按照本题的小写英文限制，每个节点最多有 26 个子节点。为了节省空间，图中省略了没有使用的分支。\n图 13-5 显示了一个带有搜索词“tree”、“try”、“true”、“toy”、“wish”、“win”的 trie。搜索查询会用更粗的边框突出显示。\n图 13-5 共享前缀的词沿同一条路径向下延伸 基本的 trie 数据结构将字符存储在节点中。为了支持按频率排序，需要在节点中包含频率信息。假设我们有以下频率表。\nQuery Frequency tree 10 try 29 true 35 toy 14 wish 25 win 50 表 13-2　前缀树中的搜索词频次\n在向节点添加频率信息后，更新后的 trie 数据结构如图 13-6 所示。\n图 13-6 在完整词的节点上标注搜索次数 怎样找出一个前缀下最热门的 k 项？ 先约定几个记号。p 是用户已输入的前缀长度，n 是整棵树的节点总数，c 是定位前缀后还要遍历的子树节点数。只有标记为完整搜索词的节点才有资格参与排名。\n跟着图 13-7 做一次查询。用户输入 tr，这次只取前两项，即 k = 2。\n找到起点。 从根依次走过 t 和 r，到达 tr 对应的节点。前缀有多长，就走多少步，耗时 O(p)。 收集候选词。 遍历这个节点下面的子树，找出完整的查询词和频次。这里有 tree（10 次）、true（35 次）、try（29 次），遍历耗时 O(c)。 按频次取前两项。 候选词从高到低排序，取出 true 和 try。把候选数按 c 估算，排序耗时至多为 O(c log c)。 图 13-7 沿 t、tr 定位，遍历子树后按频次选出前两项 该算法的时间复杂度为上述每一步所花费时间的总和：O（p） + O（c） + O（clogc）\n如果只输入一个很常见的字母，下面的子树可能非常大。为了避免每敲一次键都重新遍历和排序，可以分别减少查找前缀和挑选候选词的工作量。\n如何缩短查找和排名的时间？ 给前缀长度设置上限 用户很少在搜索框中输入长篇搜索查询。因此，可以安全地说 p 是一个小整数，比如 50。如果我们限制前缀的长度，“查找前缀”的时间复杂度可以从 O（p） 缩减到 O（小常数）， 也就是 O（1）。\n在每个节点保存排好序的前 k 项 用户看到 5 到 10 条建议通常就够了，本题只要求 5 条。因此可以提前算出每个前缀下最热门的 5 个完整搜索词，把结果直接放在对应节点上。查到前缀后，系统就不用再遍历整棵子树。\n这样做需要给每个节点留出额外的存储空间。考虑到自动补全对响应速度非常敏感，用空间换取查询时间是值得的。\n图 13-8 显示了更新后的 trie 数据结构。每个节点上存储了前 5 个查询。例如，前缀为“be”的节点存储以下内容：[best： 35， bet： 29， bee： 20， be： 15， beer： 10]。\n图 13-8 为每个前缀保存一份候选榜单，读取时不再遍历全部后代 再看一次查询的耗时。前缀长度最多取 50，寻找节点时最多走 50 步。找到节点后，只需读出已经缓存好的 5 条建议。在前缀长度和 k 都有固定上限的条件下，这两步相对于词库规模都可以看成 O(1)。如果放开这些限制，仍要计入读取前缀和输出结果的时间。\n怎样在后台收集数据并构建前缀树？ 初版方案在每次搜索后立即更新统计。可是当用户每天输入数十亿次查询时，逐次修改整条前缀路径会拖慢在线服务。况且，很多前缀的热门建议在一段时间内几乎不变，频繁重算的收益有限。\n更新多快取决于使用场景。Twitter 这类实时应用要尽快反映突发热点，许多谷歌搜索词的热门建议却可能好几天都差不多。不论选择哪种更新频率，构建前缀树的数据通常来自分析服务或日志服务。\n图 13-9显示了重新设计的数据收集服务。每个组成部分都会逐一审视。\n图 13-9 追加日志经过聚合和异步建树，生成持久快照并加载到缓存 从搜索记录到频次表。 假设许多人搜索同一个词，原始日志会留下多条记录。聚合后，这个词在一个统计周期内只需要一个计数。\n图 13-9a 后台先合并重复搜索，得到每个词在统计周期内的频次。 从频次表到在线建议。 后台进程用这些频次算出各前缀的热门词，保存整棵树的快照。查询服务从内存读取，就不用在用户每次按键时重算一遍。\n图 13-9b 离线构建新树，在线查询复用已加载的快照。 分析日志。 它存储关于搜索查询的原始数据。日志仅为追加，不进行索引。表 3 展示了日志文件的一个示例。\nquery time tree 2019-10-01 22:01:01 try 2019-10-01 22:01:05 tree 2019-10-01 22:01:30 toy 2019-10-01 22:02:22 tree 2019-10-02 22:02:42 try 2019-10-03 22:03:03 表 13-3　搜索日志示例\n聚合器负责把大量逐条追加的原始日志整理成便于统计的格式。统计周期取决于用户对时效性的要求。像 Twitter 这样关注热点的应用，需要频繁汇总新的搜索记录。对变化较少的词库，一周汇总一次可能就够了。面试时应先确认这个要求，本例假设每周重建一次前缀树。\n聚合之后保留哪些数据？ 表4展示了汇总周数据的一个示例。“时间”字段表示一周的开始时间。“频率”字段是该周对应查询出现次数的总和。\nquery time frequency tree 2019-10-01 12000 tree 2019-10-08 15000 tree 2019-10-15 9000 toy 2019-10-01 8500 toy 2019-10-08 6256 toy 2019-10-15 8866 表 13-4　按周汇总的搜索频次\n后台工作进程按固定间隔运行异步任务，根据汇总的搜索频次构建前缀树，写入持久化存储 Trie DB。\n前缀树缓存把树放进分布式内存缓存，供查询服务快速读取。本例每周从数据库取得新快照，刷新内存中的数据。\nTrie DB 负责把计算结果长期保存下来。可以把整棵树序列化后存成文档，也可以把每个前缀拆成一个键值对，下面分别说明。\n文档存储：由于每周都会构建新 trie，我们可以定期对其进行快照，将其序列化，并将序列化的数据存储在数据库中。像 MongoDB [4] 这样的文档存储非常适合序列化数据。\n键值存储提供了另一种表示方式。把每个前缀当作哈希表的键，把对应节点上的数据当作值，就可以逐条存放前缀树的内容。\n图 13-10 显示了 trie 表与哈希表之间的映射。\n图 13-10 前缀 b、be、bee 等分别对应自己的键值记录 图 13-10 左边每个前缀树节点，都能在右边找到一个对应的键值对。关于键值存储怎样读写数据，可以回顾第 6 章。\n查询服务 在高层设计中，查询服务直接调用数据库以获取前 5 个结果。图 13-11显示了改进的设计，因为之前的设计效率低下。\n图 13-11 请求经负载均衡器和 API 服务器到达缓存，未命中时回源 用户输入前缀后，客户端先把查询发给负载均衡器，由它选出一台 API 服务器。API 服务器从前缀树缓存中读取匹配的数据，生成建议列表并返回给客户端。\n如果缓存节点离线或内存不足，所需数据可能已经不在缓存中。服务器就从持久化存储读取这部分数据并回填缓存。这样，下一个输入相同前缀的人便能直接从缓存得到结果。\n查询服务需要极其快速的速度。我们提出以下优化方案：\nAJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以获取自动补全结果。AJAX 的主要优势在于发送/接收请求/响应不会刷新整个网页。\n浏览器缓存。对于许多应用程序来说，自动补全搜索建议在短时间内可能变化不大。因此，自动补全建议可以保存在浏览器缓存中，以便后续请求直接从缓存获取结果。谷歌搜索引擎使用相同的缓存机制。图 13-12 显示了在谷歌搜索引擎输入“system design interview”时的响应头。如你所见，谷歌会在浏览器中缓存结果 1 小时。请注意：“cache-control”中的“私有”意味着结果仅供单个用户使用，不得通过共享缓存缓存。“max-age=3600”表示缓存有效期为 3600 秒，即一小时。\n图 13-12 private 限制共享缓存，max-age 为 3600 秒 数据采样：对于大型系统来说，记录每一个搜索查询都需要大量处理能力和存储空间。数据抽样很重要。例如，系统记录的只有每 N 个请求中只有 1 个。 前缀树怎样创建、更新和删除？ Trie 是自动补全系统的核心组件。让我们来看看 Trie 操作（创建、更新和删除）是如何工作的。\n创建一棵新树 后台工作进程读取汇总后的数据，按照前面介绍的步骤创建前缀树。\n整体替换还是逐个节点更新？ 整体替换。 后台每周构建一棵新树，构建完成后再用新树替换旧树。这样，在线请求不必承担逐个修改节点的成本。\n局部更新。 树比较小时，也可以直接修改单个节点。但更新一个完整单词的频次后，还要沿路径向上检查每个祖先节点，一直到根，因为这些节点也可能缓存了这个词。\n例如图 13-13 中，beer 的搜索次数从 10 增加到 30。如果只改最末端的节点，输入 be 的用户看到的排名仍然是旧的。因此，沿途各节点保存的热门列表也要相应调整。这就是局部更新可能很慢的原因。\n图 13-13 beer 从 10 次增加到 30 次，祖先节点的候选顺序也随之变化 删除不合适的建议 我们必须删除充满仇恨、暴力、性露骨或危险的自动补全建议。我们在 Trie 缓存前添加一层过滤层（见图 13-14），以过滤不需要的建议。拥有过滤层让我们能够根据不同的过滤规则灵活地去除结果。不需要的建议会以异步方式从数据库中物理移除，以便使用正确的数据集在下一次更新周期中构建 trie。\n图 13-14 过滤层在候选送达 API 服务器之前检查内容 扩展存储空间 既然我们已经开发出一套系统，可以向用户提供自动补全查询，那么当 Trie 变得过大无法容纳在一台服务器时，是时候解决可扩展性问题了。\n由于英语是唯一支持的语言，简单的分片方式是基于第一个字符。以下是一些例子。\n如果需要两台服务器作为存储，我们可以在第一台服务器上存储以“a”到“m”开头的查询，在第二台服务器上存储“n”到“z”的查询。\n如果需要三台服务器，可以将查询拆分为“a”到“’’、‘‘到 ‘r’和’s’到 ‘z’。\n按照这个逻辑，我们可以将查询分割到最多 26 个服务器，因为英文中有 26 个字母字符。我们先把基于第一个角色的分片定义为一级分片。为了存储超过 26 台服务器的数据，我们可以在第二层甚至第三层分片。例如，以 ‘a’ 开头的数据查询可以被拆分为 4 个服务器：‘aa-ag’、‘ah-an’、‘ao-au’ 和 ‘av-az’。\n乍一看，这种做法似乎合理，但你会发现以字母“c”开头的词远多于“x”。这造成了不均匀的分布。\n为缓解数据失衡问题，我们分析了历史数据分布模式，并应用更智能的分片逻辑，如图 13-15 所示。分片映射管理器维护一个查找数据库，用于识别行应存储的位置。例如，如果对“s”和“u”、“v”、“w”、“x”、“y”和“z”的历史查询数量相近，我们可以维护两个分片：一个用于“s”，一个用于“u”到“z”。\n图 13-15 先查分片映射，再到对应数据库获取前缀数据 第四步　收尾 在你完成深度分析后，面试官可能会问你一些后续问题。\n多语言和地区差异会改变哪些设计？ 面试官　如果要支持多种语言，现有的设计怎样扩展？\n候选人　节点里可以保存 Unicode 字符，分支就不再局限于 26 个小写英文字母。Unicode 是覆盖世界上各种现代和历史书写系统的字符编码标准 [5]。\n面试官　如果不同国家的热门搜索并不相同呢？\n候选人　可以按国家或地区分别统计热度、构建前缀树。为了缩短访问距离，还可以通过 CDN 把各地需要的前缀树数据分发到离用户较近的位置。\n如果一个词突然成了热搜呢？ 面试官　怎样支持实时热门搜索？\n候选人　假设一条新闻刚刚爆发，相关搜索量突然上升。按周构建前缀树的后台任务可能还没到执行时间。即使马上启动，重建整棵树也会花太久，用户看到的建议就会落后于热点。\n实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。\n新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce [6]、Spark Streaming [7]、Storm [8] 和 Kafka [9]。每一种都有专门的使用场景，这里不再展开。\n恭喜你走到这一步！现在给自己一个掌声吧。干得好！\n参考资料 [1] Facebook 一次输入提示查询的处理过程https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/\r[2] Prefixy 前缀搜索的实现https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1\r[3] 前缀哈希树https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf\r[4] MongoDB 数据库介绍https://en.wikipedia.org/wiki/MongoDB\r[5] Unicode 常见问题https://www.unicode.org/faq/basic_q.html\r[6] Apache Hadoop 批处理框架https://hadoop.apache.org/\r[7] Spark Streaming 流处理https://spark.apache.org/streaming/\r[8] Apache Storm 实时计算https://storm.apache.org/\r[9] Apache Kafka 事件流平台https://kafka.apache.org/documentation/","headline":"第 13 章 · 设计搜索自动补全系统","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"设计笔记","url":"https://zhangqian00000.github.io/design-notes/"},"url":"https://zhangqian00000.github.io/design-notes/cases/ch13/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/","name":"ByteByteGo · 架构案例","position":1},{"@type":"ListItem","item":"https://zhangqian00000.github.io/design-notes/cases/ch13/","name":"第 13 章 · 设计搜索自动补全系统","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="第 13 章 · 设计搜索自动补全系统">
@@ -405,15 +389,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。
 新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce [6]、Spark Streaming [7]、Storm [8] 和 Kafka [9]。每一种都有专门的使用场景，这里不再展开。
 恭喜你走到这一步！现在给自己一个掌声吧。干得好！
-参考材料 [1] The Life of a Typeahead Query
-[2] How We Built Prefixy: A Scalable Prefix Search Service for Powering Autocomplete
-[3] Prefix Hash Tree An Indexing Data Structure over Distributed Hash Tables
-[4] MongoDB wikipedia
-[5] Unicode frequently asked questions
-[6] Apache hadoop
-[7] Spark streaming
-[8] Apache storm
-[9] Apache kafka">
+参考资料 [1] Facebook 一次输入提示查询的处理过程https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/[2] Prefixy 前缀搜索的实现https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1[3] 前缀哈希树https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf[4] MongoDB 数据库介绍https://en.wikipedia.org/wiki/MongoDB[5] Unicode 常见问题https://www.unicode.org/faq/basic_q.html[6] Apache Hadoop 批处理框架https://hadoop.apache.org/[7] Spark Streaming 流处理https://spark.apache.org/streaming/[8] Apache Storm 实时计算https://storm.apache.org/[9] Apache Kafka 事件流平台https://kafka.apache.org/documentation/">
 <link rel="preload" href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" as="style" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
   <link href="/design-notes/css/fontawesome.min.bd32c7f04791fedc7a0515d4c53904f7f648524da67116205772149245c4f5ab.css" rel="stylesheet" integrity="sha256-vTLH8EeR/tx6BRXUxTkE9/ZIUk2mcRYgV3IUkkXE9as=" crossorigin="anonymous">
 <link href="/design-notes/css/main.min.88a321661807a5a861040c25b328e0e59ca4299be8d0169391e0816eb587ccb3.css" rel="stylesheet" integrity="sha256-iKMhZhgHpahhBAwlsyjg5ZykKZvo0BaTkeCBbrWHzLM=" crossorigin="anonymous">
@@ -449,7 +425,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   })();
 </script><meta name="application-name" content="system-design-notes"><link rel="stylesheet" href="/design-notes/notes.css"><link rel="icon" href="/design-notes/stack.svg">
 
-<link rel="stylesheet" href="/design-notes/case-reader.css?v=ac9f9b8824">
+<link rel="stylesheet" href="/design-notes/case-reader.css?v=40384cdb06">
 <script defer src="/design-notes/case-reader.js"></script>
 
 
@@ -471,7 +447,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
          aria-label="设计笔记 — 首页">
         <img src="/design-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
         <span class="td-nav-title">设计笔记</span>
-      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=cb165068c6"
+      </a><div class="td-nav-links td-nav-menu-zone"><a class="nav-link" href="/design-notes/ddia/?v=9147ef428a"
   data-td-navbar-level="0" data-td-navbar-kind="link" data-td-navbar-route
   aria-label="DDIA" title="DDIA"
   data-td-navbar-region="desktop" data-td-navbar-label="DDIA"
@@ -612,7 +588,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-has-child"
       id="m-design-notesddia-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/?v=cb165068c6" title="DDIA · 数据系统原理"
+      <a href="/design-notes/ddia/?v=9147ef428a" title="DDIA · 数据系统原理"
         class="td-shell-tree__link"
         id="m-design-notesddia"><span>DDIA · 数据系统原理</span></a>
       <button type="button" class="td-shell-tree__chevron" data-td-shell-tree-toggle
@@ -625,7 +601,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
           <ul class="td-shell-tree__list td-shell-tree__list--2"><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatradeoffs-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/tradeoffs/?v=cb165068c6" title="第 1 章 · 数据系统架构中的权衡"
+      <a href="/design-notes/ddia/tradeoffs/?v=9147ef428a" title="第 1 章 · 数据系统架构中的权衡"
         class="td-shell-tree__link"
         id="m-design-notesddiatradeoffs"><span>第 1 章 · 数据系统架构中的权衡</span></a>
       
@@ -633,7 +609,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiarequirements-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/requirements/?v=cb165068c6" title="第 2 章 · 定义非功能性需求"
+      <a href="/design-notes/ddia/requirements/?v=9147ef428a" title="第 2 章 · 定义非功能性需求"
         class="td-shell-tree__link"
         id="m-design-notesddiarequirements"><span>第 2 章 · 定义非功能性需求</span></a>
       
@@ -641,7 +617,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadata-models-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/data-models/?v=cb165068c6" title="第 3 章 · 数据模型与查询语言"
+      <a href="/design-notes/ddia/data-models/?v=9147ef428a" title="第 3 章 · 数据模型与查询语言"
         class="td-shell-tree__link"
         id="m-design-notesddiadata-models"><span>第 3 章 · 数据模型与查询语言</span></a>
       
@@ -649,7 +625,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastorage-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/storage/?v=cb165068c6" title="第 4 章 · 存储与检索"
+      <a href="/design-notes/ddia/storage/?v=9147ef428a" title="第 4 章 · 存储与检索"
         class="td-shell-tree__link"
         id="m-design-notesddiastorage"><span>第 4 章 · 存储与检索</span></a>
       
@@ -657,7 +633,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaencoding-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/encoding/?v=cb165068c6" title="第 5 章 · 编码与演化"
+      <a href="/design-notes/ddia/encoding/?v=9147ef428a" title="第 5 章 · 编码与演化"
         class="td-shell-tree__link"
         id="m-design-notesddiaencoding"><span>第 5 章 · 编码与演化</span></a>
       
@@ -665,7 +641,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiareplication-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/replication/?v=cb165068c6" title="第 6 章 · 复制"
+      <a href="/design-notes/ddia/replication/?v=9147ef428a" title="第 6 章 · 复制"
         class="td-shell-tree__link"
         id="m-design-notesddiareplication"><span>第 6 章 · 复制</span></a>
       
@@ -673,7 +649,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiapartition-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/partition/?v=cb165068c6" title="第 7 章 · 分片"
+      <a href="/design-notes/ddia/partition/?v=9147ef428a" title="第 7 章 · 分片"
         class="td-shell-tree__link"
         id="m-design-notesddiapartition"><span>第 7 章 · 分片</span></a>
       
@@ -681,7 +657,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiatransactions-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/transactions/?v=cb165068c6" title="第 8 章 · 事务"
+      <a href="/design-notes/ddia/transactions/?v=9147ef428a" title="第 8 章 · 事务"
         class="td-shell-tree__link"
         id="m-design-notesddiatransactions"><span>第 8 章 · 事务</span></a>
       
@@ -689,7 +665,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiadistributed-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/distributed-systems/?v=cb165068c6" title="第 9 章 · 分布式系统的麻烦"
+      <a href="/design-notes/ddia/distributed-systems/?v=9147ef428a" title="第 9 章 · 分布式系统的麻烦"
         class="td-shell-tree__link"
         id="m-design-notesddiadistributed-systems"><span>第 9 章 · 分布式系统的麻烦</span></a>
       
@@ -697,7 +673,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaconsistency-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/consistency/?v=cb165068c6" title="第 10 章 · 一致性与共识"
+      <a href="/design-notes/ddia/consistency/?v=9147ef428a" title="第 10 章 · 一致性与共识"
         class="td-shell-tree__link"
         id="m-design-notesddiaconsistency"><span>第 10 章 · 一致性与共识</span></a>
       
@@ -705,7 +681,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiabatch-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/batch/?v=cb165068c6" title="第 11 章 · 批处理"
+      <a href="/design-notes/ddia/batch/?v=9147ef428a" title="第 11 章 · 批处理"
         class="td-shell-tree__link"
         id="m-design-notesddiabatch"><span>第 11 章 · 批处理</span></a>
       
@@ -713,7 +689,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreams-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streams/?v=cb165068c6" title="第 12 章 · 流处理"
+      <a href="/design-notes/ddia/streams/?v=9147ef428a" title="第 12 章 · 流处理"
         class="td-shell-tree__link"
         id="m-design-notesddiastreams"><span>第 12 章 · 流处理</span></a>
       
@@ -721,7 +697,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiastreaming-systems-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/streaming-systems/?v=cb165068c6" title="第 13 章 · 流式系统的哲学"
+      <a href="/design-notes/ddia/streaming-systems/?v=9147ef428a" title="第 13 章 · 流式系统的哲学"
         class="td-shell-tree__link"
         id="m-design-notesddiastreaming-systems"><span>第 13 章 · 流式系统的哲学</span></a>
       
@@ -729,7 +705,7 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
   </li><li class="td-shell-tree__item td-leaf"
       id="m-design-notesddiaethics-li">
     <div class="td-shell-tree__row">
-      <a href="/design-notes/ddia/ethics/?v=cb165068c6" title="第 14 章 · 做正确的事情"
+      <a href="/design-notes/ddia/ethics/?v=9147ef428a" title="第 14 章 · 做正确的事情"
         class="td-shell-tree__link"
         id="m-design-notesddiaethics"><span>第 14 章 · 做正确的事情</span></a>
       
@@ -876,6 +852,30 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
       <a href="/design-notes/cases/ch16/" title="第 16 章 · 设计附近地点搜索服务"
         class="td-shell-tree__link"
         id="m-design-notescasesch16"><span>第 16 章 · 设计附近地点搜索服务</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch17-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch17/" title="第 17 章 · 设计附近的朋友功能"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch17"><span>第 17 章 · 设计附近的朋友功能</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch18-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch18/" title="第 18 章 · 设计 Google 地图"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch18"><span>第 18 章 · 设计 Google 地图</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-design-notescasesch19-li">
+    <div class="td-shell-tree__row">
+      <a href="/design-notes/cases/ch19/" title="第 19 章 · 设计分布式消息队列"
+        class="td-shell-tree__link"
+        id="m-design-notescasesch19"><span>第 19 章 · 设计分布式消息队列</span></a>
       
     </div>
   </li></ul>
@@ -1720,17 +1720,19 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <p>实时自动补全是一个更大的话题，这里只给出几个方向。可以先分片，缩小每次要处理的数据集，再调整排名模型，让最近的查询获得更高权重。</p>
 <p>新查询会源源不断地到达，无法等到所有数据到齐再统一计算。设计时需要区分离线批处理和持续处理数据流的工作。相关工具包括 Hadoop MapReduce <a href="/design-notes/cases/ch13/#ref-6">[6]</a>、Spark Streaming <a href="/design-notes/cases/ch13/#ref-7">[7]</a>、Storm <a href="/design-notes/cases/ch13/#ref-8">[8]</a> 和 Kafka <a href="/design-notes/cases/ch13/#ref-9">[9]</a>。每一种都有专门的使用场景，这里不再展开。</p>
 <p>恭喜你走到这一步！现在给自己一个掌声吧。干得好！</p>
-<h2 id="part-15">参考材料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
+<h2 id="part-15">参考资料<a class="td-heading-self-link" href="#part-15" aria-label="链接到此标题"></a>
 </h2>
-<p><span id="ref-1">[1]</span> <a href="https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/">The Life of a Typeahead Query</a></p>
-<p><span id="ref-2">[2]</span> <a href="https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1">How We Built Prefixy: A Scalable Prefix Search Service for Powering Autocomplete</a></p>
-<p><span id="ref-3">[3]</span> <a href="https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf">Prefix Hash Tree An Indexing Data Structure over Distributed Hash Tables</a></p>
-<p><span id="ref-4">[4]</span> <a href="https://en.wikipedia.org/wiki/MongoDB">MongoDB wikipedia</a></p>
-<p><span id="ref-5">[5]</span> <a href="https://www.unicode.org/faq/basic_q.html">Unicode frequently asked questions</a></p>
-<p><span id="ref-6">[6]</span> <a href="https://hadoop.apache.org/">Apache hadoop</a></p>
-<p><span id="ref-7">[7]</span> <a href="https://spark.apache.org/streaming/">Spark streaming</a></p>
-<p><span id="ref-8">[8]</span> <a href="https://storm.apache.org/">Apache storm</a></p>
-<p><span id="ref-9">[9]</span> <a href="https://kafka.apache.org/documentation/">Apache kafka</a></p>
+<ol class="case-bib">
+<li id="ref-1"><span>[1]</span><div>Facebook 一次输入提示查询的处理过程<a href="https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/notes/facebook-engineering/the-life-of-a-typeahead-query/389105248919/</a></div></li>
+<li id="ref-2"><span>[2]</span><div>Prefixy 前缀搜索的实现<a href="https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1" target="_blank" rel="noopener noreferrer">https://medium.com/@prefixyteam/how-we-built-prefixy-a-scalable-prefix-search-service-for-powering-autocomplete-c20f98e2eff1</a></div></li>
+<li id="ref-3"><span>[3]</span><div>前缀哈希树<a href="https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf" target="_blank" rel="noopener noreferrer">https://people.eecs.berkeley.edu/~sylvia/papers/pht.pdf</a></div></li>
+<li id="ref-4"><span>[4]</span><div>MongoDB 数据库介绍<a href="https://en.wikipedia.org/wiki/MongoDB" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/MongoDB</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Unicode 常见问题<a href="https://www.unicode.org/faq/basic_q.html" target="_blank" rel="noopener noreferrer">https://www.unicode.org/faq/basic_q.html</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Apache Hadoop 批处理框架<a href="https://hadoop.apache.org/" target="_blank" rel="noopener noreferrer">https://hadoop.apache.org/</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Spark Streaming 流处理<a href="https://spark.apache.org/streaming/" target="_blank" rel="noopener noreferrer">https://spark.apache.org/streaming/</a></div></li>
+<li id="ref-8"><span>[8]</span><div>Apache Storm 实时计算<a href="https://storm.apache.org/" target="_blank" rel="noopener noreferrer">https://storm.apache.org/</a></div></li>
+<li id="ref-9"><span>[9]</span><div>Apache Kafka 事件流平台<a href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener noreferrer">https://kafka.apache.org/documentation/</a></div></li>
+</ol>
 
 </div>
 
@@ -2189,8 +2191,8 @@ AJAX 请求。对于 Web 应用程序，浏览器通常会发送 AJAX 请求以�
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/design-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
   <script src="/design-notes/js/core.min.0df1cf09cab56de94e22e96f2a255d6a790a1f28015b541c02a57c97f8118e3d.js" integrity="sha256-DfHPCcq1belOIulvKiVdankKHygBW1QcAqV8l/gRjj0=" crossorigin="anonymous"></script>
 <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/design-notes/offline-search-index.zh.a94aa307857c1e4652cea5e4ebd4e475.json"
-     data-td-body-src="/design-notes/offline-search-body.zh.68688e71ffeba6f7f9f841fab7fedd4f.json" data-td-body-bytes="3488364"
+     data-td-index-src="/design-notes/offline-search-index.zh.66142914c277cd533d2b4b8fc1255f2f.json"
+     data-td-body-src="/design-notes/offline-search-body.zh.3eb0e8177ea9566939c61ffa9e92e99b.json" data-td-body-bytes="3646050"
      data-td-t-body-load="搜索正文（{size}）"
      data-td-t-body-loading="正在加载正文…"
      data-td-max-results="12"
