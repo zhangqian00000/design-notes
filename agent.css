@@ -102,3 +102,6 @@
  .td-content .case-original a{white-space:nowrap}
  .td-content .td-heading-self-link{display:none}
 }
+.td-content .ab-index>div a[href]{white-space:normal;overflow-wrap:anywhere;line-height:1.72;text-wrap:pretty}
+.td-content .ab-points li,.td-content .ab-terms summary{overflow-wrap:anywhere}
+.td-content .ab-points li a{display:inline-block}
